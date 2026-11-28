@@ -1,4 +1,4 @@
-﻿"""Reconexion de DataLab con error 6 (ERROR_INVALID_HANDLE) y la factory de start_studio.
+"""Reconexion de DataLab con error 6 (ERROR_INVALID_HANDLE) y la factory de start_studio.
 
 Caso real: el Zombie cleanup del XLL mata el motor de Studio, el PipeClient
 cacheado queda muerto o cerrado y WriteFile lanza (6, 'WriteFile', ...). La factory
@@ -30,8 +30,6 @@ class _Client:
 
     def send_code(self, lines, wait=True):
         self.calls += 1
-        if self.closed and self.error is not None:
-            raise self.error
         if self.error is not None:
             raise self.error
         return "VAR"
@@ -184,11 +182,78 @@ def test_real_pipeclient_232_then_failed_reconnect_then_6_recovers(monkeypatch):
     fake.live.clear()
     first = run()                      # 232, reconexion sin pipe vivo (KeyError)
     assert first["status"] == "error"
-    assert factory["r"]() is studio and studio._handle is None   # cliente cerrado
+    assert studio._handle is None and "r" not in factory   # cliente cerrado e invalidado
     # Excel nuevo arranca su ControlR
     fake.live.add(xll)
-    second = run()                     # 6 con el cliente cerrado, reconecta al XLL
+    second = run()                     # redescubre y reconecta al XLL
     assert second["status"] == "ok", second
     assert second["slots"] == _SLOTS
     assert factory["r"]() is not studio
     assert factory["r"]()._pipe_name == xll
+
+
+# --- La factory no conserva un cliente cerrado tras un fallo de reconexion ------
+
+def _datalab_get_client(lang, reconnect=False):
+    return srv.NEVENHandler._get_pipe_client(None, lang, reconnect=reconnect)
+
+
+def test_failed_reconnect_drops_dead_client_from_factory(handler, monkeypatch):
+    """El error de la 2a peticion (codigo 5, no listado) no activa la reconexion, asi
+    que solo funciona si la factory dejo de devolver el cliente cerrado."""
+    h, mod = handler
+    dead = _Client(_Win32Error(232, "WriteFile", "x"))
+    healthy = _Client()
+    factory = {"r": lambda: dead}
+    live = {"path": None}
+    monkeypatch.setitem(srv._config, "pipe_client_factory", factory)
+    monkeypatch.setattr(srv, "_PIPE_CLIENT_AVAILABLE", True)
+    monkeypatch.setattr(srv, "_discover_pipe", lambda lang: live["path"])
+    mod.PipeClient = lambda path, **kw: healthy
+
+    def run():
+        return h.handle_run(dict(_BODY), {}, _db(), threading.Lock(), _datalab_get_client)
+
+    assert run()["status"] == "error"          # 232 y no hay pipe vivo (KeyError)
+    assert "r" not in factory                  # entrada invalidada
+    dead.error = _Win32Error(5, "WriteFile", "no listado")   # por si se reutilizara
+    live["path"] = r"\\.\pipe\RJ2XCL2-PIPE-R-167564"
+    second = run()                             # redescubre sin depender del codigo
+    assert second["status"] == "ok", second
+    assert healthy.calls == 1 and dead.calls == 1
+    assert factory["r"]() is healthy           # el nuevo cliente vuelve a cachearse
+
+
+def _script_handler(monkeypatch, factory):
+    monkeypatch.setitem(srv._config, "pipe_client_factory", factory)
+    monkeypatch.setattr(srv, "_PIPE_CLIENT_AVAILABLE", True)
+    handler = srv.NEVENHandler.__new__(srv.NEVENHandler)
+    out = {}
+    handler._send_json = lambda data, status=200: out.update(data=data, status=status)
+    handler._send_script_result = lambda result: out.update(data=result, status=200)
+    return handler, out
+
+
+@pytest.mark.parametrize("code", _CODES)
+def test_api_lang_endpoint_reconnects_on_broken_pipe(monkeypatch, code):
+    mod = types.ModuleType("pipe_client")
+    mod.PipeClient = lambda path, **kw: healthy
+    monkeypatch.setitem(sys.modules, "pipe_client", mod)
+    monkeypatch.setattr(srv, "_variable_to_python", lambda var: var)
+    dead, healthy = _Client(_Win32Error(code, "WriteFile", "x")), _Client()
+    factory = {"r": lambda: dead}
+    handler, out = _script_handler(monkeypatch, factory)
+    monkeypatch.setattr(srv, "_discover_pipe", lambda lang: r"\\.\pipe\RJ2XCL2-PIPE-R-1")
+    handler._handle_script("r", {"code": "1+1"})
+    assert out["status"] == 200 and out["data"] == "VAR", out
+    assert factory["r"]() is healthy
+
+
+def test_api_lang_failed_reconnect_returns_503_and_drops_dead_client(monkeypatch):
+    dead = _Client(_Win32Error(232, "WriteFile", "x"))
+    factory = {"r": lambda: dead}
+    handler, out = _script_handler(monkeypatch, factory)
+    monkeypatch.setattr(srv, "_discover_pipe", lambda lang: None)
+    handler._handle_script("r", {"code": "1+1"})
+    assert out["status"] == 503
+    assert "r" not in factory

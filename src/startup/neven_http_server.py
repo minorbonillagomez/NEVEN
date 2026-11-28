@@ -283,6 +283,7 @@ def _probe_pipe(pipe_name: str) -> bool:
 # Cache for discovered pipe names: {"r": "\\.\pipe\RJ2XCL2-PIPE-R-12345", ...}
 _discovered_pipes: dict = {}
 _discovered_pipes_lock = threading.Lock()
+_invalidated_pipe_langs: set = set()  # langs whose factory entry was dropped after a failed reconnect
 
 
 def _discover_pipe(lang: str) -> str | None:
@@ -958,13 +959,19 @@ class NEVENHandler(BaseHTTPRequestHandler):
             with _discovered_pipes_lock:
                 _discovered_pipes.pop(lang, None)
             pipe_path = _discover_pipe(lang)
+            # A failed reconnect drops the closed cached client so the next
+            # request rediscovers the pipe whatever error code it hits.
             if pipe_path is None or not _PIPE_CLIENT_AVAILABLE:
+                factory.pop(lang, None)
+                _invalidated_pipe_langs.add(lang)
                 raise KeyError(f"No pipe discovered to reconnect for language: {lang!r}")
             try:
                 from pipe_client import PipeClient  # type: ignore[import]
                 fresh = PipeClient(pipe_path)
                 fresh.connect()
             except Exception as exc:
+                factory.pop(lang, None)
+                _invalidated_pipe_langs.add(lang)
                 raise KeyError(f"Failed to reconnect to pipe for {lang!r}: {exc}") from exc
             if lang in factory:
                 factory[lang] = lambda _c=fresh: _c
@@ -986,6 +993,10 @@ class NEVENHandler(BaseHTTPRequestHandler):
             from pipe_client import PipeClient  # type: ignore[import]
             client = PipeClient(pipe_path)
             client.connect()
+            if lang in _invalidated_pipe_langs:
+                # Entry dropped after a failed reconnect: cache the new client again
+                _invalidated_pipe_langs.discard(lang)
+                factory[lang] = lambda _c=client: _c
             return client
         except Exception as exc:
             raise KeyError(f"Failed to connect to discovered pipe for {lang!r}: {exc}") from exc
