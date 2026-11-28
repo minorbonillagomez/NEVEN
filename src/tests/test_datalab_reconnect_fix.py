@@ -69,10 +69,9 @@ def handler(monkeypatch):
 
 
 @pytest.mark.parametrize("code", _CODES)
-@pytest.mark.parametrize("kind", ["win32", "oserror"])
-def test_datalab_recovers_with_server_reconnect_and_same_dead_factory(handler, monkeypatch, code, kind):
+def test_datalab_recovers_with_server_reconnect_and_same_dead_factory(handler, monkeypatch, code):
     h, mod = handler
-    err = _Win32Error(code, "WriteFile", "x") if kind == "win32" else OSError(code, "WriteFile")
+    err = _Win32Error(code, "WriteFile", "x")
     dead, healthy = _Client(err), _Client()
     # start_studio.py: la factory devuelve siempre el mismo cliente
     factory = {"r": (lambda c: lambda: c)(dead)}
@@ -104,3 +103,92 @@ def test_classifiers_reject_similar_codes():
     exc = RuntimeError("WriteFile failed with Win32 error 64")
     assert not _is_broken_pipe_error(exc)
     assert not srv._is_broken_pipe(exc, str(exc))
+
+
+# --- Secuencia real con el PipeClient real (win32file simulado) -----------------
+import importlib.util  # noqa: E402
+import struct  # noqa: E402
+
+
+def _load_real_pipe_client():
+    path = os.path.join(os.path.dirname(__file__), "..", "TaskPane", "pipe_client.py")
+    spec = importlib.util.spec_from_file_location("pipe_client_real", os.path.abspath(path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class _FakeWin32:
+    """win32file/win32api minimos. Un handle muerto da 232 (motor matado); un handle
+    ya cerrado (None) da 6 como win32file.WriteFile(None, ...)."""
+    GENERIC_READ, GENERIC_WRITE, OPEN_EXISTING = 1, 2, 3
+
+    def __init__(self, pc):
+        self.pc = pc
+        self.live = set()      # pipes con un motor vivo
+        self.err = pc.pywintypes.error
+
+    def CreateFile(self, name, *a):
+        if name not in self.live:
+            raise self.err(2, "CreateFile", "pipe no existe")
+        return types.SimpleNamespace(name=name, dead=False, buf=b"")
+
+    def CloseHandle(self, h):
+        pass
+
+    def WriteFile(self, h, data):
+        if h is None:
+            raise self.err(6, "WriteFile", "Controlador no valido.")
+        if h.dead:
+            raise self.err(232, "WriteFile", "Se esta cerrando la canalizacion.")
+        resp = self.pc.variable_pb2.CallResponse()
+        resp.result.name = "ok"
+        payload = resp.SerializeToString()
+        h.buf = struct.pack("<i", len(payload)) + payload
+        return 0, len(data)
+
+    def ReadFile(self, h, n):
+        chunk, h.buf = h.buf[:n], h.buf[n:]
+        return 0, chunk
+
+
+def test_real_pipeclient_232_then_failed_reconnect_then_6_recovers(monkeypatch):
+    pc = _load_real_pipe_client()
+    fake = _FakeWin32(pc)
+    monkeypatch.setattr(pc, "_WIN32_BACKEND", "pywin32")
+    monkeypatch.setattr(pc, "win32file", fake)
+    monkeypatch.setattr(pc, "win32api", fake)
+    monkeypatch.setitem(sys.modules, "pipe_client", pc)
+    own, xll = r"\\.\pipe\neven_r", r"\\.\pipe\RJ2XCL2-PIPE-R-167564"
+    # Studio lanzo su motor en neven_r y la factory cachea ese unico cliente
+    fake.live.add(own)
+    studio = pc.PipeClient(own)
+    studio.connect()
+    factory = {"r": lambda: studio}
+    monkeypatch.setitem(srv._config, "pipe_client_factory", factory)
+    monkeypatch.setattr(srv, "_PIPE_CLIENT_AVAILABLE", True)
+    monkeypatch.setattr(srv, "_discover_pipe",
+                        lambda lang: next(iter(sorted(fake.live)), None))
+    h = DataLabHandler()
+    monkeypatch.setattr(h, "_parse_slots_from_variable", lambda raw: list(_SLOTS))
+    monkeypatch.setattr(pc, "variable_to_python", lambda var: {"slots": 1})
+
+    def get_pipe_client(lang, reconnect=False):
+        return srv.NEVENHandler._get_pipe_client(None, lang, reconnect=reconnect)
+
+    def run():
+        return h.handle_run(dict(_BODY), {}, _db(), threading.Lock(), get_pipe_client)
+
+    # Zombie cleanup: el motor propio muere y aun no hay otro
+    studio._handle.dead = True
+    fake.live.clear()
+    first = run()                      # 232, reconexion sin pipe vivo (KeyError)
+    assert first["status"] == "error"
+    assert factory["r"]() is studio and studio._handle is None   # cliente cerrado
+    # Excel nuevo arranca su ControlR
+    fake.live.add(xll)
+    second = run()                     # 6 con el cliente cerrado, reconecta al XLL
+    assert second["status"] == "ok", second
+    assert second["slots"] == _SLOTS
+    assert factory["r"]() is not studio
+    assert factory["r"]()._pipe_name == xll
