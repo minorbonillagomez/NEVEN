@@ -34,6 +34,7 @@
 #   GET  /api/ayuda/funciones → Diccionario dinámico de funciones NevenX
 
 import os
+import re
 import sys
 import json
 import ssl
@@ -198,6 +199,12 @@ except ImportError:
     _handle_charts_request = None
 
 
+# 6 ERROR_INVALID_HANDLE: the cached client was already closed (handle None);
+# 109 ERROR_BROKEN_PIPE; 232 ERROR_NO_DATA; 233 ERROR_PIPE_NOT_CONNECTED.
+_BROKEN_PIPE_CODES = (6, 109, 232, 233)
+_WIN32_BROKEN_RE = re.compile(r"win32 error (?:6|109|232|233)\b")
+
+
 def _is_broken_pipe(exc: Exception, msg: str) -> bool:
     """Return True when *exc* indicates the Named Pipe connection was lost.
 
@@ -211,12 +218,12 @@ def _is_broken_pipe(exc: Exception, msg: str) -> bool:
     args = getattr(exc, "args", ())
     if code is None and args and isinstance(args[0], int):
         code = args[0]
-    if code in (232, 109, 233):
+    if code in _BROKEN_PIPE_CODES:
         return True
     lowered = msg.lower()
     if "pipe closed" in lowered or "broken pipe" in lowered:
         return True
-    return any(f"win32 error {n}" in lowered for n in (232, 109, 233))
+    return _WIN32_BROKEN_RE.search(lowered) is not None
 
 # ─── Win32 pipe-probe imports (Windows only) ──────────────────────────────────
 try:

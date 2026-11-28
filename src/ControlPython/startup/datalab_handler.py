@@ -3,6 +3,7 @@
 # Maneja GET /api/datalab/catalog y POST /api/datalab/run
 # ═══════════════════════════════════════════════════════════════════════════════
 import os
+import re
 import json
 import time
 import threading
@@ -21,7 +22,8 @@ def _is_broken_pipe_error(exc: Exception) -> bool:
     """True when *exc* means the engine pipe is gone (B-08).
 
     Mirrors neven_http_server._is_broken_pipe: OSError, Win32 codes 232
-    (ERROR_NO_DATA), 109 (ERROR_BROKEN_PIPE) and 233 (ERROR_PIPE_NOT_CONNECTED),
+    (ERROR_NO_DATA), 109 (ERROR_BROKEN_PIPE), 233 (ERROR_PIPE_NOT_CONNECTED) and
+    6 (ERROR_INVALID_HANDLE: the cached client was already closed),
     or the usual message texts. A timeout is not a broken pipe.
     """
     if isinstance(exc, OSError):
@@ -30,13 +32,13 @@ def _is_broken_pipe_error(exc: Exception) -> bool:
     args = getattr(exc, "args", ())
     if code is None and args and isinstance(args[0], int):
         code = args[0]
-    if code in (232, 109, 233):
+    if code in (6, 109, 232, 233):
         return True
     lowered = str(exc).lower()
     if "timed out" in lowered:
         return False
     return ("pipe closed" in lowered or "broken pipe" in lowered
-            or any(f"win32 error {n}" in lowered for n in (232, 109, 233)))
+            or re.search(r"win32 error (?:6|109|232|233)\b", lowered) is not None)
 
 
 class DataLabHandler:
