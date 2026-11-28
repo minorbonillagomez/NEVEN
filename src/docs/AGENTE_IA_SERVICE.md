@@ -34,7 +34,7 @@ NEVEN/AgentService/
 |---------|--------|
 | `neven-config.json` | Sección `AIService` nueva con `enabled` y `url` |
 | `TaskPane/taskpane.html` | `AI_API` variable + `_resolveAiServiceUrl()` — todos los fetch `/api/ai/*` usan `AI_API` |
-| `ControlPython/startup/neven_http_server.py` | Endpoint `GET /api/ai/service-url` |
+| `startup/neven_http_server.py` | Endpoint `GET /api/ai/service-url` |
 | `Core/src/basic_functions.cc` | `RJ_IA_Contexto` lee `AIService` del config para el puerto del POST |
 
 ---

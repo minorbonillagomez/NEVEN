@@ -1,7 +1,7 @@
 # ═══════════════════════════════════════════════════════════════════════════════
 # NEVEN — Motores opcionales: disponibilidad de motores
-# Cubre _detect_engine_installations en las TRES copias versionadas del servidor
-# HTTP y la resolucion de motores de start_studio.resolve_languages.
+# Cubre _detect_engine_installations en la copia unica del servidor
+# HTTP (src/startup, B-08) y la resolucion de motores de start_studio.resolve_languages.
 # NEVEN no instala motores: aqui solo se comprueba que informa y enlaza.
 # ═══════════════════════════════════════════════════════════════════════════════
 import importlib.util
@@ -19,11 +19,9 @@ _SRC = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 # para no escribir en C:\NEVEN durante los tests.
 os.environ["NEVEN_LOG_DIR"] = tempfile.mkdtemp(prefix="neven_test_log_")
 
-#: Las tres copias versionadas del servidor (git ls-files '*neven_http_server.py')
+#: Copia unica versionada del servidor (git ls-files '*neven_http_server.py')
 SERVER_COPIES = {
-    "taskpane":      os.path.join(_SRC, "TaskPane", "neven_http_server.py"),
     "startup":       os.path.join(_SRC, "startup", "neven_http_server.py"),
-    "controlpython": os.path.join(_SRC, "ControlPython", "startup", "neven_http_server.py"),
 }
 
 _COPY_IDS = sorted(SERVER_COPIES)
@@ -209,33 +207,26 @@ def test_get_router_serves_the_engines_config_endpoint(server):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Las tres copias no vuelven a divergir (G-TP-05)
+# Contrato de motores de la copia unica del servidor
 # ─────────────────────────────────────────────────────────────────────────────
 
-def test_the_three_copies_expose_the_same_engine_contract(tmp_path):
-    modules = [_load_server(name) for name in _COPY_IDS]
-    reference = modules[0]
-    for module in modules[1:]:
-        assert module._ENGINE_DOWNLOAD_URLS == reference._ENGINE_DOWNLOAD_URLS
-        assert module._ENGINE_CONFIG_SECTIONS == reference._ENGINE_CONFIG_SECTIONS
-        assert module._ENGINE_HOME_MARKERS == reference._ENGINE_HOME_MARKERS
-        assert module._ENGINE_PATH_EXECUTABLES == reference._ENGINE_PATH_EXECUTABLES
-        assert module._CONFIG_JSON_PATH == reference._CONFIG_JSON_PATH
-
+def test_the_single_copy_exposes_the_engine_contract(tmp_path):
+    module = _load_server("startup")
+    assert set(module._ENGINE_DOWNLOAD_URLS) == set(OFFICIAL_URLS)
+    for lang, url in OFFICIAL_URLS.items():
+        assert module._ENGINE_DOWNLOAD_URLS[lang] == url
+    assert module._ENGINE_CONFIG_SECTIONS == {"r": "R", "julia": "Julia", "python": "Python"}
     config_path = _write_config(tmp_path, {
         "R": {"enabled": True, "home": str(_make_home(tmp_path, "r", "R-shared"))},
         "Julia": {"enabled": False, "home": ""},
     })
-    results = [module._detect_engine_installations(config_path) for module in modules]
-    for result in results[1:]:
-        assert set(result) == set(results[0])
-        for lang in results[0]:
-            assert set(result[lang]) == set(results[0][lang])
-            assert result[lang]["url"] == results[0][lang]["url"]
-            assert result[lang]["enabled"] == results[0][lang]["enabled"]
-            assert result[lang]["installed"] == results[0][lang]["installed"]
-
-
+    result = module._detect_engine_installations(config_path)
+    assert set(result) == set(OFFICIAL_URLS)
+    for lang, info in result.items():
+        assert set(info) == ENGINE_KEYS
+        assert info["url"] == OFFICIAL_URLS[lang]
+    assert result["r"]["enabled"] is True and result["r"]["installed"] is True
+    assert result["julia"]["enabled"] is False
 # ─────────────────────────────────────────────────────────────────────────────
 # start_studio.resolve_languages — arrancar solo lo que el usuario habilito
 # ─────────────────────────────────────────────────────────────────────────────

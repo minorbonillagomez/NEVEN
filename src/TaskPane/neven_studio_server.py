@@ -14,6 +14,9 @@ import os
 sys.path.insert(0, os.path.normpath(os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "..", "ControlPython", "startup"
 )))
+sys.path.insert(0, os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "startup"
+)))
 
 from http.server import HTTPServer
 from neven_http_server import NEVENHandler, _config, DEFAULT_CONFIG

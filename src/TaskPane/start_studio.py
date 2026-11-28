@@ -866,14 +866,15 @@ def start_server(
     """
     # Import here to avoid a hard dependency at module load time.
     # Search for neven_http_server.py in candidate directories, in order:
-    #   1. Production:  C:\NEVEN\startup\               (installed)
-    #   2. Repo source: <this_file>/../ControlPython/startup/  (dev)
-    #   3. Same dir as this file                        (fallback)
+    #   1. Production and repo: <this_file>/../startup/  (C:\NEVEN\startup when installed)
+    #   2. Same dir as this file                        (fallback)
+    # B-08: startup/ holds the only versioned copy of the server. In the repo,
+    # sibling modules (datalab_handler, ...) are in ../ControlPython/startup, which
+    # goes to the END of sys.path so it cannot shadow the server.
     _this_dir = os.path.dirname(os.path.abspath(__file__))
     _http_candidates = [
-        os.path.join(_this_dir, "..", "startup"),                   # C:\NEVEN\startup
-        os.path.join(_this_dir, "..", "ControlPython", "startup"),  # repo dev
-        _this_dir,                                                   # same dir
+        os.path.join(_this_dir, "..", "startup"),   # C:\NEVEN\startup or repo startup/
+        _this_dir,                                  # same dir
     ]
     for _candidate in _http_candidates:
         _candidate = os.path.normpath(_candidate)
@@ -885,7 +886,9 @@ def start_server(
         _error("Cannot find neven_http_server.py — checked: " +
                ", ".join(os.path.normpath(p) for p in _http_candidates))
         sys.exit(1)
-
+    _repo_siblings = os.path.normpath(os.path.join(_this_dir, "..", "ControlPython", "startup"))
+    if os.path.isdir(_repo_siblings) and _repo_siblings not in sys.path:
+        sys.path.append(_repo_siblings)
     import neven_http_server  # type: ignore[import]
 
     # pipe_clients is the shared factory dict — passed by reference so the

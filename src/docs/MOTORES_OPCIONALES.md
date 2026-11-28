@@ -149,9 +149,8 @@ en vez de culpar al motor y en vez de remitir a Settings > Motores, que tampoco 
 | 0, 1, 4, 5 (sin Julia) | `EngineMatrixTest.PlutoStartWithoutJuliaNamesJuliaAndItsUrl` | `test_resolve_languages_uses_the_enabled_engines`, `test_resolve_languages_prefers_auto_start_engines` | `Show-EngineSummary` nombra Julia con su enlace |
 | 7 | `EngineMatrixTest.NumericKeysOutOfRangeStillFail` (con los tres motores, una clave fuera de rango sigue fallando) | `test_resolve_languages_cli_wins_over_the_config`, `test_resolve_languages_standalone_wins_over_enabled`, `test_resolve_languages_drops_unknown_names` | `Engines enabled: R, Julia, Python` |
 
-Las tres copias versionadas del servidor HTTP (`src/TaskPane`, `src/startup`,
-`src/ControlPython/startup`) exponen el mismo contrato de motores y
-`test_the_three_copies_expose_the_same_engine_contract` lo verifica (`G-TP-05`).
+El servidor HTTP tiene una sola copia versionada (`src/startup`, B-08) y
+`test_the_single_copy_exposes_the_engine_contract` verifica su contrato de motores.
 
 El modo `-ConfigureOnly` ya no se comprueba solo a mano:
 `python -m pytest src/tests/test_configure_only.py -q` lo ejecuta sobre una copia de la

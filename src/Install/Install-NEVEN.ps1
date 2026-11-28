@@ -1010,6 +1010,39 @@ function New-QuartoJunction {
 #  Phase 4b: Task Pane Deployment (NEVEN v3.2)
 # ============================================================
 
+# B-08: neven_http_server.py has a single copy, startup\. Older installs also carry
+# taskpane\neven_http_server.py, which nothing loads any more. It is moved (not
+# deleted blindly) to <TargetDir>_backup_<yyyyMMdd-HHmm>[-N]\taskpane\ and removed
+# only after the copy is verified by SHA-256. Failures are logged and never abort.
+function Remove-LegacyTaskPaneServer {
+    [OutputType([void])]
+    param(
+        [Parameter(Mandatory)][string]$TargetDir
+    )
+    $legacy = Join-Path $TargetDir 'taskpane\neven_http_server.py'
+    if (-not (Test-Path -LiteralPath $legacy)) { return }
+    try {
+        $stamp  = Get-Date -Format 'yyyyMMdd-HHmm'
+        $base   = $TargetDir.TrimEnd('\') + '_backup_' + $stamp
+        $backup = $base
+        $n = 2
+        while (Test-Path -LiteralPath $backup) { $backup = "$base-$n"; $n++ }
+        $backupFile = Join-Path $backup 'taskpane\neven_http_server.py'
+        New-Item -Path (Split-Path $backupFile -Parent) -ItemType Directory -Force | Out-Null
+        [System.IO.File]::Copy($legacy, $backupFile, $false)
+        $srcHash = (Get-FileHash -LiteralPath $legacy -Algorithm SHA256).Hash
+        $dstHash = if (Test-Path -LiteralPath $backupFile) { (Get-FileHash -LiteralPath $backupFile -Algorithm SHA256).Hash } else { '' }
+        if ($srcHash -ne $dstHash) {
+            Write-Log "Legacy taskpane\neven_http_server.py kept: backup copy did not verify ($backupFile)" -Level WARN
+            return
+        }
+        Remove-Item -LiteralPath $legacy -Force
+        Write-Log "Retired legacy taskpane\neven_http_server.py (backup: $backupFile)"
+    } catch {
+        Write-Log "Could not retire legacy taskpane\neven_http_server.py: $($_.Exception.Message)" -Level WARN
+    }
+}
+
 function Install-TaskPane {
     [OutputType([void])]
     param(
@@ -1061,6 +1094,9 @@ function Install-TaskPane {
         Copy-Item -Path $httpServerSrc -Destination $httpServerDst -Force
         Write-Log "Copied startup\neven_http_server.py"
     }
+
+    # B-08: retire the legacy taskpane\neven_http_server.py (single copy lives in startup\)
+    Remove-LegacyTaskPaneServer -TargetDir $TargetDir
 
     # Copy manifest.xml
     $manifestSrc = Join-Path $taskpaneSource 'manifest.xml'

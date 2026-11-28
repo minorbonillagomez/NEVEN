@@ -21,8 +21,12 @@ from hypothesis import strategies as st
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _TASKPANE = os.path.dirname(_HERE)
 _CTRL_STARTUP = os.path.join(os.path.dirname(_TASKPANE), "ControlPython", "startup")
-sys.path.insert(0, _CTRL_STARTUP)
+# B-08: una sola copia del servidor (src/startup). Los modulos hermanos viven en
+# ControlPython/startup. Prioridad: startup > ControlPython/startup > TaskPane.
+_STARTUP = os.path.join(os.path.dirname(_TASKPANE), "startup")
 sys.path.insert(0, _TASKPANE)
+sys.path.insert(0, _CTRL_STARTUP)
+sys.path.insert(0, _STARTUP)
 
 import neven_http_server as srv  # noqa: E402
 from unittest.mock import patch

@@ -389,6 +389,16 @@ componentes:
         - "functions/*.json"            # sidecars pre-instalados
         - "README.md"
 
+    copia_unica_servidor_http:
+      descripcion: >
+        neven_http_server.py tiene una sola copia versionada (src/startup/, INV-SB-07 en P2).
+        Build-Setup.ps1 la empaqueta en Dist/startup desde startup/ despues de los Sync-Dir
+        de TaskPane. Install-TaskPane copia startup\neven_http_server.py y llama a
+        Remove-LegacyTaskPaneServer: si existe <InstallDir>\taskpane\neven_http_server.py
+        lo copia a <InstallDir>_backup_<yyyyMMdd-HHmm>[-N]\taskpane\, verifica SHA-256 y
+        solo entonces lo borra. Un fallo se registra como WARN y no aborta la instalacion.
+        No corre con -ConfigureOnly.
+      como_verificar: 'python -m pytest src/tests/test_b08_single_http_server.py -q'
     permisos_instalacion:
       descripcion: >
         El directorio por defecto es C:\NEVEN y hereda de la raiz del disco el ACE

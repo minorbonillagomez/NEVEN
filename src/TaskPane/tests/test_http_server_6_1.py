@@ -26,16 +26,18 @@ from http.server import HTTPServer
 from unittest.mock import MagicMock, patch
 
 # ── Path setup ────────────────────────────────────────────────────────────────
-# The HTTP server lives in ControlPython/startup; the TaskPane tests directory
-# is two levels up from that file.
+# B-08: the single HTTP server copy lives in startup/; sibling modules are in
+# ControlPython/startup. Priority: startup > ControlPython/startup > TaskPane.
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _TASKPANE = os.path.dirname(_HERE)              # …/TaskPane
 _CTRL_STARTUP = os.path.join(
     os.path.dirname(_TASKPANE),                 # …/NEVEN
     "ControlPython", "startup",
 )
-sys.path.insert(0, _CTRL_STARTUP)
+_STARTUP = os.path.join(os.path.dirname(_TASKPANE), "startup")
 sys.path.insert(0, _TASKPANE)
+sys.path.insert(0, _CTRL_STARTUP)
+sys.path.insert(0, _STARTUP)
 
 import neven_http_server as srv  # noqa: E402
 

@@ -15,6 +15,7 @@ _SRC = os.path.dirname(os.path.abspath(__file__))
 for _p in (
     os.path.join(_SRC, "ControlPython", "startup"),
     os.path.join(_SRC, "libreria", "PYTHON"),
+    os.path.join(_SRC, "startup"),  # B-08: copia unica de neven_http_server.py
 ):
     if _p not in sys.path:
         sys.path.insert(0, _p)

@@ -1642,7 +1642,7 @@ Rutas de producción:
 | `TaskPane/taskpane.html` | `C:\NEVEN\taskpane\taskpane.html` |
 | `TaskPane/datalab.js` | `C:\NEVEN\taskpane\datalab.js` |
 | `ControlPython/startup/datalab_handler.py` | `C:\NEVEN\startup\datalab_handler.py` |
-| `ControlPython/startup/neven_http_server.py` | `C:\NEVEN\startup\neven_http_server.py` |
+| `startup/neven_http_server.py` | `C:\NEVEN\startup\neven_http_server.py` |
 | `CreadorPresentaciones/script.js` | `C:\NEVEN\taskpane\presentaciones\script.js` |
 | `CreadorPresentaciones/index.html` | `C:\NEVEN\taskpane\presentaciones\index.html` |
 | `libreria/R/MR_*.R` | `C:\NEVEN\functions\MR_*.Studio.R` |

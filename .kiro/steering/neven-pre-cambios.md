@@ -112,7 +112,7 @@ comando: '.\Install-NEVEN.ps1'
 
 ```
 □ El servidor en producción es C:\NEVEN\startup\neven_http_server.py
-□ NO es C:\NEVEN\TaskPane\neven_http_server.py (copia vieja)
+□ NO existe copia en C:\NEVEN\TaskPane\ (retirada en B-08); en el repo solo existe src\startup\neven_http_server.py
 □ Puerto actual: 5555 (no 5050)
 □ Limpiar __pycache__ después de cambios
 ```
@@ -141,7 +141,7 @@ $c = [System.IO.File]::ReadAllText($src, $utf8NoBom)
 |------------|-------------|
 | `C:\NEVEN\functions\R4XCL-*.R` | `NEVEN\libreria\R\R4XCL-*.R` |
 | `C:\NEVEN\functions\*.json` | `NEVEN\Install\functions\*.json` |
-| `C:\NEVEN\startup\neven_http_server.py` | `NEVEN\TaskPane\neven_http_server.py` |
+| `C:\NEVEN\startup\neven_http_server.py` | `src\startup\neven_http_server.py` |
 | `C:\NEVEN\TaskPane\*.js` | `NEVEN\TaskPane\*.js` |
 
 ---

@@ -11,8 +11,6 @@ import tempfile
 _SRC = pathlib.Path(__file__).resolve().parent.parent
 _COPIES = (
     _SRC / "startup" / "neven_http_server.py",
-    _SRC / "TaskPane" / "neven_http_server.py",
-    _SRC / "ControlPython" / "startup" / "neven_http_server.py",
 )
 _PROD = os.path.normcase(os.path.normpath(r"C:\NEVEN"))
 

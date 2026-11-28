@@ -83,9 +83,11 @@ function Sync-Dir {
 if (-not $SkipSync) {
     Write-Host "`nSincronizando archivos del repo a Dist/..." -ForegroundColor Cyan
 
-    # -- startup (servidor HTTP, RAG engine, ontology service) --
+    # -- startup (utilidades de TaskPane; el servidor HTTP se toma de startup\, B-08) --
     Sync-Dir (Join-Path $repoRoot 'TaskPane')  (Join-Path $distDir 'startup') '*.py'
     Sync-Dir (Join-Path $repoRoot 'TaskPane')  (Join-Path $distDir 'startup') '*.txt'
+    # Copia unica del servidor HTTP: se escribe despues de los Sync-Dir para que gane siempre.
+    Sync-File (Join-Path $repoRoot 'startup\neven_http_server.py') (Join-Path $distDir 'startup\neven_http_server.py')
 
     # -- taskpane (HTML, JS, CSS) --
     Sync-File (Join-Path $repoRoot 'TaskPane\taskpane.html')        (Join-Path $distDir 'taskpane\taskpane.html')

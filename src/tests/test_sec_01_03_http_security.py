@@ -1,6 +1,6 @@
 # NEVEN - SEC-01 / SEC-03: autenticacion por secreto de sesion, CORS sin comodin
 # y /api/save_script restringido. Arranca el servidor REAL en un puerto libre y
-# se ejecuta contra las TRES copias versionadas del servidor.
+# se ejecuta contra la copia unica del servidor (src/startup, B-08).
 import http.client
 import importlib.util
 import json
@@ -15,9 +15,7 @@ _SRC = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 os.environ["NEVEN_LOG_DIR"] = tempfile.mkdtemp(prefix="neven_test_log_")
 
 SERVER_COPIES = {
-    "taskpane":      os.path.join(_SRC, "TaskPane", "neven_http_server.py"),
     "startup":       os.path.join(_SRC, "startup", "neven_http_server.py"),
-    "controlpython": os.path.join(_SRC, "ControlPython", "startup", "neven_http_server.py"),
 }
 
 

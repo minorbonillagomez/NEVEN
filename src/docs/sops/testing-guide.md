@@ -70,7 +70,7 @@ Test Code
 | `com_object_map` | `com_object_map.cc` (21KB) | COM automation layer |
 | `AutoLoader` | `AutoLoader.cc` | Script sourcing — untested filesystem interaction |
 | `datalab_handler.py` | `ControlPython/startup/datalab_handler.py` | Data Lab catalog scan and run — **priority for task 15** |
-| `neven_http_server.py` | `ControlPython/startup/neven_http_server.py` | HTTP routing for Studio — integration tests needed |
+| `neven_http_server.py` | `startup/neven_http_server.py` | HTTP routing for Studio — integration tests needed |
 | `TM_TextAnalysis.Studio.py` | `Install/functions/TM_TextAnalysis.Studio.py` | Text Mining with LLM integration |
 | Studio wrapper functions | `libreria/R/*.Studio.R` (18 files) | R Studio wrappers (AD, RG, DS, TM, UC families) — **priority for task 15** |
 | `WindowManager` | `WindowManager.cc` | Console window lifecycle |

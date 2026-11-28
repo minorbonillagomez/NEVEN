@@ -205,8 +205,18 @@ def _is_broken_pipe(exc: Exception, msg: str) -> bool:
     """
     if isinstance(exc, OSError):
         return True
+    # pywintypes.error is not an OSError: its args[0] is the Win32 code
+    # (232 ERROR_NO_DATA, 109 ERROR_BROKEN_PIPE, 233 ERROR_PIPE_NOT_CONNECTED).
+    code = getattr(exc, "winerror", None)
+    args = getattr(exc, "args", ())
+    if code is None and args and isinstance(args[0], int):
+        code = args[0]
+    if code in (232, 109, 233):
+        return True
     lowered = msg.lower()
-    return "pipe closed" in lowered or "broken pipe" in lowered
+    if "pipe closed" in lowered or "broken pipe" in lowered:
+        return True
+    return any(f"win32 error {n}" in lowered for n in (232, 109, 233))
 
 # ─── Win32 pipe-probe imports (Windows only) ──────────────────────────────────
 try:
@@ -909,8 +919,13 @@ class NEVENHandler(BaseHTTPRequestHandler):
         """Suppress default stderr logging."""
         pass
 
-    def _get_pipe_client(self, lang: str):
+    def _get_pipe_client(self, lang: str, reconnect: bool = False):
         """Return a PipeClient for *lang* by calling the injected factory.
+        With ``reconnect=True`` the cached client is discarded and the pipe is
+        discovered again (``neven_<lang>`` first, then ``RJ2XCL2-PIPE-<L>-<pid>``),
+        so an engine killed by the XLL zombie cleanup is replaced by a live one.
+        The new client is stored in the factory. Raises ``KeyError`` when no
+        pipe can be found or connected.
 
         If no factory is registered, attempts to discover the pipe dynamically
         by searching for pipes matching the pattern ``RJ2XCL2-PIPE-{LANG}-{PID}``.
@@ -927,6 +942,26 @@ class NEVENHandler(BaseHTTPRequestHandler):
                       discovered. Callers should map this to an HTTP 503 response.
         """
         factory = _config.get("pipe_client_factory", {})
+        if reconnect:
+            if lang in factory:
+                try:
+                    factory[lang]().close()
+                except Exception:
+                    pass
+            with _discovered_pipes_lock:
+                _discovered_pipes.pop(lang, None)
+            pipe_path = _discover_pipe(lang)
+            if pipe_path is None or not _PIPE_CLIENT_AVAILABLE:
+                raise KeyError(f"No pipe discovered to reconnect for language: {lang!r}")
+            try:
+                from pipe_client import PipeClient  # type: ignore[import]
+                fresh = PipeClient(pipe_path)
+                fresh.connect()
+            except Exception as exc:
+                raise KeyError(f"Failed to reconnect to pipe for {lang!r}: {exc}") from exc
+            if lang in factory:
+                factory[lang] = lambda _c=fresh: _c
+            return fresh
         if lang in factory:
             return factory[lang]()
         
@@ -4783,13 +4818,17 @@ else:
         try:
             try:
                 var = client.send_code(lines, wait=True)
-            except (OSError, _PipeClientError) as exc:
+            except Exception as exc:
                 # Req 8.4: detect broken pipe — attempt one reconnect
                 msg = str(exc)
                 if _is_broken_pipe(exc, msg):
                     try:
-                        client.close()
-                        client.connect()
+                        try:
+                            # B-08: rediscover the pipe; the cached one may belong to a dead engine
+                            client = self._get_pipe_client(lang, reconnect=True)
+                        except KeyError:
+                            client.close()
+                            client.connect()
                         var = client.send_code(lines, wait=True)
                     except Exception:
                         self._send_json(

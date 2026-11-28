@@ -17,6 +17,28 @@ REQUIRED_SIDECAR_FIELDS = {
 }
 
 
+def _is_broken_pipe_error(exc: Exception) -> bool:
+    """True when *exc* means the engine pipe is gone (B-08).
+
+    Mirrors neven_http_server._is_broken_pipe: OSError, Win32 codes 232
+    (ERROR_NO_DATA), 109 (ERROR_BROKEN_PIPE) and 233 (ERROR_PIPE_NOT_CONNECTED),
+    or the usual message texts. A timeout is not a broken pipe.
+    """
+    if isinstance(exc, OSError):
+        return True
+    code = getattr(exc, "winerror", None)
+    args = getattr(exc, "args", ())
+    if code is None and args and isinstance(args[0], int):
+        code = args[0]
+    if code in (232, 109, 233):
+        return True
+    lowered = str(exc).lower()
+    if "timed out" in lowered:
+        return False
+    return ("pipe closed" in lowered or "broken pipe" in lowered
+            or any(f"win32 error {n}" in lowered for n in (232, 109, 233)))
+
+
 class DataLabHandler:
     """Maneja los endpoints GET /api/datalab/catalog y POST /api/datalab/run."""
 
@@ -296,7 +318,15 @@ class DataLabHandler:
                     "code": "ENGINE_UNAVAILABLE"}
 
         try:
-            var = client.send_code(r_lines, wait=True)
+            try:
+                var = client.send_code(r_lines, wait=True)
+            except Exception as exc:
+                if not _is_broken_pipe_error(exc):
+                    raise
+                # B-08: the cached client points at a dead engine (e.g. XLL zombie
+                # cleanup). Rediscover the pipe and retry exactly once.
+                client = get_pipe_client("r", reconnect=True)
+                var = client.send_code(r_lines, wait=True)
         except Exception as exc:
             msg = str(exc)
             if "timed out" in msg.lower():
@@ -674,7 +704,13 @@ class DataLabHandler:
                     "code": "ENGINE_UNAVAILABLE"}
 
         try:
-            var = client.send_code(jl_lines, wait=True)
+            try:
+                var = client.send_code(jl_lines, wait=True)
+            except Exception as exc:
+                if not _is_broken_pipe_error(exc):
+                    raise
+                client = get_pipe_client("julia", reconnect=True)
+                var = client.send_code(jl_lines, wait=True)
         except Exception as exc:
             msg = str(exc)
             if "timed out" in msg.lower():
