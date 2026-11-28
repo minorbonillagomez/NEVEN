@@ -229,10 +229,12 @@ def _is_broken_pipe(exc: Exception, msg: str) -> bool:
 try:
     import win32file  # type: ignore
     import win32con   # type: ignore
+    import win32pipe  # type: ignore
     import pywintypes  # type: ignore
     _WIN32_AVAILABLE = True
 except ImportError:
     win32file = None   # type: ignore
+    win32pipe = None   # type: ignore
     win32con = None    # type: ignore
     pywintypes = None  # type: ignore
     _WIN32_AVAILABLE = False
@@ -243,37 +245,25 @@ except ImportError:
 def _probe_pipe(pipe_name: str) -> bool:
     """Return True if the named pipe exists, False otherwise.
 
+    Uses ``WaitNamedPipe`` and never opens the pipe: closing a client on the
+    primary instance of a ControlR makes that engine exit (controlr.cc), so a
+    connect-and-close probe could kill a freshly relaunched engine.
     On non-Windows (or when pywin32 is unavailable) always returns False.
 
     Args:
         pipe_name: Full pipe path, e.g. ``\\\\.\\pipe\\neven_r``.
 
     Returns:
-        True if the pipe exists in the filesystem; False otherwise.
+        True if the pipe exists (free or busy); False otherwise.
     """
     if not _WIN32_AVAILABLE:
         return False
     try:
-        # Try to open with FILE_FLAG_OVERLAPPED and no exclusive access
-        # This allows probing even if another client is connected
-        handle = win32file.CreateFile(
-            pipe_name,
-            win32con.GENERIC_READ | win32con.GENERIC_WRITE,
-            0,           # no sharing
-            None,        # default security
-            win32con.OPEN_EXISTING,
-            win32con.FILE_FLAG_OVERLAPPED,  # non-blocking
-            None,        # no template
-        )
-        win32file.CloseHandle(handle)
+        win32pipe.WaitNamedPipe(pipe_name, 1)
         return True
     except pywintypes.error as e:
-        # Error 231 = All pipe instances are busy (pipe exists but all instances in use)
-        # This means the pipe EXISTS, just busy — return True
-        if e.winerror == 231:
-            return True
-        # Other errors (file not found, access denied, etc.) — pipe doesn't exist or inaccessible
-        return False
+        # 121 = ERROR_SEM_TIMEOUT: the pipe exists but every instance is busy
+        return e.winerror == 121
     except Exception:
         return False
 
@@ -284,6 +274,41 @@ def _probe_pipe(pipe_name: str) -> bool:
 _discovered_pipes: dict = {}
 _discovered_pipes_lock = threading.Lock()
 _invalidated_pipe_langs: set = set()  # langs whose factory entry was dropped after a failed reconnect
+
+
+class EngineStartingError(KeyError):
+    """The Studio supervisor is (re)launching the engine of *lang*."""
+    engine_starting = True
+
+    def __init__(self, lang: str):
+        super().__init__(f"{lang} engine is restarting")
+        self.lang = lang
+
+
+def _engine_gate(lang: str, pipe_path: str | None) -> str | None:
+    """Ask the Studio supervisor for an own engine when only the XLL's (or none) is found.
+
+    Returns the pipe path to use (rediscovered when the supervisor reports the
+    engine ready). Raises ``EngineStartingError`` while it is being relaunched.
+    Without a supervisor in ``_config`` the path is returned unchanged.
+    """
+    relauncher = _config.get("engine_relauncher")
+    if relauncher is None:
+        return pipe_path
+    if pipe_path is not None and pipe_path.lower().endswith("\\neven_" + lang.lower()):
+        return pipe_path
+    try:
+        state = relauncher(lang)
+    except Exception as exc:
+        _log.warning(f"engine_relauncher failed for {lang}: {exc}")
+        return pipe_path
+    if state == "starting":
+        raise EngineStartingError(lang)
+    if state == "ready":
+        with _discovered_pipes_lock:
+            _discovered_pipes.pop(lang, None)
+        return _discover_pipe(lang)
+    return pipe_path
 
 
 def _discover_pipe(lang: str) -> str | None:
@@ -959,6 +984,12 @@ class NEVENHandler(BaseHTTPRequestHandler):
             with _discovered_pipes_lock:
                 _discovered_pipes.pop(lang, None)
             pipe_path = _discover_pipe(lang)
+            try:
+                pipe_path = _engine_gate(lang, pipe_path)
+            except EngineStartingError:
+                factory.pop(lang, None)
+                _invalidated_pipe_langs.add(lang)
+                raise
             # A failed reconnect drops the closed cached client so the next
             # request rediscovers the pipe whatever error code it hits.
             if pipe_path is None or not _PIPE_CLIENT_AVAILABLE:
@@ -980,7 +1011,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
             return factory[lang]()
         
         # No factory registered — try dynamic discovery
-        pipe_path = _discover_pipe(lang)
+        pipe_path = _engine_gate(lang, _discover_pipe(lang))
         if pipe_path is None:
             raise KeyError(f"No pipe_client_factory registered and no pipe discovered for language: {lang!r}")
         
@@ -4824,11 +4855,11 @@ else:
         # Req 3.10 — engine not running → 503
         try:
             client = self._get_pipe_client(lang)
-        except KeyError:
-            self._send_json(
-                {"status": "error", "message": f"{lang} engine not available"},
-                503,
-            )
+        except KeyError as exc:
+            msg503 = (f"{lang} engine restarting"
+                      if getattr(exc, "engine_starting", False)
+                      else f"{lang} engine not available")
+            self._send_json({"status": "error", "message": msg503}, 503)
             return
 
         # Req 3.4 — send code to PipeClient; Req 8.4 — one reconnect on broken pipe
@@ -4844,6 +4875,12 @@ else:
                         try:
                             # B-08: rediscover the pipe; the cached one may belong to a dead engine
                             client = self._get_pipe_client(lang, reconnect=True)
+                        except EngineStartingError:
+                            self._send_json(
+                                {"status": "error", "message": f"{lang} engine restarting"},
+                                503,
+                            )
+                            return
                         except KeyError:
                             client.close()
                             client.connect()

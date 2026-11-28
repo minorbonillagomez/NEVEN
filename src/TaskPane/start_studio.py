@@ -832,9 +832,136 @@ def write_pid_file(
 # Task 4.3 — HTTP server wiring  (Requirement 1.6, 9.5)
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# Engine supervisor — relaunch of Studio's own engines on demand
+# ---------------------------------------------------------------------------
+
+def _pipe_exists(pipe_name: str) -> bool:
+    r"""Return True if ``pipe_name`` is listed in ``\\.\pipe`` (never opens it)."""
+    if not _IS_WINDOWS:
+        return False
+    try:
+        return pipe_name.rsplit("\\", 1)[-1] in os.listdir(r"\\.\pipe")
+    except OSError:
+        return False
+
+
+class EngineSupervisor:
+    """Relaunch a Studio engine (``neven_<lang>``) that died, on demand.
+
+    The XLL kills ControlR/Julia/Python at Excel start (Zombie cleanup). The
+    HTTP server calls :meth:`ensure` when it cannot find an own engine. The call
+    never blocks: it starts the engine and a connector thread, and reports
+    ``"starting"`` until the engine is registered in ``pipe_factory``.
+
+    ``ensure`` returns ``"ready"``, ``"starting"`` or ``"unavailable"``
+    (no executable, launch failure, or backoff after repeated early exits).
+    """
+
+    CONNECT_TIMEOUT = {"julia": 300.0}
+    DEFAULT_CONNECT_TIMEOUT = 60.0
+    POLL_INTERVAL = 0.5
+    MAX_FAILS = 3
+    FAIL_WINDOW = 60.0
+    BACKOFF = 60.0
+
+    def __init__(self, config, executables, processes, pipe_factory,
+                 pipe_exists=None, clock=time.monotonic, sleep=time.sleep):
+        self._config = config
+        self._executables = executables
+        self._processes = processes
+        self._factory = pipe_factory
+        self._pipe_exists = pipe_exists or _pipe_exists
+        self._clock = clock
+        self._sleep = sleep
+        self._lock = threading.Lock()
+        self._state: dict = {}
+
+    def _st(self, lang):
+        return self._state.setdefault(
+            lang, {"thread": None, "fails": [], "blocked_until": 0.0})
+
+    def _fail(self, lang):
+        with self._lock:
+            st = self._st(lang)
+            now = self._clock()
+            st["fails"] = [t for t in st["fails"] if now - t < self.FAIL_WINDOW] + [now]
+            if len(st["fails"]) >= self.MAX_FAILS:
+                st["blocked_until"] = now + self.BACKOFF
+                st["fails"] = []
+                _error(f"{lang} engine exited {self.MAX_FAILS} times in "
+                       f"{int(self.FAIL_WINDOW)}s - relaunch paused {int(self.BACKOFF)}s")
+
+    def ensure(self, lang: str) -> str:
+        if not _IS_WINDOWS:
+            return "unavailable"
+        with self._lock:
+            exe = self._executables.get(lang)
+            if exe is None:
+                return "unavailable"
+            st = self._st(lang)
+            thread = st["thread"]
+            if thread is not None and thread.is_alive():
+                return "starting"
+            if self._pipe_exists(_pipe_name_for(lang)):
+                return "ready"
+            if self._clock() < st["blocked_until"]:
+                return "unavailable"
+            try:
+                proc = launch_control(exe, lang, self._config)
+            except OSError as exc:
+                _warn(f"Failed to relaunch {lang} engine: {exc}")
+                now = self._clock()
+                st["fails"] = [t for t in st["fails"] if now - t < self.FAIL_WINDOW] + [now]
+                if len(st["fails"]) >= self.MAX_FAILS:
+                    st["blocked_until"] = now + self.BACKOFF
+                    st["fails"] = []
+                return "unavailable"
+            self._processes[lang] = proc
+            _info(f"Relaunched {lang} engine (PID {getattr(proc, 'pid', '?')})")
+            t = threading.Thread(target=self._connect, args=(lang, proc),
+                                 daemon=True, name=f"neven-relaunch-{lang}")
+            st["thread"] = t
+            t.start()
+            return "starting"
+
+    def _connect(self, lang, proc):
+        try:
+            import pipe_client as _pc_mod  # type: ignore[import]
+        except ImportError:
+            _pc_dir = os.path.dirname(os.path.abspath(__file__))
+            if _pc_dir not in sys.path:
+                sys.path.insert(0, _pc_dir)
+            try:
+                import pipe_client as _pc_mod  # type: ignore[import]
+            except ImportError:
+                _warn("pipe_client.py not found - cannot reconnect engine")
+                return
+        timeout = self.CONNECT_TIMEOUT.get(lang, self.DEFAULT_CONNECT_TIMEOUT)
+        deadline = self._clock() + timeout
+        pipe_name = _pipe_name_for(lang)
+        while self._clock() < deadline:
+            if proc.poll() is not None:
+                _error(f"{lang} engine exited with code {proc.poll()} before connecting")
+                self._fail(lang)
+                return
+            try:
+                client = _pc_mod.PipeClient(pipe_name, timeout_ms=120_000)
+                client.connect()
+            except Exception:
+                self._sleep(self.POLL_INTERVAL)
+                continue
+            self._factory[lang] = (lambda c: lambda: c)(client)
+            _info(f"Engine ready: {lang} - /api/{lang} now active")
+            return
+        _warn(f"{lang}: pipe never appeared after {timeout}s")
+        self._fail(lang)
+
+
 def start_server(
     config: dict,
     pipe_clients: Dict[str, object],
+    engine_relauncher=None,
 ) -> Tuple[threading.Thread, int]:
     """Start the HTTP server with injected PipeClient factories.
 
@@ -926,6 +1053,8 @@ def start_server(
         "maxPayloadMB":    standalone.get("maxPayloadMB", taskpane.get("maxPayloadMB", 50)),
         "pipe_client_factory": pipe_clients,  # same object — live updates visible
     }
+    if engine_relauncher is not None:
+        server_config["engine_relauncher"] = engine_relauncher
 
     result = neven_http_server.start_server(server_config)
     if result is None:
@@ -1126,7 +1255,8 @@ def main(argv: Optional[list[str]] = None) -> None:
     write_pid_file(config, processes, os.getpid())
 
     # --- HTTP server start with shared factory (Req 1.6) ---
-    _thread, port = start_server(config, pipe_factory)
+    supervisor = EngineSupervisor(config, executables, processes, pipe_factory)
+    _thread, port = start_server(config, pipe_factory, engine_relauncher=supervisor.ensure)
 
 
     # --- Background: connect PipeClients and hot-register into factory ---

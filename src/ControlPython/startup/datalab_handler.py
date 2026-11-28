@@ -18,6 +18,13 @@ REQUIRED_SIDECAR_FIELDS = {
 }
 
 
+def _engine_starting_response(engine: str) -> dict:
+    """Respuesta cuando Studio esta relanzando el motor propio."""
+    return {"status": "error",
+            "message": f"Reiniciando el motor {engine}; reintente en unos segundos.",
+            "code": "ENGINE_STARTING"}
+
+
 def _is_broken_pipe_error(exc: Exception) -> bool:
     """True when *exc* means the engine pipe is gone (B-08).
 
@@ -310,7 +317,9 @@ class DataLabHandler:
                 client.connect()
             else:
                 client = get_pipe_client("r")
-        except KeyError:
+        except KeyError as exc:
+            if getattr(exc, "engine_starting", False):
+                return _engine_starting_response("R")
             return {"status": "error",
                     "message": "El motor R no está disponible. Verifique que ControlR.exe esté activo.",
                     "code": "ENGINE_UNAVAILABLE"}
@@ -327,7 +336,12 @@ class DataLabHandler:
                     raise
                 # B-08: the cached client points at a dead engine (e.g. XLL zombie
                 # cleanup). Rediscover the pipe and retry exactly once.
-                client = get_pipe_client("r", reconnect=True)
+                try:
+                    client = get_pipe_client("r", reconnect=True)
+                except KeyError as kexc:
+                    if getattr(kexc, "engine_starting", False):
+                        return _engine_starting_response("R")
+                    raise
                 var = client.send_code(r_lines, wait=True)
         except Exception as exc:
             msg = str(exc)
@@ -696,7 +710,9 @@ class DataLabHandler:
         # Enviar al pipe de Julia
         try:
             client = get_pipe_client("julia")
-        except KeyError:
+        except KeyError as exc:
+            if getattr(exc, "engine_starting", False):
+                return _engine_starting_response("Julia")
             return {"status": "error",
                     "message": "El motor Julia no está disponible. Verifique que ControlJulia.exe esté activo.",
                     "code": "ENGINE_UNAVAILABLE"}
@@ -711,7 +727,12 @@ class DataLabHandler:
             except Exception as exc:
                 if not _is_broken_pipe_error(exc):
                     raise
-                client = get_pipe_client("julia", reconnect=True)
+                try:
+                    client = get_pipe_client("julia", reconnect=True)
+                except KeyError as kexc:
+                    if getattr(kexc, "engine_starting", False):
+                        return _engine_starting_response("Julia")
+                    raise
                 var = client.send_code(jl_lines, wait=True)
         except Exception as exc:
             msg = str(exc)

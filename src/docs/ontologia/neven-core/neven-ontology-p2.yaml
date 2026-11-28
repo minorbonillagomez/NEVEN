@@ -223,6 +223,7 @@ componentes:
         4: "Construye pipe_client_factory: {lang: Callable[[], PipeClient]}"
         5: "neven_http_server.start_server(config) — bind 127.0.0.1:5555"
         6: "Serve en daemon thread"
+        7: "Motor propio caido (p. ej. Zombie cleanup del XLL): el servidor llama engine_relauncher (EngineSupervisor.ensure) bajo demanda y el hilo conector vuelve a registrar pipe_client_factory (INV-SB-09)"
 
     endpoints:
       GET:
@@ -230,7 +231,7 @@ componentes:
         "/taskpane.html":         "UI principal desde staticDir"
         "/assets/*":              "Archivos estaticos CSS/JS/iconos"
         "/api/datalab/catalog":   "Escanea functions/*.json, retorna catalogo lang->family->cards"
-        "/api/engines":           "Sondea Named Pipes via win32file.CreateFile (forma booleana {r, python, julia}: la consume taskpane.html y el Ribbon)"
+        "/api/engines":           "Sondea Named Pipes via win32pipe.WaitNamedPipe, sin abrirlos (forma booleana {r, python, julia}: la consume taskpane.html y el Ribbon)"
         "/api/engines/config":    "Estado declarado de cada motor: {enabled, installed, home, running, url} leido de neven-config.json"
         "/api/functions":         "Lista funciones registradas por lenguaje"
         "/api/bridge/pull":       "Lee bridge/{key}.json (datos de Excel via NEVEN.IA.Contexto)"
@@ -342,6 +343,18 @@ componentes:
           reintentan UNA vez. Causa: el Zombie cleanup del XLL (taskkill /IM ControlR.exe, P1)
           mata el motor propio del Studio al abrir Excel; ese taskkill no se toca.
         como_verificar: 'python -m pytest src/tests/test_b08_datalab_pipe_reconnect.py -q'
+      - id: INV-SB-09
+        descripcion: >
+          Studio es dueno de sus motores neven_<lang>. Si _get_pipe_client no encuentra el pipe
+          propio (solo el del XLL o ninguno), pide el relanzamiento a EngineSupervisor.ensure(lang)
+          de start_studio.py, inyectado como _config["engine_relauncher"]. ensure no bloquea:
+          lanza un solo proceso por idioma, conecta en un hilo y registra pipe_client_factory;
+          tras 3 salidas tempranas en 60 s pausa el relanzamiento 60 s. Mientras arranca,
+          DataLab responde code ENGINE_STARTING ("Reiniciando el motor ...") y /api/{lang} 503
+          "<lang> engine restarting". El pipe del XLL queda como ultimo recurso. _probe_pipe usa
+          WaitNamedPipe y nunca abre el pipe: cerrar el cliente de la instancia primaria de un
+          ControlR termina el proceso (controlr.cc). El taskkill del XLL (P1) no se toca.
+        como_verificar: 'python -m pytest src/tests/test_studio_engine_relaunch.py -q'
 
     deploy:
       metodo: >
