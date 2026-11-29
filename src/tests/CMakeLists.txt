@@ -33,6 +33,7 @@ add_executable(rj2xcl_tests
     python_reactivation_exploration_pbt.cc
     python_reactivation_preservation_pbt.cc
     studio_endpoint_tests.cc
+    julia_resolve_tests.cc
 )
 
 target_link_libraries(rj2xcl_tests 
@@ -59,6 +60,7 @@ add_custom_command(TARGET rj2xcl_tests POST_BUILD
 
 target_include_directories(rj2xcl_tests PRIVATE 
     ${CMAKE_SOURCE_DIR}/Common
+    ${CMAKE_SOURCE_DIR}/ControlJulia/include
     ${CMAKE_SOURCE_DIR}/Common/IPC
     ${CMAKE_SOURCE_DIR}/Common/Security
     ${CMAKE_SOURCE_DIR}/PB
