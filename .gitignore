@@ -37,3 +37,6 @@ android/ontologia/checkpoints/
 android/ontologia/page_index/
 android/ontologia/ontologia/checkpoints/
 android/ontologia/ontologia/page_index/
+# Fuentes de libros y cursos (material de terceros). Los scripts y grafos ya rastreados siguen versionados; nuevos archivos propios aqui requieren git add -f
+ontologia-fuentes/LIBROS*/
+ontologia-fuentes/ALGEBRA/
