@@ -3,7 +3,7 @@
   "family": "MT",
   "family_label": "Matematicas",
   "name": "Factorizacion de Cholesky (Python)",
-  "description": "Factorizacion de Cholesky A = L*L' de una matriz simetrica definida positiva. Primer argumento: matriz sin encabezado; tipo_output es el ultimo argumento.",
+  "description": "Factorizacion de Cholesky A = L*L' de una matriz simetrica definida positiva. Primer argumento: matriz sin encabezado; tipo_output es el ultimo argumento. Llamada: =NevenX.P(\"PM_Cholesky\",A2:C4,1).",
   "wikipedia_url": "https://es.wikipedia.org/wiki/Factorizaci%C3%B3n_de_Cholesky",
   "languages": ["python"],
   "function_name": "PM_Cholesky",

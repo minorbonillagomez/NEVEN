@@ -81,6 +81,11 @@ componentes:
         =NevenX.R("MR_Lineal",,, 0), el 0 llega en a0 (no en a2).
         DETECCION: if (!is.null(a0) && !is.data.frame(a0) && is.numeric(a0) && length(a0)==1)
         ACCION: TipoOutput <- as.integer(a0); a0 <- NULL; a1 <- NULL
+      excepcion_compresion_a1: >
+        ControlR descarta los argumentos omitidos (RCallSEXP ignora kMissing), por lo que
+        =NevenX.R("Cholesky",A1:C4,,1) llega como a0=rango, a1=1. Para sidecars que declaran
+        el rango en a0 y no declaran a1, un escalar numerico en a1 con a2 vacio es el TipoOutput.
+        Una funcion de un solo rango debe declarar su matriz en a0, no en a1.
 
     third_role_map:
       descripcion: >

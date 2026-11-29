@@ -385,6 +385,19 @@
     }
   }
 
+  # EXCEPCION 2 (compresion de comas vacias, funciones de un solo rango): ControlR
+  # descarta los argumentos omitidos, asi que =NevenX.R("proc",A1:C4,,1) llega como
+  # a0=rango, a1=1 (a2 vacio). Si el sidecar declara el rango en a0 y no declara a1,
+  # el escalar de a1 es el TipoOutput y no una segunda matriz.
+  if (!is.null(sidecar)) {
+    np2 <- sidecar[["nevenx_positions"]]
+    if (!is.null(np2) && !is.null(np2[["a0"]]) && is.null(np2[["a1"]]) &&
+        .nevenx_is_empty(a2) && !is.null(a1) && !is.data.frame(a1) &&
+        is.numeric(a1) && length(a1) == 1 && !is.na(a1)) {
+      TipoOutput <- as.integer(a1)
+      a1 <- NULL
+    }
+  }
   # Paso 3: fallback eliminado -- THIRD_ROLE deprecated en v6.
   # Si un proceso llega aqui sin sidecar, libre_map usa los defaults genericos.
 

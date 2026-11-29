@@ -139,8 +139,47 @@ test_that("Dispatcher: aliases y TipoOutput via .nevenx_dispatch", {
   expect_equal(r$R4XCL_AUC, 0.75, tolerance = 1e-12)
   r <- .nevenx_dispatch("CurvaROC", .rango("y", y0), .rango("p", s0), 1L)
   expect_true("R4XCL_TPR" %in% names(r))
-  L <- as.matrix(.nevenx_dispatch("cholesky", NULL, .mat_df(A0), 1L)); dimnames(L) <- NULL
+  # Cholesky: matriz en a0 (convencion de AD_ACP.C), TipoOutput en a2
+  L <- as.matrix(.nevenx_dispatch("Cholesky", a0 = .mat_df(A0), a2 = 1))
+  dimnames(L) <- NULL
   expect_equal(L, L0, tolerance = 1e-12)
+  # ControlR descarta los argumentos omitidos: =NevenX.R("Cholesky",A1:C4,,1) llega como (a0=rango, a1=1)
+  L <- as.matrix(.nevenx_dispatch("Cholesky", .mat_df(A0), 1L)); dimnames(L) <- NULL
+  expect_equal(L, L0, tolerance = 1e-12)
+  U <- as.matrix(.nevenx_dispatch("Cholesky", .mat_df(A0), 2L)); dimnames(U) <- NULL
+  expect_equal(U, t(L0), tolerance = 1e-12)
+  # Sin TipoOutput (=NevenX.R("Cholesky",A1:C4)) usa TipoOutput = 1
+  L <- as.matrix(.nevenx_dispatch("Cholesky", .mat_df(A0))); dimnames(L) <- NULL
+  expect_equal(L, L0, tolerance = 1e-12)
+  # TipoOutput = 4 y ayuda por el escalar de a1
+  expect_lt(.nevenx_dispatch("Cholesky", .mat_df(A0), 4L)$R4XCL_ErrorMaximo, 1e-12)
+  h <- .nevenx_dispatch("Cholesky", .mat_df(A0), 0L)
+  expect_true(is.data.frame(h) && nrow(h) >= 6)
   h <- .nevenx_dispatch("MR_ROC", NULL, NULL, 0L)
   expect_true(is.data.frame(h) && nrow(h) >= 6)
+})
+test_that("Sidecar de Cholesky: la matriz va en a0 y no en a1", {
+  skip_if_not_installed("jsonlite")
+  j <- jsonlite::fromJSON(file.path(.src_root, "Install/functions/MT_Cholesky_R.json"), simplifyVector = FALSE)
+  expect_equal(j$nevenx_positions$a0$name, "SetDatosX")
+  expect_null(j$nevenx_positions$a1)
+})
+test_that("Causa del fallo: matriz declarada en a1 y a0 vacio (sidecar anterior)", {
+  skip_if_not_installed("jsonlite")
+  disp <- file.path(.src_root, "libreria/R", "R4XCL-0-NevenX.R")
+  capture.output(source(disp, local = FALSE))
+  tmp <- file.path(tempdir(), "neven_home_legacy")
+  dir.create(file.path(tmp, "functions"), recursive = TRUE, showWarnings = FALSE)
+  j <- readLines(file.path(.src_root, "Install/functions/MT_Cholesky_R.json"), warn = FALSE)
+  j <- sub("\"a0\": { \"name\": \"SetDatosX\"", "\"a1\": { \"name\": \"SetDatosX\"", j, fixed = TRUE)
+  writeLines(j, file.path(tmp, "functions", "MT_Cholesky_R.json"))
+  old <- Sys.getenv("NEVEN_HOME", unset = NA)
+  Sys.setenv(NEVEN_HOME = tmp)
+  on.exit(if (is.na(old)) Sys.unsetenv("NEVEN_HOME") else Sys.setenv(NEVEN_HOME = old), add = TRUE)
+  # =NevenX.R("Cholesky",,A1:C4,1): Excel comprime y llega (a0=rango, a1=1)
+  r <- .nevenx_dispatch("Cholesky", .mat_df(A0), 1L)
+  expect_match(r$R4XCL_Error, "SetDatosX es requerido")
+  # Con a0 vacio y la matriz en a1 el dispatcher la acepta: el fallo no esta ahi
+  L <- as.matrix(.nevenx_dispatch("Cholesky", NULL, .mat_df(A0), 1L)); dimnames(L) <- NULL
+  expect_equal(L, L0, tolerance = 1e-12)
 })
