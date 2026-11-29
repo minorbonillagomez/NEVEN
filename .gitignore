@@ -31,5 +31,9 @@ __pycache__/
 *.xll
 
 # Libros y materiales con derechos de autor
-ontologia-fuentes/LIBROS*/
-*.pdf
+ontologia-fuentes/LIBROS*/**/*.pdf
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/
+android/ontologia/checkpoints/
+android/ontologia/page_index/
+android/ontologia/ontologia/checkpoints/
+android/ontologia/ontologia/page_index/
