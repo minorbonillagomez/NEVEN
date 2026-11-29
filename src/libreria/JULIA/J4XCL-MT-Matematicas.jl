@@ -177,6 +177,67 @@ function JM_Algebra(Matriz, VectorB=nothing, TipoOutput=0)
 end
 
 # =====================================================
+# FACTORIZACION DE CHOLESKY
+# =====================================================
+"""
+Factorizacion de Cholesky A = L*L' (matriz simetrica definida positiva).
+TipoOutput=0: lista salidas, 1:L (triangular inferior), 2:U=L', 3:L*L',
+4:Error maximo |A - L*L'|
+"""
+function JM_Cholesky(Matriz, TipoOutput=1)
+    TipoOutput = Int(TipoOutput)
+    if TipoOutput == 0
+        return [
+            "[1] L (triangular inferior)",
+            "[2] U = L'",
+            "[3] L*L'",
+            "[4] Error maximo |A - L*L'|"
+        ]
+    end
+    local A
+    try
+        A = Float64.(Matriz)
+    catch
+        return "Error: la matriz contiene valores no numericos"
+    end
+    if ndims(A) == 1
+        n = isqrt(length(A))
+        if n * n != length(A)
+            return "Error: la matriz debe ser cuadrada"
+        end
+        A = reshape(A, n, n)
+    end
+    if size(A, 1) != size(A, 2)
+        return "Error: la matriz debe ser cuadrada"
+    end
+    if any(isnan, A)
+        return "Error: la matriz contiene valores vacios o NaN"
+    end
+    if maximum(abs.(A - A')) > 1e-8 * max(1.0, maximum(abs.(A)))
+        return "Error: la matriz no es simetrica"
+    end
+    F = try
+        cholesky(Symmetric(A))
+    catch e
+        if e isa PosDefException
+            return "Error: la matriz no es definida positiva"
+        end
+        rethrow(e)
+    end
+    L = Matrix(F.L)
+    if TipoOutput == 1
+        return L
+    elseif TipoOutput == 2
+        return Matrix(F.U)
+    elseif TipoOutput == 3
+        return L * L'
+    elseif TipoOutput == 4
+        return maximum(abs.(A - L * L'))
+    else
+        return "TipoOutput no valido. Use 0 para ver las salidas disponibles."
+    end
+end
+# =====================================================
 # CÁLCULO NUMÉRICO
 # =====================================================
 

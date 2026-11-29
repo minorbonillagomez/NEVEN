@@ -1,0 +1,25 @@
+{
+  "id": "RG_ROC",
+  "family": "RG",
+  "family_label": "Regresion",
+  "name": "Curva ROC y AUC",
+  "description": "Curva ROC, area bajo la curva (AUC), coeficiente de Gini y umbral de Youden para un clasificador binario. Entrada: Y real 0/1 y probabilidad o score, una columna cada uno con encabezado en la primera fila. Aliases: ROC, AUC, CurvaROC.",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/Curva_ROC",
+  "languages": ["r"],
+  "function_name": "MR_ROC",
+  "function_name_xll": "MR_ROC",
+  "file": "R4XCL-RG-ROC.R",
+  "nevenx_positions": {
+    "a0": { "name": "SetDatosY", "label": "Y real (0/1), una columna con header",            "type": "range", "required": true,  "default": null },
+    "a1": { "name": "SetDatosX", "label": "Probabilidad o score predicho, una columna con header", "type": "range", "required": true,  "default": null },
+    "a4": { "name": "Filtro",    "label": "Excluir observaciones (0=incluir)",               "type": "range", "required": false, "default": null }
+  },
+  "tipo_outputs": [
+    { "id": 0, "label": "Ayuda -- parametros de entrada y outputs disponibles" },
+    { "id": 1, "label": "Curva ROC (umbral, FPR, TPR)" },
+    { "id": 2, "label": "AUC" },
+    { "id": 3, "label": "Resumen (AUC, Gini, N, positivos, negativos)" },
+    { "id": 4, "label": "Umbral optimo de Youden" },
+    { "id": 9, "label": "Informacion de ejecucion (N usado, NA descartados)" }
+  ]
+}

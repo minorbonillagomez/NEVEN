@@ -78,6 +78,7 @@ del Task Pane y sean ejecutables desde Excel o DataLab.
 | `RG` | Regresion | Modelos de regresion (lineal, logistica, panel, etc.) |
 | `AD` | Analisis de Datos | Clustering, PCA, arboles de decision |
 | `ST` | Series de Tiempo | ARIMA, VAR, ECM, cointegration |
+| `MT` | Matematicas | Algebra lineal y calculo numerico |
 | `TM` | Text Mining | Analisis de texto, NLP |
 | `GR` | Graficos | Visualizaciones (solo DataLab) |
 | `DS` | Datasets | Datasets de ejemplo (Wooldridge, etc.) |

@@ -63,7 +63,12 @@
     "Correlaciones": "GR_Correlaciones.C",
     "CorrPlot": "GR_Correlaciones.C",
     "Barras": "GR_Barras.C",
-    "BarChart": "GR_Barras.C"
+    "BarChart": "GR_Barras.C",
+    "ROC": "MR_ROC",
+    "AUC": "MR_ROC",
+    "CurvaROC": "MR_ROC",
+    "Cholesky": "MM_Cholesky",
+    "Choleski": "MM_Cholesky"
   },
   
   "function_to_aliases": {
@@ -96,6 +101,8 @@
     "GR_BoxPlot.C": ["BoxPlot", "Box"],
     "GR_Scatter.C": ["Scatter", "Dispersion"],
     "GR_Correlaciones.C": ["Correlaciones", "CorrPlot"],
-    "GR_Barras.C": ["Barras", "BarChart"]
+    "GR_Barras.C": ["Barras", "BarChart"],
+    "MR_ROC": ["ROC", "AUC", "CurvaROC"],
+    "MM_Cholesky": ["Cholesky", "Choleski"]
   }
 }

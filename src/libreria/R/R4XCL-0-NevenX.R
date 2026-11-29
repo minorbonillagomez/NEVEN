@@ -266,7 +266,12 @@
     "Scatter"       = "GR_Scatter.C",
     "Dispersion"    = "GR_Scatter.C",
     "Correlaciones" = "GR_Correlaciones.C",
-    "CorrPlot"      = "GR_Correlaciones.C"
+    "CorrPlot"      = "GR_Correlaciones.C",
+    "ROC"           = "MR_ROC",
+    "AUC"           = "MR_ROC",
+    "CurvaROC"      = "MR_ROC",
+    "Cholesky"      = "MM_Cholesky",
+    "Choleski"      = "MM_Cholesky"
   )
   
   # Resolver alias (case-insensitive para mayor flexibilidad)
