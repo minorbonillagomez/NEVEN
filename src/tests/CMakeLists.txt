@@ -78,3 +78,34 @@ target_compile_definitions(rj2xcl_tests PRIVATE
 
 include(GoogleTest)
 gtest_discover_tests(rj2xcl_tests)
+
+# ControlPython conversion tests: embed CPython and exercise PyObjectToVariable.
+if(NEVEN_PYTHON_HOME AND EXISTS "${NEVEN_PYTHON_HOME}/libs/python3.lib")
+    add_executable(controlpython_convert_tests
+        controlpython_convert_tests.cc
+        ${CMAKE_SOURCE_DIR}/ControlPython/src/python_convert.cc
+    )
+    target_include_directories(controlpython_convert_tests BEFORE PRIVATE "${NEVEN_PYTHON_HOME}/include")
+    target_include_directories(controlpython_convert_tests PRIVATE
+        ${CMAKE_SOURCE_DIR}/ControlPython/include
+        ${CMAKE_SOURCE_DIR}/PB
+    )
+    target_link_directories(controlpython_convert_tests PRIVATE "${NEVEN_PYTHON_HOME}/libs")
+    target_link_libraries(controlpython_convert_tests PRIVATE GTest::gtest_main PB libprotobuf python3)
+    file(TO_CMAKE_PATH "${NEVEN_PYTHON_HOME}" _NEVEN_PYHOME_FWD)
+    file(GLOB _NEVEN_PYLIBS "${NEVEN_PYTHON_HOME}/libs/python3??.lib")
+    foreach(_lib ${_NEVEN_PYLIBS})
+        get_filename_component(_libname "${_lib}" NAME_WE)
+        target_link_options(controlpython_convert_tests PRIVATE "/NODEFAULTLIB:${_libname}.lib")
+        set(_NEVEN_PYDLL "${NEVEN_PYTHON_HOME}/${_libname}.dll")
+    endforeach()
+    target_compile_definitions(controlpython_convert_tests PRIVATE
+        NEVEN_TEST_PYTHON_HOME="${_NEVEN_PYHOME_FWD}"
+        _CRT_SECURE_NO_WARNINGS
+    )
+    add_custom_command(TARGET controlpython_convert_tests POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${NEVEN_PYTHON_HOME}/python3.dll" $<TARGET_FILE_DIR:controlpython_convert_tests>
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${_NEVEN_PYDLL}" $<TARGET_FILE_DIR:controlpython_convert_tests>
+    )
+    gtest_discover_tests(controlpython_convert_tests DISCOVERY_TIMEOUT 60)
+endif()

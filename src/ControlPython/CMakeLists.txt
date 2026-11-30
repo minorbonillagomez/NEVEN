@@ -40,10 +40,15 @@ else()
     set(PYTHON_LIB_DIR "")
 endif()
 
+# Expose the Python location to tests/ (python_convert unit tests)
+if(PYTHON_HOME)
+    set(NEVEN_PYTHON_HOME "${PYTHON_HOME}" CACHE INTERNAL "")
+endif()
 # Source files
 set(SRC_FILES
     "src/control_python.cc"
     "src/python_interface.cc"
+    "src/python_convert.cc"
     "../Common/windows_api_functions.cc"
     "../Common/IPC/pipe.cc"
     "../Common/IPC/message_utilities.cc"

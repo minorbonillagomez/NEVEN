@@ -18,6 +18,7 @@
  */
 
 #include "python_interface.h"
+#include "python_convert.h"
 #include "child_process_log.h"
 #include "windows_api_functions.h"
 #include "result.h"
@@ -92,97 +93,7 @@ static PyObject* VariableToPyObject(const RJ2XCLBuffers::Variable& variable) {
   }
 }
 
-/**
- * @brief Convert a Python object to a Protobuf Variable.
- */
-static void PyObjectToVariable(RJ2XCLBuffers::Variable* variable, PyObject* obj) {
-  if (obj == Py_None || obj == nullptr) {
-    variable->set_nil(true);
-    return;
-  }
-
-  if (PyBool_Check(obj)) {
-    variable->set_boolean(obj == Py_True);
-    return;
-  }
-
-  if (PyLong_Check(obj)) {
-    long long val = PyLong_AsLongLong(obj);
-    if (val == -1 && PyErr_Occurred()) {
-      PyErr_Clear();
-      // Overflow — try as float
-      double dval = PyLong_AsDouble(obj);
-      variable->set_real(dval);
-    }
-    else {
-      variable->set_integer(val);
-    }
-    return;
-  }
-
-  if (PyFloat_Check(obj)) {
-    variable->set_real(PyFloat_AsDouble(obj));
-    return;
-  }
-
-  if (PyUnicode_Check(obj)) {
-    Py_ssize_t size;
-    const char* str = PyUnicode_AsUTF8AndSize(obj, &size);
-    if (str) {
-      variable->set_str(std::string(str, size));
-    }
-    else {
-      PyErr_Clear();
-      variable->set_str("");
-    }
-    return;
-  }
-
-  if (PyList_Check(obj) || PyTuple_Check(obj)) {
-    Py_ssize_t len = PySequence_Size(obj);
-    auto arr = variable->mutable_arr();
-    arr->set_rows((int)len);
-    arr->set_cols(1);
-    for (Py_ssize_t i = 0; i < len; i++) {
-      PyObject* item = PySequence_GetItem(obj, i);
-      PyObjectToVariable(arr->add_data(), item);
-      Py_XDECREF(item);
-    }
-    return;
-  }
-
-  if (PyDict_Check(obj)) {
-    // Convert dict to a list of [key, value] pairs
-    PyObject* items = PyDict_Items(obj);
-    Py_ssize_t len = PyList_Size(items);
-    auto arr = variable->mutable_arr();
-    arr->set_rows((int)len);
-    arr->set_cols(2);
-    for (Py_ssize_t i = 0; i < len; i++) {
-      PyObject* pair = PyList_GetItem(items, i);
-      PyObject* key = PyTuple_GetItem(pair, 0);
-      PyObject* val = PyTuple_GetItem(pair, 1);
-      PyObjectToVariable(arr->add_data(), key);
-      PyObjectToVariable(arr->add_data(), val);
-    }
-    Py_DECREF(items);
-    return;
-  }
-
-  // Fallback: convert to string representation
-  PyObject* repr = PyObject_Repr(obj);
-  if (repr) {
-    Py_ssize_t size;
-    const char* str = PyUnicode_AsUTF8AndSize(repr, &size);
-    if (str) variable->set_str(std::string(str, size));
-    Py_DECREF(repr);
-  }
-  else {
-    PyErr_Clear();
-    variable->set_str("<unconvertible>");
-  }
-}
-
+// PyObjectToVariable lives in python_convert.cc
 // ─── Startup ─────────────────────────────────────────────────────────────────
 
 void PythonInit(const std::string& config_path) {
