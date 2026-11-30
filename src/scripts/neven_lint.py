@@ -1,0 +1,865 @@
+#!/usr/bin/env python
+"""Lint de conformidad al contrato unico de funciones de NEVEN (Fase 0, MODO INFORME).
+
+Uso (desde la raiz del repositorio):
+    python src/scripts/neven_lint.py
+    python src/scripts/neven_lint.py --prod-dir C:\\NEVEN\\functions \\
+        --out-json .agents/tasks/contrato-unico/linea-base.json \\
+        --out-md   .agents/tasks/contrato-unico/linea-base.md
+
+Analisis estatico sobre ficheros: no arranca R, Julia, Python embebido ni Excel.
+Mide las reglas CF-01..CF-12 (report.md, seccion 5.9) ajustadas a las decisiones
+D1-D6 de decisiones.md. En modo informe el codigo de salida es siempre 0, salvo
+que el propio script no pueda ejecutarse (2).
+
+Firma estandar (D1-D3): SetDatosX, SetDatosY, Escala, Categorica, Filtro,
+TipoOutput, SetDatosPredecir en las posiciones 1 a 7, siempre reservadas; los
+parametros propios de cada funcion solo desde la posicion 8.
+"""
+import argparse
+import ast
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+
+SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(SRC)
+
+STD = ["SetDatosX", "SetDatosY", "Escala", "Categorica", "Filtro", "TipoOutput", "SetDatosPredecir"]
+SYNONYMS = {
+    "SetDatosX": ["data_X", "datos_X", "Matriz", "Datos", "data", "datos", "matriz", "VectorX"],
+    "SetDatosY": ["data_Y", "datos_Y", "VectorY"],
+    "Escala": ["CentrarDatos"],
+    "TipoOutput": ["TipoOutPut", "tipo_output"],
+    "SetDatosPredecir": ["nuevos_datos"],
+}
+SYN_TO_STD = {s: k for k, v in SYNONYMS.items() for s in v}
+MAX_ARITY = 16
+RULES = {
+    "CF-01": "Nombre publico unico por motor; sin colision entre alias y funcion real",
+    "CF-02": "Firma estandar: las 7 posiciones fijas en orden (D1-D3); extras solo desde la 8",
+    "CF-03": "TipoOutput existe, con ese nombre y default 0",
+    "CF-04": "Metadato minimo: descripcion, categoria y tipo_outputs (y registro en Python)",
+    "CF-05": "Sidecar: function_name_xll existe como funcion en el codigo (sin distinguir mayusculas, como Excel; NEVEN.* son del XLL)",
+    "CF-06": "Alias: el destino existe como funcion real",
+    "CF-07": ".R de libreria: ASCII sin BOM y llaves balanceadas (INV-NX-01/02)",
+    "CF-08": ".R de libreria: sin library()/require() en nivel top-level (INV-LR-02)",
+    "CF-09": "Aridad <= 16 argumentos",
+    "CF-10": "La funcion de produccion esta versionada en src/libreria",
+    "CF-11": "Test dorado: el nombre de la funcion aparece en algun test del repositorio (heuristica)",
+    "CF-12": "Documentos: sin =NEVEN.x(\"Nombre\", ...) ni cita a _function_aliases",
+}
+R_INTERNAL_NAMES = {"Extraer_outputs", "NEVEN.last.plot", "AD_plot_rolcor_estim_heatmap"}
+FAMILY_PREFIX = re.compile(r"^[A-Z]{2,3}_")
+
+
+# ---------------------------------------------------------------- utilidades de texto
+def read_bytes(path):
+    with open(path, "rb") as f:
+        return f.read()
+
+
+def read_text(path):
+    return read_bytes(path).decode("utf-8", errors="replace").lstrip("\ufeff")
+
+
+def skip_string_or_comment(text, i, comment_chars=("#",)):
+    """Si en text[i] empieza una cadena o comentario devuelve el indice siguiente, si no None."""
+    c = text[i]
+    if c in comment_chars:
+        j = text.find("\n", i)
+        return len(text) if j < 0 else j
+    if c in "\"'`":
+        if text.startswith('"""', i):
+            j = text.find('"""', i + 3)
+            return len(text) if j < 0 else j + 3
+        j = i + 1
+        while j < len(text):
+            if text[j] == "\\":
+                j += 2
+                continue
+            if text[j] == c:
+                return j + 1
+            j += 1
+        return len(text)
+    return None
+
+
+def match_paren(text, open_idx, open_c="(", close_c=")", comment_chars=("#",)):
+    depth = 0
+    i = open_idx
+    n = len(text)
+    while i < n:
+        nxt = skip_string_or_comment(text, i, comment_chars)
+        if nxt is not None:
+            i = nxt
+            continue
+        c = text[i]
+        if c == open_c:
+            depth += 1
+        elif c == close_c:
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return -1
+
+
+def split_top(text, seps=(",",)):
+    parts, depth, cur, i = [], 0, [], 0
+    n = len(text)
+    while i < n:
+        nxt = skip_string_or_comment(text, i)
+        if nxt is not None:
+            cur.append(text[i:nxt])
+            i = nxt
+            continue
+        c = text[i]
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        if depth == 0 and c in seps:
+            parts.append("".join(cur))
+            cur = []
+        else:
+            cur.append(c)
+        i += 1
+    parts.append("".join(cur))
+    return [p.strip() for p in parts if p.strip()]
+
+
+def parse_params(arglist):
+    out = []
+    for p in split_top(arglist, seps=(",", ";")):
+        p = re.sub(r"\s+", " ", p)
+        default = None
+        m = re.match(r"^([^=:]+?)\s*(?:::[^=]+)?\s*=\s*(.+)$", p)
+        if m and not p.startswith("..."):
+            name, default = m.group(1).strip(), m.group(2).strip()
+        else:
+            name = p.split("::")[0].strip()
+        out.append({"name": name, "default": default})
+    return out
+
+
+def num_default(d):
+    if d is None:
+        return None
+    s = d.strip().rstrip("L").strip()
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def braces_balanced_r(text):
+    """Cuenta { y } de R ignorando cadenas, comentarios y cadenas crudas."""
+    o = c = 0
+    i, n = 0, len(text)
+    while i < n:
+        ch = text[i]
+        if ch in "rR" and i + 1 < n and text[i + 1] in "\"'" and (i == 0 or not (text[i - 1].isalnum() or text[i - 1] in "._")):
+            m = re.match(r"[rR](['\"])(-*)([\(\[\{])", text[i:])
+            if m:
+                close = {"(": ")", "[": "]", "{": "}"}[m.group(3)] + m.group(2) + m.group(1)
+                j = text.find(close, i + len(m.group(0)))
+                i = n if j < 0 else j + len(close)
+                continue
+        nxt = skip_string_or_comment(text, i)
+        if nxt is not None:
+            i = nxt
+            continue
+        if ch == "{":
+            o += 1
+        elif ch == "}":
+            c += 1
+        i += 1
+    return o, c
+
+
+# ---------------------------------------------------------------- extraccion por motor
+def r_functions(path):
+    text = read_text(path)
+    fname = os.path.basename(path)
+    out = []
+    for m in re.finditer(r"^(`?)([A-Za-z.][A-Za-z0-9._]*)\1\s*(?:<-|=)\s*function\s*\(", text, re.M):
+        name = m.group(2)
+        open_idx = m.end() - 1
+        close_idx = match_paren(text, open_idx)
+        if close_idx < 0:
+            continue
+        params = parse_params(text[open_idx + 1:close_idx])
+        e = re.escape(name)
+        pre = r"attr\(\s*`?" + e + r"`?\s*,\s*"
+        has_desc = bool(re.search(pre + r"(?:DialogosXCL\$Descripcion|[\"']description[\"'])", text))
+        has_cat = bool(re.search(pre + r"(?:DialogosXCL\$Categoria|[\"']category[\"'])", text))
+        has_to = bool(re.search(pre + r"[\"']tipo_outputs[\"']", text))
+        if name.startswith((".", "_")) or name.startswith("R4XCL_INT") or name in R_INTERNAL_NAMES or fname.startswith("R4XCL-0-"):
+            kind = "interna"
+        elif name.endswith(".Studio"):
+            kind = "studio"
+        else:
+            kind = "excel"
+        out.append(dict(motor="R", name=name, file=fname, kind=kind, params=params,
+                        has_desc=has_desc, has_cat=has_cat, has_to=has_to, registered=True))
+    return out
+
+
+def jl_functions(path):
+    text = read_text(path)
+    fname = os.path.basename(path)
+    lines = text.split("\n")
+    out = []
+    pos = 0
+    starts = []
+    for ln in lines:
+        starts.append(pos)
+        pos += len(ln) + 1
+    for idx, ln in enumerate(lines):
+        m = re.match(r"^function\s+([A-Za-z_][A-Za-z0-9_!]*)\s*\(", ln)
+        short = False
+        if not m:
+            m = re.match(r"^([A-Za-z_][A-Za-z0-9_!]*)\(([^()]*)\)\s*=(?!=)", ln)
+            short = True
+        if not m:
+            continue
+        name = m.group(1)
+        if short:
+            params = parse_params(m.group(2))
+        else:
+            open_idx = starts[idx] + m.end() - 1
+            close_idx = match_paren(text, open_idx)
+            if close_idx < 0:
+                continue
+            params = parse_params(text[open_idx + 1:close_idx])
+        j = idx - 1
+        has_doc = j >= 0 and lines[j].rstrip().endswith('"""')
+        if name.startswith("_"):
+            kind = "interna"
+        elif short and any("..." in p["name"] for p in params):
+            kind = "alias"
+        elif fname.endswith(".Studio.jl"):
+            kind = "studio"
+        else:
+            kind = "excel"
+        out.append(dict(motor="J", name=name, file=fname, kind=kind, params=params,
+                        has_desc=has_doc, has_cat=False, has_to=False, registered=True))
+    # Varios metodos de la misma funcion en un fichero son una sola funcion: se conserva el de mas argumentos
+    merged = {}
+    for f in out:
+        g = merged.get(f["name"])
+        if g is None:
+            merged[f["name"]] = f
+        else:
+            keep = f if len(f["params"]) > len(g["params"]) else g
+            keep["has_desc"] = f["has_desc"] or g["has_desc"]
+            merged[f["name"]] = keep
+    return list(merged.values())
+
+
+def py_functions(path):
+    text = read_text(path)
+    fname = os.path.basename(path)
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return [dict(motor="P", name="<error de sintaxis>", file=fname, kind="interna", params=[],
+                     has_desc=False, has_cat=False, has_to=False, registered=False)]
+    regs = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            f = node.func
+            fn = f.id if isinstance(f, ast.Name) else (f.attr if isinstance(f, ast.Attribute) else None)
+            if fn == "register_function" and node.args and isinstance(node.args[0], ast.Constant) \
+                    and isinstance(node.args[0].value, str):
+                a = node.args
+                desc = a[1].value if len(a) > 1 and isinstance(a[1], ast.Constant) else None
+                cat = a[2].value if len(a) > 2 and isinstance(a[2], ast.Constant) else None
+                regs[a[0].value] = (bool(desc), bool(cat))
+    out = []
+    defs = {}
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            defs[node.name] = node
+    names = list(defs)
+    for r in regs:
+        if r not in defs:
+            names.append(r)
+    for name in names:
+        node = defs.get(name)
+        params = []
+        if node is not None:
+            a = node.args
+            pos = list(a.posonlyargs) + list(a.args)
+            dfl = [None] * (len(pos) - len(a.defaults)) + list(a.defaults)
+            for p, d in zip(pos, dfl):
+                params.append({"name": p.arg, "default": None if d is None else ast.get_source_segment(text, d)})
+            for p, d in zip(a.kwonlyargs, a.kw_defaults):
+                params.append({"name": p.arg, "default": None if d is None else ast.get_source_segment(text, d)})
+            if a.vararg:
+                params.append({"name": "*" + a.vararg.arg, "default": None})
+        registered = name in regs
+        if name.startswith("_"):
+            if not registered:
+                continue
+            kind = "excel"
+        elif fname.endswith(".Studio.py"):
+            kind = "studio"
+        else:
+            kind = "excel" if registered else "sin_registro"
+        desc, cat = regs.get(name, (False, False))
+        out.append(dict(motor="P", name=name, file=fname, kind=kind, params=params,
+                        has_desc=desc, has_cat=cat, has_to=False, registered=registered))
+    return out
+
+
+EXTRACT = {".r": ("R", r_functions), ".jl": ("J", jl_functions), ".py": ("P", py_functions)}
+
+
+def list_code_files(dirs):
+    files = []
+    for d in dirs:
+        if not os.path.isdir(d):
+            continue
+        for name in sorted(os.listdir(d)):
+            p = os.path.join(d, name)
+            if os.path.isfile(p) and os.path.splitext(name)[1].lower() in EXTRACT:
+                files.append(p)
+    return files
+
+
+# ---------------------------------------------------------------- carga de datos
+def load_sidecars(dirs):
+    out = {}
+    bad = []
+    for d in dirs:
+        if not os.path.isdir(d):
+            continue
+        for name in sorted(os.listdir(d)):
+            if not name.lower().endswith(".json") or name == "aliases.json":
+                continue
+            try:
+                j = json.loads(read_text(os.path.join(d, name)))
+            except ValueError:
+                bad.append(name)
+                continue
+            if isinstance(j, dict):
+                out.setdefault(name, j)
+    return out, bad
+
+
+def load_aliases(path):
+    if not os.path.isfile(path):
+        return {}
+    try:
+        return dict(json.loads(read_text(path)).get("alias_to_function", {}))
+    except ValueError:
+        return {}
+
+
+def load_r_alias_table(path):
+    if not path or not os.path.isfile(path):
+        return {}
+    text = read_text(path)
+    m = re.search(r"\.neven_aliases\s*<-\s*list\(", text)
+    if not m:
+        return {}
+    end = match_paren(text, m.end() - 1)
+    body = text[m.end():end]
+    return {a: b for a, b in re.findall(r'"([^"]+)"\s*=\s*"([^"]+)"', body)}
+
+
+# ---------------------------------------------------------------- reglas
+def fid(f):
+    return f"{f['motor']}:{f['name']}"
+
+
+def sig_check(params):
+    names = [p["name"] for p in params]
+    ok = names[:len(STD)] == STD
+    issues = []
+    for i, s in enumerate(STD):
+        if len(names) <= i:
+            issues.append(f"falta pos{i + 1} {s}")
+        elif names[i] != s:
+            issues.append(f"pos{i + 1} es '{names[i]}' (esperado {s})")
+    std_of = [SYN_TO_STD.get(n, n) for n in names]
+    y_first = False
+    if "SetDatosY" in std_of:
+        iy = std_of.index("SetDatosY")
+        ix = std_of.index("SetDatosX") if "SetDatosX" in std_of else None
+        y_first = (ix is None and iy == 0) or (ix is not None and iy < ix)
+    nonstd = sorted({n for n in names if n in SYN_TO_STD})
+    present = [s for s in std_of if s in STD]
+    order_ok = present == sorted(present, key=STD.index)
+    return dict(ok=ok, issues=issues, y_primero=y_first, nombres_no_estandar=nonstd,
+                subconjunto_en_orden=(not ok and order_ok and not nonstd and not y_first and len(present) > 0),
+                posicion_tipooutput=(names.index("TipoOutput") + 1 if "TipoOutput" in names else None))
+
+
+def collect(dirs, sidecar_dirs, alias_path, dispatcher_path):
+    files = list_code_files(dirs)
+    funcs = []
+    file_info = []
+    for p in files:
+        ext = os.path.splitext(p)[1].lower()
+        motor, fn = EXTRACT[ext]
+        funcs.extend(fn(p))
+        b = read_bytes(p)
+        info = dict(file=os.path.basename(p), motor=motor)
+        if motor == "R":
+            text = b.decode("utf-8", errors="replace").lstrip("\ufeff")
+            o, c = braces_balanced_r(text)
+            info.update(
+                bom=b[:3] == b"\xef\xbb\xbf",
+                bytes_no_ascii=sum(1 for x in b if x > 127),
+                llaves_abre=o, llaves_cierra=c,
+                toplevel_library=[ln.strip()[:80] for ln in text.split("\n")
+                                  if re.match(r"^(suppressPackageStartupMessages\(\s*)?(library|require)\(", ln)],
+                indented_library=sum(1 for ln in text.split("\n")
+                                     if re.match(r"^\s+(suppressPackageStartupMessages\(\s*)?(library|require)\(", ln)),
+            )
+        file_info.append(info)
+    sidecars, bad_json = load_sidecars(sidecar_dirs)
+    aliases = load_aliases(alias_path)
+    r_table = load_r_alias_table(dispatcher_path)
+    return funcs, file_info, sidecars, bad_json, aliases, r_table
+
+
+def result(aplicables, cumplen, no_cumplen, detalle=None, nota=None):
+    r = dict(aplicables=len(aplicables), cumplen=len(cumplen), no_cumplen=len(no_cumplen),
+             lista_cumplen=sorted(cumplen), lista_no_cumplen=sorted(no_cumplen))
+    if detalle is not None:
+        r["detalle"] = detalle
+    if nota:
+        r["nota"] = nota
+    return r
+
+
+def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, versioned_dirs, test_text, docs):
+    rules = {}
+    by_motor_name = defaultdict(list)
+    for f in funcs:
+        if f["kind"] in ("excel", "studio", "alias", "sin_registro"):
+            by_motor_name[(f["motor"], f["name"].lower())].append(f)
+    r_real = {f["name"].lower() for f in funcs if f["motor"] == "R" and f["kind"] in ("excel", "studio")}
+    all_alias = dict(aliases)
+    for k, v in r_table.items():
+        all_alias.setdefault(k, v)
+
+    # CF-01
+    pub = [f for f in funcs if f["kind"] in ("excel", "studio", "alias", "sin_registro")]
+    bad, det = set(), {"duplicados": {}, "alias_que_son_funcion": {}}
+    for (motor, low), lst in by_motor_name.items():
+        if len(lst) > 1:
+            for f in lst:
+                bad.add(fid(f))
+            det["duplicados"][f"{motor}:{low}"] = [f"{x['file']}" for x in lst]
+    for a, tgt in all_alias.items():
+        if a.lower() in r_real:
+            for f in pub:
+                if f["motor"] == "R" and f["name"].lower() == a.lower():
+                    bad.add(fid(f))
+            det["alias_que_son_funcion"][a] = tgt
+    ids = {fid(f) for f in pub}
+    rules["CF-01"] = result(ids, ids - bad, bad, det)
+
+    # CF-02, CF-03, CF-09 sobre funciones de Excel
+    exc = [f for f in funcs if f["kind"] == "excel"]
+    sigs, ok2, ko2, ok3, ko3, ok9, ko9 = {}, set(), set(), set(), set(), set(), set()
+    cat = defaultdict(list)
+    for f in exc:
+        s = sig_check(f["params"])
+        sigs[fid(f)] = s
+        (ok2 if s["ok"] else ko2).add(fid(f))
+        if s["y_primero"]:
+            cat["y_primero"].append(fid(f))
+        for n in s["nombres_no_estandar"]:
+            cat[f"nombre_no_estandar:{n}"].append(fid(f))
+        if s["subconjunto_en_orden"]:
+            cat["subconjunto_en_orden_(opcion_B)"].append(fid(f))
+        names = [p["name"] for p in f["params"]]
+        if "TipoOutput" in names:
+            d = next(p["default"] for p in f["params"] if p["name"] == "TipoOutput")
+            v = num_default(d)
+            if v == 0:
+                ok3.add(fid(f))
+            else:
+                ko3.add(fid(f))
+                cat[f"TipoOutput_default:{d}"].append(fid(f))
+        else:
+            ko3.add(fid(f))
+            alt = [n for n in names if SYN_TO_STD.get(n) == "TipoOutput"]
+            cat["sin_TipoOutput" if not alt else "TipoOutput_con_otro_nombre:" + alt[0]].append(fid(f))
+        (ok9 if len(f["params"]) <= MAX_ARITY else ko9).add(fid(f))
+    ids = {fid(f) for f in exc}
+    tipo_pos = defaultdict(int)
+    for k, s in sigs.items():
+        tipo_pos[str(s["posicion_tipooutput"])] += 1
+    rules["CF-02"] = result(ids, ok2, ko2, dict(categorias={k: sorted(v) for k, v in sorted(cat.items())
+                                                           if not k.startswith("TipoOutput_default") and k != "sin_TipoOutput"
+                                                           and not k.startswith("TipoOutput_con")},
+                                                posicion_de_TipoOutput=dict(sorted(tipo_pos.items())),
+                                                por_funcion={k: v["issues"][:3] for k, v in sigs.items() if not v["ok"]}))
+    rules["CF-03"] = result(ids, ok3, ko3, dict(causas={k: sorted(v) for k, v in sorted(cat.items())
+                                                        if k.startswith("TipoOutput") or k == "sin_TipoOutput"}))
+
+    # CF-04
+    meta = [f for f in funcs if f["kind"] in ("excel", "sin_registro")]
+    sc_by_xll = {}
+    for n, j in sidecars.items():
+        if j.get("function_name_xll"):
+            sc_by_xll[j["function_name_xll"]] = j
+    ok4, ko4 = set(), set()
+    cnt = dict(descripcion=0, categoria=0, tipo_outputs=0, sin_registro_python=0)
+    for f in meta:
+        sc = sc_by_xll.get(f["name"])
+        has_to = f["has_to"] or bool(sc and sc.get("tipo_outputs"))
+        has_cat = f["has_cat"] or bool(sc and (sc.get("family") or sc.get("category")))
+        cnt["descripcion"] += f["has_desc"]
+        cnt["categoria"] += has_cat
+        cnt["tipo_outputs"] += has_to
+        if f["kind"] == "sin_registro":
+            cnt["sin_registro_python"] += 1
+        good = f["has_desc"] and has_cat and has_to and f["kind"] == "excel"
+        (ok4 if good else ko4).add(fid(f))
+    ids = {fid(f) for f in meta}
+    rules["CF-04"] = result(ids, ok4, ko4, cnt,
+                            "categoria cuenta tambien 'family' del sidecar; tipo_outputs tambien el del sidecar")
+    rules["CF-09"] = result({fid(f) for f in exc}, ok9, ko9)
+
+    # CF-05
+    names_by_lang = defaultdict(set)
+    for f in funcs:
+        names_by_lang[f["motor"]].add(f["name"])
+    lang_map = {"r": "R", "julia": "J", "python": "P"}
+    ok5, ko5, det5 = set(), set(), {}
+    app5 = []
+    for n, j in sorted(sidecars.items()):
+        xll = j.get("function_name_xll")
+        if not xll:
+            continue
+        app5.append(n)
+        langs = [lang_map.get(str(x).lower(), "R") for x in (j.get("languages") or ["r"])]
+        low = {x.lower() for m in names_by_lang for x in names_by_lang[m]}  # cualquier motor
+        if xll.startswith("NEVEN.") or xll.lower() in low:
+            ok5.add(n)
+        else:
+            ko5.add(n)
+            det5[n] = xll
+    sin_xll = sorted(n for n, j in sidecars.items() if not j.get("function_name_xll"))
+    rules["CF-05"] = result(app5, ok5, ko5, dict(fantasmas={k: det5[k] for k in sorted(det5)},
+                                                 sidecars_sin_function_name_xll=sin_xll,
+                                                 json_invalido=bad_json))
+
+    # CF-06
+    r_names = {x.lower() for x in names_by_lang["R"]}
+    ok6, ko6, det6 = set(), set(), {}
+    for a, t in sorted(aliases.items()):
+        if t.lower() in r_names:
+            ok6.add(a)
+        else:
+            ko6.add(a)
+            det6[a] = t
+    solo_json = sorted(set(aliases) - set(r_table)) if r_table else []
+    solo_r = sorted(set(r_table) - set(aliases)) if aliases else []
+    dif = sorted(a for a in set(aliases) & set(r_table) if aliases[a] != r_table[a])
+    rules["CF-06"] = result(list(aliases), ok6, ko6,
+                            dict(fantasmas={k: det6[k] for k in sorted(det6)},
+                                 alias_json_total=len(aliases), alias_tabla_R_total=len(r_table),
+                                 solo_en_aliases_json=solo_json, solo_en_tabla_R=solo_r,
+                                 destino_distinto_json_vs_R=dif))
+
+    # CF-07, CF-08
+    rf = [i for i in file_info if i["motor"] == "R"]
+    ok7, ko7, ok8, ko8 = set(), set(), set(), set()
+    d7 = dict(con_bom=[], con_bytes_no_ascii=[], llaves_desbalanceadas=[])
+    for i in rf:
+        bal = i["llaves_abre"] == i["llaves_cierra"]
+        if i["bom"]:
+            d7["con_bom"].append(i["file"])
+        if i["bytes_no_ascii"]:
+            d7["con_bytes_no_ascii"].append(i["file"])
+        if not bal:
+            d7["llaves_desbalanceadas"].append(f"{i['file']} ({i['llaves_abre']}/{i['llaves_cierra']})")
+        (ok7 if (not i["bom"] and not i["bytes_no_ascii"] and bal) else ko7).add(i["file"])
+        (ko8 if i["toplevel_library"] else ok8).add(i["file"])
+    d7["solo_criterio_bom_y_llaves_cumplen"] = sum(1 for i in rf if not i["bom"] and i["llaves_abre"] == i["llaves_cierra"])
+    rules["CF-07"] = result([i["file"] for i in rf], ok7, ko7, d7)
+    d8 = {i["file"]: i["toplevel_library"][:3] for i in rf if i["toplevel_library"]}
+    d8["_ficheros_con_library_o_require_indentado_(dentro_de_funciones, no medido como violacion)"] = sorted(
+        i["file"] for i in rf if i["indented_library"])
+    rules["CF-08"] = result([i["file"] for i in rf], ok8, ko8, d8)
+
+    # CF-10
+    if prod_dir and os.path.isdir(prod_dir):
+        prod_code = [n for n in sorted(os.listdir(prod_dir))
+                     if os.path.splitext(n)[1].lower() in EXTRACT and os.path.isfile(os.path.join(prod_dir, n))]
+        ok10, ko10, drift = set(), set(), []
+        for n in prod_code:
+            hit = [os.path.join(d, n) for d in versioned_dirs if os.path.isfile(os.path.join(d, n))]
+            if hit:
+                ok10.add(n)
+                if read_bytes(hit[0]) != read_bytes(os.path.join(prod_dir, n)):
+                    drift.append(n)
+            else:
+                ko10.add(n)
+        rules["CF-10"] = result(prod_code, ok10, ko10, dict(versionados_pero_difieren_de_produccion=drift))
+    else:
+        rules["CF-10"] = result([], [], [], None, "sin directorio de produccion: no medible")
+
+    # CF-11
+    ok11, ko11 = set(), set()
+    for f in exc:
+        if re.search(r"(?<![A-Za-z0-9_.])" + re.escape(f["name"]) + r"(?![A-Za-z0-9_])", test_text):
+            ok11.add(fid(f))
+        else:
+            ko11.add(fid(f))
+    rules["CF-11"] = result({fid(f) for f in exc}, ok11, ko11, None,
+                            "heuristica: el nombre aparece en src/tests o src/TaskPane/tests; no prueba TipoOutput=0/1")
+
+    # CF-12
+    ok12, ko12, d12 = set(), set(), {}
+    for rel, hits in docs.items():
+        if hits:
+            ko12.add(rel)
+            d12[rel] = hits
+        else:
+            ok12.add(rel)
+    rules["CF-12"] = result(list(docs), ok12, ko12,
+                            dict(coincidencias_total=sum(v["nevenx_con_nombre"] + v["function_aliases"] for v in d12.values()),
+                                 por_fichero=d12))
+    # info de decisiones
+    info = dict(
+        D1_funciones_con_CentrarDatos=sorted({fid(f) for f in exc if any(p["name"] == "CentrarDatos" for p in f["params"])}),
+        D1_funciones_con_Escala=sorted({fid(f) for f in exc if any(p["name"] == "Escala" for p in f["params"])}),
+        D2_y_primero=sorted(k for k, v in sigs.items() if v["y_primero"]),
+        D3_posicion_de_TipoOutput=dict(sorted(tipo_pos.items())),
+        D6_nombres_con_prefijo_de_familia_o_sufijo_C=sorted(
+            {fid(f) for f in exc if FAMILY_PREFIX.match(f["name"]) or f["name"].endswith(".C")}),
+    )
+    return rules, info, sigs
+
+
+DOC_EXT = {".md", ".mdx", ".tex", ".js", ".html", ".py", ".r", ".jl", ".qmd", ".txt", ".json", ".yaml", ".yml", ".ps1"}
+DOC_SKIP = {"node_modules", "Dist", "Build", "_deps", ".git", ".agents", "__pycache__", "Releases", "external"}
+RE_NEVENX = re.compile(r"NEVEN\.[rjpRJP]\(\s*\"[A-Za-z_][\w.]*\"\s*,")
+SELF = {"neven_lint.py", "test_neven_lint.py"}
+
+
+def scan_docs(repo_root):
+    out = {}
+    for sub in ("docs", "Install", "libreria", "TaskPane", "startup"):
+        base = os.path.join(repo_root, "src", sub)
+        for root, dirs, files in os.walk(base):
+            dirs[:] = [d for d in dirs if d not in DOC_SKIP]
+            for fn in files:
+                if fn in SELF or os.path.splitext(fn)[1].lower() not in DOC_EXT:
+                    continue
+                p = os.path.join(root, fn)
+                try:
+                    if os.path.getsize(p) > 3_000_000:
+                        continue
+                    t = read_text(p)
+                except OSError:
+                    continue
+                rel = os.path.relpath(p, repo_root).replace("\\", "/")
+                a = len(RE_NEVENX.findall(t))
+                b = t.count("_function_aliases")
+                out[rel] = dict(nevenx_con_nombre=a, function_aliases=b) if (a or b) else {}
+    return out
+
+
+def read_tests(repo_root):
+    parts = []
+    for sub in ("tests", os.path.join("TaskPane", "tests")):
+        base = os.path.join(repo_root, "src", sub)
+        for root, dirs, files in os.walk(base):
+            dirs[:] = [d for d in dirs if d not in DOC_SKIP]
+            for fn in files:
+                if fn in SELF:
+                    continue
+                if os.path.splitext(fn)[1].lower() in (".py", ".cc", ".h", ".R"):
+                    try:
+                        parts.append(read_text(os.path.join(root, fn)))
+                    except OSError:
+                        pass
+    return "\n".join(parts)
+
+
+def r5_info(file_info_dirs):
+    """D5: ficheros .R que usan R4XCL_Error y ficheros que ya usan #NEVEN!."""
+    a, b = [], []
+    for p in list_code_files(file_info_dirs):
+        t = read_text(p)
+        if "R4XCL_Error" in t:
+            a.append(os.path.basename(p))
+        if "#NEVEN!" in t:
+            b.append(os.path.basename(p))
+    return dict(D5_ficheros_con_R4XCL_Error=a, D5_ficheros_con_formato_NEVEN=b)
+
+
+# ---------------------------------------------------------------- ejecucion
+def analyze(source="repo", prod_dir=None, repo_root=REPO, with_docs=True):
+    lib = os.path.join(repo_root, "src", "libreria")
+    if source == "repo":
+        code_dirs = [os.path.join(lib, "R"), os.path.join(lib, "JULIA"), os.path.join(lib, "PYTHON")]
+        sc_dirs = [os.path.join(repo_root, "src", "Install", "functions"), os.path.join(repo_root, "src", "functions")]
+        alias_path = os.path.join(repo_root, "src", "Install", "functions", "aliases.json")
+        disp = os.path.join(lib, "R", "R4XCL-0-NevenX.R")
+        versioned = code_dirs
+        label = "repo (src/libreria + sidecars en src/Install/functions y src/functions)"
+    else:
+        code_dirs = sc_dirs = versioned = [source]
+        alias_path = os.path.join(source, "aliases.json")
+        disp = os.path.join(source, "R4XCL-0-NevenX.R")
+        label = f"directorio plano {source}"
+    funcs, file_info, sidecars, bad_json, aliases, r_table = collect(code_dirs, sc_dirs, alias_path, disp)
+    docs = scan_docs(repo_root) if with_docs else {}
+    tests = read_tests(repo_root)
+    vdirs = [os.path.join(lib, "R"), os.path.join(lib, "JULIA"), os.path.join(lib, "PYTHON")]
+    rules, info, sigs = run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table,
+                                  prod_dir if source == "repo" else None, vdirs, tests, docs)
+    info.update(r5_info(code_dirs))
+    conteo = defaultdict(lambda: defaultdict(int))
+    for f in funcs:
+        conteo[f["motor"]][f["kind"]] += 1
+    return dict(
+        fuente=label,
+        conteo_funciones={m: dict(v) for m, v in conteo.items()},
+        ficheros_codigo=len(file_info),
+        sidecars=len(sidecars),
+        aliases=len(aliases),
+        reglas=rules,
+        decisiones=info,
+        firmas={k: dict(v) for k, v in sigs.items()},
+    )
+
+
+def render_md(res, prod=None):
+    L = ["# Linea base del lint de conformidad (CF-01..CF-12), modo informe", ""]
+    L.append(f"Fuente: {res['fuente']}. Generado por `src/scripts/neven_lint.py`. No falla: solo informa.")
+    L.append("")
+    L.append("Firma estandar (D1-D3): " + ", ".join(f"{i + 1} {s}" for i, s in enumerate(STD)) + "; extras desde la posicion 8.")
+    L.append("")
+    L.append("## Conteo de funciones por motor y tipo")
+    L.append("")
+    for m, d in sorted(res["conteo_funciones"].items()):
+        L.append(f"- {m}: " + ", ".join(f"{k}={v}" for k, v in sorted(d.items())))
+    L.append(f"- Ficheros de codigo: {res['ficheros_codigo']}; sidecars: {res['sidecars']}; aliases (aliases.json): {res['aliases']}")
+    L.append("")
+    L.append("## Resumen por regla")
+    L.append("")
+    head = "| Regla | Descripcion | Aplicables | Cumplen | No cumplen |"
+    sep = "|---|---|---|---|---|"
+    if prod:
+        head += " Produccion: aplicables | cumplen | no cumplen |"
+        sep += "---|---|---|"
+    L += [head, sep]
+    for k in sorted(res["reglas"]):
+        r = res["reglas"][k]
+        row = f"| {k} | {RULES[k]} | {r['aplicables']} | {r['cumplen']} | {r['no_cumplen']} |"
+        if prod:
+            p = prod["reglas"][k]
+            row += f" {p['aplicables']} | {p['cumplen']} | {p['no_cumplen']} |"
+        L.append(row)
+    L.append("")
+    r5 = res["reglas"]["CF-05"]["detalle"]["fantasmas"]
+    r6 = res["reglas"]["CF-06"]["detalle"]["fantasmas"]
+    L.append(f"## Sidecars fantasma (CF-05): {len(r5)}")
+    L.append("")
+    L += [f"- `{k}` -> function_name_xll `{v}`" for k, v in r5.items()] or ["- ninguno"]
+    L.append("")
+    L.append(f"## Aliases fantasma (CF-06): {len(r6)}")
+    L.append("")
+    L += [f"- `{k}` -> `{v}`" for k, v in r6.items()] or ["- ninguno"]
+    L.append("")
+    for k in sorted(res["reglas"]):
+        r = res["reglas"][k]
+        L.append(f"## {k}: {RULES[k]}")
+        L.append("")
+        L.append(f"Aplicables {r['aplicables']}; cumplen {r['cumplen']}; no cumplen {r['no_cumplen']}.")
+        if r.get("nota"):
+            L.append(f"Nota: {r['nota']}")
+        L.append("")
+        if k == "CF-12":
+            d = r["detalle"]
+            L.append(f"Coincidencias totales: {d['coincidencias_total']}.")
+            for rel, h in sorted(d["por_fichero"].items()):
+                L.append(f"- {rel}: NEVEN.x(\"Nombre\",...) {h['nevenx_con_nombre']}, _function_aliases {h['function_aliases']}")
+            L.append("")
+            continue
+        if k in ("CF-02", "CF-03"):
+            d = res["reglas"][k]["detalle"]
+            for kk, vv in d.items():
+                if kk == "por_funcion":
+                    continue
+                if isinstance(vv, dict):
+                    L.append(f"- {kk}:")
+                    for a, b in vv.items():
+                        L.append(f"  - {a}: " + (", ".join(b) if isinstance(b, list) else str(b)))
+            L.append("")
+        elif r.get("detalle") and k not in ("CF-05", "CF-06"):
+            L.append("Detalle: `" + json.dumps(r["detalle"], ensure_ascii=False)[:1500] + "`")
+            L.append("")
+        elif k == "CF-06":
+            d = r["detalle"]
+            L.append(f"Totales: aliases.json {d['alias_json_total']}, tabla R {d['alias_tabla_R_total']}; "
+                     f"solo en JSON: {d['solo_en_aliases_json']}; solo en tabla R: {d['solo_en_tabla_R']}; "
+                     f"destino distinto: {d['destino_distinto_json_vs_R']}")
+            L.append("")
+        elif k == "CF-05":
+            d = r["detalle"]
+            L.append(f"Sidecars sin function_name_xll (solo Studio/DataLab): {d['sidecars_sin_function_name_xll']}; "
+                     f"JSON invalido: {d['json_invalido']}")
+            L.append("")
+        L.append("Cumplen: " + (", ".join(f"`{x}`" for x in r["lista_cumplen"]) or "ninguno"))
+        L.append("")
+        L.append("No cumplen: " + (", ".join(f"`{x}`" for x in r["lista_no_cumplen"]) or "ninguno"))
+        L.append("")
+    L.append("## Indicadores por decision (D1-D6)")
+    L.append("")
+    for k, v in res["decisiones"].items():
+        if isinstance(v, dict):
+            L.append(f"- {k}: {v}")
+        else:
+            L.append(f"- {k} ({len(v)}): " + (", ".join(f"`{x}`" for x in v) or "ninguno"))
+    L.append("")
+    L.append("D4 (encabezado en la primera fila) no es medible por analisis estatico; se verificara con los tests dorados (CF-11).")
+    L.append("")
+    return "\n".join(L)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Lint de conformidad al contrato unico de funciones de NEVEN (modo informe)")
+    ap.add_argument("--prod-dir", help="directorio de produccion (p. ej. C:\\NEVEN\\functions): activa CF-10 y la columna de produccion")
+    ap.add_argument("--repo-root", default=REPO)
+    ap.add_argument("--out-json")
+    ap.add_argument("--out-md")
+    a = ap.parse_args(argv)
+    try:
+        res = analyze("repo", a.prod_dir, a.repo_root)
+        prod = analyze(a.prod_dir, None, a.repo_root) if a.prod_dir and os.path.isdir(a.prod_dir) else None
+    except Exception as e:  # pragma: no cover
+        print(f"neven_lint: error interno: {e!r}", file=sys.stderr)
+        return 2
+    md = render_md(res, prod)
+    payload = dict(modo="informe", repositorio=res, produccion=prod)
+    if a.out_json:
+        os.makedirs(os.path.dirname(os.path.abspath(a.out_json)), exist_ok=True)
+        with open(a.out_json, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=1, sort_keys=True)
+    if a.out_md:
+        os.makedirs(os.path.dirname(os.path.abspath(a.out_md)), exist_ok=True)
+        with open(a.out_md, "w", encoding="utf-8") as f:
+            f.write(md)
+    if not a.out_md:
+        sys.stdout.buffer.write(md.encode("utf-8", errors="replace") + b"\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
