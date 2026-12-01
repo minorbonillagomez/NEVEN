@@ -225,6 +225,7 @@ componentes:
         - "ControlR/src/rinterface_win.cc"   # R callbacks: ReadConsole, WriteConsole
         - "ControlR/src/rinterface_common.cc"# RCall(), RExec(), ListScriptFunctions
         - "ControlR/src/rcall_seh.cc"        # SEH guard para llamadas R
+        - "ControlR/include/r_call_args.h"   # plan de argumentos (omite kMissing) y formato de error D5
 
     produccion:
       ruta: "C:/NEVEN/ControlR.exe"
@@ -254,6 +255,19 @@ componentes:
         - nombre: "management"
           descripcion: "recibe 'break' para RSetUserBreak()"
 
+    argumentos_nombrados: >
+      Con "named_arguments": true en la entrada de R de neven-languages.json, el XLL
+      nombra cada argumento con formals() (NEVEN$list.functions) y RCallSEXP omite por
+      nombre los kMissing (rcall::PlanCallArguments), de modo que un hueco toma el
+      defecto de la funcion de R. Sin el flag los argumentos van sin nombre y se
+      compactan (comportamiento de Julia y Python, Fase 2). NevenX.R no usa nombres:
+      .nevenx_dispatch sigue recibiendo argumentos compactados.
+    errores_r: >
+      RCall devuelve el error real de R con formato D5 "#NEVEN! R.<funcion>: <mensaje>"
+      (rcall::FormatRCallError: una linea, sin el prefijo "Error in ...:", maximo 300
+      caracteres). Para NevenX la etiqueta es el procedimiento (primer argumento).
+      "R parse error" de RExec/ReadSourceFile no cambia. Julia y Python adoptan el
+      formato en la Fase 2.
     invariantes:
       - id: INV-CR-01
         descripcion: >

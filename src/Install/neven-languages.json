@@ -6,6 +6,7 @@
     "extensions": [ "r", "R" ],
     "command_arguments": "-r \"$HOME\"",
     "prepend_path": "$HOME\\bin\\x64",
+    "named_arguments": true,
     "priority": 10,
     "startup_resource": "startup.r"
   },

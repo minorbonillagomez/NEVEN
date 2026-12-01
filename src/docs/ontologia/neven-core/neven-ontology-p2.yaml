@@ -133,6 +133,10 @@ componentes:
           TipoOutput SIEMPRE en posicion a2 (pos 4 del usuario).
           La excepcion de compresion es la unica excepcion documentada y ya
           esta implementada en .nevenx_dispatch.
+          Nota: el XLL no nombra los argumentos de NevenX.R (RJ_Call_Dispatch no usa
+          named_arguments), por lo que ControlR sigue compactando los huecos y las
+          dos excepciones (a0 escalar, a1 escalar sin a1 en el sidecar) siguen vigentes.
+          Nombrar los argumentos de NevenX es Fase 2.
         como_verificar: "Leer codigo de .nevenx_dispatch: TipoOutput <- .nevenx_as_scalar(a2, ...)"
 
       - id: INV-NX-04

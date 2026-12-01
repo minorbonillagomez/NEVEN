@@ -20,6 +20,7 @@
 #include "controlr.h"
 #define NEVEN_DYNAMIC_LOAD
 #include "controlr_common.h"
+#include "r_call_args.h"
 #include "console_graphics_device.h"
 #include "spreadsheet_graphics_device.h"
 #include "convert.h"
@@ -351,27 +352,15 @@ SEXP RCallSEXP(const RJ2XCLBuffers::CompositeFunctionCall &fc, bool wait, int &e
   }
   else {
 
-    int index = 0;
+    // kMissing se omite; con named_arguments el hueco toma el defecto de la funcion de R.
+    const auto plan = rcall::PlanCallArguments(fc);
     std::vector<std::string> names;
-
-    for (int i = 0; i < len; i++) {
-      const auto &argument = fc.arguments(i);
-      if (argument.value_case() != RJ2XCLBuffers::Variable::ValueCase::kMissing) {
-        if (argument.name() == "...") names.push_back("");
-        else names.push_back(argument.name());
-      }
-    }
-
-    SEXP sargs = Rf_allocVector(VECSXP, names.size());
+    for (const auto &slot : plan) names.push_back(slot.name);
+    SEXP sargs = Rf_allocVector(VECSXP, plan.size());
     PROTECT(sargs);
-
-    for (int i = 0; i < len; i++) {
-      const auto &argument = fc.arguments(i);
-      if (argument.value_case() != RJ2XCLBuffers::Variable::ValueCase::kMissing) {
-        SET_VECTOR_ELT(sargs, index++, VariableToSEXP(argument));
-      }
+    for (size_t k = 0; k < plan.size(); k++) {
+      SET_VECTOR_ELT(sargs, k, VariableToSEXP(fc.arguments(plan[k].index)));
     }
-
     SetNames(sargs, names);
     
     SEXP env = R_GlobalEnv;
@@ -890,7 +879,10 @@ RJ2XCLBuffers::CallResponse& RCall(RJ2XCLBuffers::CallResponse &rsp, const RJ2XC
   SEXP result = PROTECT(RCallSEXP(call.function_call(), wait, err));
 
   if (err) {
-    rsp.set_err("parse error");
+    // Error real de R con formato D5 (#NEVEN! R.<funcion>: <mensaje>).
+    // Julia ("julia exception") y Python (#VALUE!) adoptan este formato en la Fase 2.
+    const char *errmsg = R_curErrorBuf();
+    rsp.set_err(rcall::FormatRCallError(rcall::ProcedureLabel(call.function_call()), errmsg ? errmsg : ""));
   }
   else
   {
