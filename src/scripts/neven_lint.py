@@ -8,12 +8,12 @@ Uso (desde la raiz del repositorio):
         --out-md   .agents/tasks/contrato-unico/linea-base.md
 
 Analisis estatico sobre ficheros: no arranca R, Julia, Python embebido ni Excel.
-Mide las reglas CF-01..CF-14 (report.md, seccion 5.9) ajustadas a las decisiones
+Mide las reglas CF-01..CF-15 (report.md, seccion 5.9) ajustadas a las decisiones
 D1-D6 de decisiones.md. En modo informe el codigo de salida es siempre 0, salvo
 que el propio script no pueda ejecutarse (2).
 
 Modo --enforce (Fase 1, C5): compara las violaciones actuales de CF-01..CF-10 y CF-12
-con la lista blanca (CF-13 y CF-14 se exigen sin lista blanca) src/scripts/neven_lint_allowlist.json (generada desde la linea base
+con la lista blanca (CF-13, CF-14 y CF-15 se exigen sin lista blanca) src/scripts/neven_lint_allowlist.json (generada desde la linea base
 con --write-allowlist). Sale con 1 si hay una violacion que no esta en la lista blanca,
 es decir, una funcion, sidecar, alias o fichero nuevo que incumple el contrato. CF-11
 (heuristica de tests) no se hace cumplir. CF-10 solo se evalua con --prod-dir.
@@ -60,6 +60,7 @@ RULES = {
     "CF-12": "Documentos: sin =NEVEN.x(\"Nombre\", ...) ni cita a _function_aliases",
     "CF-13": "Ayuda de la funcion y de cada argumento <= 255 caracteres (limite de xlfRegister; sin lista blanca)",
     "CF-14": "Graficos: sin BERT.graphics.device ni dispositivos graficos (png, pdf, ggsave, savefig...) fuera del helper del visor; sin lista blanca",
+    "CF-15": "Julia: todo using/import de los .jl de la libreria es stdlib o paquete del entorno/sysimage de NEVEN; sin lista blanca",
 }
 HELP_MAX = 255
 R_INTERNAL_NAMES = {"Extraer_outputs", "AD_plot_rolcor_estim_heatmap"}
@@ -496,6 +497,30 @@ def cf14_hits(path, raw):
     return hits
 
 
+# CF-15: paquetes que ControlJulia puede cargar sin instalar nada: stdlib de Julia 1.12 + entorno por defecto
+# (~/.julia/environments/v1.12) + sysimage (build-julia-sysimage.jl) + el modulo NEVEN de startup.jl.
+JL_STDLIB = {
+    "ArgTools", "Artifacts", "Base64", "CRC32c", "Dates", "DelimitedFiles", "Distributed", "Downloads", "FileWatching",
+    "Future", "InteractiveUtils", "LazyArtifacts", "LibCURL", "LibGit2", "Libdl", "LinearAlgebra", "Logging", "Markdown",
+    "Mmap", "NetworkOptions", "Pkg", "Printf", "Profile", "REPL", "Random", "SHA", "Serialization", "SharedArrays",
+    "Sockets", "SparseArrays", "Statistics", "StyledStrings", "TOML", "Tar", "Test", "UUIDs", "Unicode",
+}
+JL_ENTORNO = {"CairoMakie", "ColorSchemes", "Colors", "DataFrames", "Distributions", "PackageCompiler", "Pluto", "NEVEN"}
+JL_PAQUETES_PERMITIDOS = JL_STDLIB | JL_ENTORNO | {"Base", "Core", "Main"}
+RE_JL_USING = re.compile(r"^\s*(?:using|import)\s+([^#\n]+)")
+def jl_paquetes(raw):
+    """Paquetes raiz de los using/import de un .jl (ignora comentarios y modulos relativos como `using .X`)."""
+    pk = set()
+    for ln in raw.decode("utf-8", errors="replace").lstrip("\ufeff").split("\n"):
+        for sent in ln.split(";"):
+            m = RE_JL_USING.match(sent)
+            if not m:
+                continue
+            for item in m.group(1).split(":")[0].split(","):
+                tok = item.strip().split(" ")[0]
+                if tok and not tok.startswith("."):
+                    pk.add(tok.split(".")[0])
+    return pk
 def collect(dirs, sidecar_dirs, alias_path, dispatcher_path):
     files = list_code_files(dirs)
     funcs = []
@@ -519,6 +544,8 @@ def collect(dirs, sidecar_dirs, alias_path, dispatcher_path):
                                      if re.match(r"^\s+(suppressPackageStartupMessages\(\s*)?(library|require)\(", ln)),
             )
         info["graficos_prohibidos"] = cf14_hits(p, b)
+        if motor == "J":
+            info["paquetes_no_disponibles"] = sorted(jl_paquetes(b) - JL_PAQUETES_PERMITIDOS)
         file_info.append(info)
     sidecars, bad_json = load_sidecars(sidecar_dirs)
     aliases = load_aliases(alias_path)
@@ -746,6 +773,12 @@ def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, 
     rules["CF-14"] = result([i["file"] for i in f14], {i["file"] for i in f14} - ko14, ko14,
                             dict(llamadas={i["file"]: i["graficos_prohibidos"] for i in f14 if i.get("graficos_prohibidos")}),
                             "todo grafico sale por el helper del visor; excepciones: helpers y funciones .Studio")
+    # CF-15
+    f15 = [i for i in file_info if i["motor"] == "J"]
+    ko15 = {i["file"] for i in f15 if i.get("paquetes_no_disponibles")}
+    rules["CF-15"] = result([i["file"] for i in f15], {i["file"] for i in f15} - ko15, ko15,
+                            dict(paquetes={i["file"]: i["paquetes_no_disponibles"] for i in f15 if i.get("paquetes_no_disponibles")}),
+                            "un using/import de un paquete ausente del entorno hace fallar la carga del fichero completo")
     # info de decisiones
     info = dict(
         D1_funciones_con_CentrarDatos=sorted({fid(f) for f in exc if any(p["name"] == "CentrarDatos" for p in f["params"])}),
@@ -854,7 +887,7 @@ def analyze(source="repo", prod_dir=None, repo_root=REPO, with_docs=True):
 
 
 def render_md(res, prod=None):
-    L = ["# Linea base del lint de conformidad (CF-01..CF-14), modo informe", ""]
+    L = ["# Linea base del lint de conformidad (CF-01..CF-15), modo informe", ""]
     L.append(f"Fuente: {res['fuente']}. Generado por `src/scripts/neven_lint.py`. No falla: solo informa.")
     L.append("")
     L.append("Firma estandar (D1-D3): " + ", ".join(f"{i + 1} {s}" for i, s in enumerate(STD)) + "; extras desde la posicion 8.")
@@ -947,8 +980,8 @@ def render_md(res, prod=None):
     return "\n".join(L)
 
 
-ENFORCED = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-06", "CF-07", "CF-08", "CF-09", "CF-10", "CF-12", "CF-13", "CF-14"]
-SIN_LISTA_BLANCA = {"CF-13", "CF-14"}  # romper el registro hace que la funcion no exista: no admite excepciones
+ENFORCED = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-06", "CF-07", "CF-08", "CF-09", "CF-10", "CF-12", "CF-13", "CF-14", "CF-15"]
+SIN_LISTA_BLANCA = {"CF-13", "CF-14", "CF-15"}  # romper el registro hace que la funcion no exista: no admite excepciones
 DEFAULT_ALLOWLIST = os.path.join(SRC, "scripts", "neven_lint_allowlist.json")
 
 

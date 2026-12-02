@@ -9,7 +9,6 @@
 # un texto HTML (empieza por "<") o la ruta a un .png/.jpg/.gif/.svg/.html.
 # Es el unico lugar donde se permite guardar una figura (regla CF-14 del lint).
 
-using JSON3
 using SHA
 using Base64
 using Dates
@@ -17,7 +16,77 @@ using Dates
 const _NV_LIMITE_BYTES = 5 * 1024 * 1024
 const _NV_MAX_CLAVES = 12
 const _NV_MAX_DIAS = 7
-
+# Serializador JSON minimo (solo Base): el entorno de ControlJulia no trae JSON3 ni JSON.
+# Dict/Vector/Tuple/Matrix/Number/String/Symbol/Bool/nothing/missing; NaN e Inf salen como null.
+function _nv_json_str(io::IO, s::AbstractString)
+    write(io, '"')
+    for c in s
+        if c == '"'
+            write(io, "\\\"")
+        elseif c == '\\'
+            write(io, "\\\\")
+        elseif c == '\n'
+            write(io, "\\n")
+        elseif c == '\r'
+            write(io, "\\r")
+        elseif c == '\t'
+            write(io, "\\t")
+        elseif c < ' '
+            write(io, "\\u" * lpad(string(UInt32(c), base = 16), 4, '0'))
+        else
+            write(io, c)
+        end
+    end
+    write(io, '"')
+end
+function _nv_json_lista(io::IO, xs)
+    write(io, '[')
+    primero = true
+    for x in xs
+        primero || write(io, ',')
+        primero = false
+        _nv_json(io, x)
+    end
+    write(io, ']')
+end
+function _nv_json(io::IO, x)
+    if x === nothing || x === missing
+        write(io, "null")
+    elseif x isa Bool
+        write(io, x ? "true" : "false")
+    elseif x isa Integer
+        write(io, string(x))
+    elseif x isa Real
+        f = Float64(x)
+        write(io, isfinite(f) ? string(f) : "null")
+    elseif x isa AbstractString || x isa Symbol || x isa AbstractChar
+        _nv_json_str(io, string(x))
+    elseif x isa AbstractDict
+        write(io, '{')
+        primero = true
+        for (k, v) in x
+            primero || write(io, ',')
+            primero = false
+            _nv_json_str(io, string(k))
+            write(io, ':')
+            _nv_json(io, v)
+        end
+        write(io, '}')
+    elseif x isa NamedTuple
+        _nv_json(io, Dict(string(k) => v for (k, v) in pairs(x)))
+    elseif x isa AbstractMatrix
+        _nv_json_lista(io, (x[i, :] for i in axes(x, 1)))
+    elseif x isa AbstractArray || x isa Tuple || x isa AbstractSet
+        _nv_json_lista(io, x)
+    else
+        _nv_json_str(io, string(x))
+    end
+end
+function _nv_json_write(x)
+    io = IOBuffer()
+    _nv_json(io, x)
+    return String(take!(io))
+end
 _neven_visor_dir() = joinpath(get(ENV, "NEVEN_HOME", "C:/NEVEN"), "bridge", "visor")
 
 function _nv_nombre(nombre::AbstractString)
@@ -46,7 +115,7 @@ function _nv_ascii_json(json::AbstractString)
 end
 
 function _nv_plotly(fig)
-    js = _nv_ascii_json(JSON3.write(fig))
+    js = _nv_ascii_json(_nv_json_write(fig))
     return "<neven-plotly>" * base64encode(js) * "</neven-plotly>"
 end
 
@@ -124,7 +193,7 @@ function _neven_visor(grafico; nombre, titulo = nothing, huella = nothing, celda
     try
         mkpath(dir)
         open(tmp, "w") do io
-            write(io, JSON3.write(env))
+            write(io, _nv_json_write(env))
         end
         mv(tmp, ruta; force = true)
     catch e

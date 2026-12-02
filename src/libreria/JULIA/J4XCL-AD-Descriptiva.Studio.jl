@@ -1,7 +1,7 @@
 # ═══════════════════════════════════════════════════════════════════════════════
 # NEVEN Data Lab — Wrapper Studio Julia: Estadísticas Descriptivas
 # Función: AD_Descriptiva_Studio
-# Requiere: JSON3 (incluido en la sysimage NEVEN)
+# Requiere: solo la stdlib (Statistics)
 # ═══════════════════════════════════════════════════════════════════════════════
 
 using Statistics

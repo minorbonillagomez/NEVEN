@@ -151,3 +151,21 @@ def test_cf14_helpers_y_funciones_studio_estan_exentos(tmp_path):
 def test_cf14_el_repo_real_cumple_sin_lista_blanca():
     res = neven_lint.analyze("repo", None, neven_lint.REPO, with_docs=False)
     assert res["reglas"]["CF-14"]["lista_no_cumplen"] == [], res["reglas"]["CF-14"].get("detalle")
+
+def test_cf15_using_de_paquete_ausente_falla_sin_lista_blanca(tmp_path):
+    root = _repo_con(tmp_path)
+    lib = os.path.join(root, "src", "libreria", "JULIA")
+    casos = {"ZZ-json.jl": "using JSON3\n", "ZZ-lista.jl": "using Statistics, JSON\n", "ZZ-import.jl": "import YAML: load\n",
+             "ZZ-punto.jl": "x = 1; using Plots.PlotUtils\n"}
+    ok = {"ZZ-ok.jl": "using LinearAlgebra, Statistics\nimport Pkg\nusing .Local\n# using JSON3\n", "ZZ-env.jl": "using DataFrames: DataFrame\n"}
+    for nombre, cuerpo in {**casos, **ok}.items():
+        with open(os.path.join(lib, nombre), "w", encoding="ascii", newline="\n") as f:
+            f.write(cuerpo)
+    res = _analyze(root)
+    ko = res["reglas"]["CF-15"]["lista_no_cumplen"]
+    assert sorted(ko) == sorted(casos), res["reglas"]["CF-15"].get("detalle")
+    allow = {"reglas": {"CF-15": list(casos)}}
+    assert sorted(neven_lint.enforce(res, allow)[0]["CF-15"]) == sorted(casos)
+def test_cf15_el_repo_real_cumple_sin_lista_blanca():
+    res = neven_lint.analyze("repo", None, neven_lint.REPO, with_docs=False)
+    assert res["reglas"]["CF-15"]["lista_no_cumplen"] == [], res["reglas"]["CF-15"].get("detalle")
