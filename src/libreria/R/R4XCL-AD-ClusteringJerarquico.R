@@ -14,7 +14,7 @@ Jerarquico <- function(
     Escala = 0,
     Categorica = 0,
     Filtro = NULL,
-    TipoOutput = 1,
+    TipoOutput = 0,
     SetDatosPredecir = NULL,
     K = 3,
     Metodo = 1,
@@ -27,3 +27,6 @@ Jerarquico <- function(
   Slots <- AD_ClusteringJerarquico.Studio(DT, K, isTRUE(as.numeric(Escala) == 1), Metodo, Distancia)
   return(R4XCL_INT_SLOTS(Slots, TipoOutput))
 }
+attr(Jerarquico, "description") <- "Clustering jerarquico aglomerativo. TipoOutput: 0=ayuda"
+attr(Jerarquico, "category") <- "Analisis de Datos"
+attr(Jerarquico, "tipo_outputs") <- c("Ayuda", "asignaciones", "resumen_clusters", "centroides", "alturas_fusion")

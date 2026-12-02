@@ -18,7 +18,7 @@ ECM <- function(
     Escala = 0,
     Categorica = 0,
     Filtro = NULL,
-    TipoOutput = 1,
+    TipoOutput = 0,
     SetDatosPredecir = NULL,
     MaxRezagos = 8,
     CriterioSel = 2,
@@ -32,6 +32,9 @@ ECM <- function(
   Slots <- ST_ECM.Studio(DT, MaxRezagos, CriterioSel, NivelCoint, TipoPrueba)
   return(R4XCL_INT_SLOTS(Slots, TipoOutput))
 }
+attr(ECM, "description") <- "Cointegracion y modelo de correccion de errores (ECM/VECM). TipoOutput: 0=ayuda"
+attr(ECM, "category") <- "Series de tiempo"
+attr(ECM, "tipo_outputs") <- c("Ayuda", "resumen_ECM", "raiz_unitaria", "johansen_test", "terminos_ECT")
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # VAR: vectores autorregresivos
@@ -42,7 +45,7 @@ VAR <- function(
     Escala = 0,
     Categorica = 0,
     Filtro = NULL,
-    TipoOutput = 1,
+    TipoOutput = 0,
     SetDatosPredecir = NULL,
     MaxRezagos = 8,
     CriterioSel = 1,
@@ -56,3 +59,6 @@ VAR <- function(
   Slots <- ST_VAR.Studio(DT, MaxRezagos, CriterioSel, TipoConst, HorizontePron)
   return(R4XCL_INT_SLOTS(Slots, TipoOutput))
 }
+attr(VAR, "description") <- "Vector autorregresivo (VAR) con seleccion de rezagos y pronosticos. TipoOutput: 0=ayuda"
+attr(VAR, "category") <- "Series de tiempo"
+attr(VAR, "tipo_outputs") <- c("Ayuda", "resumen_VAR", "criterios_rezagos", "coeficientes", "pronostico")

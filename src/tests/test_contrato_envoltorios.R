@@ -58,9 +58,9 @@ test_that("series y agrupamiento", {
 })
 
 test_that("errores claros: falta un rango obligatorio o el TipoOutput no existe", {
-  expect_error(FGLS(X), "SetDatosY es obligatorio")
-  expect_error(DavidsonMacKinnon(X, Y), "SetDatosXB")
-  expect_error(Heckit(X, Y), "SetDatosS")
+  expect_error(FGLS(X, TipoOutput = 1), "SetDatosY es obligatorio")
+  expect_error(DavidsonMacKinnon(X, Y, TipoOutput = 1), "SetDatosXB")
+  expect_error(Heckit(X, Y, TipoOutput = 1), "SetDatosS")
   skip_if_not_installed("jsonlite")
   expect_error(FGLS(X, Y, 0, 0, NULL, 9), "TipoOutput 9 no existe")
 })

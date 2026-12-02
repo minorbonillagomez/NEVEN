@@ -19,7 +19,7 @@ FGLS <- function(
     Escala = 0,
     Categorica = 0,
     Filtro = NULL,
-    TipoOutput = 1,
+    TipoOutput = 0,
     SetDatosPredecir = NULL,
     NivelAlpha = 0.05
 )
@@ -30,6 +30,9 @@ FGLS <- function(
   Slots <- RG_FGLS.Studio(DT$Y, DT$X, NivelAlpha)
   return(R4XCL_INT_SLOTS(Slots, TipoOutput))
 }
+attr(FGLS, "description") <- "Minimos cuadrados generalizados factibles (FGLS) con correccion de heterocedasticidad. TipoOutput: 0=ayuda"
+attr(FGLS, "category") <- "Regresion"
+attr(FGLS, "tipo_outputs") <- c("Ayuda", "coeficientes_FGLS", "coeficientes_OLS", "bondad_de_ajuste", "nota")
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # NeweyWest: errores estandar HAC
@@ -40,7 +43,7 @@ NeweyWest <- function(
     Escala = 0,
     Categorica = 0,
     Filtro = NULL,
-    TipoOutput = 1,
+    TipoOutput = 0,
     SetDatosPredecir = NULL,
     Rezagos = NULL,
     NivelAlpha = 0.05
@@ -52,6 +55,9 @@ NeweyWest <- function(
   Slots <- RG_Newey_West.Studio(DT$Y, DT$X, Rezagos, NivelAlpha)
   return(R4XCL_INT_SLOTS(Slots, TipoOutput))
 }
+attr(NeweyWest, "description") <- "Errores estandar HAC de Newey-West. TipoOutput: 0=ayuda"
+attr(NeweyWest, "category") <- "Regresion"
+attr(NeweyWest, "tipo_outputs") <- c("Ayuda", "coeficientes_HAC", "coeficientes_OLS", "nota")
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # RESET: prueba de especificacion de Ramsey
@@ -62,7 +68,7 @@ RESET <- function(
     Escala = 0,
     Categorica = 0,
     Filtro = NULL,
-    TipoOutput = 1,
+    TipoOutput = 0,
     SetDatosPredecir = NULL,
     Potencia = 2,
     NivelAlpha = 0.05
@@ -74,6 +80,9 @@ RESET <- function(
   Slots <- RG_RESET.Studio(DT$Y, DT$X, Potencia, NivelAlpha)
   return(R4XCL_INT_SLOTS(Slots, TipoOutput))
 }
+attr(RESET, "description") <- "Prueba de especificacion de Ramsey (RESET). TipoOutput: 0=ayuda"
+attr(RESET, "category") <- "Regresion"
+attr(RESET, "tipo_outputs") <- c("Ayuda", "prueba_RESET", "modelo_base", "interpretacion")
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # DavidsonMacKinnon: prueba J entre dos modelos no anidados
@@ -85,7 +94,7 @@ DavidsonMacKinnon <- function(
     Escala = 0,
     Categorica = 0,
     Filtro = NULL,
-    TipoOutput = 1,
+    TipoOutput = 0,
     SetDatosPredecir = NULL,
     SetDatosXB = NULL,
     NivelAlpha = 0.05
@@ -101,6 +110,9 @@ DavidsonMacKinnon <- function(
   Slots <- RG_Davidson_MacKinnon.Studio(DT$Y, DT$X, XB, NivelAlpha)
   return(R4XCL_INT_SLOTS(Slots, TipoOutput))
 }
+attr(DavidsonMacKinnon, "description") <- "Prueba J de Davidson-MacKinnon entre dos modelos no anidados. TipoOutput: 0=ayuda"
+attr(DavidsonMacKinnon, "category") <- "Regresion"
+attr(DavidsonMacKinnon, "tipo_outputs") <- c("Ayuda", "jtest_resultados", "comparativa_modelos", "decision")
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # Heckit: modelo de seleccion muestral de Heckman
@@ -114,7 +126,7 @@ Heckit <- function(
     Escala = 0,
     Categorica = 0,
     Filtro = NULL,
-    TipoOutput = 1,
+    TipoOutput = 0,
     SetDatosPredecir = NULL,
     SetDatosS = NULL,
     SetDatosXSeleccion = NULL,
@@ -136,3 +148,6 @@ Heckit <- function(
   Slots <- RG_HECKIT.Studio(DT$Y, DT$X, S, XS, NivelAlpha)
   return(R4XCL_INT_SLOTS(Slots, TipoOutput))
 }
+attr(Heckit, "description") <- "Modelo de seleccion muestral de Heckman (Heckit). TipoOutput: 0=ayuda"
+attr(Heckit, "category") <- "Regresion"
+attr(Heckit, "tipo_outputs") <- c("Ayuda", "tabla_cientifica", "ecuacion_resultado", "ecuacion_seleccion", "diagnostico_seleccion", "resumen_modelo")
