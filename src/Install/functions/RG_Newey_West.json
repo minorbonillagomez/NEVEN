@@ -58,60 +58,54 @@
                                        ]
                        }
                    ],
-    "function_name_xll":  "MR_Newey_West",
+    "categoria":  "Regresión",
+    "function_name_xll":  "NeweyWest",
     "nevenx_positions":  {
-                             "a0":  {
-                                        "name":  "SetDatosY",
-                                        "label":  "Variable dependiente Y",
-                                        "type":  "range",
-                                        "required":  true,
-                                        "default":  null
-                                    },
-                             "a1":  {
-                                        "name":  "SetDatosX",
-                                        "label":  "Variables independientes X",
-                                        "type":  "range",
-                                        "required":  true,
-                                        "default":  null
-                                    },
-                             "a3":  {
-                                        "name":  "Escala",
-                                        "label":  "Estandarizar variables (0=No, 1=Si)",
-                                        "type":  "boolean",
-                                        "required":  false,
-                                        "default":  0
-                                    },
-                             "a4":  {
-                                        "name":  "Filtro",
-                                        "label":  "Excluir observaciones (0=incluir)",
-                                        "type":  "range",
-                                        "required":  false,
-                                        "default":  null
-                                    },
-                             "a5":  {
-                                        "name":  "Constante",
-                                        "label":  "Incluir intercepto (0=No, 1=Si)",
-                                        "type":  "boolean",
-                                        "required":  false,
-                                        "default":  1
-                                    }
-                         },
+        "a0":  {
+            "name":  "SetDatosY",
+            "label":  "Variable dependiente Y (rango con encabezado)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a1":  {
+            "name":  "SetDatosX",
+            "label":  "Variables independientes X (rango con encabezado)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a3":  {
+            "name":  "Escala",
+            "label":  "Estandarizar variables (0=No, 1=Si)",
+            "type":  "boolean",
+            "required":  false,
+            "default":  0
+        },
+        "a4":  {
+            "name":  "Filtro",
+            "label":  "Excluir observaciones (0=incluir)",
+            "type":  "range",
+            "required":  false,
+            "default":  null
+        }
+    },
     "tipo_outputs":  [
-                         {
-                             "id":  0,
-                             "label":  "Ayuda -- parametros y outputs disponibles"
-                         },
-                         {
-                             "id":  1,
-                             "label":  "OLS con errores HAC Newey-West"
-                         },
-                         {
-                             "id":  2,
-                             "label":  "Coeficientes + errores estandar HAC"
-                         },
-                         {
-                             "id":  3,
-                             "label":  "Metricas estructuradas"
-                         }
-                     ]
+        {
+            "id":  0,
+            "label":  "Ayuda -- salidas disponibles"
+        },
+        {
+            "id":  1,
+            "label":  "Coeficientes con errores estándar HAC Newey-West"
+        },
+        {
+            "id":  2,
+            "label":  "Coeficientes MCO"
+        },
+        {
+            "id":  3,
+            "label":  "Nota del método"
+        }
+    ]
 }

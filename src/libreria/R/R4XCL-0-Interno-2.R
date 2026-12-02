@@ -157,7 +157,8 @@ R4XCL_INT_PROCEDIMIENTOS <- function()
         "[10] Contribución de variables",
         "[11] Predicción fuera de muestra",
         "[12] Gráfico Biplot",
-        "[13] Tabla_Completa_Outputs"
+        "[13] Tabla_Completa_Outputs",
+        "[14] Informe visual en el Viewer"
       )
   
   Mat_Algebra <-  
@@ -269,7 +270,7 @@ R4XCL_INT_DIALOGOS <- function()
     TipoOutput.Binario = "1:Modelo, 2:Probabilidad Estimada, 3:Predicción, 4:Test HL, 5:Efectos Marginales",
     TipoOutput.Lineal  = "1:Modelo, 2:Y Estimado, 3:Predicción, 4:Efectos Marginales, 5: Multicolinealidad, 6: Heterocedasticidad, 7:Estimación Robusta, 8: Outliers, 9:Especificación, 10: Salvar Modelo",
     TipoOutput.KM      = "1:Clasificación, 2:Centros, 3:Variabilidad INTRA clase, 4:Variabilidad Total, 5:Parámetros de Proceso, 6:GAP, 7:K-?ptimo",
-    TipoOutput.ACP     = "1:Matriz de Correlación, 2:Coordenadas: Variables, 3:Coordenadas: Individuos, 4:COS^2: INDs, 5:Contribución:INDs, 6:Valores Propios, 7:COS^2: VARs, 8:Contribución:VARs, 9:Predicción, 10:Gráfico VARs|INDs",
+    TipoOutput.ACP     = "1:Matriz de Correlaci?n, 2:Matriz de Covarianza, 3:Gr?fico de Correlaciones, 4:Cargas y Valores Propios, 5:Coordenadas de Individuos, 6:COS^2 de Individuos, 7:Contribuci?n de Individuos, 8:Valores Propios y Varianza, 9:COS^2 de Variables, 10:Contribuci?n de Variables, 11:Predicci?n fuera de muestra, 12:Biplot, 13:Tabla completa, 14:Informe visual en el Viewer",
     TipoOutput.MT      = "1:Factorización Choleski, 2:Valores Propios, 3:Vectores Propios, 4:QR Decomposition, 5:Matriz Inversa, 6:Singular Value Decomposition, 7: Diagonal, 8:Transpuesta",
     Variable_i         = "Variable que identifica a los individuos",
     Variable_t         = "Variable que identifica el tiempo",

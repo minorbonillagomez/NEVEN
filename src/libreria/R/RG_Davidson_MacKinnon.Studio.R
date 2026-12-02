@@ -71,8 +71,8 @@ RG_Davidson_MacKinnon.Studio <- function(data_Y,
   # jtest retorna una tabla con 2 filas: [1] = modelo original, [2] = con fitted rival
   p_AvB <- jtest_AvB[2, "Pr(>|t|)"]
   p_BvA <- jtest_BvA[2, "Pr(>|t|)"]
-  t_AvB <- jtest_AvB[2, "t"]
-  t_BvA <- jtest_BvA[2, "t"]
+  t_AvB <- jtest_AvB[2, "t value"]
+  t_BvA <- jtest_BvA[2, "t value"]
 
   sig_AvB <- p_AvB < NivelAlpha
   sig_BvA <- p_BvA < NivelAlpha

@@ -2,7 +2,7 @@
 # ANALISIS DE COMPONENTES PRINCIPALES                  +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-AD_ACP.C <- function(
+ACP <- function(
                      SetDatosX, 
                      Escala=0,
                      Filtro=NULL,
@@ -158,23 +158,25 @@ AD_ACP.C <- function(
     OutPut    <- t(apply(var.cos2, MARGIN = 1, contrib, comp.cos2))
     
   }else if(TipoOutput == 11){  
-    
-    if(missing(SetDatosPredecir)){
-      
+    #:::::::::::::::::::::::::::::::    
+    # Prediccion fuera de muestra
+    #:::::::::::::::::::::::::::::::
+    sin_datos <- is.null(SetDatosPredecir) || length(SetDatosPredecir) == 0 ||
+                 (!is.null(dim(SetDatosPredecir)) && nrow(SetDatosPredecir) < 2)
+    if(sin_datos){
       OutPut <- res.pca$scores
-      
     }else{
-      
-      DatosX <- SetDatosPredecir[-1,]
-      DatosX <- matrix(as.numeric(DatosX), nrow=nrow(DatosX), ncol=p)
-      DatosX <- data.frame(DatosX)
-      colnames(DatosX)[1:p]=nombresX[1:p]
-      
-      A <- predict(res.pca, newdata = ind.sup)
+      # Los datos nuevos se proyectan sobre el modelo ajustado con los datos sin escalar
+      # (princomp con cor=TRUE estandariza internamente con la media y la desviacion del ajuste).
+      DT0   <- R4XCL_INT_DATOS(SetDatosX=SetDatosX, Escala=0, Filtro=Filtro)
+      Nuevo <- R4XCL_INT_DATOS(SetDatosX=SetDatosPredecir, Escala=0, Filtro=NULL)
+      if (ncol(Nuevo) != ncol(DT0)) {
+        stop("SetDatosPredecir debe tener las mismas columnas que SetDatosX.")
+      }
+      colnames(Nuevo) <- colnames(DT0)
+      A <- predict(princomp(DT0, cor = TRUE), newdata = Nuevo)
       OutPut <- data.frame("R4XCL_PrediccionFueraDeMuestra"= A)
-      
-    } 
-    
+    }
   }else if(TipoOutput == 12){    
     BERT.graphics.device(cell = T)
     biplot(res.pca, scale = 0)
@@ -185,6 +187,24 @@ AD_ACP.C <- function(
     
     OutPut <- Extraer_outputs(res.pca, "AD_ACP")
     
+  }else if(TipoOutput == 14){
+    #:::::::::::::::::::::::::::::::
+    # Informe visual en el Viewer (antes TipoOutput 5 de la ACP de ML-Avanzado)
+    #:::::::::::::::::::::::::::::::
+    if (!exists(".ml_html_report", mode = "function")) {
+      stop("Falta .ml_html_report (R4XCL-RG-ML-Avanzado.R no esta cargado).")
+    }
+    var_exp  <- res.pca$sdev^2 / sum(res.pca$sdev^2)
+    comp_df  <- data.frame(name = paste0("PC", seq_along(var_exp)),
+                           val  = round(var_exp, 4),
+                           stringsAsFactors = FALSE)
+    metrics  <- list(Componentes = length(var_exp),
+                     VarPC1      = round(var_exp[1] * 100, 2),
+                     N           = N,
+                     Variables   = P)
+    params   <- list(Algoritmo = "ACP / PCA", Componentes = as.character(length(var_exp)),
+                     Plataforma = "R / princomp")
+    OutPut   <- .ml_html_report("ACP (PCA)", metrics, comp_df, NULL, NULL, params)
   }else if(TipoOutput == 99){
     # ═══════════════════════════════════════════════════════════════════════════
     # TipoOutput=99: Gráfico embebido como Shape en Excel
@@ -285,12 +305,14 @@ AD_ACP.C <- function(
   
 }
 
-attr(AD_ACP.C, "description") = 
+attr(ACP, "description") = 
   list(
         Detalle          = "Análisis de Componentes Principales [ACP]",
         SetDatosX        = "Datos por Analizar",
         Escala           = "Escalar datos? 1:SI, 0:NO (0:Default)",
         Filtro           = "0:Incluir registro, 1:Excluir registro (0:Default)", 
-        TipoOutput       = "1:Matriz de Correlación, 2:Coordenadas: Variables, 3:Coordenadas: Individuos, 4:COS^2: INDs, 5:Contribuci?n:INDs, 6:Valores Propios, 7:COS^2: VARs, 8:Contribuci?n:VARs, 9:Predicci?n, 10:Gr?fico VARs|INDs", 
+        TipoOutput       = "1:Matriz de Correlaci?n, 2:Matriz de Covarianza, 3:Gr?fico de Correlaciones, 4:Cargas y Valores Propios, 5:Coordenadas de Individuos, 6:COS^2 de Individuos, 7:Contribuci?n de Individuos, 8:Valores Propios y Varianza, 9:COS^2 de Variables, 10:Contribuci?n de Variables, 11:Predicci?n fuera de muestra, 12:Biplot, 13:Tabla completa, 14:Informe visual en el Viewer", 
         SetDatosPredecir = "Computar datos fuera de muestra"
       )
+# Nombre largo anterior (D6, F1-2): =R.AD_ACP.C() sigue funcionando como alias de =R.ACP().
+AD_ACP.C <- ACP

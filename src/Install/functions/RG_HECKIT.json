@@ -67,50 +67,76 @@
                                        ]
                        }
                    ],
-    "function_name_xll":  "MR_HECKIT",
+    "categoria":  "Regresión",
+    "function_name_xll":  "Heckit",
     "nevenx_positions":  {
-                             "a0":  {
-                                        "name":  "SetDatosY_obs",
-                                        "label":  "Variable de seleccion (0/1 observado)",
-                                        "type":  "range",
-                                        "required":  true,
-                                        "default":  null
-                                    },
-                             "a1":  {
-                                        "name":  "SetDatosX",
-                                        "label":  "Variables explicativas ecuacion seleccion",
-                                        "type":  "range",
-                                        "required":  true,
-                                        "default":  null
-                                    },
-                             "a6":  {
-                                        "name":  "SetDatosY",
-                                        "label":  "Variable dependiente (ecuacion resultado)",
-                                        "type":  "range",
-                                        "required":  true,
-                                        "default":  null
-                                    }
-                         },
+        "a0":  {
+            "name":  "SetDatosY",
+            "label":  "Variable dependiente Y (rango con encabezado)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a1":  {
+            "name":  "SetDatosX",
+            "label":  "Variables independientes X (rango con encabezado)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a3":  {
+            "name":  "Escala",
+            "label":  "Estandarizar variables (0=No, 1=Si)",
+            "type":  "boolean",
+            "required":  false,
+            "default":  0
+        },
+        "a4":  {
+            "name":  "Filtro",
+            "label":  "Excluir observaciones (0=incluir)",
+            "type":  "range",
+            "required":  false,
+            "default":  null
+        },
+        "a6":  {
+            "name":  "SetDatosS",
+            "label":  "Indicador de selección 0/1 (rango con encabezado)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a7":  {
+            "name":  "SetDatosXSeleccion",
+            "label":  "Regresores adicionales de selección (opcional)",
+            "type":  "range",
+            "required":  false,
+            "default":  null
+        }
+    },
     "tipo_outputs":  [
-                         {
-                             "id":  0,
-                             "label":  "Ayuda -- parametros y outputs disponibles"
-                         },
-                         {
-                             "id":  1,
-                             "label":  "Tabla HECKIT (ecuacion seleccion + resultado)"
-                         },
-                         {
-                             "id":  2,
-                             "label":  "Coeficientes ecuacion de seleccion (Probit)"
-                         },
-                         {
-                             "id":  3,
-                             "label":  "Ratio de Mills (lambda) por observacion"
-                         },
-                         {
-                             "id":  4,
-                             "label":  "Metricas estructuradas"
-                         }
-                     ]
+        {
+            "id":  0,
+            "label":  "Ayuda -- salidas disponibles"
+        },
+        {
+            "id":  1,
+            "label":  "Resumen científico del modelo (texto)"
+        },
+        {
+            "id":  2,
+            "label":  "Ecuación de resultado"
+        },
+        {
+            "id":  3,
+            "label":  "Ecuación de selección (Probit)"
+        },
+        {
+            "id":  4,
+            "label":  "Diagnóstico de selección (razón de Mills)"
+        },
+        {
+            "id":  5,
+            "label":  "Resumen del modelo"
+        }
+    ]
 }

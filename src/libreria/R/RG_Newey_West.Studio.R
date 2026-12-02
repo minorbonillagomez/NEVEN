@@ -62,7 +62,7 @@ RG_Newey_West.Studio <- function(data_Y,
   coeftest_nw <- lmtest::coeftest(modelo, vcov = vcov_nw)
 
   # ── Tabla de coeficientes robustos ───────────────────────────────────────────
-  ct <- as.data.frame(coeftest_nw)
+  ct <- as.data.frame(unclass(coeftest_nw))
   tabla_coef_robusto <- data.frame(
     Variable    = rownames(ct),
     Coeficiente = round(ct[, 1], 6),

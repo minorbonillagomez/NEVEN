@@ -82,47 +82,51 @@
                            "tier":  1
                        }
                    ],
-    "function_name_xll":  "ST_VAR",
+    "categoria":  "Series de tiempo",
+    "function_name_xll":  "VAR",
     "nevenx_positions":  {
-                             "a0":  {
-                                        "name":  "data_Series",
-                                        "label":  "Series de tiempo multivariadas (rango con header)",
-                                        "type":  "range",
-                                        "required":  true,
-                                        "default":  null
-                                    },
-                             "a9":  {
-                                        "name":  "Rezagos",
-                                        "label":  "Numero de rezagos del modelo",
-                                        "type":  "scalar",
-                                        "required":  false,
-                                        "default":  2
-                                    }
-                         },
+        "a0":  {
+            "name":  "SetDatosX",
+            "label":  "Series de tiempo (rango con encabezado, mínimo 2 columnas)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a3":  {
+            "name":  "Escala",
+            "label":  "Estandarizar variables (0=No, 1=Si)",
+            "type":  "boolean",
+            "required":  false,
+            "default":  0
+        },
+        "a4":  {
+            "name":  "Filtro",
+            "label":  "Excluir observaciones (0=incluir)",
+            "type":  "range",
+            "required":  false,
+            "default":  null
+        }
+    },
     "tipo_outputs":  [
-                         {
-                             "id":  0,
-                             "label":  "Ayuda -- parametros y outputs disponibles"
-                         },
-                         {
-                             "id":  1,
-                             "label":  "Resumen modelo VAR estimado"
-                         },
-                         {
-                             "id":  2,
-                             "label":  "Funcion de impulso-respuesta (IRF)"
-                         },
-                         {
-                             "id":  3,
-                             "label":  "Test de causalidad de Granger"
-                         },
-                         {
-                             "id":  4,
-                             "label":  "Prediccion fuera de muestra"
-                         },
-                         {
-                             "id":  5,
-                             "label":  "Metricas estructuradas"
-                         }
-                     ]
+        {
+            "id":  0,
+            "label":  "Ayuda -- salidas disponibles"
+        },
+        {
+            "id":  1,
+            "label":  "Resumen del modelo VAR"
+        },
+        {
+            "id":  2,
+            "label":  "Criterios de selección de rezagos"
+        },
+        {
+            "id":  3,
+            "label":  "Coeficientes"
+        },
+        {
+            "id":  4,
+            "label":  "Pronóstico"
+        }
+    ]
 }

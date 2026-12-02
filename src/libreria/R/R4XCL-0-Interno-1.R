@@ -242,7 +242,7 @@ R4XCL_INT_DATOS_NUMERO = function(
     
       if (pX==1){
 
-          DatosX_N = as.numeric(unlist(SetFiltrado))
+          DatosX_N = as.numeric(unlist(SetFiltrado[,1]))
 
       }else{
 

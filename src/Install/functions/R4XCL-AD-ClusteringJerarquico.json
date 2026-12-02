@@ -78,46 +78,51 @@
                                        ]
                        }
                    ],
-    "function_name_xll":  "AD_ClusteringJerarquico.C",
+    "categoria":  "Análisis de datos",
+    "function_name_xll":  "Jerarquico",
     "nevenx_positions":  {
-                             "a0":  {
-                                        "name":  "SetDatosX",
-                                        "label":  "Variables para clustering (rango con header)",
-                                        "type":  "range",
-                                        "required":  true,
-                                        "default":  null
-                                    },
-                             "a3":  {
-                                        "name":  "Escala",
-                                        "label":  "Estandarizar variables (0=No, 1=Si)",
-                                        "type":  "boolean",
-                                        "required":  false,
-                                        "default":  0
-                                    },
-                             "a4":  {
-                                        "name":  "Filtro",
-                                        "label":  "Excluir observaciones (0=incluir)",
-                                        "type":  "range",
-                                        "required":  false,
-                                        "default":  null
-                                    }
-                         },
+        "a0":  {
+            "name":  "SetDatosX",
+            "label":  "Variables para el agrupamiento (rango con encabezado)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a3":  {
+            "name":  "Escala",
+            "label":  "Estandarizar variables (0=No, 1=Si)",
+            "type":  "boolean",
+            "required":  false,
+            "default":  0
+        },
+        "a4":  {
+            "name":  "Filtro",
+            "label":  "Excluir observaciones (0=incluir)",
+            "type":  "range",
+            "required":  false,
+            "default":  null
+        }
+    },
     "tipo_outputs":  [
-                         {
-                             "id":  0,
-                             "label":  "Ayuda -- parametros y outputs disponibles"
-                         },
-                         {
-                             "id":  1,
-                             "label":  "Dendrograma (grafico del arbol jerarquico)"
-                         },
-                         {
-                             "id":  2,
-                             "label":  "Asignacion de cluster por observacion"
-                         },
-                         {
-                             "id":  3,
-                             "label":  "Metricas de distancia entre clusters"
-                         }
-                     ]
+        {
+            "id":  0,
+            "label":  "Ayuda -- salidas disponibles"
+        },
+        {
+            "id":  1,
+            "label":  "Asignación de clúster por observación"
+        },
+        {
+            "id":  2,
+            "label":  "Resumen de clústeres"
+        },
+        {
+            "id":  3,
+            "label":  "Centroides"
+        },
+        {
+            "id":  4,
+            "label":  "Alturas de fusión"
+        }
+    ]
 }

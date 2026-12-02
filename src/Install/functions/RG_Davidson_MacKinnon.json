@@ -59,60 +59,61 @@
                                        ]
                        }
                    ],
-    "function_name_xll":  "MR_Davidson_MacKinnon",
+    "categoria":  "Regresión",
+    "function_name_xll":  "DavidsonMacKinnon",
     "nevenx_positions":  {
-                             "a0":  {
-                                        "name":  "SetDatosY",
-                                        "label":  "Variable dependiente Y",
-                                        "type":  "range",
-                                        "required":  true,
-                                        "default":  null
-                                    },
-                             "a1":  {
-                                        "name":  "SetDatosX",
-                                        "label":  "Variables independientes X",
-                                        "type":  "range",
-                                        "required":  true,
-                                        "default":  null
-                                    },
-                             "a3":  {
-                                        "name":  "Escala",
-                                        "label":  "Estandarizar variables (0=No, 1=Si)",
-                                        "type":  "boolean",
-                                        "required":  false,
-                                        "default":  0
-                                    },
-                             "a4":  {
-                                        "name":  "Filtro",
-                                        "label":  "Excluir observaciones (0=incluir)",
-                                        "type":  "range",
-                                        "required":  false,
-                                        "default":  null
-                                    },
-                             "a5":  {
-                                        "name":  "Constante",
-                                        "label":  "Incluir intercepto (0=No, 1=Si)",
-                                        "type":  "boolean",
-                                        "required":  false,
-                                        "default":  1
-                                    }
-                         },
+        "a0":  {
+            "name":  "SetDatosY",
+            "label":  "Variable dependiente Y (rango con encabezado)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a1":  {
+            "name":  "SetDatosX",
+            "label":  "Variables independientes X (rango con encabezado)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a3":  {
+            "name":  "Escala",
+            "label":  "Estandarizar variables (0=No, 1=Si)",
+            "type":  "boolean",
+            "required":  false,
+            "default":  0
+        },
+        "a4":  {
+            "name":  "Filtro",
+            "label":  "Excluir observaciones (0=incluir)",
+            "type":  "range",
+            "required":  false,
+            "default":  null
+        },
+        "a6":  {
+            "name":  "SetDatosXB",
+            "label":  "Regresores del modelo B (rango con encabezado)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        }
+    },
     "tipo_outputs":  [
-                         {
-                             "id":  0,
-                             "label":  "Ayuda -- parametros y outputs disponibles"
-                         },
-                         {
-                             "id":  1,
-                             "label":  "Test J Davidson-MacKinnon entre dos modelos"
-                         },
-                         {
-                             "id":  2,
-                             "label":  "Comparacion de modelos no anidados"
-                         },
-                         {
-                             "id":  3,
-                             "label":  "Metricas estructuradas"
-                         }
-                     ]
+        {
+            "id":  0,
+            "label":  "Ayuda -- salidas disponibles"
+        },
+        {
+            "id":  1,
+            "label":  "Prueba J de Davidson-MacKinnon (A frente a B y B frente a A)"
+        },
+        {
+            "id":  2,
+            "label":  "Comparación de modelos"
+        },
+        {
+            "id":  3,
+            "label":  "Decisión"
+        }
+    ]
 }

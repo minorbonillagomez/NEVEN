@@ -92,43 +92,51 @@
                                        ]
                        }
                    ],
-    "function_name_xll":  "ST_ECM",
+    "categoria":  "Series de tiempo",
+    "function_name_xll":  "ECM",
     "nevenx_positions":  {
-                             "a0":  {
-                                        "name":  "data_Series",
-                                        "label":  "Series de tiempo multivariadas (rango con header)",
-                                        "type":  "range",
-                                        "required":  true,
-                                        "default":  null
-                                    },
-                             "a9":  {
-                                        "name":  "Rezagos",
-                                        "label":  "Numero de rezagos del modelo",
-                                        "type":  "scalar",
-                                        "required":  false,
-                                        "default":  2
-                                    }
-                         },
+        "a0":  {
+            "name":  "SetDatosX",
+            "label":  "Series de tiempo (rango con encabezado, mínimo 2 columnas)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a3":  {
+            "name":  "Escala",
+            "label":  "Estandarizar variables (0=No, 1=Si)",
+            "type":  "boolean",
+            "required":  false,
+            "default":  0
+        },
+        "a4":  {
+            "name":  "Filtro",
+            "label":  "Excluir observaciones (0=incluir)",
+            "type":  "range",
+            "required":  false,
+            "default":  null
+        }
+    },
     "tipo_outputs":  [
-                         {
-                             "id":  0,
-                             "label":  "Ayuda -- parametros y outputs disponibles"
-                         },
-                         {
-                             "id":  1,
-                             "label":  "Resumen modelo ECM (Vector de Correccion de Error)"
-                         },
-                         {
-                             "id":  2,
-                             "label":  "Test de cointegración Johansen"
-                         },
-                         {
-                             "id":  3,
-                             "label":  "Relacion de largo plazo (vector cointegrante)"
-                         },
-                         {
-                             "id":  4,
-                             "label":  "Metricas estructuradas"
-                         }
-                     ]
+        {
+            "id":  0,
+            "label":  "Ayuda -- salidas disponibles"
+        },
+        {
+            "id":  1,
+            "label":  "Resumen del modelo ECM"
+        },
+        {
+            "id":  2,
+            "label":  "Raíz unitaria (ADF)"
+        },
+        {
+            "id":  3,
+            "label":  "Prueba de cointegración de Johansen"
+        },
+        {
+            "id":  4,
+            "label":  "Términos de corrección de error (ECT)"
+        }
+    ]
 }

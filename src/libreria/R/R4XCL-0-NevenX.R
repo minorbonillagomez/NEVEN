@@ -200,18 +200,15 @@
   # ===========================================================================
   # Con NEVEN.R(), NEVEN.P(), NEVEN.J() los prefijos AD_, RG_, GR_ son redundantes.
   # Esta tabla permite usar nombres cortos manteniendo compatibilidad hacia atras.
-  # Ejemplo: =NEVEN.R("ACP", ...) equivale a =NEVEN.R("AD_ACP.C", ...)
+  # Ejemplo: =NevenX.R("PCA", ...) equivale a =NevenX.R("ACP", ...)
   # ---------------------------------------------------------------------------
   .neven_aliases <- list(
     # --- Analisis de Datos (AD_) ---
-    "ACP"           = "AD_ACP.C",
-    "PCA"           = "AD_ACP.C",
+    "AD_ACP.C"      = "ACP",
+    "PCA"           = "ACP",
     "KMeans"        = "AD_KMedias.C",
     "KMedias"       = "AD_KMedias.C",
-    "Clustering"    = "AD_ClusteringJerarquico.C",
-    "HClust"        = "AD_ClusteringJerarquico.C",
-    "Correlacion"   = "AD_Correlacion.C",
-    "Cor"           = "AD_Correlacion.C",
+    "HClust"        = "Jerarquico",
     "Arbol"         = "AD_ArbolDeDecision.C",
     "DecisionTree"  = "AD_ArbolDeDecision.C",
     "CART"          = "AD_ArbolDeDecision.C",
@@ -230,43 +227,28 @@
     "Instrumentales" = "MR_2SLS",
     "Panel"         = "MR_PanelData.C",
     "PanelData"     = "MR_PanelData.C",
-    "NeweyWest"     = "MR_Newey_West",
-    "HAC"           = "MR_Newey_West",
-    "FGLS"          = "MR_FGLS",
-    "GLS"           = "MR_FGLS",
-    "Heckit"        = "MR_HECKIT",
-    "Heckman"       = "MR_HECKIT",
+    "HAC"           = "NeweyWest",
+    "GLS"           = "FGLS",
+    "Heckman"       = "Heckit",
     "SVM"           = "MR_SVM",
     "SupportVector" = "MR_SVM",
-    "RESET"         = "MR_RESET",
-    "Davidson"      = "MR_Davidson_MacKinnon",
-    "MacKinnon"     = "MR_Davidson_MacKinnon",
+    "Davidson"      = "DavidsonMacKinnon",
+    "MacKinnon"     = "DavidsonMacKinnon",
     
     # --- Series de Tiempo (ST_) ---
     "AR"            = "ST_AutoRegresivos",
     "AutoRegresivo" = "ST_AutoRegresivos",
     "ARIMA"         = "ST_AutoRegresivos",
     "SeriesTiempo"  = "ST_AutoRegresivos",
-    "ECM"           = "ST_ECM",
-    "Cointegracion" = "ST_ECM",
-    "ErrorCorrection" = "ST_ECM",
-    "VAR"           = "ST_VAR",
-    "VectorAR"      = "ST_VAR",
+    "Cointegracion" = "ECM",
+    "ErrorCorrection" = "ECM",
+    "VectorAR"      = "VAR",
     
     # --- Text Mining (TM_) ---
     "TextMining"    = "TM_TextMining",
     "NLP"           = "TM_TextMining",
     "Texto"         = "TM_TextMining",
     
-    # --- Graficos (GR_) ---
-    "Histograma"    = "GR_Histograma.C",
-    "Hist"          = "GR_Histograma.C",
-    "BoxPlot"       = "GR_BoxPlot.C",
-    "Box"           = "GR_BoxPlot.C",
-    "Scatter"       = "GR_Scatter.C",
-    "Dispersion"    = "GR_Scatter.C",
-    "Correlaciones" = "GR_Correlaciones.C",
-    "CorrPlot"      = "GR_Correlaciones.C",
     "ROC"           = "MR_ROC",
     "AUC"           = "MR_ROC",
     "CurvaROC"      = "MR_ROC",

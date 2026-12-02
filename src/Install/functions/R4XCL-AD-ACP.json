@@ -36,7 +36,8 @@
                            "tier":  1
                        }
                    ],
-    "function_name_xll":  "AD_ACP.C",
+    "categoria":  "Análisis de datos",
+    "function_name_xll":  "ACP",
     "nevenx_positions":  {
                              "a0":  {
                                         "name":  "SetDatosX",
@@ -123,6 +124,10 @@
                          {
                              "id":  13,
                              "label":  "Metricas estructuradas (Seccion, Parametro, Metrica, Valor)"
+                         },
+                         {
+                             "id":  14,
+                             "label":  "Informe visual en el Viewer (varianza explicada por componente)"
                          }
                      ]
 }

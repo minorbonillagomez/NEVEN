@@ -93,7 +93,7 @@ ST_ECM.Studio <- function(data_Series,
     error = function(e) NULL
   )
   p_opt <- if (!is.null(sel)) sel$selection[[crit_str]] else 2L
-  p_opt <- max(1L, p_opt)
+  p_opt <- max(2L, p_opt)   # ca.jo exige K >= 2
 
   # ── Paso 3: Prueba de cointegración de Johansen ──────────────────────────────
   johansen <- tryCatch(
