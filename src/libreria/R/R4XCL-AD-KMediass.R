@@ -91,7 +91,8 @@ AD_KMedias.C <- function(
     A           <- res.kmns$centers
     nombresX    <- paste0(SetDatosX[1,1:P])
     colnames(A) <- nombresX
-    OutPut      <- data.frame("Centros"= A )
+    # El numero de grupo va como columna explicita: ControlR no emite rownames 1..n
+    OutPut      <- data.frame(R4XCL_Cluster = seq_len(nrow(A)), "Centros"= A )
     
   }else if(TipoOutput == 3){   
     

@@ -21,6 +21,7 @@
 #define NEVEN_DYNAMIC_LOAD
 #include "controlr_common.h"
 #include "r_call_args.h"
+#include "r_rownames.h"
 #include "console_graphics_device.h"
 #include "spreadsheet_graphics_device.h"
 #include "convert.h"
@@ -650,8 +651,14 @@ void SEXPToVariable(RJ2XCLBuffers::Variable *var, SEXP sexp, std::vector <SEXP> 
         SEXP names = getAttrib(sexp, R_RowNamesSymbol);
         int names_len = Rf_length(names);
         if (names && names_len && isString(names)) {
+          std::vector<std::string> row_names;
+          row_names.reserve(names_len);
           for (int i = 0; i < names_len; i++) {
-            arr->add_rownames()->assign(R_CHAR(Rf_asChar(STRING_ELT(names, i))));
+            row_names.push_back(R_CHAR(Rf_asChar(STRING_ELT(names, i))));
+          }
+          // La numeracion por defecto (1..n, con o sin huecos) no se emite: Excel no muestra columna de ids.
+          if (!rownames::IsDefaultRowNames(row_names)) {
+            for (const auto &row_name : row_names) arr->add_rownames()->assign(row_name);
           }
         }
       }
@@ -735,7 +742,11 @@ void SEXPToVariable(RJ2XCLBuffers::Variable *var, SEXP sexp, std::vector <SEXP> 
           auto rownames = arr->mutable_rownames();
           SEXP name_list = VECTOR_ELT(dimnames, 0);
           int nameslen = Rf_length(name_list);
-          for (int i = 0; i < nameslen; i++)  rownames->Add(R_CHAR(Rf_asChar(STRING_ELT(name_list, i))));
+          std::vector<std::string> row_names;
+          for (int i = 0; i < nameslen; i++)  row_names.push_back(R_CHAR(Rf_asChar(STRING_ELT(name_list, i))));
+          if (!rownames::IsDefaultRowNames(row_names)) {
+            for (const auto &row_name : row_names) rownames->Add(row_name.c_str());
+          }
         }
         if (dimnames_length > 1) {
           auto colnames = arr->mutable_colnames();

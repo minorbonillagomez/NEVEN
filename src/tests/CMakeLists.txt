@@ -35,6 +35,7 @@ add_executable(rj2xcl_tests
     studio_endpoint_tests.cc
     julia_resolve_tests.cc
     r_named_args_tests.cc
+    r_rownames_tests.cc
 )
 
 target_link_libraries(rj2xcl_tests 

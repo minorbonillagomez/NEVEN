@@ -34,6 +34,8 @@ Alcance de esta versión (Fase 1): solo documentación, código R/Julia/Python y
 | D5 | Los errores se devuelven en la celda como `#NEVEN! <Motor>.<Procedimiento>: <mensaje>`. |
 | D6 | Los nombres oficiales son cortos, en español y sin prefijo de familia. Los nombres largos pasan a alias y siguen funcionando. |
 | D7 | La familia (`AD_`, `MR_`, `ST_`, `MM_`...) deja de ser parte del nombre y pasa a ser la categoría de la función (sección 8). |
+| D8 | NEVEN asume matrices dinámicas de Excel 365/2021+ (desbordamiento automático). Las fórmulas se escriben sin llaves `{}` ni Ctrl+Mayús+Enter. |
+| D9 | Nombres de fila: ControlR no los envía a Excel cuando son enteros positivos en texto, sin ceros a la izquierda ni repetidos, estrictamente crecientes (`"1".."n"` y ids con huecos como `"1","2","4"`). Se conservan los demás (texto, repetidos, desordenados, cero o negativos). Si una función necesita mostrar la numeración (p. ej. número de grupo), la devuelve como columna explícita con encabezado (`AD_KMedias.C` TipoOutput 2: `R4XCL_Cluster`). Un data.frame del usuario con años como nombres de fila (`"2019","2020"`) también se quita. Aplica a data.frame y a matrices con `dimnames`. |
 
 Dos funciones del mismo nombre en distintos motores hacen lo mismo (`R.Cholesky`, `J.Cholesky`, `P.Cholesky`). Dentro de un motor, un alias nunca puede llamarse igual que una función real.
 

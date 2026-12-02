@@ -748,6 +748,9 @@ componentes:
           ERRORES (D5): una funcion del contrato lanza stop("mensaje claro") y ControlR
           devuelve en la celda "#NEVEN! R.Procedimiento: mensaje" (una linea, maximo 300
           caracteres). NO debe devolver data.frame(R4XCL_Error = ...) en codigo nuevo.
+          NOMBRES DE FILA (D9): ControlR no emite rownames que sean enteros positivos crecientes
+          (1..n, con o sin huecos). Si la numeracion importa, la funcion la devuelve como columna
+          explicita con encabezado (ej. R4XCL_Cluster en KMedias TipoOutput 2).
           R4XCL_Error queda solo por compatibilidad en funciones legacy y en NevenX.R.
           TipoOutput = 0 devuelve la ayuda con las salidas (R4XCL_INT_SALIDAS) sin leer datos.
         como_verificar: >

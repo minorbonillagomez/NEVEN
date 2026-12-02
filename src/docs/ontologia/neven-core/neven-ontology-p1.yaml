@@ -226,6 +226,7 @@ componentes:
         - "ControlR/src/rinterface_common.cc"# RCall(), RExec(), ListScriptFunctions
         - "ControlR/src/rcall_seh.cc"        # SEH guard para llamadas R
         - "ControlR/include/r_call_args.h"   # plan de argumentos (omite kMissing) y formato de error D5
+        - "ControlR/include/r_rownames.h"    # IsDefaultRowNames: no emite rownames 1..n a Excel (D9)
 
     produccion:
       ruta: "C:/NEVEN/ControlR.exe"
