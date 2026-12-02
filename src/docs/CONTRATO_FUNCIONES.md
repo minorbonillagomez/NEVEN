@@ -145,6 +145,15 @@ register_function("Procedimiento",
 4. Tratar `None` en cada parámetro opcional (sección 3).
 5. Copiar el archivo a `C:\NEVEN\functions\` y reiniciar Excel.
 
+### 5.3.1 Función modelo: ACP
+
+`ACP` es la primera función con paridad total (D10): la misma firma de 7 posiciones y las mismas salidas 0 a 14 en `R.ACP`, `J.ACP` y `P.ACP`. Sirve de modelo para las demás:
+
+- Archivos: `R4XCL-AD-ACP.R`, `J4XCL-AD-ACP.jl` y `ad_acp.py`.
+- Ayudantes comunes de Julia y Python, con los mismos nombres: `_def` (argumento omitido), `_entero`, `_matriz_con_encabezado` (descarta el encabezado una sola vez), `_mascara_filtro`, `_err` y `_ejecutar` (error de entrada como `#NEVEN! J.ACP: mensaje`). Están en `J4XCL-0-Contrato.jl` y `neven_contrato.py`.
+- Una prueba de paridad por motor compara las salidas con los valores que genera R (`src/tests/acp_golden.R` escribe `src/tests/data/acp/`): `test_acp_paridad.R`, `test_acp_paridad.jl` y `test_acp_paridad.py`, con tolerancia 1e-8 y sin Excel.
+- Mientras exista la forma antigua (`J.ACP(datos, n_componentes, TipoOutput)`), una llamada con un número en la posición 2 se enruta a `_acp_legado`. Se retira al migrar `ML.xlsx` y `R4XL-ACP.xlsx`.
+
 ### 5.4 Qué comprobar siempre
 
 - `TipoOutput = 0` devuelve la ayuda sin necesidad de datos.

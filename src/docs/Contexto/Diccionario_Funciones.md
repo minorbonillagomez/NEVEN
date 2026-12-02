@@ -296,7 +296,7 @@ Para funciones que generan visualizaciones HTML, use el visor: `=NEVEN.v(R.funci
 
 #### ACP (antes AD_ACP.C)
 
-**Nombre Excel:** `=R.ACP(SetDatosX, Escala, Filtro, TipoOutput, SetDatosPredecir)`
+**Nombre Excel:** `=R.ACP(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir)`. Misma firma y mismas salidas en `=J.ACP(...)` y `=P.ACP(...)` (D10). SetDatosY no se usa. El encabezado va en la fila 1. La forma antigua `=R.ACP(SetDatosX, Escala, Filtro, TipoOutput, SetDatosPredecir)` sigue funcionando de forma transitoria.
 
 **Descripción:** Análisis de Componentes Principales (PCA) para reducción de dimensionalidad.
 
@@ -320,7 +320,9 @@ Para funciones que generan visualizaciones HTML, use el visor: `=NEVEN.v(R.funci
 | 13 | Tabla completa de salidas |
 | 14 | Informe visual en el Viewer |
 
-**Paquetes requeridos:** `PerformanceAnalytics`
+En J.ACP y P.ACP las salidas 3 y 12 devuelven `#NEVEN! ... requiere el visor de NEVEN, aun no disponible`, y `Categorica` solo admite columnas numericas. La salida 13 es una tabla larga `Seccion, Parametro, Metrica, Valor`.
+
+**Paquetes requeridos:** `PerformanceAnalytics` (solo R, salida 3)
 
 ---
 

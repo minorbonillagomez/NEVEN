@@ -3,46 +3,56 @@
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 ACP <- function(
-                     SetDatosX, 
+                     SetDatosX=NULL,
+                     SetDatosY=NULL,
                      Escala=0,
+                     Categorica=0,
                      Filtro=NULL,
                      TipoOutput=0, 
                      SetDatosPredecir=NULL
                      )
 {
-  
   # PerformanceAnalytics se carga solo cuando se necesita (TipoOutput==3)
-  
+  #-------------------------->>>
+  # FORMA ANTIGUA (transitoria): ACP(SetDatosX, Escala, Filtro, TipoOutput, SetDatosPredecir).
+  # Si la posicion 2 llega como numero escalar es la forma antigua: SetDatosY no puede ser un
+  # numero porque la ACP lo ignora. Se retira cuando se migren R4XL-ACP.xlsx y ML.xlsx.
+  #-------------------------->>>
+  if (is.numeric(SetDatosY) && length(SetDatosY) == 1 && is.null(dim(SetDatosY))) {
+    Esc <- SetDatosY; Fil <- Escala; Tip <- Categorica; Pre <- Filtro
+    Escala <- Esc; Filtro <- Fil; TipoOutput <- Tip; SetDatosPredecir <- Pre
+    SetDatosY <- NULL; Categorica <- 0
+  }
   #-------------------------->>>   
   # VALIDACIONES
   #-------------------------->>>  
-  #  
-  # if (!is.data.frame(SetDatosX)) {
-  #                                 stop("Error: SetDatosX debe ser un data frame.")
-  #                                }
-
+  if (is.null(Escala)) Escala <- 0
+  if (is.null(Categorica)) Categorica <- 0
+  if (is.null(TipoOutput) || length(TipoOutput) == 0) TipoOutput <- 0
+  TipoOutput <- suppressWarnings(as.numeric(unlist(TipoOutput))[1])
+  if (is.na(TipoOutput)) TipoOutput <- 0
+  Procedimientos = R4XCL_INT_PROCEDIMIENTOS()
+  # La ayuda no necesita datos
+  if (TipoOutput <= 0) return(Procedimientos$ACP)
+  if (!(TipoOutput %in% c(1:14, 99))) {
+    stop(paste0("TipoOutput ", format(TipoOutput), " no existe; use 0 para ver las salidas"))
+  }
+  if (is.null(SetDatosX)) stop("SetDatosX es obligatorio salvo con TipoOutput=0.")
   #-------------------------->>>   
   # [1] PREPARACION DE DATOS Y PARAMETROS  
   #-------------------------->>>  
-  
-  Procedimientos = R4XCL_INT_PROCEDIMIENTOS()
-
   DT = R4XCL_INT_DATOS(
                         SetDatosX=SetDatosX,
                         Escala=Escala,
-                        Filtro=Filtro
+                        Filtro=Filtro,
+                        Categorica=Categorica
                       )
-
-  
   P  = ncol(DT)
   N  = nrow(DT)
-  
   #-------------------------->>> 
   # [2] PROCEDIMIENTO ANALITICO
   #-------------------------->>> 
-  
   res.pca   = princomp(DT,cor = TRUE)
-  
   #-------------------------->>> 
   # [3] PREPARACION DE RESULTADOS
   #-------------------------->>> 
@@ -185,7 +195,7 @@ ACP <- function(
     
   }else if(TipoOutput == 13){
     
-    OutPut <- Extraer_outputs(res.pca, "AD_ACP")
+    OutPut <- .acp_tabla_completa(res.pca, DT)
     
   }else if(TipoOutput == 14){
     #:::::::::::::::::::::::::::::::
@@ -305,11 +315,42 @@ ACP <- function(
   
 }
 
+#:::::::::::::::::::::::::::::::
+# Tabla completa (TipoOutput 13): Seccion, Parametro, Metrica, Valor
+#:::::::::::::::::::::::::::::::
+.acp_tabla_completa <- function(res.pca, DT)
+{
+  nombres <- colnames(DT)
+  lambda  <- unname(res.pca$sdev^2)
+  p       <- length(lambda)
+  comps   <- paste0("Comp.", seq_len(p))
+  V       <- unclass(res.pca$loadings)
+  fila    <- function(s, par, met, v) data.frame(Seccion = s, Parametro = par, Metrica = met,
+                                                 Valor = as.numeric(v), stringsAsFactors = FALSE)
+  partes  <- list(fila("Resumen", "Observaciones", "n", nrow(DT)),
+                  fila("Resumen", "Variables", "p", p))
+  prop    <- lambda / sum(lambda)
+  for (k in seq_len(p)) {
+    partes[[length(partes) + 1]] <- fila("ValoresPropios", comps[k],
+                                         c("ValorPropio", "Varianza", "Acumulado"),
+                                         c(lambda[k], prop[k], cumsum(prop)[k]))
+  }
+  for (k in seq_len(p)) {
+    partes[[length(partes) + 1]] <- fila("Cargas", nombres, comps[k], V[, k])
+  }
+  partes[[length(partes) + 1]] <- fila("Centro", nombres, "Media", res.pca$center)
+  partes[[length(partes) + 1]] <- fila("Escala", nombres, "DesvEstandar_n", res.pca$scale)
+  out <- do.call(rbind, partes)
+  rownames(out) <- NULL
+  out
+}
 attr(ACP, "description") = 
   list(
         Detalle          = "Analisis de Componentes Principales [ACP]",
-        SetDatosX        = "Datos por Analizar",
+        SetDatosX        = "Variables numericas, encabezado en la fila 1",
+        SetDatosY        = "No se usa en ACP (reservado)",
         Escala           = "Escalar datos? 1:SI, 0:NO (0:Default)",
+        Categorica       = "Texto en los datos: 0:Auto, 1:Elegir variables, 2:Auto silencioso (0:Default)",
         Filtro           = "0:Incluir registro, 1:Excluir registro (0:Default)", 
         TipoOutput       = "0:Ayuda, 1:Correlacion, 2:Covarianza, 3:Graf. correlaciones, 4:Cargas, 5:Coord. individuos, 6:COS2 indiv., 7:Contrib. indiv., 8:Varianza, 9:COS2 var., 10:Contrib. var., 11:Prediccion, 12:Biplot, 13:Tabla, 14:Informe visual", 
         SetDatosPredecir = "Computar datos fuera de muestra"

@@ -343,66 +343,6 @@ function ArbolDecision(SetDatosX, SetDatosY, max_depth=5, TipoOutput=1)
     return String["TipoOutput no valido"]
 end
 
-# === PCA ======================================================================
-
-"""
-    ACP(X, n_componentes=2, TipoOutput=1)
-PCA. n_componentes=dims. TipoOutput: 0=info 1=varianza 2=loadings 3=coords 4=eigenvals 5=resumen
-"""
-function ACP(SetDatosX, n_componentes=2, TipoOutput=1)
-    X = Float64.(SetDatosX); n, p = size(X)
-    nc = min(Int(n_componentes), p, n)
-    to = Int(TipoOutput)
-    if to == 0
-        return String["=== PCA (n=" * string(nc) * ") -- Outputs Disponibles ===",
-            "[0] Esta lista",
-            "[1] Varianza explicada por componente",
-            "[2] Loadings (pesos)",
-            "[3] Coordenadas (scores)",
-            "[4] Eigenvalues",
-            "[5] Resumen completo"]
-    end
-    mu = mean(X, dims=1); sigma = std(X, dims=1)
-    sigma[sigma .== 0] .= 1.0
-    Z = (X .- mu) ./ sigma
-    C = (Z' * Z) / (n - 1)
-    ev, evec = eigen(Symmetric(C))
-    idx = sortperm(ev, rev=true)
-    ev = ev[idx]; evec = evec[:, idx]
-    ve = ev[1:nc] ./ sum(ev)
-    coords = Z * evec[:, 1:nc]
-    if to == 1
-        r = String["=== PCA (n=" * string(nc) * ") -- Varianza Explicada ==="]
-        acum = 0.0
-        for i in 1:nc; acum += ve[i]
-            push!(r, "  PC" * string(i) * ": " * string(round(ve[i]*100, digits=2)) * "% (acum: " * string(round(acum*100, digits=2)) * "%)")
-        end
-        push!(r, ""); push!(r, "Total: " * string(round(acum*100, digits=2)) * "%")
-        return r
-    elseif to == 2
-        r = String["=== PCA -- Loadings ==="]
-        for i in 1:nc
-            push!(r, "  PC" * string(i) * ": " * join([string(round(evec[j,i], digits=4)) for j in 1:p], ", "))
-        end
-        return r
-    elseif to == 3
-        return coords
-    elseif to == 4
-        r = String["=== PCA -- Eigenvalues ==="]
-        for i in 1:min(p, 10)
-            push!(r, "  L" * string(i) * ": " * string(round(ev[i], digits=4)))
-        end
-        return r
-    elseif to == 5
-        importances = [("PC" * string(i), round(ve[i], digits=4)) for i in 1:nc]
-        metrics = [("Componentes", nc), ("VarTotal", round(sum(ve)*100, digits=2)), ("N", n), ("Variables", p)]
-        params = [("Algoritmo", "ACP / PCA"), ("Componentes", string(nc)), ("Plataforma", "Julia puro")]
-        return _ml_html_report("ACP (PCA)", metrics, importances, nothing, nothing, params)
-    end
-    return String["TipoOutput no valido"]
-end
-
-
 # === GRADIENT BOOSTING (NEVEN-Boost) ==========================================
 
 struct _GBStump
