@@ -163,15 +163,10 @@ end
     @test !occursin('\n', r)
     @test length(_err("J", "T", "x" ^ 500)) == 300
 end
-@testset "forma antigua (datos, n_componentes, TipoOutput)" begin
+@testset "la forma antigua (numero en la posicion 2) da un error claro" begin
     Xn = Float64.(XS["iris"][2:end, :])
-    @test ACP(Xn, 2.0, 0.0)[1] == "=== PCA (n=2) -- Outputs Disponibles ==="
-    v = ACP(Xn, 2.0, 1.0)
-    @test v[1] == "=== PCA (n=2) -- Varianza Explicada ===" && v[2] == "  PC1: 72.96% (acum: 72.96%)"
-    @test v[3] == "  PC2: 22.85% (acum: 95.81%)"
-    c = ACP(Xn, 2.0, 3.0)
-    @test size(c) == (150, 2)
-    nuevo = ACP(XS["iris"], nothing, 0.0, 0.0, nothing, 5.0)
-    @test maximum(abs.(abs.(c[:, 1]) .- abs.(Float64.(nuevo[2:end, 1])) .* sqrt(149 / 150))) < 1e-10
-    @test ACP(Xn, 2.0, 4.0)[2] == "  L1: 2.9185"
+    msg = "#NEVEN! J.ACP: la posicion 2 es SetDatosY (rango); use =J.ACP(Datos,,Escala,,,TipoOutput)"
+    @test ACP(Xn, 2.0, 0.0) == msg
+    @test ACP(Xn, 2, 1) == msg
+    @test length(ACP(XS["iris"], nothing, 0.0, 0.0, nothing, 0.0)) == 14
 end

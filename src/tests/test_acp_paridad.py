@@ -158,15 +158,9 @@ def test_registro_de_la_funcion_con_ayudas_de_255_caracteres_como_maximo():
     nombres = [d.keys[0].value and d.values[0].value for d in a[3].elts]
     assert nombres == ["SetDatosX", "SetDatosY", "Escala", "Categorica", "Filtro", "TipoOutput", "SetDatosPredecir"]
     assert all(len(d.values[1].value) <= 255 for d in a[3].elts)
-def test_forma_antigua_datos_ncomponentes_tipooutput():
-    pytest.importorskip("sklearn")
+def test_forma_antigua_da_error_claro():
     Xn = np.array(XS["iris"][1:], dtype=float)
-    assert ACP(Xn, 2.0, 0.0)[0] == "=== PCA (n=2) -- Outputs Disponibles ==="
-    v = ACP(Xn, 2.0, 1.0)
-    assert v[0] == "=== PCA (n=2) -- Varianza Explicada ===" and v[1] == "  PC1: 72.96% (acum: 72.96%)"
-    assert v[2] == "  PC2: 22.85% (acum: 95.81%)"
-    c = np.array(ACP(Xn, 2.0, 3.0))
-    assert c.shape == (150, 2)
-    nuevo = np.array(ACP(XS["iris"], None, 0.0, 0.0, None, 5.0)[1:])
-    assert np.abs(np.abs(c[:, 0]) - np.abs(nuevo[:, 0])).max() < 1e-10
-    assert ACP(Xn, 2.0, 4.0)[1] == "  L1: 2.9381"
+    msg = "#NEVEN! P.ACP: la posicion 2 es SetDatosY (rango); use =P.ACP(Datos,,Escala,,,TipoOutput)"
+    assert ACP(Xn, 2.0, 0.0) == msg
+    assert ACP(Xn, 2, 1) == msg
+    assert len(ACP(XS["iris"], None, 0.0, 0.0, None, 0.0)) == 14

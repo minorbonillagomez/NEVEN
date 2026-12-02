@@ -207,69 +207,10 @@ def _acp_principal(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput,
     if to == 13:
         return _acp_tabla_completa(a)
     return _acp_informe(a)
-def _acp_legado(datos, n_componentes, TipoOutput):
-    """Forma antigua (transitoria): ACP(datos, n_componentes, TipoOutput) sin encabezado, salidas 0 a 5.
-    Se retira cuando ML.xlsx use la firma nueva."""
-    from sklearn.decomposition import PCA as PCA_sk
-    from sklearn.preprocessing import StandardScaler
-    X = np.array(datos, dtype=float)
-    if X.ndim == 1:
-        X = X.reshape(-1, 1)
-    n_comp = int(n_componentes)
-    n_comp = min(n_comp, X.shape[1], X.shape[0])
-    TipoOutput = int(_def(TipoOutput, 1))
-    if TipoOutput == 0:
-        return [
-            "=== PCA (n={}) -- Outputs Disponibles ===".format(n_comp),
-            "[0] Esta lista",
-            "[1] Varianza explicada por componente",
-            "[2] Loadings (pesos de cada variable)",
-            "[3] Coordenadas (scores por observacion)",
-            "[4] Eigenvalues",
-            "[5] Reporte visual en Viewer"
-        ]
-    scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(X)
-    pca = PCA_sk(n_components=n_comp)
-    coords = pca.fit_transform(X_scaled)
-    var_exp = pca.explained_variance_ratio_
-    if TipoOutput == 1:
-        resultado = ["=== PCA (n={}) -- Varianza Explicada ===".format(n_comp)]
-        acum = 0
-        for i, v in enumerate(var_exp):
-            acum += v
-            resultado.append("  PC{}: {:.2f}% (acum: {:.2f}%)".format(i+1, v*100, acum*100))
-        resultado.append("")
-        resultado.append("Total: {:.2f}%".format(acum*100))
-        return resultado
-    if TipoOutput == 2:
-        resultado = ["=== PCA -- Loadings ==="]
-        for i in range(n_comp):
-            vals = ", ".join("{:.4f}".format(v) for v in pca.components_[i])
-            resultado.append("  PC{}: {}".format(i+1, vals))
-        return resultado
-    if TipoOutput == 3:
-        return coords.tolist()
-    if TipoOutput == 4:
-        resultado = ["=== PCA -- Eigenvalues ==="]
-        for i, ev in enumerate(pca.explained_variance_):
-            resultado.append("  L{}: {:.4f}".format(i+1, ev))
-        return resultado
-    if TipoOutput == 5:
-        metrics = {
-            "Componentes": n_comp,
-            "VarTotal": round(sum(var_exp) * 100, 2),
-            "N": X.shape[0],
-            "Variables": X.shape[1]
-        }
-        importances = [[f"PC{i+1}", round(float(v), 4)] for i, v in enumerate(var_exp)]
-        params = {"Algoritmo": "ACP / PCA", "Componentes": str(n_comp), "Plataforma": "Python / scikit-learn"}
-        return _acp_html_report(metrics, importances, params)
-    return ["TipoOutput no valido"]
 def ACP(SetDatosX=None, SetDatosY=None, Escala=0, Categorica=0, Filtro=None, TipoOutput=0, SetDatosPredecir=None):
     """Analisis de Componentes Principales. TipoOutput 0 lista las salidas (0 a 14). SetDatosY no se usa."""
     if _es_numero(SetDatosY):
-        return _ejecutar("P", "ACP", lambda: _acp_legado(SetDatosX, SetDatosY, Escala))
+        return _err("P", "ACP", "la posicion 2 es SetDatosY (rango); use =P.ACP(Datos,,Escala,,,TipoOutput)")
     return _ejecutar("P", "ACP", lambda: _acp_principal(
         SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir))
 register_function("ACP",

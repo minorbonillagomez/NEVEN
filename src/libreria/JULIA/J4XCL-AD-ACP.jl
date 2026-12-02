@@ -182,67 +182,13 @@ function _acp_principal(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOu
         return _acp_informe(a)
     end
 end
-# Forma antigua (transitoria): ACP(datos, n_componentes, TipoOutput) sin encabezado, salidas 0 a 5.
-# Se retira cuando ML.xlsx use la firma nueva.
-function _acp_legado(SetDatosX, n_componentes, TipoOutput)
-    X = Float64.(SetDatosX); n, p = size(X)
-    nc = min(Int(n_componentes), p, n)
-    to = Int(TipoOutput)
-    if to == 0
-        return String["=== PCA (n=" * string(nc) * ") -- Outputs Disponibles ===",
-            "[0] Esta lista",
-            "[1] Varianza explicada por componente",
-            "[2] Loadings (pesos)",
-            "[3] Coordenadas (scores)",
-            "[4] Eigenvalues",
-            "[5] Resumen completo"]
-    end
-    mu = mean(X, dims=1); sigma = std(X, dims=1)
-    sigma[sigma .== 0] .= 1.0
-    Z = (X .- mu) ./ sigma
-    C = (Z' * Z) / (n - 1)
-    ev, evec = eigen(Symmetric(C))
-    idx = sortperm(ev, rev=true)
-    ev = ev[idx]; evec = evec[:, idx]
-    ve = ev[1:nc] ./ sum(ev)
-    coords = Z * evec[:, 1:nc]
-    if to == 1
-        r = String["=== PCA (n=" * string(nc) * ") -- Varianza Explicada ==="]
-        acum = 0.0
-        for i in 1:nc; acum += ve[i]
-            push!(r, "  PC" * string(i) * ": " * string(round(ve[i]*100, digits=2)) * "% (acum: " * string(round(acum*100, digits=2)) * "%)")
-        end
-        push!(r, ""); push!(r, "Total: " * string(round(acum*100, digits=2)) * "%")
-        return r
-    elseif to == 2
-        r = String["=== PCA -- Loadings ==="]
-        for i in 1:nc
-            push!(r, "  PC" * string(i) * ": " * join([string(round(evec[j,i], digits=4)) for j in 1:p], ", "))
-        end
-        return r
-    elseif to == 3
-        return coords
-    elseif to == 4
-        r = String["=== PCA -- Eigenvalues ==="]
-        for i in 1:min(p, 10)
-            push!(r, "  L" * string(i) * ": " * string(round(ev[i], digits=4)))
-        end
-        return r
-    elseif to == 5
-        importances = [("PC" * string(i), round(ve[i], digits=4)) for i in 1:nc]
-        metrics = [("Componentes", nc), ("VarTotal", round(sum(ve)*100, digits=2)), ("N", n), ("Variables", p)]
-        params = [("Algoritmo", "ACP / PCA"), ("Componentes", string(nc)), ("Plataforma", "Julia puro")]
-        return _ml_html_report("ACP (PCA)", metrics, importances, nothing, nothing, params)
-    end
-    return String["TipoOutput no valido"]
-end
 """
     ACP(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir)
 Analisis de Componentes Principales. TipoOutput 0 lista las salidas (0 a 14). SetDatosY no se usa.
 """
 function ACP(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing)
     if SetDatosY isa Real && !(SetDatosY isa Bool)
-        return _ejecutar("J", "ACP", () -> _acp_legado(SetDatosX, SetDatosY, Escala))
+        return _err("J", "ACP", "la posicion 2 es SetDatosY (rango); use =J.ACP(Datos,,Escala,,,TipoOutput)")
     end
     return _ejecutar("J", "ACP", () -> _acp_principal(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir))
 end
