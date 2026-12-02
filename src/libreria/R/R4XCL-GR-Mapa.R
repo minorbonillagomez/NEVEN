@@ -31,38 +31,22 @@ MP_MapaISO03 <- function(NombrePaises, Valores, Titulo )
   # PREPARACION DE DATOS Y PARAMETROS
   #-------------------------->>>
   
-  library(rworldmap)
-  
-  BERT.graphics.device(cell = T)
-  
-  DF <- data.frame(
-                   Pais = NombrePaises,
-                   Valor = Valores  
-                   )
-  
-  ## Re-merge
-  Mapa <- joinCountryData2Map(
-                              DF, 
-                              joinCode = "ISO3",
-                              nameJoinColumn = "Pais"
-                              )
-  
-  ## Specify the colourPalette argument
-  mapCountryData(Mapa, 
-                 nameColumnToPlot="Valor", 
-                 catMethod = "categorical",
-                 missingCountryCol = gray(.8), 
-                 colourPalette = "diverging",
-                 mapTitle=Titulo,
-                 oceanCol="black")
-  
-  dev.off();
+  paises  <- as.character(unlist(NombrePaises))
+  valores <- as.numeric(unlist(Valores))
+  if (length(paises) != length(valores)) {
+    stop("NombrePaises y Valores deben tener la misma longitud.")
+  }
+  titulo <- as.character(unlist(Titulo))[1]
+  if (is.na(titulo) || !nzchar(titulo)) titulo <- "Mapa por pais (ISO3)"
+  fig <- list(
+    data = list(list(type = "choropleth", locationmode = "ISO-3",
+                     locations = I(paises), z = I(valores),
+                     colorscale = "Viridis", colorbar = list(title = list(text = "Valor")))),
+    layout = list(title = list(text = titulo), geo = list(showframe = FALSE, projection = list(type = "natural earth"))))
   #-------------------------->>>
   # RESULTADO FINAL
   #-------------------------->>>
-  
-  return(invisible(TRUE))
-  
+  return(.neven_visor(fig, nombre = "MP_MapaISO03", titulo = titulo, huella = c("ISO3", "Valor")))
 }
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # FIN DE PROCEDIMIENTO

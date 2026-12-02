@@ -8,12 +8,12 @@ Uso (desde la raiz del repositorio):
         --out-md   .agents/tasks/contrato-unico/linea-base.md
 
 Analisis estatico sobre ficheros: no arranca R, Julia, Python embebido ni Excel.
-Mide las reglas CF-01..CF-13 (report.md, seccion 5.9) ajustadas a las decisiones
+Mide las reglas CF-01..CF-14 (report.md, seccion 5.9) ajustadas a las decisiones
 D1-D6 de decisiones.md. En modo informe el codigo de salida es siempre 0, salvo
 que el propio script no pueda ejecutarse (2).
 
 Modo --enforce (Fase 1, C5): compara las violaciones actuales de CF-01..CF-10 y CF-12
-con la lista blanca (CF-13 se exige sin lista blanca) src/scripts/neven_lint_allowlist.json (generada desde la linea base
+con la lista blanca (CF-13 y CF-14 se exigen sin lista blanca) src/scripts/neven_lint_allowlist.json (generada desde la linea base
 con --write-allowlist). Sale con 1 si hay una violacion que no esta en la lista blanca,
 es decir, una funcion, sidecar, alias o fichero nuevo que incumple el contrato. CF-11
 (heuristica de tests) no se hace cumplir. CF-10 solo se evalua con --prod-dir.
@@ -59,9 +59,18 @@ RULES = {
     "CF-11": "Test dorado: el nombre de la funcion aparece en algun test del repositorio (heuristica)",
     "CF-12": "Documentos: sin =NEVEN.x(\"Nombre\", ...) ni cita a _function_aliases",
     "CF-13": "Ayuda de la funcion y de cada argumento <= 255 caracteres (limite de xlfRegister; sin lista blanca)",
+    "CF-14": "Graficos: sin BERT.graphics.device ni dispositivos graficos (png, pdf, ggsave, savefig...) fuera del helper del visor; sin lista blanca",
 }
 HELP_MAX = 255
-R_INTERNAL_NAMES = {"Extraer_outputs", "NEVEN.last.plot", "AD_plot_rolcor_estim_heatmap"}
+R_INTERNAL_NAMES = {"Extraer_outputs", "AD_plot_rolcor_estim_heatmap"}
+# CF-14 (D11): los graficos salen por el helper del visor (.neven_visor / _neven_visor / neven_visor).
+# Solo los helpers pueden abrir un dispositivo grafico; las funciones .Studio no salen a Excel.
+CF14_HELPERS = {"R4XCL-0-Visor.R", "J4XCL-Visor.jl", "neven_visor.py"}
+CF14_TOKEN = re.compile(
+    r"(?<![\w.$])(?:png|jpeg|svg|bmp|tiff|pdf|dev\.new|ggsave)\("
+    r"|(?<![\w$])(?:[A-Za-z_][\w]*\.)?savefig\("
+    r"|(?<![\w$])plt\.show\("
+    r"|BERT\.graphics\.device")
 FAMILY_PREFIX = re.compile(r"^[A-Z]{2,3}_")
 
 
@@ -371,6 +380,8 @@ def py_functions(path):
             if a.vararg:
                 params.append({"name": "*" + a.vararg.arg, "default": None})
         registered = name in regs
+        if fname in CF14_HELPERS and not registered:
+            continue  # helper interno del visor: no es una funcion de Excel
         if name.startswith("_"):
             if not registered:
                 continue
@@ -470,6 +481,21 @@ def sig_check(params):
                 posicion_tipooutput=(names.index("TipoOutput") + 1 if "TipoOutput" in names else None))
 
 
+def cf14_hits(path, raw):
+    """Llamadas prohibidas por CF-14 (ficheros de libreria que no son helpers del visor ni .Studio)."""
+    name = os.path.basename(path)
+    if name in CF14_HELPERS or ".Studio." in name:
+        return []
+    hits = []
+    for n, ln in enumerate(raw.decode("utf-8", errors="replace").lstrip("\ufeff").split("\n"), 1):
+        if ln.lstrip().startswith("#"):
+            continue
+        m = CF14_TOKEN.search(ln)
+        if m:
+            hits.append(f"{m.group(0)}@{n}")
+    return hits
+
+
 def collect(dirs, sidecar_dirs, alias_path, dispatcher_path):
     files = list_code_files(dirs)
     funcs = []
@@ -492,6 +518,7 @@ def collect(dirs, sidecar_dirs, alias_path, dispatcher_path):
                 indented_library=sum(1 for ln in text.split("\n")
                                      if re.match(r"^\s+(suppressPackageStartupMessages\(\s*)?(library|require)\(", ln)),
             )
+        info["graficos_prohibidos"] = cf14_hits(p, b)
         file_info.append(info)
     sidecars, bad_json = load_sidecars(sidecar_dirs)
     aliases = load_aliases(alias_path)
@@ -713,6 +740,12 @@ def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, 
     ids13 = {f"{fid(f)}:{item}" for f in reg for item, _ in f.get("helps", [])}
     rules["CF-13"] = result(ids13, ids13 - ko13, ko13, dict(caracteres=det13),
                             "limite de xlfRegister; mide literales de cadena (la barrida con Rscript cubre las dinamicas)")
+    # CF-14
+    f14 = [i for i in file_info if i["file"] not in CF14_HELPERS and ".Studio." not in i["file"]]
+    ko14 = {i["file"] for i in f14 if i.get("graficos_prohibidos")}
+    rules["CF-14"] = result([i["file"] for i in f14], {i["file"] for i in f14} - ko14, ko14,
+                            dict(llamadas={i["file"]: i["graficos_prohibidos"] for i in f14 if i.get("graficos_prohibidos")}),
+                            "todo grafico sale por el helper del visor; excepciones: helpers y funciones .Studio")
     # info de decisiones
     info = dict(
         D1_funciones_con_CentrarDatos=sorted({fid(f) for f in exc if any(p["name"] == "CentrarDatos" for p in f["params"])}),
@@ -821,7 +854,7 @@ def analyze(source="repo", prod_dir=None, repo_root=REPO, with_docs=True):
 
 
 def render_md(res, prod=None):
-    L = ["# Linea base del lint de conformidad (CF-01..CF-13), modo informe", ""]
+    L = ["# Linea base del lint de conformidad (CF-01..CF-14), modo informe", ""]
     L.append(f"Fuente: {res['fuente']}. Generado por `src/scripts/neven_lint.py`. No falla: solo informa.")
     L.append("")
     L.append("Firma estandar (D1-D3): " + ", ".join(f"{i + 1} {s}" for i, s in enumerate(STD)) + "; extras desde la posicion 8.")
@@ -914,8 +947,8 @@ def render_md(res, prod=None):
     return "\n".join(L)
 
 
-ENFORCED = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-06", "CF-07", "CF-08", "CF-09", "CF-10", "CF-12", "CF-13"]
-SIN_LISTA_BLANCA = {"CF-13"}  # romper el registro hace que la funcion no exista: no admite excepciones
+ENFORCED = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-06", "CF-07", "CF-08", "CF-09", "CF-10", "CF-12", "CF-13", "CF-14"]
+SIN_LISTA_BLANCA = {"CF-13", "CF-14"}  # romper el registro hace que la funcion no exista: no admite excepciones
 DEFAULT_ALLOWLIST = os.path.join(SRC, "scripts", "neven_lint_allowlist.json")
 
 

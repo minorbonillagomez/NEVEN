@@ -160,6 +160,7 @@ register_function("Procedimiento",
 - Un rango sin encabezado o con columnas de menos produce un error `#NEVEN!` con una causa legible.
 - Los valores por defecto de los extras coinciden con los del sidecar.
 - Se pueden omitir los argumentos 2 a 5 con huecos (R) o con valores explícitos (J y P) sin cambiar el resultado.
+- Si la función produce un gráfico, lo publica con el helper del visor (apartado 11) y devuelve su texto. Nunca abre un dispositivo gráfico ni escribe un PNG por su cuenta.
 
 ## 6. El sidecar JSON (opcional)
 
@@ -240,6 +241,7 @@ El asistente de Excel todavía muestra la categoría fija `NEVEN`. Usar la categ
 | CF-11 | El nombre de la función aparece en algún test del repositorio (heurística) |
 | CF-12 | Documentos sin fórmulas con una función `NEVEN.R` (la función se llama `NevenX.R`) ni citas a una tabla de aliases que el servidor HTTP no tiene |
 | CF-13 | La ayuda de la función y la de cada argumento (`attr(f, "description")`) miden 255 caracteres o menos. Es el límite de `xlfRegister`: con más, Excel rechaza el registro, la función no existe y la celda da `#NOMBRE!`. Se exige con `--enforce` sin lista blanca, también a las funciones existentes. Para detallar las salidas de `TipoOutput`, basta una lista corta y remitir a `TipoOutput=0` |
+| CF-14 | Gráficos: en `src/libreria` no aparecen `BERT.graphics.device`, `png(`, `jpeg(`, `svg(`, `bmp(`, `tiff(`, `pdf(`, `dev.new(`, `ggsave(`, `savefig(` ni `plt.show(`, salvo en los helpers del visor (`R4XCL-0-Visor.R`, `J4XCL-Visor.jl`, `neven_visor.py`) y en las funciones `.Studio`. Se exige con `--enforce` sin lista blanca |
 
 En esta fase el lint es informativo: las funciones anteriores al contrato incumplen CF-02, CF-03 y CF-04 y se adaptarán en la Fase 2. Una función nueva debe cumplir todas las reglas.
 
@@ -255,3 +257,29 @@ Copias en producción (`C:\NEVEN\functions`), repositorio y `Dist` se sincroniza
 | `C:\NEVEN\functions\*.jl` | `src\libreria\JULIA\` |
 | `C:\NEVEN\functions\*.py` | `src\libreria\PYTHON\` |
 | `C:\NEVEN\functions\*.json` | `src\Install\functions\` |
+
+## 11. Gráficos y visor
+
+Toda salida gráfica de una función se publica en el visor y no en un archivo suelto ni en un dispositivo gráfico. El helper de cada motor escribe una envoltura JSON en `C:\NEVEN\bridge\visor\<clave>.json` y la pestaña **Visor** del TaskPane (`visor.js`) la dibuja con `buildSlotElement`. Cuando la función se recalcula porque cambiaron los datos de la hoja, la clave es la misma y la tarjeta se reemplaza en su sitio.
+
+| Motor | Helper | Archivo |
+|---|---|---|
+| R | `.neven_visor(grafico, nombre, titulo = nombre, huella = NULL, celda = NULL)` | `libreria/R/R4XCL-0-Visor.R` |
+| Julia | `_neven_visor(grafico; nombre, titulo, huella, celda)` | `libreria/JULIA/J4XCL-Visor.jl` |
+| Python | `neven_visor(grafico, nombre, titulo=None, huella=None, celda=None)` | `libreria/PYTHON/neven_visor.py` |
+
+- La celda devuelve el texto `Grafico en el visor: <titulo>`. Un error se señala con `stop()` (R), `error()` (Julia) o una excepción (Python), con el formato `#NEVEN!` del apartado 4.
+- `nombre` es obligatorio (1 a 60 caracteres, se normaliza a `[A-Za-z0-9_.-]`). Convención: `<Procedimiento>.<TipoOutput>`, por ejemplo `ACP.12`.
+- `huella` es el vector de nombres de columna de los datos. La clave es `<Motor>.<nombre>.<h8>`, con `h8` los 8 primeros caracteres hexadecimales del md5 de la huella. Cambiar valores no cambia la clave; cambiar las columnas crea otra tarjeta.
+- `grafico` acepta una lista o diccionario Plotly con la clave `data`, un objeto `plotly` o `ggplot` (R), una figura de matplotlib o de plotly (Python), texto HTML (empieza por `<`), una ruta `.png`, `.jpg`, `.gif`, `.svg` o `.html`, o en R una función sin argumentos que dibuja con gráficos base (el helper la captura como PNG).
+- Máximo 5 MB por valor. Se conservan 12 claves como máximo y se borran las de más de 7 días.
+
+Esquema `v:1` (UTF-8 sin BOM, escritura atómica `.tmp` + renombrado):
+
+```json
+{"v":1,"clave":"R.ACP.12.a1b2c3d4","titulo":"Biplot ACP","motor":"R","proc":"ACP",
+ "tipo":"plotly","hash":"<32 caracteres hexadecimales>","actualizado":"2026-12-02T12:41:07Z",
+ "valor":"<neven-plotly>BASE64</neven-plotly>"}
+```
+
+`tipo` es `plotly` (el JSON va en base64 y solo con caracteres ASCII), `html`, `image` (URI `data:image/...;base64`), `pdf` o `latex`. El `hash` cubre `tipo`, `titulo` y `valor`: si es igual al publicado, el helper no escribe. Los tipos `pdf` y `latex` los usará `NEVEN.View` (Etapa 2); los helpers de los motores publican `plotly`, `html` e `image`.

@@ -17,6 +17,29 @@
 #    quiet = TRUE      # Mostrar advertencias y errores
 # )
 
+# Constructores Plotly para el visor (si fallan, se publica el dibujo original como imagen).
+.neven_rolcor_linea <- function(corcoefs, critval, left_win, righ_win, titulo) {
+   y <- as.numeric(corcoefs)
+   if (length(y) == 0L) stop("sin coeficientes de correlacion")
+   centro <- if (length(left_win) == length(y) && length(righ_win) == length(y)) {
+      (as.numeric(left_win) + as.numeric(righ_win)) / 2
+   } else {
+      seq_along(y)
+   }
+   cv <- unique(as.numeric(critval))
+   cv <- cv[is.finite(cv)]
+   traza <- list(type = "scatter", mode = "lines", x = I(centro), y = I(round(y, 4)),
+                 name = "Correlacion", line = list(color = "#3498db"))
+   lineas <- lapply(cv, function(v) {
+      list(type = "line", xref = "paper", yref = "y", x0 = 0, x1 = 1, y0 = v, y1 = v,
+           line = list(dash = "dash", color = "#e74c3c"))
+   })
+   list(data = list(traza),
+        layout = list(title = list(text = titulo), showlegend = FALSE,
+                      xaxis = list(title = list(text = "Ventana (centro)")),
+                      yaxis = list(title = list(text = "Correlacion")),
+                      shapes = lineas))
+}
 AD_NonParRolCor <- function(
       SetDatosX,
       MCSim,
@@ -26,11 +49,7 @@ AD_NonParRolCor <- function(
 )
 {
    library(NonParRolCor)
-   
-   BERT.graphics.device(cell = T)
-
    Procedimientos <- R4XCL_INT_PROCEDIMIENTOS()
-    
    DT <- R4XCL_INT_DATOS(
       SetDatosY=NULL,
       SetDatosX=SetDatosX,
@@ -52,18 +71,22 @@ AD_NonParRolCor <- function(
                 prob=prob
                )
 
-   plot_rolcor_estim_1win(
-      as.matrix(DT),
-      corcoefs= X_Y$Correlation_coefficients,
-      CRITVAL=X_Y$CRITVAL, 
-      widthwin=Widthwin,
-      left_win=X_Y$left_win, 
-      righ_win=X_Y$righ_win
-   )
-
-   dev.off();
-   
-   return("Ver resultado")
+   titulo <- "Correlacion movil no parametrica"
+   grafico <- tryCatch(
+      .neven_rolcor_linea(X_Y$Correlation_coefficients, X_Y$CRITVAL,
+                          X_Y$left_win, X_Y$righ_win, titulo),
+      error = function(e) {
+         function() plot_rolcor_estim_1win(
+            as.matrix(DT),
+            corcoefs= X_Y$Correlation_coefficients,
+            CRITVAL=X_Y$CRITVAL, 
+            widthwin=Widthwin,
+            left_win=X_Y$left_win, 
+            righ_win=X_Y$righ_win
+         )
+      })
+   return(.neven_visor(grafico, nombre = "AD_NonParRolCor", titulo = titulo,
+                       huella = colnames(DT)))
 }
 
 AD_plot_rolcor_estim_heatmap <- function(SetDatosX,
@@ -78,11 +101,7 @@ AD_plot_rolcor_estim_heatmap <- function(SetDatosX,
    
    # Number of Monte-Carlo simulations (MCSim), please use at least 1000.
    # WARNING: MCSim=2, it's just to test this example!
-
-   BERT.graphics.device(cell = T)
-   
    Procedimientos <- R4XCL_INT_PROCEDIMIENTOS()
-
    DT <- R4XCL_INT_DATOS(SetDatosX=SetDatosX)
    #DT <- syntheticdata[1:350,]
    
@@ -98,20 +117,23 @@ AD_plot_rolcor_estim_heatmap <- function(SetDatosX,
                             MCSim=MCSim, 
                             Np=Np)
    
-   plot_rolcor_estim_heatmap(
-                             DT,#syntheticdata[1:350,], 
+   titulo <- "Mapa de calor de correlacion movil"
+   grafico <- tryCatch({
+      m <- as.matrix(X_Y$matcor)
+      ventanas <- if (length(X_Y$Windows) == nrow(m)) X_Y$Windows else NULL
+      .neven_visor_heatmap(m, y = ventanas, titulo = titulo, zmin = -1, zmax = 1)
+   }, error = function(e) {
+      function() plot_rolcor_estim_heatmap(
+                             DT,
                              X_Y$matcor, 
                              X_Y$CRITVAL,
                              Rwidthwin=X_Y$Windows, 
                              typewidthwin=TYPEWIDTHWIN,
                              widthwin_1=Widthwin1, 
                              widthwin_N=WidthwinN)
-
-   #dev.off()
-
-   
-   return("Ver resultado")   
-
+   })
+   return(.neven_visor(grafico, nombre = "AD_plot_rolcor_estim_heatmap", titulo = titulo,
+                       huella = colnames(DT)))
 }
 
 AD_prueba = function()

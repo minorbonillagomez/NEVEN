@@ -12,7 +12,7 @@ Pivot <- function(SetDatosX, TipoOutput=0)
       "[01] Pivot interactivo (drag-and-drop libre)",
       "[02] Pivot con Heatmap",
       "[03] Pivot con barras horizontales",
-      "Uso: =NEVEN.v(R.Pivot(A1:E20, 1))"
+      "Uso: =R.Pivot(A1:E20, 1)"
     ))
   }
 
@@ -47,11 +47,12 @@ Pivot <- function(SetDatosX, TipoOutput=0)
     p <- rpivotTable(datos)
   }
 
-  # Guardar como HTML
-  ts <- format(Sys.time(), "%Y%m%d_%H%M%S")
-  ruta <- file.path(.neven_webview_dir(), paste0("pivot_", ts, ".html"))
+  # El HTML autocontenido se genera en un archivo temporal, se publica en el visor y se borra
+  ruta <- tempfile(fileext = ".html")
+  on.exit(unlink(ruta), add = TRUE)
   saveWidget(p, ruta, selfcontained = TRUE)
-  return(ruta)
+  return(.neven_visor(ruta, nombre = paste0("Pivot.", TipoOutput), titulo = "Tabla pivote",
+                      huella = nombres))
 }
 
 attr(Pivot, "description") = list(

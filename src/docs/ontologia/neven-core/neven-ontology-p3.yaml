@@ -430,6 +430,22 @@ componentes:
         como_verificar: >
           python -m pytest tests/test_html_sandbox_a08.py  # y node tests/js/html_sandbox_check.js
 
+      - id: INV-TF-06
+        descripcion: >
+          PESTANA VISOR (D11). visor.js lista GET /api/visor/list, baja con
+          GET /api/visor/get las claves cuyo hash cambio y las dibuja con buildSlotElement:
+          no tiene renderer propio (INV-TF-01) ni inserta HTML por su cuenta (INV-TF-05).
+          Tipos de slot que acepta buildSlotElement para el visor: html (con
+          <neven-plotly> usa _renderPlotlyJSON), image (data URI, en <img>), pdf (iframe a
+          /api/visor/file) y latex (KaTeX). Se actualiza con office.js (ExcelApi 1.9,
+          worksheets.onCalculated, detectado en tiempo de ejecucion sin cambiar el manifiesto)
+          y con un sondeo de respaldo (2 s visible, 10 s oculto). Los endpoints son de solo
+          lectura, validan la clave (^[A-Za-z0-9_.-]{1,120}$, sin "..") y no necesitan token.
+          Al cambiar datalab.js o visor.js se sube su ?v= en taskpane.html (leccion A-08).
+        como_verificar: >
+          node tests/js/visor_check.js
+          python -m pytest tests/test_visor_taskpane.py tests/test_visor_endpoints.py -q
+
     deploy:
       metodo: "[System.IO.File]::Copy() — preserva encoding UTF-8"
       prerequisito: "NEVEN Studio no necesita reiniciarse para cambios en .html/.js/.css"

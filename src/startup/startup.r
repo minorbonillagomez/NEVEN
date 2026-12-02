@@ -30,24 +30,6 @@ NEVEN <- new.env(parent = globalenv())
 
 NEVEN$install.application.pointer <- function(p) { assign("application.pointer", p, envir = NEVEN); invisible(NULL) }
 
-# Graphics device compatibility layer
-# Saves plot as PNG and stores path for retrieval after dev.off()
-BERT.graphics.device <- function(cell = FALSE, width = 800, height = 600, ...) {
-  temp_dir <- file.path(Sys.getenv("USERPROFILE"), "Documents", "NEVEN", "graphics")
-  if (!dir.exists(temp_dir)) dir.create(temp_dir, recursive = TRUE)
-  fname <- file.path(temp_dir, paste0("neven_plot_", format(Sys.time(), "%Y%m%d_%H%M%S"), "_", sample(1000:9999, 1), ".png"))
-  png(filename = fname, width = width, height = height, res = 96)
-  assign(".neven.last.plot", fname, envir = .GlobalEnv)
-}
-
-# Helper: get the path of the last generated plot (Windows backslashes)
-NEVEN.last.plot <- function() {
-  if (exists(".neven.last.plot", envir = .GlobalEnv)) {
-    return(gsub("/", "\\\\", get(".neven.last.plot", envir = .GlobalEnv)))
-  }
-  return("")
-}
-
 NEVEN$list.functions <- function() {
   funcs <- list()
   for (name in ls(globalenv())) {

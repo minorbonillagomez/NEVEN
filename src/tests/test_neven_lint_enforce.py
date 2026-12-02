@@ -99,3 +99,55 @@ def test_cf13_repo_sin_ayudas_sobre_255():
     r = res["reglas"]["CF-13"]
     assert r["aplicables"] > 0
     assert r["lista_no_cumplen"] == [], r["detalle"]
+
+def _fn_con_cuerpo(nombre, cuerpo):
+    return (nombre + " <- function(SetDatosX, SetDatosY = NULL, Escala = 0, Categorica = 0, Filtro = NULL,\n"
+            "                    TipoOutput = 0, SetDatosPredecir = NULL) {\n" + cuerpo + "\n  SetDatosX\n}\n"
+            'attr(' + nombre + ', "description") <- list(Detalle = "Funcion de prueba")\n'
+            'attr(' + nombre + ', "category") <- "Pruebas"\n'
+            'attr(' + nombre + ', "tipo_outputs") <- c("Ayuda")\n')
+
+
+def test_cf14_png_y_bert_en_una_funcion_nueva_fallan_sin_lista_blanca(tmp_path):
+    for cuerpo in ("  png(tempfile())\n  plot(1)\n  dev.off()", "  BERT.graphics.device(cell = T)", "  ggsave('a.png', p)",
+                   "  pdf('a.pdf')", "  jpeg('a.jpg')", "  svg('a.svg')", "  dev.new()"):
+        res = _analyze(_repo_con(tmp_path / str(abs(hash(cuerpo))), _fn_con_cuerpo("Grafica", cuerpo)))
+        assert "R4XCL-ZZ-Nueva.R" in res["reglas"]["CF-14"]["lista_no_cumplen"], cuerpo
+        # ni siquiera estando en la lista blanca se permite
+        allow = {"reglas": {"CF-14": ["R4XCL-ZZ-Nueva.R"]}}
+        assert "R4XCL-ZZ-Nueva.R" in neven_lint.enforce(res, allow)[0].get("CF-14", []), cuerpo
+
+
+def test_cf14_no_marca_comentarios_ni_llamadas_a_otras_funciones(tmp_path):
+    cuerpo = "  # png(x) o BERT.graphics.device en un comentario\n  y <- Sys.time(); mipng(1); a$pdf(2); x.png(3)"
+    res = _analyze(_repo_con(tmp_path, _fn_con_cuerpo("Limpia", cuerpo)))
+    assert "R4XCL-ZZ-Nueva.R" not in res["reglas"]["CF-14"]["lista_no_cumplen"]
+
+
+def test_cf14_python_y_julia(tmp_path):
+    root = _repo_con(tmp_path)
+    lib = os.path.join(root, "src", "libreria")
+    with open(os.path.join(lib, "PYTHON", "zz_mala.py"), "w", encoding="ascii", newline="\n") as f:
+        f.write("import matplotlib.pyplot as plt\n\ndef f():\n    plt.savefig('a.png')\n    plt.show()\n")
+    with open(os.path.join(lib, "JULIA", "ZZ-mala.jl"), "w", encoding="ascii", newline="\n") as f:
+        f.write("function g()\n    savefig(p, \"a.png\")\nend\n")
+    res = _analyze(root)
+    ko = res["reglas"]["CF-14"]["lista_no_cumplen"]
+    assert "zz_mala.py" in ko and "ZZ-mala.jl" in ko
+
+
+def test_cf14_helpers_y_funciones_studio_estan_exentos(tmp_path):
+    root = _repo_con(tmp_path)
+    lib = os.path.join(root, "src", "libreria")
+    codigo = "png('a.png')\n"
+    with open(os.path.join(lib, "R", "R4XCL-0-Visor.R"), "w", encoding="ascii", newline="\n") as f:
+        f.write(codigo)
+    with open(os.path.join(lib, "R", "GR_Prueba.Studio.R"), "w", encoding="ascii", newline="\n") as f:
+        f.write(codigo)
+    res = _analyze(root)
+    assert res["reglas"]["CF-14"]["lista_no_cumplen"] == []
+
+
+def test_cf14_el_repo_real_cumple_sin_lista_blanca():
+    res = neven_lint.analyze("repo", None, neven_lint.REPO, with_docs=False)
+    assert res["reglas"]["CF-14"]["lista_no_cumplen"] == [], res["reglas"]["CF-14"].get("detalle")

@@ -43,7 +43,7 @@ import time
 import threading
 import logging
 from http.server import HTTPServer, BaseHTTPRequestHandler
-from urllib.parse import urlparse, unquote
+from urllib.parse import urlparse, unquote, parse_qs
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Logging Configuration
@@ -945,6 +945,18 @@ def execute_query(sql, page=1, page_size=100):
 
 # ─── HTTP Request Handler ─────────────────────────────────────────────────────
 
+# -- Visor de graficos (D11) ----------------------------------------------------
+_VISOR_CLAVE_RE = re.compile(r'^[A-Za-z0-9_.-]{1,120}$')
+_VISOR_FILE_TYPES = {'.pdf': 'application/pdf', '.png': 'image/png', '.jpg': 'image/jpeg',
+                     '.gif': 'image/gif', '.svg': 'image/svg+xml'}
+
+
+def _visor_dir():
+    """bridge/visor junto al directorio del TaskPane (mismo criterio que bridge/)."""
+    static_dir = _config.get("staticDir", "C:\\NEVEN\\taskpane").rstrip('/\\')
+    return os.path.join(os.path.dirname(static_dir), "bridge", "visor")
+
+
 class NEVENHandler(BaseHTTPRequestHandler):
     """HTTP handler for NEVEN Task Pane server."""
 
@@ -1127,6 +1139,17 @@ class NEVENHandler(BaseHTTPRequestHandler):
                 self._send_json({"status": "ok", "key": key, "data": data})
             else:
                 self._send_json({"status": "empty", "key": key, "data": None})
+            return
+
+        # Visor de graficos: las funciones publican en bridge/visor y la pestana Visor lo lee
+        if path == 'api/visor/list':
+            self._handle_visor_list()
+            return
+        if path == 'api/visor/get':
+            self._handle_visor_get(parsed.query)
+            return
+        if path == 'api/visor/file':
+            self._handle_visor_file(parsed.query)
             return
 
         # Bridge status (list all keys in buffer)
@@ -4793,6 +4816,89 @@ else:
             self._send_error_json(str(e), 400)
         except Exception as e:
             self._send_error_json(f"Query error: {e}")
+
+    # -- Visor de graficos (D11): solo lectura de bridge/visor, sin POST ni token nuevo ------
+    def _visor_clave(self, query):
+        """Devuelve la clave validada del query string o None (ya respondio el error)."""
+        clave = (parse_qs(query or '').get('clave') or [''])[0]
+        if not clave:
+            self._send_error_json("Falta el parametro 'clave'", 400)
+            return None
+        if not _VISOR_CLAVE_RE.match(clave) or '..' in clave:
+            self._send_error_json("Clave invalida", 400)
+            return None
+        return clave
+
+    def _visor_path_in(self, base, nombre):
+        """Ruta de `nombre` dentro de `base` o None si se saldria del directorio."""
+        full = os.path.realpath(os.path.join(base, nombre))
+        root = os.path.realpath(base)
+        try:
+            if os.path.commonpath([root, full]) != root:
+                return None
+        except ValueError:
+            return None
+        return full
+
+    def _handle_visor_list(self):
+        vdir = _visor_dir()
+        items = []
+        if os.path.isdir(vdir):
+            for name in sorted(os.listdir(vdir)):
+                if not name.endswith('.json'):
+                    continue
+                try:
+                    with open(os.path.join(vdir, name), 'r', encoding='utf-8') as f:
+                        env = json.load(f)
+                    meta = {k: v for k, v in env.items() if k != 'valor'}
+                    meta['bytes'] = len(env.get('valor') or '')
+                    if not isinstance(meta.get('clave'), str):
+                        raise ValueError("sin clave")
+                    items.append(meta)
+                except (OSError, ValueError, AttributeError) as exc:
+                    _log.warning(f"Visor: se omite {name}: {exc}")
+        items.sort(key=lambda m: str(m.get('actualizado', '')), reverse=True)
+        self._send_json({"status": "ok", "items": items})
+
+    def _handle_visor_get(self, query):
+        clave = self._visor_clave(query)
+        if clave is None:
+            return
+        full = self._visor_path_in(_visor_dir(), clave + '.json')
+        if full is None:
+            self._send_error_json("Clave invalida", 400)
+            return
+        if not os.path.isfile(full):
+            self._send_error_json("No existe esa clave", 404)
+            return
+        try:
+            with open(full, 'r', encoding='utf-8') as f:
+                env = json.load(f)
+        except (OSError, ValueError) as exc:
+            _log.warning(f"Visor: JSON corrupto en {clave}: {exc}")
+            self._send_error_json("El archivo del grafico esta corrupto", 500)
+            return
+        self._send_json({"status": "ok", "data": env})
+
+    def _handle_visor_file(self, query):
+        clave = self._visor_clave(query)
+        if clave is None:
+            return
+        files_dir = os.path.join(_visor_dir(), 'files')
+        for ext, ctype in _VISOR_FILE_TYPES.items():
+            full = self._visor_path_in(files_dir, clave + ext)
+            if full is not None and os.path.isfile(full):
+                with open(full, 'rb') as f:
+                    content = f.read()
+                self.send_response(200)
+                self._add_cors_headers()
+                self.send_header('Content-Type', ctype)
+                self.send_header('Content-Length', str(len(content)))
+                self.send_header('X-Content-Type-Options', 'nosniff')
+                self.end_headers()
+                self.wfile.write(content)
+                return
+        self._send_error_json("No existe archivo asociado a esa clave", 404)
 
     def _handle_bridge_push(self, body):
         """Excel pushes data to bridge buffer (Excel → TaskPane) via file."""

@@ -12,7 +12,7 @@ Map <- function(SetDatosX, TipoOutput=0)
       "[01] Mapa de marcadores (lat, lon, etiqueta)",
       "[02] Mapa de calor (lat, lon, valor)",
       "[03] Mapa de circulos proporcionales (lat, lon, valor)",
-      "Uso: =NEVEN.v(R.Map(A1:D20, 1))",
+      "Uso: =R.Map(A1:D20, 1)",
       "Datos: Col1=Latitud, Col2=Longitud, Col3=Etiqueta/Valor, Col4=Popup(opcional)"
     ))
   }
@@ -146,10 +146,9 @@ L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
 </body>
 </html>')
 
-  ts <- format(Sys.time(), "%Y%m%d_%H%M%S")
-  ruta <- file.path(.neven_webview_dir(), paste0("map_", ts, ".html"))
-  writeLines(html, ruta, useBytes = TRUE)
-  return(ruta)
+  # Salida por el visor (ya no se escribe un HTML en webview2-data)
+  return(.neven_visor(paste(html, collapse = "\n"), nombre = "Map",
+                      titulo = "Mapa", huella = .neven_visor_huella_x(SetDatosX)))
 }
 
 attr(Map, "description") = list(

@@ -11,7 +11,7 @@ Esquisse <- function(SetDatosX, TipoOutput=0)
     return(c(
       "[00] Lista de procedimientos",
       "[01] Explorador interactivo de datos (seleccionar ejes, tipo, color)",
-      "Uso: =NEVEN.v(R.Esquisse(A1:E20, 1))"
+      "Uso: =R.Esquisse(A1:E20, 1)"
     ))
   }
 
@@ -157,10 +157,9 @@ document.getElementById("selType").onchange = updateChart;
 </html>')
 
   # Guardar HTML
-  ts <- format(Sys.time(), "%Y%m%d_%H%M%S")
-  ruta <- file.path(.neven_webview_dir(), paste0("esquisse_", ts, ".html"))
-  writeLines(html, ruta, useBytes = TRUE)
-  return(ruta)
+  # Salida por el visor (ya no se escribe un HTML en webview2-data)
+  return(.neven_visor(paste(html, collapse = "\n"), nombre = "Esquisse",
+                      titulo = "Esquisse", huella = .neven_visor_huella_x(SetDatosX)))
 }
 
 attr(Esquisse, "description") = list(

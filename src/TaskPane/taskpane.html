@@ -367,6 +367,7 @@
     <div class="tab" data-tab="econometria" data-i18n="tabs.econometria">Econometría</div>
     <div class="tab" data-tab="presentaciones" data-i18n="tabs.presentaciones">Presentaciones</div>
     <div class="tab" data-tab="run-script" data-i18n="tabs.runScript">Run Script</div>
+    <div class="tab" data-tab="visor">Visor</div>
     <div class="tab" data-tab="audiobook" data-i18n="tabs.audiobook">🎧 Audiolibros</div>
     <!-- TODO: Retomar Tab Excel cuando se resuelva el problema de pipes single-instance
          El pipe de R de Excel solo permite una conexión, bloqueando al servidor HTTP.
@@ -945,6 +946,13 @@
     <!-- Resultados -->
     <div id="excel-results"></div>
   </div><!-- /tab excel-analysis -->
+
+  <!-- Tab: Visor (D11). Lo llena visor.js con los graficos que publican las funciones en bridge/visor -->
+  <div class="tab-content" id="visor">
+    <div id="visor-status" style="display:none;font-size:11px;margin-bottom:8px"></div>
+    <div id="visor-empty" style="font-size:11px;color:var(--text-dim)">Aun no hay graficos. Use una funcion con salida grafica, por ejemplo =R.ACP(rango,0,,12), y aparecera aqui.</div>
+    <div id="visor-cards"></div>
+  </div><!-- /tab visor -->
 
   <!-- Tab: Ayuda / Diccionario de Funciones -->
   <div class="tab-content" id="ayuda">
@@ -6894,7 +6902,7 @@ function _aiOpenInNewWindow() {
 })();
 </script>
 <script src="sketch-charts.js?v=20260819"></script>
-<script src="datalab.js?v=20260927a08">
+<script src="datalab.js?v=20261202visor">
 //  -  -  Handler: crear funcion nueva en C:\NEVEN\functions\  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  - 
 window._nevenCreateFunctions = window._nevenCreateFunctions || {};
 
@@ -6970,6 +6978,9 @@ window._renderCreateFunctionBlock = function(jsonStr) {
 
 <!-- Audiobook / Audiolibros - Generador de M4B -->
 <script src="audiobook.js?v=20260819"></script>
+
+<!-- Visor de graficos (D11): usa buildSlotElement de datalab.js -->
+<script src="visor.js?v=20261202a"></script>
 
 <!-- =============================================================================
      Tab Excel Analysis - Handlers

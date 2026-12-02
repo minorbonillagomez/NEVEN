@@ -27,17 +27,10 @@ GR_QuickPlot <- function(SetDatosX, SetDatosY=NULL, TipoGrafico=0, Titulo="RJ2XC
   x_vals <- as.character(datos[,1])
   for (i in 2:ncol(datos)) datos[,i] <- as.numeric(datos[,i])
 
-  # Generar nombre unico
-  ts <- format(Sys.time(), "%Y%m%d_%H%M%S")
-  ruta <- file.path(.neven_webview_dir(), paste0("quickplot_", ts, ".png"))
-
-  # Dimensiones
-  ancho <- 800
-  alto <- 600
-
+  # Dimensiones del grafico de base R (800x600) las fija el helper del visor
   if (TipoOutput <= 6) {
-    # R base graphics → PNG
-    png(ruta, width=ancho, height=alto, res=96)
+    # R base graphics: el helper del visor captura el dibujo como imagen
+    dibujar <- function() {
 
     if (TipoOutput == 1) {
       # Barras
@@ -72,10 +65,9 @@ GR_QuickPlot <- function(SetDatosX, SetDatosY=NULL, TipoGrafico=0, Titulo="RJ2XC
       # Pie
       pie(datos[,2], labels=x_vals, main=Titulo, col=rainbow(length(x_vals)))
     }
-
-    dev.off()
-    return(ruta)
-
+    }
+    return(.neven_visor(dibujar, nombre = paste0("GR_QuickPlot.", TipoOutput),
+                        titulo = Titulo, huella = nombres))
   } else {
     # ggplot2 → Plotly → HTML
     library(ggplot2)
@@ -102,9 +94,8 @@ GR_QuickPlot <- function(SetDatosX, SetDatosY=NULL, TipoGrafico=0, Titulo="RJ2XC
         geom_point(size=3, color="darkblue") + ggtitle(Titulo) + theme_minimal()
     }
 
-    ruta_html <- file.path(.neven_webview_dir(), paste0("quickplot_", ts, ".html"))
-    saveWidget(ggplotly(p), ruta_html, selfcontained=TRUE)
-    return(ruta_html)
+    return(.neven_visor(ggplotly(p), nombre = paste0("GR_QuickPlot.", TipoOutput),
+                        titulo = Titulo, huella = nombres))
   }
 }
 

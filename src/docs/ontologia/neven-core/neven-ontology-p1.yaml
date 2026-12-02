@@ -391,7 +391,8 @@ componentes:
     prioridad: 5
     descripcion: >
       Primer archivo R que ejecuta ControlR al conectarse. Define el entorno NEVEN,
-      el mecanismo de discovery de funciones (NEVEN$list.functions), el graphics device,
+      el mecanismo de discovery de funciones (NEVEN$list.functions); ya no define
+      BERT.graphics.device ni NEVEN.last.plot (D11: los graficos salen por .neven_visor),
       y carga los modulos base: r_object_to_slots.R, R4XCL-NEVEN-pluto-read.R,
       R4XCL-0-NevenX.R (dispatcher NevenX).
 

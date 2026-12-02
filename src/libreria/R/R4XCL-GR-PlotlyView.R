@@ -43,11 +43,8 @@ GR_PlotlyView <- function(SetDatosX, SetDatosY=NULL, TipoGrafico=0, Titulo="RJ2X
 
   p <- layout(p, title=Titulo, xaxis=list(title=nombres[1]), yaxis=list(title="Valor"))
 
-  # Use unique filename per render to force WebView2 reload
-  ts <- format(Sys.time(), "%Y%m%d_%H%M%S")
-  ruta <- file.path(.neven_webview_dir(), paste0("plotly_", ts, ".html"))
-  saveWidget(p, ruta, selfcontained=TRUE)
-  return(ruta)
+  # Publica el JSON de Plotly en el visor (decenas de KB en lugar de un HTML autocontenido)
+  return(.neven_visor(p, nombre = paste0("GR_PlotlyView.", TipoOutput), titulo = Titulo, huella = nombres))
 }
 
 attr(GR_PlotlyView, "description") = list(

@@ -2,6 +2,25 @@
 # Graficacion                                          +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+# Boxplot Plotly: respuesta = primera variable de la formula; una caja por combinacion de las demas.
+.neven_boxplot_plotly <- function(DT, especificacion, titulo = "Boxplot") {
+  vars <- all.vars(especificacion)
+  vars <- vars[vars %in% colnames(DT)]
+  if (length(vars) == 0L) stop("la formula no tiene variables presentes en los datos")
+  y <- as.numeric(DT[[vars[1]]])
+  grupos <- if (length(vars) > 1L) {
+    interaction(DT[vars[-1]], drop = TRUE)
+  } else {
+    factor(rep(vars[1], length(y)))
+  }
+  niveles <- head(levels(grupos), 30)
+  trazas <- lapply(niveles, function(g) {
+    list(type = "box", name = g, y = I(round(y[grupos == g], 4)))
+  })
+  list(data = trazas,
+       layout = list(title = list(text = titulo), showlegend = FALSE,
+                     yaxis = list(title = list(text = vars[1]))))
+}
 GR_Graficos.D <- function(
                           SetDatosY,
                           SetDatosX, 
@@ -62,26 +81,9 @@ GR_Graficos.D <- function(
   
   if (TipoOutput == Procedimientos$GRAFICA[1]){
 
-    BERT.graphics.device(cell=T);
-
-      cols <- rainbow(3, s = 0.5)
-      
-       boxplot(
-               especificacion, 
-               data = DT,
-               col = cols
-               )
-        legend(
-               "topleft", 
-               fill = cols, 
-               legend = c(1,2,3), 
-               horiz = T
-               )
-      
-      dev.off();
-      
-    OutPut  = "Ver Gráfico"   
-    
+    OutPut  <- .neven_visor(.neven_boxplot_plotly(DT, especificacion, "Boxplot"),
+                            nombre = "GR_Graficos.D.1", titulo = "Boxplot",
+                            huella = colnames(DT))
   } else if (TipoOutput == Procedimientos$GRAFICA[2]){
     
     OutPut  = "EN PROCESO"   

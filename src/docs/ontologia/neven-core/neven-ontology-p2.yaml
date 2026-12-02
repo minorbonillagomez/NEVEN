@@ -780,6 +780,22 @@ componentes:
           python src/scripts/neven_lint.py --enforce  # codigo de salida 0
           python -m pytest src/tests/test_neven_lint_enforce.py -q
 
+      - id: INV-LR-06
+        descripcion: >
+          TODO GRAFICO SALE POR EL VISOR (D11). Una funcion de libreria que produce un
+          grafico lo publica con .neven_visor() (R4XCL-0-Visor.R), _neven_visor()
+          (J4XCL-Visor.jl) o neven_visor() (neven_visor.py) y devuelve el texto
+          "Grafico en el visor: <titulo>". Esta prohibido BERT.graphics.device y abrir un
+          dispositivo grafico (png, jpeg, svg, bmp, tiff, pdf, dev.new) o guardar una figura
+          (ggsave, savefig, plt.show) fuera de esos helpers y de las funciones .Studio (regla
+          CF-14, sin lista blanca). La clave del grafico no depende de los valores de la hoja
+          (nombre + huella de columnas): al recalcular se reemplaza la misma tarjeta. Los
+          helpers escriben en C:/NEVEN/bridge/visor (esquema v:1, CONTRATO_FUNCIONES.md, apartado 11).
+        como_verificar: >
+          python src/scripts/neven_lint.py --enforce  # CF-14 sin violaciones
+          Rscript -e "testthat::test_file('src/tests/test_visor_r.R')"
+          python -m pytest src/tests/test_neven_visor_py.py src/tests/test_visor_endpoints.py -q
+
     deploy:
       metodo: "UTF-8 sin BOM (igual que startup.r y dispatcher)"
       comando: >

@@ -1599,6 +1599,19 @@ function buildSlotElement(slot) {
       content = _renderPedagogyWarning(slot.value);
       break;
 
+    // Visor (D11): imagen, PDF y LaTeX publicados por las funciones o por NEVEN.View
+    case 'image':
+      content = _renderSlotImage(slot.value, slot.name);
+      break;
+
+    case 'pdf':
+      content = _renderSlotPdf(slot.value, slot.name);
+      break;
+
+    case 'latex':
+      content = _renderSlotLatex(slot.value);
+      break;
+
     case 'scalar':
     case 'text':
     default: {
@@ -1621,6 +1634,85 @@ function buildSlotElement(slot) {
 
   container.appendChild(content);
   return container;
+}
+
+// =============================================================================
+// Visor (D11) - renderers de los tipos image, pdf y latex de buildSlotElement
+// =============================================================================
+var _SLOT_IMAGE_RE = /^data:image\/(png|jpeg|gif|svg\+xml);base64,[A-Za-z0-9+\/=]+$/;
+
+// Imagen como <img> con data URI (un SVG dentro de <img> no ejecuta scripts).
+function _renderSlotImage(uri, name) {
+  var wrap = document.createElement('div');
+  if (typeof uri !== 'string' || !_SLOT_IMAGE_RE.test(uri)) {
+    wrap.textContent = 'Imagen no valida: se esperaba un data URI png, jpeg, gif o svg.';
+    return wrap;
+  }
+  var img = document.createElement('img');
+  img.src = uri;
+  img.alt = name || 'grafico';
+  img.style.cssText = 'max-width:100%;height:auto;cursor:zoom-in;background:#fff;border-radius:var(--radius)';
+  img.addEventListener('click', function () {
+    var ampliada = img.style.maxWidth === 'none';
+    img.style.maxWidth = ampliada ? '100%' : 'none';
+    img.style.cursor = ampliada ? 'zoom-in' : 'zoom-out';
+  });
+  var bar = document.createElement('div');
+  bar.style.cssText = 'margin-top:6px';
+  var dl = document.createElement('a');
+  var ext = uri.indexOf('image/svg') === 5 ? 'svg' : (uri.indexOf('image/jpeg') === 5 ? 'jpg' : (uri.indexOf('image/gif') === 5 ? 'gif' : 'png'));
+  dl.href = uri;
+  dl.download = String(name || 'neven-grafico').replace(/[^a-z0-9_.-]/gi, '_') + '.' + ext;
+  dl.textContent = 'Descargar ' + ext.toUpperCase();
+  dl.style.cssText = 'font-size:10px;color:var(--accent)';
+  bar.appendChild(dl);
+  wrap.appendChild(img);
+  wrap.appendChild(bar);
+  return wrap;
+}
+
+// PDF servido por /api/visor/file (solo desde bridge/visor/files). Sin sandbox y sin scripts propios.
+function _renderSlotPdf(clave, name) {
+  var wrap = document.createElement('div');
+  if (typeof clave !== 'string' || !/^[A-Za-z0-9_.-]{1,120}$/.test(clave)) {
+    wrap.textContent = 'PDF no valido: clave incorrecta.';
+    return wrap;
+  }
+  var url = '/api/visor/file?clave=' + encodeURIComponent(clave);
+  var frame = document.createElement('iframe');
+  frame.src = url;
+  frame.title = name || 'pdf';
+  frame.style.cssText = 'width:100%;height:480px;border:none;background:#fff';
+  var link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.textContent = 'Abrir el PDF en una pestana nueva';
+  link.style.cssText = 'display:block;margin-top:6px;font-size:10px;color:var(--accent)';
+  wrap.appendChild(frame);
+  wrap.appendChild(link);
+  return wrap;
+}
+
+// LaTeX con KaTeX (cargado en taskpane.html). Texto con $...$ usa renderMathInElement.
+function _renderSlotLatex(text) {
+  var div = document.createElement('div');
+  div.style.cssText = 'padding:8px 12px;overflow:auto;color:var(--text)';
+  var src = String(text === undefined || text === null ? '' : text);
+  try {
+    if (src.indexOf('$') !== -1 && typeof renderMathInElement === 'function') {
+      div.textContent = src;
+      renderMathInElement(div, { delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }], throwOnError: false });
+    } else if (typeof katex !== 'undefined' && typeof katex.render === 'function') {
+      katex.render(src, div, { displayMode: true, throwOnError: false });
+    } else {
+      div.textContent = src;
+    }
+  } catch (e) {
+    div.textContent = src;
+  }
+  return div;
 }
 
 // =============================================================================

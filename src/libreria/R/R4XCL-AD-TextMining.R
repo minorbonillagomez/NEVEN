@@ -83,38 +83,32 @@ TM_TextMining <- function(
   
   }else if(TipoOutput == 1){   
     
-    BERT.graphics.device(cell=T);
-    OutPut = "Word Cloud";
-    wordcloud(
-              words = d$word, 
-              freq = d$freq, 
-              min.freq = 1,
-              max.words=MAXWORDS, 
-              random.order=FALSE, 
-              rot.per=0.35, 
-              colors=brewer.pal(8, "Dark2")
-              );
-    
-    dev.off();
-    T;
-
+    # La nube de palabras no tiene equivalente Plotly: el helper del visor captura el dibujo
+    OutPut = .neven_visor(
+      function() wordcloud(
+                    words = d$word, 
+                    freq = d$freq, 
+                    min.freq = 1,
+                    max.words=MAXWORDS, 
+                    random.order=FALSE, 
+                    rot.per=0.35, 
+                    colors=brewer.pal(8, "Dark2")
+                    ),
+      nombre = "TM_TextMining.1", titulo = "Nube de palabras", huella = basename(RUTA_FL))
   }else if(TipoOutput == 2){   
     
     OutPut = head(d, QPALABRASRESUMEN) 
     
-  }else if(TipoOutput == 3){   
-  
-    OutPut = "Word Cloud"
-    
-    barplot(
-            d[1:10,]$freq, 
-            las = 2, 
-            names.arg = d[1:10,]$word,
-            col  = "red", 
-            main = "Palabras m?s Frecuentes",
-            ylab = "Frecuencia"
-           )
-    
+  }else if(TipoOutput == 3){
+    top = head(d, 10)
+    OutPut = .neven_visor(
+      list(data = list(list(type = "bar", orientation = "h",
+                            x = I(as.numeric(rev(top$freq))), y = I(as.character(rev(top$word))),
+                            marker = list(color = "#e74c3c"))),
+           layout = list(title = list(text = "Palabras mas frecuentes"),
+                         xaxis = list(title = list(text = "Frecuencia")),
+                         yaxis = list(type = "category"))),
+      nombre = "TM_TextMining.3", titulo = "Palabras mas frecuentes", huella = basename(RUTA_FL))
   }else if(TipoOutput == 4){   
   
     OutPut = findFreqTerms(dtm, lowfreq = 4)

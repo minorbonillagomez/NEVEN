@@ -11,7 +11,7 @@ Dashboard <- function(SetDatosX, TipoOutput=0)
     return(c(
       "[00] Lista de procedimientos",
       "[01] Dashboard completo (Pivot + Explorador + Treemap + Sankey + Sunburst + Force)",
-      "Uso: =NEVEN.v(R.Dashboard(A1:E20, 1))",
+      "Uso: =R.Dashboard(A1:E20, 1)",
       "Datos: encabezados en fila 1, al menos 1 columna numerica"
     ))
   }
@@ -299,10 +299,9 @@ function initForce(){
 </body>
 </html>')
 
-  ts <- format(Sys.time(), "%Y%m%d_%H%M%S")
-  ruta <- file.path(.neven_webview_dir(), paste0("dashboard_", ts, ".html"))
-  writeLines(html, ruta, useBytes = TRUE)
-  return(ruta)
+  # Salida por el visor (ya no se escribe un HTML en webview2-data)
+  return(.neven_visor(paste(html, collapse = "\n"), nombre = "Dashboard",
+                      titulo = "Dashboard", huella = .neven_visor_huella_x(SetDatosX)))
 }
 
 attr(Dashboard, "description") = list(

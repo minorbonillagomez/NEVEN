@@ -14,7 +14,7 @@ D3 <- function(SetDatosX, TipoOutput=0)
       "[02] Sankey (flujo entre primera y segunda columna)",
       "[03] Sunburst (jerarquia circular)",
       "[04] Force Graph (red de relaciones)",
-      "Uso: =NEVEN.v(R.D3(A1:E20, 1))",
+      "Uso: =R.D3(A1:E20, 1)",
       "Datos: encabezados en fila 1, ultima columna numerica = valor"
     ))
   }
@@ -266,10 +266,9 @@ sim.on("tick",function(){
     return("TipoOutput debe ser 1-4")
   }
 
-  ts <- format(Sys.time(), "%Y%m%d_%H%M%S")
-  ruta <- file.path(.neven_webview_dir(), paste0("d3_", ts, ".html"))
-  writeLines(html, ruta, useBytes = TRUE)
-  return(ruta)
+  # Salida por el visor (ya no se escribe un HTML en webview2-data)
+  return(.neven_visor(paste(html, collapse = "\n"), nombre = paste0("D3.", TipoOutput),
+                      titulo = "D3", huella = .neven_visor_huella_x(SetDatosX)))
 }
 
 attr(D3, "description") = list(
