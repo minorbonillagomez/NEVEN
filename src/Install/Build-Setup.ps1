@@ -104,7 +104,7 @@ if (-not $SkipSync) {
     # -- ontologias (docs/ontologia/) --
     Sync-Dir  (Join-Path $repoRoot 'docs\ontologia')                (Join-Path $distDir 'docs\ontologia')
 
-    # -- funciones R / sidecars JSON --
+    # -- sidecars JSON (el codigo de las funciones vive solo en libreria\, ver CONTRATO_FUNCIONES.md) --
     Sync-Dir  (Join-Path $repoRoot 'Install\functions')             (Join-Path $distDir 'functions')
 
     # -- libreria R, Julia, Python (solo scripts, no ejemplos) --
