@@ -13,7 +13,7 @@
 #   Breusch-Pagan o Durbin-Watson indican problemas.
 #
 # PATRÓN TÉCNICO:
-#   - reformulate() para la fórmula — prohibido eval(parse())
+#   - reformulate() para la fórmula — prohibido evaluar texto como codigo
 #   - Requiere: sandwich + lmtest (ya instalados en NEVEN)
 # ===============================================================================
 

@@ -13,7 +13,7 @@
 #   ecuación salarial, de demanda o de producción.
 #
 # PATRÓN TÉCNICO:
-#   - Dos fórmulas construidas con reformulate() — prohibido eval(parse())
+#   - Dos fórmulas construidas con reformulate() — prohibido evaluar texto como codigo
 #   - Requiere: lmtest (ya instalado en NEVEN)
 #   - Retorna: r_object_to_slots()
 # ===============================================================================

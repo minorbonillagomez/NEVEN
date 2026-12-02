@@ -10,7 +10,7 @@
 #   Si el p-valor es pequeño (< 0.05), el modelo tiene problemas de especificación.
 #
 # PATRÓN TÉCNICO:
-#   - Usa reformulate() — prohibido eval(parse()) por SEC-SEV-006
+#   - Usa reformulate() — prohibido evaluar texto como codigo por SEC-SEV-006
 #   - Requiere: lmtest (ya instalado en NEVEN)
 #   - Retorna: r_object_to_slots() con slots tipificados
 # ===============================================================================
