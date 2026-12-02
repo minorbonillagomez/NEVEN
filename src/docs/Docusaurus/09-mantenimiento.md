@@ -99,7 +99,7 @@ def mi_funcion(datos, parametro=0):
 La funcion queda disponible en Excel como:
 
 ```excel
-=NEVEN.p("mi_funcion", A1:A10, 2.5)
+=P.mi_funcion(A1:A10, 2.5)
 ```
 
 > **Sin reinicio:** Los cambios a funciones Python se aplican al reiniciar ControlPython. Desde NEVEN Studio: *Configuracion → Reiniciar Python*.

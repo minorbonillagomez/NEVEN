@@ -1,4 +1,6 @@
-# Formato de Archivos Sidecar JSON para Funciones NevenX
+# Formato de Archivos Sidecar JSON
+
+> La parte de `NevenX` de este documento está sustituida por `CONTRATO_FUNCIONES.md` (secciones 1, 6 y 7): la forma oficial de llamar una función es `=Motor.Procedimiento(...)` y el sidecar es opcional. Este documento sigue describiendo los campos del sidecar para Data Lab.
 
 Este documento describe el formato JSON requerido para registrar funciones en NEVEN.
 Los archivos sidecar permiten que las funciones aparezcan en el Diccionario de Funciones
@@ -11,7 +13,7 @@ del Task Pane y sean ejecutables desde Excel o DataLab.
 | Tipo | Descripción | Campos adicionales |
 |------|-------------|-------------------|
 | **DataLab-only** | Solo ejecutable desde NEVEN Studio (Task Pane) | Campos base |
-| **XLL-callable** | Ejecutable desde celdas Excel con `=NEVEN.R()` | `function_name_xll`, `nevenx_positions` |
+| **XLL-callable** | Ejecutable desde celdas Excel con `=R.Nombre()` | `function_name_xll` (y `nevenx_positions` solo para `=NevenX.R()`) |
 
 ---
 
@@ -66,8 +68,8 @@ del Task Pane y sean ejecutables desde Excel o DataLab.
 
 | Campo | Tipo | Descripcion |
 |-------|------|-------------|
-| `function_name_xll` | string | **REQUERIDO** para aparecer en Diccionario. Nombre usado en `=NEVEN.R("nombre", ...)` |
-| `nevenx_positions` | object | **REQUERIDO** para XLL. Mapeo de posiciones a0, a1, ... a9 |
+| `function_name_xll` | string | **REQUERIDO** para aparecer en Diccionario. Nombre corto exacto de la función de Excel (`=R.nombre(...)`). Debe existir como función en el código |
+| `nevenx_positions` | object | Opcional. Solo para llamadas por `=NevenX.R("nombre", ...)` (compatibilidad). Mapeo de posiciones a0, a1, ... a9 |
 
 ---
 
@@ -161,9 +163,9 @@ Parametros configurables por el usuario en DataLab.
 
 ---
 
-## Detalle: `nevenx_positions` (Solo XLL-callable)
+## Detalle: `nevenx_positions` (solo para `=NevenX.R()`)
 
-Mapea las posiciones de argumentos en la formula Excel `=NEVEN.R("funcion", a0, a1, ..., TipoOutput)`.
+Mapea las posiciones de argumentos en la formula Excel `=NevenX.R("funcion", a0, a1, ..., TipoOutput)`. Las funciones nuevas no lo necesitan: se llaman directamente con la forma oficial del contrato.
 
 ```json
 "nevenx_positions": {

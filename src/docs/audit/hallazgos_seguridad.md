@@ -2073,7 +2073,7 @@ Estos archivos son **código de librería confiable** que se ejecuta FUERA del s
 Sin embargo, las funciones de la librería J4XCL (cargadas al inicio) **no pasan por el sandbox** — se ejecutan directamente cuando el usuario las invoca por nombre desde Excel. El flujo es:
 
 ```
-Excel celda → =NEVEN.j("JC_Archivos", ruta, ...) → ControlJulia.exe
+Excel celda → =J.JC_Archivos(ruta, ...) → ControlJulia.exe
   → evalúa JC_Archivos(ruta, ...) directamente (sin sandbox)
   → readdlm(ruta) / writedlm(ruta) / readdir(ruta)
 ```
@@ -2122,7 +2122,7 @@ end
 ```
 - **Severidad:** Alta
 - **Categoría:** Seguridad > Acceso a filesystem sin restricción
-- **Descripción:** La función `JC_Archivos` es una función de librería que se ejecuta fuera del sandbox. Recibe un parámetro `Ruta` que proviene directamente de una celda de Excel (via el flujo `=NEVEN.j("JC_Archivos", "C:\ruta\archivo.csv", ...)`) y lo usa sin ninguna validación para:
+- **Descripción:** La función `JC_Archivos` es una función de librería que se ejecuta fuera del sandbox. Recibe un parámetro `Ruta` que proviene directamente de una celda de Excel (via el flujo `=J.JC_Archivos("C:\ruta\archivo.csv", ...)`) y lo usa sin ninguna validación para:
   - **Leer archivos** (`readdlm(ruta, ',')`) — TipoOutput=1,3
   - **Escribir archivos** (`writedlm(ruta, Datos, ',')`) — TipoOutput=2
   - **Listar directorios** (`readdir(ruta)`) — TipoOutput=5

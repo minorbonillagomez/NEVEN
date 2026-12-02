@@ -173,7 +173,7 @@ async function insertNevenFormula(address, formula) {
     const range = context.workbook.worksheets
       .getActiveWorksheet()
       .getRange(address);
-    // Ejemplo: =NEVEN.R("AD_ACP.C", A1:D20)
+    // Ejemplo: =R.ACP(A1:D20)
     range.formulas = [[formula]];
     await context.sync();
   });
@@ -237,7 +237,7 @@ El Add-in puede insertar fórmulas NEVEN en celdas:
 
 ```javascript
 // Insertar fórmula de regresión
-await insertNevenFormula('E1', '=NEVEN.R("RG_Lineal.C", A1:D20)');
+await insertNevenFormula('E1', '=R.MR_Lineal(A1:A20, B1:D20)');
 ```
 
 ### 3. Persistencia

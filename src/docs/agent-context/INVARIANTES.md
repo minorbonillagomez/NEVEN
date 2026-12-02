@@ -103,32 +103,32 @@ Get-ChildItem 'C:\NEVEN\functions\*.json' | ForEach-Object {
 
 **Regla:** Al agregar un alias, SIEMPRE modificar ambos:
 1. `C:\NEVEN\functions\R4XCL-0-NevenX.R` — tabla `.neven_aliases`
-2. `C:\NEVEN\startup\neven_http_server.py` — diccionario `_function_aliases`
+2. `C:\NEVEN\functions\aliases.json` — mapas `alias_to_function` y `function_to_aliases`
 
 **Por qué:**
 - El dispatcher R resuelve el alias para que Excel funcione
-- El servidor Python muestra el alias en Tab Ayuda
+- El servidor HTTP lee `aliases.json` y muestra el alias en Tab Ayuda
 
 **Si solo modificas uno:** El alias funciona en Excel pero no aparece en Ayuda (o viceversa).
 
 ---
 
-### INV-ALIAS-02: Formato inverso R vs Python
+### INV-ALIAS-02: Formato inverso entre la tabla R y aliases.json
 
-**Regla:** El formato de la tabla de aliases es diferente en R y Python.
+**Regla:** `.neven_aliases` (R) y `alias_to_function` van de alias a función; `function_to_aliases` va de función a lista de aliases.
 
 **En R (alias → función):**
 ```r
 .neven_aliases <- list(
-  "ACP" = "AD_ACP.C",
-  "PCA" = "AD_ACP.C"
+  "AD_ACP.C" = "ACP",
+  "PCA" = "ACP"
 )
 ```
 
-**En Python (función → [aliases]):**
-```python
-_function_aliases = {
-  "AD_ACP.C": ["ACP", "PCA"]
+**En aliases.json (función → [aliases]):**
+```json
+"function_to_aliases": {
+  "ACP": ["AD_ACP.C", "PCA"]
 }
 ```
 

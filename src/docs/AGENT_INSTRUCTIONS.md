@@ -34,7 +34,7 @@ Antes de escribir código, confirmar con el usuario:
 > - Lenguaje: R (usando el paquete `quantreg`)
 > - Inputs: Variable Y (dependiente), Variables X (independientes), Cuantil (τ)
 > - Outputs: Tabla de coeficientes, intervalos de confianza, gráfico de cuantiles
-> - Será callable desde Excel con `=NEVEN.R("MR_Quantile", ...)`
+> - Será callable desde Excel con `=R.MR_Quantile(...)`
 > 
 > ¿Está correcto?
 
@@ -183,7 +183,7 @@ Confirmar al usuario que la función fue creada:
 > 
 > **Uso desde Excel:**
 > ```
-> =NEVEN.R("MR_Quantile", Y, X, 0.5, 1)
+> =R.MR_Quantile(Y, X, 0.5, 1)
 > ```
 > Donde: Y=variable dependiente, X=independientes, 0.5=cuantil, 1=tabla de coeficientes
 > 

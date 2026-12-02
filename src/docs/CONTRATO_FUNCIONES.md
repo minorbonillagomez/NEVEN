@@ -1,0 +1,245 @@
+# Contrato único de funciones de NEVEN
+
+Este documento es la única referencia para escribir, nombrar y registrar una función de Excel en NEVEN. Sustituye a `COMO_AGREGAR_FUNCIONES.md` y a la parte de `NevenX` de `SIDECAR_FORMAT.md`. Las decisiones del autor que lo sustentan están en `.agents/tasks/contrato-unico/decisiones.md` (D1 a D7, F1-1 a F1-4, B1 a B4).
+
+Alcance de esta versión (Fase 1): solo documentación, código R/Julia/Python y metadatos. El comportamiento de los huecos en Julia y Python y el formato de error de esos dos motores se corrigen en la Fase 2, que toca C++.
+
+## 1. Forma oficial
+
+```
+=Motor.Procedimiento(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, [extras desde la posición 8])
+```
+
+`Motor` es `R`, `J` o `P`. `Procedimiento` es el nombre corto de la función (`R.Lineal`, `R.ACP`, `J.Cholesky`).
+
+| Pos. | Argumento | Contenido | Valor por defecto |
+|---|---|---|---|
+| 1 | `SetDatosX` | Rango de las variables explicativas, con encabezado en la primera fila | obligatorio |
+| 2 | `SetDatosY` | Rango de la variable dependiente, con encabezado | `NULL` |
+| 3 | `Escala` | 1 centra y escala los datos, 0 no | 0 |
+| 4 | `Categorica` | 1 pregunta qué columnas son numéricas, 2 las detecta sola, 0 detecta sola si hay texto | 0 |
+| 5 | `Filtro` | Rango de una columna con encabezado: 0 incluye la fila, distinto de 0 la excluye | `NULL` |
+| 6 | `TipoOutput` | Qué devuelve la función. 0 devuelve la ayuda con las salidas disponibles | 0 en funciones nuevas, 1 en las que ya existían |
+| 7 | `SetDatosPredecir` | Rango con encabezado de observaciones nuevas, solo para las salidas de predicción | `NULL` |
+| 8 en adelante | extras propios | Parámetros propios de la función (`K`, `NivelAlpha`, `Rezagos`...) | según la función |
+
+## 2. Reglas
+
+| Id | Regla |
+|---|---|
+| D1 | El parámetro de centrado y escalado se llama `Escala`. `CentrarDatos` no se usa. |
+| D2 | `SetDatosX` va primero y `SetDatosY` segundo. Las funciones antiguas con Y primero (`MR_*`) se conservan como compatibles. |
+| D3 | Las 7 posiciones estándar están reservadas siempre, aunque la función no use alguna (la deja con su valor por defecto y la ignora). Los parámetros propios van desde la posición 8, nunca antes ni en lugar de las 7. |
+| D4 | Los rangos llevan siempre encabezado en la primera fila. Si una función necesita la matriz pura (p. ej. Cholesky), la propia función descarta esa fila. El usuario no tiene que recordar excepciones. |
+| D5 | Los errores se devuelven en la celda como `#NEVEN! <Motor>.<Procedimiento>: <mensaje>`. |
+| D6 | Los nombres oficiales son cortos, en español y sin prefijo de familia. Los nombres largos pasan a alias y siguen funcionando. |
+| D7 | La familia (`AD_`, `MR_`, `ST_`, `MM_`...) deja de ser parte del nombre y pasa a ser la categoría de la función (sección 8). |
+
+Dos funciones del mismo nombre en distintos motores hacen lo mismo (`R.Cholesky`, `J.Cholesky`, `P.Cholesky`). Dentro de un motor, un alias nunca puede llamarse igual que una función real.
+
+Una función de Excel recibe como máximo 16 argumentos.
+
+## 3. Argumentos omitidos (medido)
+
+Medición hecha en `.agents/tasks/contrato-unico/argumentos-directos.md`. Un argumento omitido es un hueco en la fórmula, por ejemplo `=R.Lineal(X,Y,,,Filtro,,,12)`.
+
+| Motor | Hueco intermedio | Hueco de cola | Celda vacía referenciada |
+|---|---|---|---|
+| R | Toma el valor por defecto de la función. Desde `d6d2d91` la entrada R de `neven-languages.json` lleva `"named_arguments": true`: ControlR omite los huecos y llama a la función con los argumentos por nombre. | Valor por defecto (el XLL lo recorta) | Llega `NULL` en su posición |
+| Julia | Llega `nothing` en su posición. Una función que haga `Int(K)` falla con `julia exception`. | Valor por defecto | `nothing` |
+| Python | Llega `None` en su posición. Una función que haga `int(K)` falla con `#VALUE!`. | Valor por defecto | `None` |
+
+Consecuencias al escribir funciones nuevas:
+
+- En R puede usarse el valor por defecto de la firma: el hueco lo respeta.
+- En Julia y Python, hasta la Fase 2, cada parámetro opcional debe tratar `nothing`/`None` de forma explícita (`K = isnothing(K) ? 5 : K` en Julia, `K = 5 if K is None else K` en Python). La Fase 2 hará que el hueco tome el valor por defecto en los tres motores.
+- `NevenX.R` conserva sus propias reglas de compactación (INV-NX-03 de la ontología P2). No se usa para funciones nuevas.
+
+## 4. Formato de error
+
+El formato es `#NEVEN! <Motor>.<Procedimiento>: <mensaje>`, en una línea y con un máximo de 300 caracteres.
+
+- R: ya implementado en ControlR (`RCall`, `r_call_args.h`). Una función R solo debe llamar a `stop("mensaje claro")`. No devuelve `data.frame(R4XCL_Error = ...)`: ese formato queda solo por compatibilidad en funciones antiguas y en `NevenX.R`.
+- Julia y Python: pendiente de la Fase 2. Mientras tanto, la función lanza la excepción con un mensaje claro y, si puede, captura y devuelve el texto `#NEVEN! J.Procedimiento: mensaje` o `#NEVEN! P.Procedimiento: mensaje` ella misma.
+
+El mensaje dice qué dato o parámetro falló y cómo corregirlo (`SetDatosXB (posición 8) es obligatorio`), no el nombre de una variable interna.
+
+## 5. Cómo agregar una función
+
+Antes de empezar, buscar si el procedimiento ya existe: `git grep -n "NombreProcedimiento" src/libreria`. El código vive en una sola ubicación, `src/libreria`. No se copia a `src/Install/functions`.
+
+### 5.1 R
+
+1. Elegir el nombre corto (sección 8) y crear o abrir el archivo `src/libreria/R/R4XCL-<FAM>-<Tema>.R`. Los archivos `.R` nuevos son ASCII sin BOM, con llaves balanceadas y sin `library()` ni `require()` en el nivel superior (CF-07, CF-08). `R4XCL-0-NevenX.R` está obligado a cumplirlo (INV-NX-01/02).
+2. Escribir la función con las 7 posiciones estándar y los extras desde la 8:
+
+```r
+Procedimiento <- function(
+    SetDatosX,
+    SetDatosY = NULL,
+    Escala = 0,
+    Categorica = 0,
+    Filtro = NULL,
+    TipoOutput = 0,
+    SetDatosPredecir = NULL,
+    Param1 = 3          # extra, posicion 8
+)
+{
+  if (TipoOutput <= 0) return(data.frame(TipoOutput = 1:2, Salida = c("Tabla", "Resumen")))
+  DT <- R4XCL_INT_DATOS(SetDatosY = SetDatosY, SetDatosX = SetDatosX, Escala = Escala,
+                        Filtro = Filtro, Categorica = Categorica)
+  if (TipoOutput == 1) return(...)
+  stop(sprintf("TipoOutput %s no existe; use 0 para ver las salidas.", TipoOutput))
+}
+```
+
+3. Preparar los rangos siempre con `R4XCL_INT_DATOS` (o `R4XCL_INT_DATOS_YX` para pares Y y X). No reescribir el manejo del encabezado, del filtro ni de la escala.
+4. Si el cálculo ya existe como `NombreFuncion.Studio` (Data Lab), no duplicarlo: la función de Excel es un envoltorio que prepara los rangos, llama a la función `.Studio` y elige la salida con `R4XCL_INT_SLOTS(Slots, TipoOutput)`. Ejemplos: `R4XCL-RG-Econometria.R`, `R4XCL-ST-Multivariadas.R`, `R4XCL-AD-ClusteringJerarquico.R`. La ayuda (`TipoOutput = 0`) la devuelve `R4XCL_INT_SALIDAS(nombres)` antes de leer datos.
+5. Si la función solo cambia de nombre (D6), definir la función con el nombre corto y el nombre largo como asignación: `AD_ACP.C <- ACP`. El nombre largo queda registrado en Excel con el mismo comportamiento.
+6. Si la función tiene sidecar (sección 6), poner en `function_name_xll` el nombre corto exacto.
+7. Alias nuevos (sección 7).
+8. Verificar sin Excel:
+   - `python src/scripts/neven_lint.py --repo-root .` (sección 9).
+   - Un script de R que cargue `R4XCL-0-Interno-1.R`, `-2.R`, `-3.R` y el archivo nuevo, y llame a la función con rangos construidos como matrices de listas con encabezado (así los entrega ControlR). Ver `.agents/tasks/contrato-fase1/c3_wrappers_check.R`.
+9. Desplegar copiando el `.R` a `C:\NEVEN\functions\` con `[System.IO.File]::Copy($src, $dest, $true)` (nunca `Copy-Item`, corrompe UTF-8) y reiniciar Excel.
+
+### 5.2 Julia
+
+1. Crear o abrir `src/libreria/JULIA/J4XCL-<FAM>-<Tema>.jl`.
+2. Escribir la función con el nombre corto y los 7 estándar:
+
+```julia
+function Procedimiento(SetDatosX, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing,
+                       TipoOutput=0, SetDatosPredecir=nothing, K=nothing)
+    k = isnothing(K) ? 5 : Int(K)
+    ...
+end
+```
+
+3. Todo `function Nombre(...)` del archivo cuyo nombre no empieza por `_` se publica como `J.Nombre`. Las funciones auxiliares llevan `_` al inicio.
+4. Un nombre largo anterior se conserva con una línea de alias: `JML_KNN(a...) = KNN(a...)`.
+5. Tratar `nothing` en cada parámetro opcional (sección 3).
+6. Copiar el archivo a `C:\NEVEN\functions\` y reiniciar Excel.
+
+### 5.3 Python
+
+1. Crear o abrir `src/libreria/PYTHON/<tema>.py`.
+2. Escribir la función con el nombre corto, los 7 estándar y los extras desde la 8, y registrarla al final del archivo:
+
+```python
+def Procedimiento(SetDatosX, SetDatosY=None, Escala=0, Categorica=0, Filtro=None,
+                  TipoOutput=0, SetDatosPredecir=None, K=None):
+    K = 5 if K is None else int(K)
+    ...
+
+register_function("Procedimiento",
+    "Descripcion corta. TipoOutput: 0=ayuda, 1=...",
+    "Categoria",
+    [{"name": "SetDatosX", "description": "Variables (rango con encabezado)"},
+     ...])
+```
+
+3. `register_function(nombre, descripcion, categoria, argumentos)` es lo que hace visible la función como `P.Procedimiento`. Una función sin registro no aparece en Excel.
+4. Tratar `None` en cada parámetro opcional (sección 3).
+5. Copiar el archivo a `C:\NEVEN\functions\` y reiniciar Excel.
+
+### 5.4 Qué comprobar siempre
+
+- `TipoOutput = 0` devuelve la ayuda sin necesidad de datos.
+- Un rango sin encabezado o con columnas de menos produce un error `#NEVEN!` con una causa legible.
+- Los valores por defecto de los extras coinciden con los del sidecar.
+- Se pueden omitir los argumentos 2 a 5 con huecos (R) o con valores explícitos (J y P) sin cambiar el resultado.
+
+## 6. El sidecar JSON (opcional)
+
+El sidecar `src/Install/functions/<Nombre>.json` no es necesario para que una función exista en Excel. Sirve para la ayuda del Tab Ayuda, el asistente y Data Lab. Es el único tipo de archivo que sigue en `src/Install/functions`.
+
+Campos principales (formato completo en `SIDECAR_FORMAT.md`, que describe Data Lab):
+
+| Campo | Uso |
+|---|---|
+| `id`, `family`, `family_label`, `name`, `description`, `languages`, `function_name`, `file` | Identificación y descripción en Data Lab |
+| `function_name_xll` | Nombre corto exacto de la función de Excel. Sin él, la función no aparece como "usable desde Excel" en el Tab Ayuda. Debe existir como función en el código (regla CF-05). |
+| `categoria` | Categoría de la sección 8 |
+| `tipo_outputs` | Lista `{id, label}`; el id 0 es la ayuda |
+| `nevenx_positions` | Solo para quien llama por `NevenX.R`. Mapea `a0` a `SetDatosY`, `a1` a `SetDatosX`, `a3` a `Escala`, `a4` a `Filtro` y `a6` a `a8` a rangos extra. Los escalares extra de `NevenX.R` llegan como `Param_1` a `Param_3` y una función con parámetros propios no los recibe por esa vía. Para esas funciones se usa la forma directa. |
+| `variable_roles`, `parameters` | Data Lab (selección de columnas y controles) |
+
+Un sidecar cuyo `function_name_xll` apunta a una función que no existe es un error: el Tab Ayuda muestra una fórmula que falla. Si la función solo existe en Data Lab, el sidecar no lleva `function_name_xll`.
+
+Reglas de formato (INV-SJ): JSON válido; `function_name_xll` idéntico al nombre de la función; `file` es solo el nombre del archivo, sin ruta; `id` único entre todos los sidecars.
+
+## 7. Aliases
+
+Un alias es un nombre alternativo para una función. Se usa para los nombres largos anteriores (D6) y para sinónimos cortos (`PCA` para `ACP`).
+
+La tabla de aliases vive en dos sitios que se editan a la vez:
+
+1. `src/Install/functions/aliases.json`: los mapas `alias_to_function` y `function_to_aliases` (el servidor HTTP lee el segundo para el Tab Ayuda).
+2. La tabla `.neven_aliases` de `src/libreria/R/R4XCL-0-NevenX.R` (la usa `NevenX.R`). Ese archivo es ASCII sin BOM y con llaves balanceadas (INV-NX-01/02).
+
+El servidor HTTP (`neven_http_server.py`) no tiene una tabla propia de aliases: lee `aliases.json`. No hay que editarlo para agregar un alias.
+
+Reglas:
+
+- El destino de un alias es una función que existe (CF-06). Si la función se renombra, el alias se redirige en los dos sitios.
+- Un alias no puede coincidir con el nombre de una función real del mismo motor (CF-01). Por eso, cuando `ACP` pasó a ser la función, el alias `ACP` se retiró y quedó `AD_ACP.C` como alias.
+- Antes de borrar un alias hay que comprobar que ningún libro, documento, código ni prueba lo use. La Fase 1 lo comprobó para los 13 que se borraron (sección 10).
+- Los aliases fuera de `NevenX.R` (por ejemplo `=R.AD_ACP.C(...)`) funcionan porque el nombre largo sigue definido como función.
+
+## 8. Categorías
+
+La categoría es metadato. Se declara en el sidecar (`categoria`), en `register_function` (Python) o en el atributo de la función, y la usan el Tab Ayuda y la documentación. La categoría de cada función la decide su contenido.
+
+| Categoría | Prefijo antiguo habitual |
+|---|---|
+| Análisis de datos | `AD_`, `JML_Clustering`, `JML_Estadistica`, `FX_Distancias` |
+| Regresión | `MR_`, `RG_`, `JML_Regresion` |
+| Series de tiempo | `ST_` |
+| Álgebra lineal | `MM_` (`Algebra`, `Cholesky`) |
+| Cálculo numérico | `MM_` (`Calculo`) |
+| Ecuaciones diferenciales | `MM_` (`EDO`) |
+| Optimización | `JO_` |
+| Aprendizaje automático | `JML_`, `ML-Avanzado`, `MR_SVM`, `AD_ArbolDeDecision.C` |
+| Manejo de datos | `JC_`, `DB_`, `DS_` |
+| Gráficos y mapas | `GR_`, `MP_` |
+| Probabilidad y simulación | `FX_` |
+| Minería de texto | `TM_` |
+| Sistema y utilidades | `UT_`, `NEVEN.`, `instalar`, `quarto_*`, `ai_*` |
+| Ejemplos | `IMC`, `InteresCompuesto` |
+
+El asistente de Excel todavía muestra la categoría fija `NEVEN`. Usar la categoría de cada función en `xlfRegister` es trabajo de la Fase 3 (C++).
+
+## 9. Lint
+
+`python src/scripts/neven_lint.py --repo-root .` mide la conformidad con este contrato y escribe un informe. No ejecuta R, Julia, Python ni Excel. Opciones: `--prod-dir C:\NEVEN\functions` (agrega CF-10), `--out-json`, `--out-md`.
+
+| Regla | Qué comprueba |
+|---|---|
+| CF-01 | Nombre público único por motor; sin colisión entre alias y función real |
+| CF-02 | Firma estándar: las 7 posiciones fijas en orden; extras solo desde la 8 |
+| CF-03 | `TipoOutput` existe, con ese nombre y valor por defecto 0 |
+| CF-04 | Metadato mínimo: descripción, categoría y `tipo_outputs` (y registro en Python) |
+| CF-05 | `function_name_xll` de cada sidecar existe como función en el código |
+| CF-06 | El destino de cada alias existe como función real |
+| CF-07 | Archivos `.R` de `libreria`: ASCII sin BOM y llaves balanceadas |
+| CF-08 | Sin `library()` ni `require()` en el nivel superior de un `.R` |
+| CF-09 | Aridad de 16 argumentos como máximo |
+| CF-10 | La función de producción está versionada en `src/libreria` |
+| CF-11 | El nombre de la función aparece en algún test del repositorio (heurística) |
+| CF-12 | Documentos sin fórmulas con una función `NEVEN.R` (la función se llama `NevenX.R`) ni citas a una tabla de aliases que el servidor HTTP no tiene |
+
+En esta fase el lint es informativo: las funciones anteriores al contrato incumplen CF-02, CF-03 y CF-04 y se adaptarán en la Fase 2. Una función nueva debe cumplir todas las reglas.
+
+## 10. Una sola ubicación por función
+
+El código de cada función vive solo en `src/libreria` (`R/`, `JULIA/`, `PYTHON/`). `src/Install/functions` contiene únicamente sidecars `.json` y `aliases.json`. En la Fase 1 se retiraron de `src/Install/functions` las diez copias de código (`*.Studio.R`, `TM_TextAnalysis.Studio.py`). `Build-Setup.ps1` empaqueta `libreria\R`, `libreria\JULIA` y `libreria\Python` y `Install-NEVEN.ps1` los copia a `C:\NEVEN\functions`; ninguno de los dos dependía de las copias retiradas.
+
+Copias en producción (`C:\NEVEN\functions`), repositorio y `Dist` se sincronizan siempre desde `src/libreria`:
+
+| Producción | Repositorio |
+|---|---|
+| `C:\NEVEN\functions\R4XCL-*.R`, `*.Studio.R` | `src\libreria\R\` |
+| `C:\NEVEN\functions\*.jl` | `src\libreria\JULIA\` |
+| `C:\NEVEN\functions\*.py` | `src\libreria\PYTHON\` |
+| `C:\NEVEN\functions\*.json` | `src\Install\functions\` |

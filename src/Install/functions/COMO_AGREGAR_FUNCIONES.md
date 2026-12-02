@@ -1,5 +1,7 @@
 # Cómo agregar tus propias funciones a NEVEN Data Lab
 
+> **Documento sustituido.** La referencia vigente para agregar funciones, aliases y sidecars es `src/docs/CONTRATO_FUNCIONES.md` (forma `Motor.Procedimiento`). Esta copia solo conserva la parte de Data Lab (`.Studio.R`); no se mantiene su sección de aliases.
+
 ## Concepto
 
 Cualquier función analítica que quieras exponer en Data Lab necesita solo **dos archivos**:

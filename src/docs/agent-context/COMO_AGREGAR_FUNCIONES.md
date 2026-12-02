@@ -1,5 +1,7 @@
 # Cómo agregar tus propias funciones a NEVEN Data Lab
 
+> **Documento sustituido.** La referencia vigente para agregar funciones, aliases y sidecars es `src/docs/CONTRATO_FUNCIONES.md` (forma `Motor.Procedimiento`). Esta copia solo conserva la parte de Data Lab (`.Studio.R`); no se mantiene su sección de aliases.
+
 ## Concepto
 
 Cualquier función analítica que quieras exponer en Data Lab necesita solo **dos archivos**:
@@ -160,118 +162,6 @@ El campo `"languages": ["r", "python"]` en el sidecar activará el selector de i
 
 ---
 
-## Aliases — Nombres cortos para funciones (opcional)
+## Aliases
 
-NEVEN permite definir **aliases** para que los usuarios puedan llamar funciones con nombres más cortos.
-Por ejemplo: `=NEVEN.R("ACP", ...)` en lugar de `=NEVEN.R("AD_ACP.C", ...)`.
-
-### ¿Cuándo agregar un alias?
-
-- Cuando el nombre completo es largo o redundante (ej: `AD_ClusteringJerarquico.C`)
-- Cuando hay nombres alternativos comunes (ej: `PCA` y `ACP` son lo mismo)
-- Cuando el usuario lo solicita explícitamente
-
-### Pasos para agregar un alias
-
-**Se deben modificar DOS archivos:**
-
-#### 1. Dispatcher R (`C:\NEVEN\functions\R4XCL-0-NevenX.R`)
-
-Buscar la tabla `.neven_aliases` (alrededor de la línea 205) y agregar la entrada:
-
-```r
-.neven_aliases <- list(
-    # ... aliases existentes ...
-    
-    # --- Tu nuevo alias ---
-    "MiAlias"       = "MR_MiFuncion",      # alias -> nombre real
-    "OtroAlias"     = "MR_MiFuncion",      # puedes tener múltiples aliases
-    
-    # ... más aliases ...
-)
-```
-
-**Reglas:**
-- La **clave** es el alias (nombre corto que usará el usuario)
-- El **valor** es el nombre EXACTO de la función en R (debe existir en `globalenv()`)
-- Los aliases son **case-insensitive** (el usuario puede escribir `acp`, `ACP`, `Acp`)
-- Un alias solo puede apuntar a UNA función
-- Una función puede tener MÚLTIPLES aliases
-
-#### 2. Servidor HTTP (`C:\NEVEN\startup\neven_http_server.py`)
-
-Buscar el diccionario `_function_aliases` (alrededor de la línea 1942) y agregar:
-
-```python
-_function_aliases = {
-    # ... aliases existentes ...
-    
-    # --- Tu nuevo alias ---
-    "MR_MiFuncion": ["MiAlias", "OtroAlias"],  # función -> lista de aliases
-    
-    # ... más aliases ...
-}
-```
-
-**Nota:** Aquí el formato es **inverso** al de R:
-- La **clave** es el nombre real de la función (`function_name_xll` del sidecar)
-- El **valor** es una **lista** de aliases
-
-Este diccionario se usa para mostrar los aliases en el **Tab Ayuda** del TaskPane.
-
-### Ejemplo completo: agregar alias "Regresion" para MR_Lineal
-
-**En R (`R4XCL-0-NevenX.R`):**
-```r
-.neven_aliases <- list(
-    # ...
-    "Lineal"        = "MR_Lineal",
-    "LM"            = "MR_Lineal",
-    "OLS"           = "MR_Lineal",
-    "Regresion"     = "MR_Lineal",   # ← NUEVO
-    # ...
-)
-```
-
-**En Python (`neven_http_server.py`):**
-```python
-_function_aliases = {
-    # ...
-    "MR_Lineal": ["Lineal", "LM", "OLS", "Regresion"],  # ← agregar "Regresion"
-    # ...
-}
-```
-
-### Después de agregar aliases
-
-1. **Reiniciar el servidor HTTP:** El TaskPane carga los aliases al iniciar
-2. **Reiniciar Excel:** R carga el dispatcher al abrir Excel
-3. **Verificar en Tab Ayuda:** La función debe mostrar los aliases (→ Alias1, Alias2)
-4. **Probar en Excel:** `=NEVEN.R("MiAlias", datos)` debe funcionar
-
-### Archivos a copiar al repositorio
-
-| Producción | Repositorio |
-|------------|-------------|
-| `C:\NEVEN\functions\R4XCL-0-NevenX.R` | `NEVEN\libreria\R\R4XCL-0-NevenX.R` |
-| `C:\NEVEN\startup\neven_http_server.py` | `NEVEN\TaskPane\neven_http_server.py` |
-
-**Comando para copiar:**
-```powershell
-[System.IO.File]::Copy("C:\NEVEN\functions\R4XCL-0-NevenX.R", "F:\ANTIGRAVITY\2026\NEVEN\NEVEN\libreria\R\R4XCL-0-NevenX.R", $true)
-[System.IO.File]::Copy("C:\NEVEN\startup\neven_http_server.py", "F:\ANTIGRAVITY\2026\NEVEN\NEVEN\TaskPane\neven_http_server.py", $true)
-```
-
-### Aliases existentes (referencia rápida)
-
-| Alias | Función Real | Categoría |
-|-------|--------------|-----------|
-| ACP, PCA | AD_ACP.C | Análisis de Datos |
-| KMeans, KMedias | AD_KMedias.C | Análisis de Datos |
-| Clustering, HClust | AD_ClusteringJerarquico.C | Análisis de Datos |
-| Lineal, LM, OLS | MR_Lineal | Regresión |
-| Logistica, Logit | MR_Binario.C | Regresión |
-| Panel, PanelData | MR_PanelData.C | Regresión |
-| VAR, VectorAR | ST_VAR | Series de Tiempo |
-| ECM, Cointegracion | ST_ECM | Series de Tiempo |
-| TextMining, NLP, Texto | TM_TextMining | Text Mining |
+Ver la sección 7 de `CONTRATO_FUNCIONES.md`.

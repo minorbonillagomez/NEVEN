@@ -240,7 +240,7 @@ NEVEN permite invocar funciones usando nombres cortos (aliases) en lugar del nom
 ### Uso en Excel
 
 ```
-=NEVEN.R("ACP", A1:D20)           Equivale a =NEVEN.R("AD_ACP.C", A1:D20)
+=R.ACP(A1:D20)                    Equivale a =R.AD_ACP.C(A1:D20)
 =NevenX.R("KMeans", A1:D20, 3)    Equivale a =NevenX.R("AD_KMeans.C", A1:D20, 3)
 ```
 
@@ -253,10 +253,10 @@ En el Data Lab, el dropdown de funciones muestra tanto el nombre completo como l
 Los aliases se definen en dos lugares:
 
 1. **Dispatcher R:** `C:\NEVEN\functions\R4XCL-0-NevenX.R` → tabla `.neven_aliases`
-2. **Servidor HTTP:** `C:\NEVEN\startup\neven_http_server.py` → diccionario `_function_aliases`
+2. **Sidecar de aliases:** `C:\NEVEN\functions\aliases.json` (el servidor HTTP lo lee para el Tab Ayuda)
 
 Para agregar un nuevo alias, modificar ambos archivos. Ver guia completa en:
-`C:\NEVEN\docs\agent-context\ALIASES.md`
+`src/docs/CONTRATO_FUNCIONES.md`, seccion 7.
 
 ---
 

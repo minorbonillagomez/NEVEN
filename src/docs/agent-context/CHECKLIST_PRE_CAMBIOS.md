@@ -58,13 +58,13 @@ Get-Content 'archivo.json' | ConvertFrom-Json  # no debe dar error
    - Buscar tabla `.neven_aliases` (~línea 205)
    - Agregar: `"MiAlias" = "NombreFuncionReal"`
 
-2. **Servidor HTTP** (`C:\NEVEN\startup\neven_http_server.py`):
-   - Buscar diccionario `_function_aliases` (~línea 1942)
-   - Agregar: `"NombreFuncionReal": ["MiAlias", "OtroAlias"]`
+2. **Mapa de aliases** (`C:\NEVEN\functions\aliases.json`):
+   - En `alias_to_function` agregar: `"MiAlias": "NombreFuncionReal"`
+   - En `function_to_aliases` agregar: `"NombreFuncionReal": ["MiAlias", "OtroAlias"]`
 
 ```
 □ Alias agregado en R dispatcher
-□ Alias agregado en Python server
+□ Alias agregado en aliases.json (los dos mapas)
 □ Reiniciar servidor HTTP
 □ Reiniciar Excel
 □ Verificar en Tab Ayuda que aparezca el alias

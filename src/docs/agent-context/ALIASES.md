@@ -1,25 +1,19 @@
 # Sistema de Aliases — NEVEN
-
-> Los aliases permiten usar nombres cortos para llamar funciones en Excel.
-> Ejemplo: `=NEVEN.R("ACP", ...)` en lugar de `=NEVEN.R("AD_ACP.C", ...)`
-
+> Un alias es un nombre alternativo para una función. Los nombres oficiales son cortos (D6) y los nombres largos anteriores son alias.
+> Ejemplo: `=R.ACP(...)` es la función; `=R.AD_ACP.C(...)` sigue funcionando.
+> La guía completa está en `src/docs/CONTRATO_FUNCIONES.md`, sección 7.
 ---
-
 ## Aliases disponibles
-
-### Análisis de Datos (AD_)
-
-| Alias | Función Real | Descripción |
+Los aliases de `=NevenX.R("Alias", ...)` están en la tabla `.neven_aliases` de `R4XCL-0-NevenX.R` y en `aliases.json`. Las dos fuentes tienen el mismo contenido.
+### Análisis de datos
+| Alias | Función real | Descripción |
 |-------|--------------|-------------|
-| `ACP`, `PCA` | `AD_ACP.C` | Análisis de Componentes Principales |
+| `AD_ACP.C`, `PCA` | `ACP` | Análisis de Componentes Principales |
 | `KMeans`, `KMedias` | `AD_KMedias.C` | Clustering K-Medias |
-| `Clustering`, `HClust` | `AD_ClusteringJerarquico.C` | Clustering Jerárquico |
-| `Cor`, `Correlacion` | `AD_Correlacion.C` | Matriz de Correlaciones |
+| `HClust` | `Jerarquico` | Clustering Jerárquico |
 | `Arbol`, `DecisionTree`, `CART` | `AD_ArbolDeDecision.C` | Árbol de Decisión |
-
-### Regresión (MR_)
-
-| Alias | Función Real | Descripción |
+### Regresión
+| Alias | Función real | Descripción |
 |-------|--------------|-------------|
 | `Lineal`, `LM`, `OLS` | `MR_Lineal` | Regresión Lineal |
 | `Logistica`, `Logit`, `Binario` | `MR_Binario.C` | Regresión Logística |
@@ -27,125 +21,84 @@
 | `Tobit` | `MR_Tobit.C` | Regresión Tobit |
 | `IV`, `2SLS`, `Instrumentales` | `MR_2SLS` | Variables Instrumentales |
 | `Panel`, `PanelData` | `MR_PanelData.C` | Datos de Panel |
-| `NeweyWest`, `HAC` | `MR_Newey_West` | Errores Robustos Newey-West |
-| `FGLS`, `GLS` | `MR_FGLS` | Mínimos Cuadrados Generalizados |
-| `Heckit`, `Heckman` | `MR_HECKIT` | Corrección Sesgo de Selección |
+| `HAC` | `NeweyWest` | Errores Robustos Newey-West |
+| `GLS` | `FGLS` | Mínimos Cuadrados Generalizados |
+| `Heckman` | `Heckit` | Corrección de Sesgo de Selección |
 | `SVM`, `SupportVector` | `MR_SVM` | Máquinas de Soporte Vectorial |
-| `RESET` | `MR_RESET` | Prueba RESET de Ramsey |
-| `Davidson`, `MacKinnon` | `MR_Davidson_MacKinnon` | J-Test Davidson-MacKinnon |
-
-### Series de Tiempo (ST_)
-
-| Alias | Función Real | Descripción |
+| `Davidson`, `MacKinnon` | `DavidsonMacKinnon` | J-Test Davidson-MacKinnon |
+| `ROC`, `AUC`, `CurvaROC` | `MR_ROC` | Curva ROC y AUC |
+### Series de tiempo
+| Alias | Función real | Descripción |
 |-------|--------------|-------------|
 | `AR`, `AutoRegresivo`, `ARIMA`, `SeriesTiempo` | `ST_AutoRegresivos` | Modelos Autorregresivos |
-| `ECM`, `Cointegracion`, `ErrorCorrection` | `ST_ECM` | Modelo de Corrección de Error |
-| `VAR`, `VectorAR` | `ST_VAR` | Vector Autorregresivo |
-
-### Text Mining (TM_)
-
-| Alias | Función Real | Descripción |
+| `Cointegracion`, `ErrorCorrection` | `ECM` | Modelo de Corrección de Error |
+| `VectorAR` | `VAR` | Vector Autorregresivo |
+### Minería de texto
+| Alias | Función real | Descripción |
 |-------|--------------|-------------|
 | `TextMining`, `NLP`, `Texto` | `TM_TextMining` | Análisis de Texto |
-
-### Gráficos (GR_)
-
-| Alias | Función Real | Descripción |
+### Álgebra lineal
+| Alias | Función real | Descripción |
 |-------|--------------|-------------|
-| `Histograma`, `Hist` | `GR_Histograma.C` | Histograma |
-| `BoxPlot`, `Box` | `GR_BoxPlot.C` | Diagrama de Caja |
-| `Scatter`, `Dispersion` | `GR_Scatter.C` | Diagrama de Dispersión |
-| `Correlaciones`, `CorrPlot` | `GR_Correlaciones.C` | Gráfico de Correlaciones |
-
+| `Cholesky`, `Choleski` | `MM_Cholesky` | Factorización de Cholesky |
+Las funciones `RESET`, `FGLS`, `Heckit`, `NeweyWest`, `ECM`, `VAR`, `DavidsonMacKinnon`, `Jerarquico` y `ACP` son funciones reales (no alias): se llaman directamente con `=R.Nombre(...)`.
+Se retiraron en la Fase 1 trece aliases que apuntaban a funciones inexistentes y que ningún libro, documento, código ni prueba usaba: `Clustering`, `Correlacion`, `Cor`, `Histograma`, `Hist`, `BoxPlot`, `Box`, `Scatter`, `Dispersion`, `Correlaciones`, `CorrPlot`, `Barras` y `BarChart`.
 ---
-
 ## Cómo agregar un nuevo alias
-
-### Paso 1: Modificar el Dispatcher R
-
-**Archivo:** `C:\NEVEN\functions\R4XCL-0-NevenX.R`
-
-Buscar la tabla `.neven_aliases` (aproximadamente línea 205) y agregar:
-
+### Paso 1: tabla del dispatcher R
+**Archivo:** `C:\NEVEN\functions\R4XCL-0-NevenX.R` (en el repositorio, `src/libreria/R/R4XCL-0-NevenX.R`). Es ASCII sin BOM y con llaves balanceadas (INV-NX-01/02).
+Buscar la tabla `.neven_aliases` y agregar:
 ```r
 .neven_aliases <- list(
     # ... aliases existentes ...
-    
     "MiNuevoAlias" = "NombreFuncionReal",
-    
     # ... más aliases ...
 )
 ```
-
 **Reglas:**
-- La **clave** es el alias (nombre corto)
-- El **valor** es el nombre EXACTO de la función en R
-- Los aliases son **case-insensitive** (`acp`, `ACP`, `Acp` funcionan igual)
-
-### Paso 2: Modificar el Servidor HTTP
-
-**Archivo:** `C:\NEVEN\startup\neven_http_server.py`
-
-Buscar el diccionario `_function_aliases` (aproximadamente línea 1942) y agregar:
-
-```python
-_function_aliases = {
-    # ... aliases existentes ...
-    
-    "NombreFuncionReal": ["MiNuevoAlias", "OtroAlias"],
-    
-    # ... más aliases ...
+- La **clave** es el alias.
+- El **valor** es el nombre exacto de la función en R.
+- Los aliases son **case-insensitive** (`acp`, `ACP`, `Acp` funcionan igual).
+### Paso 2: aliases.json
+**Archivo:** `C:\NEVEN\functions\aliases.json` (en el repositorio, `src/Install/functions/aliases.json`). El servidor HTTP lee `function_to_aliases` para mostrar los aliases en el Tab Ayuda.
+```json
+"alias_to_function": {
+    "MiNuevoAlias": "NombreFuncionReal"
+},
+"function_to_aliases": {
+    "NombreFuncionReal": ["MiNuevoAlias", "OtroAlias"]
 }
 ```
-
-**Nota:** Aquí el formato es inverso — la clave es la función, el valor es la lista de aliases.
-
-### Paso 3: Reiniciar servicios
-
-1. **Reiniciar servidor HTTP:**
-   ```powershell
-   Get-Process python* | Stop-Process -Force
-   Start-Process python "C:\NEVEN\TaskPane\start_studio.py" --no-browser
-   ```
-
-2. **Reiniciar Excel** para que cargue el dispatcher R actualizado
-
-### Paso 4: Verificar
-
-1. Abrir Tab Ayuda en NEVEN Studio
-2. Buscar la función — debe mostrar "→ MiNuevoAlias, OtroAlias"
-3. Probar en Excel: `=NEVEN.R("MiNuevoAlias", datos)`
-
+La clave de `function_to_aliases` es la función (`function_name_xll` del sidecar) y el valor es la lista de aliases. Los dos mapas deben decir lo mismo.
+### Paso 3: reiniciar
+1. Reiniciar el servidor HTTP para que relea `aliases.json`.
+2. Reiniciar Excel para que cargue el dispatcher R actualizado.
+### Paso 4: verificar
+1. Abrir el Tab Ayuda en NEVEN Studio. La función debe mostrar sus aliases.
+2. Probar en Excel: `=NevenX.R("MiNuevoAlias", datos)`.
+3. Ejecutar `python src/scripts/neven_lint.py --repo-root .` y revisar CF-01 y CF-06.
 ---
-
 ## Ejemplo completo
-
-**Agregar alias "Regresion" para MR_Lineal:**
-
-**En R (`R4XCL-0-NevenX.R`):**
+**Agregar el alias "Regresion" para MR_Lineal.**
+**En `R4XCL-0-NevenX.R`:**
 ```r
 .neven_aliases <- list(
     "Lineal"        = "MR_Lineal",
     "LM"            = "MR_Lineal",
     "OLS"           = "MR_Lineal",
-    "Regresion"     = "MR_Lineal",   # ← NUEVO
+    "Regresion"     = "MR_Lineal",   # NUEVO
     ...
 )
 ```
-
-**En Python (`neven_http_server.py`):**
-```python
-_function_aliases = {
-    "MR_Lineal": ["Lineal", "LM", "OLS", "Regresion"],  # ← agregar al final
-    ...
-}
+**En `aliases.json`:**
+```json
+"alias_to_function": { "Regresion": "MR_Lineal" },
+"function_to_aliases": { "MR_Lineal": ["Lineal", "LM", "OLS", "Regresion"] }
 ```
-
 ---
-
 ## Notas importantes
-
-1. **Compatibilidad:** Los nombres completos (`AD_ACP.C`, `MR_Lineal`) siempre funcionan
-2. **No hay conflictos:** Si un alias no existe, se usa el nombre tal cual
-3. **Un alias = una función:** Cada alias solo puede apuntar a una función
-4. **Una función = múltiples aliases:** Una función puede tener varios aliases
+1. **Compatibilidad:** los nombres completos (`AD_ACP.C`, `MR_Lineal`) siguen funcionando.
+2. **Un alias no puede llamarse igual que una función real** del mismo motor (regla CF-01 del lint).
+3. **El destino de un alias existe** como función real (regla CF-06).
+4. **Un alias apunta a una sola función;** una función puede tener varios aliases.
+5. **Antes de borrar un alias** hay que comprobar que ningún libro, documento, código ni prueba lo usa.

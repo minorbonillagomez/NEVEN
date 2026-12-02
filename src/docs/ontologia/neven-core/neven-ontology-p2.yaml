@@ -552,6 +552,9 @@ componentes:
       al inicio de ControlR. Cada funcion sigue un protocolo estandar de
       entrada (rangos Excel con header) y salida (data.frame con prefijo R4XCL_).
       Incluye funciones XLL directas (MR_*, AD_*, etc.) y wrappers Studio (*.Studio.R).
+      Una sola ubicacion por funcion (contrato unico, Fase 1): el codigo vive solo en
+      libreria/; Install/functions contiene unicamente sidecars .json y aliases.json.
+      Referencia: docs/CONTRATO_FUNCIONES.md.
 
     fuentes:
       repo: "F:/ANTIGRAVITY/2026/NEVEN/NEVEN/libreria/R/"

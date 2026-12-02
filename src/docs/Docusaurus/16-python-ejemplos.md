@@ -16,7 +16,7 @@ Python es el tercer motor de scripting de NEVEN, integrado via **Stable ABI** (`
 | Modo | Descripcion | Cuando usar |
 |:---|:---|:---|
 | `=NEVEN.py("codigo")` | Ejecutar Python desde celda Excel | Calculos rapidos, funciones matematicas |
-| `=NEVEN.p("funcion", args)` | Llamar funcion Python registrada | Funciones de la libreria Py. |
+| `=P.funcion(args)` | Llamar funcion Python registrada | Funciones de la libreria Py. |
 | **NEVEN Studio / Run Script** | Editor de scripts con salida interactiva | Scripts de mas de una linea |
 | **NEVEN Studio / Data Lab** | Analisis estadistico sin codigo | Wrappers Studio de Python |
 
@@ -52,7 +52,7 @@ Para pasar rangos de Excel a Python, use `=NEVEN.p()` con funciones registradas 
 
 Llama a funciones Python registradas, pasando rangos de Excel como argumentos.
 
-**Firma:** `=NEVEN.p("nombre_funcion", arg1, arg2, ...)`
+**Firma:** `=P.nombre_funcion(arg1, arg2, ...)`
 
 ---
 
@@ -90,12 +90,12 @@ Integracion con modelos de lenguaje via la libreria `ai_functions.py`.
 
 ### `Py.ai_call` -- Llamar al modelo configurado
 
-**Firma:** `=NEVEN.p("ai_call", prompt)`
+**Firma:** `=P.ai_call(prompt)`
 
 ```excel
-=NEVEN.p("ai_call", "Explica la regresion lineal en 2 lineas")
-=NEVEN.p("ai_call", "Traduce a ingles: " & A1)
-=NEVEN.p("ai_call", "Resume el siguiente texto: " & A1)
+=P.ai_call("Explica la regresion lineal en 2 lineas")
+=P.ai_call("Traduce a ingles: " & A1)
+=P.ai_call("Resume el siguiente texto: " & A1)
 ```
 
 > Requiere un modelo configurado en NEVEN Studio (tab IA > Configuracion).
@@ -104,7 +104,7 @@ Integracion con modelos de lenguaje via la libreria `ai_functions.py`.
 
 Aplica una plantilla predefinida al texto de entrada.
 
-**Firma:** `=NEVEN.p("ai_apply_template", nombre_plantilla, texto)`
+**Firma:** `=P.ai_apply_template(nombre_plantilla, texto)`
 
 | Plantilla | Descripcion |
 |:---|:---|
@@ -118,9 +118,9 @@ Aplica una plantilla predefinida al texto de entrada.
 **Ejemplos:**
 
 ```excel
-=NEVEN.p("ai_apply_template", "explain", A1)
-=NEVEN.p("ai_apply_template", "summarize", A1)
-=NEVEN.p("ai_apply_template", "review", A1)
+=P.ai_apply_template("explain", A1)
+=P.ai_apply_template("summarize", A1)
+=P.ai_apply_template("review", A1)
 ```
 
 ### `Py.ai_get_config` -- Estado de la configuracion IA
@@ -139,7 +139,7 @@ Renderizado de documentos `.qmd` desde Excel via Python.
 
 ### `Py.quarto_render` -- Renderizar documento
 
-**Firma:** `=NEVEN.p("quarto_render", ruta_qmd, formato)`
+**Firma:** `=P.quarto_render(ruta_qmd, formato)`
 
 | Formato | Resultado |
 |:---|:---|
@@ -151,8 +151,8 @@ Renderizado de documentos `.qmd` desde Excel via Python.
 **Ejemplos:**
 
 ```excel
-=NEVEN.p("quarto_render", "C:\NEVEN\docs\reporte.qmd", "html")
-=NEVEN.p("quarto_render", "C:\NEVEN\docs\reporte.qmd", "docx")
+=P.quarto_render("C:\NEVEN\docs\reporte.qmd", "html")
+=P.quarto_render("C:\NEVEN\docs\reporte.qmd", "docx")
 ```
 
 ### `Py.quarto_check` -- Verificar instalacion
@@ -166,7 +166,7 @@ Retorna version de Quarto instalada.
 ### `Py.quarto_preview` -- Vista previa en navegador
 
 ```excel
-=NEVEN.p("quarto_preview", "C:\NEVEN\docs\reporte.qmd")
+=P.quarto_preview("C:\NEVEN\docs\reporte.qmd")
 ```
 
 Inicia servidor de preview en `http://localhost:4200`.

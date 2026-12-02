@@ -240,13 +240,45 @@ Para funciones que generan visualizaciones HTML, use el visor: `=NEVEN.v(R.funci
 
 ---
 
-#### MR_HECKIT (Nuevo en v3.2)
+#### Heckit (antes MR_HECKIT)
 
-**Nombre Excel:** `=R.MR_HECKIT(SetDatosY, SetDatosX, SetDatosSeleccion, TipoOutput)`
+**Nombre Excel:** `=R.Heckit(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, SetDatosS, SetDatosXSeleccion, NivelAlpha)`
 
 **Descripción:** Modelo de selección de Heckman (corrección de sesgo de selección).
 
 **Paquetes requeridos:** `sampleSelection`, `stargazer`
+
+---
+
+#### FGLS
+
+**Nombre Excel:** `=R.FGLS(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, NivelAlpha)`
+
+**Descripción:** Mínimos cuadrados generalizados factibles (WLS con varianza estimada). TipoOutput: 1 coeficientes FGLS, 2 coeficientes MCO, 3 bondad de ajuste, 4 nota del método.
+
+---
+
+#### NeweyWest
+
+**Nombre Excel:** `=R.NeweyWest(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, Rezagos, NivelAlpha)`
+
+**Descripción:** MCO con errores estándar robustos HAC de Newey-West. TipoOutput: 1 coeficientes HAC, 2 coeficientes MCO, 3 nota.
+
+---
+
+#### RESET
+
+**Nombre Excel:** `=R.RESET(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, Potencia, NivelAlpha)`
+
+**Descripción:** Prueba de especificación RESET de Ramsey. TipoOutput: 1 prueba, 2 modelo base, 3 interpretación.
+
+---
+
+#### DavidsonMacKinnon
+
+**Nombre Excel:** `=R.DavidsonMacKinnon(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, SetDatosXB, NivelAlpha)`
+
+**Descripción:** Prueba J de Davidson-MacKinnon entre dos modelos no anidados (SetDatosX es el modelo A y SetDatosXB el modelo B). TipoOutput: 1 prueba J, 2 comparación de modelos, 3 decisión.
 
 ---
 
@@ -262,9 +294,9 @@ Para funciones que generan visualizaciones HTML, use el visor: `=NEVEN.v(R.funci
 
 ### Análisis de Datos
 
-#### AD_ACP.C
+#### ACP (antes AD_ACP.C)
 
-**Nombre Excel:** `=R.AD_ACP.C(SetDatosX, Escala, Filtro, TipoOutput, SetDatosPredecir)`
+**Nombre Excel:** `=R.ACP(SetDatosX, Escala, Filtro, TipoOutput, SetDatosPredecir)`
 
 **Descripción:** Análisis de Componentes Principales (PCA) para reducción de dimensionalidad.
 
@@ -285,6 +317,8 @@ Para funciones que generan visualizaciones HTML, use el visor: `=NEVEN.v(R.funci
 | 10 | Contribución de variables |
 | 11 | Proyección fuera de muestra |
 | 12 | Biplot |
+| 13 | Tabla completa de salidas |
+| 14 | Informe visual en el Viewer |
 
 **Paquetes requeridos:** `PerformanceAnalytics`
 
@@ -300,9 +334,9 @@ Para funciones que generan visualizaciones HTML, use el visor: `=NEVEN.v(R.funci
 
 ---
 
-#### AD_ClusteringJerarquico (Nuevo en v3.2)
+#### Jerarquico (antes AD_ClusteringJerarquico)
 
-**Nombre Excel:** `=R.AD_ClusteringJerarquico(SetDatosX, Metodo, NumClusters, TipoOutput)`
+**Nombre Excel:** `=R.Jerarquico(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, K, Metodo, Distancia)`
 
 **Descripción:** Clustering jerárquico aglomerativo con dendrograma.
 
@@ -438,9 +472,9 @@ Para funciones que generan visualizaciones HTML, use el visor: `=NEVEN.v(R.funci
 
 ---
 
-#### ST_VAR (Nuevo en v3.2)
+#### VAR (antes ST_VAR)
 
-**Nombre Excel:** `=R.ST_VAR(SetDatosX, Lags, TipoOutput)`
+**Nombre Excel:** `=R.VAR(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, MaxRezagos, CriterioSel, TipoConst, HorizontePron)`
 
 **Descripción:** Modelo VAR (Vector Autoregressive) para sistemas de series temporales.
 
@@ -458,9 +492,9 @@ Para funciones que generan visualizaciones HTML, use el visor: `=NEVEN.v(R.funci
 
 ---
 
-#### ST_ECM (Nuevo en v3.2)
+#### ECM (antes ST_ECM)
 
-**Nombre Excel:** `=R.ST_ECM(SetDatosY, SetDatosX, TipoOutput)`
+**Nombre Excel:** `=R.ECM(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, MaxRezagos, CriterioSel, NivelCoint, TipoPrueba)`
 
 **Descripción:** Modelo de corrección de errores (ECM) para cointegración.
 
@@ -1176,7 +1210,7 @@ El servidor HTTP de NEVEN (puerto 5555) expone los siguientes endpoints para NEV
 | R.MR_Tobit.C | R | Regresión Tobit (censurada) |
 | R.MR_PanelData.C | R | Datos de panel |
 | R.MR_2SLS | R | Mínimos cuadrados en 2 etapas |
-| R.MR_HECKIT | R | Modelo de selección de Heckman |
+| R.Heckit | R | Modelo de selección de Heckman |
 | J.Regresion | Julia | Regresión lineal con diagnósticos |
 
 ### Clasificación / Machine Learning
@@ -1210,8 +1244,8 @@ El servidor HTTP de NEVEN (puerto 5555) expone los siguientes endpoints para NEV
 | R.ST_SeriesTemporales | R | Tests y descomposición |
 | R.ST_Autoregresivos | R | ARMA, ARIMA, GARCH |
 | R.ST_Filtro | R | Filtros HP, BK, CF, BW, TR |
-| R.ST_VAR | R | Vectores autoregresivos |
-| R.ST_ECM | R | Modelo de corrección de errores |
+| R.VAR | R | Vectores autoregresivos |
+| R.ECM | R | Modelo de corrección de errores |
 
 ### Álgebra Lineal
 

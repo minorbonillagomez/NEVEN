@@ -205,9 +205,9 @@ Para funciones que generan visualizaciones HTML, use el visor: `=NEVEN.v(R.funci
 
 ### Análisis de Datos
 
-#### AD_ACP.C
+#### ACP (antes AD_ACP.C)
 
-**Nombre Excel:** `=R.AD_ACP.C(SetDatosX, Escala, Filtro, TipoOutput, SetDatosPredecir)`
+**Nombre Excel:** `=R.ACP(SetDatosX, Escala, Filtro, TipoOutput, SetDatosPredecir)`
 
 **Descripción:** Análisis de Componentes Principales (PCA) para reducción de dimensionalidad.
 
@@ -228,6 +228,8 @@ Para funciones que generan visualizaciones HTML, use el visor: `=NEVEN.v(R.funci
 | 10 | Contribución de variables |
 | 11 | Proyección fuera de muestra |
 | 12 | Biplot |
+| 13 | Tabla completa de salidas |
+| 14 | Informe visual en el Viewer |
 
 **Paquetes requeridos:** `PerformanceAnalytics`
 
@@ -775,7 +777,7 @@ El servidor HTTP de NEVEN (puerto 5555) expone endpoints para NEVEN Studio y aut
 | R.MR_Tobit.C | R | Tobit |
 | R.MR_PanelData.C | R | Datos de panel |
 | R.MR_2SLS | R | 2SLS |
-| R.MR_HECKIT | R | Heckman |
+| R.Heckit | R | Heckman |
 | J.Regresion | Julia | Regresión lineal |
 
 ### Clasificación / ML
@@ -800,8 +802,8 @@ El servidor HTTP de NEVEN (puerto 5555) expone endpoints para NEVEN Studio y aut
 |---------|----------|-------------|
 | R.ST_SeriesTemporales | R | Tests y descomposición |
 | R.ST_Autoregresivos | R | ARMA, ARIMA, GARCH |
-| R.ST_VAR | R | VAR |
-| R.ST_ECM | R | ECM |
+| R.VAR | R | VAR |
+| R.ECM | R | ECM |
 
 ### Álgebra Lineal
 
