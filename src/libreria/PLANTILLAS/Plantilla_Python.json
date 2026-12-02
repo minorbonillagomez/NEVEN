@@ -1,0 +1,13 @@
+{
+  "id": "PLANTILLA_Python",
+  "family": "Plantillas",
+  "name": "Plantilla Python",
+  "description": "Plantilla de funcion de Excel conforme al contrato (medias y desviaciones por columna).",
+  "languages": ["python"],
+  "function_name_xll": "Plantilla",
+  "tipo_outputs": [
+    {"id": 0, "label": "Ayuda: salidas disponibles"},
+    {"id": 1, "label": "Medias por columna"},
+    {"id": 2, "label": "Desviaciones estandar por columna"}
+  ]
+}

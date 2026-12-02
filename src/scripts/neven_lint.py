@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Lint de conformidad al contrato unico de funciones de NEVEN (Fase 0, MODO INFORME).
+"""Lint de conformidad al contrato unico de funciones de NEVEN (modo informe y modo --enforce).
 
 Uso (desde la raiz del repositorio):
     python src/scripts/neven_lint.py
@@ -11,6 +11,14 @@ Analisis estatico sobre ficheros: no arranca R, Julia, Python embebido ni Excel.
 Mide las reglas CF-01..CF-12 (report.md, seccion 5.9) ajustadas a las decisiones
 D1-D6 de decisiones.md. En modo informe el codigo de salida es siempre 0, salvo
 que el propio script no pueda ejecutarse (2).
+
+Modo --enforce (Fase 1, C5): compara las violaciones actuales de CF-01..CF-10 y CF-12
+con la lista blanca src/scripts/neven_lint_allowlist.json (generada desde la linea base
+con --write-allowlist). Sale con 1 si hay una violacion que no esta en la lista blanca,
+es decir, una funcion, sidecar, alias o fichero nuevo que incumple el contrato. CF-11
+(heuristica de tests) no se hace cumplir. CF-10 solo se evalua con --prod-dir.
+    python src/scripts/neven_lint.py --enforce
+    python src/scripts/neven_lint.py --write-allowlist --prod-dir C:\\NEVEN\\functions
 
 Firma estandar (D1-D3): SetDatosX, SetDatosY, Escala, Categorica, Filtro,
 TipoOutput, SetDatosPredecir en las posiciones 1 a 7, siempre reservadas; los
@@ -833,8 +841,46 @@ def render_md(res, prod=None):
     return "\n".join(L)
 
 
+ENFORCED = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-06", "CF-07", "CF-08", "CF-09", "CF-10", "CF-12"]
+DEFAULT_ALLOWLIST = os.path.join(SRC, "scripts", "neven_lint_allowlist.json")
+
+
+def violations(res):
+    """Violaciones por regla (ids de funcion, sidecar, alias o fichero) de las reglas que se hacen cumplir."""
+    return {k: sorted(res["reglas"][k]["lista_no_cumplen"]) for k in ENFORCED}
+
+
+def build_allowlist(res):
+    return dict(
+        version=1,
+        nota=("Violaciones existentes en la linea base. Una violacion fuera de esta lista hace fallar "
+              "neven_lint.py --enforce. Solo debe encogerse: no se agregan entradas para funciones nuevas."),
+        reglas=violations(res),
+    )
+
+
+def enforce(res, allowlist):
+    """Devuelve (nuevas, obsoletas): violaciones no permitidas y entradas de la lista que ya cumplen."""
+    allowed = allowlist.get("reglas", {})
+    nuevas, obsoletas = {}, {}
+    for k, cur in violations(res).items():
+        ok = set(allowed.get(k, []))
+        n = [x for x in cur if x not in ok]
+        o = sorted(ok - set(cur))
+        if n:
+            nuevas[k] = n
+        if o:
+            obsoletas[k] = o
+    return nuevas, obsoletas
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Lint de conformidad al contrato unico de funciones de NEVEN (modo informe)")
+    ap = argparse.ArgumentParser(description="Lint de conformidad al contrato unico de funciones de NEVEN (modo informe o --enforce)")
+    ap.add_argument("--enforce", action="store_true",
+                    help="falla (1) si hay violaciones fuera de la lista blanca")
+    ap.add_argument("--allowlist", default=DEFAULT_ALLOWLIST)
+    ap.add_argument("--write-allowlist", action="store_true",
+                    help="genera la lista blanca desde el estado actual (linea base)")
     ap.add_argument("--prod-dir", help="directorio de produccion (p. ej. C:\\NEVEN\\functions): activa CF-10 y la columna de produccion")
     ap.add_argument("--repo-root", default=REPO)
     ap.add_argument("--out-json")
@@ -846,6 +892,28 @@ def main(argv=None):
     except Exception as e:  # pragma: no cover
         print(f"neven_lint: error interno: {e!r}", file=sys.stderr)
         return 2
+    if a.write_allowlist:
+        with open(a.allowlist, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(build_allowlist(res), f, ensure_ascii=False, indent=1, sort_keys=True)
+            f.write("\n")
+        print(f"neven_lint: lista blanca escrita en {a.allowlist}")
+    if a.enforce:
+        try:
+            with open(a.allowlist, encoding="utf-8") as f:
+                allow = json.load(f)
+        except (OSError, ValueError) as e:
+            print(f"neven_lint: no se pudo leer la lista blanca {a.allowlist}: {e}", file=sys.stderr)
+            return 2
+        nuevas, obsoletas = enforce(res, allow)
+        for k, v in sorted(obsoletas.items()):
+            print(f"neven_lint: {k}: {len(v)} entradas de la lista blanca ya cumplen (se pueden quitar)")
+        if nuevas:
+            for k, v in sorted(nuevas.items()):
+                print(f"neven_lint: {k} ({RULES[k]}): " + ", ".join(v), file=sys.stderr)
+            print("neven_lint: FALLA --enforce: violaciones nuevas fuera de la lista blanca", file=sys.stderr)
+            return 1
+        print("neven_lint: --enforce OK, sin violaciones nuevas")
+        return 0
     md = render_md(res, prod)
     payload = dict(modo="informe", repositorio=res, produccion=prod)
     if a.out_json:

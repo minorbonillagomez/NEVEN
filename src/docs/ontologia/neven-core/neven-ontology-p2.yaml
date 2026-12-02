@@ -9,10 +9,10 @@
 # =============================================================================
 
 meta:
-  version: "1.0"
+  version: "1.1"
   paquete: 2
   descripcion: "Componentes de alto uso en desarrollo diario"
-  ultima_actualizacion: "2026-08-19"
+  ultima_actualizacion: "2026-12-01"
   autor: "Minor Bonilla / Kiro"
   referencia_p1: "docs/ontologia/neven-ontology-p1.yaml"
 
@@ -137,7 +137,18 @@ componentes:
           named_arguments), por lo que ControlR sigue compactando los huecos y las
           dos excepciones (a0 escalar, a1 escalar sin a1 en el sidecar) siguen vigentes.
           Nombrar los argumentos de NevenX es Fase 2.
-        como_verificar: "Leer codigo de .nevenx_dispatch: TipoOutput <- .nevenx_as_scalar(a2, ...)"
+          Contrato unico (D3, CONTRATO_FUNCIONES.md): las funciones nuevas y las adaptadas
+          NO pasan por NevenX. Se llaman directo =R.Procedimiento(...) con las 7 posiciones
+          estandar fijas (SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput en la
+          posicion 6, SetDatosPredecir) y los extras desde la posicion 8. Desde d6d2d91 la
+          entrada R de neven-languages.json lleva named_arguments=true: ControlR omite los
+          huecos y llama a la funcion con los argumentos por nombre, asi que un hueco toma
+          el valor por defecto de la firma. La regla "TipoOutput en a2" aplica solo a las
+          funciones legacy que se invocan por NevenX.
+        como_verificar: >
+          Leer codigo de .nevenx_dispatch: TipoOutput <- .nevenx_as_scalar(a2, ...).
+          Para una funcion del contrato: formals(Funcion)[6] debe llamarse TipoOutput y
+          python src/scripts/neven_lint.py --enforce no debe reportar CF-02/CF-03.
 
       - id: INV-NX-04
         descripcion: >
@@ -519,6 +530,19 @@ componentes:
             (Get-Content $_ | ConvertFrom-Json).id
           } | Group-Object | Where-Object { $_.Count -gt 1 }
 
+      - id: INV-SJ-06
+        descripcion: >
+          CONTRATO UNICO (D6, D7). function_name_xll es el nombre corto oficial de la
+          funcion de Excel (R.ACP: "ACP"; R.FGLS: "FGLS"), sin prefijo de familia: el
+          nombre largo (AD_ACP.C, RG_FGLS) pasa a alias en aliases.json y en la tabla
+          .neven_aliases de NevenX.R, editadas a la vez. La familia se declara como
+          metadato (family/categoria). tipo_outputs incluye id 0 (ayuda) y los ids reales
+          de la funcion. nevenx_positions solo describe las posiciones a0..aN que NevenX
+          compacta; las funciones del contrato no dependen de el. Un sidecar cuyo
+          function_name_xll no existe en el codigo es "fantasma" (CF-05) y no se agrega.
+        como_verificar: >
+          python src/scripts/neven_lint.py --enforce  # CF-05 y CF-06 sin violaciones nuevas
+
     deploy:
       metodo: "[System.IO.File]::Copy() — JSON es ASCII/UTF-8, no hay BOM issue"
       comando: >
@@ -717,13 +741,19 @@ componentes:
 
       - id: INV-LR-03
         descripcion: >
-          RETORNO SIEMPRE data.frame con prefijo R4XCL_ en el nombre de columna.
-          ControlR serializa el ultimo valor evaluado de la funcion. Si retorna
-          algo que no es data.frame (ej: lista, vector raw), la serializacion
-          puede fallar o retornar formato inesperado a _parse_slots_from_variable().
+          RETORNO Y ERRORES. Una funcion retorna un data.frame (o una matriz/vector que
+          ControlR sepa serializar); ControlR serializa el ultimo valor evaluado a
+          _parse_slots_from_variable(). El prefijo R4XCL_ en las columnas es convencion de
+          las funciones legacy (MR_*, ST_*), no es obligatorio en las del contrato unico.
+          ERRORES (D5): una funcion del contrato lanza stop("mensaje claro") y ControlR
+          devuelve en la celda "#NEVEN! R.Procedimiento: mensaje" (una linea, maximo 300
+          caracteres). NO debe devolver data.frame(R4XCL_Error = ...) en codigo nuevo.
+          R4XCL_Error queda solo por compatibilidad en funciones legacy y en NevenX.R.
+          TipoOutput = 0 devuelve la ayuda con las salidas (R4XCL_INT_SALIDAS) sin leer datos.
         como_verificar: >
-          Revisar cada case del switch TipoOutput: todos deben terminar con
-          OutPut <- data.frame("R4XCL_..." = ...) y return(OutPut)
+          Select-String -Path 'archivo.R' -Pattern 'R4XCL_Error' en una funcion nueva
+          debe dar 0 resultados. Llamar la funcion con un TipoOutput inexistente y comprobar
+          en Excel que la celda empieza con "#NEVEN! R.".
 
       - id: INV-LR-04
         descripcion: >
@@ -733,6 +763,19 @@ componentes:
         como_verificar: >
           Select-String -Path 'archivo.R' -Pattern 'attr\(.*DialogosXCL'
           # debe dar 1 resultado por funcion definida
+
+      - id: INV-LR-05
+        descripcion: >
+          UNA SOLA UBICACION Y LINT OBLIGATORIO (F1-3, Fase 1). El codigo de una funcion
+          vive solo en src/libreria; no se copia a src/Install/functions (alli quedan los
+          sidecars JSON). Toda funcion, sidecar, alias o fichero nuevo debe cumplir
+          CF-01..CF-10 y CF-12 de CONTRATO_FUNCIONES.md: neven_lint.py --enforce falla ante
+          cualquier violacion que no este en src/scripts/neven_lint_allowlist.json (linea
+          base congelada, que solo puede encogerse). La plantilla de partida es
+          src/libreria/PLANTILLAS/Plantilla.R (y .jl, .py con sus sidecars).
+        como_verificar: >
+          python src/scripts/neven_lint.py --enforce  # codigo de salida 0
+          python -m pytest src/tests/test_neven_lint_enforce.py -q
 
     deploy:
       metodo: "UTF-8 sin BOM (igual que startup.r y dispatcher)"
@@ -847,6 +890,7 @@ reglas_validador:
       - "INV-SJ-02: function_name_xll coincide con nombre funcion R (si aplica)"
       - "INV-SJ-04: campo 'file' es solo basename"
       - "INV-SJ-05: campo 'id' unico entre todos los sidecars"
+      - "INV-SJ-06: function_name_xll es el nombre corto oficial y existe como funcion (python src/scripts/neven_lint.py --enforce)"
       - "Si tipo_outputs presente: verificar que id=0 existe"
 
   - id: REGLA-P2-03
@@ -854,7 +898,7 @@ reglas_validador:
     verificar_antes:
       - "INV-LR-02: grep '^library(' archivo.R debe dar 0 resultados"
       - "ASCII puro (aplica INV-NX-01 de forma identica)"
-      - "INV-LR-03: todos los TipoOutput retornan data.frame con R4XCL_"
+      - "INV-LR-03: errores con stop() (formato #NEVEN!), TipoOutput=0 devuelve la ayuda; R4XCL_Error solo legacy"
 
   - id: REGLA-P2-04
     trigger: "Modificacion de neven_http_server.py o datalab_handler.py"
