@@ -11,6 +11,9 @@
 # - Los errores se lanzan con stop(): ControlR los devuelve como
 #   "#NEVEN! R.Plantilla: mensaje" (D5). No devolver R4XCL_Error.
 # - El archivo es ASCII sin BOM, sin library() ni require() en el nivel superior.
+# - La ayuda de la funcion y la de cada argumento (attr "description") mide como maximo
+#   255 caracteres (CF-13). Con mas, Excel rechaza el registro y la celda da #NOMBRE!.
+#   Para TipoOutput basta una lista corta y remitir a TipoOutput=0.
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Plantilla <- function(
     SetDatosX,

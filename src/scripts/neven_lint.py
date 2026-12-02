@@ -8,12 +8,12 @@ Uso (desde la raiz del repositorio):
         --out-md   .agents/tasks/contrato-unico/linea-base.md
 
 Analisis estatico sobre ficheros: no arranca R, Julia, Python embebido ni Excel.
-Mide las reglas CF-01..CF-12 (report.md, seccion 5.9) ajustadas a las decisiones
+Mide las reglas CF-01..CF-13 (report.md, seccion 5.9) ajustadas a las decisiones
 D1-D6 de decisiones.md. En modo informe el codigo de salida es siempre 0, salvo
 que el propio script no pueda ejecutarse (2).
 
 Modo --enforce (Fase 1, C5): compara las violaciones actuales de CF-01..CF-10 y CF-12
-con la lista blanca src/scripts/neven_lint_allowlist.json (generada desde la linea base
+con la lista blanca (CF-13 se exige sin lista blanca) src/scripts/neven_lint_allowlist.json (generada desde la linea base
 con --write-allowlist). Sale con 1 si hay una violacion que no esta en la lista blanca,
 es decir, una funcion, sidecar, alias o fichero nuevo que incumple el contrato. CF-11
 (heuristica de tests) no se hace cumplir. CF-10 solo se evalua con --prod-dir.
@@ -58,7 +58,9 @@ RULES = {
     "CF-10": "La funcion de produccion esta versionada en src/libreria",
     "CF-11": "Test dorado: el nombre de la funcion aparece en algun test del repositorio (heuristica)",
     "CF-12": "Documentos: sin =NEVEN.x(\"Nombre\", ...) ni cita a _function_aliases",
+    "CF-13": "Ayuda de la funcion y de cada argumento <= 255 caracteres (limite de xlfRegister; sin lista blanca)",
 }
+HELP_MAX = 255
 R_INTERNAL_NAMES = {"Extraer_outputs", "NEVEN.last.plot", "AD_plot_rolcor_estim_heatmap"}
 FAMILY_PREFIX = re.compile(r"^[A-Z]{2,3}_")
 
@@ -189,6 +191,54 @@ def braces_balanced_r(text):
 
 
 # ---------------------------------------------------------------- extraccion por motor
+def _r_literal_value(lit):
+    """Valor aproximado de un literal de cadena de R: sin comillas y sin barras de escape."""
+    return re.sub(r"\\(.)", r"\1", lit[1:-1])
+
+
+def _r_string_literals(text):
+    out, i = [], 0
+    while i < len(text):
+        c = text[i]
+        if c == "#":
+            j = text.find("\n", i)
+            i = len(text) if j < 0 else j
+        elif c in "\"'":
+            j = skip_string_or_comment(text, i)
+            out.append(_r_literal_value(text[i:j]))
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def r_help_lengths(text, name):
+    """Longitudes de la ayuda declarada en attr(f, "description"): [(elemento, caracteres)].
+    Detalle (o una cadena suelta) es la descripcion de la funcion; el resto, la ayuda de cada argumento.
+    Solo mide literales de cadena; una expresion no literal queda para la barrida con Rscript."""
+    m = re.search(r"attr\(\s*`?" + re.escape(name) + r"`?\s*,\s*[\"']description[\"']\s*\)\s*(?:<-|=)\s*", text)
+    if not m:
+        return []
+    i = m.end()
+    if text.startswith("list(", i):
+        close = match_paren(text, i + 4)
+        if close < 0:
+            return []
+        out = []
+        for item in split_top(text[i + 5:close]):
+            k = re.match(r"^`?([A-Za-z.][A-Za-z0-9._]*)`?\s*=\s*(.*)$", item, re.S)
+            if not k:
+                continue
+            lits = _r_string_literals(k.group(2))
+            if lits:
+                out.append(("<funcion>" if k.group(1) == "Detalle" else k.group(1), len("".join(lits))))
+        return out
+    if i < len(text) and text[i] in "\"'":
+        j = skip_string_or_comment(text, i)
+        return [("<funcion>", len(_r_literal_value(text[i:j])))]
+    return []
+
+
 def r_functions(path):
     text = read_text(path)
     fname = os.path.basename(path)
@@ -205,6 +255,7 @@ def r_functions(path):
         has_desc = bool(re.search(pre + r"(?:DialogosXCL\$Descripcion|[\"']description[\"'])", text))
         has_cat = bool(re.search(pre + r"(?:DialogosXCL\$Categoria|[\"']category[\"'])", text))
         has_to = bool(re.search(pre + r"[\"']tipo_outputs[\"']", text))
+        helps = r_help_lengths(text, name)
         if name.startswith((".", "_")) or name.startswith("R4XCL_INT") or name in R_INTERNAL_NAMES or fname.startswith("R4XCL-0-"):
             kind = "interna"
         elif name.endswith(".Studio"):
@@ -212,7 +263,7 @@ def r_functions(path):
         else:
             kind = "excel"
         out.append(dict(motor="R", name=name, file=fname, kind=kind, params=params,
-                        has_desc=has_desc, has_cat=has_cat, has_to=has_to, registered=True))
+                        has_desc=has_desc, has_cat=has_cat, has_to=has_to, registered=True, helps=helps))
     return out
 
 
@@ -277,6 +328,7 @@ def py_functions(path):
         return [dict(motor="P", name="<error de sintaxis>", file=fname, kind="interna", params=[],
                      has_desc=False, has_cat=False, has_to=False, registered=False)]
     regs = {}
+    helps_py = {}
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
             f = node.func
@@ -287,6 +339,15 @@ def py_functions(path):
                 desc = a[1].value if len(a) > 1 and isinstance(a[1], ast.Constant) else None
                 cat = a[2].value if len(a) > 2 and isinstance(a[2], ast.Constant) else None
                 regs[a[0].value] = (bool(desc), bool(cat))
+                hl = [] if not isinstance(desc, str) else [("<funcion>", len(desc))]
+                if len(a) > 3 and isinstance(a[3], ast.List):
+                    for el in a[3].elts:
+                        if isinstance(el, ast.Dict):
+                            d = {k.value: v.value for k, v in zip(el.keys, el.values)
+                                 if isinstance(k, ast.Constant) and isinstance(v, ast.Constant)}
+                            if isinstance(d.get("description"), str):
+                                hl.append((str(d.get("name", "?")), len(d["description"])))
+                helps_py[a[0].value] = hl
     out = []
     defs = {}
     for node in tree.body:
@@ -320,7 +381,8 @@ def py_functions(path):
             kind = "excel" if registered else "sin_registro"
         desc, cat = regs.get(name, (False, False))
         out.append(dict(motor="P", name=name, file=fname, kind=kind, params=params,
-                        has_desc=desc, has_cat=cat, has_to=False, registered=registered))
+                        has_desc=desc, has_cat=cat, has_to=False, registered=registered,
+                        helps=helps_py.get(name, [])))
     return out
 
 
@@ -640,6 +702,17 @@ def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, 
     rules["CF-12"] = result(list(docs), ok12, ko12,
                             dict(coincidencias_total=sum(v["nevenx_con_nombre"] + v["function_aliases"] for v in d12.values()),
                                  por_fichero=d12))
+    # CF-13
+    reg = [f for f in funcs if f["kind"] in ("excel", "studio")]
+    ko13, det13 = set(), {}
+    for f in reg:
+        for item, n in f.get("helps", []):
+            if n > HELP_MAX:
+                ko13.add(f"{fid(f)}:{item}")
+                det13[f"{fid(f)}:{item}"] = n
+    ids13 = {f"{fid(f)}:{item}" for f in reg for item, _ in f.get("helps", [])}
+    rules["CF-13"] = result(ids13, ids13 - ko13, ko13, dict(caracteres=det13),
+                            "limite de xlfRegister; mide literales de cadena (la barrida con Rscript cubre las dinamicas)")
     # info de decisiones
     info = dict(
         D1_funciones_con_CentrarDatos=sorted({fid(f) for f in exc if any(p["name"] == "CentrarDatos" for p in f["params"])}),
@@ -748,7 +821,7 @@ def analyze(source="repo", prod_dir=None, repo_root=REPO, with_docs=True):
 
 
 def render_md(res, prod=None):
-    L = ["# Linea base del lint de conformidad (CF-01..CF-12), modo informe", ""]
+    L = ["# Linea base del lint de conformidad (CF-01..CF-13), modo informe", ""]
     L.append(f"Fuente: {res['fuente']}. Generado por `src/scripts/neven_lint.py`. No falla: solo informa.")
     L.append("")
     L.append("Firma estandar (D1-D3): " + ", ".join(f"{i + 1} {s}" for i, s in enumerate(STD)) + "; extras desde la posicion 8.")
@@ -841,7 +914,8 @@ def render_md(res, prod=None):
     return "\n".join(L)
 
 
-ENFORCED = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-06", "CF-07", "CF-08", "CF-09", "CF-10", "CF-12"]
+ENFORCED = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-06", "CF-07", "CF-08", "CF-09", "CF-10", "CF-12", "CF-13"]
+SIN_LISTA_BLANCA = {"CF-13"}  # romper el registro hace que la funcion no exista: no admite excepciones
 DEFAULT_ALLOWLIST = os.path.join(SRC, "scripts", "neven_lint_allowlist.json")
 
 
@@ -864,7 +938,7 @@ def enforce(res, allowlist):
     allowed = allowlist.get("reglas", {})
     nuevas, obsoletas = {}, {}
     for k, cur in violations(res).items():
-        ok = set(allowed.get(k, []))
+        ok = set() if k in SIN_LISTA_BLANCA else set(allowed.get(k, []))
         n = [x for x in cur if x not in ok]
         o = sorted(ok - set(cur))
         if n:

@@ -228,6 +228,7 @@ El asistente de Excel todavía muestra la categoría fija `NEVEN`. Usar la categ
 | CF-10 | La función de producción está versionada en `src/libreria` |
 | CF-11 | El nombre de la función aparece en algún test del repositorio (heurística) |
 | CF-12 | Documentos sin fórmulas con una función `NEVEN.R` (la función se llama `NevenX.R`) ni citas a una tabla de aliases que el servidor HTTP no tiene |
+| CF-13 | La ayuda de la función y la de cada argumento (`attr(f, "description")`) miden 255 caracteres o menos. Es el límite de `xlfRegister`: con más, Excel rechaza el registro, la función no existe y la celda da `#NOMBRE!`. Se exige con `--enforce` sin lista blanca, también a las funciones existentes. Para detallar las salidas de `TipoOutput`, basta una lista corta y remitir a `TipoOutput=0` |
 
 En esta fase el lint es informativo: las funciones anteriores al contrato incumplen CF-02, CF-03 y CF-04 y se adaptarán en la Fase 2. Una función nueva debe cumplir todas las reglas.
 

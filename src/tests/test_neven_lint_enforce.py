@@ -70,3 +70,32 @@ def test_funcion_nueva_que_incumple_falla(tmp_path):
     # con la funcion en la lista blanca ya no falla
     allow = {"reglas": {k: v for k, v in nuevas.items()}}
     assert neven_lint.enforce(res, allow)[0] == {}
+
+def _fn_con_ayuda(n):
+    return ("Ayuda13 <- function(SetDatosX, SetDatosY = NULL, Escala = 0, Categorica = 0, Filtro = NULL,\n"
+            "                    TipoOutput = 0, SetDatosPredecir = NULL) {\n  SetDatosX\n}\n"
+            'attr(Ayuda13, "description") <- list(Detalle = "Funcion de prueba",\n'
+            '                                     TipoOutput = "' + "x" * n + '")\n'
+            'attr(Ayuda13, "category") <- "Pruebas"\n'
+            'attr(Ayuda13, "tipo_outputs") <- c("Ayuda")\n')
+
+
+def test_cf13_ayuda_de_256_caracteres_falla_sin_lista_blanca(tmp_path):
+    res = _analyze(_repo_con(tmp_path, _fn_con_ayuda(256)))
+    assert "R:Ayuda13:TipoOutput" in res["reglas"]["CF-13"]["lista_no_cumplen"]
+    # ni siquiera estando en la lista blanca se permite
+    allow = {"reglas": {"CF-13": ["R:Ayuda13:TipoOutput"]}}
+    assert "R:Ayuda13:TipoOutput" in neven_lint.enforce(res, allow)[0].get("CF-13", [])
+
+
+def test_cf13_ayuda_de_255_caracteres_pasa(tmp_path):
+    res = _analyze(_repo_con(tmp_path, _fn_con_ayuda(255)))
+    assert res["reglas"]["CF-13"]["no_cumplen"] == 0
+    assert "CF-13" not in neven_lint.enforce(res, {"reglas": {}})[0]
+
+
+def test_cf13_repo_sin_ayudas_sobre_255():
+    res = neven_lint.analyze("repo", None, neven_lint.REPO, with_docs=False)
+    r = res["reglas"]["CF-13"]
+    assert r["aplicables"] > 0
+    assert r["lista_no_cumplen"] == [], r["detalle"]

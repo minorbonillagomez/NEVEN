@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(SRC, "scripts"))
 
 import neven_lint  # noqa: E402
 
-RULE_IDS = ["CF-%02d" % i for i in range(1, 13)]
+RULE_IDS = ["CF-%02d" % i for i in range(1, 14)]
 
 
 def test_lint_runs_and_writes_report(tmp_path):

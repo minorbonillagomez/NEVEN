@@ -307,11 +307,11 @@ ACP <- function(
 
 attr(ACP, "description") = 
   list(
-        Detalle          = "Análisis de Componentes Principales [ACP]",
+        Detalle          = "Analisis de Componentes Principales [ACP]",
         SetDatosX        = "Datos por Analizar",
         Escala           = "Escalar datos? 1:SI, 0:NO (0:Default)",
         Filtro           = "0:Incluir registro, 1:Excluir registro (0:Default)", 
-        TipoOutput       = "1:Matriz de Correlaci?n, 2:Matriz de Covarianza, 3:Gr?fico de Correlaciones, 4:Cargas y Valores Propios, 5:Coordenadas de Individuos, 6:COS^2 de Individuos, 7:Contribuci?n de Individuos, 8:Valores Propios y Varianza, 9:COS^2 de Variables, 10:Contribuci?n de Variables, 11:Predicci?n fuera de muestra, 12:Biplot, 13:Tabla completa, 14:Informe visual en el Viewer", 
+        TipoOutput       = "0:Ayuda, 1:Correlacion, 2:Covarianza, 3:Graf. correlaciones, 4:Cargas, 5:Coord. individuos, 6:COS2 indiv., 7:Contrib. indiv., 8:Varianza, 9:COS2 var., 10:Contrib. var., 11:Prediccion, 12:Biplot, 13:Tabla, 14:Informe visual", 
         SetDatosPredecir = "Computar datos fuera de muestra"
       )
 # Nombre largo anterior (D6, F1-2): =R.AD_ACP.C() sigue funcionando como alias de =R.ACP().
