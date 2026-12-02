@@ -554,6 +554,8 @@ R4XCL_INT_FILTRAR <- function (
   # PREPARACION DE DATOS Y PARAMETROS
   #-------------------------->>>
   
+  # nX = observaciones sin encabezado (INV-LR-01: la fila 1 de SetDatosX es el encabezado)
+  nX <- nrow(SetDatosX) - 1
   if (is.null(Ponderadores)){Ponderadores<-rep(1,nX)}
   if (is.null(Filtro)){
     Filtro <- rep(0, nX)
@@ -562,6 +564,7 @@ R4XCL_INT_FILTRAR <- function (
     if (!is.null(dim(Filtro)) && nrow(Filtro) > nX) Filtro <- Filtro[-1, , drop=FALSE]
     Filtro <- as.numeric(as.matrix(unlist(Filtro)))
     if (length(Filtro) != nX) Filtro <- rep(0, nX)  # safety fallback
+    Filtro[is.na(Filtro)] <- 0  # celda vacia = incluir
   }
   # Normalize Ponderadores length to match nX (strip header row if needed)
   if (length(Ponderadores) > nX) Ponderadores <- Ponderadores[seq_len(nX)]
@@ -575,12 +578,12 @@ R4XCL_INT_FILTRAR <- function (
         
         pXY     <-    1 + pX
         YX      <-    cbind(SetDatosY, SetDatosX, c(NA, Ponderadores))
-        YX      <-    YX[Filtro==0,]
+        YX      <-    YX[c(TRUE, Filtro==0),,drop=FALSE]  # TRUE conserva el encabezado
         
       }else{
         
         YX      <- cbind(SetDatosX, c(NA, Ponderadores))
-        YX      <- YX[Filtro==0,]
+        YX      <- YX[c(TRUE, Filtro==0),,drop=FALSE]  # TRUE conserva el encabezado
         
       }
   
