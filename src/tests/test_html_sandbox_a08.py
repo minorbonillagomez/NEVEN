@@ -91,7 +91,7 @@ def test_salidas_legitimas_siguen_en_la_pagina_padre():
     se reutilizan buildSlotElement y _renderPlotlyJSON tal cual."""
     dl = _read("datalab.js")
     case_html = dl[dl.index("case 'html':"):dl.index("case 'warning_pedagogy':")]
-    assert case_html.index("_renderPlotlyJSON(slot.value, slot.name)") < case_html.index("NEVENHtmlSandbox.createFrame")
+    assert case_html.index("_renderPlotlyJSON(slot.value, slot.name, slot)") < case_html.index("NEVENHtmlSandbox.createFrame")
     plotly = dl[dl.index("function _renderPlotlyJSON"):]
     assert "Plotly.newPlot(divId" in plotly
     assert "Plotly.downloadImage(divId" in plotly and "format: 'png'" in plotly and "format: 'svg'" in plotly
@@ -111,6 +111,6 @@ def test_los_scripts_modificados_invalidan_la_cache():
     html = _read("taskpane.html")
     for name in ("chart-gallery.js", "taskpane.js"):
         assert f'{name}?v=20260927a08' in html, name
-    # D11: datalab.js cambio (tipos image, pdf y latex del visor) y subio su ?v=
-    assert 'datalab.js?v=20261202visor' in html
-    assert 'visor.js?v=20261202a' in html
+    # D11: datalab.js cambio (tipos image, pdf y latex del visor); la paleta del visor lo subio otra vez
+    assert 'datalab.js?v=20261203palette' in html
+    assert 'visor.js?v=20261203palette' in html

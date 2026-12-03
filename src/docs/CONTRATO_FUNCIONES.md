@@ -270,6 +270,7 @@ Toda salida gráfica de una función se publica en el visor y no en un archivo s
 | Julia | `_neven_visor(grafico; nombre, titulo, huella, celda)` | `libreria/JULIA/J4XCL-Visor.jl` |
 | Python | `neven_visor(grafico, nombre, titulo=None, huella=None, celda=None)` | `libreria/PYTHON/neven_visor.py` |
 
+- Paleta de colores: el visor tematiza los gráficos Plotly con la paleta de NEVEN Studio (`plotly-palette.js`) y los redibuja al cambiar de paleta. Cada traza declara su tipo de color en su campo `meta` de Plotly: `{"neven": {"color": "categorical"|"sequential"|"fixed", "index": 0}}`. `categorical` toma un color de la paleta, `sequential` una escala continua (mapas de calor) y `fixed` o sin `meta` deja los colores como están (alertas rojo/verde, colores con significado). Flechas y etiquetas: `layout.meta.neven.annotations` con el mismo formato. En R, `.neven_visor_color()`.
 - La celda devuelve el texto `Grafico en el visor: <titulo>`. Un error se señala con `stop()` (R), `error()` (Julia) o una excepción (Python), con el formato `#NEVEN!` del apartado 4.
 - `nombre` es obligatorio (1 a 60 caracteres, se normaliza a `[A-Za-z0-9_.-]`). Convención: `<Procedimiento>.<TipoOutput>`, por ejemplo `ACP.12`.
 - `huella` es el vector de nombres de columna de los datos. La clave es `<Motor>.<nombre>.<h8>`, con `h8` los 8 primeros caracteres hexadecimales del md5 de la huella. Cambiar valores no cambia la clave; cambiar las columnas crea otra tarjeta.

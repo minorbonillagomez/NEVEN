@@ -11,6 +11,9 @@
  * Disparadores de actualizacion:
  *  - office.js (ExcelApi 1.9): worksheets.onCalculated, con antirrebote de 300 ms.
  *  - Sondeo de respaldo: 2 s con la pestana visible, 10 s oculta.
+ *
+ * Paleta: los graficos Plotly se tematizan con ColorPalettes (plotly-palette.js) y se redibujan
+ * al cambiar de paleta con el JSON ya descargado (redrawAll), sin volver a ejecutar la funcion.
  */
 (function (root) {
   'use strict';
@@ -74,7 +77,14 @@
     while (card.body.firstChild) { card.body.removeChild(card.body.firstChild); }
     var el;
     try {
-      el = root.buildSlotElement(envelopeToSlot(env));
+      var slot = envelopeToSlot(env);
+      card.redraw = null;
+      if (env.tipo === 'plotly') {
+        // El grafico se tematiza con la paleta de Studio y se redibuja al cambiarla (sin volver a Excel).
+        slot.themable = true;
+        slot.registerRedraw = function (fn) { card.redraw = fn; };
+      }
+      el = root.buildSlotElement(slot);
       var h = el.querySelector ? el.querySelector('h4') : null;
       if (h) { h.style.display = 'none'; }
     } catch (e) {
@@ -255,9 +265,21 @@
     }
   }
 
+  /** Redibuja los graficos Plotly de todas las tarjetas con la paleta actual. */
+  function redrawAll() {
+    Object.keys(state.cards).forEach(function (clave) {
+      var card = state.cards[clave];
+      if (card && typeof card.redraw === 'function') {
+        try { card.redraw(); } catch (e) { /* un grafico roto no debe impedir redibujar los demas */ }
+      }
+    });
+  }
   function start() {
     if (state.started) { return; }
     state.started = true;
+    if (root.ColorPalettes && typeof root.ColorPalettes.onPaletteChange === 'function') {
+      root.ColorPalettes.onPaletteChange(redrawAll);
+    }
     if (root.Office && typeof root.Office.onReady === 'function') {
       root.Office.onReady(function () { hookOffice(); });
     }
@@ -272,6 +294,7 @@
     envelopeToSlot: envelopeToSlot,
     scheduleRefresh: scheduleRefresh,
     hookOffice: hookOffice,
+    redrawAll: redrawAll,
     _state: state
   };
   root.NEVENVisor = api;

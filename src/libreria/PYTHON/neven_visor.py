@@ -8,6 +8,11 @@ o guardar una figura (regla CF-14 del lint). No registra funciones de Excel.
 
 `grafico` acepta: dict Plotly {"data": [...], "layout": {...}}, figura de plotly (to_dict), figura
 de matplotlib (se guarda como PNG), texto HTML (empieza por "<"), o ruta a .png/.jpg/.gif/.svg/.html.
+
+Color y paleta: para que el grafico siga la paleta de NEVEN Studio, cada traza declara su tipo de color
+con la clave "meta" de Plotly: {"meta": {"neven": {"color": "categorical", "index": 0}}} en la traza
+("categorical" = color de la paleta, "sequential" = escala continua, "fixed" o sin meta = no se toca).
+Para flechas y etiquetas, la misma meta en layout["meta"]["neven"]["annotations"]. Ver plotly-palette.js.
 """
 import base64 as _nv_b64
 import hashlib as _nv_hashlib

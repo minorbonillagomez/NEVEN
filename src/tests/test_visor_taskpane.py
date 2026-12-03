@@ -24,7 +24,7 @@ def test_comportamiento_del_visor_en_node():
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node no esta en el PATH")
-@pytest.mark.parametrize("name", ["visor.js", "datalab.js"])
+@pytest.mark.parametrize("name", ["visor.js", "datalab.js", "plotly-palette.js"])
 def test_sintaxis_javascript(name):
     r = subprocess.run(["node", "--check", str(_TP / name)], capture_output=True, timeout=60)
     assert r.returncode == 0, r.stderr.decode("utf-8", "replace")
@@ -56,3 +56,27 @@ def test_el_manifiesto_no_cambia():
     """El visor detecta ExcelApi 1.9 en tiempo de ejecucion: no se sube MinVersion (obligaria a recargar el complemento)."""
     manifest = _read("manifest.xml")
     assert 'ExcelApi' in manifest and 'MinVersion="1.1"' in manifest
+
+_JS_PALETA = _SRC / "tests" / "js" / "plotly_palette_check.js"
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node no esta en el PATH")
+def test_aplicador_de_paleta_en_node():
+    r = subprocess.run(["node", str(_JS_PALETA)], capture_output=True, timeout=60)
+    out = (r.stdout + r.stderr).decode("utf-8", "replace")
+    assert r.returncode == 0, out
+    assert "todos los casos pasaron" in out
+
+
+def test_paleta_del_visor_se_carga_en_orden_y_con_version_nueva():
+    html = _read("taskpane.html")
+    assert html.index('src="color-palettes.js') < html.index('src="plotly-palette.js') < html.index('src="datalab.js')
+    # A-08: cada JS cambiado sube su ?v= para que WebView2 no sirva la copia en cache
+    for nombre in ("datalab.js", "visor.js"):
+        assert f'src="{nombre}?v=20261203palette"' in html, nombre
+    assert 'src="plotly-palette.js?v=' in html
+
+
+def test_visor_usa_colorpalettes_sin_renderer_propio():
+    js = _read("visor.js")
+    assert "ColorPalettes.onPaletteChange" in js and "registerRedraw" in js

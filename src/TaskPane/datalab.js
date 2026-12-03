@@ -1588,7 +1588,7 @@ function buildSlotElement(slot) {
     case 'html':
       // Detectar si es JSON de plotly envuelto en <neven-plotly>
       if (typeof slot.value === 'string' && slot.value.indexOf('<neven-plotly>') !== -1) {
-        content = _renderPlotlyJSON(slot.value, slot.name);
+        content = _renderPlotlyJSON(slot.value, slot.name, slot);
       } else {
         // A-08: politica unica de srcdoc (html-sandbox.js), sin allow-same-origin
         content = NEVENHtmlSandbox.createFrame(slot.value);
@@ -1977,7 +1977,22 @@ function renderVectorAsTable(arr, slotName) {
 // =============================================================================
 // Helper — render plotly JSON using the Plotly.js already loaded in taskpane
 // =============================================================================
-function _renderPlotlyJSON(jsonStr, slotName) {
+// Tematizacion con la paleta de NEVEN Studio (plotly-palette.js + color-palettes.js).
+// Solo se aplica cuando el slot lo pide (slot.themable, p. ej. la pestana Visor).
+function _nevenThemedFig(fig) {
+  var P = window.NEVENPlotlyPalette, C = window.ColorPalettes;
+  if (!P || !C) { return JSON.parse(JSON.stringify(fig)); }
+  return P.apply(fig, C.getCurrentPalette());
+}
+function _nevenDarkLayout(layout) {
+  layout.paper_bgcolor = '#373434';
+  layout.plot_bgcolor  = '#373434';
+  layout.font          = { color: '#888', size: 11 };
+  layout.margin        = layout.margin || { t: 40, r: 20, b: 50, l: 60 };
+  layout.autosize      = true;
+  return layout;
+}
+function _renderPlotlyJSON(jsonStr, slotName, opts) {
   var wrapper = document.createElement('div');
   wrapper.style.cssText = 'width:100%;height:380px;background:var(--bg-secondary);border-radius:var(--radius)';
 
@@ -2002,8 +2017,11 @@ function _renderPlotlyJSON(jsonStr, slotName) {
       }
 
       var figData = JSON.parse(jsonStr2);
-      var traces  = figData.data  || [];
-      var layout  = figData.layout || {};
+      var themable = !!(opts && opts.themable);
+      var shown    = themable ? _nevenThemedFig(figData) : figData;
+      var currentFig = shown;
+      var traces  = shown.data  || [];
+      var layout  = shown.layout || {};
 
       // Force dark theme regardless of what R produced
       layout.paper_bgcolor = '#373434';
@@ -2013,6 +2031,17 @@ function _renderPlotlyJSON(jsonStr, slotName) {
       layout.autosize      = true;
 
       if (typeof Plotly !== 'undefined') {
+        if (themable && typeof opts.registerRedraw === 'function') {
+          // Cambio de paleta: se vuelve a tematizar el JSON original sin pedirlo otra vez a Excel.
+          opts.registerRedraw(function() {
+            if (!document.getElementById(divId)) { return; }
+            currentFig = _nevenThemedFig(figData);
+            Plotly.react(divId, currentFig.data || [], _nevenDarkLayout(currentFig.layout || {}), {
+              responsive: true, displayModeBar: true, displaylogo: false,
+              modeBarButtonsToRemove: ['sendDataToCloud', 'editInChartStudio']
+            });
+          });
+        }
         Plotly.newPlot(divId, traces, layout, {
           responsive:     true,
           displayModeBar: true,
@@ -2083,7 +2112,7 @@ function _renderPlotlyJSON(jsonStr, slotName) {
           // Enviar al padre (taskpane.html) que lo reenvía al iframe del editor
           window.parent.postMessage({
             type:       'NEVEN_ADD_SLIDE',
-            plotlyData: JSON.parse(jsonStr2),   // JSON del gráfico Plotly
+            plotlyData: themable ? currentFig : JSON.parse(jsonStr2),   // JSON del gráfico Plotly
             slideTitle: slotName || 'Gráfico'
           }, window.location.origin);
 

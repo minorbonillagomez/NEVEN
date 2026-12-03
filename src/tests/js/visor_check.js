@@ -193,6 +193,32 @@ caso('el antirrebote junta varios eventos de calculo en una sola consulta', asyn
   assert.strictEqual(e.log.fetches.filter((u) => u.indexOf('/api/visor/list') === 0).length, 1);
 });
 
+caso('paleta: los graficos plotly piden tematizarse y se redibujan al cambiar la paleta, sin volver a Excel', async () => {
+  const e = makeEnv();
+  let escucha = null;
+  e.sandbox.ColorPalettes = { onPaletteChange(fn) { escucha = fn; return () => {}; } };
+  const redibujos = { plotly: 0, html: 0 };
+  e.sandbox.buildSlotElement = function (slot) {
+    e.log.built.push(slot);
+    if (slot.registerRedraw) { slot.registerRedraw(() => { redibujos.plotly++; }); }
+    const d = makeEl('div'); d.appendChild(makeEl('h4')); return d;
+  };
+  publish(e, env('R.ACP.12.aaaaaaaa', 'h1', 'plotly'));
+  publish(e, env('R.X.1.bbbbbbbb', 'h2', 'html', '<p>x</p>'));
+  e.api.start();                                        // se suscribe y hace el primer sondeo
+  assert.strictEqual(typeof escucha, 'function');
+  await new Promise((r) => setTimeout(r, 50));
+  const plotly = e.log.built.find((s) => s.name === 'R.ACP.12.aaaaaaaa');
+  const html = e.log.built.find((s) => s.name === 'R.X.1.bbbbbbbb');
+  assert.strictEqual(plotly.themable, true);
+  assert.strictEqual(html.themable, undefined);
+  assert.strictEqual(html.registerRedraw, undefined);
+  const gets = e.log.fetches.filter((u) => u.indexOf('/api/visor/get') === 0).length;
+  escucha();
+  assert.strictEqual(redibujos.plotly, 1);
+  assert.strictEqual(e.log.fetches.filter((u) => u.indexOf('/api/visor/get') === 0).length, gets);
+  assert.strictEqual(e.log.built.length, 2);            // no se vuelve a construir la tarjeta
+});
 // --- Renderers nuevos de buildSlotElement (datalab.js), con un DOM minimo ---
 function cargarRenderers() {
   const ini = DATALAB.indexOf('var _SLOT_IMAGE_RE');
@@ -249,4 +275,5 @@ caso('buildSlotElement: latex usa katex, o renderMathInElement si hay signos $',
   }
   if (fallos) { console.log(fallos + ' caso(s) fallaron'); process.exit(1); }
   console.log('todos los casos pasaron (' + casos.length + ')');
+  process.exit(0);                                      // el caso de paleta arranca el sondeo (timers vivos)
 })();

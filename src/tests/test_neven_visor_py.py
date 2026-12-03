@@ -151,3 +151,13 @@ def test_el_helper_no_registra_funciones_de_excel():
     src = _HELPER.read_text(encoding="utf-8")
     assert "register_function" not in src
     assert src.isascii()
+
+def test_meta_de_paleta_viaja_intacta_en_el_json(nv):
+    fig = _fig()
+    fig["data"][0]["meta"] = {"neven": {"color": "categorical", "index": 0}}
+    fig["layout"]["meta"] = {"neven": {"annotations": {"color": "categorical", "index": 1}}}
+    nv.neven_visor(fig, nombre="Paleta", titulo="T")
+    out = _decod(_leer(nv, "P.Paleta")["valor"])
+    assert out["data"][0]["meta"]["neven"] == {"color": "categorical", "index": 0}
+    assert out["layout"]["meta"]["neven"]["annotations"]["index"] == 1
+

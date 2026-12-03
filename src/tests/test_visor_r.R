@@ -155,6 +155,19 @@ test_that("R.ACP 12 y 99 publican el biplot (puntos y flechas) y 3 el mapa de co
   # la diagonal de una matriz de correlaciones vale 1
   expect_equal(f3$data[[1]]$z[[2]][[2]], 1)
 })
+test_that("el biplot y el mapa de calor declaran su tipo de color para la paleta", {
+  X <- .datos()
+  ACP(X, 0, NULL, 12)
+  ACP(X, 0, NULL, 3)
+  fs <- sub("\\.json$", "", list.files(.vdir, pattern = "^R\\.ACP"))
+  f12 <- .decodificar(.leer(fs[grepl("^R\\.ACP\\.12\\.", fs)])$valor)
+  expect_equal(f12$data[[1]]$meta$neven$color, "categorical")
+  expect_equal(f12$data[[1]]$meta$neven$index, 0)
+  expect_equal(f12$layout$meta$neven$annotations$color, "categorical")
+  expect_equal(f12$layout$meta$neven$annotations$index, 1)
+  f3 <- .decodificar(.leer(fs[grepl("^R\\.ACP\\.3\\.", fs)])$valor)
+  expect_equal(f3$data[[1]]$meta$neven$color, "sequential")
+})
 
 test_that("al cambiar los datos de la hoja el grafico se regenera en la misma clave", {
   X1 <- .datos(1); X2 <- .datos(-3)

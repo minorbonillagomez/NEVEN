@@ -8,6 +8,11 @@
 # `grafico` acepta: un Dict Plotly con la clave "data" (se arma a mano; no hace falta PlotlyJS),
 # un texto HTML (empieza por "<") o la ruta a un .png/.jpg/.gif/.svg/.html.
 # Es el unico lugar donde se permite guardar una figura (regla CF-14 del lint).
+#
+# Color y paleta: para que el grafico siga la paleta de NEVEN Studio, cada traza declara su tipo de color
+# con la clave "meta" de Plotly: Dict("neven" => Dict("color" => "categorical", "index" => 0)) en la traza
+# ("categorical" = color de la paleta, "sequential" = escala continua, "fixed" o sin meta = no se toca).
+# Para flechas y etiquetas, la misma meta en layout["meta"]["neven"]["annotations"]. Ver plotly-palette.js.
 
 using SHA
 using Base64

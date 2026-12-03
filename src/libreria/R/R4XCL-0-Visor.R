@@ -201,7 +201,20 @@
   texto
 }
 
-# Biplot de ACP: puntuaciones (puntos azules con su numero de fila) y cargas (flechas rojas).
+# Declaracion del tipo de color para la paleta de NEVEN Studio (la aplica el visor, plotly-palette.js):
+#   trace$meta = .neven_visor_color("categorical", 0L)   # color de la paleta (indice base 0)
+#   trace$meta = .neven_visor_color("sequential")        # escala continua de la paleta
+#   "fixed" (o sin meta) = el visor no toca los colores de la traza.
+# Para las anotaciones: layout$meta = .neven_visor_color("categorical", 1L, "annotations").
+.neven_visor_color <- function(tipo = c("categorical", "sequential", "fixed"), indice = NULL, destino = NULL) {
+  tipo <- match.arg(tipo)
+  d <- list(color = tipo)
+  if (!is.null(indice)) d$index <- as.integer(indice)
+  if (!is.null(destino)) d <- setNames(list(d), destino)
+  list(neven = d)
+}
+# Biplot de ACP: puntuaciones (puntos, color 0 de la paleta) y cargas (flechas, color 1).
+# Sin paleta aplicada los colores de respaldo son azul y rojo.
 # Es el mismo grafico que el biplot ggplot2 de TipoOutput 99, construido como Plotly directo.
 .neven_visor_biplot <- function(scores, loadings, var_exp, titulo = "Biplot ACP") {
   sc <- as.matrix(unclass(scores))
@@ -219,7 +232,8 @@
   pts <- list(type = if (grande) "scattergl" else "scatter",
               mode = if (grande) "markers" else "markers+text",
               x = I(round(unname(sc[, 1]), 4)), y = I(round(unname(sc[, 2]), 4)),
-              name = "Individuos", marker = list(color = "#3498db", size = 7, opacity = 0.7))
+              name = "Individuos", marker = list(color = "#3498db", size = 7, opacity = 0.7),
+              meta = .neven_visor_color("categorical", 0L))
   if (!grande) {
     pts$text <- I(as.character(seq_len(n)))
     pts$textposition <- "top center"
@@ -236,6 +250,7 @@
   eje <- function(k) paste0("PC", k, " (", var_exp[k], "%)")
   linea <- list(dash = "dash", color = "#95a5a6", width = 1)
   layout <- list(title = list(text = titulo), showlegend = FALSE,
+                 meta = .neven_visor_color("categorical", 1L, "annotations"),
                  xaxis = list(title = list(text = eje(1)), zeroline = FALSE),
                  yaxis = list(title = list(text = eje(2)), zeroline = FALSE),
                  annotations = flechas,
@@ -247,12 +262,13 @@
 
 # Mapa de calor con los valores en las celdas (matriz de correlaciones, ventanas de NonParRolCor).
 .neven_visor_heatmap <- function(z, x = NULL, y = NULL, titulo = "", zmin = NULL, zmax = NULL,
-                                 colorscale = "RdBu") {
+                                 colorscale = "RdBu", tipo_color = "sequential") {
   z <- as.matrix(z)
   if (is.null(x)) x <- if (is.null(colnames(z))) seq_len(ncol(z)) else colnames(z)
   if (is.null(y)) y <- if (is.null(rownames(z))) seq_len(nrow(z)) else rownames(z)
   tr <- list(type = "heatmap", z = unname(round(z, 4)), x = I(as.character(x)), y = I(as.character(y)),
-             colorscale = colorscale, hoverongaps = FALSE)
+             colorscale = colorscale, hoverongaps = FALSE,
+             meta = .neven_visor_color(tipo_color))
   if (!is.null(zmin)) tr$zmin <- zmin
   if (!is.null(zmax)) tr$zmax <- zmax
   if (length(z) <= 400L) {
