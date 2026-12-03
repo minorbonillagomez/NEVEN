@@ -1596,6 +1596,8 @@ class NEVENHandler(BaseHTTPRequestHandler):
             self._handle_bridge_push(body)
         elif path == 'api/bridge/write':
             self._handle_bridge_write(body)
+        elif path == 'api/visor/quitar':
+            self._handle_visor_quitar(body)
         # ── Script execution endpoints (implemented in task 6.2) ─────────────
         elif path in ('api/r', 'api/python', 'api/julia'):
             self._handle_script(path.split('/')[1], body)
@@ -4817,7 +4819,7 @@ else:
         except Exception as e:
             self._send_error_json(f"Query error: {e}")
 
-    # -- Visor de graficos (D11): solo lectura de bridge/visor, sin POST ni token nuevo ------
+    # -- Visor de graficos (D11): lectura de bridge/visor; POST /api/visor/quitar borra una clave ----
     def _visor_clave(self, query):
         """Devuelve la clave validada del query string o None (ya respondio el error)."""
         clave = (parse_qs(query or '').get('clave') or [''])[0]
@@ -4899,6 +4901,38 @@ else:
                 self.wfile.write(content)
                 return
         self._send_error_json("No existe archivo asociado a esa clave", 404)
+
+    def _handle_visor_quitar(self, body):
+        """POST /api/visor/quitar {"clave": "..."}: borra <clave>.json y su archivo auxiliar en files/."""
+        clave = body.get('clave') if isinstance(body, dict) else None
+        if not isinstance(clave, str) or not clave:
+            self._send_error_json("Falta 'clave'", 400)
+            return
+        if not _VISOR_CLAVE_RE.match(clave) or '..' in clave:
+            self._send_error_json("Clave invalida", 400)
+            return
+        vdir = _visor_dir()
+        full = self._visor_path_in(vdir, clave + '.json')
+        if full is None:
+            self._send_error_json("Clave invalida", 400)
+            return
+        if not os.path.isfile(full):
+            self._send_error_json("No existe esa clave", 404)
+            return
+        targets = [full]
+        files_dir = os.path.join(vdir, 'files')
+        for ext in _VISOR_FILE_TYPES:
+            aux = self._visor_path_in(files_dir, clave + ext)
+            if aux is not None and os.path.isfile(aux):
+                targets.append(aux)
+        try:
+            for t in reversed(targets):
+                os.remove(t)
+        except OSError as exc:
+            _log.warning(f"Visor: no se pudo quitar {clave}: {exc}")
+            self._send_error_json("No se pudo borrar el archivo del grafico", 500)
+            return
+        self._send_json({"status": "ok"})
 
     def _handle_bridge_push(self, body):
         """Excel pushes data to bridge buffer (Excel → TaskPane) via file."""

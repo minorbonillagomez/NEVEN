@@ -72,8 +72,9 @@ def test_paleta_del_visor_se_carga_en_orden_y_con_version_nueva():
     html = _read("taskpane.html")
     assert html.index('src="color-palettes.js') < html.index('src="plotly-palette.js') < html.index('src="datalab.js')
     # A-08: cada JS cambiado sube su ?v= para que WebView2 no sirva la copia en cache
-    for nombre in ("datalab.js", "visor.js"):
+    for nombre in ("datalab.js",):
         assert f'src="{nombre}?v=20261203palette"' in html, nombre
+    assert 'src="visor.js?v=20261203quitar"' in html
     assert 'src="plotly-palette.js?v=' in html
 
 

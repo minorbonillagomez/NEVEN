@@ -40,9 +40,9 @@ function makeEnv(opts) {
   opts = opts || {};
   const byId = {};
   ['visor', 'visor-status', 'visor-empty', 'visor-cards'].forEach((id) => { byId[id] = makeEl('div'); });
-  const log = { fetches: [], built: [], tabClicks: 0, showAsTaskpane: 0, calcHandlers: [] };
+  const log = { fetches: [], posts: [], toasts: [], confirms: [], built: [], tabClicks: 0, showAsTaskpane: 0, calcHandlers: [] };
   const tab = makeEl('div'); tab.click = function () { log.tabClicks++; };
-  const server = { items: [], envs: {}, listStatus: 200 };
+  const server = { items: [], envs: {}, listStatus: 200, quitarStatus: 200 };
   const sandbox = {
     __NEVEN_VISOR_NO_AUTOSTART: true,
     document: {
@@ -56,8 +56,17 @@ function makeEnv(opts) {
       log.built.push(slot);
       const d = makeEl('div'); const h = makeEl('h4'); d.appendChild(h); d.slot = slot; return d;
     },
-    fetch(url) {
+    fetch(url, init) {
       log.fetches.push(url);
+      if (init && init.method === 'POST') {
+        log.posts.push({ url: url, body: JSON.parse(init.body) });
+        if (server.quitarStatus !== 200) {
+          return Promise.resolve({ ok: false, status: server.quitarStatus, json: () => Promise.resolve({ status: 'error', message: 'No se pudo borrar' }) });
+        }
+        const q = JSON.parse(init.body).clave;
+        server.items = server.items.filter((x) => x.clave !== q);
+        return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ status: 'ok' }) });
+      }
       if (url.indexOf('/api/visor/list') === 0) {
         return Promise.resolve({ ok: server.listStatus === 200, status: server.listStatus, json: () => Promise.resolve({ status: 'ok', items: server.items.map((e) => ({ clave: e.clave, hash: e.hash, tipo: e.tipo })) }) });
       }
@@ -65,6 +74,8 @@ function makeEnv(opts) {
       const clave = decodeURIComponent(m[1]);
       return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ status: 'ok', data: server.envs[clave] }) });
     },
+    showToast(m) { log.toasts.push(m); },
+    confirm(m) { log.confirms.push(m); return opts.confirm !== false; },
     setTimeout: setTimeout, clearTimeout: clearTimeout, Promise: Promise, Date: Date, Object: Object, Array: Array, JSON: JSON,
     Office: opts.office || undefined, Excel: opts.excel || undefined,
     console: console
@@ -148,6 +159,7 @@ caso('quitar una tarjeta la oculta hasta que el grafico cambie', async () => {
   const card = e.byId['visor-cards'].children[0];
   const botones = card.children[0].children.filter((c) => c.tag === 'button');
   botones[1].click();                                   // el boton de quitar
+  await new Promise((r) => setTimeout(r, 0));
   assert.strictEqual(countCards(e), 0);
   await e.api.refresh();
   assert.strictEqual(countCards(e), 0);                 // mismo hash: sigue oculta
@@ -156,6 +168,47 @@ caso('quitar una tarjeta la oculta hasta que el grafico cambie', async () => {
   assert.strictEqual(countCards(e), 1);                 // hash nuevo: vuelve
 });
 
+caso('el x llama a POST /api/visor/quitar con la clave y borra la tarjeta al confirmarse', async () => {
+  const e = makeEnv();
+  publish(e, env('R.Q.2.dddddddd', 'h1', 'html', '<p>1</p>'));
+  await e.api.refresh();
+  const card = e.byId['visor-cards'].children[0];
+  card.children[0].children.filter((c) => c.tag === 'button')[1].click();
+  await new Promise((r) => setTimeout(r, 0));
+  assert.deepStrictEqual(e.log.posts, [{ url: '/api/visor/quitar', body: { clave: 'R.Q.2.dddddddd' } }]);
+  assert.strictEqual(countCards(e), 0);
+  await e.api.refresh();
+  assert.strictEqual(countCards(e), 0);                 // el servidor ya no la lista
+});
+caso('si el endpoint falla la tarjeta se queda, hay aviso y el sondeo no la duplica', async () => {
+  const e = makeEnv();
+  publish(e, env('R.Q.3.eeeeeeee', 'h1', 'html', '<p>1</p>'));
+  await e.api.refresh();
+  e.server.quitarStatus = 500;
+  const card = e.byId['visor-cards'].children[0];
+  card.children[0].children.filter((c) => c.tag === 'button')[1].click();
+  await new Promise((r) => setTimeout(r, 0));
+  assert.strictEqual(countCards(e), 1);
+  assert.ok(/No se pudo quitar/.test(e.log.toasts[0]) && /No se pudo borrar/.test(e.log.toasts[0]));
+  await e.api.refresh();
+  assert.strictEqual(countCards(e), 1);                 // sigue una sola tarjeta
+});
+caso('Limpiar todo confirma y quita cada clave; si se cancela no llama al servidor', async () => {
+  const e = makeEnv({ confirm: false });
+  publish(e, env('R.Q.4.ffffffff', 'h1', 'html', '<p>1</p>'));
+  publish(e, env('R.Q.5.ffffffff', 'h1', 'html', '<p>2</p>'));
+  await e.api.refresh();
+  await e.api.quitarTodo();
+  assert.strictEqual(e.log.posts.length, 0);
+  assert.strictEqual(countCards(e), 2);
+  const e2 = makeEnv();
+  publish(e2, env('R.Q.4.ffffffff', 'h1', 'html', '<p>1</p>'));
+  publish(e2, env('R.Q.5.ffffffff', 'h1', 'html', '<p>2</p>'));
+  await e2.api.refresh();
+  await e2.api.quitarTodo();
+  assert.strictEqual(e2.log.posts.length, 2);
+  assert.strictEqual(countCards(e2), 0);
+});
 caso('servidor sin el endpoint (404) muestra el aviso de reiniciar Studio', async () => {
   const e = makeEnv();
   e.server.listStatus = 404;

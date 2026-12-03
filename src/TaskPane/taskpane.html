@@ -949,6 +949,7 @@
 
   <!-- Tab: Visor (D11). Lo llena visor.js con los graficos que publican las funciones en bridge/visor -->
   <div class="tab-content" id="visor">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button id="visor-limpiar" class="btn" style="font-size:11px;padding:2px 8px" title="Quitar todos los graficos del Visor">Limpiar todo</button></div>
     <div id="visor-status" style="display:none;font-size:11px;margin-bottom:8px"></div>
     <div id="visor-empty" style="font-size:11px;color:var(--text-dim)">Aun no hay graficos. Use una funcion con salida grafica, por ejemplo =R.ACP(rango,0,,12), y aparecera aqui.</div>
     <div id="visor-cards"></div>
@@ -6981,7 +6982,7 @@ window._renderCreateFunctionBlock = function(jsonStr) {
 <script src="audiobook.js?v=20260819"></script>
 
 <!-- Visor de graficos (D11): usa buildSlotElement de datalab.js -->
-<script src="visor.js?v=20261203palette"></script>
+<script src="visor.js?v=20261203quitar"></script>
 
 <!-- =============================================================================
      Tab Excel Analysis - Handlers

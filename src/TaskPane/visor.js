@@ -135,14 +135,33 @@
       body.style.display = hidden ? '' : 'none';
       toggle.textContent = hidden ? '\u2212' : '+';
     });
-    close.addEventListener('click', function () {
-      state.dismissed[card.clave] = card.hash;
-      removeCard(card.clave);
-      updateEmptyHint();
-    });
+    close.addEventListener('click', function () { quitar(card); });
     return card;
   }
 
+  function notify(msg) {
+    if (typeof root.showToast === 'function') { root.showToast(msg); } else { setStatus(msg, true); }
+  }
+  /** Borra el archivo en el servidor (persistente); la tarjeta se quita solo si el servidor confirma. */
+  function quitar(card) {
+    var clave = card.clave;
+    state.dismissed[clave] = card.hash;     // respaldo: el sondeo no la redibuja mientras se confirma
+    return postJson('/api/visor/quitar', { clave: clave }).then(function () {
+      removeCard(clave);
+      updateEmptyHint();
+    }).catch(function (e) {
+      if (state.cards[clave] === card && state.dismissed[clave] === card.hash) { delete state.dismissed[clave]; }
+      notify('No se pudo quitar el grafico: ' + (e && e.message ? e.message : e));
+    });
+  }
+  function quitarTodo() {
+    var cards = Object.keys(state.cards).map(function (k) { return state.cards[k]; });
+    if (!cards.length) { return Promise.resolve(); }
+    if (typeof root.confirm === 'function' && !root.confirm('Quitar todos los graficos del Visor?')) {
+      return Promise.resolve();
+    }
+    return Promise.all(cards.map(quitar));
+  }
   function removeCard(clave) {
     var card = state.cards[clave];
     if (!card) { return; }
@@ -180,6 +199,21 @@
     });
   }
 
+  /** POST JSON; el secreto de sesion lo agrega neven-auth.js al fetch de la pagina (como en el resto del panel). */
+  function postJson(url, body) {
+    return root.fetch(url, {
+      method: 'POST', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok || (j && j.status === 'error')) {
+          throw new Error((j && j.message) || ('HTTP ' + r.status));
+        }
+        return j;
+      });
+    });
+  }
   function bringToFront(clave) {
     if (state.announced[clave]) { return; }
     state.announced[clave] = true;
@@ -211,6 +245,9 @@
     });
     Object.keys(state.cards).forEach(function (clave) {
       if (!vistas[clave]) { removeCard(clave); }
+    });
+    Object.keys(state.dismissed).forEach(function (clave) {
+      if (!vistas[clave]) { delete state.dismissed[clave]; }
     });
     return Promise.all(tareas).then(updateEmptyHint);
   }
@@ -277,6 +314,10 @@
   function start() {
     if (state.started) { return; }
     state.started = true;
+    var limpiar = $('visor-limpiar');
+    if (limpiar && typeof limpiar.addEventListener === 'function') {
+      limpiar.addEventListener('click', function () { quitarTodo(); });
+    }
     if (root.ColorPalettes && typeof root.ColorPalettes.onPaletteChange === 'function') {
       root.ColorPalettes.onPaletteChange(redrawAll);
     }
@@ -288,6 +329,8 @@
 
   var api = {
     start: start,
+    quitar: quitar,
+    quitarTodo: quitarTodo,
     refresh: refresh,
     applyList: applyList,
     showEnvelope: showEnvelope,

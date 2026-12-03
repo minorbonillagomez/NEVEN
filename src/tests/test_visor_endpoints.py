@@ -62,6 +62,16 @@ def _get(live, path, host=None):
     return resp.status, hdrs, raw
 
 
+def _post(live, body, token=True, path="/api/visor/quitar"):
+    h = {"Content-Type": "application/json"}
+    if token:
+        h["X-NEVEN-Token"] = (live["root"] / "session.token").read_text(encoding="utf-8")
+    conn = http.client.HTTPConnection("127.0.0.1", live["port"], timeout=10)
+    conn.request("POST", path, body=json.dumps(body), headers=h)
+    resp = conn.getresponse()
+    raw = resp.read()
+    conn.close()
+    return resp.status, raw
 def _clean(live):
     vdir = live["vdir"]
     if vdir.exists():
@@ -151,3 +161,40 @@ def test_host_no_local_rechazado(live):
         status, _, raw = _get(live, path, host="evil.example.com")
         assert status == 403
         assert json.loads(raw)["code"] == "forbidden_origin"
+
+def test_quitar_borra_json_y_auxiliar_solo_de_esa_clave(live):
+    _clean(live)
+    live["vdir"].mkdir(parents=True, exist_ok=True)
+    (live["vdir"] / "files").mkdir(parents=True, exist_ok=True)
+    (live["vdir"] / "R.Q.1.json").write_text(json.dumps(_env("R.Q.1")), encoding="utf-8")
+    (live["vdir"] / "R.Q.2.json").write_text(json.dumps(_env("R.Q.2")), encoding="utf-8")
+    (live["vdir"] / "files" / "R.Q.1.pdf").write_bytes(b"%PDF-1.4")
+    (live["vdir"] / "files" / "R.Q.2.pdf").write_bytes(b"%PDF-1.4")
+    status, raw = _post(live, {"clave": "R.Q.1"})
+    assert status == 200
+    assert json.loads(raw) == {"status": "ok"}
+    assert not (live["vdir"] / "R.Q.1.json").exists()
+    assert not (live["vdir"] / "files" / "R.Q.1.pdf").exists()
+    assert (live["vdir"] / "R.Q.2.json").exists()
+    assert (live["vdir"] / "files" / "R.Q.2.pdf").exists()
+    assert [i["clave"] for i in json.loads(_get(live, "/api/visor/list")[2])["items"]] == ["R.Q.2"]
+def test_quitar_inexistente_404(live):
+    _clean(live)
+    assert _post(live, {"clave": "R.NoExiste.9"})[0] == 404
+@pytest.mark.parametrize("clave", ["../x", "..\\x", "", "a/b", "a\\b", "R..X", "a" * 121, None, 5])
+def test_quitar_rechaza_claves_invalidas_y_no_borra_fuera(live, clave):
+    _clean(live)
+    live["vdir"].mkdir(parents=True, exist_ok=True)
+    fuera = live["vdir"].parent / "x.json"
+    fuera.write_text("{}", encoding="utf-8")
+    status, raw = _post(live, {"clave": clave})
+    assert status == 400, raw
+    assert fuera.exists()
+def test_quitar_sin_clave_400(live):
+    assert _post(live, {})[0] == 400
+def test_quitar_exige_token(live):
+    _clean(live)
+    live["vdir"].mkdir(parents=True, exist_ok=True)
+    (live["vdir"] / "R.T.1.json").write_text(json.dumps(_env("R.T.1")), encoding="utf-8")
+    assert _post(live, {"clave": "R.T.1"}, token=False)[0] == 401
+    assert (live["vdir"] / "R.T.1.json").exists()
