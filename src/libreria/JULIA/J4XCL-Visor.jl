@@ -214,3 +214,59 @@ function _neven_visor(grafico; nombre, titulo = nothing, huella = nothing, celda
     end
     return texto
 end
+
+# Constructores Plotly compartidos con R (.neven_visor_biplot / .neven_visor_heatmap): mismas trazas,
+# mismos titulos y las mismas marcas de color para la paleta (categorical / sequential).
+_nv_meta_color(tipo, indice = nothing) =
+    Dict("neven" => (indice === nothing ? Dict("color" => tipo) : Dict("color" => tipo, "index" => indice)))
+
+# Numero como texto sin el ".0" sobrante (73.0 -> 73), igual que R y Python.
+_nv_num(v) = (f = Float64(v); f == trunc(f) ? string(Int(f)) : string(f))
+
+# `coord` (n x 2) y `cargas` (p x 2, ya escaladas al rango de las coordenadas), `var_pct` porcentajes de PC1 y PC2.
+function _nv_biplot(coord, cargas, var_pct, nombres, titulo = "Biplot ACP")
+    (size(coord, 2) >= 2 && size(cargas, 2) >= 2) || error("el biplot necesita al menos 2 componentes")
+    n = size(coord, 1)
+    grande = n > 2000
+    pts = Dict{String,Any}("type" => grande ? "scattergl" : "scatter",
+                           "mode" => grande ? "markers" : "markers+text",
+                           "x" => round.(coord[:, 1]; digits = 4), "y" => round.(coord[:, 2]; digits = 4),
+                           "name" => "Individuos",
+                           "marker" => Dict("color" => "#3498db", "size" => 7, "opacity" => 0.7),
+                           "meta" => _nv_meta_color("categorical", 0))
+    if !grande
+        pts["text"] = String[string(i) for i in 1:n]
+        pts["textposition"] = "top center"
+        pts["textfont"] = Dict("size" => 9, "color" => "#7f8c8d")
+    end
+    flechas = [Dict("x" => round(cargas[i, 1]; digits = 4), "y" => round(cargas[i, 2]; digits = 4),
+                    "ax" => 0, "ay" => 0, "xref" => "x", "yref" => "y", "axref" => "x", "ayref" => "y",
+                    "showarrow" => true, "arrowhead" => 2, "arrowsize" => 1, "arrowwidth" => 1.6,
+                    "arrowcolor" => "#e74c3c", "text" => "<b>" * string(nombres[i]) * "</b>",
+                    "font" => Dict("color" => "#e74c3c", "size" => 12), "yshift" => 6) for i in 1:size(cargas, 1)]
+    eje(k) = "PC" * string(k) * " (" * _nv_num(var_pct[k]) * "%)"
+    linea = Dict("dash" => "dash", "color" => "#95a5a6", "width" => 1)
+    layout = Dict("title" => Dict("text" => titulo), "showlegend" => false,
+                  "meta" => Dict("neven" => Dict("annotations" => Dict("color" => "categorical", "index" => 1))),
+                  "xaxis" => Dict("title" => Dict("text" => eje(1)), "zeroline" => false),
+                  "yaxis" => Dict("title" => Dict("text" => eje(2)), "zeroline" => false),
+                  "annotations" => flechas,
+                  "shapes" => [Dict("type" => "line", "xref" => "paper", "yref" => "y", "x0" => 0, "x1" => 1, "y0" => 0, "y1" => 0, "line" => linea),
+                               Dict("type" => "line", "xref" => "x", "yref" => "paper", "x0" => 0, "x1" => 0, "y0" => 0, "y1" => 1, "line" => linea)])
+    return Dict("data" => Any[pts], "layout" => layout)
+end
+
+# Mapa de calor con los valores en las celdas.
+function _nv_heatmap(z, x, y; titulo = "", zmin = nothing, zmax = nothing, colorscale = "RdBu")
+    tr = Dict{String,Any}("type" => "heatmap", "z" => round.(Float64.(z); digits = 4),
+                          "x" => String[string(v) for v in x], "y" => String[string(v) for v in y],
+                          "colorscale" => colorscale, "hoverongaps" => false,
+                          "meta" => _nv_meta_color("sequential"))
+    zmin === nothing || (tr["zmin"] = zmin)
+    zmax === nothing || (tr["zmax"] = zmax)
+    length(z) <= 400 && (tr["texttemplate"] = "%{z:.2f}")
+    return Dict("data" => Any[tr],
+                "layout" => Dict("title" => Dict("text" => titulo),
+                                 "xaxis" => Dict("type" => "category"),
+                                 "yaxis" => Dict("type" => "category", "autorange" => "reversed")))
+end

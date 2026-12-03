@@ -66,3 +66,10 @@ test_that("la salida 14 pasa los mismos datos al informe", {
   expect_equal(llamada[[2]]$N, 150)
   expect_equal(llamada[[4]]$Plataforma, "R / princomp")
 })
+test_that("las salidas 3 y 12 publican en el visor con el texto estandar", {
+  Sys.setenv(NEVEN_HOME = tempfile("nv"))
+  X <- .rango_csv("iris.csv")
+  expect_equal(ACP(SetDatosX = X, TipoOutput = 3), "Grafico en el visor: Grafico de correlaciones")
+  expect_equal(ACP(SetDatosX = X, TipoOutput = 12), "Grafico en el visor: Biplot ACP")
+  expect_length(list.files(file.path(Sys.getenv("NEVEN_HOME"), "bridge", "visor"), pattern = "^R\\.ACP\\."), 2)
+})

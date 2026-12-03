@@ -3,7 +3,9 @@
 
 using Statistics, Random, LinearAlgebra
 
-function _ml_html_report(model_name, metrics, importances, confusion, classes, params)
+# Construye el HTML del informe. _ml_html_report lo escribe en un archivo (J.ACP TipoOutput 14);
+# _ml_html_visor lo publica en el visor (KNN, RandomForest, ArbolDecision, GradientBoosting, RedNeuronal).
+function _ml_html_build(model_name, metrics, importances, confusion, classes, params)
     metrics_parts = String[]
     for (k, v) in metrics
         if v isa Number
@@ -69,9 +71,16 @@ function _ml_html_report(model_name, metrics, importances, confusion, classes, p
         "document.getElementById('info').innerHTML=p;",
         "</script></body></html>"
     )
+    return html
+end
+function _ml_html_report(model_name, metrics, importances, confusion, classes, params)
     path = "C:/NEVEN/workspace/ml-report.html"
-    write(path, html)
+    write(path, _ml_html_build(model_name, metrics, importances, confusion, classes, params))
     return path
+end
+function _ml_html_visor(model_name, metrics, importances, confusion, classes, params)
+    return _neven_visor(_ml_html_build(model_name, metrics, importances, confusion, classes, params);
+                        nombre="ML." * model_name, titulo="Informe " * model_name)
 end
 
 function _ml_modo(v)
@@ -151,7 +160,7 @@ function KNN(SetDatosX, SetDatosY, K=5, TipoOutput=1)
         cm, cls = _ml_confusion(y, pred)
         metrics = [("Accuracy", round(acc, digits=4)), ("N", n), ("Variables", size(X,2)), ("K", k)]
         params = [("Algoritmo", "K-Nearest Neighbors"), ("K", string(k)), ("Plataforma", "Julia puro")]
-        return _ml_html_report("KNN", metrics, nothing, cm, cls, params)
+        return _ml_html_visor("KNN", metrics, nothing, cm, cls, params)
     end
     return String["TipoOutput no valido"]
 end
@@ -292,7 +301,7 @@ function RandomForest(SetDatosX, SetDatosY, n_arboles=100, TipoOutput=1)
         importances = [("Var" * string(i), round(v, digits=4)) for (i,v) in imp2 if v > 0.001]
         metrics = [("Accuracy", round(acc, digits=4)), ("N", n), ("Arboles", nt), ("Features", nf)]
         params = [("Algoritmo", "Random Forest"), ("Arboles", string(nt)), ("Plataforma", "Julia puro")]
-        return _ml_html_report("Random Forest", metrics, importances, cm, cls, params)
+        return _ml_html_visor("Random Forest", metrics, importances, cm, cls, params)
     end
     return String["TipoOutput no valido"]
 end
@@ -338,7 +347,7 @@ function ArbolDecision(SetDatosX, SetDatosY, max_depth=5, TipoOutput=1)
         cm, cls = _ml_confusion(y, pred)
         metrics = [("Accuracy", round(acc, digits=4)), ("N", n), ("Profundidad", Int(max_depth))]
         params = [("Algoritmo", "Arbol de Decision"), ("Profundidad", string(Int(max_depth))), ("Plataforma", "Julia puro")]
-        return _ml_html_report("Arbol de Decision", metrics, nothing, cm, cls, params)
+        return _ml_html_visor("Arbol de Decision", metrics, nothing, cm, cls, params)
     end
     return String["TipoOutput no valido"]
 end
@@ -459,7 +468,7 @@ function GradientBoosting(SetDatosX, SetDatosY, n_estimadores=100, TipoOutput=1)
         end
         metrics = [("Metrica", metric_str), ("N", n), ("Variables", p), ("Estimadores", ne)]
         params = [("Algoritmo", "Gradient Boosting"), ("Estimadores", string(ne)), ("LR", "0.1"), ("Plataforma", "Julia puro")]
-        return _ml_html_report("Gradient Boosting", metrics, importances_named, cm_data, cls_data, params)
+        return _ml_html_visor("Gradient Boosting", metrics, importances_named, cm_data, cls_data, params)
     end
     return String["TipoOutput no valido"]
 end
@@ -547,7 +556,7 @@ function RedNeuronal(SetDatosX, SetDatosY, n_ocultas=50, TipoOutput=1)
         cm, cls = _ml_confusion(y_raw, pred)
         metrics = [("Accuracy", round(acc, digits=4)), ("N", n), ("Variables", p), ("Neuronas", nh)]
         params = [("Algoritmo", "Red Neuronal (MLP)"), ("Neuronas", string(nh)), ("Epochs", "500"), ("Plataforma", "Julia puro")]
-        return _ml_html_report("Red Neuronal", metrics, nothing, cm, cls, params)
+        return _ml_html_visor("Red Neuronal", metrics, nothing, cm, cls, params)
     end
     return String["TipoOutput no valido"]
 end

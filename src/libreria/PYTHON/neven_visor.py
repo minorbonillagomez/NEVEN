@@ -154,3 +154,63 @@ def neven_visor(grafico, nombre, titulo=None, huella=None, celda=None):
         raise OSError("no se pudo escribir %s: %s" % (ruta, exc))
     _nv_limpiar(d, _nv_os.path.basename(ruta))
     return texto
+
+
+def _nv_meta_color(tipo, indice=None):
+    d = {"color": tipo}
+    if indice is not None:
+        d["index"] = int(indice)
+    return {"neven": d}
+
+
+def _nv_biplot(coord, cargas, var_pct, nombres, titulo="Biplot ACP"):
+    """Mismo biplot que .neven_visor_biplot de R. `cargas` ya viene escalada al rango de `coord`."""
+    if len(coord[0]) < 2 or len(cargas[0]) < 2:
+        raise ValueError("el biplot necesita al menos 2 componentes")
+    n = len(coord)
+    grande = n > 2000
+    pts = {"type": "scattergl" if grande else "scatter",
+           "mode": "markers" if grande else "markers+text",
+           "x": [round(float(r[0]), 4) for r in coord], "y": [round(float(r[1]), 4) for r in coord],
+           "name": "Individuos", "marker": {"color": "#3498db", "size": 7, "opacity": 0.7},
+           "meta": _nv_meta_color("categorical", 0)}
+    if not grande:
+        pts["text"] = [str(i + 1) for i in range(n)]
+        pts["textposition"] = "top center"
+        pts["textfont"] = {"size": 9, "color": "#7f8c8d"}
+    flechas = [{"x": round(float(c[0]), 4), "y": round(float(c[1]), 4), "ax": 0, "ay": 0,
+                "xref": "x", "yref": "y", "axref": "x", "ayref": "y",
+                "showarrow": True, "arrowhead": 2, "arrowsize": 1, "arrowwidth": 1.6,
+                "arrowcolor": "#e74c3c", "text": "<b>" + str(nombres[i]) + "</b>",
+                "font": {"color": "#e74c3c", "size": 12}, "yshift": 6} for i, c in enumerate(cargas)]
+    linea = {"dash": "dash", "color": "#95a5a6", "width": 1}
+    layout = {"title": {"text": titulo}, "showlegend": False,
+              "meta": {"neven": {"annotations": {"color": "categorical", "index": 1}}},
+              "xaxis": {"title": {"text": "PC1 (%s%%)" % _nv_num(var_pct[0])}, "zeroline": False},
+              "yaxis": {"title": {"text": "PC2 (%s%%)" % _nv_num(var_pct[1])}, "zeroline": False},
+              "annotations": flechas,
+              "shapes": [{"type": "line", "xref": "paper", "yref": "y", "x0": 0, "x1": 1, "y0": 0, "y1": 0, "line": linea},
+                         {"type": "line", "xref": "x", "yref": "paper", "x0": 0, "x1": 0, "y0": 0, "y1": 1, "line": linea}]}
+    return {"data": [pts], "layout": layout}
+
+
+def _nv_num(v):
+    """Numero como texto sin el '.0' sobrante (73.0 -> 73), igual que R y Julia."""
+    v = float(v)
+    return str(int(v)) if v == int(v) else repr(v)
+
+
+def _nv_heatmap(z, x, y, titulo="", zmin=None, zmax=None, colorscale="RdBu"):
+    """Mismo mapa de calor que .neven_visor_heatmap de R."""
+    zz = [[round(float(v), 4) for v in fila] for fila in z]
+    tr = {"type": "heatmap", "z": zz, "x": [str(v) for v in x], "y": [str(v) for v in y],
+          "colorscale": colorscale, "hoverongaps": False, "meta": _nv_meta_color("sequential")}
+    if zmin is not None:
+        tr["zmin"] = zmin
+    if zmax is not None:
+        tr["zmax"] = zmax
+    if len(zz) * len(zz[0]) <= 400:
+        tr["texttemplate"] = "%{z:.2f}"
+    return {"data": [tr],
+            "layout": {"title": {"text": titulo}, "xaxis": {"type": "category"},
+                       "yaxis": {"type": "category", "autorange": "reversed"}}}

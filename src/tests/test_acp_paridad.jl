@@ -7,6 +7,7 @@ const _DAT = joinpath(@__DIR__, "data", "acp")
 const _INFORME = Ref{Any}(nothing)
 _ml_html_report(args...) = (_INFORME[] = args; "ruta-informe")
 include(joinpath(_LIB, "J4XCL-0-Contrato.jl"))
+include(joinpath(_LIB, "J4XCL-Visor.jl"))
 include(joinpath(_LIB, "J4XCL-AD-ACP.jl"))
 const TOL = 1e-8
 function leer_csv(f)
@@ -117,9 +118,6 @@ end
     @test startswith(e(X, nothing, 0.0, 0.0, Fall, 1.0), "#NEVEN! J.ACP: quedan 0 filas y 4 variables")
     Xp = X[1:4, :]
     @test startswith(e(Xp, nothing, 0.0, 0.0, nothing, 1.0), "#NEVEN! J.ACP: quedan 3 filas y 4 variables")
-    for t in (3.0, 12.0)
-        @test occursin("requiere el visor de NEVEN, aun no disponible", e(X, nothing, 0.0, 0.0, nothing, t))
-    end
     @test length(e(X, nothing, 0.0, 0.0, nothing, 17.0)) <= 300
 end
 @testset "Filtro: celdas vacias, texto y numeros como texto" begin
@@ -140,6 +138,14 @@ end
     @test size(b.coordenadas) == (150, 2) && size(b.cargas) == (4, 2)
     @test b.varianza_pct == [73.0, 22.9]
     @test maximum(abs.(b.cargas)) ≈ maximum(abs.(b.coordenadas)) * 0.8
+end
+@testset "salidas 3 y 12 publican en el visor" begin
+    withenv("NEVEN_HOME" => mktempdir()) do
+        X = XS["iris"]
+        @test ACP(X, nothing, 0.0, 0.0, nothing, 3.0) == "Grafico en el visor: Grafico de correlaciones"
+        @test ACP(X, nothing, 0.0, 0.0, nothing, 12.0) == "Grafico en el visor: Biplot ACP"
+        @test length(filter(n -> startswith(n, "J.ACP."), readdir(_neven_visor_dir()))) == 2
+    end
 end
 @testset "salida 14: informe con los mismos datos que R" begin
     r = ACP(XS["iris"], nothing, 0.0, 0.0, nothing, 14.0)

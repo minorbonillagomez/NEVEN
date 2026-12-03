@@ -88,7 +88,7 @@ function _acp_tabla_completa(a)
     end
     return permutedims(reduce(hcat, filas))
 end
-# Datos de los graficos 3 y 12 (el cableado al visor queda pendiente)
+# Datos de los graficos 3 y 12 (se publican en el visor, mismo grafico que R.ACP)
 _acp_datos_correlaciones(a) = a.R
 function _acp_datos_biplot(a)
     k = min(2, a.p)
@@ -119,10 +119,6 @@ function _acp_principal(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOu
     end
     esc = _entero(Escala, 0, "Escala"; minimo=0, maximo=1)
     _entero(Categorica, 0, "Categorica"; minimo=0, maximo=2)
-    if to == 3 || to == 12
-        throw(_NevenError(string("la salida ", to, to == 3 ? " (grafico de correlaciones)" : " (biplot)",
-                                 " requiere el visor de NEVEN, aun no disponible")))
-    end
     nombres, X0 = _matriz_con_encabezado(SetDatosX, "SetDatosX";
         msg_texto="Categorica aun no esta disponible en J.ACP; use solo columnas numericas")
     keep = _mascara_filtro(Filtro, size(X0, 1))
@@ -145,6 +141,10 @@ function _acp_principal(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOu
         return _acp_tabla(a.R, nombres; filas=nombres)
     elseif to == 2
         return _acp_tabla(cov(X), nombres; filas=nombres)
+    elseif to == 3
+        return _neven_visor(_nv_heatmap(_acp_datos_correlaciones(a), nombres, nombres;
+                                        titulo="Grafico de correlaciones", zmin=-1, zmax=1);
+                            nombre="ACP.3", titulo="Grafico de correlaciones", huella=nombres)
     elseif to == 4
         return _acp_tabla(vcat(a.V, a.lambda'), a.comps; filas=vcat(nombres, "SIGMA_2"))
     elseif to == 5
@@ -176,6 +176,11 @@ function _acp_principal(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOu
         a0 = esc == 1 ? _acp_ajustar(X0, nombres) : a
         P = ((N .- a0.m') ./ a0.sn') * a0.V
         return _acp_tabla(P, ["R4XCL_PrediccionFueraDeMuestra." * c for c in a0.comps])
+    elseif to == 12
+        p < 2 && throw(_NevenError("el biplot necesita al menos 2 variables"))
+        b = _acp_datos_biplot(a)
+        return _neven_visor(_nv_biplot(b.coordenadas, b.cargas, b.varianza_pct, nombres, "Biplot ACP");
+                            nombre="ACP.12", titulo="Biplot ACP", huella=nombres)
     elseif to == 13
         return _acp_tabla_completa(a)
     else

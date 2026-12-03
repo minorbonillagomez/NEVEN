@@ -5,7 +5,7 @@
   Filter(function(d) dir.exists(file.path(d, "libreria/R")), cand)[1]
 }
 .acp_cargar <- function(root = .acp_src_root(), con_ml = FALSE) {
-  fs <- c("R4XCL-0-Interno-1.R", "R4XCL-0-Interno-2.R", "R4XCL-0-Interno-3.R", "R4XCL-AD-ACP.R")
+  fs <- c("R4XCL-0-Interno-1.R", "R4XCL-0-Interno-2.R", "R4XCL-0-Interno-3.R", "R4XCL-0-Visor.R", "R4XCL-AD-ACP.R")
   if (con_ml) fs <- c(fs, "R4XCL-RG-ML-Avanzado.R")
   for (f in fs) suppressWarnings(source(file.path(root, "libreria/R", f), encoding = "UTF-8", local = FALSE))
 }

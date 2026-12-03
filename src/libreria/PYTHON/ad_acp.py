@@ -8,8 +8,9 @@ import numpy as np
 try:
     from neven_contrato import (NevenError, _def, _ejecutar, _entero, _err,
                                 _es_numero, _mascara_filtro, _matriz_con_encabezado)
+    from neven_visor import _nv_biplot, _nv_heatmap, neven_visor
 except ImportError:
-    pass  # ControlPython carga neven_contrato.py en el mismo espacio de nombres
+    pass  # ControlPython carga neven_contrato.py y neven_visor.py en el mismo espacio de nombres
 _ACP_AYUDA = [
     "[01] Matriz de Correlaciones",
     "[02] Matriz de Covarianza",
@@ -82,10 +83,10 @@ def _acp_tabla_completa(a):
         t.append(["Escala", a.nombres[j], "DesvEstandar_n", float(a.sn[j])])
     return t
 def _acp_datos_correlaciones(a):
-    """Datos del grafico 3 (el cableado al visor queda pendiente)."""
+    """Datos del grafico 3 (se publican en el visor, mismo grafico que R.ACP)."""
     return a.R
 def _acp_datos_biplot(a):
-    """Datos del grafico 12 (el cableado al visor queda pendiente)."""
+    """Datos del grafico 12 (se publican en el visor, mismo grafico que R.ACP)."""
     k = min(2, a.p)
     coord = a.S[:, :k]
     cargas = a.V[:, :k]
@@ -155,9 +156,6 @@ def _acp_principal(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput,
         raise NevenError("TipoOutput {} no existe; use 0 para ver las salidas".format(to))
     esc = _entero(Escala, 0, "Escala", minimo=0, maximo=1)
     _entero(Categorica, 0, "Categorica", minimo=0, maximo=2)
-    if to in (3, 12):
-        raise NevenError("la salida {} {} requiere el visor de NEVEN, aun no disponible".format(
-            to, "(grafico de correlaciones)" if to == 3 else "(biplot)"))
     nombres, X0 = _matriz_con_encabezado(
         SetDatosX, "SetDatosX",
         msg_texto="Categorica aun no esta disponible en P.ACP; use solo columnas numericas")
@@ -176,6 +174,10 @@ def _acp_principal(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput,
         return _acp_tabla(a.R, nombres, filas=nombres)
     if to == 2:
         return _acp_tabla(np.atleast_2d(np.cov(X, rowvar=False)), nombres, filas=nombres)
+    if to == 3:
+        return neven_visor(_nv_heatmap(_acp_datos_correlaciones(a), nombres, nombres,
+                                       titulo="Grafico de correlaciones", zmin=-1, zmax=1),
+                           nombre="ACP.3", titulo="Grafico de correlaciones", huella=nombres)
     if to == 4:
         return _acp_tabla(np.vstack([a.V, a.lam]), a.comps, filas=nombres + ["SIGMA_2"])
     if to == 5:
@@ -204,6 +206,12 @@ def _acp_principal(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput,
         a0 = _acp_ajustar(X0, nombres) if esc == 1 else a
         P = ((N - a0.m) / a0.sn) @ a0.V
         return _acp_tabla(P, ["R4XCL_PrediccionFueraDeMuestra." + c for c in a0.comps])
+    if to == 12:
+        if p < 2:
+            raise NevenError("el biplot necesita al menos 2 variables")
+        b = _acp_datos_biplot(a)
+        return neven_visor(_nv_biplot(b["coordenadas"], b["cargas"], b["varianza_pct"], nombres, "Biplot ACP"),
+                           nombre="ACP.12", titulo="Biplot ACP", huella=nombres)
     if to == 13:
         return _acp_tabla_completa(a)
     return _acp_informe(a)

@@ -95,3 +95,32 @@ end
     cod = "import json,sys; d=json.load(open(sys.argv[1], encoding='utf-8')); print(len(d['data'][0]['x']), d['data'][0]['text'])"
     @test strip(read(`$PY -c $cod $ruta`, String)) == "3 ['a', 'b', 'c']"
 end
+@testset "constructores del biplot y del mapa de calor" begin
+    coord = [1.0 2.0; -1.0 0.5; 0.25 -1.5]
+    cargas = [0.8 0.1; -0.2 0.9]
+    bp = _nv_biplot(coord, cargas, [73.0, 22.9], ["a", "b"], "Biplot ACP")
+    @test bp["data"][1]["type"] == "scatter" && bp["data"][1]["text"] == ["1", "2", "3"]
+    @test bp["data"][1]["meta"]["neven"] == Dict("color" => "categorical", "index" => 0)
+    @test bp["layout"]["meta"]["neven"]["annotations"]["index"] == 1
+    @test bp["layout"]["xaxis"]["title"]["text"] == "PC1 (73%)" && bp["layout"]["yaxis"]["title"]["text"] == "PC2 (22.9%)"
+    @test length(bp["layout"]["annotations"]) == 2 && bp["layout"]["annotations"][1]["text"] == "<b>a</b>"
+    @test _neven_visor(bp; nombre = "Bp", titulo = "Biplot ACP") == "Grafico en el visor: Biplot ACP"
+    hm = _nv_heatmap([1.0 0.5; 0.5 1.0], ["a", "b"], ["a", "b"]; titulo = "Grafico de correlaciones", zmin = -1, zmax = 1)
+    t = hm["data"][1]
+    @test t["type"] == "heatmap" && t["zmin"] == -1 && t["zmax"] == 1 && t["texttemplate"] == "%{z:.2f}"
+    @test t["meta"]["neven"] == Dict("color" => "sequential") && hm["layout"]["yaxis"]["autorange"] == "reversed"
+    @test_throws ErrorException _nv_biplot(coord[:, 1:1], cargas[:, 1:1], [1.0, 2.0], ["a", "b"])
+    _neven_visor(hm; nombre = "Hm", titulo = "Grafico de correlaciones")
+    @test occursin("\"tipo\": \"plotly\"", leer("J.Hm"))
+end
+@testset "informes de ML al visor" begin
+    @test NEVEN.ReadScriptFile(joinpath(lib, "J4XCL-ML-Avanzado.jl")) == true
+    X = Float64[1 2; 1 3; 2 2; 8 9; 9 8; 9 9]
+    y = ["a", "a", "a", "b", "b", "b"]
+    @test KNN(X, y, 3, 5) == "Grafico en el visor: Informe KNN"
+    @test campo("J.ML.KNN", "tipo") == "html" && campo("J.ML.KNN", "proc") == "ML"
+    @test startswith(campo("J.ML.KNN", "valor"), "<!DOCTYPE html>")
+    @test RandomForest(X, y, 5, 5) == "Grafico en el visor: Informe Random Forest"
+    @test isfile(joinpath(vdir, "J.ML.Random_Forest.json"))
+end
+

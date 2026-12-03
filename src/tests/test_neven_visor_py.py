@@ -161,3 +161,54 @@ def test_meta_de_paleta_viaja_intacta_en_el_json(nv):
     assert out["data"][0]["meta"]["neven"] == {"color": "categorical", "index": 0}
     assert out["layout"]["meta"]["neven"]["annotations"]["index"] == 1
 
+
+def test_constructores_del_biplot_y_del_mapa_de_calor(nv):
+    coord = [[1.0, 2.0], [-1.0, 0.5], [0.25, -1.5]]
+    cargas = [[0.8, 0.1], [-0.2, 0.9]]
+    bp = nv._nv_biplot(coord, cargas, [73.0, 22.9], ["a", "b"], "Biplot ACP")
+    assert bp["data"][0]["type"] == "scatter" and bp["data"][0]["text"] == ["1", "2", "3"]
+    assert bp["data"][0]["meta"]["neven"] == {"color": "categorical", "index": 0}
+    assert bp["layout"]["meta"]["neven"]["annotations"]["index"] == 1
+    assert bp["layout"]["xaxis"]["title"]["text"] == "PC1 (73%)" and bp["layout"]["yaxis"]["title"]["text"] == "PC2 (22.9%)"
+    assert [a["text"] for a in bp["layout"]["annotations"]] == ["<b>a</b>", "<b>b</b>"]
+    assert nv.neven_visor(bp, nombre="Bp", titulo="Biplot ACP") == "Grafico en el visor: Biplot ACP"
+    hm = nv._nv_heatmap([[1.0, 0.5], [0.5, 1.0]], ["a", "b"], ["a", "b"], titulo="Grafico de correlaciones", zmin=-1, zmax=1)
+    t = hm["data"][0]
+    assert t["type"] == "heatmap" and t["zmin"] == -1 and t["zmax"] == 1 and t["texttemplate"] == "%{z:.2f}"
+    assert t["meta"]["neven"] == {"color": "sequential"} and hm["layout"]["yaxis"]["autorange"] == "reversed"
+    with pytest.raises(ValueError):
+        nv._nv_biplot([[1.0], [2.0]], [[1.0]], [1, 2], ["a"])
+    nv.neven_visor(hm, nombre="Hm", titulo="Grafico de correlaciones")
+    assert _leer(nv, "P.Hm")["tipo"] == "plotly"
+
+
+def _cargar_libreria(nombre, monkeypatch):
+    import builtins
+    monkeypatch.setattr(builtins, "register_function", lambda *a, **k: None, raising=False)
+    monkeypatch.syspath_prepend(str(_SRC / "libreria" / "PYTHON"))
+    return importlib.import_module(nombre)
+
+
+def test_informes_de_ml_van_al_visor(nv, monkeypatch):
+    pytest.importorskip("sklearn")
+    ml = _cargar_libreria("ml_classification", monkeypatch)
+    X = [[1, 2], [1, 3], [2, 2], [8, 9], [9, 8], [9, 9]] * 2
+    y = ["a", "a", "a", "b", "b", "b"] * 2
+    assert ml.KNN(X, y, 3, 5) == "Grafico en el visor: Informe KNN"
+    env = _leer(nv, "P.ML.KNN")
+    assert env["tipo"] == "html" and env["proc"] == "ML" and env["valor"].startswith("<!DOCTYPE html>")
+    assert ml.RandomForest(X, y, 5, 5) == "Grafico en el visor: Informe Random Forest"
+    assert (nv.vdir / "P.ML.Random_Forest.json").exists()
+    assert ml._nombre_visor("\u00c1rbol de Decisi\u00f3n (depth=5)") == "ML.Arbol de Decision"
+
+
+def test_analizar_texto_publica_el_informe_y_sigue_devolviendo_las_estadisticas(nv, monkeypatch):
+    ta = _cargar_libreria("text_analysis", monkeypatch)
+    texto = ("El analisis de datos es fundamental en la toma de decisiones. " * 6 +
+             "Los datos permiten mejorar los resultados del negocio cada mes. " * 6)
+    r = ta.AnalizarTexto(texto, 1)
+    assert isinstance(r, list) and len(r) > 5
+    env = _leer(nv, "P.AnalisisTexto")
+    assert env["tipo"] == "html" and "Plotly.newPlot" in env["valor"]
+    assert not (nv.vdir.parent.parent / "workspace" / "text-report.html").exists()
+

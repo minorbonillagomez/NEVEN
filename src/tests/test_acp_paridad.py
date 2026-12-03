@@ -93,8 +93,6 @@ def test_errores_de_entrada():
     assert _e(Xc, None, 0.0, 0.0, None, 1.0) == P + "la variable 'Sepal.Width' es constante"
     assert _e(X, None, 0.0, 0.0, [["Filtro"]] + [[1.0]] * 150, 1.0).startswith(P + "quedan 0 filas y 4 variables")
     assert _e(X[:4], None, 0.0, 0.0, None, 1.0).startswith(P + "quedan 3 filas y 4 variables")
-    for t in (3.0, 12.0):
-        assert "requiere el visor de NEVEN, aun no disponible" in _e(X, None, 0.0, 0.0, None, t)
     assert len(_e(X, None, 0.0, 0.0, None, 17.0)) <= 300
 def test_filtro_celdas_vacias_texto_y_numeros_como_texto():
     X = XS["iris"]
@@ -117,6 +115,13 @@ def test_datos_de_los_graficos_3_y_12():
     assert b["coordenadas"].shape == (150, 2) and b["cargas"].shape == (4, 2)
     assert list(b["varianza_pct"]) == [73.0, 22.9]
     assert abs(np.abs(b["cargas"]).max() - np.abs(b["coordenadas"]).max() * 0.8) < 1e-12
+def test_salidas_3_y_12_publican_en_el_visor(tmp_path, monkeypatch):
+    monkeypatch.setenv("NEVEN_HOME", str(tmp_path))
+    X = XS["iris"]
+    assert ACP(X, None, 0.0, 0.0, None, 3.0) == "Grafico en el visor: Grafico de correlaciones"
+    assert ACP(X, None, 0.0, 0.0, None, 12.0) == "Grafico en el visor: Biplot ACP"
+    assert len(list((tmp_path / "bridge" / "visor").glob("P.ACP.*.json"))) == 2
+    assert _e(X, None, 0.0, 0.0, None, 17.0).startswith("#NEVEN! P.ACP: TipoOutput 17 no existe")
 def test_salida_14_informe_con_los_mismos_datos_que_r(tmp_path, monkeypatch):
     ruta = str(tmp_path / "ml-report.html")
     monkeypatch.setattr(ad_acp, "_ACP_RUTA_INFORME", ruta)

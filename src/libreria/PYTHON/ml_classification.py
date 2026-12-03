@@ -14,6 +14,10 @@
 import numpy as np
 import os
 import json
+try:
+    from neven_visor import neven_visor
+except ImportError:
+    pass  # ControlPython carga neven_visor.py en el mismo espacio de nombres
 
 
 def _to_array(data):
@@ -33,7 +37,7 @@ def _to_labels(data):
 
 
 def _generate_viewer(model_name, metrics, importances, confusion, classes, y_pred, params):
-    """Genera HTML de reporte ML y lo guarda."""
+    """Genera el HTML del reporte ML y lo devuelve (TipoOutput 5 lo publica en el visor)."""
     metrics_json = json.dumps(metrics)
     imp_json = json.dumps(importances) if importances else "[]"
     conf_json = json.dumps(confusion) if confusion else "[]"
@@ -78,10 +82,14 @@ else{{document.getElementById('ch2').innerHTML='<p style="color:#555;padding:20p
 var p='<b>Modelo:</b> {model_name}<br>';for(var k in params)p+='<b>'+k+':</b> '+params[k]+'<br>';
 document.getElementById('info').innerHTML=p;
 </script></body></html>'''
-    path = "C:/NEVEN/workspace/ml-report.html"
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(html)
-    return path
+    return html
+
+
+def _nombre_visor(model_name):
+    """Nombre estable del informe en el visor: el modelo sin sus parametros (KNN (K=5) -> ML.KNN)."""
+    import unicodedata
+    base = unicodedata.normalize('NFKD', model_name.split(' (')[0]).encode('ascii', 'ignore').decode('ascii')
+    return 'ML.' + base.strip()
 
 
 def _train_and_report(modelo, X, y, model_name, params_dict, TipoOutput):
@@ -170,8 +178,8 @@ def _train_and_report(modelo, X, y, model_name, params_dict, TipoOutput):
             "N": len(y)
         }
         params_dict["Plataforma"] = "Python / scikit-learn"
-        _generate_viewer(model_name, metrics, importances, cm, classes, y_pred, params_dict)
-        return "C:/NEVEN/workspace/ml-report.html"
+        html = _generate_viewer(model_name, metrics, importances, cm, classes, y_pred, params_dict)
+        return neven_visor(html, nombre=_nombre_visor(model_name), titulo="Informe " + _nombre_visor(model_name)[3:])
 
     return [f"TipoOutput {TipoOutput} no válido. Use 0-5."]
 

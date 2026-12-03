@@ -15,6 +15,10 @@ import re
 import json
 import subprocess
 from collections import Counter
+try:
+    from neven_visor import neven_visor
+except ImportError:
+    pass  # ControlPython carga neven_visor.py en el mismo espacio de nombres
 
 
 # â”€â”€â”€ Stopwords espaÃ±ol + inglÃ©s (embebidos, sin NLTK) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -312,7 +316,7 @@ def BuscarEnTexto(input_data, patron):
 # â”€â”€â”€ GeneraciÃ³n de HTML con WordCloud â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def _generate_wordcloud_html(top_words, text, total_words, unique_words, n_sentences, sents):
-    """Genera HTML con analisis completo + resumen IA (si disponible) y abre en Viewer."""
+    """Genera HTML con analisis completo + resumen IA (si disponible) y lo publica en el visor."""
     
     # Preparar datos
     word_data = json.dumps([[w, c] for w, c in top_words[:30]])
@@ -367,8 +371,6 @@ def _generate_wordcloud_html(top_words, text, total_words, unique_words, n_sente
 
     resumen_list = "".join([f'<li style="margin:6px 0;padding:8px;border-left:3px solid #8bc34a;background:#4a4a4a;border-radius:0 6px 6px 0;font-size:12px;line-height:1.5;color:#b0b0b0">{s}</li>' for s in resumen_extractivo])
 
-    html_path = "C:/NEVEN/workspace/text-report.html"
-    
     html = f'''<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>NEVEN - Analisis de Texto</title>
 <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
@@ -433,6 +435,5 @@ Plotly.newPlot('bar',[{{y:bw.reverse(),x:bc.reverse(),type:'bar',orientation:'h'
 document.getElementById('bigrams').innerHTML=bg.map(function(b){{return '<span style="background:#4a4a4a;padding:2px 8px;border-radius:3px;margin:2px;display:inline-block">'+b[0]+' <b style="color:#a8e600">('+b[1]+')</b></span>'}}).join('');
 </script></body></html>'''
 
-    os.makedirs(os.path.dirname(html_path), exist_ok=True)
-    with open(html_path, 'w', encoding='utf-8') as f:
-        f.write(html)
+    # El informe sale por el visor; AnalizarTexto sigue devolviendo las estadisticas a la celda
+    neven_visor(html, nombre="AnalisisTexto", titulo="Analisis de texto")
