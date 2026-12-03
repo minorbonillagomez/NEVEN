@@ -1,0 +1,22 @@
+[NEVEN Launcher] INFO: Julia home: C:\Users\MINORB~1\JULIA~1\juliaup\JULIA-~2.MIN
+[NEVEN Launcher] INFO: Launching: C:\NEVEN\ControlJulia.exe -p neven_julia
+[NEVEN Launcher] INFO: Launched ControlJulia.exe (PID 1012120)
+[NEVEN Launcher] INFO: Launching: C:\NEVEN\ControlPython.exe -p neven_python
+[NEVEN Launcher] INFO: Launched ControlPython.exe (PID 1022744)
+[NEVEN Launcher] INFO: R home: C:\PROGRA~1\R\R-46~1.1
+[NEVEN Launcher] INFO: R PATH prepend: C:\PROGRA~1\R\R-46~1.1\bin\x64
+[NEVEN Launcher] INFO: Launching: C:\NEVEN\ControlR.exe -p neven_r -r C:\PROGRA~1\R\R-46~1.1
+[NEVEN Launcher] INFO: Launched ControlR.exe (PID 1038964)
+[NEVEN Launcher] INFO: PID file written: C:\NEVEN\studio.pid
+[NEVEN.HTTP] INFO: Bound to localhost:5555
+[NEVEN.HTTP] INFO: HTTPS enabled (cert: C:\NEVEN\certs\localhost.crt)
+[NEVEN.HTTP] INFO: Package Manager Service iniciado
+[NEVEN.HTTP] INFO: Server running on thread (port 5555)
+[NEVEN Launcher] INFO: Waiting for julia pipe: \\.\pipe\neven_julia
+[NEVEN Launcher] INFO: Engine ready: julia — /api/julia now active
+[NEVEN Launcher] INFO: Waiting for python pipe: \\.\pipe\neven_python
+[NEVEN Launcher] INFO: Engine ready: python — /api/python now active
+[NEVEN Launcher] INFO: Waiting for r pipe: \\.\pipe\neven_r
+[NEVEN Launcher] INFO: Studio is running. Press Ctrl+C to stop.
+[NEVEN Launcher] INFO: Engine ready: r — /api/r now active
+[NEVEN.HTTP] WARNING: Rejected POST without a valid session token

@@ -1,0 +1,77 @@
+﻿{
+    "files":  [
+                  {
+                      "file":  "plotly-palette.js",
+                      "source_repo":  "src/TaskPane/plotly-palette.js",
+                      "dest":  "C:\\NEVEN\\taskpane\\plotly-palette.js",
+                      "mode":  "js",
+                      "sha256_source":  "ddd8e5ce94c598b98bfd4b5afcab90ac2746cf1da12ea322a4e6e1c43bdd5ef5",
+                      "sha256_dest_actual":  null,
+                      "bom":  false,
+                      "nonascii_bytes":  0
+                  },
+                  {
+                      "file":  "datalab.js",
+                      "source_repo":  "src/TaskPane/datalab.js",
+                      "dest":  "C:\\NEVEN\\taskpane\\datalab.js",
+                      "mode":  "js",
+                      "sha256_source":  "28bb14b52274c107d36cbd25a4d0e411915ef2ae8137e5d1f315ad54dcd33424",
+                      "sha256_dest_actual":  "8c2ed285955c7ed7b344f55c0ff448ec6f7dd45db68d501a6475c87804caacab",
+                      "bom":  false,
+                      "nonascii_bytes":  2761
+                  },
+                  {
+                      "file":  "visor.js",
+                      "source_repo":  "src/TaskPane/visor.js",
+                      "dest":  "C:\\NEVEN\\taskpane\\visor.js",
+                      "mode":  "js",
+                      "sha256_source":  "23862467dcade3ff89d7605e430d7c8ea203a27eea5c9eee281a8560c02565d2",
+                      "sha256_dest_actual":  "6836c11bddc7ee0752ebfe48a9ccbac88905c2a05c9c6145e6706baf518e46af",
+                      "bom":  false,
+                      "nonascii_bytes":  0
+                  },
+                  {
+                      "file":  "taskpane.html",
+                      "source_repo":  "src/TaskPane/taskpane.html",
+                      "dest":  "C:\\NEVEN\\taskpane\\taskpane.html",
+                      "mode":  "js",
+                      "sha256_source":  "e020e68d110300d6dd3e3c86fcc9edb063eb9007bbcb77ccb2b507c27d897bee",
+                      "sha256_dest_actual":  "f43a6dd2e92872b48573a27c364364a4fcecfe54f5525eed74fc823805105a35",
+                      "bom":  false,
+                      "nonascii_bytes":  11579
+                  },
+                  {
+                      "file":  "R4XCL-0-Visor.R",
+                      "source_repo":  "src/libreria/R/R4XCL-0-Visor.R",
+                      "dest":  "C:\\NEVEN\\functions\\R4XCL-0-Visor.R",
+                      "mode":  "r",
+                      "sha256_source":  "916b47e4866e27b086b1b4a9218220f553f75e6bf89a7ffbecd565675919857a",
+                      "sha256_dest_actual":  "61b5294f27d3d812cc411d353de5120f8867a12a25c776da39552fbc42ee2971",
+                      "bom":  false,
+                      "nonascii_bytes":  0
+                  },
+                  {
+                      "file":  "J4XCL-Visor.jl",
+                      "source_repo":  "src/libreria/JULIA/J4XCL-Visor.jl",
+                      "dest":  "C:\\NEVEN\\functions\\J4XCL-Visor.jl",
+                      "mode":  "copy",
+                      "sha256_source":  "a6fd920f4676a5d21f10cac90761ddd0583003b5abfc102a98a1b2aea253c793",
+                      "sha256_dest_actual":  "1b4e8824fce3c039d23e9be9e7434202c11592b4f2174b9a2cdd5d753d7e30c2",
+                      "bom":  false,
+                      "nonascii_bytes":  0
+                  },
+                  {
+                      "file":  "neven_visor.py",
+                      "source_repo":  "src/libreria/PYTHON/neven_visor.py",
+                      "dest":  "C:\\NEVEN\\functions\\neven_visor.py",
+                      "mode":  "copy",
+                      "sha256_source":  "2e89d75abdd2c1c6a160d7287a2323bc3085e1e63e577840d785629210dee3ec",
+                      "sha256_dest_actual":  "e44b5aca3fc9ebf8e6faca4fe6e50d4928a28fb3be5438d558e2e8c1fa0eaa3d",
+                      "bom":  false,
+                      "nonascii_bytes":  0
+                  }
+              ],
+    "generated":  "2026-12-02T20:19:14",
+    "commit":  "265cb64a36adbbdca4a1bbd637a4e6a318a26ac6",
+    "base":  "3dba1ea"
+}

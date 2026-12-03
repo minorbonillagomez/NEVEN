@@ -1,0 +1,88 @@
+﻿{
+    "files":  [
+                  {
+                      "file":  "plotly-palette.js",
+                      "source_repo":  "src/TaskPane/plotly-palette.js",
+                      "dest":  "C:\\NEVEN\\taskpane\\plotly-palette.js",
+                      "mode":  "copy",
+                      "sha256_source":  "ddd8e5ce94c598b98bfd4b5afcab90ac2746cf1da12ea322a4e6e1c43bdd5ef5",
+                      "sha256_dest_actual":  null,
+                      "bom":  false,
+                      "nonascii_bytes":  0
+                  },
+                  {
+                      "file":  "datalab.js",
+                      "source_repo":  "src/TaskPane/datalab.js",
+                      "dest":  "C:\\NEVEN\\taskpane\\datalab.js",
+                      "mode":  "copy",
+                      "sha256_source":  "28bb14b52274c107d36cbd25a4d0e411915ef2ae8137e5d1f315ad54dcd33424",
+                      "sha256_dest_actual":  "8c2ed285955c7ed7b344f55c0ff448ec6f7dd45db68d501a6475c87804caacab",
+                      "bom":  false,
+                      "nonascii_bytes":  2761
+                  },
+                  {
+                      "file":  "visor.js",
+                      "source_repo":  "src/TaskPane/visor.js",
+                      "dest":  "C:\\NEVEN\\taskpane\\visor.js",
+                      "mode":  "copy",
+                      "sha256_source":  "9d477f2d629c665fa9ae62448c34e64c84aa19972cab32f0f76baeb24abfe7b5",
+                      "sha256_dest_actual":  "6836c11bddc7ee0752ebfe48a9ccbac88905c2a05c9c6145e6706baf518e46af",
+                      "bom":  false,
+                      "nonascii_bytes":  0
+                  },
+                  {
+                      "file":  "taskpane.html",
+                      "source_repo":  "src/TaskPane/taskpane.html",
+                      "dest":  "C:\\NEVEN\\taskpane\\taskpane.html",
+                      "mode":  "copy",
+                      "sha256_source":  "bcdd9a5a152b989a4c2acf3dfbded13a8bc575fd42c2e5c4ba29fa600113c6f6",
+                      "sha256_dest_actual":  "f43a6dd2e92872b48573a27c364364a4fcecfe54f5525eed74fc823805105a35",
+                      "bom":  false,
+                      "nonascii_bytes":  11579
+                  },
+                  {
+                      "file":  "R4XCL-0-Visor.R",
+                      "source_repo":  "src/libreria/R/R4XCL-0-Visor.R",
+                      "dest":  "C:\\NEVEN\\functions\\R4XCL-0-Visor.R",
+                      "mode":  "r",
+                      "sha256_source":  "916b47e4866e27b086b1b4a9218220f553f75e6bf89a7ffbecd565675919857a",
+                      "sha256_dest_actual":  "61b5294f27d3d812cc411d353de5120f8867a12a25c776da39552fbc42ee2971",
+                      "bom":  false,
+                      "nonascii_bytes":  0
+                  },
+                  {
+                      "file":  "J4XCL-Visor.jl",
+                      "source_repo":  "src/libreria/JULIA/J4XCL-Visor.jl",
+                      "dest":  "C:\\NEVEN\\functions\\J4XCL-Visor.jl",
+                      "mode":  "copy",
+                      "sha256_source":  "a6fd920f4676a5d21f10cac90761ddd0583003b5abfc102a98a1b2aea253c793",
+                      "sha256_dest_actual":  "1b4e8824fce3c039d23e9be9e7434202c11592b4f2174b9a2cdd5d753d7e30c2",
+                      "bom":  false,
+                      "nonascii_bytes":  0
+                  },
+                  {
+                      "file":  "neven_visor.py",
+                      "source_repo":  "src/libreria/PYTHON/neven_visor.py",
+                      "dest":  "C:\\NEVEN\\functions\\neven_visor.py",
+                      "mode":  "copy",
+                      "sha256_source":  "2e89d75abdd2c1c6a160d7287a2323bc3085e1e63e577840d785629210dee3ec",
+                      "sha256_dest_actual":  "e44b5aca3fc9ebf8e6faca4fe6e50d4928a28fb3be5438d558e2e8c1fa0eaa3d",
+                      "bom":  false,
+                      "nonascii_bytes":  0
+                  },
+                  {
+                      "file":  "neven_http_server.py",
+                      "source_repo":  "src/startup/neven_http_server.py",
+                      "dest":  "C:\\NEVEN\\startup\\neven_http_server.py",
+                      "mode":  "copy",
+                      "sha256_source":  "1ee794632c07bee238f5dc32963594907754fb0d6ac2baa769e5efeb30de2da8",
+                      "sha256_dest_actual":  "f20ddc64fedcc70cce113b059afcfc23cfec94d02c72d3241c59659ef5b017bf",
+                      "bom":  false,
+                      "nonascii_bytes":  13585
+                  }
+              ],
+    "generated":  "2026-12-03T08:55:31",
+    "commit":  "3dfe62f5259f2d0e11644ec5098ec3c9fc8402e2",
+    "branch":  "visor-quitar",
+    "destino_medido":  "C:\\NEVEN (solo lectura)"
+}
