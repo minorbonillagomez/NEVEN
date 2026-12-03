@@ -119,6 +119,7 @@ end
 ```
 
 3. Todo `function Nombre(...)` del archivo cuyo nombre no empieza por `_` se publica como `J.Nombre`. Las funciones auxiliares llevan `_` al inicio.
+3a. El asistente de funciones de Excel toma los nombres de los parámetros de la definición con más argumentos (los de `function Nombre(a, b=1, ...)`, no los de un método más corto que generan los valores por defecto). La descripción es el docstring sin el bloque de código con la firma, en una línea y de 253 caracteres como máximo. Escribir el docstring así: firma en un bloque `julia`, y debajo el texto corto. Julia no tiene todavía ayuda por argumento (el equivalente de `attr(f, "description")` de R): el XLL recibe solo los nombres y rotula cada casilla "Argument". Declararla exige ampliar el formato de `NEVEN.ListFunctions` y `ListScriptFunctions` (`julia_interface.cc`).
 4. Un nombre largo anterior se conserva con una línea de alias: `JML_KNN(a...) = KNN(a...)`.
 5. Tratar `nothing` en cada parámetro opcional (sección 3).
 6. Copiar el archivo a `C:\NEVEN\functions\` y reiniciar Excel.

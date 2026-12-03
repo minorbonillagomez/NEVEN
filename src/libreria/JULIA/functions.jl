@@ -10,21 +10,42 @@ using DelimitedFiles
 using Dates
 using Random
 
+# Descripcion para el asistente de funciones de Excel: sin bloques de codigo (la firma),
+# sin la nota "No documentation found", en una linea y de 253 caracteres como maximo.
+function _neven_doc_limpia(doc::AbstractString)
+    startswith(doc, "No documentation found") && return ""
+    s = replace(String(doc), r"```.*?```"s => " ")
+    s = strip(replace(s, r"\s+" => " "))
+    length(s) > 253 && (s = first(s, 250) * "...")
+    return String(s)
+end
+# Nombres de parametros de la definicion completa: un metodo con argumentos por defecto
+# genera un metodo por cada aridad, y methods(f).ms[1] puede ser el de 0 argumentos.
+function _neven_argnames(m)
+    best = nothing
+    for mm in m
+        if best === nothing || mm.nargs > best.nargs || (mm.nargs == best.nargs && best.isva && !mm.isva)
+            best = mm
+        end
+    end
+    best === nothing && return String[]
+    return String[string(a) for a in Base.method_argnames(best)[2:end]]
+end
 # Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Patch ListFunctions: fix Base.Docs.doc() crash in Julia 1.12 Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 function NEVEN.ListFunctions()
     functions = Any[]
     for name in names(Main)
         if !isdefined(Main, name) continue end
         obj = getfield(Main, name)
-        if obj isa Function && name != :NEVEN && name != :RJ && name != :include && name != :eval
+        if obj isa Function && name != :NEVEN && name != :RJ && name != :include && name != :eval && !startswith(string(name), "_")
             m = methods(obj)
             if length(m) > 0
                 entry = String[]
                 push!(entry, string(name))
-                doc_str = try; strip(string(Base.Docs.doc(obj))); catch; ""; end
+                doc_str = try; _neven_doc_limpia(string(Base.Docs.doc(obj))); catch; ""; end
                 push!(entry, doc_str)
                 push!(entry, "Julia")
-                arg_names = Base.method_argnames(m.ms[1])[2:end]
+                arg_names = _neven_argnames(m)
                 for a in arg_names; push!(entry, string(a)); end
                 push!(functions, entry)
             end

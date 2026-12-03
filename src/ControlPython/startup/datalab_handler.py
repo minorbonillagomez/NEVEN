@@ -48,6 +48,72 @@ def _is_broken_pipe_error(exc: Exception) -> bool:
             or re.search(r"win32 error (?:6|109|232|233)\b", lowered) is not None)
 
 
+def _julia_literal(obj: Any) -> str:
+    """Literal de Julia para un valor de Python (sin JSON3 ni interpolacion de cadenas).
+
+    Las cadenas escapan \\, " y $ (en Julia "$x" interpola) y los caracteres de control.
+    """
+    if obj is None:
+        return "nothing"
+    if isinstance(obj, bool):
+        return "true" if obj else "false"
+    if isinstance(obj, int):
+        return str(obj)
+    if isinstance(obj, float):
+        if obj != obj:
+            return "NaN"
+        if obj in (float("inf"), float("-inf")):
+            return "Inf" if obj > 0 else "-Inf"
+        return repr(obj)
+    if isinstance(obj, dict):
+        pares = ", ".join(f"{_julia_literal(str(k))} => {_julia_literal(v)}" for k, v in obj.items())
+        return f"Dict{{String, Any}}({pares})"
+    if isinstance(obj, (list, tuple)):
+        return "Any[" + ", ".join(_julia_literal(v) for v in obj) + "]"
+    if not isinstance(obj, str):
+        try:
+            from decimal import Decimal
+            if isinstance(obj, Decimal):
+                return repr(float(obj))
+        except Exception:
+            pass
+        obj = str(obj)
+    out = []
+    for ch in obj:
+        if ch == "\\":
+            out.append("\\\\")
+        elif ch == '"':
+            out.append('\\"')
+        elif ch == "$":
+            out.append("\\$")
+        elif ch == "\n":
+            out.append("\\n")
+        elif ch == "\r":
+            out.append("\\r")
+        elif ch == "\t":
+            out.append("\\t")
+        elif ord(ch) < 0x20 or ord(ch) == 0x7F:
+            out.append("\\x%02x" % ord(ch))
+        else:
+            out.append(ch)
+    return '"' + "".join(out) + '"'
+def _julia_studio_lines(jl_path: str, visor_path: str, function_id: str,
+                        data_by_role: dict, parameters: dict) -> list:
+    """Lineas Julia que cargan el .Studio.jl, lo ejecutan y devuelven los slots como un JSON (String).
+
+    Los kwargs se pasan como Symbol (un Dict con claves String no se puede splat) y el
+    resultado Vector{Dict} se serializa a texto: ControlJulia no convierte un Dict a Variable.
+    """
+    params = ", ".join(f"{_julia_literal(str(k))} => {_julia_literal(v)}" for k, v in (parameters or {}).items())
+    return [
+        f"include({_julia_literal(jl_path)})",
+        f"isdefined(Main, :_nv_json_write) || include({_julia_literal(visor_path)})",
+        f"_neven_data = {_julia_literal(data_by_role)}",
+        f"_neven_params = Dict{{Symbol, Any}}(Symbol(k) => v for (k, v) in Dict{{String, Any}}({params}))",
+        f"_neven_result = {function_id}_Studio(_neven_data; _neven_params...)",
+        "_nv_json_write(_neven_result)",
+    ]
+
 class DataLabHandler:
     """Maneja los endpoints GET /api/datalab/catalog y POST /api/datalab/run."""
 
@@ -691,22 +757,10 @@ class DataLabHandler:
                             "message": f"Error DuckDB: {exc}",
                             "code": "FILTER_ERROR"}
 
-        # Construir código Julia
+        # Construir código Julia (literales, sin JSON3: no esta en el entorno de ControlJulia)
         jl_path   = jl_file.replace("\\", "/")
-        data_json = json.dumps(data_by_role, default=str)
-        # Escapar para string Julia: \ → \\ y " → \"
-        data_json_esc = data_json.replace("\\", "\\\\").replace('"', '\\"')
-        param_json    = json.dumps(parameters, default=str)
-        param_json_esc = param_json.replace("\\", "\\\\").replace('"', '\\"')
-
-        jl_lines = [
-            f'include("{jl_path}")',
-            f'_neven_data  = JSON3.read("""{data_json}""", Dict{{String, Any}})',
-            f'_neven_params = JSON3.read("""{param_json}""", Dict{{String, Any}})',
-            f'_neven_result = {function_id}_Studio(_neven_data; _neven_params...)',
-            f'_neven_result',
-        ]
-
+        visor_path = os.path.join(functions_dir, "J4XCL-Visor.jl").replace("\\", "/")
+        jl_lines = _julia_studio_lines(jl_path, visor_path, function_id, data_by_role, parameters)
         # Enviar al pipe de Julia
         try:
             client = get_pipe_client("julia")
@@ -747,7 +801,15 @@ class DataLabHandler:
         # Parsear Variable → slots (mismo formato que R)
         from pipe_client import variable_to_python  # type: ignore
         raw   = variable_to_python(var)
-        slots = self._parse_slots_from_variable(raw)
+        if isinstance(raw, str):
+            # El wrapper Julia devuelve los slots como JSON (Vector{Dict} serializado)
+            try:
+                lista = json.loads(raw)
+            except ValueError:
+                lista = None
+            slots = [s for s in lista if isinstance(s, dict) and "name" in s] if isinstance(lista, list) else []
+        else:
+            slots = self._parse_slots_from_variable(raw)
 
         # Si no hay slots, retornar el raw como diagnóstico
         if not slots:

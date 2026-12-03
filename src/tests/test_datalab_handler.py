@@ -386,3 +386,80 @@ def test_property_8_slots_always_serializable(slots):
         assert isinstance(result, str)
     except (TypeError, ValueError) as exc:
         pytest.fail(f"json.dumps raised: {exc} — slots: {slots}")
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Ruta Julia de DataLab: codigo generado (sin JSON3, kwargs Symbol, escapes) y resultado JSON
+# ─────────────────────────────────────────────────────────────────────────────
+import shutil
+import subprocess
+import types
+from datalab_handler import _julia_literal, _julia_studio_lines
+
+JULIA_EXE = os.environ.get("NEVEN_JULIA_EXE") or r"C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32\bin\julia.exe"
+JULIA_SYSIMAGE = r"C:\NEVEN\neven_julia.dll"
+JL_DIR = os.path.join(os.path.dirname(__file__), '..', 'libreria', 'JULIA')
+
+
+def test_julia_literal_escapes():
+    assert _julia_literal('a"b$c\\d\n') == '"a\\"b\\$c\\\\d\\n"'
+    assert _julia_literal(None) == "nothing"
+    assert _julia_literal(True) == "true"
+    assert _julia_literal(2.5) == "2.5"
+    assert _julia_literal({"X": [{"a": 1}]}) == 'Dict{String, Any}("X" => Any[Dict{String, Any}("a" => 1)])'
+
+
+def test_julia_studio_lines_sin_json3_y_kwargs_symbol():
+    lines = _julia_studio_lines("C:/f/AD_Descriptiva.Studio.jl", "C:/f/J4XCL-Visor.jl",
+                                "AD_Descriptiva", {"X": [{"a": 1.0}]}, {"Decimales": 2})
+    codigo = "\n".join(lines)
+    assert "JSON3" not in codigo
+    assert "Symbol(k)" in codigo and "_neven_params..." in codigo
+    assert lines[-1] == "_nv_json_write(_neven_result)"
+
+
+def _handler_julia(raw_json, capturar):
+    """Ejecuta handle_run con language=julia y un cliente de pipe falso."""
+    client = MagicMock()
+    client.send_code.side_effect = lambda lines, wait=True: capturar.extend(lines) or "VAR"
+    fake = types.ModuleType("pipe_client")
+    fake.variable_to_python = lambda var: raw_json
+    db = MagicMock()
+    res = MagicMock()
+    res.description = [("a",)]
+    res.fetchall.return_value = [(1.0,), (2.0,)]
+    db.execute.return_value = res
+    return fake, client, db
+
+
+def test_handle_run_julia_devuelve_slots_desde_json(handler, tmp_path):
+    (tmp_path / "AD_Descriptiva.Studio.jl").write_text("# x", encoding="utf-8")
+    slots_json = json.dumps([{"name": "n", "label": "N", "type": "scalar", "value": 2, "tier": 1}])
+    capturadas = []
+    fake, client, db = _handler_julia(slots_json, capturadas)
+    body = {"function_id": "AD_Descriptiva", "language": "julia",
+            "column_roles": {"X": ["a"]}, "filter_clause": "", "parameters": {"Decimales": 2}}
+    with patch.dict(sys.modules, {"pipe_client": fake}):
+        result = handler.handle_run(body, {"functions_dir": str(tmp_path)}, db,
+                                    threading.Lock(), lambda lang, reconnect=False: client)
+    assert result["status"] == "ok"
+    assert result["slots"][0]["name"] == "n"
+    assert any("JSON3" in l for l in capturadas) is False
+    assert capturadas[-1] == "_nv_json_write(_neven_result)"
+
+
+@pytest.mark.skipif(not (os.path.isfile(JULIA_EXE) and os.path.isfile(JULIA_SYSIMAGE)),
+                    reason="Julia con la sysimage de NEVEN no disponible")
+def test_julia_lineas_se_ejecutan_en_julia(tmp_path):
+    """Ejecuta de verdad el codigo generado: datos con comillas y $, kwargs y resultado JSON."""
+    estudio = os.path.join(JL_DIR, "J4XCL-AD-Descriptiva.Studio.jl").replace("\\", "/")
+    visor = os.path.join(JL_DIR, "J4XCL-Visor.jl").replace("\\", "/")
+    datos = {"X": [{'a"$b': 1.0, "n": 2}, {'a"$b': 3.0, "n": 5}]}
+    lines = _julia_studio_lines(estudio, visor, "AD_Descriptiva", datos, {"Decimales": 2})
+    script = tmp_path / "run.jl"
+    script.write_text("\n".join(lines[:-1]) + "\nprint(" + lines[-1] + ")\n", encoding="utf-8")
+    proc = subprocess.run([JULIA_EXE, "-J", JULIA_SYSIMAGE, str(script)],
+                          capture_output=True, timeout=300)
+    assert proc.returncode == 0, proc.stderr.decode("utf-8", "replace")[-800:]
+    slots = json.loads(proc.stdout.decode("utf-8"))
+    assert isinstance(slots, list) and slots and all("name" in s for s in slots)
+    assert "error" not in [s["name"] for s in slots]
