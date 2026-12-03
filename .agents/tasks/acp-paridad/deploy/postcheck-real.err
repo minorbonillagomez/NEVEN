@@ -1,0 +1,4 @@
+F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\acp-paridad\deploy\Deploy-NEVEN.ps1 : No se encuentra ningún parámetro que coincida con el nombre del parámetro 'Postcheck'.
+    + CategoryInfo          : InvalidArgument: (:) [Deploy-NEVEN.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,Deploy-NEVEN.ps1
+ 

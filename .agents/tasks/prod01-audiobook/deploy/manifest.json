@@ -1,0 +1,71 @@
+{
+    "commit":  "12aa43d",
+    "baseline":  "be74bd3",
+    "generated":  "2026-11-27 11:36:43",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_20261127-1136",
+    "neverenConfigModified":  false,
+    "cleanPycache":  [
+                         "C:\\NEVEN\\Audiobook\\__pycache__",
+                         "C:\\NEVEN\\startup\\__pycache__",
+                         "C:\\NEVEN\\taskpane\\__pycache__"
+                     ],
+    "files":  [
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\prod01-audiobook\\src\\Audiobook\\neven_local_auth.py",
+                      "destination":  "C:\\NEVEN\\Audiobook\\neven_local_auth.py",
+                      "sourceSha256":  "5167C1F2CAAF8644B4DE352ADE75C6B4E4DB0E385AA495A8E1E7B0221268F65A",
+                      "destSha256Current":  null,
+                      "be74bd3Sha256":  null,
+                      "destMatchesBe74bd3":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\prod01-audiobook\\src\\Audiobook\\neven_audiobook_server.py",
+                      "destination":  "C:\\NEVEN\\Audiobook\\neven_audiobook_server.py",
+                      "sourceSha256":  "35FFD6D7A3B0ACAB76E1CEBC4A0B37950ABA7543AE1203DF9B49B3D00A1C3B62",
+                      "destSha256Current":  "2209DC188A3BD1FAE38B6F4242A9A30E455263672A13AFD25A963A028023055A",
+                      "be74bd3Sha256":  "2209DC188A3BD1FAE38B6F4242A9A30E455263672A13AFD25A963A028023055A",
+                      "destMatchesBe74bd3":  true
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\prod01-audiobook\\src\\Audiobook\\start_audiobook_server.bat",
+                      "destination":  "C:\\NEVEN\\Audiobook\\start_audiobook_server.bat",
+                      "sourceSha256":  "47C53231EE77558E531D65C52BDB71F16FD32C4994BD43B515642D58427802D7",
+                      "destSha256Current":  "A04CE42B7F4A24D1B0303078933E7B82A2EF75D5771E53B768B3D87A7BAE776F",
+                      "be74bd3Sha256":  "A04CE42B7F4A24D1B0303078933E7B82A2EF75D5771E53B768B3D87A7BAE776F",
+                      "destMatchesBe74bd3":  true
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\prod01-audiobook\\src\\startup\\neven_http_server.py",
+                      "destination":  "C:\\NEVEN\\startup\\neven_http_server.py",
+                      "sourceSha256":  "874544EE45DE6237231E7D7D400BC91DF285D003C884F9F0D9B0B616D584FC24",
+                      "destSha256Current":  "BA9753B4459EC7CAFFFAA927AC7628C38E62FFE239219222FB10F0BB097A5F95",
+                      "be74bd3Sha256":  "B20A1FAF2EF33E7DF3D3F2A0D8309265AAF6C0FFB5817DAD0737762B77A570A4",
+                      "destMatchesBe74bd3":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\prod01-audiobook\\src\\TaskPane\\audiobook.js",
+                      "destination":  "C:\\NEVEN\\taskpane\\audiobook.js",
+                      "sourceSha256":  "5B99D44FA3B2A87BF191C9A42C579E32E99DF434C813C6E773E5AFB8F95CE3E2",
+                      "destSha256Current":  "39382D4C75C5F7AE8388151211D4AF147E3B446BED6D71DC91F5BC1662CE0BC0",
+                      "be74bd3Sha256":  "39382D4C75C5F7AE8388151211D4AF147E3B446BED6D71DC91F5BC1662CE0BC0",
+                      "destMatchesBe74bd3":  true
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\prod01-audiobook\\src\\docs\\ontologia\\neven-core\\neven-ontology-p2.yaml",
+                      "destination":  "C:\\NEVEN\\docs\\ontologia\\neven-core\\neven-ontology-p2.yaml",
+                      "sourceSha256":  "379CBF053094EC2B93FA3A0246DD1EF1CDE50D727E3A805EAA0DDBE46C70FC93",
+                      "destSha256Current":  "E4B38C364489299012E6EAF31FFD57BC6C8343B8D7727EA20B8B1B68C4DF477B",
+                      "be74bd3Sha256":  "EB5B8DCF00BF7581657561B47015599BFF5A6E55417F250CFCE05CBFD18751C0",
+                      "destMatchesBe74bd3":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\prod01-audiobook\\src\\docs\\ontologia\\neven-core\\neven-ontology-p3.yaml",
+                      "destination":  "C:\\NEVEN\\docs\\ontologia\\neven-core\\neven-ontology-p3.yaml",
+                      "sourceSha256":  "4D31E3EB9B4EBFFD15A1E66AC81499AB8E4038EA7AC05820F80D2F901B4C2B29",
+                      "destSha256Current":  "DF2BAA39439BE8D906606E0B76ABDF300E53ED0D676369CF98282BE8EA369835",
+                      "be74bd3Sha256":  "B77F06565D0FCCDD7B4F73D1F0542081AC9DE05AC6B030E2089590AD7F1DC20F",
+                      "destMatchesBe74bd3":  false
+                  }
+              ]
+}

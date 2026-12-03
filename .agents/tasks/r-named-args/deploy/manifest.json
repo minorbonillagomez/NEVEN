@@ -1,0 +1,19 @@
+{
+    "branch":  "r-named-args",
+    "commit":  "d6d2d91e29c7ef0d9949bcbff418433579b9e00b",
+    "note":  "R4XCL-0-NevenX.R no cambio en la rama; no se despliega.",
+    "files":  [
+                  {
+                      "name":  "ControlR.exe",
+                      "source_sha256":  "2B7D2BEA43456804E051BE037A8C425323E1BA74E294B71FA35F307A98BB5849",
+                      "destination":  "C:\\NEVEN\\ControlR.exe",
+                      "destination_sha256_before":  "BA75CD11E61D81CC252E1E69ADEB95B65163AC12600B5A2271583078344067CE"
+                  },
+                  {
+                      "name":  "neven-languages.json",
+                      "source_sha256":  "82A6CE36F3A0EB1F68EC36232F207083386ED1A3C3A1920A225B8DE37B3B7898",
+                      "destination":  "C:\\NEVEN\\neven-languages.json",
+                      "destination_sha256_before":  "D89BA1A70C498EB0CA08A3665862997E245D0A53805532ADE84BC2B0BE4CC96D"
+                  }
+              ]
+}

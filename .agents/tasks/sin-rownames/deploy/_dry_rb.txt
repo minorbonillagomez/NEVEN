@@ -1,0 +1,8 @@
+== DRY RUN: no se modifica nada ==
+AVISO: el backup aun no existe (se crea en el despliegue real): C:\NEVEN_backup_sin_rownames_20261202-121740
+AVISO: EXCEL esta en ejecucion (en real se negaria).
+AVISO: ControlR esta en ejecucion (en real se negaria).
+[restore] C:\NEVEN_backup_sin_rownames_20261202-121740\functions\R4XCL-AD-ACP.R -> C:\NEVEN\functions\R4XCL-AD-ACP.R
+[restore] C:\NEVEN_backup_sin_rownames_20261202-121740\ControlR.exe -> C:\NEVEN\ControlR.exe
+DRY RUN completado.
+exit 0

@@ -1,0 +1,19 @@
+﻿{
+    "rama":  "acp-sin-legado",
+    "commit":  "8d50a28",
+    "generado":  "2026-12-02T17:21:55",
+    "archivos":  [
+                     {
+                         "file":  "J4XCL-AD-ACP.jl",
+                         "destino":  "C:\\NEVEN\\functions\\J4XCL-AD-ACP.jl",
+                         "sha256_origen":  "9D6A7B8B9C2525C2864833D28518D46D6A069C8CD4E4CBEFB14C139D594B0F7B",
+                         "sha256_destino_actual":  "7459AD0D50ABF23FE19B79799CC9AF851074E4F13EC58AC20986E107375E7E9D"
+                     },
+                     {
+                         "file":  "ad_acp.py",
+                         "destino":  "C:\\NEVEN\\functions\\ad_acp.py",
+                         "sha256_origen":  "B9DC8906F01934BF045BDAB46650D62892310A9A431F06A3E3A90CE7F695FF14",
+                         "sha256_destino_actual":  "F2F2D0CE73DDA7528FFD9E75B68AFCC0B6B58C6A9C9EC8A7B7CE253FD3CF359F"
+                     }
+                 ]
+}

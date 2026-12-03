@@ -1,0 +1,97 @@
+android/ontologia/checkpoints/A Portable Workbook for Data Analysis - R for the Social Sciences_econometria_afcb044ead67.json
+android/ontologia/checkpoints/Advanced Modelling in Finance (Wiley)_excel_f05835f5f443.json
+android/ontologia/checkpoints/An Introduction to Spatial Data Analysis in R (Anselin, Bivand, Pebesma)_econometria_d6b9f64eeb7b.json
+android/ontologia/checkpoints/An Introduction to Statistical Learning with R_econometria_95327275d5e6.json
+android/ontologia/checkpoints/An Introduction to Statistical Learning with R_econometria_f6afde33abcb.json
+android/ontologia/checkpoints/Applied Econometrics with R (Kleiber & Zeileis)_econometria_0b1c3125cfd5.json
+android/ontologia/checkpoints/CFI Excel eBook_excel_05e9a1b3be3a.json
+android/ontologia/checkpoints/Credit Risk Modeling (Wiley)_excel_53864614ffc8.json
+android/ontologia/checkpoints/Econometric Analysis of Cross Section and Panel Data (Wooldridge)_econometria_67153ec3d85c.json
+android/ontologia/checkpoints/Econometric Analysis of Cross Section and Panel Data_econometria_67153ec3d85c.json
+android/ontologia/checkpoints/Econometric Analysis_econometria_e0997fa6a00c.json
+android/ontologia/checkpoints/Excel 2019-365 Curso Practico Paso a Paso_excel_6d76161ef391.json
+android/ontologia/checkpoints/Excel for Scientists and Engineers (Wiley)_excel_958659eae064.json
+android/ontologia/checkpoints/Fundamentals of causal inference using R (Brumback)_econometria_3429fcb41b87.json
+android/ontologia/checkpoints/Introduccion a la econometria-Wooldridge_econometria_fa12c986f504.json
+android/ontologia/checkpoints/Introduction to Econometrics with R (Hanck et al.)_econometria_b27dec46bb0b.json
+android/ontologia/checkpoints/MIT 14.382 Econometrics (Chernozhukov)_econometria_ff3f799c4117.json
+android/ontologia/checkpoints/MIT 14.384 Time Series Analysis (Mikusheva)_econometria_7f189b8f0552.json
+android/ontologia/checkpoints/MIT 14.387 Applied Econometrics (Angrist)_econometria_610670c8b243.json
+android/ontologia/checkpoints/Microsoft Excel 365 Bible_excel_0ba58249c1e5.json
+android/ontologia/checkpoints/Time Series Analysis with Applications in R (Cryer & Chan)_econometria_db6bab570859.json
+android/ontologia/checkpoints/VBA Excel Metodos Numericos_excel_3089572f66f5.json
+android/ontologia/ontologia/checkpoints/A Portable Workbook for Data Analysis - R for the Social Sciences_econometria_afcb044ead67.json
+android/ontologia/ontologia/checkpoints/Advanced Modelling in Finance (Wiley)_excel_f05835f5f443.json
+android/ontologia/ontologia/checkpoints/An Introduction to Spatial Data Analysis in R (Anselin, Bivand, Pebesma)_econometria_d6b9f64eeb7b.json
+android/ontologia/ontologia/checkpoints/An Introduction to Statistical Learning with R_econometria_95327275d5e6.json
+android/ontologia/ontologia/checkpoints/An Introduction to Statistical Learning with R_econometria_f6afde33abcb.json
+android/ontologia/ontologia/checkpoints/Applied Econometrics with R (Kleiber & Zeileis)_econometria_0b1c3125cfd5.json
+android/ontologia/ontologia/checkpoints/CFI Excel eBook_excel_05e9a1b3be3a.json
+android/ontologia/ontologia/checkpoints/Credit Risk Modeling (Wiley)_excel_53864614ffc8.json
+android/ontologia/ontologia/checkpoints/Econometric Analysis of Cross Section and Panel Data (Wooldridge)_econometria_67153ec3d85c.json
+android/ontologia/ontologia/checkpoints/Econometric Analysis of Cross Section and Panel Data_econometria_67153ec3d85c.json
+android/ontologia/ontologia/checkpoints/Econometric Analysis_econometria_e0997fa6a00c.json
+android/ontologia/ontologia/checkpoints/Excel 2019-365 Curso Practico Paso a Paso_excel_6d76161ef391.json
+android/ontologia/ontologia/checkpoints/Excel for Scientists and Engineers (Wiley)_excel_958659eae064.json
+android/ontologia/ontologia/checkpoints/Fundamentals of causal inference using R (Brumback)_econometria_3429fcb41b87.json
+android/ontologia/ontologia/checkpoints/Introduccion a la econometria-Wooldridge_econometria_fa12c986f504.json
+android/ontologia/ontologia/checkpoints/Introduction to Econometrics with R (Hanck et al.)_econometria_b27dec46bb0b.json
+android/ontologia/ontologia/checkpoints/MIT 14.382 Econometrics (Chernozhukov)_econometria_ff3f799c4117.json
+android/ontologia/ontologia/checkpoints/MIT 14.384 Time Series Analysis (Mikusheva)_econometria_7f189b8f0552.json
+android/ontologia/ontologia/checkpoints/MIT 14.387 Applied Econometrics (Angrist)_econometria_610670c8b243.json
+android/ontologia/ontologia/checkpoints/Microsoft Excel 365 Bible_excel_0ba58249c1e5.json
+android/ontologia/ontologia/checkpoints/Time Series Analysis with Applications in R (Cryer & Chan)_econometria_db6bab570859.json
+android/ontologia/ontologia/checkpoints/VBA Excel Metodos Numericos_excel_3089572f66f5.json
+android/ontologia/ontologia/page_index/An Introduction to Statistical Learning with R_95327275d5e6.json
+android/ontologia/ontologia/page_index/An Introduction to Statistical Learning with R_f6afde33abcb.json
+android/ontologia/ontologia/page_index/CFI-Excel-eBook_92f1ff3d9ef7.json
+android/ontologia/ontologia/page_index/Econometric Analysis 5th_e0997fa6a00c.json
+android/ontologia/ontologia/page_index/Econometric Analysis of Cross Section and Panel Data_67153ec3d85c.json
+android/ontologia/ontologia/page_index/Introduccion a la econometria-Wooldridge_fa12c986f504.json
+android/ontologia/ontologia/page_index/Using R for Introductory Econometrics by Florian Heiss_b27dec46bb0b.json
+android/ontologia/ontologia/page_index/VBAExcel-MNumericos_4963f210ff35.json
+android/ontologia/ontologia/page_index/Wiley - Advanced Modelling in Finance using Excel and VBA_6e1bbfc161fe.json
+android/ontologia/ontologia/page_index/Wiley - Credit Risk Modeling using Excel and VBA_c494bbc70240.json
+android/ontologia/ontologia/page_index/Wiley - Excel for scientists and engineers numerical methods_be40c06a8a66.json
+android/ontologia/page_index/An Introduction to Statistical Learning with R_95327275d5e6.json
+android/ontologia/page_index/An Introduction to Statistical Learning with R_f6afde33abcb.json
+android/ontologia/page_index/CFI-Excel-eBook_92f1ff3d9ef7.json
+android/ontologia/page_index/Econometric Analysis 5th_e0997fa6a00c.json
+android/ontologia/page_index/Econometric Analysis of Cross Section and Panel Data_67153ec3d85c.json
+android/ontologia/page_index/Introduccion a la econometria-Wooldridge_fa12c986f504.json
+android/ontologia/page_index/Using R for Introductory Econometrics by Florian Heiss_b27dec46bb0b.json
+android/ontologia/page_index/VBAExcel-MNumericos_4963f210ff35.json
+android/ontologia/page_index/Wiley - Advanced Modelling in Finance using Excel and VBA_6e1bbfc161fe.json
+android/ontologia/page_index/Wiley - Credit Risk Modeling using Excel and VBA_c494bbc70240.json
+android/ontologia/page_index/Wiley - Excel for scientists and engineers numerical methods_be40c06a8a66.json
+ontologia-fuentes/LIBROS ECONOMETRIA/100 Statistical Tests In R by N.D. Lewis.pdf
+ontologia-fuentes/LIBROS ECONOMETRIA/A-Portable-Workbook-for-Data-Analysis-R-for-the-Social-Sciences-1766019185.pdf
+ontologia-fuentes/LIBROS ECONOMETRIA/AER.pdf
+ontologia-fuentes/LIBROS ECONOMETRIA/An Introduction to Spatial Data Analysis in R.pdf
+ontologia-fuentes/LIBROS ECONOMETRIA/Fundamentals of causal inference using R.pdf
+ontologia-fuentes/LIBROS ECONOMETRIA/ITER.pdf
+ontologia-fuentes/LIBROS ECONOMETRIA/Time-Series-Analysis-with-Applications-in-R-Second-Edition.pdf
+ontologia-fuentes/LIBROS ECONOMETRIA/wooldridge_j-_2002_econometric_analysis_of_cross_section_and_panel_data.pdf
+ontologia-fuentes/LIBROS EXCEL/CFI-Excel-eBook.pdf
+ontologia-fuentes/LIBROS EXCEL/Curso-Practico-Paso-a-Paso-de-Cero-a-Avanzado.pdf
+ontologia-fuentes/LIBROS EXCEL/dokumen.pub_microsoft-excel-365-bible-1nbsped-1119835100-9781119835103.pdf
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP03.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP04.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP05.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP06.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP07.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP07b.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP08.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP09.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP10.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP11.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP12.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP13.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP14.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP15.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP16.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP17.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP18.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/CAP19.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/~$CAP03.xlsm
+src/libreria/EJEMPLOS/Excel/WOOLDRIDGE/~$CAP04.xlsm

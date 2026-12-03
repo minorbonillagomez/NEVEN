@@ -1,0 +1,27 @@
+{
+    "commit":  "5289866",
+    "generated":  "2026-12-02 12:17:40",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_sin_rownames_20261202-121740",
+    "neverenConfigModified":  false,
+    "files":  [
+                  {
+                      "name":  "ControlR.exe",
+                      "mode":  "B",
+                      "repoPath":  "src\\Build\\ControlR\\Release\\ControlR.exe",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\sin-rownames\\deploy\\files\\ControlR.exe",
+                      "destination":  "C:\\NEVEN\\ControlR.exe",
+                      "sourceSha256":  "A0A82FE7A427CE8D10AA329FDEA02E0EB20C52E7DF782F101CD36952EFC39347",
+                      "destSha256Current":  "2B7D2BEA43456804E051BE037A8C425323E1BA74E294B71FA35F307A98BB5849"
+                  },
+                  {
+                      "name":  "R4XCL-AD-KMediass.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-AD-KMediass.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\sin-rownames\\deploy\\files\\functions__R4XCL-AD-KMediass.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-KMediass.R",
+                      "sourceSha256":  "5BD9BC9009D8753424D0A8DE32AD6E67DD5228C76CE22E8872868379F83E84C4",
+                      "destSha256Current":  "81B812BEC9AE534882DBC497B7238E99F6EF4D2B7F98518991E3398B2A47027D"
+                  }
+              ]
+}

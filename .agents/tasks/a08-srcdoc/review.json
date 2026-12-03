@@ -1,0 +1,9 @@
+﻿{
+    "reviewDoc":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\a08-srcdoc\\review.md",
+    "verdict":  "APPROVED",
+    "findings":  [
+                     "Aislamiento no probado en WebView2: hacer la prueba manual pendiente (meta neven-token y parent.document deben fallar).",
+                     "Exportaciones de chat con HTML de IA usan win.document.write en mismo origen (taskpane.html ~6782, laboratorio-econometria.html ~912): fuera de alcance, tarea aparte.",
+                     "postMessage del padre con destino * (sin secretos, bajo riesgo): se puede acotar."
+                 ]
+}

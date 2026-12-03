@@ -1,0 +1,12 @@
+{
+    "reviewDoc":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\a03-descarga\\review.md",
+    "verdict":  "APPROVED",
+    "findings":  [
+                     "Parpadeo sin confirmar en el panel real (possible): la prueba usa DOM simulado; el usuario debe pulsar DESCARGAR en Studio tras desplegar y anotar el resultado.",
+                     "Descarga entera en memoria (confirmed, aceptado en el plan): response.blob() carga todo el libro; un libro de cientos de MB puede agotar memoria. Se muestra por toast si falla; valorar descarga por flujo en un item aparte.",
+                     "Rutas relativas solo en audiolibros (confirmed): los localhost:5555 de taskpane.html, taskpane.js, chart-gallery.js y ontology-graph.html quedan sin convertir; abrir item propio si SEC-17 sigue vigente.",
+                     "Fallos marcados nuevos en la suite Python (likely entorno): test_start_studio_4_4 (mutex del Studio de produccion), test_property_* (hypothesis DeadlineExceeded, tambien con el conftest de 12aa43d) y un flaky test_http_server_7_4. Repetir con el Studio parado antes del merge.",
+                     "Registro de los seis pasos en CHAT.md pendiente (confirmed): lo asigna A-03; no se escribio por restriccion del encargo. Lo anota el usuario o una sesion posterior con verification.md.",
+                     "Token de un solo uso del QR con lan=true no implementado (confirmed): A-03 no lo cubre; riesgo residual declarado en src/SECURITY.md. Item propio; incluir ahi lista blanca de extensiones en /api/download."
+                 ]
+}

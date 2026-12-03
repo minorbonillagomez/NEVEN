@@ -1,0 +1,16 @@
+﻿# Review studio-engine-relaunch (a5f9110...c29b351)
+Verdict: APPROVED. No blockers.
+
+## Evidence
+- Mechanism: `EngineSupervisor.ensure` (start_studio.py) is injected as `_config["engine_relauncher"]`. `_engine_gate` in `_get_pipe_client` calls it on both the reconnect branch and the no-factory branch whenever the discovered pipe is not `neven_<lang>`. It never blocks: one launch per language under a lock, a connector thread, and backoff after 3 exits in 60 s. `EngineStartingError(KeyError)` keeps the existing `except KeyError` paths valid. DataLab (R and Julia, including the reconnect call) returns `ENGINE_STARTING` "Reiniciando el motor ...". `/api/{lang}` returns 503 "engine restarting". Python is covered through `/api/python`. I traced the order: the first request relaunches, the factory entry is dropped, later requests get "starting", and the connector re-registers the factory entry. After that the request works. The stale `_invalidated_pipe_langs` entry is harmless.
+- `_probe_pipe` now uses `WaitNamedPipe` (0 or 121 means the pipe exists, 2 means it does not) and never opens the pipe. This removes the risk that closing the primary ControlR instance kills a relaunched engine.
+- The XLL taskkill is untouched: the diff contains no C++ and no `rj2xcl.cc`.
+- The diff contains no CHAT.md. The main checkout shows CHAT*.md as modified and untracked a03 files. The commit does not touch them and they predate it. The other worktrees are at their own commits (b08 9d44a80, datalab-reconnect-fix a5f9110).
+- Ontology: INV-SB-09 added (the id follows the existing INV-SB-06..08). The `/api/engines` text is updated. `yaml.safe_load` OK. INV-SB-01..05 are unchanged and no conflict.
+- Test: `test_studio_engine_relaunch.py` has 11 failures without the fix and 1 pass (the no-supervisor control). With the fix, the 4 related files give 44 passed. I read these figures in the commit message and did not re-run them.
+- Deploy: the manifest source hashes match the files in `deploy/files` and the repo files at HEAD. The current destination hashes match the files on disk. Deploy-NEVEN.ps1 validates hashes, makes a unique timestamp+guid backup with an index, copies with `[System.IO.File]::Copy`, clears the stale `.pyc`, and verifies the result. Rollback restores from the index, and removes a file that did not exist before. postcheck only reads (file hashes, `GetFiles` on `\\.\pipe\`, port check, `/health`). None of the scripts start or stop anything.
+- Baseline: the 4 non-baseline failures are `test_start_studio_4_4`, caused by the running production Studio (mutex INV-SB-01). cause.md recorded the same environmental failures at a5f9110, so they are not a regression.
+
+## Residual risk (not a blocker)
+- cause.md refutes the single-instance-pipe hypothesis from code and from an experiment with a fake pipe server. It states that the exact reason the real `RJ2XCL2-PIPE-R-<pid>` connection failed was not demonstrated (candidates: DACL or elevation, instances not yet created). The chosen fix does not depend on that reason, because it relaunches whenever the pipe found is not `neven_<lang>`. The done-criterion "cause demonstrated" is only partly met. The manual post-deploy check (Excel open, DataLab Componentes Principales) is still pending.
+- The first request after the cleanup returns "Reiniciando", as the task allows.

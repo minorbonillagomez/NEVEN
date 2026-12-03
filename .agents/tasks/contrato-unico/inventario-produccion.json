@@ -1,0 +1,2295 @@
+﻿[
+    {
+        "name":  "AGENT_INSTRUCTIONS.md",
+        "ext":  ".md",
+        "size":  9121,
+        "prod_sha256":  "14d4545caef356cb2be2e70c76ea2e11c0e60e744b1582d9ec5e8173d5be294e",
+        "dist_sha256":  "14d4545caef356cb2be2e70c76ea2e11c0e60e744b1582d9ec5e8173d5be294e",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/docs/AGENT_INSTRUCTIONS.md",
+                         "sha256":  "28db5ad987997a9ca6f4fb17ed21491fa576a0c143ceb97f6a7a847390f86bfc",
+                         "identical":  false,
+                         "differs_only_eol_bom":  true
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  778
+    },
+    {
+        "name":  "ai_functions.py",
+        "ext":  ".py",
+        "size":  4340,
+        "prod_sha256":  "aaee92ad354406946d8e852f77929a4fd8795c4f009895e8ea395aea3ec7862a",
+        "dist_sha256":  "aaee92ad354406946d8e852f77929a4fd8795c4f009895e8ea395aea3ec7862a",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/PYTHON/ai_functions.py",
+                         "sha256":  "aaee92ad354406946d8e852f77929a4fd8795c4f009895e8ea395aea3ec7862a",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  372
+    },
+    {
+        "name":  "aliases.json",
+        "ext":  ".json",
+        "size":  3572,
+        "prod_sha256":  "fdce1dbfa602c9938ca9d8aa98f7e448a9ece807adf8b3b022b0964272e8ff5a",
+        "dist_sha256":  "8e640f12da6d7cbe4647ae6451b59878166e83e02b2eed673a67d0caba64d1d2",
+        "dist_status":  "DIFIERE",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/aliases.json",
+                         "sha256":  "fdce1dbfa602c9938ca9d8aa98f7e448a9ece807adf8b3b022b0964272e8ff5a",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  2
+    },
+    {
+        "name":  "bridge_excel_reader.py",
+        "ext":  ".py",
+        "size":  4289,
+        "prod_sha256":  "f09f3128e525734cb27acab6fec7629a1696c5c0ce694cf42c869395615df2db",
+        "dist_sha256":  "f09f3128e525734cb27acab6fec7629a1696c5c0ce694cf42c869395615df2db",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  3
+    },
+    {
+        "name":  "bridge_functions.py",
+        "ext":  ".py",
+        "size":  2802,
+        "prod_sha256":  "bd8b679022935415f674f644d094604b52aa17bf28c4676ab7e0759af42ac934",
+        "dist_sha256":  "bd8b679022935415f674f644d094604b52aa17bf28c4676ab7e0759af42ac934",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  12
+    },
+    {
+        "name":  "bridge_send.py",
+        "ext":  ".py",
+        "size":  4663,
+        "prod_sha256":  "286978d4c2ccc780c050f7493f017ab985ccb361bc6f95cd6261a3df9af6acd5",
+        "dist_sha256":  "286978d4c2ccc780c050f7493f017ab985ccb361bc6f95cd6261a3df9af6acd5",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  3
+    },
+    {
+        "name":  "bridge_viewer.py",
+        "ext":  ".py",
+        "size":  920,
+        "prod_sha256":  "cf2d8d0fdabfe0f937707f5af33e2ffd97278e3eb50c4d7ef6274f932b84eead",
+        "dist_sha256":  "cf2d8d0fdabfe0f937707f5af33e2ffd97278e3eb50c4d7ef6274f932b84eead",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "COMO_AGREGAR_FUNCIONES.md",
+        "ext":  ".md",
+        "size":  9427,
+        "prod_sha256":  "6170157e523edc7fa0be196927b66184b55c3c92726f608ed84c43076c5c746a",
+        "dist_sha256":  "6170157e523edc7fa0be196927b66184b55c3c92726f608ed84c43076c5c746a",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/COMO_AGREGAR_FUNCIONES.md",
+                         "sha256":  "81ded89185e767969a3ca8a723e6da1cc640c883d95a6428d3704acce308f8bd",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     },
+                     {
+                         "path":  "src/docs/COMO_AGREGAR_FUNCIONES.md",
+                         "sha256":  "6170157e523edc7fa0be196927b66184b55c3c92726f608ed84c43076c5c746a",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     },
+                     {
+                         "path":  "src/docs/agent-context/COMO_AGREGAR_FUNCIONES.md",
+                         "sha256":  "6170157e523edc7fa0be196927b66184b55c3c92726f608ed84c43076c5c746a",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  168
+    },
+    {
+        "name":  "dashboard_builder.py",
+        "ext":  ".py",
+        "size":  15626,
+        "prod_sha256":  "de1b012da1e3af2e710d69bf2a63210a7817790c9ae16c042e3e077c622d264e",
+        "dist_sha256":  "de1b012da1e3af2e710d69bf2a63210a7817790c9ae16c042e3e077c622d264e",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  745
+    },
+    {
+        "name":  "data_studio.py",
+        "ext":  ".py",
+        "size":  30587,
+        "prod_sha256":  "a6f2c7bf088c4273bbeff4e884bd8a03f0dfc0faff6457fa235bbbcc274f1590",
+        "dist_sha256":  "a6f2c7bf088c4273bbeff4e884bd8a03f0dfc0faff6457fa235bbbcc274f1590",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  522
+    },
+    {
+        "name":  "DS_Wooldridge_Benchmark.json",
+        "ext":  ".json",
+        "size":  4012,
+        "prod_sha256":  "6467379876c62f9c34fe425c7bbe9a56dc199f42c141c5057ea5b70dea9f9ece",
+        "dist_sha256":  "6467379876c62f9c34fe425c7bbe9a56dc199f42c141c5057ea5b70dea9f9ece",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/DS_Wooldridge_Benchmark.json",
+                         "sha256":  "48e5e416c47587a8088ea276f7af0f6d0debfee9eb7ad8e6ff9689938ca64d57",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  9
+    },
+    {
+        "name":  "DS_Wooldridge_Benchmark.Studio.R",
+        "ext":  ".r",
+        "size":  19112,
+        "prod_sha256":  "19b9eb431b4381e7cbb044d415b6a872b37049683b71bfd8b9f7a46d6c473f0b",
+        "dist_sha256":  "19b9eb431b4381e7cbb044d415b6a872b37049683b71bfd8b9f7a46d6c473f0b",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/DS_Wooldridge_Benchmark.Studio.R",
+                         "sha256":  "19b9eb431b4381e7cbb044d415b6a872b37049683b71bfd8b9f7a46d6c473f0b",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  248
+    },
+    {
+        "name":  "Ejemplo_J.jl",
+        "ext":  ".jl",
+        "size":  448,
+        "prod_sha256":  "0f1945e576e48765497cb7e408b2922a45848731c89b825d419b87af1fda2403",
+        "dist_sha256":  "0f1945e576e48765497cb7e408b2922a45848731c89b825d419b87af1fda2403",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "Ejemplo_P.py",
+        "ext":  ".py",
+        "size":  579,
+        "prod_sha256":  "1960e30b90dca25b7aca2a13c9e1732009dac9267b0e3be15a6e0d759cd915f1",
+        "dist_sha256":  "1960e30b90dca25b7aca2a13c9e1732009dac9267b0e3be15a6e0d759cd915f1",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  99
+    },
+    {
+        "name":  "Ejemplo_R.r",
+        "ext":  ".r",
+        "size":  528,
+        "prod_sha256":  "b96381a99c395d2892b4f3546582c341b7506a0d0cfa5e15704b73b2bac6b23e",
+        "dist_sha256":  "b96381a99c395d2892b4f3546582c341b7506a0d0cfa5e15704b73b2bac6b23e",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  81
+    },
+    {
+        "name":  "functions.jl",
+        "ext":  ".jl",
+        "size":  55499,
+        "prod_sha256":  "b4bb72bac7942bbc4b980aa3b1ceef6dc149e39ccedb0195384bfdf79282b787",
+        "dist_sha256":  "b4bb72bac7942bbc4b980aa3b1ceef6dc149e39ccedb0195384bfdf79282b787",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/JULIA/functions.jl",
+                         "sha256":  "3a73ba5ff1eb0f5f6774ac622a10393f4f98001b64a1a0407b5181a322cd2472",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  28369
+    },
+    {
+        "name":  "geo_visualization.py",
+        "ext":  ".py",
+        "size":  13084,
+        "prod_sha256":  "d17aa7deda80220e7873c7c2b7905e4658bbac785e58a541099c9fa4e29f09a0",
+        "dist_sha256":  "d17aa7deda80220e7873c7c2b7905e4658bbac785e58a541099c9fa4e29f09a0",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  742
+    },
+    {
+        "name":  "J4XCL-AD-Descriptiva.json",
+        "ext":  ".json",
+        "size":  1634,
+        "prod_sha256":  "19b3e0dd4baa912a374cd8c95eb96e7cba7bcfb44b6b7818eaa883b4591d3a93",
+        "dist_sha256":  "19b3e0dd4baa912a374cd8c95eb96e7cba7bcfb44b6b7818eaa883b4591d3a93",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/J4XCL-AD-Descriptiva.json",
+                         "sha256":  "5b9d334fe3f7addc15f173ab5be9eca6ec7a1c844ac18f76ac66237ef8fa783f",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  12
+    },
+    {
+        "name":  "J4XCL-AD-Descriptiva.Studio.jl",
+        "ext":  ".jl",
+        "size":  6370,
+        "prod_sha256":  "6e0e90d7f462999c52e30d347ab26ca1bbb5947791ca4265f9cf00a462211c58",
+        "dist_sha256":  "6e0e90d7f462999c52e30d347ab26ca1bbb5947791ca4265f9cf00a462211c58",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/JULIA/J4XCL-AD-Descriptiva.Studio.jl",
+                         "sha256":  "6e0e90d7f462999c52e30d347ab26ca1bbb5947791ca4265f9cf00a462211c58",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1244
+    },
+    {
+        "name":  "J4XCL-CN-Conectividad.jl",
+        "ext":  ".jl",
+        "size":  11819,
+        "prod_sha256":  "8a4234c0ca136314718b3e5aa58671308efb3637c0b4b34f9669fa71a4cba7ab",
+        "dist_sha256":  "8a4234c0ca136314718b3e5aa58671308efb3637c0b4b34f9669fa71a4cba7ab",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/JULIA/J4XCL-CN-Conectividad.jl",
+                         "sha256":  "8a4234c0ca136314718b3e5aa58671308efb3637c0b4b34f9669fa71a4cba7ab",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  54
+    },
+    {
+        "name":  "J4XCL-ML-Aprendizaje.jl",
+        "ext":  ".jl",
+        "size":  18421,
+        "prod_sha256":  "33ec7206cf97e3878e27e705cca5b2c9fee5bb84e9d9a2ee19f4f6ca6d0b59ca",
+        "dist_sha256":  "33ec7206cf97e3878e27e705cca5b2c9fee5bb84e9d9a2ee19f4f6ca6d0b59ca",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/JULIA/J4XCL-ML-Aprendizaje.jl",
+                         "sha256":  "33ec7206cf97e3878e27e705cca5b2c9fee5bb84e9d9a2ee19f4f6ca6d0b59ca",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  180
+    },
+    {
+        "name":  "J4XCL-ML-Avanzado.jl",
+        "ext":  ".jl",
+        "size":  26369,
+        "prod_sha256":  "6d03ac63b4cd32ec9449f61b9a4feae38c61e5635d9be5aebec0ef0a477e292e",
+        "dist_sha256":  "6d03ac63b4cd32ec9449f61b9a4feae38c61e5635d9be5aebec0ef0a477e292e",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/NEVEN-SIM/libreria/JULIA/J4XCL-ML-Avanzado.jl",
+                         "sha256":  "f842ff04e6685ec960e15b736d91583a83773eb100dcc7fcc036a94ef22ce521",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "J4XCL-MT-Matematicas.jl",
+        "ext":  ".jl",
+        "size":  18418,
+        "prod_sha256":  "952974a1a0051886a1dd25f64e11b28f5b0c8a6d430c691a5f48ee2b16108054",
+        "dist_sha256":  "b3d8eafbf035483507a08fae8a3ad43c12e54cf1776e58abbfe967d157aebd79",
+        "dist_status":  "DIFIERE",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/JULIA/J4XCL-MT-Matematicas.jl",
+                         "sha256":  "952974a1a0051886a1dd25f64e11b28f5b0c8a6d430c691a5f48ee2b16108054",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  144
+    },
+    {
+        "name":  "J4XCL-OP-Optimizacion.jl",
+        "ext":  ".jl",
+        "size":  11534,
+        "prod_sha256":  "7fbefa93091980cdeae7fd10a90793137eec0da76c6ff2bfae56f81911e27bbc",
+        "dist_sha256":  "7fbefa93091980cdeae7fd10a90793137eec0da76c6ff2bfae56f81911e27bbc",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/JULIA/J4XCL-OP-Optimizacion.jl",
+                         "sha256":  "7fbefa93091980cdeae7fd10a90793137eec0da76c6ff2bfae56f81911e27bbc",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  130
+    },
+    {
+        "name":  "J4XCL-RG-Lineal.json",
+        "ext":  ".json",
+        "size":  2316,
+        "prod_sha256":  "805f5fc900f4a775e1ca56249c9a182ac49637f37109968c7d62a5319c328db3",
+        "dist_sha256":  "805f5fc900f4a775e1ca56249c9a182ac49637f37109968c7d62a5319c328db3",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/J4XCL-RG-Lineal.json",
+                         "sha256":  "7a0161cc1f5b1fea41313289a0dd892c4ea499a50b7f8ccce22926bd6d4d9df9",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  16
+    },
+    {
+        "name":  "J4XCL-RG-Lineal.Studio.jl",
+        "ext":  ".jl",
+        "size":  9611,
+        "prod_sha256":  "965f79402d7d8e52c47bba889361399efa9b999a3d7e338333885a8cadbcc761",
+        "dist_sha256":  "965f79402d7d8e52c47bba889361399efa9b999a3d7e338333885a8cadbcc761",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/JULIA/J4XCL-RG-Lineal.Studio.jl",
+                         "sha256":  "965f79402d7d8e52c47bba889361399efa9b999a3d7e338333885a8cadbcc761",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1996
+    },
+    {
+        "name":  "J4XCL-UT-Paquetes.jl",
+        "ext":  ".jl",
+        "size":  1571,
+        "prod_sha256":  "f3af72ef16755ca4280d0eada7de11d14ef6bb63dc6723168d1f018364e5fdb5",
+        "dist_sha256":  "f3af72ef16755ca4280d0eada7de11d14ef6bb63dc6723168d1f018364e5fdb5",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/JULIA/J4XCL-UT-Paquetes.jl",
+                         "sha256":  "f3af72ef16755ca4280d0eada7de11d14ef6bb63dc6723168d1f018364e5fdb5",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "ml_classification.py",
+        "ext":  ".py",
+        "size":  17606,
+        "prod_sha256":  "f25b991b7f156f6c5d1659d745f997073a305c66561e0755cfdf5c3e0e94a098",
+        "dist_sha256":  "f25b991b7f156f6c5d1659d745f997073a305c66561e0755cfdf5c3e0e94a098",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1334
+    },
+    {
+        "name":  "ml_regression.py",
+        "ext":  ".py",
+        "size":  16854,
+        "prod_sha256":  "f9eb97cb7a4a800ea5ee52eb25e6aa0ac8a589e05bc4eabe8a8d31f38004341c",
+        "dist_sha256":  "f9eb97cb7a4a800ea5ee52eb25e6aa0ac8a589e05bc4eabe8a8d31f38004341c",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  772
+    },
+    {
+        "name":  "MT_Cholesky_Julia.json",
+        "ext":  ".json",
+        "size":  1026,
+        "prod_sha256":  "dc3d582bdb583fd0eb674d82acbbcef0b1555b3c8402442caf7c7f3c077f7a0f",
+        "dist_sha256":  null,
+        "dist_status":  "ausente",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/MT_Cholesky_Julia.json",
+                         "sha256":  "dc3d582bdb583fd0eb674d82acbbcef0b1555b3c8402442caf7c7f3c077f7a0f",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "MT_Cholesky_Python.json",
+        "ext":  ".json",
+        "size":  1032,
+        "prod_sha256":  "07ee64c366346bc345d61a658789497435e3802106e5fe541e624eaa5393dbf2",
+        "dist_sha256":  null,
+        "dist_status":  "ausente",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/MT_Cholesky_Python.json",
+                         "sha256":  "07ee64c366346bc345d61a658789497435e3802106e5fe541e624eaa5393dbf2",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "MT_Cholesky_R.json",
+        "ext":  ".json",
+        "size":  1053,
+        "prod_sha256":  "0883ac1465ac105a717795e6fdf97085a6bb3cc0c37874095f2f8be3af57e095",
+        "dist_sha256":  null,
+        "dist_status":  "ausente",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/MT_Cholesky_R.json",
+                         "sha256":  "0883ac1465ac105a717795e6fdf97085a6bb3cc0c37874095f2f8be3af57e095",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "network_graph.py",
+        "ext":  ".py",
+        "size":  8613,
+        "prod_sha256":  "5935536b4fe8b1f83186a1c15747523d3d578876256fd41fc36c1902f5fa9270",
+        "dist_sha256":  "5935536b4fe8b1f83186a1c15747523d3d578876256fd41fc36c1902f5fa9270",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  716
+    },
+    {
+        "name":  "NEVEN_Chart.json",
+        "ext":  ".json",
+        "size":  4121,
+        "prod_sha256":  "f30c2466dc0407571fb6df6a84712847cd1dba815001b43c39c4bd19dc935746",
+        "dist_sha256":  "f30c2466dc0407571fb6df6a84712847cd1dba815001b43c39c4bd19dc935746",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/functions/NEVEN_Chart.json",
+                         "sha256":  "d58e264ce1b5a48379d1b3cf0e70acdc4b34f197634fe39394eaceffb0fa930b",
+                         "identical":  false,
+                         "differs_only_eol_bom":  true
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  94
+    },
+    {
+        "name":  "neven_linalg_functions.py",
+        "ext":  ".py",
+        "size":  2628,
+        "prod_sha256":  "5196790d1b91d3b97a52a006d4b895727cd0ba48ba058741385e7a823e60f363",
+        "dist_sha256":  null,
+        "dist_status":  "ausente",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/PYTHON/neven_linalg_functions.py",
+                         "sha256":  "5196790d1b91d3b97a52a006d4b895727cd0ba48ba058741385e7a823e60f363",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "package_manager.py",
+        "ext":  ".py",
+        "size":  6016,
+        "prod_sha256":  "af777a50083c7efa899101d28dc6cea60e64bdff77225a384b1d66b9aab72239",
+        "dist_sha256":  "af777a50083c7efa899101d28dc6cea60e64bdff77225a384b1d66b9aab72239",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/PYTHON/package_manager.py",
+                         "sha256":  "af777a50083c7efa899101d28dc6cea60e64bdff77225a384b1d66b9aab72239",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  351
+    },
+    {
+        "name":  "quarto_functions.py",
+        "ext":  ".py",
+        "size":  5141,
+        "prod_sha256":  "d43fa2d42c5b6a795feb97bed35ddf98a8b8093c87e185ba628b7d81f637847a",
+        "dist_sha256":  "d43fa2d42c5b6a795feb97bed35ddf98a8b8093c87e185ba628b7d81f637847a",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/PYTHON/quarto_functions.py",
+                         "sha256":  "d43fa2d42c5b6a795feb97bed35ddf98a8b8093c87e185ba628b7d81f637847a",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  195
+    },
+    {
+        "name":  "R4XCL-0-Interno-1.R",
+        "ext":  ".r",
+        "size":  22102,
+        "prod_sha256":  "d2781d6c16549782f4003aa9c3a02b7c91f3d05c0491d70fbc45c7c3c3595259",
+        "dist_sha256":  "d2781d6c16549782f4003aa9c3a02b7c91f3d05c0491d70fbc45c7c3c3595259",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-0-Interno-1.R",
+                         "sha256":  "d2781d6c16549782f4003aa9c3a02b7c91f3d05c0491d70fbc45c7c3c3595259",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  109
+    },
+    {
+        "name":  "R4XCL-0-Interno-2.R",
+        "ext":  ".r",
+        "size":  11144,
+        "prod_sha256":  "1da8a54b15f53606dbb0b19b38707662560c71804e12919954bc9aaefecb33d4",
+        "dist_sha256":  "1da8a54b15f53606dbb0b19b38707662560c71804e12919954bc9aaefecb33d4",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-0-Interno-2.R",
+                         "sha256":  "1da8a54b15f53606dbb0b19b38707662560c71804e12919954bc9aaefecb33d4",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  116
+    },
+    {
+        "name":  "R4XCL-0-Interno-3.R",
+        "ext":  ".r",
+        "size":  687,
+        "prod_sha256":  "259c9888461d707d8619d84710211107687b57ca536a50e81a2df6c01b8dc2f9",
+        "dist_sha256":  "259c9888461d707d8619d84710211107687b57ca536a50e81a2df6c01b8dc2f9",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-0-Interno-3.R",
+                         "sha256":  "259c9888461d707d8619d84710211107687b57ca536a50e81a2df6c01b8dc2f9",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  18
+    },
+    {
+        "name":  "R4XCL-0-NevenX.jl",
+        "ext":  ".jl",
+        "size":  374,
+        "prod_sha256":  "3a649e8f83d2b41f91576027e13ebc6181ce79be429838725358ace640508b41",
+        "dist_sha256":  "3a649e8f83d2b41f91576027e13ebc6181ce79be429838725358ace640508b41",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-0-NevenX.R",
+        "ext":  ".r",
+        "size":  19010,
+        "prod_sha256":  "3bf61d373cd4e59910692f1029afb6de9100745834b3edca41c17350b7be3f98",
+        "dist_sha256":  "fbf4f23f3bbda49d0fc9479540696ad1fd1b97d3b77d4b52b1c26e4e80c761fc",
+        "dist_status":  "DIFIERE",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-0-NevenX.R",
+                         "sha256":  "3bf61d373cd4e59910692f1029afb6de9100745834b3edca41c17350b7be3f98",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-0-Shared-WebView.R",
+        "ext":  ".r",
+        "size":  676,
+        "prod_sha256":  "2f2683f403eb37ce9e058f63c2778311831b122b20ed22ace9ae0fbaec0164e0",
+        "dist_sha256":  "2f2683f403eb37ce9e058f63c2778311831b122b20ed22ace9ae0fbaec0164e0",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-0-Shared-WebView.R",
+                         "sha256":  "2f2683f403eb37ce9e058f63c2778311831b122b20ed22ace9ae0fbaec0164e0",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-0-UT-Ayuda.R",
+        "ext":  ".r",
+        "size":  3125,
+        "prod_sha256":  "9b52cf5d9694e9f6b4f54b38ca421bba2043f131fc2e61e5735abb7a503b8bc0",
+        "dist_sha256":  "9b52cf5d9694e9f6b4f54b38ca421bba2043f131fc2e61e5735abb7a503b8bc0",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-0-UT-Ayuda.R",
+                         "sha256":  "9b52cf5d9694e9f6b4f54b38ca421bba2043f131fc2e61e5735abb7a503b8bc0",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  18
+    },
+    {
+        "name":  "R4XCL-0-UT-InstalaPaqueterias.R",
+        "ext":  ".r",
+        "size":  12853,
+        "prod_sha256":  "f90851f3710a4db0c603a73fe717d2ad9ba510a9cec9ac660775bdc2aeca7156",
+        "dist_sha256":  "f90851f3710a4db0c603a73fe717d2ad9ba510a9cec9ac660775bdc2aeca7156",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-0-UT-InstalaPaqueterias.R",
+                         "sha256":  "606bf1cfa92cd4b565d9b7a0c5e75664466334a7c6b1b98e483ac696279617e9",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  18
+    },
+    {
+        "name":  "R4XCL-AD-ACP.json",
+        "ext":  ".json",
+        "size":  6172,
+        "prod_sha256":  "92896d5234caa76efb6faf294bd5d6d6a094fdc85255a6a3eac6ff1730e54017",
+        "dist_sha256":  "92896d5234caa76efb6faf294bd5d6d6a094fdc85255a6a3eac6ff1730e54017",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/R4XCL-AD-ACP.json",
+                         "sha256":  "63c63b906db66f7a22c7a559730dabf548117c0e0ce82fe581f9ac7b25950a9b",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  4
+    },
+    {
+        "name":  "R4XCL-AD-ACP.R",
+        "ext":  ".r",
+        "size":  10663,
+        "prod_sha256":  "bf0ff019bbf432829c54c437ed6be6ed55354f18cb430df2e57e1b8e66d50998",
+        "dist_sha256":  "bf0ff019bbf432829c54c437ed6be6ed55354f18cb430df2e57e1b8e66d50998",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-AD-ACP.R",
+                         "sha256":  "10c96ac4f0cfd421e3e2881f0607c862cb8f630c3482c1866a92f540dfec1d11",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  468
+    },
+    {
+        "name":  "R4XCL-AD-ACP.Studio.R",
+        "ext":  ".r",
+        "size":  10082,
+        "prod_sha256":  "f48ce34447bf8b5f16d096691909b0d3109cd80baf7da69750f9f35154eb68d9",
+        "dist_sha256":  "f48ce34447bf8b5f16d096691909b0d3109cd80baf7da69750f9f35154eb68d9",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-AD-ACP.Studio.R",
+                         "sha256":  "f48ce34447bf8b5f16d096691909b0d3109cd80baf7da69750f9f35154eb68d9",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1987
+    },
+    {
+        "name":  "R4XCL-AD-ClusteringJerarquico.json",
+        "ext":  ".json",
+        "size":  5968,
+        "prod_sha256":  "ec147b5da23824d09b84a41f5be6c8ff091c09cf4801a495325405fec3fa2fb1",
+        "dist_sha256":  "ec147b5da23824d09b84a41f5be6c8ff091c09cf4801a495325405fec3fa2fb1",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/R4XCL-AD-ClusteringJerarquico.json",
+                         "sha256":  "f14ee3056dacc4eb14d56809e1ea35f52243720abdaf7181faded4b96eaca2b7",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  12
+    },
+    {
+        "name":  "R4XCL-AD-ClusteringJerarquico.Studio.R",
+        "ext":  ".r",
+        "size":  5764,
+        "prod_sha256":  "bec820aa0e1d9c80236560a15b8e3e1a8971ba9097d65c393304560b2362c45b",
+        "dist_sha256":  "bec820aa0e1d9c80236560a15b8e3e1a8971ba9097d65c393304560b2362c45b",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-AD-ClusteringJerarquico.Studio.R",
+                         "sha256":  "bec820aa0e1d9c80236560a15b8e3e1a8971ba9097d65c393304560b2362c45b",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1818
+    },
+    {
+        "name":  "R4XCL-AD-D3.R",
+        "ext":  ".r",
+        "size":  14478,
+        "prod_sha256":  "6a4d037c306f67cdf469a0496f8219c10bbf7d340763a16e83de3bd8c2bce6e2",
+        "dist_sha256":  "6a4d037c306f67cdf469a0496f8219c10bbf7d340763a16e83de3bd8c2bce6e2",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-AD-D3.R",
+                         "sha256":  "6a4d037c306f67cdf469a0496f8219c10bbf7d340763a16e83de3bd8c2bce6e2",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  3
+    },
+    {
+        "name":  "R4XCL-AD-Dashboard.R",
+        "ext":  ".r",
+        "size":  16627,
+        "prod_sha256":  "15e1a5d3900a88c795e3754e8e85f3acd4c5c9ab744e58a4be8604ad53ec720e",
+        "dist_sha256":  "15e1a5d3900a88c795e3754e8e85f3acd4c5c9ab744e58a4be8604ad53ec720e",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-AD-Dashboard.R",
+                         "sha256":  "15e1a5d3900a88c795e3754e8e85f3acd4c5c9ab744e58a4be8604ad53ec720e",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  3
+    },
+    {
+        "name":  "R4XCL-AD-Esquisse.R",
+        "ext":  ".r",
+        "size":  6716,
+        "prod_sha256":  "acc17d6e11c6639ffdd5d3f08edbd6b57cdb68152fc7387adc984006fe6ac587",
+        "dist_sha256":  "acc17d6e11c6639ffdd5d3f08edbd6b57cdb68152fc7387adc984006fe6ac587",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-AD-Esquisse.R",
+                         "sha256":  "acc17d6e11c6639ffdd5d3f08edbd6b57cdb68152fc7387adc984006fe6ac587",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     },
+                     {
+                         "path":  "src/libreria/R4XCL-AD-Esquisse.R",
+                         "sha256":  "d0cd8aed1662d13d2810e998b1b9414ec65cfc7019f8a2f7a37817f6e3d1f498",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  3
+    },
+    {
+        "name":  "R4XCL-AD-KMediass.json",
+        "ext":  ".json",
+        "size":  7584,
+        "prod_sha256":  "e1cd0f529dda6749a5f655b295be2cce924d85c0b00ea0e7687808cd1ddaff40",
+        "dist_sha256":  "e1cd0f529dda6749a5f655b295be2cce924d85c0b00ea0e7687808cd1ddaff40",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/R4XCL-AD-KMediass.json",
+                         "sha256":  "87ba434b5523627ad976a0be5b53f863f385bfe8efba7b112be7a376dd10faba",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  6
+    },
+    {
+        "name":  "R4XCL-AD-KMediass.R",
+        "ext":  ".r",
+        "size":  8256,
+        "prod_sha256":  "81b812bec9ae534882dbc497b7238e99f6ef4d2b7f98518991e3398b2a47027d",
+        "dist_sha256":  "81b812bec9ae534882dbc497b7238e99f6ef4d2b7f98518991e3398b2a47027d",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-AD-KMediass.R",
+                         "sha256":  "81b812bec9ae534882dbc497b7238e99f6ef4d2b7f98518991e3398b2a47027d",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  22
+    },
+    {
+        "name":  "R4XCL-AD-KMediass.Studio.R",
+        "ext":  ".r",
+        "size":  4150,
+        "prod_sha256":  "da4db2cb78b9de1fd051a97a48f82df645ef87941c584aad8b84930337e6f393",
+        "dist_sha256":  "da4db2cb78b9de1fd051a97a48f82df645ef87941c584aad8b84930337e6f393",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-AD-KMediass.Studio.R",
+                         "sha256":  "da4db2cb78b9de1fd051a97a48f82df645ef87941c584aad8b84930337e6f393",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1303
+    },
+    {
+        "name":  "R4XCL-AD-Map.R",
+        "ext":  ".r",
+        "size":  6557,
+        "prod_sha256":  "2d33a3ad5dbd5e41bf02a6d7fcd2d46572c24d6348fb8ea5aee0111c24024030",
+        "dist_sha256":  "2d33a3ad5dbd5e41bf02a6d7fcd2d46572c24d6348fb8ea5aee0111c24024030",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-AD-Map.R",
+                         "sha256":  "2d33a3ad5dbd5e41bf02a6d7fcd2d46572c24d6348fb8ea5aee0111c24024030",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  3
+    },
+    {
+        "name":  "R4XCL-AD-NonParRolCor.R",
+        "ext":  ".r",
+        "size":  3956,
+        "prod_sha256":  "49a46fc3fa5101c18d201e45c0f45fdc62f40b3386e7caa130a0fdd6d0cb9aac",
+        "dist_sha256":  "49a46fc3fa5101c18d201e45c0f45fdc62f40b3386e7caa130a0fdd6d0cb9aac",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-AD-NonParRolCor.R",
+                         "sha256":  "49a46fc3fa5101c18d201e45c0f45fdc62f40b3386e7caa130a0fdd6d0cb9aac",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-AD-Pivot.R",
+        "ext":  ".r",
+        "size":  2010,
+        "prod_sha256":  "3966e1162aa6e157e78d90899e81d5a23eee8a7e1ef08705e33f2b64f229b7e9",
+        "dist_sha256":  "3966e1162aa6e157e78d90899e81d5a23eee8a7e1ef08705e33f2b64f229b7e9",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-AD-Pivot.R",
+                         "sha256":  "3966e1162aa6e157e78d90899e81d5a23eee8a7e1ef08705e33f2b64f229b7e9",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-AD-TextMining.R",
+        "ext":  ".r",
+        "size":  4207,
+        "prod_sha256":  "03605a7768022eb4e2fd70d72d42703ad05eec6d060c6ae38c5efc161f2f8dc2",
+        "dist_sha256":  "03605a7768022eb4e2fd70d72d42703ad05eec6d060c6ae38c5efc161f2f8dc2",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-AD-TextMining.R",
+                         "sha256":  "03605a7768022eb4e2fd70d72d42703ad05eec6d060c6ae38c5efc161f2f8dc2",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  10
+    },
+    {
+        "name":  "R4XCL-BD-ObtieneDatos.R",
+        "ext":  ".r",
+        "size":  1544,
+        "prod_sha256":  "acae4d94be8f8e1cd28894a535c57ed293b3bc48027723bb96c9ef134f0aca6b",
+        "dist_sha256":  "acae4d94be8f8e1cd28894a535c57ed293b3bc48027723bb96c9ef134f0aca6b",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-BD-ObtieneDatos.R",
+                         "sha256":  "acae4d94be8f8e1cd28894a535c57ed293b3bc48027723bb96c9ef134f0aca6b",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  6
+    },
+    {
+        "name":  "R4XCL-DS-Wooldridge.json",
+        "ext":  ".json",
+        "size":  30260,
+        "prod_sha256":  "74fc91a1dca2aebca4475b1b0f7290351f10a1013143b411b891b084948aad6b",
+        "dist_sha256":  "74fc91a1dca2aebca4475b1b0f7290351f10a1013143b411b891b084948aad6b",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/R4XCL-DS-Wooldridge.json",
+                         "sha256":  "24c9cd00ab83fa9cf05b759ccd218918d0d3603ce1eef29a03f308af2d54f459",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  314
+    },
+    {
+        "name":  "R4XCL-DS-Wooldridge.R",
+        "ext":  ".r",
+        "size":  3773,
+        "prod_sha256":  "7ca600efd9ddf7bdb1774c522eacb7422f0ff0b35bd0974a95be332502cf1ab5",
+        "dist_sha256":  "7ca600efd9ddf7bdb1774c522eacb7422f0ff0b35bd0974a95be332502cf1ab5",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-DS-Wooldridge.R",
+                         "sha256":  "7ca600efd9ddf7bdb1774c522eacb7422f0ff0b35bd0974a95be332502cf1ab5",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  2
+    },
+    {
+        "name":  "R4XCL-DS-Wooldridge.Studio.R",
+        "ext":  ".r",
+        "size":  4264,
+        "prod_sha256":  "0336a28b218ae6d006e5d83a0ecb962e529de7e0b4a5316b8663b26ed1e167da",
+        "dist_sha256":  "0336a28b218ae6d006e5d83a0ecb962e529de7e0b4a5316b8663b26ed1e167da",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-DS-Wooldridge.Studio.R",
+                         "sha256":  "0336a28b218ae6d006e5d83a0ecb962e529de7e0b4a5316b8663b26ed1e167da",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  11
+    },
+    {
+        "name":  "R4XCL-FX-Aleatorios.R",
+        "ext":  ".r",
+        "size":  9932,
+        "prod_sha256":  "218ec1766a94ca216fbc32e8ebb21452104546422610ba06c4e53c2ebab33499",
+        "dist_sha256":  "218ec1766a94ca216fbc32e8ebb21452104546422610ba06c4e53c2ebab33499",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-FX-Aleatorios.R",
+                         "sha256":  "1a2b85d7161cc27a3a85a2c77f76bb1650c996d367fa286b14b69a63bbd580f8",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  46
+    },
+    {
+        "name":  "R4XCL-FX-Calculos.R",
+        "ext":  ".r",
+        "size":  2430,
+        "prod_sha256":  "52520d090b5e2cec58e8da031756972d7e85e65b964552ae50cd948fc9fc1c47",
+        "dist_sha256":  "52520d090b5e2cec58e8da031756972d7e85e65b964552ae50cd948fc9fc1c47",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-FX-Calculos.R",
+                         "sha256":  "52520d090b5e2cec58e8da031756972d7e85e65b964552ae50cd948fc9fc1c47",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  4
+    },
+    {
+        "name":  "R4XCL-GR-Graficacion.R",
+        "ext":  ".r",
+        "size":  3698,
+        "prod_sha256":  "d07cfba194d4f6f9c59b7a1bf915af2458bee3d720711172ef3258ce2d073355",
+        "dist_sha256":  "d07cfba194d4f6f9c59b7a1bf915af2458bee3d720711172ef3258ce2d073355",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-GR-Graficacion.R",
+                         "sha256":  "d07cfba194d4f6f9c59b7a1bf915af2458bee3d720711172ef3258ce2d073355",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  4
+    },
+    {
+        "name":  "R4XCL-GR-Interactivos.R",
+        "ext":  ".r",
+        "size":  2903,
+        "prod_sha256":  "08fe1b457efe841e8950ab100923a22e373f8a7ef07eb46fdee5006d363545df",
+        "dist_sha256":  "08fe1b457efe841e8950ab100923a22e373f8a7ef07eb46fdee5006d363545df",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-GR-Interactivos.R",
+                         "sha256":  "08fe1b457efe841e8950ab100923a22e373f8a7ef07eb46fdee5006d363545df",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  14
+    },
+    {
+        "name":  "R4XCL-GR-Mapa.R",
+        "ext":  ".r",
+        "size":  2064,
+        "prod_sha256":  "f5a59bd1b84e2b7108d7fb9a0ab29366ed226b43996432af58c41ad8dc9107ff",
+        "dist_sha256":  "f5a59bd1b84e2b7108d7fb9a0ab29366ed226b43996432af58c41ad8dc9107ff",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-GR-Mapa.R",
+                         "sha256":  "f5a59bd1b84e2b7108d7fb9a0ab29366ed226b43996432af58c41ad8dc9107ff",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  8
+    },
+    {
+        "name":  "R4XCL-GR-PlotlyView.R",
+        "ext":  ".r",
+        "size":  2630,
+        "prod_sha256":  "75d117c625010106f0eb6eb4ebd2753e4a0b68a8bdc39259432b790e42eff6f9",
+        "dist_sha256":  "75d117c625010106f0eb6eb4ebd2753e4a0b68a8bdc39259432b790e42eff6f9",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-GR-PlotlyView.R",
+                         "sha256":  "75d117c625010106f0eb6eb4ebd2753e4a0b68a8bdc39259432b790e42eff6f9",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-GR-QuickPlot.R",
+        "ext":  ".r",
+        "size":  4211,
+        "prod_sha256":  "97e2932419240a114378aa112750464b25b42b75c2760aa318ba0959a96aad73",
+        "dist_sha256":  "97e2932419240a114378aa112750464b25b42b75c2760aa318ba0959a96aad73",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-GR-QuickPlot.R",
+                         "sha256":  "97e2932419240a114378aa112750464b25b42b75c2760aa318ba0959a96aad73",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  12
+    },
+    {
+        "name":  "R4XCL-MT-AlgebraLineal.R",
+        "ext":  ".r",
+        "size":  2694,
+        "prod_sha256":  "0abdc1e21bbf6e2bd559d39757c9bb97b0f5acf7eabd67cb005fda050290f4d3",
+        "dist_sha256":  "0abdc1e21bbf6e2bd559d39757c9bb97b0f5acf7eabd67cb005fda050290f4d3",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-MT-AlgebraLineal.R",
+                         "sha256":  "0abdc1e21bbf6e2bd559d39757c9bb97b0f5acf7eabd67cb005fda050290f4d3",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  8
+    },
+    {
+        "name":  "R4XCL-MT-Cholesky.R",
+        "ext":  ".r",
+        "size":  2626,
+        "prod_sha256":  "0a9ad3eaec74cb9fd80ad43f6159c4033fbdac06dfe333a6b613d4a6cc37b67c",
+        "dist_sha256":  null,
+        "dist_status":  "ausente",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-MT-Cholesky.R",
+                         "sha256":  "0a9ad3eaec74cb9fd80ad43f6159c4033fbdac06dfe333a6b613d4a6cc37b67c",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-2SLS.R",
+        "ext":  ".r",
+        "size":  8781,
+        "prod_sha256":  "26df0133fa9843db8187d3e3f92adb9b5865a6d27eb7a7aeebe448815045efae",
+        "dist_sha256":  "26df0133fa9843db8187d3e3f92adb9b5865a6d27eb7a7aeebe448815045efae",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-2SLS.R",
+                         "sha256":  "8ae536ef28b83e4ec15cd5876a205bd9d67866fed2be4a8f7c90e02819a6f48f",
+                         "identical":  false,
+                         "differs_only_eol_bom":  true
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-ArbolDecision.json",
+        "ext":  ".json",
+        "size":  6871,
+        "prod_sha256":  "15f890d239613bc1af3b9fef86b2abc545ae81e40497f4162401cf5ab4dff13a",
+        "dist_sha256":  "15f890d239613bc1af3b9fef86b2abc545ae81e40497f4162401cf5ab4dff13a",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/R4XCL-RG-ArbolDecision.json",
+                         "sha256":  "15f890d239613bc1af3b9fef86b2abc545ae81e40497f4162401cf5ab4dff13a",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-ArbolDecision.R",
+        "ext":  ".r",
+        "size":  5477,
+        "prod_sha256":  "41bc3221d6ce8b5df7be3e104e5867de71c6f7696e9b1fe020d19b2c4829ece8",
+        "dist_sha256":  "41bc3221d6ce8b5df7be3e104e5867de71c6f7696e9b1fe020d19b2c4829ece8",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-ArbolDecision.R",
+                         "sha256":  "41bc3221d6ce8b5df7be3e104e5867de71c6f7696e9b1fe020d19b2c4829ece8",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  13
+    },
+    {
+        "name":  "R4XCL-RG-ArbolDecision.Studio.R",
+        "ext":  ".r",
+        "size":  5661,
+        "prod_sha256":  "dab4652bb3715ad8bd4db0cc4b1da535ea179f73521a4f3580bef9dd19797ec5",
+        "dist_sha256":  "dab4652bb3715ad8bd4db0cc4b1da535ea179f73521a4f3580bef9dd19797ec5",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-ArbolDecision.Studio.R",
+                         "sha256":  "dab4652bb3715ad8bd4db0cc4b1da535ea179f73521a4f3580bef9dd19797ec5",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  477
+    },
+    {
+        "name":  "R4XCL-RG-Binaria.R",
+        "ext":  ".r",
+        "size":  5095,
+        "prod_sha256":  "2e3621852397fa6eb1d0c5227d3450da47f682c4cdf3d7aeda37d3da64dc6c0f",
+        "dist_sha256":  "2e3621852397fa6eb1d0c5227d3450da47f682c4cdf3d7aeda37d3da64dc6c0f",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-Binaria.R",
+                         "sha256":  "7dba8c0889378d39468f460ad21ce2de9041af06c21668d8c519e93de41c77ea",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-DatosPanel.json",
+        "ext":  ".json",
+        "size":  3362,
+        "prod_sha256":  "5c14136677c6d5aefeffc605f7dbd4dbafede4bb5c067611f8179ac5304ba5a6",
+        "dist_sha256":  "5c14136677c6d5aefeffc605f7dbd4dbafede4bb5c067611f8179ac5304ba5a6",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/R4XCL-RG-DatosPanel.json",
+                         "sha256":  "b5220bf3a185c851d7d6a3bb7a0f757129de92a507d6f8fb129260bdd5bb281f",
+                         "identical":  false,
+                         "differs_only_eol_bom":  true
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-DatosPanel.R",
+        "ext":  ".r",
+        "size":  6060,
+        "prod_sha256":  "5fc1fb6262719cd3f8857f19986a9ad3d6388a4d11e7d1d17d25af02a44168d4",
+        "dist_sha256":  "5fc1fb6262719cd3f8857f19986a9ad3d6388a4d11e7d1d17d25af02a44168d4",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-DatosPanel.R",
+                         "sha256":  "5fc1fb6262719cd3f8857f19986a9ad3d6388a4d11e7d1d17d25af02a44168d4",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-DatosPanel.Studio.R",
+        "ext":  ".r",
+        "size":  5933,
+        "prod_sha256":  "624e58cfb30d853e6cce410f71cc3920b3a920b68e477022b56946543fbe0bd1",
+        "dist_sha256":  "624e58cfb30d853e6cce410f71cc3920b3a920b68e477022b56946543fbe0bd1",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-DatosPanel.Studio.R",
+                         "sha256":  "624e58cfb30d853e6cce410f71cc3920b3a920b68e477022b56946543fbe0bd1",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  8
+    },
+    {
+        "name":  "R4XCL-RG-Lineal.json",
+        "ext":  ".json",
+        "size":  3222,
+        "prod_sha256":  "7052bd8b8b1769faad6f3edd04066197aa90400eff5bdd5414b017bed5b15ada",
+        "dist_sha256":  "7052bd8b8b1769faad6f3edd04066197aa90400eff5bdd5414b017bed5b15ada",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/R4XCL-RG-Lineal.json",
+                         "sha256":  "8a2e6bb2e86e5bcb485757c9c722e7b5a97ca386cc782be352eb9866ba922202",
+                         "identical":  false,
+                         "differs_only_eol_bom":  true
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-Lineal.R",
+        "ext":  ".r",
+        "size":  5987,
+        "prod_sha256":  "9f5f3c264e1c8132523f331002f385fadc6e6426cfb356970048e1e04781bbac",
+        "dist_sha256":  "9f5f3c264e1c8132523f331002f385fadc6e6426cfb356970048e1e04781bbac",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-Lineal.R",
+                         "sha256":  "9f5f3c264e1c8132523f331002f385fadc6e6426cfb356970048e1e04781bbac",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-Lineal.Studio.R",
+        "ext":  ".r",
+        "size":  8965,
+        "prod_sha256":  "9c95a4f380d3c692187af4917ea47b0c7102a57225d6a7727916cf062808bdc7",
+        "dist_sha256":  "9c95a4f380d3c692187af4917ea47b0c7102a57225d6a7727916cf062808bdc7",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-Lineal.Studio.R",
+                         "sha256":  "9c95a4f380d3c692187af4917ea47b0c7102a57225d6a7727916cf062808bdc7",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  632
+    },
+    {
+        "name":  "R4XCL-RG-Logistica.json",
+        "ext":  ".json",
+        "size":  6412,
+        "prod_sha256":  "47f5e0f25331bb7ee174362d9f0258f1eb547cfe9610c2059eaece18fe8cc70f",
+        "dist_sha256":  "47f5e0f25331bb7ee174362d9f0258f1eb547cfe9610c2059eaece18fe8cc70f",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/R4XCL-RG-Logistica.json",
+                         "sha256":  "47f5e0f25331bb7ee174362d9f0258f1eb547cfe9610c2059eaece18fe8cc70f",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-Logistica.Studio.R",
+        "ext":  ".r",
+        "size":  6203,
+        "prod_sha256":  "3867b90a720bdc3ad737ff2191a02f133aec43a6c379e867b0b840e9a4663d9b",
+        "dist_sha256":  "3867b90a720bdc3ad737ff2191a02f133aec43a6c379e867b0b840e9a4663d9b",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-Logistica.Studio.R",
+                         "sha256":  "3867b90a720bdc3ad737ff2191a02f133aec43a6c379e867b0b840e9a4663d9b",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  482
+    },
+    {
+        "name":  "R4XCL-RG-ML-Avanzado.R",
+        "ext":  ".r",
+        "size":  20487,
+        "prod_sha256":  "3fdfa32fdb254239ce875377ec57ea1138ea1085f3b3be4c7b229e7599375e3a",
+        "dist_sha256":  "3fdfa32fdb254239ce875377ec57ea1138ea1085f3b3be4c7b229e7599375e3a",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-Poisson.json",
+        "ext":  ".json",
+        "size":  5727,
+        "prod_sha256":  "26a58cd613a2aab8443d58fc1443de605f6e8c359316b8f635f696181a77ceb6",
+        "dist_sha256":  "26a58cd613a2aab8443d58fc1443de605f6e8c359316b8f635f696181a77ceb6",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/R4XCL-RG-Poisson.json",
+                         "sha256":  "26a58cd613a2aab8443d58fc1443de605f6e8c359316b8f635f696181a77ceb6",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-Poisson.R",
+        "ext":  ".r",
+        "size":  4915,
+        "prod_sha256":  "03f8715a18fa44a90cae8f45367095c0ee485336f5369b482553036dbcf54f66",
+        "dist_sha256":  "03f8715a18fa44a90cae8f45367095c0ee485336f5369b482553036dbcf54f66",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-Poisson.R",
+                         "sha256":  "03f8715a18fa44a90cae8f45367095c0ee485336f5369b482553036dbcf54f66",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  7
+    },
+    {
+        "name":  "R4XCL-RG-Poisson.Studio.R",
+        "ext":  ".r",
+        "size":  5948,
+        "prod_sha256":  "54f8fa1f4bae609d4edb77978b8ced70d8d0771bba93756207eaac1e8f8a2798",
+        "dist_sha256":  "54f8fa1f4bae609d4edb77978b8ced70d8d0771bba93756207eaac1e8f8a2798",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-Poisson.Studio.R",
+                         "sha256":  "54f8fa1f4bae609d4edb77978b8ced70d8d0771bba93756207eaac1e8f8a2798",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  482
+    },
+    {
+        "name":  "R4XCL-RG-ROC.R",
+        "ext":  ".r",
+        "size":  4684,
+        "prod_sha256":  "4102c0088a85704ddd19743865d6bbe7be1347285efab868578aca54a80000b3",
+        "dist_sha256":  null,
+        "dist_status":  "ausente",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-ROC.R",
+                         "sha256":  "4102c0088a85704ddd19743865d6bbe7be1347285efab868578aca54a80000b3",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-SeriesTiempo.json",
+        "ext":  ".json",
+        "size":  6471,
+        "prod_sha256":  "dffea2c31c1ce73872c185f8f64759a0809effad293e437b81027565386cca8e",
+        "dist_sha256":  "dffea2c31c1ce73872c185f8f64759a0809effad293e437b81027565386cca8e",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/R4XCL-RG-SeriesTiempo.json",
+                         "sha256":  "dffea2c31c1ce73872c185f8f64759a0809effad293e437b81027565386cca8e",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-SeriesTiempo.R",
+        "ext":  ".r",
+        "size":  10301,
+        "prod_sha256":  "769d47f26904f87d70c8f50aba619ae181c6e13839bdd3c969f48aa070bfb8f0",
+        "dist_sha256":  "769d47f26904f87d70c8f50aba619ae181c6e13839bdd3c969f48aa070bfb8f0",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-SeriesTiempo.R",
+                         "sha256":  "769d47f26904f87d70c8f50aba619ae181c6e13839bdd3c969f48aa070bfb8f0",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  17
+    },
+    {
+        "name":  "R4XCL-RG-SeriesTiempo.Studio.R",
+        "ext":  ".r",
+        "size":  10400,
+        "prod_sha256":  "cea08206436a826a2b6a917e645e4fdcdc0b5d22afbad2f8da965760e946cde4",
+        "dist_sha256":  "cea08206436a826a2b6a917e645e4fdcdc0b5d22afbad2f8da965760e946cde4",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-SeriesTiempo.Studio.R",
+                         "sha256":  "cea08206436a826a2b6a917e645e4fdcdc0b5d22afbad2f8da965760e946cde4",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  708
+    },
+    {
+        "name":  "R4XCL-RG-SVM.json",
+        "ext":  ".json",
+        "size":  6878,
+        "prod_sha256":  "d17c259ee6bc46b5f9cee33b37d4f64ff25c2a198de81080241007b5f084faa3",
+        "dist_sha256":  "d17c259ee6bc46b5f9cee33b37d4f64ff25c2a198de81080241007b5f084faa3",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/R4XCL-RG-SVM.json",
+                         "sha256":  "d17c259ee6bc46b5f9cee33b37d4f64ff25c2a198de81080241007b5f084faa3",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-SVM.R",
+        "ext":  ".r",
+        "size":  2820,
+        "prod_sha256":  "1cec87b445ea01e409e12d53b3bfa626b15916b86b2cee6d9a9d3c7234e38b11",
+        "dist_sha256":  "1cec87b445ea01e409e12d53b3bfa626b15916b86b2cee6d9a9d3c7234e38b11",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-SVM.R",
+                         "sha256":  "1cec87b445ea01e409e12d53b3bfa626b15916b86b2cee6d9a9d3c7234e38b11",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-SVM.Studio.R",
+        "ext":  ".r",
+        "size":  5394,
+        "prod_sha256":  "ebd6587c84898d6547b2d459af56112e3806fa7133292f44aae33f94ae7f8bea",
+        "dist_sha256":  "ebd6587c84898d6547b2d459af56112e3806fa7133292f44aae33f94ae7f8bea",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-SVM.Studio.R",
+                         "sha256":  "ebd6587c84898d6547b2d459af56112e3806fa7133292f44aae33f94ae7f8bea",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  477
+    },
+    {
+        "name":  "R4XCL-RG-Tobit.json",
+        "ext":  ".json",
+        "size":  5918,
+        "prod_sha256":  "1e4d017873c23027c55695048bc9a51aa55153e8f7e83955d60e317237e48962",
+        "dist_sha256":  "1e4d017873c23027c55695048bc9a51aa55153e8f7e83955d60e317237e48962",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/R4XCL-RG-Tobit.json",
+                         "sha256":  "1e4d017873c23027c55695048bc9a51aa55153e8f7e83955d60e317237e48962",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-RG-Tobit.R",
+        "ext":  ".r",
+        "size":  4619,
+        "prod_sha256":  "058c6e9b1843f66563738296ecf4ef44ba3dcfc50c2793e80018dbf2bc128d1f",
+        "dist_sha256":  "058c6e9b1843f66563738296ecf4ef44ba3dcfc50c2793e80018dbf2bc128d1f",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-Tobit.R",
+                         "sha256":  "058c6e9b1843f66563738296ecf4ef44ba3dcfc50c2793e80018dbf2bc128d1f",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  5
+    },
+    {
+        "name":  "R4XCL-RG-Tobit.Studio.R",
+        "ext":  ".r",
+        "size":  7021,
+        "prod_sha256":  "a91ec733bb032c8d7ce52439cc64475a5e048dcbd9ef6b6c9752ba7a9cd82e82",
+        "dist_sha256":  "a91ec733bb032c8d7ce52439cc64475a5e048dcbd9ef6b6c9752ba7a9cd82e82",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-RG-Tobit.Studio.R",
+                         "sha256":  "a91ec733bb032c8d7ce52439cc64475a5e048dcbd9ef6b6c9752ba7a9cd82e82",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  8
+    },
+    {
+        "name":  "R4XCL-UT-Paquetes.R",
+        "ext":  ".r",
+        "size":  2483,
+        "prod_sha256":  "7a83cbeecc5229a35160dc12d8b0604dc6dae1592a61daa893c84445de994a94",
+        "dist_sha256":  "7a83cbeecc5229a35160dc12d8b0604dc6dae1592a61daa893c84445de994a94",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "R4XCL-UT-Pivote.R",
+        "ext":  ".r",
+        "size":  9878,
+        "prod_sha256":  "1a3a8f5a433ae01a838a1776cb513acd9ebf1d0e346172f7a4bcc7a67494bd4c",
+        "dist_sha256":  "1a3a8f5a433ae01a838a1776cb513acd9ebf1d0e346172f7a4bcc7a67494bd4c",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/R4XCL-UT-Pivote.R",
+                         "sha256":  "1a3a8f5a433ae01a838a1776cb513acd9ebf1d0e346172f7a4bcc7a67494bd4c",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  4
+    },
+    {
+        "name":  "RG_2SLS.json",
+        "ext":  ".json",
+        "size":  3403,
+        "prod_sha256":  "5266f9b673496214a18f375ea67fa25f5642eb87b30c90f70534c544b92fbd70",
+        "dist_sha256":  "5266f9b673496214a18f375ea67fa25f5642eb87b30c90f70534c544b92fbd70",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_2SLS.json",
+                         "sha256":  "5266f9b673496214a18f375ea67fa25f5642eb87b30c90f70534c544b92fbd70",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "RG_2SLS.Studio.R",
+        "ext":  ".r",
+        "size":  11222,
+        "prod_sha256":  "d7d9247ea5d48eb29bc8b68bee65d405541b7550a26123d9440021454626b731",
+        "dist_sha256":  "d7d9247ea5d48eb29bc8b68bee65d405541b7550a26123d9440021454626b731",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_2SLS.Studio.R",
+                         "sha256":  "e6df7aafde9fad31f3490517e7a80d20c1ccf79bd9b0ed300c3b09bab0417c96",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     },
+                     {
+                         "path":  "src/libreria/R/RG_2SLS.Studio.R",
+                         "sha256":  "d7d9247ea5d48eb29bc8b68bee65d405541b7550a26123d9440021454626b731",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1091
+    },
+    {
+        "name":  "RG_Davidson_MacKinnon.json",
+        "ext":  ".json",
+        "size":  5952,
+        "prod_sha256":  "21b3d343e095dce2fcb6ad53679d2f2932e0f263e5e585761c8a53593af33992",
+        "dist_sha256":  "21b3d343e095dce2fcb6ad53679d2f2932e0f263e5e585761c8a53593af33992",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_Davidson_MacKinnon.json",
+                         "sha256":  "54a17b2ab4e1668ac337b2d76299259da1fd85011653b04fdcde5cac7969ea46",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  10
+    },
+    {
+        "name":  "RG_Davidson_MacKinnon.Studio.R",
+        "ext":  ".r",
+        "size":  6224,
+        "prod_sha256":  "81b879a533361ce2821edb75c84d0cd8fac03df0fc9bbb54eed9e11a01aaf38b",
+        "dist_sha256":  "81b879a533361ce2821edb75c84d0cd8fac03df0fc9bbb54eed9e11a01aaf38b",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_Davidson_MacKinnon.Studio.R",
+                         "sha256":  "81b879a533361ce2821edb75c84d0cd8fac03df0fc9bbb54eed9e11a01aaf38b",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  960
+    },
+    {
+        "name":  "RG_FGLS.json",
+        "ext":  ".json",
+        "size":  5503,
+        "prod_sha256":  "be9044071ed34d242f8a9485de053de35b298a3c1597ad250cef0cfc8ccbfc93",
+        "dist_sha256":  "be9044071ed34d242f8a9485de053de35b298a3c1597ad250cef0cfc8ccbfc93",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_FGLS.json",
+                         "sha256":  "ccb5f05c87b75c3d7784161a00106ce54b6d6b83c64f210e0a74228786fa1616",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  13
+    },
+    {
+        "name":  "RG_FGLS.Studio.R",
+        "ext":  ".r",
+        "size":  6561,
+        "prod_sha256":  "1e88aae1e3dfd2729c26b6c2c59c282c7849d1cc7e995f095af6fc74dbb7681a",
+        "dist_sha256":  "1e88aae1e3dfd2729c26b6c2c59c282c7849d1cc7e995f095af6fc74dbb7681a",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_FGLS.Studio.R",
+                         "sha256":  "1e88aae1e3dfd2729c26b6c2c59c282c7849d1cc7e995f095af6fc74dbb7681a",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1186
+    },
+    {
+        "name":  "RG_HECKIT.json",
+        "ext":  ".json",
+        "size":  6161,
+        "prod_sha256":  "7082e1ed22e0e26b65b36daae1c5fa7bffe0750dc8959cf1d6d9346a878b2842",
+        "dist_sha256":  "7082e1ed22e0e26b65b36daae1c5fa7bffe0750dc8959cf1d6d9346a878b2842",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_HECKIT.json",
+                         "sha256":  "a89510c90a11ca29ba073f7ef526d76ccc0037a86f4046af55abc8735e38b561",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  44
+    },
+    {
+        "name":  "RG_HECKIT.Studio.R",
+        "ext":  ".r",
+        "size":  9144,
+        "prod_sha256":  "d26193cb28eaae4c38d2dedca7242403ebf895642333630cccd8dbae267e7a3f",
+        "dist_sha256":  "d26193cb28eaae4c38d2dedca7242403ebf895642333630cccd8dbae267e7a3f",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_HECKIT.Studio.R",
+                         "sha256":  "039de184c4aa8bc26fd2fdf2d0a004a6145a4ed68ca2117cdd4b32cb40b90ced",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     },
+                     {
+                         "path":  "src/libreria/R/RG_HECKIT.Studio.R",
+                         "sha256":  "d26193cb28eaae4c38d2dedca7242403ebf895642333630cccd8dbae267e7a3f",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1087
+    },
+    {
+        "name":  "RG_Newey_West.json",
+        "ext":  ".json",
+        "size":  5844,
+        "prod_sha256":  "7cbd306a5f50e0ee927754e15e12db615589507af4c1dbe3d32ec433c7284626",
+        "dist_sha256":  "7cbd306a5f50e0ee927754e15e12db615589507af4c1dbe3d32ec433c7284626",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_Newey_West.json",
+                         "sha256":  "82497d38db0d2b22a07342414b4eaa2e73bf5d2910fd9a12cd47ea3b36aef90b",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  16
+    },
+    {
+        "name":  "RG_Newey_West.Studio.R",
+        "ext":  ".r",
+        "size":  5211,
+        "prod_sha256":  "1903db4a5c8ffbd0188baf550f184fac234ce79e4f684b9f64f7c61c7a75891f",
+        "dist_sha256":  "1903db4a5c8ffbd0188baf550f184fac234ce79e4f684b9f64f7c61c7a75891f",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_Newey_West.Studio.R",
+                         "sha256":  "1903db4a5c8ffbd0188baf550f184fac234ce79e4f684b9f64f7c61c7a75891f",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  933
+    },
+    {
+        "name":  "RG_RESET.json",
+        "ext":  ".json",
+        "size":  6483,
+        "prod_sha256":  "254ddb840a4505c70f2e358531942af867ac5aa24302e86e27e3ae3b31f4e0db",
+        "dist_sha256":  "254ddb840a4505c70f2e358531942af867ac5aa24302e86e27e3ae3b31f4e0db",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_RESET.json",
+                         "sha256":  "928871b8be884cba30560b2af36985f802a173487841fbe15844e13c68d73563",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  14
+    },
+    {
+        "name":  "RG_RESET.Studio.R",
+        "ext":  ".r",
+        "size":  5373,
+        "prod_sha256":  "f5564952f8bb9b75fda60f926f9bcb2f87acdaf24de449dab20965afe08ea8e1",
+        "dist_sha256":  "f5564952f8bb9b75fda60f926f9bcb2f87acdaf24de449dab20965afe08ea8e1",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_RESET.Studio.R",
+                         "sha256":  "f5564952f8bb9b75fda60f926f9bcb2f87acdaf24de449dab20965afe08ea8e1",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1117
+    },
+    {
+        "name":  "RG_ROC.json",
+        "ext":  ".json",
+        "size":  1433,
+        "prod_sha256":  "f790a4946fb0ebd717c203ed6fad5a31effefa563634af172fc384a2231a144c",
+        "dist_sha256":  null,
+        "dist_status":  "ausente",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/RG_ROC.json",
+                         "sha256":  "f790a4946fb0ebd717c203ed6fad5a31effefa563634af172fc384a2231a144c",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "SIDECAR_FORMAT.md",
+        "ext":  ".md",
+        "size":  10474,
+        "prod_sha256":  "551329d1f1c6d74f7172c8f4494efbd2c920e7f94c474bc2f13dc5e9585ae77a",
+        "dist_sha256":  "551329d1f1c6d74f7172c8f4494efbd2c920e7f94c474bc2f13dc5e9585ae77a",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/docs/SIDECAR_FORMAT.md",
+                         "sha256":  "1cae3909ac8ed48815f3f0b44008e14674f69e5a82f32f3b97e975ec7528fd96",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  17
+    },
+    {
+        "name":  "ST_ECM.json",
+        "ext":  ".json",
+        "size":  6681,
+        "prod_sha256":  "fcef6b135117345efe77dcfac06ce3df27f1016627a45e286d8a478c7859425c",
+        "dist_sha256":  "fcef6b135117345efe77dcfac06ce3df27f1016627a45e286d8a478c7859425c",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/ST_ECM.json",
+                         "sha256":  "832cad80540ac85603a75697cf48aebd8d3df6678fa3096c33adf30de9062225",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  54
+    },
+    {
+        "name":  "ST_ECM.Studio.R",
+        "ext":  ".r",
+        "size":  9229,
+        "prod_sha256":  "264af6109b1d54cac9df8470f8451ac92b2052e08eecc9a5336e9fa1dbae129b",
+        "dist_sha256":  "264af6109b1d54cac9df8470f8451ac92b2052e08eecc9a5336e9fa1dbae129b",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/ST_ECM.Studio.R",
+                         "sha256":  "264af6109b1d54cac9df8470f8451ac92b2052e08eecc9a5336e9fa1dbae129b",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  875
+    },
+    {
+        "name":  "ST_VAR.json",
+        "ext":  ".json",
+        "size":  6203,
+        "prod_sha256":  "c8b1adcccd99b0c18c3785b841cc8dee4f1e1eb532eab0fedb333e15c139014d",
+        "dist_sha256":  "c8b1adcccd99b0c18c3785b841cc8dee4f1e1eb532eab0fedb333e15c139014d",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/ST_VAR.json",
+                         "sha256":  "ffa4263796d2a68c0241b14ddaadbdd715dcb37c1155483ad583e9a350be78a4",
+                         "identical":  false,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  27
+    },
+    {
+        "name":  "ST_VAR.Studio.R",
+        "ext":  ".r",
+        "size":  7307,
+        "prod_sha256":  "1d729d3585ee5b0c2e1896767ee8486ab08cd1f54deb48c3f002a6bbcbfd1553",
+        "dist_sha256":  "1d729d3585ee5b0c2e1896767ee8486ab08cd1f54deb48c3f002a6bbcbfd1553",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/ST_VAR.Studio.R",
+                         "sha256":  "1d729d3585ee5b0c2e1896767ee8486ab08cd1f54deb48c3f002a6bbcbfd1553",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1433
+    },
+    {
+        "name":  "text_analysis.py",
+        "ext":  ".py",
+        "size":  21664,
+        "prod_sha256":  "6def342f3a719ac3f16036f0377be6c7f66bbac1402c7d74524b5a30116aff12",
+        "dist_sha256":  "6def342f3a719ac3f16036f0377be6c7f66bbac1402c7d74524b5a30116aff12",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  3098
+    },
+    {
+        "name":  "timeline_viewer.py",
+        "ext":  ".py",
+        "size":  8251,
+        "prod_sha256":  "98d785e94ed86a16169ea3fa75535254225be26b37aa76d557297c0d7e39e5ef",
+        "dist_sha256":  "98d785e94ed86a16169ea3fa75535254225be26b37aa76d557297c0d7e39e5ef",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  748
+    },
+    {
+        "name":  "TM_TextAnalysis.json",
+        "ext":  ".json",
+        "size":  2764,
+        "prod_sha256":  "ea3275ce8e3c671c3c1d646c52a4539b845a0c5613f9f4ea0d2945389d091a1e",
+        "dist_sha256":  "ea3275ce8e3c671c3c1d646c52a4539b845a0c5613f9f4ea0d2945389d091a1e",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/TM_TextAnalysis.json",
+                         "sha256":  "ea3275ce8e3c671c3c1d646c52a4539b845a0c5613f9f4ea0d2945389d091a1e",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  2
+    },
+    {
+        "name":  "TM_TextAnalysis.Studio.py",
+        "ext":  ".py",
+        "size":  24139,
+        "prod_sha256":  "24d813f3978be6c99da55529bc330f9447d62911d7491302fcdb5c6a8a17c5cd",
+        "dist_sha256":  "24d813f3978be6c99da55529bc330f9447d62911d7491302fcdb5c6a8a17c5cd",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/TM_TextAnalysis.Studio.py",
+                         "sha256":  "24d813f3978be6c99da55529bc330f9447d62911d7491302fcdb5c6a8a17c5cd",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1138
+    },
+    {
+        "name":  "UC_EjemploAvanzado.json",
+        "ext":  ".json",
+        "size":  3512,
+        "prod_sha256":  "13b8920279dd6eb3bee66992e45fcf8f7a7f5110c5a4cc5e02d9f4517a120f4f",
+        "dist_sha256":  "13b8920279dd6eb3bee66992e45fcf8f7a7f5110c5a4cc5e02d9f4517a120f4f",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/UC_EjemploAvanzado.json",
+                         "sha256":  "13b8920279dd6eb3bee66992e45fcf8f7a7f5110c5a4cc5e02d9f4517a120f4f",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "UC_EjemploAvanzado.Studio.R",
+        "ext":  ".r",
+        "size":  4924,
+        "prod_sha256":  "b991789fdd6ebf99ed5447c9eb14b8788f2412b2e643e269cbefbf5ef2a4029c",
+        "dist_sha256":  "b991789fdd6ebf99ed5447c9eb14b8788f2412b2e643e269cbefbf5ef2a4029c",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/UC_EjemploAvanzado.Studio.R",
+                         "sha256":  "b991789fdd6ebf99ed5447c9eb14b8788f2412b2e643e269cbefbf5ef2a4029c",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  627
+    },
+    {
+        "name":  "UC_EjemploBasico.json",
+        "ext":  ".json",
+        "size":  1617,
+        "prod_sha256":  "8069042824e4fe2102c81e7e7e66cf7021801d80deb8329346633453d1129c26",
+        "dist_sha256":  "8069042824e4fe2102c81e7e7e66cf7021801d80deb8329346633453d1129c26",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/UC_EjemploBasico.json",
+                         "sha256":  "8069042824e4fe2102c81e7e7e66cf7021801d80deb8329346633453d1129c26",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "UC_EjemploBasico.Studio.R",
+        "ext":  ".r",
+        "size":  2673,
+        "prod_sha256":  "01303356e255226bd525cb5f29d1443fe284559cce9fd3bde0abd9f34b4d6742",
+        "dist_sha256":  "01303356e255226bd525cb5f29d1443fe284559cce9fd3bde0abd9f34b4d6742",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/UC_EjemploBasico.Studio.R",
+                         "sha256":  "01303356e255226bd525cb5f29d1443fe284559cce9fd3bde0abd9f34b4d6742",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  384
+    },
+    {
+        "name":  "UC_EjemploFactoMineR.json",
+        "ext":  ".json",
+        "size":  2348,
+        "prod_sha256":  "85422c4dc6b8fe9b98ad9ba69f33cde771dcf4369b533b641519e30d415586ed",
+        "dist_sha256":  "85422c4dc6b8fe9b98ad9ba69f33cde771dcf4369b533b641519e30d415586ed",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/Install/functions/UC_EjemploFactoMineR.json",
+                         "sha256":  "85422c4dc6b8fe9b98ad9ba69f33cde771dcf4369b533b641519e30d415586ed",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  0
+    },
+    {
+        "name":  "UC_EjemploFactoMineR.Studio.R",
+        "ext":  ".r",
+        "size":  10432,
+        "prod_sha256":  "1247995d6d48c57c502bc223158e74568b7ab427b12488e9f2700900a0645155",
+        "dist_sha256":  "1247995d6d48c57c502bc223158e74568b7ab427b12488e9f2700900a0645155",
+        "dist_status":  "igual",
+        "repo":  [
+                     {
+                         "path":  "src/libreria/R/UC_EjemploFactoMineR.Studio.R",
+                         "sha256":  "1247995d6d48c57c502bc223158e74568b7ab427b12488e9f2700900a0645155",
+                         "identical":  true,
+                         "differs_only_eol_bom":  false
+                     }
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  1407
+    },
+    {
+        "name":  "z_geo_live.py",
+        "ext":  ".py",
+        "size":  5017,
+        "prod_sha256":  "9942f16026e02cac7587c52092f51d32f10a5317b26d33a62a17641f6f45a831",
+        "dist_sha256":  "9942f16026e02cac7587c52092f51d32f10a5317b26d33a62a17641f6f45a831",
+        "dist_status":  "igual",
+        "repo":  [
+
+                 ],
+        "bom":  false,
+        "nonascii_bytes":  6
+    }
+]

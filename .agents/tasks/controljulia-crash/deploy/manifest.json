@@ -1,0 +1,15 @@
+{
+    "branch":  "controljulia-crash",
+    "commit":  "2b2ad4afc4f5a989061ca2403139959ad1edbc44",
+    "generated":  "2026-11-28T22:17:41",
+    "files":  [
+                  {
+                      "name":  "ControlJulia.exe",
+                      "kind":  "binary",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\controljulia-crash\\src\\Build\\ControlJulia\\Release\\ControlJulia.exe",
+                      "destination":  "C:\\NEVEN\\ControlJulia.exe",
+                      "sha256_source":  "3AA2F23F8F9E5461C9D9A5A553D18F422A7AE4AC2F71BC22D2228A26920F66CA",
+                      "sha256_destination_current":  "AA80B02D285176DAAAF467B665EAEEA7F10D43EF47634EB850421A520D5BECDE"
+                  }
+              ]
+}

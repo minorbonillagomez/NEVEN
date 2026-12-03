@@ -1,0 +1,9 @@
+﻿{
+    "reviewDoc":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\julia-argnames\\review.md",
+    "verdict":  "APPROVED",
+    "findings":  [
+                     "Sin ayuda por argumento en Julia (no bloqueante): el XLL rotula las casillas \"Argument\"; documentado en CONTRATO 3a. Ampliar ListFunctions/ListScriptFunctions si se quiere.",
+                     "DataLab Julia no probado contra ControlJulia vivo: primera prueba real en Data Lab con AD_Descriptiva; parametros numericos como texto darian MethodError.",
+                     "startup.jl conserva el ListFunctions original; solo lo tapa functions.jl al cargarse."
+                 ]
+}

@@ -1,0 +1,4535 @@
+{
+ "modo": "informe",
+ "produccion": null,
+ "repositorio": {
+  "aliases": 62,
+  "conteo_funciones": {
+   "J": {
+    "alias": 11,
+    "excel": 32,
+    "interna": 23,
+    "studio": 2
+   },
+   "P": {
+    "excel": 33,
+    "sin_registro": 16,
+    "studio": 1
+   },
+   "R": {
+    "excel": 59,
+    "interna": 31,
+    "studio": 33
+   }
+  },
+  "decisiones": {
+   "D1_funciones_con_CentrarDatos": [],
+   "D1_funciones_con_Escala": [
+    "R:AD_ACP.C",
+    "R:AD_ArbolDeDecision.C",
+    "R:AD_KMedias.C",
+    "R:AD_KmediasClasificar",
+    "R:DavidsonMacKinnon",
+    "R:ECM",
+    "R:FGLS",
+    "R:Heckit",
+    "R:Jerarquico",
+    "R:MR_2SLS",
+    "R:MR_Binario.C",
+    "R:MR_Lineal",
+    "R:NeweyWest",
+    "R:RESET",
+    "R:VAR"
+   ],
+   "D2_y_primero": [
+    "R:AD_ArbolDeDecision.C",
+    "R:GR_Graficos.D",
+    "R:MR_2SLS",
+    "R:MR_Binario.C",
+    "R:MR_Lineal",
+    "R:MR_PanelData.C",
+    "R:MR_Poisson.C",
+    "R:MR_ROC",
+    "R:MR_SVM",
+    "R:MR_Tobit.C"
+   ],
+   "D3_posicion_de_TipoOutput": {
+    "1": 1,
+    "2": 9,
+    "3": 5,
+    "4": 32,
+    "5": 5,
+    "6": 13,
+    "7": 1,
+    "8": 3,
+    "9": 1,
+    "None": 45
+   },
+   "D5_ficheros_con_R4XCL_Error": [
+    "R4XCL-0-NevenX.R",
+    "R4XCL-AD-ACP.R",
+    "R4XCL-MT-Cholesky.R",
+    "R4XCL-RG-2SLS.R",
+    "R4XCL-RG-ROC.R"
+   ],
+   "D5_ficheros_con_formato_NEVEN": [],
+   "D6_nombres_con_prefijo_de_familia_o_sufijo_C": [
+    "J:JC_Archivos",
+    "J:JC_Transformar",
+    "J:JC_Utilidades",
+    "J:JML_Clasificacion",
+    "J:JML_Clustering",
+    "J:JML_Estadistica",
+    "J:JML_KNN",
+    "J:JML_Regresion",
+    "J:JM_Algebra",
+    "J:JM_Calculo",
+    "J:JM_Cholesky",
+    "J:JM_EDO",
+    "J:JO_Optimizar",
+    "R:AD_ACP.C",
+    "R:AD_ArbolDeDecision.C",
+    "R:AD_KMedias.C",
+    "R:AD_KmediasClasificar",
+    "R:AD_NonParRolCor",
+    "R:AD_prueba",
+    "R:DB_Pivote",
+    "R:DB_Recodificar",
+    "R:DB_Unicos",
+    "R:DB_Union",
+    "R:DS_ObtenerDatos",
+    "R:DS_Wooldridge",
+    "R:FX_AleatorioNormal",
+    "R:FX_AleatorioUniforme",
+    "R:FX_Distancias",
+    "R:FX_Muestreo",
+    "R:GR_GraficoInteractivo",
+    "R:GR_Graficos.D",
+    "R:GR_PlotlyView",
+    "R:GR_QuickPlot",
+    "R:MM_Algebra.C",
+    "R:MM_Cholesky",
+    "R:MP_MapaISO03",
+    "R:MR_2SLS",
+    "R:MR_Binario.C",
+    "R:MR_Lineal",
+    "R:MR_PanelData.C",
+    "R:MR_Poisson.C",
+    "R:MR_ROC",
+    "R:MR_SVM",
+    "R:MR_Tobit.C",
+    "R:ST_Autoregresivos",
+    "R:ST_Filtro",
+    "R:ST_SeriesTemporales",
+    "R:TM_TextMining",
+    "R:UT_Computo_Vars"
+   ]
+  },
+  "ficheros_codigo": 109,
+  "firmas": {
+   "J:ACP": {
+    "issues": [
+     "pos2 es 'n_componentes' (esperado SetDatosY)",
+     "pos3 es 'TipoOutput' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 3,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "J:ArbolDecision": {
+    "issues": [
+     "pos3 es 'max_depth' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "J:GradientBoosting": {
+    "issues": [
+     "pos3 es 'n_estimadores' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "J:Instalar": {
+    "issues": [
+     "pos1 es 'paquetes' (esperado SetDatosX)",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "J:InteresCompuesto": {
+    "issues": [
+     "pos1 es 'capital' (esperado SetDatosX)",
+     "pos2 es 'tasa' (esperado SetDatosY)",
+     "pos3 es 'periodos' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "J:JC_Archivos": {
+    "issues": [
+     "pos1 es 'Ruta' (esperado SetDatosX)",
+     "pos2 es 'Datos' (esperado SetDatosY)",
+     "pos3 es 'Delimitador' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "Datos"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "J:JC_Transformar": {
+    "issues": [
+     "pos1 es 'Datos' (esperado SetDatosX)",
+     "pos2 es 'Columna' (esperado SetDatosY)",
+     "pos3 es 'Valor' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "Datos"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "J:JC_Utilidades": {
+    "issues": [
+     "pos1 es 'P1' (esperado SetDatosX)",
+     "pos2 es 'P2' (esperado SetDatosY)",
+     "pos3 es 'P3' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "J:JML_Clasificacion": {
+    "issues": [
+     "pos3 es 'K' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "J:JML_Clustering": {
+    "issues": [
+     "pos2 es 'K' (esperado SetDatosY)",
+     "pos3 es 'Semilla' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "J:JML_Estadistica": {
+    "issues": [
+     "pos3 es 'TipoOutput' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 3,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "J:JML_KNN": {
+    "issues": [
+     "pos3 es 'K' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "J:JML_Regresion": {
+    "issues": [
+     "pos3 es 'Parametro' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "J:JM_Algebra": {
+    "issues": [
+     "pos1 es 'Matriz' (esperado SetDatosX)",
+     "pos2 es 'VectorB' (esperado SetDatosY)",
+     "pos3 es 'TipoOutput' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "Matriz"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 3,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "J:JM_Calculo": {
+    "issues": [
+     "pos1 es 'VectorX' (esperado SetDatosX)",
+     "pos2 es 'VectorY' (esperado SetDatosY)",
+     "pos3 es 'Parametro' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "VectorX",
+     "VectorY"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "J:JM_Cholesky": {
+    "issues": [
+     "pos1 es 'Matriz' (esperado SetDatosX)",
+     "pos2 es 'TipoOutput' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "Matriz"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 2,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "J:JM_EDO": {
+    "issues": [
+     "pos1 es 'VectorX' (esperado SetDatosX)",
+     "pos2 es 'VectorY' (esperado SetDatosY)",
+     "pos3 es 'Parametro' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "VectorX",
+     "VectorY"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "J:JO_Optimizar": {
+    "issues": [
+     "pos1 es 'Matriz' (esperado SetDatosX)",
+     "pos2 es 'Vector' (esperado SetDatosY)",
+     "pos3 es 'Parametro' (esperado Escala)",
+     "pos4 es 'MaxIter' (esperado Categorica)",
+     "pos5 es 'TipoOutput' (esperado Filtro)",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "Matriz"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 5,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "J:KNN": {
+    "issues": [
+     "pos3 es 'K' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "J:Paquetes": {
+    "issues": [
+     "falta pos1 SetDatosX",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "J:RandomForest": {
+    "issues": [
+     "pos3 es 'n_arboles' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "J:RedNeuronal": {
+    "issues": [
+     "pos3 es 'n_ocultas' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "J:Verificar": {
+    "issues": [
+     "pos1 es 'paquete' (esperado SetDatosX)",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:ACP": {
+    "issues": [
+     "pos1 es 'datos' (esperado SetDatosX)",
+     "pos2 es 'n_componentes' (esperado SetDatosY)",
+     "pos3 es 'TipoOutput' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 3,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:Correlacion": {
+    "issues": [
+     "pos1 es 'datos' (esperado SetDatosX)",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos"
+    ],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:Dashboard": {
+    "issues": [
+     "pos1 es 'datos' (esperado SetDatosX)",
+     "pos2 es 'encabezados' (esperado SetDatosY)",
+     "pos3 es 'layout' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:DataSQL": {
+    "issues": [
+     "pos1 es 'consulta_sql' (esperado SetDatosX)",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:DataStudio": {
+    "issues": [
+     "pos1 es 'ruta_archivo' (esperado SetDatosX)",
+     "pos2 es 'TipoOutput' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 2,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "P:DecisionTree": {
+    "issues": [
+     "pos1 es 'datos_X' (esperado SetDatosX)",
+     "pos2 es 'datos_Y' (esperado SetDatosY)",
+     "pos3 es 'max_depth' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos_X",
+     "datos_Y"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:Descriptiva": {
+    "issues": [
+     "pos1 es 'datos' (esperado SetDatosX)",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos"
+    ],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:Geodata": {
+    "issues": [
+     "pos1 es 'latitudes' (esperado SetDatosX)",
+     "pos2 es 'longitudes' (esperado SetDatosY)",
+     "pos3 es 'datos' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:GradientBoosting": {
+    "issues": [
+     "pos1 es 'datos_X' (esperado SetDatosX)",
+     "pos2 es 'datos_Y' (esperado SetDatosY)",
+     "pos3 es 'n_estimadores' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos_X",
+     "datos_Y"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:GradientBoostingReg": {
+    "issues": [
+     "pos1 es 'datos_X' (esperado SetDatosX)",
+     "pos2 es 'datos_Y' (esperado SetDatosY)",
+     "pos3 es 'n_estimadores' (esperado Escala)",
+     "pos4 es 'nuevos_datos' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos_X",
+     "datos_Y",
+     "nuevos_datos"
+    ],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:KMeans": {
+    "issues": [
+     "pos1 es 'datos' (esperado SetDatosX)",
+     "pos2 es 'K' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos"
+    ],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:KNN": {
+    "issues": [
+     "pos1 es 'datos_X' (esperado SetDatosX)",
+     "pos2 es 'datos_Y' (esperado SetDatosY)",
+     "pos3 es 'K' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos_X",
+     "datos_Y"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:LogisticRegression": {
+    "issues": [
+     "pos1 es 'datos_X' (esperado SetDatosX)",
+     "pos2 es 'datos_Y' (esperado SetDatosY)",
+     "pos3 es 'max_iter' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos_X",
+     "datos_Y"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:Metricas": {
+    "issues": [
+     "pos1 es 'reales' (esperado SetDatosX)",
+     "pos2 es 'predichos' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:NeuralNetwork": {
+    "issues": [
+     "pos1 es 'datos_X' (esperado SetDatosX)",
+     "pos2 es 'datos_Y' (esperado SetDatosY)",
+     "pos3 es 'capas' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos_X",
+     "datos_Y"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:Normalizar": {
+    "issues": [
+     "pos1 es 'datos' (esperado SetDatosX)",
+     "pos2 es 'metodo' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos"
+    ],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:RandomForest": {
+    "issues": [
+     "pos1 es 'datos_X' (esperado SetDatosX)",
+     "pos2 es 'datos_Y' (esperado SetDatosY)",
+     "pos3 es 'n_arboles' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos_X",
+     "datos_Y"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:RandomForestReg": {
+    "issues": [
+     "pos1 es 'datos_X' (esperado SetDatosX)",
+     "pos2 es 'datos_Y' (esperado SetDatosY)",
+     "pos3 es 'n_arboles' (esperado Escala)",
+     "pos4 es 'nuevos_datos' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos_X",
+     "datos_Y",
+     "nuevos_datos"
+    ],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:Red": {
+    "issues": [
+     "pos1 es 'origen' (esperado SetDatosX)",
+     "pos2 es 'destino' (esperado SetDatosY)",
+     "pos3 es 'pesos' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "P:RegresionLineal": {
+    "issues": [
+     "pos1 es 'datos_X' (esperado SetDatosX)",
+     "pos2 es 'datos_Y' (esperado SetDatosY)",
+     "pos3 es 'nuevos_datos' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos_X",
+     "datos_Y",
+     "nuevos_datos"
+    ],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:SVM": {
+    "issues": [
+     "pos1 es 'datos_X' (esperado SetDatosX)",
+     "pos2 es 'datos_Y' (esperado SetDatosY)",
+     "pos3 es 'kernel' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "datos_X",
+     "datos_Y"
+    ],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:Timeline": {
+    "issues": [
+     "pos1 es 'tareas' (esperado SetDatosX)",
+     "pos2 es 'inicio' (esperado SetDatosY)",
+     "pos3 es 'fin' (esperado Escala)",
+     "pos4 es 'categorias' (esperado Categorica)",
+     "pos5 es 'TipoOutput' (esperado Filtro)",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 5,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "P:ai_apply_template": {
+    "issues": [
+     "pos1 es 'template_name' (esperado SetDatosX)",
+     "pos2 es 'input_text' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:ai_batch_call": {
+    "issues": [
+     "pos1 es 'prompts' (esperado SetDatosX)",
+     "pos2 es 'context' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:ai_get_config": {
+    "issues": [
+     "falta pos1 SetDatosX",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:distancia": {
+    "issues": [
+     "pos1 es 'x' (esperado SetDatosX)",
+     "pos2 es 'y' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:instalar": {
+    "issues": [
+     "pos1 es 'paquetes' (esperado SetDatosX)",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:paquetes": {
+    "issues": [
+     "falta pos1 SetDatosX",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:quarto_check": {
+    "issues": [
+     "falta pos1 SetDatosX",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:quarto_preview": {
+    "issues": [
+     "pos1 es 'input_path' (esperado SetDatosX)",
+     "pos2 es 'port' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:quarto_render": {
+    "issues": [
+     "pos1 es 'input_path' (esperado SetDatosX)",
+     "pos2 es 'output_format' (esperado SetDatosY)",
+     "pos3 es 'output_dir' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:quarto_render_inline": {
+    "issues": [
+     "pos1 es 'code' (esperado SetDatosX)",
+     "pos2 es 'output_format' (esperado SetDatosY)",
+     "pos3 es 'engine' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "P:verificar": {
+    "issues": [
+     "pos1 es 'paquete' (esperado SetDatosX)",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:AD_ACP.C": {
+    "issues": [
+     "pos2 es 'Escala' (esperado SetDatosY)",
+     "pos3 es 'Filtro' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "pos5 es 'SetDatosPredecir' (esperado Filtro)",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:AD_ArbolDeDecision.C": {
+    "issues": [
+     "pos1 es 'SetDatosY' (esperado SetDatosX)",
+     "pos2 es 'SetDatosX' (esperado SetDatosY)",
+     "pos3 es 'Categorica' (esperado Escala)",
+     "pos4 es 'Escala' (esperado Categorica)"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": false,
+    "y_primero": true
+   },
+   "R:AD_KMedias.C": {
+    "issues": [
+     "pos2 es 'Escala' (esperado SetDatosY)",
+     "pos3 es 'Filtro' (esperado Escala)",
+     "pos4 es 'K' (esperado Categorica)",
+     "pos5 es 'Koptimo' (esperado Filtro)",
+     "pos6 es 'Semilla' (esperado TipoOutput)",
+     "pos7 es 'TipoModelo' (esperado SetDatosPredecir)"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 8,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:AD_KmediasClasificar": {
+    "issues": [
+     "pos1 es 'SetDatosPredecir' (esperado SetDatosX)",
+     "pos2 es 'Escala' (esperado SetDatosY)",
+     "pos3 es 'Centroides' (esperado Escala)",
+     "pos4 es 'FactorMu' (esperado Categorica)",
+     "pos5 es 'FactorSigma' (esperado Filtro)",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:AD_NonParRolCor": {
+    "issues": [
+     "pos2 es 'MCSim' (esperado SetDatosY)",
+     "pos3 es 'Np' (esperado Escala)",
+     "pos4 es 'Widthwin' (esperado Categorica)",
+     "pos5 es 'prob' (esperado Filtro)",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:AD_prueba": {
+    "issues": [
+     "falta pos1 SetDatosX",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:D3": {
+    "issues": [
+     "pos2 es 'TipoOutput' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 2,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:DB_Pivote": {
+    "issues": [
+     "pos3 es 'Filtro' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:DB_Recodificar": {
+    "issues": [
+     "pos2 es 'ValoresOriginales' (esperado SetDatosY)",
+     "pos3 es 'ValoresNuevos' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:DB_Unicos": {
+    "issues": [
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:DB_Union": {
+    "issues": [
+     "pos3 es 'TipoOutput' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 3,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:DS_ObtenerDatos": {
+    "issues": [
+     "pos1 es 'pTotalPaquetes' (esperado SetDatosX)",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:DS_Wooldridge": {
+    "issues": [
+     "falta pos1 SetDatosX",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:Dashboard": {
+    "issues": [
+     "pos2 es 'TipoOutput' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 2,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:DavidsonMacKinnon": {
+    "issues": [],
+    "nombres_no_estandar": [],
+    "ok": true,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:ECM": {
+    "issues": [],
+    "nombres_no_estandar": [],
+    "ok": true,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:Esquisse": {
+    "issues": [
+     "pos2 es 'TipoOutput' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 2,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:FGLS": {
+    "issues": [],
+    "nombres_no_estandar": [],
+    "ok": true,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:FX_AleatorioNormal": {
+    "issues": [
+     "pos1 es 'N' (esperado SetDatosX)",
+     "pos2 es 'Mu' (esperado SetDatosY)",
+     "pos3 es 'Sigma' (esperado Escala)",
+     "pos4 es 'Semilla' (esperado Categorica)",
+     "pos5 es 'Histograma' (esperado Filtro)",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:FX_AleatorioUniforme": {
+    "issues": [
+     "pos1 es 'N' (esperado SetDatosX)",
+     "pos2 es 'Min' (esperado SetDatosY)",
+     "pos3 es 'Max' (esperado Escala)",
+     "pos4 es 'Semilla' (esperado Categorica)",
+     "pos5 es 'Histograma' (esperado Filtro)",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:FX_Distancias": {
+    "issues": [
+     "pos2 es 'pEscalaDatos' (esperado SetDatosY)",
+     "pos3 es 'pTipoDistancia' (esperado Escala)",
+     "pos4 es 'pPotenciaMinkowski' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:FX_Muestreo": {
+    "issues": [
+     "pos1 es 'SetDatos' (esperado SetDatosX)",
+     "pos2 es 'Semilla' (esperado SetDatosY)",
+     "pos3 es 'Porc_Muestral' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:GR_GraficoInteractivo": {
+    "issues": [
+     "pos1 es 'TipoOutput' (esperado SetDatosX)",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 1,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:GR_Graficos.D": {
+    "issues": [
+     "pos1 es 'SetDatosY' (esperado SetDatosX)",
+     "pos2 es 'SetDatosX' (esperado SetDatosY)",
+     "pos3 es 'Categorica' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": true
+   },
+   "R:GR_PlotlyView": {
+    "issues": [
+     "pos3 es 'TipoGrafico' (esperado Escala)",
+     "pos4 es 'Titulo' (esperado Categorica)",
+     "pos5 es 'TipoOutput' (esperado Filtro)",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 5,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:GR_QuickPlot": {
+    "issues": [
+     "pos3 es 'TipoGrafico' (esperado Escala)",
+     "pos4 es 'Titulo' (esperado Categorica)",
+     "pos5 es 'TipoOutput' (esperado Filtro)",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 5,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:GradientBoosting": {
+    "issues": [
+     "pos3 es 'n_trees' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:Heckit": {
+    "issues": [],
+    "nombres_no_estandar": [],
+    "ok": true,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:IMC": {
+    "issues": [
+     "pos1 es 'peso_kg' (esperado SetDatosX)",
+     "pos2 es 'altura_m' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:Jerarquico": {
+    "issues": [],
+    "nombres_no_estandar": [],
+    "ok": true,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:KNN": {
+    "issues": [
+     "pos3 es 'K' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:MM_Algebra.C": {
+    "issues": [
+     "pos2 es 'TipoOutput' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 2,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:MM_Cholesky": {
+    "issues": [
+     "pos2 es 'TipoOutput' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 2,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:MP_MapaISO03": {
+    "issues": [
+     "pos1 es 'NombrePaises' (esperado SetDatosX)",
+     "pos2 es 'Valores' (esperado SetDatosY)",
+     "pos3 es 'Titulo' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:MR_2SLS": {
+    "issues": [
+     "pos1 es 'SetDatosY' (esperado SetDatosX)",
+     "pos2 es 'SetDatosX' (esperado SetDatosY)",
+     "pos4 es 'Filtro' (esperado Categorica)",
+     "pos5 es 'Constante' (esperado Filtro)",
+     "pos6 es 'SetInstrumentos' (esperado TipoOutput)",
+     "pos7 es 'SetDatosExo' (esperado SetDatosPredecir)"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 9,
+    "subconjunto_en_orden": false,
+    "y_primero": true
+   },
+   "R:MR_Binario.C": {
+    "issues": [
+     "pos1 es 'SetDatosY' (esperado SetDatosX)",
+     "pos2 es 'SetDatosX' (esperado SetDatosY)",
+     "pos3 es 'Categorica' (esperado Escala)",
+     "pos4 es 'Filtro' (esperado Categorica)",
+     "pos5 es 'Escala' (esperado Filtro)",
+     "pos6 es 'SetDatosPredecir' (esperado TipoOutput)",
+     "pos7 es 'TipoModelo' (esperado SetDatosPredecir)"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 8,
+    "subconjunto_en_orden": false,
+    "y_primero": true
+   },
+   "R:MR_Lineal": {
+    "issues": [
+     "pos1 es 'SetDatosY' (esperado SetDatosX)",
+     "pos2 es 'SetDatosX' (esperado SetDatosY)",
+     "pos3 es 'Categorica' (esperado Escala)",
+     "pos4 es 'Escala' (esperado Categorica)",
+     "pos6 es 'SetDatosPredecir' (esperado TipoOutput)",
+     "pos7 es 'Constante' (esperado SetDatosPredecir)"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 8,
+    "subconjunto_en_orden": false,
+    "y_primero": true
+   },
+   "R:MR_PanelData.C": {
+    "issues": [
+     "pos1 es 'SetDatosY' (esperado SetDatosX)",
+     "pos2 es 'SetDatosX' (esperado SetDatosY)",
+     "pos3 es 'Variable_i' (esperado Escala)",
+     "pos4 es 'Variable_t' (esperado Categorica)",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": false,
+    "y_primero": true
+   },
+   "R:MR_Poisson.C": {
+    "issues": [
+     "pos1 es 'SetDatosY' (esperado SetDatosX)",
+     "pos2 es 'SetDatosX' (esperado SetDatosY)",
+     "pos3 es 'Categorica' (esperado Escala)",
+     "pos4 es 'Filtro' (esperado Categorica)",
+     "pos5 es 'TipoOutput' (esperado Filtro)",
+     "pos6 es 'SetDatosPredecir' (esperado TipoOutput)",
+     "pos7 es 'Constante' (esperado SetDatosPredecir)"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 5,
+    "subconjunto_en_orden": false,
+    "y_primero": true
+   },
+   "R:MR_ROC": {
+    "issues": [
+     "pos1 es 'SetDatosY' (esperado SetDatosX)",
+     "pos2 es 'SetDatosX' (esperado SetDatosY)",
+     "pos3 es 'Filtro' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": false,
+    "y_primero": true
+   },
+   "R:MR_SVM": {
+    "issues": [
+     "pos1 es 'SetDatosY' (esperado SetDatosX)",
+     "pos2 es 'SetDatosX' (esperado SetDatosY)",
+     "pos3 es 'Filtro' (esperado Escala)",
+     "pos4 es 'pkernel' (esperado Categorica)",
+     "pos5 es 'ptype' (esperado Filtro)",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": false,
+    "y_primero": true
+   },
+   "R:MR_Tobit.C": {
+    "issues": [
+     "pos1 es 'SetDatosY' (esperado SetDatosX)",
+     "pos2 es 'SetDatosX' (esperado SetDatosY)",
+     "pos3 es 'Categorica' (esperado Escala)",
+     "pos4 es '#Escala' (esperado Categorica)",
+     "pos5 es 'DirTruncamiento' (esperado Filtro)",
+     "pos6 es 'ValorTruncamiento' (esperado TipoOutput)",
+     "pos7 es 'TipoOutput' (esperado SetDatosPredecir)"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 7,
+    "subconjunto_en_orden": false,
+    "y_primero": true
+   },
+   "R:Map": {
+    "issues": [
+     "pos2 es 'TipoOutput' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 2,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:NEVEN.pluto_list": {
+    "issues": [
+     "pos1 es 'dir' (esperado SetDatosX)",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:NEVEN.pluto_read": {
+    "issues": [
+     "pos1 es 'nombre' (esperado SetDatosX)",
+     "pos2 es 'dir' (esperado SetDatosY)",
+     "pos3 es 'header' (esperado Escala)",
+     "pos4 es 'sep' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:NeweyWest": {
+    "issues": [],
+    "nombres_no_estandar": [],
+    "ok": true,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:Pivot": {
+    "issues": [
+     "pos2 es 'TipoOutput' (esperado SetDatosY)",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 2,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:RESET": {
+    "issues": [],
+    "nombres_no_estandar": [],
+    "ok": true,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:RandomForest": {
+    "issues": [
+     "pos3 es 'ntree' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:RedNeuronal": {
+    "issues": [
+     "pos3 es 'size' (esperado Escala)",
+     "pos4 es 'TipoOutput' (esperado Categorica)",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 4,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:ST_Autoregresivos": {
+    "issues": [
+     "pos2 es 'Periodicidad' (esperado SetDatosY)",
+     "pos3 es 'TipoOutPut' (esperado Escala)",
+     "pos4 es 'OrdenP' (esperado Categorica)",
+     "pos5 es 'OrdenD' (esperado Filtro)",
+     "pos6 es 'OrdenQ' (esperado TipoOutput)",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "TipoOutPut"
+    ],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:ST_Filtro": {
+    "issues": [
+     "pos2 es 'Periodicidad' (esperado SetDatosY)",
+     "pos3 es 'TipoModelo' (esperado Escala)",
+     "pos4 es 'Drift' (esperado Categorica)",
+     "pos5 es 'RaizUnitaria' (esperado Filtro)",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:ST_SeriesTemporales": {
+    "issues": [
+     "pos2 es 'Periodicidad' (esperado SetDatosY)",
+     "pos3 es 'TipoOutPut' (esperado Escala)",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [
+     "TipoOutPut"
+    ],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:TM_TextMining": {
+    "issues": [
+     "pos1 es 'RUTA_FL' (esperado SetDatosX)",
+     "pos2 es 'RUTA_SW' (esperado SetDatosY)",
+     "pos3 es 'MAXWORDS' (esperado Escala)",
+     "pos4 es 'QPALABRASRESUMEN' (esperado Categorica)",
+     "pos5 es 'IDIOMA' (esperado Filtro)",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:UT_Computo_Vars": {
+    "issues": [
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": true,
+    "y_primero": false
+   },
+   "R:VAR": {
+    "issues": [],
+    "nombres_no_estandar": [],
+    "ok": true,
+    "posicion_tipooutput": 6,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:instalar": {
+    "issues": [
+     "pos1 es 'paquetes' (esperado SetDatosX)",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:paquetes": {
+    "issues": [
+     "falta pos1 SetDatosX",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   },
+   "R:verificar": {
+    "issues": [
+     "pos1 es 'paquete' (esperado SetDatosX)",
+     "falta pos2 SetDatosY",
+     "falta pos3 Escala",
+     "falta pos4 Categorica",
+     "falta pos5 Filtro",
+     "falta pos6 TipoOutput",
+     "falta pos7 SetDatosPredecir"
+    ],
+    "nombres_no_estandar": [],
+    "ok": false,
+    "posicion_tipooutput": null,
+    "subconjunto_en_orden": false,
+    "y_primero": false
+   }
+  },
+  "fuente": "repo (src/libreria + sidecars en src/Install/functions y src/functions)",
+  "reglas": {
+   "CF-01": {
+    "aplicables": 177,
+    "cumplen": 161,
+    "detalle": {
+     "alias_que_son_funcion": {
+      "ECM": "ST_ECM",
+      "FGLS": "MR_FGLS",
+      "Heckit": "MR_HECKIT",
+      "NeweyWest": "MR_Newey_West",
+      "RESET": "MR_RESET",
+      "VAR": "ST_VAR"
+     },
+     "duplicados": {
+      "J:jc_transformar": [
+       "J4XCL-CN-Conectividad.jl",
+       "functions.jl"
+      ],
+      "J:jc_utilidades": [
+       "J4XCL-CN-Conectividad.jl",
+       "functions.jl"
+      ],
+      "J:jm_algebra": [
+       "J4XCL-MT-Matematicas.jl",
+       "functions.jl"
+      ],
+      "J:jm_calculo": [
+       "J4XCL-MT-Matematicas.jl",
+       "functions.jl"
+      ],
+      "J:jm_edo": [
+       "J4XCL-MT-Matematicas.jl",
+       "functions.jl"
+      ],
+      "J:jml_clasificacion": [
+       "J4XCL-ML-Aprendizaje.jl",
+       "functions.jl"
+      ],
+      "J:jml_clustering": [
+       "J4XCL-ML-Aprendizaje.jl",
+       "functions.jl"
+      ],
+      "J:jml_estadistica": [
+       "J4XCL-ML-Aprendizaje.jl",
+       "functions.jl"
+      ],
+      "J:jo_optimizar": [
+       "J4XCL-OP-Optimizacion.jl",
+       "functions.jl"
+      ],
+      "J:knn": [
+       "J4XCL-ML-Avanzado.jl",
+       "functions.jl"
+      ]
+     }
+    },
+    "lista_cumplen": [
+     "J:ACP",
+     "J:AD_Descriptiva_Studio",
+     "J:Algebra",
+     "J:ArbolDecision",
+     "J:Calculo",
+     "J:Clasificacion",
+     "J:Clustering",
+     "J:EDO",
+     "J:Estadistica",
+     "J:GradientBoosting",
+     "J:Instalar",
+     "J:InteresCompuesto",
+     "J:JC_Archivos",
+     "J:JML_KNN",
+     "J:JML_Regresion",
+     "J:JM_Cholesky",
+     "J:Optimizar",
+     "J:Paquetes",
+     "J:RG_Lineal_Studio",
+     "J:RandomForest",
+     "J:RedNeuronal",
+     "J:Regresion",
+     "J:Transformar",
+     "J:Utilidades",
+     "J:Verificar",
+     "P:ACP",
+     "P:AnalizarTexto",
+     "P:BuscarEnTexto",
+     "P:Correlacion",
+     "P:Dashboard",
+     "P:DataSQL",
+     "P:DataStudio",
+     "P:DecisionTree",
+     "P:Descriptiva",
+     "P:FrecuenciaPalabras",
+     "P:GeoLive",
+     "P:Geodata",
+     "P:GradientBoosting",
+     "P:GradientBoostingReg",
+     "P:KMeans",
+     "P:KNN",
+     "P:LeerDOCX",
+     "P:LeerPDF",
+     "P:LogisticRegression",
+     "P:Metricas",
+     "P:NeuralNetwork",
+     "P:Normalizar",
+     "P:PM_Cholesky",
+     "P:RandomForest",
+     "P:RandomForestReg",
+     "P:Receive",
+     "P:Red",
+     "P:RegresionLineal",
+     "P:ResumirTexto",
+     "P:SVM",
+     "P:Send",
+     "P:Sentimiento",
+     "P:TM_TextAnalysis_Studio",
+     "P:Timeline",
+     "P:ai_apply_template",
+     "P:ai_batch_call",
+     "P:ai_get_config",
+     "P:bridge_read_range",
+     "P:bridge_read_selection",
+     "P:distancia",
+     "P:instalar",
+     "P:neven_bridge_receive",
+     "P:neven_bridge_send",
+     "P:neven_bridge_status",
+     "P:paquetes",
+     "P:quarto_check",
+     "P:quarto_preview",
+     "P:quarto_render",
+     "P:quarto_render_inline",
+     "P:verificar",
+     "R:AD_ACP.C",
+     "R:AD_ACP.Studio",
+     "R:AD_ArbolDeDecision.C",
+     "R:AD_ClusteringJerarquico.Studio",
+     "R:AD_KMedias.C",
+     "R:AD_KMedias.Studio",
+     "R:AD_KmediasClasificar",
+     "R:AD_NonParRolCor",
+     "R:AD_prueba",
+     "R:D3",
+     "R:DB_Pivote",
+     "R:DB_Recodificar",
+     "R:DB_Unicos",
+     "R:DB_Union",
+     "R:DS_ObtenerDatos",
+     "R:DS_Wooldridge",
+     "R:DS_Wooldridge.Studio",
+     "R:DS_Wooldridge_Benchmark.Studio",
+     "R:Dashboard",
+     "R:DavidsonMacKinnon",
+     "R:Esquisse",
+     "R:FX_AleatorioNormal",
+     "R:FX_AleatorioUniforme",
+     "R:FX_Distancias",
+     "R:FX_Muestreo",
+     "R:GR_Barras.Studio",
+     "R:GR_BoxPlot.Studio",
+     "R:GR_Correlaciones.Studio",
+     "R:GR_EjemploAvanzado.Studio",
+     "R:GR_GraficoInteractivo",
+     "R:GR_Graficos.D",
+     "R:GR_Histograma.Studio",
+     "R:GR_Lineas.Studio",
+     "R:GR_Mapa.Studio",
+     "R:GR_PlotlyView",
+     "R:GR_QuickPlot",
+     "R:GR_Scatter.Studio",
+     "R:GR_SeriesTiempo.Studio",
+     "R:GradientBoosting",
+     "R:IMC",
+     "R:Jerarquico",
+     "R:KNN",
+     "R:MM_Algebra.C",
+     "R:MM_Cholesky",
+     "R:MP_MapaISO03",
+     "R:MR_2SLS",
+     "R:MR_Binario.C",
+     "R:MR_Lineal",
+     "R:MR_PanelData.C",
+     "R:MR_Poisson.C",
+     "R:MR_ROC",
+     "R:MR_SVM",
+     "R:MR_Tobit.C",
+     "R:Map",
+     "R:NEVEN.pluto_list",
+     "R:NEVEN.pluto_read",
+     "R:Pivot",
+     "R:RG_2SLS.Studio",
+     "R:RG_ArbolDecision.Studio",
+     "R:RG_DatosPanel.Studio",
+     "R:RG_Davidson_MacKinnon.Studio",
+     "R:RG_FGLS.Studio",
+     "R:RG_HECKIT.Studio",
+     "R:RG_Lineal.Studio",
+     "R:RG_Logistica.Studio",
+     "R:RG_Newey_West.Studio",
+     "R:RG_Poisson.Studio",
+     "R:RG_RESET.Studio",
+     "R:RG_SVM.Studio",
+     "R:RG_SeriesTiempo.Studio",
+     "R:RG_Tobit.Studio",
+     "R:RandomForest",
+     "R:RedNeuronal",
+     "R:ST_Autoregresivos",
+     "R:ST_ECM.Studio",
+     "R:ST_Filtro",
+     "R:ST_SeriesTemporales",
+     "R:ST_VAR.Studio",
+     "R:TM_TextMining",
+     "R:UC_EjemploAvanzado.Studio",
+     "R:UC_EjemploBasico.Studio",
+     "R:UC_EjemploFactoMineR.Studio",
+     "R:UT_Computo_Vars",
+     "R:instalar",
+     "R:paquetes",
+     "R:verificar"
+    ],
+    "lista_no_cumplen": [
+     "J:JC_Transformar",
+     "J:JC_Utilidades",
+     "J:JML_Clasificacion",
+     "J:JML_Clustering",
+     "J:JML_Estadistica",
+     "J:JM_Algebra",
+     "J:JM_Calculo",
+     "J:JM_EDO",
+     "J:JO_Optimizar",
+     "J:KNN",
+     "R:ECM",
+     "R:FGLS",
+     "R:Heckit",
+     "R:NeweyWest",
+     "R:RESET",
+     "R:VAR"
+    ],
+    "no_cumplen": 16
+   },
+   "CF-02": {
+    "aplicables": 115,
+    "cumplen": 8,
+    "detalle": {
+     "categorias": {
+      "nombre_no_estandar:Datos": [
+       "J:JC_Archivos",
+       "J:JC_Transformar",
+       "J:JC_Transformar"
+      ],
+      "nombre_no_estandar:Matriz": [
+       "J:JM_Algebra",
+       "J:JM_Algebra",
+       "J:JM_Cholesky",
+       "J:JO_Optimizar",
+       "J:JO_Optimizar"
+      ],
+      "nombre_no_estandar:TipoOutPut": [
+       "R:ST_Autoregresivos",
+       "R:ST_SeriesTemporales"
+      ],
+      "nombre_no_estandar:VectorX": [
+       "J:JM_Calculo",
+       "J:JM_Calculo",
+       "J:JM_EDO",
+       "J:JM_EDO"
+      ],
+      "nombre_no_estandar:VectorY": [
+       "J:JM_Calculo",
+       "J:JM_Calculo",
+       "J:JM_EDO",
+       "J:JM_EDO"
+      ],
+      "nombre_no_estandar:datos": [
+       "P:ACP",
+       "P:Correlacion",
+       "P:Dashboard",
+       "P:Descriptiva",
+       "P:Geodata",
+       "P:KMeans",
+       "P:Normalizar"
+      ],
+      "nombre_no_estandar:datos_X": [
+       "P:DecisionTree",
+       "P:GradientBoosting",
+       "P:GradientBoostingReg",
+       "P:KNN",
+       "P:LogisticRegression",
+       "P:NeuralNetwork",
+       "P:RandomForest",
+       "P:RandomForestReg",
+       "P:RegresionLineal",
+       "P:SVM"
+      ],
+      "nombre_no_estandar:datos_Y": [
+       "P:DecisionTree",
+       "P:GradientBoosting",
+       "P:GradientBoostingReg",
+       "P:KNN",
+       "P:LogisticRegression",
+       "P:NeuralNetwork",
+       "P:RandomForest",
+       "P:RandomForestReg",
+       "P:RegresionLineal",
+       "P:SVM"
+      ],
+      "nombre_no_estandar:nuevos_datos": [
+       "P:GradientBoostingReg",
+       "P:RandomForestReg",
+       "P:RegresionLineal"
+      ],
+      "subconjunto_en_orden_(opcion_B)": [
+       "J:ACP",
+       "J:ArbolDecision",
+       "J:GradientBoosting",
+       "J:JC_Utilidades",
+       "J:JC_Utilidades",
+       "J:JML_Clasificacion",
+       "J:JML_Clasificacion",
+       "J:JML_Clustering",
+       "J:JML_Clustering",
+       "J:JML_Estadistica",
+       "J:JML_Estadistica",
+       "J:JML_KNN",
+       "J:JML_Regresion",
+       "J:KNN",
+       "J:RandomForest",
+       "J:RedNeuronal",
+       "P:DataStudio",
+       "P:Red",
+       "P:Timeline",
+       "R:AD_ACP.C",
+       "R:AD_KMedias.C",
+       "R:AD_NonParRolCor",
+       "R:D3",
+       "R:DB_Pivote",
+       "R:DB_Recodificar",
+       "R:DB_Unicos",
+       "R:DB_Union",
+       "R:Dashboard",
+       "R:Esquisse",
+       "R:FX_Distancias",
+       "R:FX_Muestreo",
+       "R:GR_GraficoInteractivo",
+       "R:GR_PlotlyView",
+       "R:GR_QuickPlot",
+       "R:GradientBoosting",
+       "R:KNN",
+       "R:MM_Algebra.C",
+       "R:MM_Cholesky",
+       "R:Map",
+       "R:Pivot",
+       "R:RandomForest",
+       "R:RedNeuronal",
+       "R:ST_Filtro",
+       "R:TM_TextMining",
+       "R:UT_Computo_Vars"
+      ],
+      "y_primero": [
+       "R:AD_ArbolDeDecision.C",
+       "R:GR_Graficos.D",
+       "R:MR_2SLS",
+       "R:MR_Binario.C",
+       "R:MR_Lineal",
+       "R:MR_PanelData.C",
+       "R:MR_Poisson.C",
+       "R:MR_ROC",
+       "R:MR_SVM",
+       "R:MR_Tobit.C"
+      ]
+     },
+     "por_funcion": {
+      "J:ACP": [
+       "pos2 es 'n_componentes' (esperado SetDatosY)",
+       "pos3 es 'TipoOutput' (esperado Escala)",
+       "falta pos4 Categorica"
+      ],
+      "J:ArbolDecision": [
+       "pos3 es 'max_depth' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "J:GradientBoosting": [
+       "pos3 es 'n_estimadores' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "J:Instalar": [
+       "pos1 es 'paquetes' (esperado SetDatosX)",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "J:InteresCompuesto": [
+       "pos1 es 'capital' (esperado SetDatosX)",
+       "pos2 es 'tasa' (esperado SetDatosY)",
+       "pos3 es 'periodos' (esperado Escala)"
+      ],
+      "J:JC_Archivos": [
+       "pos1 es 'Ruta' (esperado SetDatosX)",
+       "pos2 es 'Datos' (esperado SetDatosY)",
+       "pos3 es 'Delimitador' (esperado Escala)"
+      ],
+      "J:JC_Transformar": [
+       "pos1 es 'Datos' (esperado SetDatosX)",
+       "pos2 es 'Columna' (esperado SetDatosY)",
+       "pos3 es 'Valor' (esperado Escala)"
+      ],
+      "J:JC_Utilidades": [
+       "pos1 es 'P1' (esperado SetDatosX)",
+       "pos2 es 'P2' (esperado SetDatosY)",
+       "pos3 es 'P3' (esperado Escala)"
+      ],
+      "J:JML_Clasificacion": [
+       "pos3 es 'K' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "J:JML_Clustering": [
+       "pos2 es 'K' (esperado SetDatosY)",
+       "pos3 es 'Semilla' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)"
+      ],
+      "J:JML_Estadistica": [
+       "pos3 es 'TipoOutput' (esperado Escala)",
+       "falta pos4 Categorica",
+       "falta pos5 Filtro"
+      ],
+      "J:JML_KNN": [
+       "pos3 es 'K' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "J:JML_Regresion": [
+       "pos3 es 'Parametro' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "J:JM_Algebra": [
+       "pos1 es 'Matriz' (esperado SetDatosX)",
+       "pos2 es 'VectorB' (esperado SetDatosY)",
+       "pos3 es 'TipoOutput' (esperado Escala)"
+      ],
+      "J:JM_Calculo": [
+       "pos1 es 'VectorX' (esperado SetDatosX)",
+       "pos2 es 'VectorY' (esperado SetDatosY)",
+       "pos3 es 'Parametro' (esperado Escala)"
+      ],
+      "J:JM_Cholesky": [
+       "pos1 es 'Matriz' (esperado SetDatosX)",
+       "pos2 es 'TipoOutput' (esperado SetDatosY)",
+       "falta pos3 Escala"
+      ],
+      "J:JM_EDO": [
+       "pos1 es 'VectorX' (esperado SetDatosX)",
+       "pos2 es 'VectorY' (esperado SetDatosY)",
+       "pos3 es 'Parametro' (esperado Escala)"
+      ],
+      "J:JO_Optimizar": [
+       "pos1 es 'Matriz' (esperado SetDatosX)",
+       "pos2 es 'Vector' (esperado SetDatosY)",
+       "pos3 es 'Parametro' (esperado Escala)"
+      ],
+      "J:KNN": [
+       "pos3 es 'K' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "J:Paquetes": [
+       "falta pos1 SetDatosX",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "J:RandomForest": [
+       "pos3 es 'n_arboles' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "J:RedNeuronal": [
+       "pos3 es 'n_ocultas' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "J:Verificar": [
+       "pos1 es 'paquete' (esperado SetDatosX)",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "P:ACP": [
+       "pos1 es 'datos' (esperado SetDatosX)",
+       "pos2 es 'n_componentes' (esperado SetDatosY)",
+       "pos3 es 'TipoOutput' (esperado Escala)"
+      ],
+      "P:Correlacion": [
+       "pos1 es 'datos' (esperado SetDatosX)",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "P:Dashboard": [
+       "pos1 es 'datos' (esperado SetDatosX)",
+       "pos2 es 'encabezados' (esperado SetDatosY)",
+       "pos3 es 'layout' (esperado Escala)"
+      ],
+      "P:DataSQL": [
+       "pos1 es 'consulta_sql' (esperado SetDatosX)",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "P:DataStudio": [
+       "pos1 es 'ruta_archivo' (esperado SetDatosX)",
+       "pos2 es 'TipoOutput' (esperado SetDatosY)",
+       "falta pos3 Escala"
+      ],
+      "P:DecisionTree": [
+       "pos1 es 'datos_X' (esperado SetDatosX)",
+       "pos2 es 'datos_Y' (esperado SetDatosY)",
+       "pos3 es 'max_depth' (esperado Escala)"
+      ],
+      "P:Descriptiva": [
+       "pos1 es 'datos' (esperado SetDatosX)",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "P:Geodata": [
+       "pos1 es 'latitudes' (esperado SetDatosX)",
+       "pos2 es 'longitudes' (esperado SetDatosY)",
+       "pos3 es 'datos' (esperado Escala)"
+      ],
+      "P:GradientBoosting": [
+       "pos1 es 'datos_X' (esperado SetDatosX)",
+       "pos2 es 'datos_Y' (esperado SetDatosY)",
+       "pos3 es 'n_estimadores' (esperado Escala)"
+      ],
+      "P:GradientBoostingReg": [
+       "pos1 es 'datos_X' (esperado SetDatosX)",
+       "pos2 es 'datos_Y' (esperado SetDatosY)",
+       "pos3 es 'n_estimadores' (esperado Escala)"
+      ],
+      "P:KMeans": [
+       "pos1 es 'datos' (esperado SetDatosX)",
+       "pos2 es 'K' (esperado SetDatosY)",
+       "falta pos3 Escala"
+      ],
+      "P:KNN": [
+       "pos1 es 'datos_X' (esperado SetDatosX)",
+       "pos2 es 'datos_Y' (esperado SetDatosY)",
+       "pos3 es 'K' (esperado Escala)"
+      ],
+      "P:LogisticRegression": [
+       "pos1 es 'datos_X' (esperado SetDatosX)",
+       "pos2 es 'datos_Y' (esperado SetDatosY)",
+       "pos3 es 'max_iter' (esperado Escala)"
+      ],
+      "P:Metricas": [
+       "pos1 es 'reales' (esperado SetDatosX)",
+       "pos2 es 'predichos' (esperado SetDatosY)",
+       "falta pos3 Escala"
+      ],
+      "P:NeuralNetwork": [
+       "pos1 es 'datos_X' (esperado SetDatosX)",
+       "pos2 es 'datos_Y' (esperado SetDatosY)",
+       "pos3 es 'capas' (esperado Escala)"
+      ],
+      "P:Normalizar": [
+       "pos1 es 'datos' (esperado SetDatosX)",
+       "pos2 es 'metodo' (esperado SetDatosY)",
+       "falta pos3 Escala"
+      ],
+      "P:RandomForest": [
+       "pos1 es 'datos_X' (esperado SetDatosX)",
+       "pos2 es 'datos_Y' (esperado SetDatosY)",
+       "pos3 es 'n_arboles' (esperado Escala)"
+      ],
+      "P:RandomForestReg": [
+       "pos1 es 'datos_X' (esperado SetDatosX)",
+       "pos2 es 'datos_Y' (esperado SetDatosY)",
+       "pos3 es 'n_arboles' (esperado Escala)"
+      ],
+      "P:Red": [
+       "pos1 es 'origen' (esperado SetDatosX)",
+       "pos2 es 'destino' (esperado SetDatosY)",
+       "pos3 es 'pesos' (esperado Escala)"
+      ],
+      "P:RegresionLineal": [
+       "pos1 es 'datos_X' (esperado SetDatosX)",
+       "pos2 es 'datos_Y' (esperado SetDatosY)",
+       "pos3 es 'nuevos_datos' (esperado Escala)"
+      ],
+      "P:SVM": [
+       "pos1 es 'datos_X' (esperado SetDatosX)",
+       "pos2 es 'datos_Y' (esperado SetDatosY)",
+       "pos3 es 'kernel' (esperado Escala)"
+      ],
+      "P:Timeline": [
+       "pos1 es 'tareas' (esperado SetDatosX)",
+       "pos2 es 'inicio' (esperado SetDatosY)",
+       "pos3 es 'fin' (esperado Escala)"
+      ],
+      "P:ai_apply_template": [
+       "pos1 es 'template_name' (esperado SetDatosX)",
+       "pos2 es 'input_text' (esperado SetDatosY)",
+       "falta pos3 Escala"
+      ],
+      "P:ai_batch_call": [
+       "pos1 es 'prompts' (esperado SetDatosX)",
+       "pos2 es 'context' (esperado SetDatosY)",
+       "falta pos3 Escala"
+      ],
+      "P:ai_get_config": [
+       "falta pos1 SetDatosX",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "P:distancia": [
+       "pos1 es 'x' (esperado SetDatosX)",
+       "pos2 es 'y' (esperado SetDatosY)",
+       "falta pos3 Escala"
+      ],
+      "P:instalar": [
+       "pos1 es 'paquetes' (esperado SetDatosX)",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "P:paquetes": [
+       "falta pos1 SetDatosX",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "P:quarto_check": [
+       "falta pos1 SetDatosX",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "P:quarto_preview": [
+       "pos1 es 'input_path' (esperado SetDatosX)",
+       "pos2 es 'port' (esperado SetDatosY)",
+       "falta pos3 Escala"
+      ],
+      "P:quarto_render": [
+       "pos1 es 'input_path' (esperado SetDatosX)",
+       "pos2 es 'output_format' (esperado SetDatosY)",
+       "pos3 es 'output_dir' (esperado Escala)"
+      ],
+      "P:quarto_render_inline": [
+       "pos1 es 'code' (esperado SetDatosX)",
+       "pos2 es 'output_format' (esperado SetDatosY)",
+       "pos3 es 'engine' (esperado Escala)"
+      ],
+      "P:verificar": [
+       "pos1 es 'paquete' (esperado SetDatosX)",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "R:AD_ACP.C": [
+       "pos2 es 'Escala' (esperado SetDatosY)",
+       "pos3 es 'Filtro' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)"
+      ],
+      "R:AD_ArbolDeDecision.C": [
+       "pos1 es 'SetDatosY' (esperado SetDatosX)",
+       "pos2 es 'SetDatosX' (esperado SetDatosY)",
+       "pos3 es 'Categorica' (esperado Escala)"
+      ],
+      "R:AD_KMedias.C": [
+       "pos2 es 'Escala' (esperado SetDatosY)",
+       "pos3 es 'Filtro' (esperado Escala)",
+       "pos4 es 'K' (esperado Categorica)"
+      ],
+      "R:AD_KmediasClasificar": [
+       "pos1 es 'SetDatosPredecir' (esperado SetDatosX)",
+       "pos2 es 'Escala' (esperado SetDatosY)",
+       "pos3 es 'Centroides' (esperado Escala)"
+      ],
+      "R:AD_NonParRolCor": [
+       "pos2 es 'MCSim' (esperado SetDatosY)",
+       "pos3 es 'Np' (esperado Escala)",
+       "pos4 es 'Widthwin' (esperado Categorica)"
+      ],
+      "R:AD_prueba": [
+       "falta pos1 SetDatosX",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "R:D3": [
+       "pos2 es 'TipoOutput' (esperado SetDatosY)",
+       "falta pos3 Escala",
+       "falta pos4 Categorica"
+      ],
+      "R:DB_Pivote": [
+       "pos3 es 'Filtro' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "R:DB_Recodificar": [
+       "pos2 es 'ValoresOriginales' (esperado SetDatosY)",
+       "pos3 es 'ValoresNuevos' (esperado Escala)",
+       "falta pos4 Categorica"
+      ],
+      "R:DB_Unicos": [
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala",
+       "falta pos4 Categorica"
+      ],
+      "R:DB_Union": [
+       "pos3 es 'TipoOutput' (esperado Escala)",
+       "falta pos4 Categorica",
+       "falta pos5 Filtro"
+      ],
+      "R:DS_ObtenerDatos": [
+       "pos1 es 'pTotalPaquetes' (esperado SetDatosX)",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "R:DS_Wooldridge": [
+       "falta pos1 SetDatosX",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "R:Dashboard": [
+       "pos2 es 'TipoOutput' (esperado SetDatosY)",
+       "falta pos3 Escala",
+       "falta pos4 Categorica"
+      ],
+      "R:Esquisse": [
+       "pos2 es 'TipoOutput' (esperado SetDatosY)",
+       "falta pos3 Escala",
+       "falta pos4 Categorica"
+      ],
+      "R:FX_AleatorioNormal": [
+       "pos1 es 'N' (esperado SetDatosX)",
+       "pos2 es 'Mu' (esperado SetDatosY)",
+       "pos3 es 'Sigma' (esperado Escala)"
+      ],
+      "R:FX_AleatorioUniforme": [
+       "pos1 es 'N' (esperado SetDatosX)",
+       "pos2 es 'Min' (esperado SetDatosY)",
+       "pos3 es 'Max' (esperado Escala)"
+      ],
+      "R:FX_Distancias": [
+       "pos2 es 'pEscalaDatos' (esperado SetDatosY)",
+       "pos3 es 'pTipoDistancia' (esperado Escala)",
+       "pos4 es 'pPotenciaMinkowski' (esperado Categorica)"
+      ],
+      "R:FX_Muestreo": [
+       "pos1 es 'SetDatos' (esperado SetDatosX)",
+       "pos2 es 'Semilla' (esperado SetDatosY)",
+       "pos3 es 'Porc_Muestral' (esperado Escala)"
+      ],
+      "R:GR_GraficoInteractivo": [
+       "pos1 es 'TipoOutput' (esperado SetDatosX)",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "R:GR_Graficos.D": [
+       "pos1 es 'SetDatosY' (esperado SetDatosX)",
+       "pos2 es 'SetDatosX' (esperado SetDatosY)",
+       "pos3 es 'Categorica' (esperado Escala)"
+      ],
+      "R:GR_PlotlyView": [
+       "pos3 es 'TipoGrafico' (esperado Escala)",
+       "pos4 es 'Titulo' (esperado Categorica)",
+       "pos5 es 'TipoOutput' (esperado Filtro)"
+      ],
+      "R:GR_QuickPlot": [
+       "pos3 es 'TipoGrafico' (esperado Escala)",
+       "pos4 es 'Titulo' (esperado Categorica)",
+       "pos5 es 'TipoOutput' (esperado Filtro)"
+      ],
+      "R:GradientBoosting": [
+       "pos3 es 'n_trees' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "R:IMC": [
+       "pos1 es 'peso_kg' (esperado SetDatosX)",
+       "pos2 es 'altura_m' (esperado SetDatosY)",
+       "falta pos3 Escala"
+      ],
+      "R:KNN": [
+       "pos3 es 'K' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "R:MM_Algebra.C": [
+       "pos2 es 'TipoOutput' (esperado SetDatosY)",
+       "falta pos3 Escala",
+       "falta pos4 Categorica"
+      ],
+      "R:MM_Cholesky": [
+       "pos2 es 'TipoOutput' (esperado SetDatosY)",
+       "falta pos3 Escala",
+       "falta pos4 Categorica"
+      ],
+      "R:MP_MapaISO03": [
+       "pos1 es 'NombrePaises' (esperado SetDatosX)",
+       "pos2 es 'Valores' (esperado SetDatosY)",
+       "pos3 es 'Titulo' (esperado Escala)"
+      ],
+      "R:MR_2SLS": [
+       "pos1 es 'SetDatosY' (esperado SetDatosX)",
+       "pos2 es 'SetDatosX' (esperado SetDatosY)",
+       "pos4 es 'Filtro' (esperado Categorica)"
+      ],
+      "R:MR_Binario.C": [
+       "pos1 es 'SetDatosY' (esperado SetDatosX)",
+       "pos2 es 'SetDatosX' (esperado SetDatosY)",
+       "pos3 es 'Categorica' (esperado Escala)"
+      ],
+      "R:MR_Lineal": [
+       "pos1 es 'SetDatosY' (esperado SetDatosX)",
+       "pos2 es 'SetDatosX' (esperado SetDatosY)",
+       "pos3 es 'Categorica' (esperado Escala)"
+      ],
+      "R:MR_PanelData.C": [
+       "pos1 es 'SetDatosY' (esperado SetDatosX)",
+       "pos2 es 'SetDatosX' (esperado SetDatosY)",
+       "pos3 es 'Variable_i' (esperado Escala)"
+      ],
+      "R:MR_Poisson.C": [
+       "pos1 es 'SetDatosY' (esperado SetDatosX)",
+       "pos2 es 'SetDatosX' (esperado SetDatosY)",
+       "pos3 es 'Categorica' (esperado Escala)"
+      ],
+      "R:MR_ROC": [
+       "pos1 es 'SetDatosY' (esperado SetDatosX)",
+       "pos2 es 'SetDatosX' (esperado SetDatosY)",
+       "pos3 es 'Filtro' (esperado Escala)"
+      ],
+      "R:MR_SVM": [
+       "pos1 es 'SetDatosY' (esperado SetDatosX)",
+       "pos2 es 'SetDatosX' (esperado SetDatosY)",
+       "pos3 es 'Filtro' (esperado Escala)"
+      ],
+      "R:MR_Tobit.C": [
+       "pos1 es 'SetDatosY' (esperado SetDatosX)",
+       "pos2 es 'SetDatosX' (esperado SetDatosY)",
+       "pos3 es 'Categorica' (esperado Escala)"
+      ],
+      "R:Map": [
+       "pos2 es 'TipoOutput' (esperado SetDatosY)",
+       "falta pos3 Escala",
+       "falta pos4 Categorica"
+      ],
+      "R:NEVEN.pluto_list": [
+       "pos1 es 'dir' (esperado SetDatosX)",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "R:NEVEN.pluto_read": [
+       "pos1 es 'nombre' (esperado SetDatosX)",
+       "pos2 es 'dir' (esperado SetDatosY)",
+       "pos3 es 'header' (esperado Escala)"
+      ],
+      "R:Pivot": [
+       "pos2 es 'TipoOutput' (esperado SetDatosY)",
+       "falta pos3 Escala",
+       "falta pos4 Categorica"
+      ],
+      "R:RandomForest": [
+       "pos3 es 'ntree' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "R:RedNeuronal": [
+       "pos3 es 'size' (esperado Escala)",
+       "pos4 es 'TipoOutput' (esperado Categorica)",
+       "falta pos5 Filtro"
+      ],
+      "R:ST_Autoregresivos": [
+       "pos2 es 'Periodicidad' (esperado SetDatosY)",
+       "pos3 es 'TipoOutPut' (esperado Escala)",
+       "pos4 es 'OrdenP' (esperado Categorica)"
+      ],
+      "R:ST_Filtro": [
+       "pos2 es 'Periodicidad' (esperado SetDatosY)",
+       "pos3 es 'TipoModelo' (esperado Escala)",
+       "pos4 es 'Drift' (esperado Categorica)"
+      ],
+      "R:ST_SeriesTemporales": [
+       "pos2 es 'Periodicidad' (esperado SetDatosY)",
+       "pos3 es 'TipoOutPut' (esperado Escala)",
+       "falta pos4 Categorica"
+      ],
+      "R:TM_TextMining": [
+       "pos1 es 'RUTA_FL' (esperado SetDatosX)",
+       "pos2 es 'RUTA_SW' (esperado SetDatosY)",
+       "pos3 es 'MAXWORDS' (esperado Escala)"
+      ],
+      "R:UT_Computo_Vars": [
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala",
+       "falta pos4 Categorica"
+      ],
+      "R:instalar": [
+       "pos1 es 'paquetes' (esperado SetDatosX)",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "R:paquetes": [
+       "falta pos1 SetDatosX",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ],
+      "R:verificar": [
+       "pos1 es 'paquete' (esperado SetDatosX)",
+       "falta pos2 SetDatosY",
+       "falta pos3 Escala"
+      ]
+     },
+     "posicion_de_TipoOutput": {
+      "1": 1,
+      "2": 9,
+      "3": 5,
+      "4": 32,
+      "5": 5,
+      "6": 13,
+      "7": 1,
+      "8": 3,
+      "9": 1,
+      "None": 45
+     }
+    },
+    "lista_cumplen": [
+     "R:DavidsonMacKinnon",
+     "R:ECM",
+     "R:FGLS",
+     "R:Heckit",
+     "R:Jerarquico",
+     "R:NeweyWest",
+     "R:RESET",
+     "R:VAR"
+    ],
+    "lista_no_cumplen": [
+     "J:ACP",
+     "J:ArbolDecision",
+     "J:GradientBoosting",
+     "J:Instalar",
+     "J:InteresCompuesto",
+     "J:JC_Archivos",
+     "J:JC_Transformar",
+     "J:JC_Utilidades",
+     "J:JML_Clasificacion",
+     "J:JML_Clustering",
+     "J:JML_Estadistica",
+     "J:JML_KNN",
+     "J:JML_Regresion",
+     "J:JM_Algebra",
+     "J:JM_Calculo",
+     "J:JM_Cholesky",
+     "J:JM_EDO",
+     "J:JO_Optimizar",
+     "J:KNN",
+     "J:Paquetes",
+     "J:RandomForest",
+     "J:RedNeuronal",
+     "J:Verificar",
+     "P:ACP",
+     "P:Correlacion",
+     "P:Dashboard",
+     "P:DataSQL",
+     "P:DataStudio",
+     "P:DecisionTree",
+     "P:Descriptiva",
+     "P:Geodata",
+     "P:GradientBoosting",
+     "P:GradientBoostingReg",
+     "P:KMeans",
+     "P:KNN",
+     "P:LogisticRegression",
+     "P:Metricas",
+     "P:NeuralNetwork",
+     "P:Normalizar",
+     "P:RandomForest",
+     "P:RandomForestReg",
+     "P:Red",
+     "P:RegresionLineal",
+     "P:SVM",
+     "P:Timeline",
+     "P:ai_apply_template",
+     "P:ai_batch_call",
+     "P:ai_get_config",
+     "P:distancia",
+     "P:instalar",
+     "P:paquetes",
+     "P:quarto_check",
+     "P:quarto_preview",
+     "P:quarto_render",
+     "P:quarto_render_inline",
+     "P:verificar",
+     "R:AD_ACP.C",
+     "R:AD_ArbolDeDecision.C",
+     "R:AD_KMedias.C",
+     "R:AD_KmediasClasificar",
+     "R:AD_NonParRolCor",
+     "R:AD_prueba",
+     "R:D3",
+     "R:DB_Pivote",
+     "R:DB_Recodificar",
+     "R:DB_Unicos",
+     "R:DB_Union",
+     "R:DS_ObtenerDatos",
+     "R:DS_Wooldridge",
+     "R:Dashboard",
+     "R:Esquisse",
+     "R:FX_AleatorioNormal",
+     "R:FX_AleatorioUniforme",
+     "R:FX_Distancias",
+     "R:FX_Muestreo",
+     "R:GR_GraficoInteractivo",
+     "R:GR_Graficos.D",
+     "R:GR_PlotlyView",
+     "R:GR_QuickPlot",
+     "R:GradientBoosting",
+     "R:IMC",
+     "R:KNN",
+     "R:MM_Algebra.C",
+     "R:MM_Cholesky",
+     "R:MP_MapaISO03",
+     "R:MR_2SLS",
+     "R:MR_Binario.C",
+     "R:MR_Lineal",
+     "R:MR_PanelData.C",
+     "R:MR_Poisson.C",
+     "R:MR_ROC",
+     "R:MR_SVM",
+     "R:MR_Tobit.C",
+     "R:Map",
+     "R:NEVEN.pluto_list",
+     "R:NEVEN.pluto_read",
+     "R:Pivot",
+     "R:RandomForest",
+     "R:RedNeuronal",
+     "R:ST_Autoregresivos",
+     "R:ST_Filtro",
+     "R:ST_SeriesTemporales",
+     "R:TM_TextMining",
+     "R:UT_Computo_Vars",
+     "R:instalar",
+     "R:paquetes",
+     "R:verificar"
+    ],
+    "no_cumplen": 107
+   },
+   "CF-03": {
+    "aplicables": 115,
+    "cumplen": 35,
+    "detalle": {
+     "causas": {
+      "TipoOutput_con_otro_nombre:TipoOutPut": [
+       "R:ST_Autoregresivos",
+       "R:ST_SeriesTemporales"
+      ],
+      "TipoOutput_default:1": [
+       "J:ACP",
+       "J:ArbolDecision",
+       "J:GradientBoosting",
+       "J:JM_Cholesky",
+       "J:KNN",
+       "J:RandomForest",
+       "J:RedNeuronal",
+       "P:ACP",
+       "P:Dashboard",
+       "P:DataStudio",
+       "P:DecisionTree",
+       "P:Geodata",
+       "P:GradientBoosting",
+       "P:KNN",
+       "P:LogisticRegression",
+       "P:NeuralNetwork",
+       "P:RandomForest",
+       "P:Red",
+       "P:SVM",
+       "P:Timeline",
+       "R:DB_Pivote",
+       "R:DavidsonMacKinnon",
+       "R:ECM",
+       "R:FGLS",
+       "R:GR_GraficoInteractivo",
+       "R:Heckit",
+       "R:Jerarquico",
+       "R:MM_Cholesky",
+       "R:MR_2SLS",
+       "R:MR_Lineal",
+       "R:MR_PanelData.C",
+       "R:MR_ROC",
+       "R:NeweyWest",
+       "R:RESET",
+       "R:VAR"
+      ],
+      "sin_TipoOutput": [
+       "J:Instalar",
+       "J:InteresCompuesto",
+       "J:Paquetes",
+       "J:Verificar",
+       "P:Correlacion",
+       "P:DataSQL",
+       "P:Descriptiva",
+       "P:GradientBoostingReg",
+       "P:KMeans",
+       "P:Metricas",
+       "P:Normalizar",
+       "P:RandomForestReg",
+       "P:RegresionLineal",
+       "P:ai_apply_template",
+       "P:ai_batch_call",
+       "P:ai_get_config",
+       "P:distancia",
+       "P:instalar",
+       "P:paquetes",
+       "P:quarto_check",
+       "P:quarto_preview",
+       "P:quarto_render",
+       "P:quarto_render_inline",
+       "P:verificar",
+       "R:AD_KmediasClasificar",
+       "R:AD_NonParRolCor",
+       "R:AD_prueba",
+       "R:DB_Recodificar",
+       "R:DB_Unicos",
+       "R:DS_ObtenerDatos",
+       "R:DS_Wooldridge",
+       "R:FX_AleatorioNormal",
+       "R:FX_AleatorioUniforme",
+       "R:FX_Distancias",
+       "R:GR_Graficos.D",
+       "R:IMC",
+       "R:MP_MapaISO03",
+       "R:NEVEN.pluto_list",
+       "R:NEVEN.pluto_read",
+       "R:UT_Computo_Vars",
+       "R:instalar",
+       "R:paquetes",
+       "R:verificar"
+      ]
+     }
+    },
+    "lista_cumplen": [
+     "J:JC_Archivos",
+     "J:JC_Transformar",
+     "J:JC_Utilidades",
+     "J:JML_Clasificacion",
+     "J:JML_Clustering",
+     "J:JML_Estadistica",
+     "J:JML_KNN",
+     "J:JML_Regresion",
+     "J:JM_Algebra",
+     "J:JM_Calculo",
+     "J:JM_EDO",
+     "J:JO_Optimizar",
+     "R:AD_ACP.C",
+     "R:AD_ArbolDeDecision.C",
+     "R:AD_KMedias.C",
+     "R:D3",
+     "R:DB_Union",
+     "R:Dashboard",
+     "R:Esquisse",
+     "R:FX_Muestreo",
+     "R:GR_PlotlyView",
+     "R:GR_QuickPlot",
+     "R:GradientBoosting",
+     "R:KNN",
+     "R:MM_Algebra.C",
+     "R:MR_Binario.C",
+     "R:MR_Poisson.C",
+     "R:MR_SVM",
+     "R:MR_Tobit.C",
+     "R:Map",
+     "R:Pivot",
+     "R:RandomForest",
+     "R:RedNeuronal",
+     "R:ST_Filtro",
+     "R:TM_TextMining"
+    ],
+    "lista_no_cumplen": [
+     "J:ACP",
+     "J:ArbolDecision",
+     "J:GradientBoosting",
+     "J:Instalar",
+     "J:InteresCompuesto",
+     "J:JM_Cholesky",
+     "J:KNN",
+     "J:Paquetes",
+     "J:RandomForest",
+     "J:RedNeuronal",
+     "J:Verificar",
+     "P:ACP",
+     "P:Correlacion",
+     "P:Dashboard",
+     "P:DataSQL",
+     "P:DataStudio",
+     "P:DecisionTree",
+     "P:Descriptiva",
+     "P:Geodata",
+     "P:GradientBoosting",
+     "P:GradientBoostingReg",
+     "P:KMeans",
+     "P:KNN",
+     "P:LogisticRegression",
+     "P:Metricas",
+     "P:NeuralNetwork",
+     "P:Normalizar",
+     "P:RandomForest",
+     "P:RandomForestReg",
+     "P:Red",
+     "P:RegresionLineal",
+     "P:SVM",
+     "P:Timeline",
+     "P:ai_apply_template",
+     "P:ai_batch_call",
+     "P:ai_get_config",
+     "P:distancia",
+     "P:instalar",
+     "P:paquetes",
+     "P:quarto_check",
+     "P:quarto_preview",
+     "P:quarto_render",
+     "P:quarto_render_inline",
+     "P:verificar",
+     "R:AD_KmediasClasificar",
+     "R:AD_NonParRolCor",
+     "R:AD_prueba",
+     "R:DB_Pivote",
+     "R:DB_Recodificar",
+     "R:DB_Unicos",
+     "R:DS_ObtenerDatos",
+     "R:DS_Wooldridge",
+     "R:DavidsonMacKinnon",
+     "R:ECM",
+     "R:FGLS",
+     "R:FX_AleatorioNormal",
+     "R:FX_AleatorioUniforme",
+     "R:FX_Distancias",
+     "R:GR_GraficoInteractivo",
+     "R:GR_Graficos.D",
+     "R:Heckit",
+     "R:IMC",
+     "R:Jerarquico",
+     "R:MM_Cholesky",
+     "R:MP_MapaISO03",
+     "R:MR_2SLS",
+     "R:MR_Lineal",
+     "R:MR_PanelData.C",
+     "R:MR_ROC",
+     "R:NEVEN.pluto_list",
+     "R:NEVEN.pluto_read",
+     "R:NeweyWest",
+     "R:RESET",
+     "R:ST_Autoregresivos",
+     "R:ST_SeriesTemporales",
+     "R:UT_Computo_Vars",
+     "R:VAR",
+     "R:instalar",
+     "R:paquetes",
+     "R:verificar"
+    ],
+    "no_cumplen": 80
+   },
+   "CF-04": {
+    "aplicables": 131,
+    "cumplen": 14,
+    "detalle": {
+     "categoria": 58,
+     "descripcion": 91,
+     "sin_registro_python": 16,
+     "tipo_outputs": 15
+    },
+    "lista_cumplen": [
+     "J:JM_Cholesky",
+     "R:AD_ACP.C",
+     "R:AD_ArbolDeDecision.C",
+     "R:AD_KMedias.C",
+     "R:MM_Cholesky",
+     "R:MR_2SLS",
+     "R:MR_Binario.C",
+     "R:MR_Lineal",
+     "R:MR_PanelData.C",
+     "R:MR_Poisson.C",
+     "R:MR_ROC",
+     "R:MR_SVM",
+     "R:MR_Tobit.C",
+     "R:TM_TextMining"
+    ],
+    "lista_no_cumplen": [
+     "J:ACP",
+     "J:ArbolDecision",
+     "J:GradientBoosting",
+     "J:Instalar",
+     "J:InteresCompuesto",
+     "J:JC_Archivos",
+     "J:JC_Transformar",
+     "J:JC_Utilidades",
+     "J:JML_Clasificacion",
+     "J:JML_Clustering",
+     "J:JML_Estadistica",
+     "J:JML_KNN",
+     "J:JML_Regresion",
+     "J:JM_Algebra",
+     "J:JM_Calculo",
+     "J:JM_EDO",
+     "J:JO_Optimizar",
+     "J:KNN",
+     "J:Paquetes",
+     "J:RandomForest",
+     "J:RedNeuronal",
+     "J:Verificar",
+     "P:ACP",
+     "P:AnalizarTexto",
+     "P:BuscarEnTexto",
+     "P:Correlacion",
+     "P:Dashboard",
+     "P:DataSQL",
+     "P:DataStudio",
+     "P:DecisionTree",
+     "P:Descriptiva",
+     "P:FrecuenciaPalabras",
+     "P:GeoLive",
+     "P:Geodata",
+     "P:GradientBoosting",
+     "P:GradientBoostingReg",
+     "P:KMeans",
+     "P:KNN",
+     "P:LeerDOCX",
+     "P:LeerPDF",
+     "P:LogisticRegression",
+     "P:Metricas",
+     "P:NeuralNetwork",
+     "P:Normalizar",
+     "P:PM_Cholesky",
+     "P:RandomForest",
+     "P:RandomForestReg",
+     "P:Receive",
+     "P:Red",
+     "P:RegresionLineal",
+     "P:ResumirTexto",
+     "P:SVM",
+     "P:Send",
+     "P:Sentimiento",
+     "P:Timeline",
+     "P:ai_apply_template",
+     "P:ai_batch_call",
+     "P:ai_get_config",
+     "P:bridge_read_range",
+     "P:bridge_read_selection",
+     "P:distancia",
+     "P:instalar",
+     "P:neven_bridge_receive",
+     "P:neven_bridge_send",
+     "P:neven_bridge_status",
+     "P:paquetes",
+     "P:quarto_check",
+     "P:quarto_preview",
+     "P:quarto_render",
+     "P:quarto_render_inline",
+     "P:verificar",
+     "R:AD_KmediasClasificar",
+     "R:AD_NonParRolCor",
+     "R:AD_prueba",
+     "R:D3",
+     "R:DB_Pivote",
+     "R:DB_Recodificar",
+     "R:DB_Unicos",
+     "R:DB_Union",
+     "R:DS_ObtenerDatos",
+     "R:DS_Wooldridge",
+     "R:Dashboard",
+     "R:DavidsonMacKinnon",
+     "R:ECM",
+     "R:Esquisse",
+     "R:FGLS",
+     "R:FX_AleatorioNormal",
+     "R:FX_AleatorioUniforme",
+     "R:FX_Distancias",
+     "R:FX_Muestreo",
+     "R:GR_GraficoInteractivo",
+     "R:GR_Graficos.D",
+     "R:GR_PlotlyView",
+     "R:GR_QuickPlot",
+     "R:GradientBoosting",
+     "R:Heckit",
+     "R:IMC",
+     "R:Jerarquico",
+     "R:KNN",
+     "R:MM_Algebra.C",
+     "R:MP_MapaISO03",
+     "R:Map",
+     "R:NEVEN.pluto_list",
+     "R:NEVEN.pluto_read",
+     "R:NeweyWest",
+     "R:Pivot",
+     "R:RESET",
+     "R:RandomForest",
+     "R:RedNeuronal",
+     "R:ST_Autoregresivos",
+     "R:ST_Filtro",
+     "R:ST_SeriesTemporales",
+     "R:UT_Computo_Vars",
+     "R:VAR",
+     "R:instalar",
+     "R:paquetes",
+     "R:verificar"
+    ],
+    "no_cumplen": 117,
+    "nota": "categoria cuenta tambien 'family' del sidecar; tipo_outputs tambien el del sidecar"
+   },
+   "CF-05": {
+    "aplicables": 25,
+    "cumplen": 17,
+    "detalle": {
+     "fantasmas": {
+      "R4XCL-AD-ClusteringJerarquico.json": "AD_ClusteringJerarquico.C",
+      "RG_Davidson_MacKinnon.json": "MR_Davidson_MacKinnon",
+      "RG_FGLS.json": "MR_FGLS",
+      "RG_HECKIT.json": "MR_HECKIT",
+      "RG_Newey_West.json": "MR_Newey_West",
+      "RG_RESET.json": "MR_RESET",
+      "ST_ECM.json": "ST_ECM",
+      "ST_VAR.json": "ST_VAR"
+     },
+     "json_invalido": [],
+     "sidecars_sin_function_name_xll": [
+      "DS_Wooldridge_Benchmark.json",
+      "J4XCL-AD-Descriptiva.json",
+      "J4XCL-RG-Lineal.json",
+      "R4XCL-DS-Wooldridge.json",
+      "UC_EjemploAvanzado.json",
+      "UC_EjemploBasico.json",
+      "UC_EjemploFactoMineR.json"
+     ]
+    },
+    "lista_cumplen": [
+     "MT_Cholesky_Julia.json",
+     "MT_Cholesky_Python.json",
+     "MT_Cholesky_R.json",
+     "NEVEN_Chart.json",
+     "R4XCL-AD-ACP.json",
+     "R4XCL-AD-KMediass.json",
+     "R4XCL-RG-ArbolDecision.json",
+     "R4XCL-RG-DatosPanel.json",
+     "R4XCL-RG-Lineal.json",
+     "R4XCL-RG-Logistica.json",
+     "R4XCL-RG-Poisson.json",
+     "R4XCL-RG-SVM.json",
+     "R4XCL-RG-SeriesTiempo.json",
+     "R4XCL-RG-Tobit.json",
+     "RG_2SLS.json",
+     "RG_ROC.json",
+     "TM_TextAnalysis.json"
+    ],
+    "lista_no_cumplen": [
+     "R4XCL-AD-ClusteringJerarquico.json",
+     "RG_Davidson_MacKinnon.json",
+     "RG_FGLS.json",
+     "RG_HECKIT.json",
+     "RG_Newey_West.json",
+     "RG_RESET.json",
+     "ST_ECM.json",
+     "ST_VAR.json"
+    ],
+    "no_cumplen": 8
+   },
+   "CF-06": {
+    "aplicables": 62,
+    "cumplen": 34,
+    "detalle": {
+     "alias_json_total": 62,
+     "alias_tabla_R_total": 60,
+     "destino_distinto_json_vs_R": [],
+     "fantasmas": {
+      "BarChart": "GR_Barras.C",
+      "Barras": "GR_Barras.C",
+      "Box": "GR_BoxPlot.C",
+      "BoxPlot": "GR_BoxPlot.C",
+      "Clustering": "AD_ClusteringJerarquico.C",
+      "Cointegracion": "ST_ECM",
+      "Cor": "AD_Correlacion.C",
+      "CorrPlot": "GR_Correlaciones.C",
+      "Correlacion": "AD_Correlacion.C",
+      "Correlaciones": "GR_Correlaciones.C",
+      "Davidson": "MR_Davidson_MacKinnon",
+      "Dispersion": "GR_Scatter.C",
+      "ECM": "ST_ECM",
+      "ErrorCorrection": "ST_ECM",
+      "FGLS": "MR_FGLS",
+      "GLS": "MR_FGLS",
+      "HAC": "MR_Newey_West",
+      "HClust": "AD_ClusteringJerarquico.C",
+      "Heckit": "MR_HECKIT",
+      "Heckman": "MR_HECKIT",
+      "Hist": "GR_Histograma.C",
+      "Histograma": "GR_Histograma.C",
+      "MacKinnon": "MR_Davidson_MacKinnon",
+      "NeweyWest": "MR_Newey_West",
+      "RESET": "MR_RESET",
+      "Scatter": "GR_Scatter.C",
+      "VAR": "ST_VAR",
+      "VectorAR": "ST_VAR"
+     },
+     "solo_en_aliases_json": [
+      "BarChart",
+      "Barras"
+     ],
+     "solo_en_tabla_R": []
+    },
+    "lista_cumplen": [
+     "2SLS",
+     "ACP",
+     "AR",
+     "ARIMA",
+     "AUC",
+     "Arbol",
+     "AutoRegresivo",
+     "Binario",
+     "CART",
+     "Choleski",
+     "Cholesky",
+     "CurvaROC",
+     "DecisionTree",
+     "IV",
+     "Instrumentales",
+     "KMeans",
+     "KMedias",
+     "LM",
+     "Lineal",
+     "Logistica",
+     "Logit",
+     "NLP",
+     "OLS",
+     "PCA",
+     "Panel",
+     "PanelData",
+     "Poisson",
+     "ROC",
+     "SVM",
+     "SeriesTiempo",
+     "SupportVector",
+     "TextMining",
+     "Texto",
+     "Tobit"
+    ],
+    "lista_no_cumplen": [
+     "BarChart",
+     "Barras",
+     "Box",
+     "BoxPlot",
+     "Clustering",
+     "Cointegracion",
+     "Cor",
+     "CorrPlot",
+     "Correlacion",
+     "Correlaciones",
+     "Davidson",
+     "Dispersion",
+     "ECM",
+     "ErrorCorrection",
+     "FGLS",
+     "GLS",
+     "HAC",
+     "HClust",
+     "Heckit",
+     "Heckman",
+     "Hist",
+     "Histograma",
+     "MacKinnon",
+     "NeweyWest",
+     "RESET",
+     "Scatter",
+     "VAR",
+     "VectorAR"
+    ],
+    "no_cumplen": 28
+   },
+   "CF-07": {
+    "aplicables": 78,
+    "cumplen": 16,
+    "detalle": {
+     "con_bom": [],
+     "con_bytes_no_ascii": [
+      "DS_Wooldridge_Benchmark.Studio.R",
+      "Ejemplo_R.r",
+      "GR_Barras.Studio.R",
+      "GR_BoxPlot.Studio.R",
+      "GR_Correlaciones.Studio.R",
+      "GR_EjemploAvanzado.Studio.R",
+      "GR_Histograma.Studio.R",
+      "GR_Lineas.Studio.R",
+      "GR_Mapa.Studio.R",
+      "GR_Scatter.Studio.R",
+      "GR_SeriesTiempo.Studio.R",
+      "R4XCL-0-Interno-1.R",
+      "R4XCL-0-Interno-2.R",
+      "R4XCL-0-Interno-3.R",
+      "R4XCL-0-UT-Ayuda.R",
+      "R4XCL-0-UT-InstalaPaqueterias.R",
+      "R4XCL-AD-ACP.R",
+      "R4XCL-AD-ACP.Studio.R",
+      "R4XCL-AD-ClusteringJerarquico.Studio.R",
+      "R4XCL-AD-D3.R",
+      "R4XCL-AD-Dashboard.R",
+      "R4XCL-AD-Esquisse.R",
+      "R4XCL-AD-KMediass.R",
+      "R4XCL-AD-KMediass.Studio.R",
+      "R4XCL-AD-Map.R",
+      "R4XCL-AD-TextMining.R",
+      "R4XCL-BD-ObtieneDatos.R",
+      "R4XCL-DS-Wooldridge.R",
+      "R4XCL-DS-Wooldridge.Studio.R",
+      "R4XCL-FX-Aleatorios.R",
+      "R4XCL-FX-Calculos.R",
+      "R4XCL-GR-Graficacion.R",
+      "R4XCL-GR-Interactivos.R",
+      "R4XCL-GR-Mapa.R",
+      "R4XCL-GR-QuickPlot.R",
+      "R4XCL-MT-AlgebraLineal.R",
+      "R4XCL-NEVEN-pluto-read.R",
+      "R4XCL-RG-ArbolDecision.R",
+      "R4XCL-RG-ArbolDecision.Studio.R",
+      "R4XCL-RG-Binaria.R",
+      "R4XCL-RG-DatosPanel.Studio.R",
+      "R4XCL-RG-Lineal.Studio.R",
+      "R4XCL-RG-Logistica.Studio.R",
+      "R4XCL-RG-Poisson.R",
+      "R4XCL-RG-Poisson.Studio.R",
+      "R4XCL-RG-SVM.Studio.R",
+      "R4XCL-RG-SeriesTiempo.R",
+      "R4XCL-RG-SeriesTiempo.Studio.R",
+      "R4XCL-RG-Tobit.R",
+      "R4XCL-RG-Tobit.Studio.R",
+      "R4XCL-UT-Pivote.R",
+      "RG_2SLS.Studio.R",
+      "RG_Davidson_MacKinnon.Studio.R",
+      "RG_FGLS.Studio.R",
+      "RG_HECKIT.Studio.R",
+      "RG_Newey_West.Studio.R",
+      "RG_RESET.Studio.R",
+      "ST_ECM.Studio.R",
+      "ST_VAR.Studio.R",
+      "UC_EjemploAvanzado.Studio.R",
+      "UC_EjemploBasico.Studio.R",
+      "UC_EjemploFactoMineR.Studio.R"
+     ],
+     "llaves_desbalanceadas": [],
+     "solo_criterio_bom_y_llaves_cumplen": 78
+    },
+    "lista_cumplen": [
+     "R4XCL-0-NevenX.R",
+     "R4XCL-0-Shared-WebView.R",
+     "R4XCL-AD-ClusteringJerarquico.R",
+     "R4XCL-AD-NonParRolCor.R",
+     "R4XCL-AD-Pivot.R",
+     "R4XCL-GR-PlotlyView.R",
+     "R4XCL-MT-Cholesky.R",
+     "R4XCL-RG-2SLS.R",
+     "R4XCL-RG-DatosPanel.R",
+     "R4XCL-RG-Econometria.R",
+     "R4XCL-RG-Lineal.R",
+     "R4XCL-RG-ML-Avanzado.R",
+     "R4XCL-RG-ROC.R",
+     "R4XCL-RG-SVM.R",
+     "R4XCL-ST-Multivariadas.R",
+     "R4XCL-UT-Paquetes.R"
+    ],
+    "lista_no_cumplen": [
+     "DS_Wooldridge_Benchmark.Studio.R",
+     "Ejemplo_R.r",
+     "GR_Barras.Studio.R",
+     "GR_BoxPlot.Studio.R",
+     "GR_Correlaciones.Studio.R",
+     "GR_EjemploAvanzado.Studio.R",
+     "GR_Histograma.Studio.R",
+     "GR_Lineas.Studio.R",
+     "GR_Mapa.Studio.R",
+     "GR_Scatter.Studio.R",
+     "GR_SeriesTiempo.Studio.R",
+     "R4XCL-0-Interno-1.R",
+     "R4XCL-0-Interno-2.R",
+     "R4XCL-0-Interno-3.R",
+     "R4XCL-0-UT-Ayuda.R",
+     "R4XCL-0-UT-InstalaPaqueterias.R",
+     "R4XCL-AD-ACP.R",
+     "R4XCL-AD-ACP.Studio.R",
+     "R4XCL-AD-ClusteringJerarquico.Studio.R",
+     "R4XCL-AD-D3.R",
+     "R4XCL-AD-Dashboard.R",
+     "R4XCL-AD-Esquisse.R",
+     "R4XCL-AD-KMediass.R",
+     "R4XCL-AD-KMediass.Studio.R",
+     "R4XCL-AD-Map.R",
+     "R4XCL-AD-TextMining.R",
+     "R4XCL-BD-ObtieneDatos.R",
+     "R4XCL-DS-Wooldridge.R",
+     "R4XCL-DS-Wooldridge.Studio.R",
+     "R4XCL-FX-Aleatorios.R",
+     "R4XCL-FX-Calculos.R",
+     "R4XCL-GR-Graficacion.R",
+     "R4XCL-GR-Interactivos.R",
+     "R4XCL-GR-Mapa.R",
+     "R4XCL-GR-QuickPlot.R",
+     "R4XCL-MT-AlgebraLineal.R",
+     "R4XCL-NEVEN-pluto-read.R",
+     "R4XCL-RG-ArbolDecision.R",
+     "R4XCL-RG-ArbolDecision.Studio.R",
+     "R4XCL-RG-Binaria.R",
+     "R4XCL-RG-DatosPanel.Studio.R",
+     "R4XCL-RG-Lineal.Studio.R",
+     "R4XCL-RG-Logistica.Studio.R",
+     "R4XCL-RG-Poisson.R",
+     "R4XCL-RG-Poisson.Studio.R",
+     "R4XCL-RG-SVM.Studio.R",
+     "R4XCL-RG-SeriesTiempo.R",
+     "R4XCL-RG-SeriesTiempo.Studio.R",
+     "R4XCL-RG-Tobit.R",
+     "R4XCL-RG-Tobit.Studio.R",
+     "R4XCL-UT-Pivote.R",
+     "RG_2SLS.Studio.R",
+     "RG_Davidson_MacKinnon.Studio.R",
+     "RG_FGLS.Studio.R",
+     "RG_HECKIT.Studio.R",
+     "RG_Newey_West.Studio.R",
+     "RG_RESET.Studio.R",
+     "ST_ECM.Studio.R",
+     "ST_VAR.Studio.R",
+     "UC_EjemploAvanzado.Studio.R",
+     "UC_EjemploBasico.Studio.R",
+     "UC_EjemploFactoMineR.Studio.R"
+    ],
+    "no_cumplen": 62
+   },
+   "CF-08": {
+    "aplicables": 78,
+    "cumplen": 78,
+    "detalle": {
+     "_ficheros_con_library_o_require_indentado_(dentro_de_funciones, no medido como violacion)": [
+      "R4XCL-0-Interno-1.R",
+      "R4XCL-0-UT-Ayuda.R",
+      "R4XCL-0-UT-InstalaPaqueterias.R",
+      "R4XCL-AD-ACP.R",
+      "R4XCL-AD-D3.R",
+      "R4XCL-AD-Dashboard.R",
+      "R4XCL-AD-Esquisse.R",
+      "R4XCL-AD-KMediass.R",
+      "R4XCL-AD-Map.R",
+      "R4XCL-AD-NonParRolCor.R",
+      "R4XCL-AD-Pivot.R",
+      "R4XCL-AD-TextMining.R",
+      "R4XCL-BD-ObtieneDatos.R",
+      "R4XCL-DS-Wooldridge.R",
+      "R4XCL-FX-Calculos.R",
+      "R4XCL-GR-Graficacion.R",
+      "R4XCL-GR-Interactivos.R",
+      "R4XCL-GR-Mapa.R",
+      "R4XCL-GR-PlotlyView.R",
+      "R4XCL-GR-QuickPlot.R",
+      "R4XCL-RG-2SLS.R",
+      "R4XCL-RG-ArbolDecision.R",
+      "R4XCL-RG-Binaria.R",
+      "R4XCL-RG-DatosPanel.R",
+      "R4XCL-RG-Lineal.R",
+      "R4XCL-RG-Poisson.R",
+      "R4XCL-RG-SVM.R",
+      "R4XCL-RG-SeriesTiempo.R",
+      "R4XCL-RG-Tobit.R",
+      "R4XCL-UT-Pivote.R"
+     ]
+    },
+    "lista_cumplen": [
+     "DS_Wooldridge_Benchmark.Studio.R",
+     "Ejemplo_R.r",
+     "GR_Barras.Studio.R",
+     "GR_BoxPlot.Studio.R",
+     "GR_Correlaciones.Studio.R",
+     "GR_EjemploAvanzado.Studio.R",
+     "GR_Histograma.Studio.R",
+     "GR_Lineas.Studio.R",
+     "GR_Mapa.Studio.R",
+     "GR_Scatter.Studio.R",
+     "GR_SeriesTiempo.Studio.R",
+     "R4XCL-0-Interno-1.R",
+     "R4XCL-0-Interno-2.R",
+     "R4XCL-0-Interno-3.R",
+     "R4XCL-0-NevenX.R",
+     "R4XCL-0-Shared-WebView.R",
+     "R4XCL-0-UT-Ayuda.R",
+     "R4XCL-0-UT-InstalaPaqueterias.R",
+     "R4XCL-AD-ACP.R",
+     "R4XCL-AD-ACP.Studio.R",
+     "R4XCL-AD-ClusteringJerarquico.R",
+     "R4XCL-AD-ClusteringJerarquico.Studio.R",
+     "R4XCL-AD-D3.R",
+     "R4XCL-AD-Dashboard.R",
+     "R4XCL-AD-Esquisse.R",
+     "R4XCL-AD-KMediass.R",
+     "R4XCL-AD-KMediass.Studio.R",
+     "R4XCL-AD-Map.R",
+     "R4XCL-AD-NonParRolCor.R",
+     "R4XCL-AD-Pivot.R",
+     "R4XCL-AD-TextMining.R",
+     "R4XCL-BD-ObtieneDatos.R",
+     "R4XCL-DS-Wooldridge.R",
+     "R4XCL-DS-Wooldridge.Studio.R",
+     "R4XCL-FX-Aleatorios.R",
+     "R4XCL-FX-Calculos.R",
+     "R4XCL-GR-Graficacion.R",
+     "R4XCL-GR-Interactivos.R",
+     "R4XCL-GR-Mapa.R",
+     "R4XCL-GR-PlotlyView.R",
+     "R4XCL-GR-QuickPlot.R",
+     "R4XCL-MT-AlgebraLineal.R",
+     "R4XCL-MT-Cholesky.R",
+     "R4XCL-NEVEN-pluto-read.R",
+     "R4XCL-RG-2SLS.R",
+     "R4XCL-RG-ArbolDecision.R",
+     "R4XCL-RG-ArbolDecision.Studio.R",
+     "R4XCL-RG-Binaria.R",
+     "R4XCL-RG-DatosPanel.R",
+     "R4XCL-RG-DatosPanel.Studio.R",
+     "R4XCL-RG-Econometria.R",
+     "R4XCL-RG-Lineal.R",
+     "R4XCL-RG-Lineal.Studio.R",
+     "R4XCL-RG-Logistica.Studio.R",
+     "R4XCL-RG-ML-Avanzado.R",
+     "R4XCL-RG-Poisson.R",
+     "R4XCL-RG-Poisson.Studio.R",
+     "R4XCL-RG-ROC.R",
+     "R4XCL-RG-SVM.R",
+     "R4XCL-RG-SVM.Studio.R",
+     "R4XCL-RG-SeriesTiempo.R",
+     "R4XCL-RG-SeriesTiempo.Studio.R",
+     "R4XCL-RG-Tobit.R",
+     "R4XCL-RG-Tobit.Studio.R",
+     "R4XCL-ST-Multivariadas.R",
+     "R4XCL-UT-Paquetes.R",
+     "R4XCL-UT-Pivote.R",
+     "RG_2SLS.Studio.R",
+     "RG_Davidson_MacKinnon.Studio.R",
+     "RG_FGLS.Studio.R",
+     "RG_HECKIT.Studio.R",
+     "RG_Newey_West.Studio.R",
+     "RG_RESET.Studio.R",
+     "ST_ECM.Studio.R",
+     "ST_VAR.Studio.R",
+     "UC_EjemploAvanzado.Studio.R",
+     "UC_EjemploBasico.Studio.R",
+     "UC_EjemploFactoMineR.Studio.R"
+    ],
+    "lista_no_cumplen": [],
+    "no_cumplen": 0
+   },
+   "CF-09": {
+    "aplicables": 115,
+    "cumplen": 115,
+    "lista_cumplen": [
+     "J:ACP",
+     "J:ArbolDecision",
+     "J:GradientBoosting",
+     "J:Instalar",
+     "J:InteresCompuesto",
+     "J:JC_Archivos",
+     "J:JC_Transformar",
+     "J:JC_Utilidades",
+     "J:JML_Clasificacion",
+     "J:JML_Clustering",
+     "J:JML_Estadistica",
+     "J:JML_KNN",
+     "J:JML_Regresion",
+     "J:JM_Algebra",
+     "J:JM_Calculo",
+     "J:JM_Cholesky",
+     "J:JM_EDO",
+     "J:JO_Optimizar",
+     "J:KNN",
+     "J:Paquetes",
+     "J:RandomForest",
+     "J:RedNeuronal",
+     "J:Verificar",
+     "P:ACP",
+     "P:Correlacion",
+     "P:Dashboard",
+     "P:DataSQL",
+     "P:DataStudio",
+     "P:DecisionTree",
+     "P:Descriptiva",
+     "P:Geodata",
+     "P:GradientBoosting",
+     "P:GradientBoostingReg",
+     "P:KMeans",
+     "P:KNN",
+     "P:LogisticRegression",
+     "P:Metricas",
+     "P:NeuralNetwork",
+     "P:Normalizar",
+     "P:RandomForest",
+     "P:RandomForestReg",
+     "P:Red",
+     "P:RegresionLineal",
+     "P:SVM",
+     "P:Timeline",
+     "P:ai_apply_template",
+     "P:ai_batch_call",
+     "P:ai_get_config",
+     "P:distancia",
+     "P:instalar",
+     "P:paquetes",
+     "P:quarto_check",
+     "P:quarto_preview",
+     "P:quarto_render",
+     "P:quarto_render_inline",
+     "P:verificar",
+     "R:AD_ACP.C",
+     "R:AD_ArbolDeDecision.C",
+     "R:AD_KMedias.C",
+     "R:AD_KmediasClasificar",
+     "R:AD_NonParRolCor",
+     "R:AD_prueba",
+     "R:D3",
+     "R:DB_Pivote",
+     "R:DB_Recodificar",
+     "R:DB_Unicos",
+     "R:DB_Union",
+     "R:DS_ObtenerDatos",
+     "R:DS_Wooldridge",
+     "R:Dashboard",
+     "R:DavidsonMacKinnon",
+     "R:ECM",
+     "R:Esquisse",
+     "R:FGLS",
+     "R:FX_AleatorioNormal",
+     "R:FX_AleatorioUniforme",
+     "R:FX_Distancias",
+     "R:FX_Muestreo",
+     "R:GR_GraficoInteractivo",
+     "R:GR_Graficos.D",
+     "R:GR_PlotlyView",
+     "R:GR_QuickPlot",
+     "R:GradientBoosting",
+     "R:Heckit",
+     "R:IMC",
+     "R:Jerarquico",
+     "R:KNN",
+     "R:MM_Algebra.C",
+     "R:MM_Cholesky",
+     "R:MP_MapaISO03",
+     "R:MR_2SLS",
+     "R:MR_Binario.C",
+     "R:MR_Lineal",
+     "R:MR_PanelData.C",
+     "R:MR_Poisson.C",
+     "R:MR_ROC",
+     "R:MR_SVM",
+     "R:MR_Tobit.C",
+     "R:Map",
+     "R:NEVEN.pluto_list",
+     "R:NEVEN.pluto_read",
+     "R:NeweyWest",
+     "R:Pivot",
+     "R:RESET",
+     "R:RandomForest",
+     "R:RedNeuronal",
+     "R:ST_Autoregresivos",
+     "R:ST_Filtro",
+     "R:ST_SeriesTemporales",
+     "R:TM_TextMining",
+     "R:UT_Computo_Vars",
+     "R:VAR",
+     "R:instalar",
+     "R:paquetes",
+     "R:verificar"
+    ],
+    "lista_no_cumplen": [],
+    "no_cumplen": 0
+   },
+   "CF-10": {
+    "aplicables": 0,
+    "cumplen": 0,
+    "lista_cumplen": [],
+    "lista_no_cumplen": [],
+    "no_cumplen": 0,
+    "nota": "sin directorio de produccion: no medible"
+   },
+   "CF-11": {
+    "aplicables": 115,
+    "cumplen": 10,
+    "lista_cumplen": [
+     "P:instalar",
+     "P:paquetes",
+     "P:verificar",
+     "R:MM_Cholesky",
+     "R:MR_Lineal",
+     "R:MR_ROC",
+     "R:VAR",
+     "R:instalar",
+     "R:paquetes",
+     "R:verificar"
+    ],
+    "lista_no_cumplen": [
+     "J:ACP",
+     "J:ArbolDecision",
+     "J:GradientBoosting",
+     "J:Instalar",
+     "J:InteresCompuesto",
+     "J:JC_Archivos",
+     "J:JC_Transformar",
+     "J:JC_Utilidades",
+     "J:JML_Clasificacion",
+     "J:JML_Clustering",
+     "J:JML_Estadistica",
+     "J:JML_KNN",
+     "J:JML_Regresion",
+     "J:JM_Algebra",
+     "J:JM_Calculo",
+     "J:JM_Cholesky",
+     "J:JM_EDO",
+     "J:JO_Optimizar",
+     "J:KNN",
+     "J:Paquetes",
+     "J:RandomForest",
+     "J:RedNeuronal",
+     "J:Verificar",
+     "P:ACP",
+     "P:Correlacion",
+     "P:Dashboard",
+     "P:DataSQL",
+     "P:DataStudio",
+     "P:DecisionTree",
+     "P:Descriptiva",
+     "P:Geodata",
+     "P:GradientBoosting",
+     "P:GradientBoostingReg",
+     "P:KMeans",
+     "P:KNN",
+     "P:LogisticRegression",
+     "P:Metricas",
+     "P:NeuralNetwork",
+     "P:Normalizar",
+     "P:RandomForest",
+     "P:RandomForestReg",
+     "P:Red",
+     "P:RegresionLineal",
+     "P:SVM",
+     "P:Timeline",
+     "P:ai_apply_template",
+     "P:ai_batch_call",
+     "P:ai_get_config",
+     "P:distancia",
+     "P:quarto_check",
+     "P:quarto_preview",
+     "P:quarto_render",
+     "P:quarto_render_inline",
+     "R:AD_ACP.C",
+     "R:AD_ArbolDeDecision.C",
+     "R:AD_KMedias.C",
+     "R:AD_KmediasClasificar",
+     "R:AD_NonParRolCor",
+     "R:AD_prueba",
+     "R:D3",
+     "R:DB_Pivote",
+     "R:DB_Recodificar",
+     "R:DB_Unicos",
+     "R:DB_Union",
+     "R:DS_ObtenerDatos",
+     "R:DS_Wooldridge",
+     "R:Dashboard",
+     "R:DavidsonMacKinnon",
+     "R:ECM",
+     "R:Esquisse",
+     "R:FGLS",
+     "R:FX_AleatorioNormal",
+     "R:FX_AleatorioUniforme",
+     "R:FX_Distancias",
+     "R:FX_Muestreo",
+     "R:GR_GraficoInteractivo",
+     "R:GR_Graficos.D",
+     "R:GR_PlotlyView",
+     "R:GR_QuickPlot",
+     "R:GradientBoosting",
+     "R:Heckit",
+     "R:IMC",
+     "R:Jerarquico",
+     "R:KNN",
+     "R:MM_Algebra.C",
+     "R:MP_MapaISO03",
+     "R:MR_2SLS",
+     "R:MR_Binario.C",
+     "R:MR_PanelData.C",
+     "R:MR_Poisson.C",
+     "R:MR_SVM",
+     "R:MR_Tobit.C",
+     "R:Map",
+     "R:NEVEN.pluto_list",
+     "R:NEVEN.pluto_read",
+     "R:NeweyWest",
+     "R:Pivot",
+     "R:RESET",
+     "R:RandomForest",
+     "R:RedNeuronal",
+     "R:ST_Autoregresivos",
+     "R:ST_Filtro",
+     "R:ST_SeriesTemporales",
+     "R:TM_TextMining",
+     "R:UT_Computo_Vars"
+    ],
+    "no_cumplen": 105,
+    "nota": "heuristica: el nombre aparece en src/tests o src/TaskPane/tests; no prueba TipoOutput=0/1"
+   },
+   "CF-12": {
+    "aplicables": 450,
+    "cumplen": 436,
+    "detalle": {
+     "coincidencias_total": 51,
+     "por_fichero": {
+      "src/docs/AGENT_INSTRUCTIONS.md": {
+       "function_aliases": 0,
+       "nevenx_con_nombre": 2
+      },
+      "src/docs/COMO_AGREGAR_FUNCIONES.md": {
+       "function_aliases": 3,
+       "nevenx_con_nombre": 3
+      },
+      "src/docs/Docusaurus/09-mantenimiento.md": {
+       "function_aliases": 0,
+       "nevenx_con_nombre": 1
+      },
+      "src/docs/Docusaurus/13-neven-studio.md": {
+       "function_aliases": 1,
+       "nevenx_con_nombre": 2
+      },
+      "src/docs/Docusaurus/16-python-ejemplos.md": {
+       "function_aliases": 0,
+       "nevenx_con_nombre": 14
+      },
+      "src/docs/Docusaurus/21-office-addin.md": {
+       "function_aliases": 0,
+       "nevenx_con_nombre": 2
+      },
+      "src/docs/Latex/NEVEN_Paper.tex": {
+       "function_aliases": 0,
+       "nevenx_con_nombre": 2
+      },
+      "src/docs/SIDECAR_FORMAT.md": {
+       "function_aliases": 0,
+       "nevenx_con_nombre": 2
+      },
+      "src/docs/agent-context/ALIASES.md": {
+       "function_aliases": 3,
+       "nevenx_con_nombre": 3
+      },
+      "src/docs/agent-context/CHECKLIST_PRE_CAMBIOS.md": {
+       "function_aliases": 1,
+       "nevenx_con_nombre": 0
+      },
+      "src/docs/agent-context/COMO_AGREGAR_FUNCIONES.md": {
+       "function_aliases": 3,
+       "nevenx_con_nombre": 3
+      },
+      "src/docs/agent-context/INVARIANTES.md": {
+       "function_aliases": 2,
+       "nevenx_con_nombre": 0
+      },
+      "src/docs/audit/hallazgos_seguridad.md": {
+       "function_aliases": 0,
+       "nevenx_con_nombre": 2
+      },
+      "src/libreria/R/R4XCL-0-NevenX.R": {
+       "function_aliases": 0,
+       "nevenx_con_nombre": 2
+      }
+     }
+    },
+    "lista_cumplen": [
+     "src/Install/Build-Installers.ps1",
+     "src/Install/Build-Setup.ps1",
+     "src/Install/Check-NSISSyntax.ps1",
+     "src/Install/Deploy-UserDocs.ps1",
+     "src/Install/Install-NEVEN.ps1",
+     "src/Install/README.md",
+     "src/Install/Set-InstallPermissions.ps1",
+     "src/Install/Sync-Dist.ps1",
+     "src/Install/Uninstall-NEVEN.ps1",
+     "src/Install/data/ontology/domains.json",
+     "src/Install/functions/COMO_AGREGAR_FUNCIONES.md",
+     "src/Install/functions/DS_Wooldridge_Benchmark.Studio.R",
+     "src/Install/functions/DS_Wooldridge_Benchmark.json",
+     "src/Install/functions/J4XCL-AD-Descriptiva.json",
+     "src/Install/functions/J4XCL-RG-Lineal.json",
+     "src/Install/functions/MT_Cholesky_Julia.json",
+     "src/Install/functions/MT_Cholesky_Python.json",
+     "src/Install/functions/MT_Cholesky_R.json",
+     "src/Install/functions/R4XCL-AD-ACP.json",
+     "src/Install/functions/R4XCL-AD-ClusteringJerarquico.json",
+     "src/Install/functions/R4XCL-AD-KMediass.json",
+     "src/Install/functions/R4XCL-DS-Wooldridge.json",
+     "src/Install/functions/R4XCL-RG-ArbolDecision.json",
+     "src/Install/functions/R4XCL-RG-DatosPanel.json",
+     "src/Install/functions/R4XCL-RG-Lineal.json",
+     "src/Install/functions/R4XCL-RG-Logistica.json",
+     "src/Install/functions/R4XCL-RG-Poisson.json",
+     "src/Install/functions/R4XCL-RG-SVM.json",
+     "src/Install/functions/R4XCL-RG-SeriesTiempo.json",
+     "src/Install/functions/R4XCL-RG-Tobit.json",
+     "src/Install/functions/RG_2SLS.Studio.R",
+     "src/Install/functions/RG_2SLS.json",
+     "src/Install/functions/RG_Davidson_MacKinnon.Studio.R",
+     "src/Install/functions/RG_Davidson_MacKinnon.json",
+     "src/Install/functions/RG_FGLS.Studio.R",
+     "src/Install/functions/RG_FGLS.json",
+     "src/Install/functions/RG_HECKIT.Studio.R",
+     "src/Install/functions/RG_HECKIT.json",
+     "src/Install/functions/RG_Newey_West.Studio.R",
+     "src/Install/functions/RG_Newey_West.json",
+     "src/Install/functions/RG_RESET.Studio.R",
+     "src/Install/functions/RG_RESET.json",
+     "src/Install/functions/RG_ROC.json",
+     "src/Install/functions/ST_ECM.Studio.R",
+     "src/Install/functions/ST_ECM.json",
+     "src/Install/functions/ST_VAR.Studio.R",
+     "src/Install/functions/ST_VAR.json",
+     "src/Install/functions/TM_TextAnalysis.Studio.py",
+     "src/Install/functions/TM_TextAnalysis.json",
+     "src/Install/functions/UC_EjemploAvanzado.json",
+     "src/Install/functions/UC_EjemploBasico.json",
+     "src/Install/functions/UC_EjemploFactoMineR.json",
+     "src/Install/functions/aliases.json",
+     "src/Install/license.txt",
+     "src/Install/neven-config.template.json",
+     "src/Install/neven-languages.json",
+     "src/Install/ontology/algebra_lineal/schema.yaml",
+     "src/Install/ontology/econometria/schema.yaml",
+     "src/Install/packages-manifest.json",
+     "src/Install/prompts/analisis_forense_libro.txt",
+     "src/Install/prompts/comparar_modelos.txt",
+     "src/Install/prompts/detectar_outliers.txt",
+     "src/Install/prompts/evaluar_modelo.txt",
+     "src/Install/prompts/explicar_acp.txt",
+     "src/Install/prompts/interpretar_regresion.txt",
+     "src/Install/prompts/interpretar_series.txt",
+     "src/Install/prompts/ontology_extraction_v2.txt",
+     "src/Install/prompts/resumir_descriptiva.txt",
+     "src/Install/scripts/index_algebra_books.py",
+     "src/Install/scripts/index_books.py",
+     "src/Install/scripts/ontology_causal_enricher.py",
+     "src/Install/scripts/ontology_classification_enricher.py",
+     "src/Install/scripts/ontology_knowledge_enricher.py",
+     "src/Install/scripts/ontology_mathworld_enricher.py",
+     "src/Install/scripts/ontology_orphan_enricher.py",
+     "src/Install/scripts/ontology_statlect_enricher.py",
+     "src/Install/scripts/ontology_timeseries_enricher.py",
+     "src/Install/scripts/rag_engine.py",
+     "src/Install/scripts/test_rag_queries.py",
+     "src/TaskPane/Generate-Cert.ps1",
+     "src/TaskPane/audiobook.js",
+     "src/TaskPane/ayuda.js",
+     "src/TaskPane/chart-classification.js",
+     "src/TaskPane/chart-gallery.js",
+     "src/TaskPane/color-palettes.js",
+     "src/TaskPane/datalab.js",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_Barras.Studio.R",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_Barras.json",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_BoxPlot.Studio.R",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_BoxPlot.json",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_Correlaciones.Studio.R",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_Correlaciones.json",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_EjemploAvanzado.Studio.R",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_EjemploAvanzado.json",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_EjemploBasico.Studio.R",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_EjemploBasico.json",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_Histograma.Studio.R",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_Histograma.json",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_Lineas.Studio.R",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_Lineas.json",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_Mapa.Studio.R",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_Mapa.json",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_Scatter.json",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_SeriesTiempo.Studio.R",
+     "src/TaskPane/deprecated/GR_DataLab_migrated/GR_SeriesTiempo.json",
+     "src/TaskPane/html-sandbox.js",
+     "src/TaskPane/laboratorio-econometria.html",
+     "src/TaskPane/lang/en.js",
+     "src/TaskPane/lang/es.js",
+     "src/TaskPane/lang/i18n.js",
+     "src/TaskPane/neven-auth.js",
+     "src/TaskPane/neven-studio-launcher.html",
+     "src/TaskPane/neven_studio_server.py",
+     "src/TaskPane/ontology-graph.html",
+     "src/TaskPane/pipe_client.py",
+     "src/TaskPane/rag_engine.py",
+     "src/TaskPane/requirements.txt",
+     "src/TaskPane/sketch-charts.js",
+     "src/TaskPane/start_http_server.py",
+     "src/TaskPane/start_studio.py",
+     "src/TaskPane/taskpane.html",
+     "src/TaskPane/taskpane.js",
+     "src/TaskPane/tests/test_http_server_6_1.py",
+     "src/TaskPane/tests/test_http_server_6_3.py",
+     "src/TaskPane/tests/test_http_server_6_4.py",
+     "src/TaskPane/tests/test_http_server_6_5.py",
+     "src/TaskPane/tests/test_http_server_7_4.py",
+     "src/TaskPane/tests/test_http_server_7_5.py",
+     "src/TaskPane/tests/test_http_server_7_6.py",
+     "src/TaskPane/tests/test_pipe_client_2_1.py",
+     "src/TaskPane/tests/test_pipe_client_2_2.py",
+     "src/TaskPane/tests/test_pipe_client_2_3.py",
+     "src/TaskPane/tests/test_pipe_client_2_5.py",
+     "src/TaskPane/tests/test_pipe_client_properties.py",
+     "src/TaskPane/tests/test_start_studio_4_1.py",
+     "src/TaskPane/tests/test_start_studio_4_2.py",
+     "src/TaskPane/tests/test_start_studio_4_4.py",
+     "src/TaskPane/tests/test_start_studio_4_5.py",
+     "src/TaskPane/tests/test_start_studio_4_6.py",
+     "src/TaskPane/tests/test_start_studio_4_7.py",
+     "src/docs/AGENTE_IA_SERVICE.md",
+     "src/docs/ANTES_DE_INICIAR.md",
+     "src/docs/Arquitectura/Arquitectura.md",
+     "src/docs/Arquitectura/Decisiones_arquitectura.md",
+     "src/docs/Arquitectura/Dependencias_Instalacion.md",
+     "src/docs/Arquitectura/Reporte_de_arquitectura.md",
+     "src/docs/Contexto/Bert_vs_RJ2XCL_arquitectura.md",
+     "src/docs/Contexto/Contexto_v1.md",
+     "src/docs/Contexto/Descripcion.md",
+     "src/docs/Contexto/Diccionario_Funciones.md",
+     "src/docs/Contexto/Guia_inicio_rapido.md",
+     "src/docs/Contexto/Guia_usuario.md",
+     "src/docs/Contexto/Manual_de_mantenimiento.md",
+     "src/docs/Contexto/Manual_de_primeros_pasos.md",
+     "src/docs/Contexto/Metricas_de_proyecto.md",
+     "src/docs/Depuracion/Análisis Crítico de Vulnerabilidades y Madurez Técnica de NEVEN.md",
+     "src/docs/Depuracion/Diseño_v2.4_Dynamic_Engine_Loading.md",
+     "src/docs/Depuracion/ElementosMejorados03AGO2026.md",
+     "src/docs/Depuracion/Especificación de Requerimientos de Software (SRS)_ Funciones Econométricas Avanzadas para NEVEN.md",
+     "src/docs/Depuracion/PRD_ Suite de Pruebas Wooldridge Benchmark para NEVEN Data Lab.md",
+     "src/docs/Depuracion/Plan Estratégico de Remediación y Optimización_ NEVEN v2.2+.md",
+     "src/docs/Depuracion/Playbook de Negocio_ Plataforma NEVEN.md",
+     "src/docs/Depuracion/TASKS_v2.4_Dynamic_Engine_Loading.md",
+     "src/docs/Docusaurus/00-portada.md",
+     "src/docs/Docusaurus/01-introduccion.md",
+     "src/docs/Docusaurus/02-instalacion.md",
+     "src/docs/Docusaurus/03-arquitectura.md",
+     "src/docs/Docusaurus/04-funciones-julia.md",
+     "src/docs/Docusaurus/05-funciones-r.md",
+     "src/docs/Docusaurus/06-pluto-quarto.md",
+     "src/docs/Docusaurus/07-webview2-ribbon.md",
+     "src/docs/Docusaurus/08-seguridad-testing.md",
+     "src/docs/Docusaurus/10-ejemplos.md",
+     "src/docs/Docusaurus/11-diccionario-funciones.md",
+     "src/docs/Docusaurus/12-simulacion-montecarlo.md",
+     "src/docs/Docusaurus/14-ontologias-excel-consultant.md",
+     "src/docs/Docusaurus/15-rag-ontologia-metaheuristica.md",
+     "src/docs/Docusaurus/17-identidad-marca.md",
+     "src/docs/Docusaurus/18-chart-gallery.md",
+     "src/docs/Docusaurus/19-graficos-rapidos.md",
+     "src/docs/Docusaurus/20-internacionalizacion.md",
+     "src/docs/Docusaurus/22-evolucion-arquitectura.md",
+     "src/docs/Docusaurus/bert-vs-neven.md",
+     "src/docs/Docusaurus/inicio-rapido.md",
+     "src/docs/Docusaurus/metricas-proyecto.md",
+     "src/docs/Docusaurus/neven-docs.html",
+     "src/docs/Docusaurus/sidebars.js",
+     "src/docs/Estado/Estado_de_Arquitectura.md",
+     "src/docs/Estado/Estado_de_las_cosas.md",
+     "src/docs/Estado/Estado_del_arte.md",
+     "src/docs/Estado/Evolucion_de_Arquitectura.md",
+     "src/docs/Evaluaciones/EVALUACION_MARKITDOWN_OCR.md",
+     "src/docs/Evaluaciones/Evaluacion_OWASP.md",
+     "src/docs/Evaluaciones/Evaluacion_comercial.md",
+     "src/docs/Evaluaciones/Evaluacion_doctoral.md",
+     "src/docs/Evaluaciones/Evaluacion_objetiva.md",
+     "src/docs/INFORME_AUDITORIA.md",
+     "src/docs/INTEGRACION_ONTOLOGIA.md",
+     "src/docs/Latex/PropuestaV0.tex",
+     "src/docs/Latex/RJ2XCL_Paper.tex",
+     "src/docs/MOTORES_OPCIONALES.md",
+     "src/docs/Mantenimiento/Aseguramiento_de_calidad.md",
+     "src/docs/Mantenimiento/Guia_Actualizacion_Motores.md",
+     "src/docs/Mantenimiento/Manejo_Errores.md",
+     "src/docs/Mantenimiento/Reporte_UAT.md",
+     "src/docs/Mantenimiento/TROUBLESHOOTING.md",
+     "src/docs/NAMING-ESP.md",
+     "src/docs/NAMING.md",
+     "src/docs/NEVEN Acerca de.md",
+     "src/docs/NEVEN-BOOK.md",
+     "src/docs/PLAN_AGENTE_ANALISIS.md",
+     "src/docs/PLAN_EXPORTACION_INFORME.md",
+     "src/docs/PLAN_HISTORIAL_MODELOS.md",
+     "src/docs/Plan_trabajo/Phase_2_Improvement_Plan.md",
+     "src/docs/Plan_trabajo/Plan_integracion_JULIA.md",
+     "src/docs/Plan_trabajo/SPEC_GRAFICOS_IA.md",
+     "src/docs/Plan_trabajo/architectural_report.md",
+     "src/docs/Plan_trabajo/coding-standards.md",
+     "src/docs/Plan_trabajo/detailed_improvement_plan.md",
+     "src/docs/Plan_trabajo/detailed_improvement_plan_v3.md",
+     "src/docs/Plan_trabajo/error-handling.md",
+     "src/docs/RAG_GUIDE.md",
+     "src/docs/Requerimientos/CristalBall.md",
+     "src/docs/Requerimientos/Requerimiento_AI.md",
+     "src/docs/Requerimientos/Requerimiento_NEVEN_v3.md",
+     "src/docs/Requerimientos/Requerimiento_NEVEN_v3_TaskPane.md",
+     "src/docs/Requerimientos/Requerimiento_NEVEN_v3_Viewers_Taxonomy.md",
+     "src/docs/Requerimientos/Requerimiento_estadistica_excel_v1.md",
+     "src/docs/Requerimientos/Requerimiento_estadistica_excel_v2.md",
+     "src/docs/Requerimientos/Requerimiento_ribbon_personalizado.md",
+     "src/docs/__combined.md",
+     "src/docs/__toc.js",
+     "src/docs/_build_docs.js",
+     "src/docs/_legacy/RJ2XCLModule_2018/README.md",
+     "src/docs/agent-context/EXPANDIR_ONTOLOGIA.md",
+     "src/docs/agent-context/README.md",
+     "src/docs/audit/01_inventario_archivos.md",
+     "src/docs/audit/02_metricas_base.md",
+     "src/docs/audit/02_metricas_loc.md",
+     "src/docs/audit/03_exclusiones.md",
+     "src/docs/audit/04_resumen_inventario.md",
+     "src/docs/audit/05_seguridad_cpp.md",
+     "src/docs/audit/06_seguridad_scripts.md",
+     "src/docs/audit/07_seguridad_electron.md",
+     "src/docs/audit/08_seguridad_configuracion.md",
+     "src/docs/audit/09_arquitectura.md",
+     "src/docs/audit/10_codigo_muerto_cpp.md",
+     "src/docs/audit/11_codigo_muerto_scripts.md",
+     "src/docs/audit/12_codigo_muerto_console.md",
+     "src/docs/audit/13_documentacion.md",
+     "src/docs/ejemplos-dev/demo_regression.R",
+     "src/docs/ejemplos-dev/hl20_reentry.jl",
+     "src/docs/neven-docs.html",
+     "src/docs/ontologia/README.md",
+     "src/docs/ontologia/econometrics/graph_visualization.html",
+     "src/docs/ontologia/econometrics/graph_visualization_3d.html",
+     "src/docs/ontologia/econometrics/schema.yaml",
+     "src/docs/ontologia/excel-functions/excel-functions-ontology.yaml",
+     "src/docs/ontologia/neven-core/generate_visualization.py",
+     "src/docs/ontologia/neven-core/graph_visualization.html",
+     "src/docs/ontologia/neven-core/neven-ontology-p1.yaml",
+     "src/docs/ontologia/neven-core/neven-ontology-p2.yaml",
+     "src/docs/ontologia/neven-core/neven-ontology-p3.yaml",
+     "src/docs/ontologia/neven-core/neven-ontology-p4.yaml",
+     "src/docs/sops/architecture-overview.md",
+     "src/docs/sops/coding-standards.md",
+     "src/docs/sops/development_SOP.md",
+     "src/docs/sops/error-handling.md",
+     "src/docs/sops/testing-guide.md",
+     "src/libreria/EJEMPLOS/Benchmarks/INSTRUCCIONES_BENCHMARK.md",
+     "src/libreria/EJEMPLOS/Benchmarks/benchmark_latencia.R",
+     "src/libreria/EJEMPLOS/Benchmarks/benchmark_latencia.jl",
+     "src/libreria/EJEMPLOS/Benchmarks/benchmark_latencia.py",
+     "src/libreria/EJEMPLOS/Excel/BONILLA/INSUMOS/MLK-i-have-a-dream-speech.txt",
+     "src/libreria/EJEMPLOS/Excel/BONILLA/INSUMOS/SW.txt",
+     "src/libreria/EJEMPLOS/Excel/INSUMOS/MLK-i-have-a-dream-speech.txt",
+     "src/libreria/EJEMPLOS/Excel/INSUMOS/SW.txt",
+     "src/libreria/EJEMPLOS/Java/d3_barplot.js",
+     "src/libreria/EJEMPLOS/Julia/excel-scripting.jl",
+     "src/libreria/EJEMPLOS/Julia/functions.jl",
+     "src/libreria/EJEMPLOS/Julia/julia-rich-output.jl",
+     "src/libreria/EJEMPLOS/Notebooks/diffeq_simulation.jl",
+     "src/libreria/EJEMPLOS/Notebooks/excel_dashboard.jl",
+     "src/libreria/EJEMPLOS/Notebooks/excel_data.jl",
+     "src/libreria/EJEMPLOS/Notebooks/forecast_arima.jl",
+     "src/libreria/EJEMPLOS/Notebooks/jump_optimization.jl",
+     "src/libreria/EJEMPLOS/Notebooks/linalg_decomposition.jl",
+     "src/libreria/EJEMPLOS/Notebooks/lme4_mixed_models.jl",
+     "src/libreria/EJEMPLOS/Notebooks/montecarlo_risk.jl",
+     "src/libreria/EJEMPLOS/Notebooks/multilang_pipeline.jl",
+     "src/libreria/EJEMPLOS/Notebooks/plm_panel_econometrics.jl",
+     "src/libreria/EJEMPLOS/Notebooks/psych_factor_analysis.jl",
+     "src/libreria/EJEMPLOS/Notebooks/rstanarm_bayes.jl",
+     "src/libreria/EJEMPLOS/Notebooks/stats_regression.jl",
+     "src/libreria/EJEMPLOS/Notebooks/survival_analysis.jl",
+     "src/libreria/EJEMPLOS/Notebooks/turing_hierarchical.jl",
+     "src/libreria/EJEMPLOS/Python/quarto_functions.py",
+     "src/libreria/EJEMPLOS/Quarto/EJEMPLOS_USUARIO.md",
+     "src/libreria/EJEMPLOS/Quarto/analisis_ventas.qmd",
+     "src/libreria/EJEMPLOS/Quarto/data_report.qmd",
+     "src/libreria/EJEMPLOS/Quarto/demo_report.qmd",
+     "src/libreria/EJEMPLOS/Quarto/julia_stats.qmd",
+     "src/libreria/EJEMPLOS/Quarto/test_report.qmd",
+     "src/libreria/EJEMPLOS/R/excel-functions.r",
+     "src/libreria/EJEMPLOS/R/excel-scripting.r",
+     "src/libreria/EJEMPLOS/R/functions.r",
+     "src/libreria/JULIA/Ejemplo_J.jl",
+     "src/libreria/JULIA/J4XCL-AD-Descriptiva.Studio.jl",
+     "src/libreria/JULIA/J4XCL-CN-Conectividad.jl",
+     "src/libreria/JULIA/J4XCL-ML-Aprendizaje.jl",
+     "src/libreria/JULIA/J4XCL-ML-Avanzado.jl",
+     "src/libreria/JULIA/J4XCL-MT-Matematicas.jl",
+     "src/libreria/JULIA/J4XCL-OP-Optimizacion.jl",
+     "src/libreria/JULIA/J4XCL-RG-Lineal.Studio.jl",
+     "src/libreria/JULIA/J4XCL-UT-Paquetes.jl",
+     "src/libreria/JULIA/NEVEN-export-data.jl",
+     "src/libreria/JULIA/R4XCL-0-NevenX.jl",
+     "src/libreria/JULIA/functions.jl",
+     "src/libreria/PYTHON/Ejemplo_P.py",
+     "src/libreria/PYTHON/README.md",
+     "src/libreria/PYTHON/TM_TextAnalysis.Studio.py",
+     "src/libreria/PYTHON/ai_functions.py",
+     "src/libreria/PYTHON/bridge_excel_reader.py",
+     "src/libreria/PYTHON/bridge_functions.py",
+     "src/libreria/PYTHON/bridge_send.py",
+     "src/libreria/PYTHON/bridge_viewer.py",
+     "src/libreria/PYTHON/dashboard_builder.py",
+     "src/libreria/PYTHON/data_studio.py",
+     "src/libreria/PYTHON/geo_visualization.py",
+     "src/libreria/PYTHON/ml_classification.py",
+     "src/libreria/PYTHON/ml_regression.py",
+     "src/libreria/PYTHON/network_graph.py",
+     "src/libreria/PYTHON/neven_linalg_functions.py",
+     "src/libreria/PYTHON/package_manager.py",
+     "src/libreria/PYTHON/quarto_functions.py",
+     "src/libreria/PYTHON/text_analysis.py",
+     "src/libreria/PYTHON/timeline_viewer.py",
+     "src/libreria/PYTHON/z_geo_live.py",
+     "src/libreria/QUARTO/README.md",
+     "src/libreria/QUARTO/ejemplo_basico.qmd",
+     "src/libreria/R/DS_Wooldridge_Benchmark.Studio.R",
+     "src/libreria/R/Ejemplo_R.r",
+     "src/libreria/R/GR_Barras.Studio.R",
+     "src/libreria/R/GR_BoxPlot.Studio.R",
+     "src/libreria/R/GR_Correlaciones.Studio.R",
+     "src/libreria/R/GR_EjemploAvanzado.Studio.R",
+     "src/libreria/R/GR_Histograma.Studio.R",
+     "src/libreria/R/GR_Lineas.Studio.R",
+     "src/libreria/R/GR_Mapa.Studio.R",
+     "src/libreria/R/GR_Scatter.Studio.R",
+     "src/libreria/R/GR_SeriesTiempo.Studio.R",
+     "src/libreria/R/R4XCL-0-Interno-1.R",
+     "src/libreria/R/R4XCL-0-Interno-2.R",
+     "src/libreria/R/R4XCL-0-Interno-3.R",
+     "src/libreria/R/R4XCL-0-Shared-WebView.R",
+     "src/libreria/R/R4XCL-0-UT-Ayuda.R",
+     "src/libreria/R/R4XCL-0-UT-InstalaPaqueterias.R",
+     "src/libreria/R/R4XCL-AD-ACP.R",
+     "src/libreria/R/R4XCL-AD-ACP.Studio.R",
+     "src/libreria/R/R4XCL-AD-ClusteringJerarquico.R",
+     "src/libreria/R/R4XCL-AD-ClusteringJerarquico.Studio.R",
+     "src/libreria/R/R4XCL-AD-D3.R",
+     "src/libreria/R/R4XCL-AD-Dashboard.R",
+     "src/libreria/R/R4XCL-AD-Esquisse.R",
+     "src/libreria/R/R4XCL-AD-KMediass.R",
+     "src/libreria/R/R4XCL-AD-KMediass.Studio.R",
+     "src/libreria/R/R4XCL-AD-Map.R",
+     "src/libreria/R/R4XCL-AD-NonParRolCor.R",
+     "src/libreria/R/R4XCL-AD-Pivot.R",
+     "src/libreria/R/R4XCL-AD-TextMining.R",
+     "src/libreria/R/R4XCL-BD-ObtieneDatos.R",
+     "src/libreria/R/R4XCL-DS-Wooldridge.R",
+     "src/libreria/R/R4XCL-DS-Wooldridge.Studio.R",
+     "src/libreria/R/R4XCL-FX-Aleatorios.R",
+     "src/libreria/R/R4XCL-FX-Calculos.R",
+     "src/libreria/R/R4XCL-GR-Graficacion.R",
+     "src/libreria/R/R4XCL-GR-Interactivos.R",
+     "src/libreria/R/R4XCL-GR-Mapa.R",
+     "src/libreria/R/R4XCL-GR-PlotlyView.R",
+     "src/libreria/R/R4XCL-GR-QuickPlot.R",
+     "src/libreria/R/R4XCL-MT-AlgebraLineal.R",
+     "src/libreria/R/R4XCL-MT-Cholesky.R",
+     "src/libreria/R/R4XCL-NEVEN-pluto-read.R",
+     "src/libreria/R/R4XCL-RG-2SLS.R",
+     "src/libreria/R/R4XCL-RG-ArbolDecision.R",
+     "src/libreria/R/R4XCL-RG-ArbolDecision.Studio.R",
+     "src/libreria/R/R4XCL-RG-Binaria.R",
+     "src/libreria/R/R4XCL-RG-DatosPanel.R",
+     "src/libreria/R/R4XCL-RG-DatosPanel.Studio.R",
+     "src/libreria/R/R4XCL-RG-Econometria.R",
+     "src/libreria/R/R4XCL-RG-Lineal.R",
+     "src/libreria/R/R4XCL-RG-Lineal.Studio.R",
+     "src/libreria/R/R4XCL-RG-Logistica.Studio.R",
+     "src/libreria/R/R4XCL-RG-ML-Avanzado.R",
+     "src/libreria/R/R4XCL-RG-Poisson.R",
+     "src/libreria/R/R4XCL-RG-Poisson.Studio.R",
+     "src/libreria/R/R4XCL-RG-ROC.R",
+     "src/libreria/R/R4XCL-RG-SVM.R",
+     "src/libreria/R/R4XCL-RG-SVM.Studio.R",
+     "src/libreria/R/R4XCL-RG-SeriesTiempo.R",
+     "src/libreria/R/R4XCL-RG-SeriesTiempo.Studio.R",
+     "src/libreria/R/R4XCL-RG-Tobit.R",
+     "src/libreria/R/R4XCL-RG-Tobit.Studio.R",
+     "src/libreria/R/R4XCL-ST-Multivariadas.R",
+     "src/libreria/R/R4XCL-UT-Paquetes.R",
+     "src/libreria/R/R4XCL-UT-Pivote.R",
+     "src/libreria/R/RG_2SLS.Studio.R",
+     "src/libreria/R/RG_Davidson_MacKinnon.Studio.R",
+     "src/libreria/R/RG_FGLS.Studio.R",
+     "src/libreria/R/RG_HECKIT.Studio.R",
+     "src/libreria/R/RG_Newey_West.Studio.R",
+     "src/libreria/R/RG_RESET.Studio.R",
+     "src/libreria/R/ST_ECM.Studio.R",
+     "src/libreria/R/ST_VAR.Studio.R",
+     "src/libreria/R/UC_EjemploAvanzado.Studio.R",
+     "src/libreria/R/UC_EjemploBasico.Studio.R",
+     "src/libreria/R/UC_EjemploFactoMineR.Studio.R",
+     "src/libreria/R4XCL-AD-Esquisse.R",
+     "src/startup/build_sysimage.ps1",
+     "src/startup/neven_http_server.py",
+     "src/startup/ontology_causal_enricher.py",
+     "src/startup/ontology_classification_enricher.py",
+     "src/startup/ontology_knowledge_enricher.py",
+     "src/startup/ontology_mathworld_enricher.py",
+     "src/startup/ontology_orphan_enricher.py",
+     "src/startup/ontology_statlect_enricher.py",
+     "src/startup/ontology_timeseries_enricher.py",
+     "src/startup/r_object_to_slots.R",
+     "src/startup/rag_engine.py",
+     "src/startup/run-sysimage.jl",
+     "src/startup/skill_loader.py",
+     "src/startup/startup.jl",
+     "src/startup/startup.py",
+     "src/startup/startup.r",
+     "src/startup/sysimage_init.jl",
+     "src/startup/test_rag_queries.py"
+    ],
+    "lista_no_cumplen": [
+     "src/docs/AGENT_INSTRUCTIONS.md",
+     "src/docs/COMO_AGREGAR_FUNCIONES.md",
+     "src/docs/Docusaurus/09-mantenimiento.md",
+     "src/docs/Docusaurus/13-neven-studio.md",
+     "src/docs/Docusaurus/16-python-ejemplos.md",
+     "src/docs/Docusaurus/21-office-addin.md",
+     "src/docs/Latex/NEVEN_Paper.tex",
+     "src/docs/SIDECAR_FORMAT.md",
+     "src/docs/agent-context/ALIASES.md",
+     "src/docs/agent-context/CHECKLIST_PRE_CAMBIOS.md",
+     "src/docs/agent-context/COMO_AGREGAR_FUNCIONES.md",
+     "src/docs/agent-context/INVARIANTES.md",
+     "src/docs/audit/hallazgos_seguridad.md",
+     "src/libreria/R/R4XCL-0-NevenX.R"
+    ],
+    "no_cumplen": 14
+   }
+  },
+  "sidecars": 32
+ }
+}

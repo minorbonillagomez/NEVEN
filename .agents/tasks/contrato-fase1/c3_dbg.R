@@ -1,0 +1,16 @@
+options(width = 200, warn = 1)
+base <- "F:/ANTIGRAVITY/2026/NEVEN/.worktrees/contrato-fase1/src/"
+r <- paste0(base, "libreria/R/")
+source(paste0(base, "startup/r_object_to_slots.R"), encoding = "UTF-8")
+for (f in c("R4XCL-0-Interno-1.R", "R4XCL-0-Interno-2.R", "R4XCL-0-Interno-3.R", "RG_Newey_West.Studio.R", "RG_Davidson_MacKinnon.Studio.R", "ST_ECM.Studio.R"))
+  suppressWarnings(source(paste0(r, f), encoding = "UTF-8"))
+set.seed(7); n <- 80
+x1 <- rnorm(n); x2 <- rnorm(n); x3 <- rnorm(n); y <- 1 + 2 * x1 - x2 + rnorm(n)
+Y <- data.frame(y = y); X <- data.frame(x1 = x1, x2 = x2); XB <- data.frame(x3 = x3, x1b = x1^2)
+options(error = NULL)
+cat("--- NeweyWest directo\n"); print(tryCatch(RG_Newey_West.Studio(Y, X, NULL, 0.05), error = function(e) { print(conditionCall(e)); conditionMessage(e) }))
+cat("--- NeweyWest Rezagos=2\n"); print(tryCatch(RG_Newey_West.Studio(Y, X, 2, 0.05), error = function(e) { print(conditionCall(e)); conditionMessage(e) }))
+cat("--- Davidson directo\n"); print(tryCatch(RG_Davidson_MacKinnon.Studio(Y, X, XB, 0.05), error = function(e) { print(conditionCall(e)); conditionMessage(e) }))
+cat("--- ECM directo, serie con dinamica\n")
+set.seed(3); e <- cumsum(rnorm(200)); d <- data.frame(a = e, b = 0.7 * e + as.numeric(arima.sim(list(ar = 0.6), 200)))
+for (cs in 1:4) print(tryCatch(names(RG <- ST_ECM.Studio(d, 6, cs, 1, 1)), error = function(e) conditionMessage(e)))

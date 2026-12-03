@@ -1,0 +1,26 @@
+feat: 8 funciones de Excel sobre los .Studio.R, R.ACP = AD_ACP.C y limpieza de aliases (Fase 1, C3)
+
+B1.a: FGLS, NeweyWest, RESET, DavidsonMacKinnon, Heckit (R4XCL-RG-Econometria.R), ECM y VAR
+(R4XCL-ST-Multivariadas.R) y Jerarquico (R4XCL-AD-ClusteringJerarquico.R) con la firma del
+contrato (7 posiciones, extras desde la 8). Ayudantes R4XCL_INT_DATOS_YX, R4XCL_INT_SALIDAS y
+R4XCL_INT_SLOTS en R4XCL-0-Interno-3.R. Sus sidecars apuntan a la funcion real, con categoria,
+tipo_outputs reales y nevenx_positions coherente.
+Fallos previos corregidos para que funcionen: coeftest en RG_Newey_West.Studio.R, columna "t value"
+en RG_Davidson_MacKinnon.Studio.R, K >= 2 en ST_ECM.Studio.R y una sola columna X sin Y en
+R4XCL_INT_DATOS_NUMERO.
+B1.b: 13 aliases borrados (uso cero en 21 libros del repo, 39 de C:\NEVEN, 93 de F:\ordenar,
+documentacion, TaskPane, codigo y tests); 9 redirigidos; 6 retirados por ser ya la funcion real.
+aliases.json y .neven_aliases editados a la vez (43 y 43). R4XCL-0-NevenX.R: ASCII sin BOM, 51/51 llaves.
+B2: R.ACP = AD_ACP.C (ACP <- function, AD_ACP.C <- ACP); se elimina la ACP de ML-Avanzado; el informe
+visual pasa a TipoOutput 14; TipoOutput 11 corregido; descripcion y lista de procedimientos alineadas.
+B3: functions.jl vuelve a JML_KNN/JML_Regresion (produccion) y conserva el borrado de TestAdd/EigenValues.
+Metadato de categoria agregado a functions_catalog.json (VAR, ECM, ACP).
+Test nuevo: src/tests/test_contrato_envoltorios.R.
+
+Verificacion ejecutada:
+- ctest -C Release (src/Build del worktree): 466/466 pasan.
+- testthat con Rscript 4.6.1: test_contrato_envoltorios.R, test_named_args_r.R, test_mr_roc_cholesky.R,
+  test_r_object_to_slots.R sin fallos.
+- python -m pytest tests/test_neven_lint.py tests/test_sidecars_roc_cholesky.py: 12 pasan.
+- neven_lint.py: CF-05 25/25, CF-06 43/43.
+- No se ejecuto ninguna instalacion de paquetes (R4XCL-0-UT-InstalaPaqueterias.R solo se analizo y cargo).

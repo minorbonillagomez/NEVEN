@@ -1,0 +1,16 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "icacls sin comprobar su codigo de salida (confirmado): NEVEN-Setup.nsi L114-116 hace Pop $0 y solo lo manda a DetailPrint, asi que un fallo del endurecimiento deja el script desplegado escribible sin avisar. Comprobar $0 como ya se hace con el bloque de deteccion.",
+    "El resto de $INSTDIR sigue modificable por cualquier usuario autenticado (confirmado, preexistente): la herencia que motiva el hallazgo 6 cubre startup\\*.py, functions\\*.R y TaskPane\\*, que NEVEN ejecuta por su cuenta. Endurecer esos arboles o declarar la exposicion residual en P4.",
+    "Tercer escritor de preferences.auto_start_engines (confirmado el mecanismo, probable el impacto): config_manager.py L130 lo trae con default [\"python\"], load() solo lo sobrescribe si la clave existe y save() lo persiste en C:\\NEVEN\\neven-config.json desde los endpoints de IA. Derivarlo del enabled tambien ahi y corregir MOTORES_OPCIONALES.md L28 y P2, que hablan de dos escritores.",
+    "ENGINE_INFO_UNREACHABLE arranca en true (confirmado): taskpane.js L1162 lo inicializa en true, asi que un Run Script anterior a la primera lectura culpa al servidor y manda reiniciarlo. Usar un tercer estado para \"todavia no leido\".",
+    "home manual sin validacion de version (confirmado): conservar el override mientras su directorio exista deja pasar una instalacion por debajo del minimo que Find-R/Find-Julia/Find-Python no inspeccionan, y LanguageService no revalida tras GetBestVersion. Validar la version del override o avisar.",
+    "Check-NSISSyntax.ps1 no lo invoca nada (confirmado): no aparece en CMake, ni en Build-Installers.ps1, ni en .github/workflows/build-and-test.yml. Llamarlo desde el paso de empaquetado.",
+    "El pytest completo no llega a 0 fallos (confirmado la cifra, probable la preexistencia): dac6156 registra 2 failed en test_datalab_handler.py y un error de coleccion en test_package_manager_service.py; ninguno de esos ficheros lo toca la rama y CI no ejecuta pytest. Medir la linea base en master y abrirles tarea propia.",
+    "MOTORES_OPCIONALES.md dice 425/425 y la suite tiene 426 (confirmado): la linea 175 quedo con la cifra anterior al test del Ribbon que anade el mismo commit, cuyo mensaje registra 426/426. Corregir el numero.",
+    "Mapeo motor a identificador duplicado en el instalador (confirmado, menor): el bloque nuevo de Update-NEVENConfig lleva su propia lista @{R,r},{Julia,julia},{Python,python} al lado de la que construye Get-EngineStatus. Derivar el identificador de los objetos de estado.",
+    "La razon para no registrar stubs no responde a lo que se proponia (confirmado, menor): la nota 1 invoca INV-CORE-01 contra registrar fuera de xlAutoOpen, pero la variante propuesta era un stub dentro de xlAutoOpen y fuera de GetServices(). El hallazgo 7 queda cerrado por la via documental; corregir el argumento solo importa si se retoman los stubs."
+  ],
+  "reviewDoc": "f:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\cierre-hallazgos-motores\\review.md"
+}

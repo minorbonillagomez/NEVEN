@@ -1,0 +1,317 @@
+﻿R version 4.6.1 (2026-06-24 ucrt) 
+paquetes: jsonlite TRUE | lmtest TRUE | sandwich TRUE | sampleSelection TRUE | vars TRUE | urca TRUE 
+
+##### FGLS 0 -> data.frame 5x2 
+  TipoOutput            Salida
+1          0        Esta ayuda
+2          1 coeficientes_FGLS
+3          2  coeficientes_OLS
+4          3  bondad_de_ajuste
+
+##### FGLS 1 -> data.frame 3x6 
+     Variable Coef_FGLS EE_FGLS  t_stat p_valor Sig
+1 (Intercept)    1.0999  0.2442  4.5044   0e+00 ***
+2          x1    1.4250  0.2555  5.5769   0e+00 ***
+3          x2   -1.4085  0.2765 -5.0938   2e-06 ***
+
+##### FGLS 2 -> data.frame 3x5 
+     Variable Coef_OLS EE_OLS   t_OLS p_OLS
+1 (Intercept)   1.1127 0.2640  4.2156 1e-04
+2          x1   1.3158 0.2628  5.0063 3e-06
+3          x2  -1.4040 0.2974 -4.7207 1e-05
+
+##### FGLS 3 -> data.frame 5x3 
+       Estadistico      MCO     FGLS
+1       R_cuadrado   0.3786   0.4256
+2 R_cuadrado_ajust   0.3624   0.4107
+3              AIC 365.3400 356.5600
+4              BIC 374.8700 366.0900
+
+##### FGLS 4 -> character  
+[1] "FGLS implementado como WLS con pesos w=1/exp(log_var_hat). Estrategia: Wooldridge Cap. 8 (estimaci├│n en 2 pasos). Muestra: 80 obs. | Breusch-Pagan post-FGLS: p=0.0927 (heterocedasticidad corregida)"
+
+##### FGLS alpha .1 t4 -> character  
+[1] "FGLS implementado como WLS con pesos w=1/exp(log_var_hat). Estrategia: Wooldridge Cap. 8 (estimaci├│n en 2 pasos). Muestra: 80 obs. | Breusch-Pagan post-FGLS: p=0.0927 (a├║n hay heterocedasticidad residual)"
+
+##### FGLS t9 -> character  
+[1] "ERROR: TipoOutput 9 no existe; use 0 para ver las salidas (1 a 4)."
+
+##### FGLS sin Y -> character  
+[1] "ERROR: SetDatosY es obligatorio (rango de la variable dependiente con encabezado)."
+
+##### NeweyWest 1 -> data.frame 3x6 
+     Variable Coeficiente EE_HAC  t_stat p_valor Sig
+1 (Intercept)      1.1127 0.2276  4.8882 5.0e-06 ***
+2          x1      1.3158 0.3866  3.4037 1.1e-03  **
+3          x2     -1.4040 0.2557 -5.4907 0.0e+00 ***
+
+##### NeweyWest 2 rezagos 3 -> data.frame 3x5 
+     Variable Coeficiente EE_OLS  t_stat p_valor
+1 (Intercept)      1.1127 0.2640  4.2156   1e-04
+2          x1      1.3158 0.2628  5.0063   3e-06
+3          x2     -1.4040 0.2974 -4.7207   1e-05
+
+##### RESET 1 -> data.frame 6x2 
+     Estadistico    Valor
+1              F   1.6902
+2   gl_numerador        1
+3 gl_denominador       76
+4        p_valor 0.197502
+
+##### RESET 1 pot 3 -> data.frame 6x2 
+     Estadistico    Valor
+1              F    7.861
+2   gl_numerador        2
+3 gl_denominador       75
+4        p_valor 0.000795
+
+##### DavidsonMacKinnon 1 -> data.frame 2x4 
+                    Direccion  t_stat p_valor Significativo
+1 A vs B (┬┐B aporta sobre A?)  7.2429  0.0000   S├¡ (p<0.05)
+2 B vs A (┬┐A aporta sobre B?) -0.5800  0.5636  No (p>=0.05)
+
+##### DavidsonMacKinnon sin B -> character  
+[1] "ERROR: SetDatosXB (posicion 8) es obligatorio: regresores del modelo B con encabezado."
+
+##### Heckit 5 -> data.frame 6x2 
+          Estadistico Valor
+1 Observaciones_total    80
+2 Seleccionadas_(S=1)    45
+3    Censuradas_(S=0)    35
+4      Pct_observadas 56.2%
+
+##### Heckit 1 -> character  
+[1] "--------------------------------------------\nTobit 2 model (sample selection model)\n2-step Heckman / heckit estimation\n80 observations (35 censored and 45 observed)\n9 free parameters (df = 72)\nProbit selection equation:\n            Estimate Std. Error t value Pr(>|t|)    \n(Intercept)  0.04573    0.16654   0.275    0.784    \nx1           1.13847    0.23777   4.788 8.74e-06 ***\nx2          -0.04690    0.18258  -0.257    0.798    \nOutcome equation:\n            Estimate Std. Error t value Pr(>|t|)  \n(Intercept)   6.6166     2.8915   2.288   0.0251 *\nx1           -1.8859     1.8487  -1.020   0.3111  \nx2           -1.5523     0.6593  -2.354   0.0213 *\nMultiple R-Squared:0.407,\tAdjusted R-Squared:0.3636\n   Error terms:\n              Estimate Std. Error t value Pr(>|t|)  \ninvMillsRatio   -7.098      3.183   -2.23   0.0288 *\nsigma            5.009         NA      NA       NA  \nrho             -1.417         NA      NA       NA  \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n--------------------------------------------"
+
+##### Heckit sin S -> character  
+[1] "ERROR: SetDatosS (posicion 8) es obligatorio: indicador de seleccion 0/1 con encabezado."
+
+##### FGLS con Filtro t3 -> data.frame 5x3 
+       Estadistico      MCO     FGLS
+1       R_cuadrado   0.4042   0.4563
+2 R_cuadrado_ajust   0.3862   0.4398
+3              AIC 315.4400 305.2900
+4              BIC 324.3700 314.2300
+
+##### FGLS Escala=1 t1 -> data.frame 3x6 
+     Variable Coef_FGLS EE_FGLS  t_stat  p_valor Sig
+1 (Intercept)    0.0029  0.0851  0.0335 0.973300    
+2          x1    0.4871  0.0873  5.5769 0.000000 ***
+3          x2   -0.4254  0.0835 -5.0938 0.000002 ***
+
+##### VAR 0 -> data.frame 5x2 
+  TipoOutput            Salida
+1          0        Esta ayuda
+2          1       resumen_VAR
+3          2 criterios_rezagos
+4          3      coeficientes
+
+##### VAR 1 -> data.frame 6x2 
+     Estadistico Valor
+1  Observaciones   120
+2       Series_k     3
+3      Rezagos_p     1
+4 Tipo_constante const
+
+##### VAR 2 -> data.frame 4x6 
+  Rezagos     AIC  BIC_SC     HQ    FPE Optimo
+1       1 -0.1392 -0.0236 0.1456 0.8701   TRUE
+2       2 -0.0843  0.1180 0.4142 0.9195  FALSE
+3       3 -0.0641  0.2250 0.6480 0.9391  FALSE
+4       4 -0.0452  0.3306 0.8806 0.9586  FALSE
+
+##### VAR 3 -> data.frame 12x7 
+      Ecuacion Regresor Coeficiente     EE  t_stat p_valor Sig
+a.l1         a     a.l1      0.9180 0.0786 11.6780  0.0000 ***
+b.l1         a     b.l1     -0.0112 0.1013 -0.1108  0.9120    
+c.l1         a     c.l1     -0.1060 0.0961 -1.1027  0.2725    
+const        a    const      0.0783 0.1035  0.7566  0.4509    
+
+##### VAR 4 -> data.frame 12x5 
+  Serie Horizonte    Pron   LI_95   LS_95
+1     a         1 -2.3572 -4.3100 -0.4045
+2     a         2 -2.0651 -4.7231  0.5930
+3     a         3 -1.7982 -4.9232  1.3268
+4     a         4 -1.5550 -5.0203  1.9102
+
+##### ECM 0 -> data.frame 5x2 
+  TipoOutput        Salida
+1          0    Esta ayuda
+2          1   resumen_ECM
+3          2 raiz_unitaria
+4          3 johansen_test
+
+##### ECM 1 -> data.frame 7x2 
+           Estadistico Valor
+1        Observaciones   120
+2             Series_k     2
+3            Rezagos_p     2
+4 Tipo_prueba_Johansen trace
+
+##### ECM 2 -> data.frame 2x7 
+  Serie ADF_niveles VC_5pct_niv       RU_nivel ADF_diferencia VC_5pct_dif   RU_diferencia
+1     a     -2.5341       -3.43 S├¡ (no estac.)        -8.0365       -2.88 I(1) confirmado
+2     b     -3.5792       -3.43    No (estac.)       -10.6505       -2.88 I(1) confirmado
+
+##### ECM 3 -> data.frame 2x5 
+         Hipotesis Estadistico CV_10pct CV_5pct CV_1pct
+r <= 1 |      r<=0      4.5322     7.52    9.24   12.97
+r = 0  |      r<=1     48.9085    17.85   19.96   24.60
+
+##### ECM 4 -> character  
+[1] "{}"
+
+##### Jerarquico 0 -> data.frame 5x2 
+  TipoOutput           Salida
+1          0       Esta ayuda
+2          1     asignaciones
+3          2 resumen_clusters
+4          3       centroides
+
+##### Jerarquico 1 -> data.frame 60x2 
+  ID Cluster
+1  1       1
+2  2       1
+3  3       1
+4  4       1
+
+##### Jerarquico 2 -> data.frame 2x3 
+  Cluster  N Pct
+1       1 30  50
+2       2 30  50
+
+##### Jerarquico 3 -> data.frame 2x4 
+  Cluster  N       u       v
+1       1 30 -0.0881 -0.0960
+2       2 30  5.0353  4.8998
+
+##### Jerarquico Escala=1 t2 -> data.frame 2x3 
+  Cluster  N Pct
+1       1 30  50
+2       2 30  50
+
+
+=========== ACP
+existe ACP: TRUE | identical AD_ACP.C: TRUE 
+
+##### ACP 0 -> character  
+ [1] "[01] Matriz de Correlaciones"        "[02] Matriz de Covarianza"           "[03] Gr├ífico de Correlaciones"       "[04] Componentes Principales"        "[05] Coordenadas de Individuos"     
+ [6] "[06] COS^2 de Individuos"            "[07] Contribuci├│n de individuos"     "[08] Aporte a la Varianza del CP(i)" "[09] COS^2 de variables"             "[10] Contribuci├│n de variables"     
+[11] "[11] Predicci├│n fuera de muestra"    "[12] Gr├ífico Biplot"                 "[13] Tabla_Completa_Outputs"         "[14] Informe visual en el Viewer"   
+
+##### ACP 8 -> matrix 4x3 
+       Valores Propios Aporte a la Varianza Aporte Acumulado
+Comp.1       1.8556252           0.46390629        0.4639063
+Comp.2       1.0189159           0.25472898        0.7186353
+Comp.3       0.9573580           0.23933949        0.9579748
+Comp.4       0.1681009           0.04202524        1.0000000
+
+##### ACP 11 sin predecir -> matrix 80x4 
+           Comp.1       Comp.2      Comp.3       Comp.4
+ [1,]  2.62308968  0.629558172  1.00581567 -0.225485622
+ [2,] -0.44415044 -1.624030638  0.23837964 -1.065475736
+ [3,] -1.40940493  0.782499410 -1.43277427  0.289511740
+ [4,] -1.00323050 -0.262008060  0.14383329 -0.257537645
+ [5,] -1.87645765 -0.742037813  0.57114919 -0.295223214
+ [6,] -1.59756109 -0.038864271 -0.62363258 -0.169184469
+ [7,] -0.41030125  0.762063613  0.20873891  0.332144826
+ [8,] -0.89362148  0.568536673 -0.34581979  0.062663748
+ [9,] -1.93534525  1.180824177  1.03534977 -0.221357891
+[10,]  2.80741688  1.360632125  0.11665352 -0.181865937
+[11,]  1.40310933  0.621732121 -2.07034573  0.425626469
+[12,]  1.14773665  1.268964385  1.86162497  0.520535889
+[13,]  2.21446571  1.972804734 -0.52737238  0.311151750
+[14,] -0.19060585 -0.249670475  0.16063605  0.485522847
+[15,]  2.50031691  0.432334007  0.29061225  0.067810890
+[16,] -1.01681441  0.979925732  0.06132595  0.425421871
+[17,]  0.40962619 -1.554377680 -0.94879678 -0.587882227
+[18,] -1.75944279  0.734261646  0.73977224 -0.592946182
+[19,] -0.45515681 -0.057824512  0.62073540 -0.145133437
+[20,]  1.10699939 -0.630281932  1.41399926 -0.622840742
+[21,]  0.70111673 -0.563913839  0.52939859  0.411925135
+[22,]  1.36667560  0.990890837 -0.94157999 -0.363752945
+[23,]  0.50579541  0.884550088  0.33301508  0.323845032
+[24,] -2.78842252 -0.256448247  0.19571409 -0.283556899
+[25,]  0.36456897 -0.732199147  1.29656134  1.005632310
+[26,] -1.55936983 -0.233463660  2.29776028 -0.005897577
+[27,]  1.16399163 -0.904501720  0.29672919  0.480098307
+[28,]  1.14462567 -0.586483399 -0.20212399  0.282772005
+[29,] -0.59033112 -1.332976261 -0.88808471  0.036645790
+[30,] -0.69899163 -0.832470658  0.14595197  0.132351260
+[31,] -1.40135343 -0.042479784 -0.48635246 -0.483952168
+[32,]  1.47603676 -0.234259325  0.33213389 -0.436997812
+[33,]  0.43960543 -1.624281079  0.77733479  0.252234152
+[34,] -0.39664622 -1.120740450  0.06227992  0.641057793
+[35,] -1.13628180  0.686482665  0.04475412 -0.527308382
+[36,]  0.90205136 -1.435313040 -1.08499535 -0.098584655
+[37,] -0.71436456  0.764428605  1.41375515 -0.079380000
+[38,]  0.48576059 -1.463113572 -0.98484044 -0.655229048
+[39,] -0.18750646 -1.140170063 -0.32152577  0.849562283
+[40,]  0.82809875  1.337153373 -1.13192519 -0.401775209
+[41,] -0.02006368  0.889214496  2.03924128 -0.665335769
+[42,]  0.12916328  0.061290011 -2.50124281  0.487871496
+[43,]  0.19143513 -0.563179713 -0.67934183 -0.122513382
+[44,] -1.71666179 -1.337872979  0.16121334 -0.035345487
+[45,] -0.26337145 -0.612977833 -0.69254415  0.372599929
+[46,]  1.24509283 -2.065533882 -0.36766252 -0.216157167
+[47,]  1.05458428  0.470688097  0.31219254  0.767013888
+[48,] -0.27712869  0.070539081  0.41920582  0.703215585
+[49,] -2.01043625  1.266606152  0.49533992  0.059261424
+[50,]  2.05891646  0.222129731 -0.42832125 -0.139942293
+[51,] -1.90854118  0.004192558  0.36253305  0.695748327
+[52,]  0.61047738 -0.420352610 -0.47976135  0.135654036
+[53,]  1.22896538  0.159251837 -0.79111158 -0.172723739
+[54,]  2.12116261  0.594011363  0.60156717 -0.178830061
+[55,]  2.12477442 -0.774681773 -0.01742620 -0.397017761
+[56,] -0.79225199 -0.111208966  1.45373295  0.376109986
+[57,] -1.56841391  1.061238481 -2.96131311 -0.116315076
+[58,]  1.28394287 -0.922393124 -0.04594458 -0.257015250
+[59,]  0.49339169 -1.268992076  0.87183243 -0.255857337
+[60,]  0.26909124 -1.774833641 -0.44018300 -0.313166352
+[61,] -1.28268435  2.276973417 -0.31017416 -0.655012678
+[62,] -1.00277752  2.166560218 -0.80659987 -0.218587966
+[63,]  0.58486241  1.796451002 -1.18277883 -0.109086658
+[64,]  0.64667805  0.877170117 -0.45983936 -0.088260814
+[65,]  0.63363160  0.580920306 -0.77688079 -0.077173811
+[66,]  1.15084642  0.161971860  0.86465931 -0.369439346
+[67,] -0.40891691  0.339055350  1.38554346  0.022549360
+[68,]  1.64628481 -0.851070443  1.13734955 -0.168568180
+[69,]  2.11524416  0.311466655  0.73532162 -0.353396588
+[70,] -0.94374375  0.670335049  1.19751823  0.149639231
+[71,] -0.56962913  0.026619078  0.67686004  0.321462734
+[72,] -0.52669678 -0.661225398 -1.60940255  0.378277059
+[73,] -1.67179856  1.197234643 -0.57865104 -0.285858257
+[74,] -2.23831141  0.119898879 -0.89224008  0.562318507
+[75,] -0.82597576 -1.527216005 -1.04996197 -0.502358194
+[76,] -2.42731000  0.338537698 -0.67077830 -0.202719054
+[77,] -2.99643442 -0.752923434  1.55837717  0.078301376
+[78,]  0.26570891 -1.012932758 -0.98051506  0.197749558
+[79,]  0.58854605 -1.208099235 -0.29372422  0.615442953
+[80,]  1.88261986  1.907405050  0.54006563  0.342319470
+
+##### ACP 11 con predecir (4 filas: encabezado + 3) -> data.frame 3x4 
+  R4XCL_PrediccionFueraDeMuestra.Comp.1 R4XCL_PrediccionFueraDeMuestra.Comp.2 R4XCL_PrediccionFueraDeMuestra.Comp.3 R4XCL_PrediccionFueraDeMuestra.Comp.4
+1                             2.6230897                             0.6295582                             1.0058157                            -0.2254856
+2                            -0.4441504                            -1.6240306                             0.2383796                            -1.0654757
+3                            -1.4094049                             0.7824994                            -1.4327743                             0.2895117
+
+comparacion con princomp directo (primera fila de datos nueva = fila 1 de datos):
+   Comp.1  Comp.2  Comp.3  Comp.4
+1  2.6231  0.6296  1.0058 -0.2255
+2 -0.4442 -1.6240  0.2384 -1.0655
+3 -1.4094  0.7825 -1.4328  0.2895
+scores de res.pca fila 1:
+      Comp.1  Comp.2  Comp.3  Comp.4
+[1,]  2.6231  0.6296  1.0058 -0.2255
+[2,] -0.4442 -1.6240  0.2384 -1.0655
+[3,] -1.4094  0.7825 -1.4328  0.2895
+
+##### ACP 11 Escala=1 con predecir -> data.frame 3x4 
+  R4XCL_PrediccionFueraDeMuestra.Comp.1 R4XCL_PrediccionFueraDeMuestra.Comp.2 R4XCL_PrediccionFueraDeMuestra.Comp.3 R4XCL_PrediccionFueraDeMuestra.Comp.4
+1                             2.6230897                             0.6295582                             1.0058157                            -0.2254856
+2                            -0.4441504                            -1.6240306                             0.2383796                            -1.0654757
+3                            -1.4094049                             0.7824994                            -1.4327743                             0.2895117
+
+##### ACP 14 informe (con .ml_html_report simulado) -> character  
+[1] "mock: ACP (PCA) 4 Componentes,VarPC1,N,Variables"
+ACP es alias de AD_ACP.C: TRUE 

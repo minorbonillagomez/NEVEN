@@ -1,0 +1,14 @@
+...F.....................                                                [100%]
+================================== FAILURES ===================================
+______ TestPipeClientConstructor.test_max_response_bytes_class_constant _______
+
+self = <TaskPane.tests.test_pipe_client_2_1.TestPipeClientConstructor testMethod=test_max_response_bytes_class_constant>
+
+    def test_max_response_bytes_class_constant(self):
+>       self.assertEqual(PipeClient.MAX_RESPONSE_BYTES, 256 * 1024)
+E       AssertionError: 2097152 != 262144
+
+TaskPane\tests\test_pipe_client_2_1.py:63: AssertionError
+=========================== short test summary info ===========================
+FAILED TaskPane/tests/test_pipe_client_2_1.py::TestPipeClientConstructor::test_max_response_bytes_class_constant
+1 failed, 24 passed in 0.65s

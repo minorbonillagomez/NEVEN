@@ -1,0 +1,12 @@
+refactor: una sola ubicacion por funcion, el codigo vive en src/libreria (Fase 1, C4)
+
+Se retiran de src/Install/functions diez copias de codigo: 9 *.Studio.R (DS_Wooldridge_Benchmark,
+RG_2SLS, RG_Davidson_MacKinnon, RG_FGLS, RG_HECKIT, RG_Newey_West, RG_RESET, ST_ECM, ST_VAR) y
+TM_TextAnalysis.Studio.py. Todas tienen su version, igual o posterior, en src/libreria. Los sidecars
+.json y aliases.json siguen en src/Install/functions.
+Dependencias revisadas: Build-Setup.ps1 empaqueta libreria\R, JULIA y Python; Install-NEVEN.ps1 copia
+libreria\R\*.R, JULIA\*.jl y PYTHON\*.py a functions; los tests solo leen sidecars de Install/functions.
+Solo se actualiza un comentario de Build-Setup.ps1.
+
+Verificacion ejecutada: ctest -C Release 466/466; test_contrato_envoltorios.R, test_named_args_r.R y
+test_mr_roc_cholesky.R sin fallos (Rscript 4.6.1).

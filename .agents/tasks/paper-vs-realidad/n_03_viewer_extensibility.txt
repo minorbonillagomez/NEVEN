@@ -1,0 +1,184 @@
+﻿1: %% Section 3: Unified Viewer, Extensibility, and Reproducible Publishing â€” \neven{} Paper
+2: 
+3: 
+4: \section{Unified Viewer, Extensibility, and Reproducible Publishing}
+5: \label{sec:viewer_extensibility}
+6: 
+7: The process-isolated architecture described in Section~\ref{sec:architecture} supports four higher-level capabilities that distinguish \neven{} from single-language Excel bridges: a unified multi-format viewer, a zero-boilerplate user extensibility model, a reactive notebook bridge, and an integrated development environment (NEVEN Studio) coupled with Quarto publishing.
+8: 
+9: \subsection{The Unified Viewer}
+10: 
+11: The WebView2 subsystem functions as a unified document and visualization engine capable of rendering diverse analytical outputs directly within the spreadsheet workflow. All supported formats are invoked through a single polymorphic worksheet function: \texttt{=NEVEN.v(content\_or\_path)}.
+12: 
+13: \paragraph{Integrated Visual Analytics}
+14: In conventional workflows, spreadsheet users who require advanced visual representations (such as force-directed network graphs, geographic heatmaps, hierarchical treemaps, or interactive cross-tabulations) must export ranges to external platforms (e.g., Tableau, Power~BI, Shiny, or standalone Python scripts) and maintain separate rendering pipelines. By embedding a Chromium-based rendering engine inside the Excel host process, \neven{} executes D3.js, Plotly, Leaflet, and rpivotTable visualizations directly against worksheet ranges without requiring the user to write JavaScript, Python, or R plotting code.
+15: 
+16: For instance, evaluating \texttt{=NEVEN.v(R.Dashboard(A1:E500, 1))} generates an interactive six-tab analytical dashboard containing pivot tables, scatter matrices, treemaps, Sankey diagrams, sunburst charts, and force-directed network graphs. Every view is computed from the referenced cell range, supports interactive inspection (zooming, filtering, hovering, and node dragging), and recomputes automatically whenever the underlying worksheet cells change.
+17: 
+18: Table~\ref{tab:viewer_formats} summarizes the 11 content formats supported by \texttt{=NEVEN.v()} and their corresponding rendering pipelines.
+19: 
+20: \begin{table}[htbp]
+21: \centering
+22: \small
+23: 
+24: \label{tab:viewer_formats}
+25: \resizebox{\textwidth}{!}{%
+26: \begin{tabular}{@{}llp{6.0cm}@{}}
+27: \toprule
+28: \textbf{Content Type} & \textbf{Rendering Engine} & \textbf{Supported Capabilities} \\
+29: \midrule
+30: Statistical charts & Plotly.js & Zoom, pan, hover tooltips, dynamic axis selection, PNG/PDF export \\
+31: \addlinespace
+32: Hierarchical \& network graphs & D3.js v7 & Treemap, Sankey diagram, Sunburst partition, Force-directed network \\
+33: \addlinespace
+34: Multidimensional pivot tables & rpivotTable & Drag-and-drop field aggregation, conditional heatmaps, bar charts \\
+35: \addlinespace
+36: Geographic maps & Leaflet.js & Coordinate markers, heatmaps, proportional circles, CartoDB tiles \\
+37: \addlinespace
+38: Markdown documents & marked.js + KaTeX & Section headers, formatted tables, syntax-highlighted code, \LaTeX{} math \\
+39: \addlinespace
+40: PDF documents & WebView2 native PDF & Vector PDF viewing with zoom controls, text search, page navigation \\
+41: \addlinespace
+42: Word documents (\texttt{.docx}) & Pandoc $\to$ HTML & Automated conversion preserving headings, tables, and embedded images \\
+43: \addlinespace
+44: Plain text \& log files & Monospace \texttt{<pre>} & High-contrast dark theme with strict whitespace preservation \\
+45: \addlinespace
+46: Pluto.jl notebooks & HTTP (\texttt{localhost}) & Reactive Julia computational notebooks linked to live Excel ranges \\
+47: \addlinespace
+48: Quarto reports (\texttt{.qmd}) & Quarto CLI $\to$ HTML & Compiled scientific manuscripts with embedded multi-language outputs \\
+49: \addlinespace
+50: Self-contained HTML & Direct navigation & Standalone dashboards, HTML5 slide decks, and interactive widgets \\
+51: \bottomrule
+52: \end{tabular}%
+53: }
+54: \caption{Content formats supported by the \neven{} unified viewer. The \texttt{=NEVEN.v()} function automatically detects the payload type and routes it to the appropriate rendering engine.}
+55: \end{table}
+56: 
+57: \paragraph{Automated Side-by-Side Snap Layout}
+58: When a visualization window is instantiated, \neven{} automatically tiles the Excel application window to the left half of the primary monitor and docks the WebView2 viewer to the right half using the Win32 \texttt{SetWindowPos} API with taskbar work-area detection. This automated side-by-side workspace eliminates manual window management and allows analysts to modify model inputs on the worksheet while observing immediate visual updates on the right.
+59: 
+60: \paragraph{Interactive Exploration and Export}
+61: Within the viewer, users can dynamically restructure pivot aggregations by dragging variable headers across row and column dimensions, toggle geospatial map layers, and export the active viewport as a standalone HTML file, high-resolution PNG image, or vector PDF document via an embedded action toolbar.
+62: 
+63: \subsection{User Extensibility}
+64: \label{subsec:extensibility}
+65: 
+66: A core design goal of \neven{} is enabling domain specialists to expand the formula catalog without modifying or recompiling the C++ XLL binary. Users register new worksheet functions by placing standard script files inside their local profile directory:
+67: \begin{center}
+68: \texttt{Documents\textbackslash NEVEN\textbackslash functions\textbackslash}
+69: \end{center}
+70: 
+71: During initialization (Algorithm~\ref{alg:init}), \neven{} scans this directory, loads all \texttt{.R}, \texttt{.Jl}, and \texttt{.Py} files into their corresponding worker processes, and registers each discovered function with Excel under a language-prefixed namespace:
+72: \begin{itemize}
+73:     \item \texttt{=R.function(...)}: R procedures (econometrics, statistical inference, plotting)
+74:     \item \texttt{=J.function(...)}: Julia procedures (numerical linear algebra, differential equations, optimization)
+75:     \item \texttt{=P.function(...)}: Python procedures (machine learning, text processing, LLM orchestration)
+76: \end{itemize}
+77: 
+78: \paragraph{Defining Custom Functions}
+79: Extending the platform requires no wrapper boilerplate or interface definition files. Listings~\ref{lst:user_r} and~\ref{lst:user_jl} illustrate complete user-defined functions in R and Julia; Python scripts follow an analogous convention using standard function docstrings and type annotations.
+80: 
+81: \begin{figure}[htbp]
+82: \begin{lstlisting}[language=R,caption={User-defined R function automatically registered as \texttt{=R.MiModelo(...)}},label={lst:user_r}]
+83: # File: Documents/NEVEN/functions/my_analysis.R
+84: 
+85: MiModelo <- function(datos, parametro = 0.05) {
+86:   resultado <- t.test(datos, conf.level = 1 - parametro)
+87:   data.frame(
+88:     statistic = resultado$statistic,
+89:     p.value   = resultado$p.value,
+90:     conf.low  = resultado$conf.int[1],
+91:     conf.high = resultado$conf.int[2]
+92:   )
+93: }
+94: 
+95: attr(MiModelo, "description") <- "Custom t-test with configurable alpha"
+96: attr(MiModelo, "category")    <- "My Functions"
+97: \end{lstlisting}
+98: \end{figure}
+99: 
+100: \begin{figure}[htbp]
+101: \begin{lstlisting}[language=Julia,caption={User-defined Julia bootstrap function registered as \texttt{=J.MonteCarlo(...)}},label={lst:user_jl}]
+102: # File: Documents/NEVEN/functions/monte_carlo.jl
+103: 
+104: using Statistics, DataFrames
+105: 
+106: function MonteCarlo(data, n_sims::Int = 10000)
+107:     n = length(data)
+108:     means = [mean(rand(data, n)) for _ in 1:n_sims]
+109:     m, s = mean(means), std(means)
+110:     ci_low, ci_high = quantile(means, [0.025, 0.975])
+111:     DataFrame(mean=m, std=s, ci_low=ci_low, ci_high=ci_high)
+112: end
+113: \end{lstlisting}
+114: \end{figure}
+115: 
+116: Upon restarting Excel, \texttt{=R.MiModelo()} and \texttt{=J.MonteCarlo()} become immediately callable from the formula bar, and their metadata attributes (\texttt{description} and \texttt{category}) populate the native Excel Function Wizard.
+117: 
+118: \paragraph{Community Library Distribution}
+119: Under this file-based extensibility model, \neven{}'s built-in catalog of over 70 R procedures and 70 Julia procedures (200+ mathematical functions) serves as a foundational baseline. Research groups, actuarial teams, and quantitative finance departments can author domain-specific script libraries (e.g., pharmacokinetic compartmental models or supply-chain network optimizers) and distribute them to non-programming colleagues who install them simply by copying the script files into their local \texttt{functions} folder.
+120: 
+121: \subsection{Reactive Notebooks with Pluto.jl}
+122: 
+123: \neven{} integrates Pluto.jl \citep{Pluto2023} reactive notebooks via a bidirectional data bridge linking Excel cell ranges to Julia workspaces. Entering the formula \texttt{=NEVEN.pluto.data(range, "dataset\_name")} serializes the selected Excel range to a tab-separated value (TSV) file within a managed exchange directory monitored by the local Pluto server. Whenever the user modifies cells in the Excel range, the TSV file updates and Pluto.jl automatically recomputes all dependent reactive cells across the notebook topology.
+124: 
+125: The standard \neven{} distribution ships with 15 pre-configured Pluto.jl notebooks covering principal component analysis, matrix decompositions, nonlinear optimization, $k$-means clustering, and ordinary differential equation (ODE) solvers, allowing users to combine spreadsheet data entry with reactive scientific narratives.
+126: 
+127: \subsection{Reproducible Publishing with Quarto}
+128: \label{subsec:quarto}
+129: 
+130: To support end-to-end reproducible research, \neven{} integrates the Quarto scientific publishing system \citep{Quarto2023}. Calling \texttt{=NEVEN.q("report.qmd")} invokes the Quarto command-line interface via a sanitized child process to compile a Quarto markdown (\texttt{.qmd}) source file into HTML, PDF, or Microsoft Word format, displaying the rendered document inside the unified WebView2 viewer.
+131: 
+132: This capability consolidates four stages of the research lifecycle within a single environment:
+133: \begin{enumerate}
+134:     \item \textbf{Data preparation and auditing} directly within Excel worksheets.
+135:     \item \textbf{Interactive model exploration} using \neven{} worksheet formulas (\texttt{=R.MR\_Lineal(...)}, \texttt{=J.Algebra(...)}).
+136:     \item \textbf{Automated report compilation} via Quarto documents containing embedded R, Julia, and Python code chunks synchronized with the workbook data.
+137:     \item \textbf{Manuscript dissemination} in journal-ready PDF (\LaTeX{}), interactive HTML, or corporate Word formats with automated BibTeX citations, equation numbering, and cross-references.
+138: \end{enumerate}
+139: 
+140: \subsection{NEVEN Studio: Integrated Development Environment}
+141: \label{subsec:studio}
+142: 
+143: To complement cell-level formulas during complex analytical workflows, NEVEN Studio provides a docked task-pane IDE implemented as an Office Web Add-in using WebView2 and JavaScript. The environment organizes nine specialized functional modules within a unified tabbed interface, summarized in Table~\ref{tab:studio_tabs}.
+144: 
+145: \paragraph{Chart Gallery}
+146: The Chart Gallery exposes 325 interactive templates spanning exploratory plots (scatter, line, bar, histogram), statistical distributions (box, violin, kernel density), geospatial maps (choropleth, proportional bubble), hierarchical layouts (treemap, sunburst), and relational diagrams (Sankey, force-directed networks, correlation heatmaps). Each template provides an instant preview and a ``Use my data'' action that injects the corresponding \neven{} formula linked to the user's currently highlighted Excel range. Under the hood, the gallery is driven by the custom \texttt{anyplot} R package, which abstracts Plotly, ggplot2, and D3.js rendering backends behind a consistent grammar.
+147: 
+148: \paragraph{Bilingual Internationalization}
+149: All NEVEN Studio user interface strings and help files are externalized into modular locale dictionaries (\texttt{en.js} and \texttt{es.js}), allowing users to switch between English and Spanish at runtime without restarting Excel.
+150: 
+151: \paragraph{Enterprise Office Add-in Deployment}
+152: NEVEN Studio is packaged via a standard Office Add-in manifest (\texttt{manifest.xml}) and communicates with a local loopback service on port 5555, enabling centralized IT deployment across corporate networks via Microsoft 365 Admin Center or SharePoint catalogs while preserving local execution security boundaries.
+153: 
+154: \newpage
+155: 
+156: \begin{table}[htbp]
+157: \centering
+158: \small
+159: \label{tab:studio_tabs}
+160: \begin{tabular}{@{}clp{6.8cm}@{}}
+161: \toprule
+162: \textbf{Tab} & \textbf{Module Name} & \textbf{Primary Capabilities} \\
+163: \midrule
+164: 1 & Run Script & Multi-language code editor (R, Julia, Python) with syntax highlighting, live execution preview, and inline rendering \\
+165: \addlinespace
+166: 2 & DataLab & Guided point-and-click statistical workflows organized by analytical family (AD: descriptive, RG: regression, DS: data science, TM: time series) \\
+167: \addlinespace
+168: 3 & DuckSQL & In-memory analytical SQL console powered by DuckDB for querying local CSV, TSV, Parquet, and JSON files alongside workbook tables \\
+169: \addlinespace
+170: 4 & AI Assistant & Retrieval-augmented generation (RAG) conversational assistant with domain knowledge bases; supports OpenAI, Azure, Ollama, and LM~Studio \\
+171: \addlinespace
+172: 5 & Chart Gallery & Interactive catalog of 325 visualization templates powered by the \texttt{anyplot} R library with one-click formula generation \\
+173: \addlinespace
+174: 6 & Files & Project workspace browser for managing Excel workbooks, custom language scripts, and compiled Quarto reports \\
+175: \addlinespace
+176: 7 & Slides & Automated presentation builder that exports selected charts and estimation tables directly into Microsoft PowerPoint slides \\
+177: \addlinespace
+178: 8 & Variables & Real-time workspace inspector displaying active symbols, dimensions, and memory states across R, Julia, and Python sessions \\
+179: \addlinespace
+180: 9 & Help & Searchable bilingual documentation browser (English and Spanish) with executable formula examples \\
+181: \bottomrule
+182: \end{tabular}
+183: \caption{NEVEN Studio functional modules accessible from the docked Excel task pane.}
+184: \end{table}

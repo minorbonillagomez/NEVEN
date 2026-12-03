@@ -1,0 +1,263 @@
+.......F.F.....                                                          [100%]
+================================== FAILURES ===================================
+____________________ test_handle_run_unsupported_language _____________________
+
+handler = <datalab_handler.DataLabHandler object at 0x000001CADC366F30>
+
+    def test_handle_run_unsupported_language(handler):
+        body = {"function_id": "AD_KMedias", "language": "python"}
+        result = handler.handle_run(body, {}, MagicMock(), threading.Lock(), MagicMock())
+        assert result["status"] == "error"
+>       assert result["code"] == "VALIDATION_ERROR"
+E       AssertionError: assert 'R_ERROR' == 'VALIDATION_ERROR'
+E         
+E         - VALIDATION_ERROR
+E         + R_ERROR
+
+tests\test_datalab_handler.py:121: AssertionError
+_____________________ test_handle_run_no_columns_assigned _____________________
+
+handler = <datalab_handler.DataLabHandler object at 0x000001CADC385A00>
+
+    def test_handle_run_no_columns_assigned(handler):
+        body = {"function_id": "AD_KMedias", "language": "r", "column_roles": {}}
+        # COUNT check succeeds
+        db2 = MagicMock()
+        count_result = MagicMock()
+        count_result.fetchone.return_value = (5,)
+        db2.execute.return_value = count_result
+>       result = handler.handle_run(body, {}, db2, threading.Lock(), MagicMock())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_datalab_handler.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <datalab_handler.DataLabHandler object at 0x000001CADC385A00>
+body = {'column_roles': {}, 'function_id': 'AD_KMedias', 'language': 'r'}
+config = {}, db = <MagicMock id='1970789702096'>
+db_lock = <unlocked _thread.lock object at 0x000001CADC1E0480>
+get_pipe_client = <MagicMock id='1970789577600'>
+
+    def handle_run(self, body: dict, config: dict,
+                   db, db_lock: threading.Lock,
+                   get_pipe_client) -> dict:
+        """
+        Valida el cuerpo, consulta DuckDB, genera código R, lo envía por Named
+        Pipe y retorna la lista de slots.
+    
+        Args:
+            body:            Cuerpo JSON del POST /api/datalab/run.
+            config:          Configuración del servidor.
+            db:              Conexión DuckDB (_db de neven_http_server.py).
+            db_lock:         Lock de DuckDB (_db_lock).
+            get_pipe_client: Callable(lang) \u2192 PipeClient (NEVENHandler._get_pipe_client).
+    
+        Returns:
+            dict con keys: status, slots, execution_time_ms  (o status, message, code)
+        """
+        start_ms = time.time() * 1000
+    
+        # \u2500\u2500 Caso especial: DS_Wooldridge \u2014 cargar dataset directamente sin Named Pipe \u2500\u2500
+        function_id_early = body.get("function_id", "").strip()
+        if function_id_early == "DS_Wooldridge":
+            return self._handle_wooldridge(body, config, db, db_lock)
+    
+        # 1. Validar campos obligatorios del body
+        function_id   = body.get("function_id", "").strip()
+        language      = body.get("language", "r").strip().lower()
+        column_roles  = body.get("column_roles", {})
+        parameters    = body.get("parameters", {})
+        filter_clause = body.get("filter_clause", "").strip()
+        functions_dir = config.get("functions_dir", FUNCTIONS_DIR_DEFAULT)
+    
+        if not function_id:
+            return {"status": "error", "message": "Falta el campo 'function_id'.",
+                    "code": "VALIDATION_ERROR"}
+        if language not in ("r", "python", "julia"):
+            return {"status": "error",
+                    "message": f"Idioma '{language}' no soportado. Use 'r', 'python' o 'julia'.",
+                    "code": "VALIDATION_ERROR"}
+    
+        # \u2500\u2500 Caso Python: ejecutar funci\xf3n Python directamente \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+        if language == "python":
+            return self._handle_python_function(
+                function_id, column_roles, parameters, filter_clause,
+                db, db_lock, functions_dir
+            )
+    
+        # \u2500\u2500 Caso Julia: enviar c\xf3digo Julia por Named Pipe \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+        if language == "julia":
+            return self._handle_julia_function(
+                function_id, column_roles, parameters, filter_clause,
+                db, db_lock, functions_dir, get_pipe_client
+            )
+    
+        # \u2500\u2500 Verificaci\xf3n de paquetes (advertencia, sin bloquear) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+        _pkg_advertencia_slot = None
+        try:
+            import package_manager_service as _pms  # type: ignore
+            if _pms._PKG_SERVICE_AVAILABLE and _pms._pkg_service is not None:
+                import concurrent.futures as _cf
+                with _cf.ThreadPoolExecutor(max_workers=1) as _ex:
+                    _fut = _ex.submit(_pms._pkg_service.verificar_funcion, function_id)
+                    try:
+                        _pkg_check = _fut.result(timeout=3)
+                        _faltantes = [p for p in _pkg_check if not p.get("instalado")]
+                        if _faltantes:
+                            _nombres = ", ".join(p["paquete"] for p in _faltantes)
+                            _pkg_advertencia_slot = {
+                                "name":  "advertencia_paquetes",
+                                "label": "Paquetes faltantes detectados",
+                                "type":  "scalar",
+                                "value": (f"ADVERTENCIA: Faltan paquetes R requeridos: {_nombres}. "
+                                          f"Instalarlos en NEVEN Studio > Data Lab > 'Verificar paquetes' "
+                                          f"o con: =NEVEN.R(\"install.packages(c('{_nombres.replace(', ', chr(39)+','+chr(39))}'))\""),
+                                "tier":  1,
+                            }
+                    except _cf.TimeoutError:
+                        pass  # Timeout silencioso — no bloquear
+        except Exception:
+            pass  # PKG service no disponible — continuar sin advertencia
+    
+        # 2. Construir la lista de columnas desde column_roles (deduplicada)
+        all_columns = []
+        for role_key, cols in column_roles.items():
+            for col in cols:
+                if col not in all_columns:
+                    all_columns.append(col)
+    
+        # 3. Verificar tabla dataset en DuckDB solo cuando hay columnas requeridas
+        if all_columns:
+            try:
+                with db_lock:
+                    db.execute("SELECT COUNT(*) FROM dataset")
+            except Exception:
+                return {"status": "error",
+                        "message": "No hay datos cargados. Cargue un dataset primero.",
+                        "code": "NO_DATASET"}
+    
+        # 4. Query DuckDB o datos vacíos (funciones sin roles como DS_Wooldridge)
+        if not all_columns:
+            col_names    = []
+            raw_rows     = []
+            json_escaped = "[]"
+        else:
+            quoted_cols = ", ".join(f'"{c}"' for c in all_columns)
+            sql = f"SELECT {quoted_cols} FROM dataset"
+            if filter_clause:
+                sql += f" WHERE {filter_clause}"
+    
+            try:
+                with db_lock:
+                    result = db.execute(sql)
+                    col_names = [d[0] for d in result.description]
+                    raw_rows  = result.fetchall()
+            except Exception as exc:
+                err_msg = str(exc)
+                # Mensaje amigable para columna no encontrada (usuario cambio de caso sin recargar)
+                if "not found in FROM clause" in err_msg or "Binder Error" in err_msg:
+                    return {"status": "error",
+                            "message": (
+                                "El dataset en Data Studio no corresponde al ejemplo seleccionado. "
+                                "Ejecute primero sin asignar columnas Y/X para cargar el dataset correcto, "
+                                "luego asigne las columnas y ejecute de nuevo."
+                            ),
+                            "code": "FILTER_ERROR"}
+                return {"status": "error",
+                        "message": f"Error en filtro DuckDB: {exc}",
+                        "code": "FILTER_ERROR"}
+    
+            # 5. Serializar datos a JSON para pasarlos a R
+            rows_as_dicts = [
+                {col: (row[i] if row[i] is not None else None)
+                 for i, col in enumerate(col_names)}
+                for row in raw_rows
+            ]
+            json_data = json.dumps(rows_as_dicts, default=str)
+            json_escaped = json_data.replace("\\", "\\\\").replace("'", "\\'")
+    
+        # 6. Construir el script R — resolver el archivo fuente desde el sidecar
+        source_file  = ""
+        sidecar_role_order = []  # orden de roles según el sidecar
+        try:
+            json_files = [f for f in os.listdir(functions_dir) if f.lower().endswith(".json")]
+            for fname in json_files:
+                fpath = os.path.join(functions_dir, fname)
+                with open(fpath, "r", encoding="utf-8") as f:
+                    card = json.load(f)
+                if card.get("id") == function_id:
+                    file_basename = card.get("file", "")
+                    if file_basename:
+                        candidate = os.path.join(functions_dir, file_basename)
+                        if os.path.isfile(candidate):
+                            source_file = candidate
+                    # Capturar orden de roles del sidecar (preserva inserción en JSON)
+                    sidecar_role_order = list(card.get("variable_roles", {}).keys())
+                    break
+        except Exception:
+            pass  # No encontrar el archivo es no fatal — R lanzará su propio error
+    
+        r_lines = self._build_r_script(
+            function_id, column_roles, parameters, json_escaped, col_names,
+            functions_dir=functions_dir, source_file=source_file,
+            sidecar_role_order=sidecar_role_order
+        )
+    
+        # 7. Enviar a ControlR
+        # Para funciones que retornan datasets grandes (DS_Wooldridge_Benchmark, etc.)
+        # usamos un cliente fresco con timeout extendido en lugar del cliente compartido.
+        _HEAVY_FUNCTIONS = {"DS_Wooldridge_Benchmark"}
+        try:
+            if function_id in _HEAVY_FUNCTIONS:
+                # Cliente fresco con timeout de 5 minutos para funciones pesadas
+                from pipe_client import PipeClient  # type: ignore[import]
+                client = PipeClient(r"\\.\pipe\neven_r", timeout_ms=300_000)
+                client.connect()
+            else:
+                client = get_pipe_client("r")
+        except KeyError as exc:
+            if getattr(exc, "engine_starting", False):
+                return _engine_starting_response("R")
+            return {"status": "error",
+                    "message": "El motor R no está disponible. Verifique que ControlR.exe esté activo.",
+                    "code": "ENGINE_UNAVAILABLE"}
+        except Exception as exc:
+            return {"status": "error",
+                    "message": f"No se pudo conectar a ControlR: {exc}",
+                    "code": "ENGINE_UNAVAILABLE"}
+    
+        try:
+            try:
+                var = client.send_code(r_lines, wait=True)
+            except Exception as exc:
+                if not _is_broken_pipe_error(exc):
+                    raise
+                # B-08: the cached client points at a dead engine (e.g. XLL zombie
+                # cleanup). Rediscover the pipe and retry exactly once.
+                try:
+                    client = get_pipe_client("r", reconnect=True)
+                except KeyError as kexc:
+                    if getattr(kexc, "engine_starting", False):
+                        return _engine_starting_response("R")
+                    raise
+                var = client.send_code(r_lines, wait=True)
+        except Exception as exc:
+            msg = str(exc)
+            if "timed out" in msg.lower():
+                return {"status": "error",
+                        "message": "La ejecución superó el tiempo límite.",
+                        "code": "ENGINE_UNAVAILABLE"}
+            return {"status": "error",
+                    "message": f"Error en ControlR: {msg}",
+                    "code": "R_ERROR"}
+    
+        # 8. Convertir Variable \u2192 lista de slots
+>       from pipe_client import variable_to_python  # type: ignore
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ModuleNotFoundError: No module named 'pipe_client'
+
+ControlPython\startup\datalab_handler.py:357: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_datalab_handler.py::test_handle_run_unsupported_language - ...
+FAILED tests/test_datalab_handler.py::test_handle_run_no_columns_assigned - M...
+2 failed, 13 passed in 2.51s

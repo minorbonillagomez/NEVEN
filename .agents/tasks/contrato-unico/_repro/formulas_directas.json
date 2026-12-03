@@ -1,0 +1,1800 @@
+[
+ {
+  "file": "NEvEN-GermanCredit.xlsx",
+  "cell": "german!Z1",
+  "eng": "R",
+  "fn": "MR_Binario.C",
+  "nargs": 8,
+  "empty": [],
+  "scalars_literal": [
+   6
+  ],
+  "cached": "[1] Estimar Modelo de Regresión Binaria",
+  "f": "=_xll.R.MR_Binario.C($V$1:$V$1001,$A$1:$T$1001,Y2,W1:W1001,Y3,0,Y4,Y5)"
+ },
+ {
+  "file": "NEvEN-GermanCredit.xlsx",
+  "cell": "calculos!B2",
+  "eng": "R",
+  "fn": "DB_Unicos",
+  "nargs": 1,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "=R.DB_Unicos(german!A1:A1001)",
+  "f": "=R.DB_Unicos(german!A1:A1001)"
+ },
+ {
+  "file": "NEvEN-GermanCredit.xlsx",
+  "cell": "calculos!B3",
+  "eng": "R",
+  "fn": "DB_Recodificar",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "=R.DB_Recodificar(german!A$2:A$1001,calculos!$A$5:$A$8,calcu",
+  "f": "=R.DB_Recodificar(german!A$2:A$1001,calculos!$A$5:$A$8,calculos!$B$5:$B$8)"
+ },
+ {
+  "file": "NEvEN-GermanCredit.xlsx",
+  "cell": "calculos!B4",
+  "eng": "R",
+  "fn": "FX_AleatorioUniforme",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "cached": "=R.FX_AleatorioUniforme(1000,0,1,123456788)",
+  "f": "=R.FX_AleatorioUniforme(1000,0,1,123456788)"
+ },
+ {
+  "file": "R4XL-ACP.xlsx",
+  "cell": "ACP!A5",
+  "eng": "R",
+  "fn": "AD_ACP.C",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "Biplot Ejecutado",
+  "f": "=_xll.R.AD_ACP.C(DATOS!C1:F51,B3,DATOS!G1:G51,B2)"
+ },
+ {
+  "file": "R4XL-AlgebraLineal.xlsx",
+  "cell": "ALGEBRA LINEAL!H3",
+  "eng": "R",
+  "fn": "MM_Algebra.C",
+  "nargs": 2,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "[1] Factorización de Cholesky",
+  "f": "=_xll.R.MM_Algebra.C(A2:E7,B9)"
+ },
+ {
+  "file": "R4XL-ArbolDecision.xlsx",
+  "cell": "ARBOLES DECISION!D1",
+  "eng": "R",
+  "fn": "AD_ArbolDeDecision.C",
+  "nargs": 6,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "None",
+  "f": "=_xll.R.AD_ArbolDeDecision.C(DATOS!M12:M412,DATOS!C12:L412,$B$1,$B$2,DATOS!N12:N412,B3)"
+ },
+ {
+  "file": "R4XL-InstalaLibrerias.xlsx",
+  "cell": "EJEMPLO!C1",
+  "eng": "R",
+  "fn": "R4XCL_INSTALACION",
+  "nargs": 2,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "[01] SVDIALOGS",
+  "f": "=_xll.R.R4XCL_INSTALACION(A2,A3)"
+ },
+ {
+  "file": "R4XL-KMedias.xlsx",
+  "cell": "KMEANS!D1",
+  "eng": "R",
+  "fn": "AD_KMedias.C",
+  "nargs": 8,
+  "empty": [],
+  "scalars_literal": [
+   2
+  ],
+  "cached": "None",
+  "f": "=_xll.R.AD_KMedias.C(DATOS!$B$1:$E$151,0,DATOS!G1:G151,B3,B2,B6,B6,B7)"
+ },
+ {
+  "file": "R4XL-Mapas.xlsx",
+  "cell": "MAPA!E2",
+  "eng": "R",
+  "fn": "MP_MapaISO03",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [
+   3
+  ],
+  "cached": "True",
+  "f": "=_xll.R.MP_MapaISO03($B$3:$B$97,$C$3:$C$97,\"CLUSTER\")"
+ },
+ {
+  "file": "R4XL-PanelData.xlsx",
+  "cell": "PANEL DATA!B4",
+  "eng": "R",
+  "fn": "MR_PanelData.C",
+  "nargs": 6,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "None",
+  "f": "=_xll.R.MR_PanelData.C(DATOS!$C$1:$C$1950,DATOS!$D$1:$I$1950,DATOS!$A$1:$A$1950,DATOS!$B$1:$B$1950,DATOS!$L$1:$L$1950,B2)"
+ },
+ {
+  "file": "R4XL-Pivote.xlsx",
+  "cell": "PIVOT!J4",
+  "eng": "R",
+  "fn": "DB_Pivote",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "Species",
+  "f": "=_xll.R.DB_Pivote(B1:G151,F1:G151,H1:H151,K2)"
+ },
+ {
+  "file": "R4XL-Pivote.xlsx",
+  "cell": "UNION!C15",
+  "eng": "R",
+  "fn": "DB_Union",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "ID",
+  "f": "=_xll.R.DB_Union(A4:C12,E4:G8,F10)"
+ },
+ {
+  "file": "R4XL-Poisson.xlsx",
+  "cell": "POISSON!D2",
+  "eng": "R",
+  "fn": "MR_Poisson.C",
+  "nargs": 8,
+  "empty": [
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Poisson.C(DATOS!$B$9:$B$209,DATOS!$C$9:$D$209,$B$2,DATOS!E9:E209,B3,$B$3,,$B$5)"
+ },
+ {
+  "file": "R4XL-RegresionLineal v2.xlsx",
+  "cell": "DATOS!J8",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(DATOS!B3:B160,DATOS!C3:E160,K6,K4,DATOS!F3:F160,K3,K5,K5)"
+ },
+ {
+  "file": "R4XL-RegresionLineal.xlsx",
+  "cell": "REGRESION LINEAL!D6",
+  "eng": "P",
+  "fn": "ai_call",
+  "nargs": 2,
+  "empty": [],
+  "scalars_literal": [
+   2
+  ],
+  "cached": "=NEVEN.v((P.ai_call(B7, \"interpretar_regresion\")))",
+  "f": "=NEVEN.v((P.ai_call(B7, \"interpretar_regresion\")))"
+ },
+ {
+  "file": "R4XL-RegresionLineal.xlsx",
+  "cell": "REGRESION LINEAL!B7",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(DATOS!B3:B160,DATOS!C3:E160,C5,C3,DATOS!F3:F160,C2,C4,C4)"
+ },
+ {
+  "file": "R4XL-SVM.xlsx",
+  "cell": "Support Vector Machine!M1",
+  "eng": "R",
+  "fn": "MR_SVM",
+  "nargs": 6,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "None",
+  "f": "=_xll.R.MR_SVM(F1:F151,B1:E151,H1:H151,K3,K2,K1)"
+ },
+ {
+  "file": "R4XL-SeriesDeTiempo.xlsx",
+  "cell": "GRAFICACION!A1",
+  "eng": "R",
+  "fn": "GR_Graficos.D",
+  "nargs": 1,
+  "empty": [
+   1
+  ],
+  "scalars_literal": [],
+  "cached": "#VALUE!",
+  "f": "=_xll.R.GR_Graficos.D()"
+ },
+ {
+  "file": "R4XL-SeriesDeTiempo.xlsx",
+  "cell": "APOYO!A1",
+  "eng": "R",
+  "fn": "UT_Referencias",
+  "nargs": 1,
+  "empty": [
+   1
+  ],
+  "scalars_literal": [],
+  "cached": "#VALUE!",
+  "f": "=_xll.R.UT_Referencias()"
+ },
+ {
+  "file": "R4XL-SeriesDeTiempo.xlsx",
+  "cell": "APOYO!E1",
+  "eng": "R",
+  "fn": "UT_InstalaPaquetes",
+  "nargs": 1,
+  "empty": [
+   1
+  ],
+  "scalars_literal": [],
+  "cached": "=R.UT_InstalaPaquetes()",
+  "f": "=R.UT_InstalaPaquetes()"
+ },
+ {
+  "file": "R4XL-SeriesDeTiempo.xlsx",
+  "cell": "ST Descomponer!O1",
+  "eng": "R",
+  "fn": "ST_RaizUnitaria",
+  "nargs": 2,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "#VALUE!",
+  "f": "=_xll.R.ST_RaizUnitaria(B1:B469,D6)"
+ },
+ {
+  "file": "R4XL-SeriesDeTiempo.xlsx",
+  "cell": "ST Descomponer!D8",
+  "eng": "R",
+  "fn": "ST_SeriesTemporales",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "AutoCorrelogramaTotal",
+  "f": "=_xll.R.ST_SeriesTemporales(B2:B469,$D$6,$D$4)"
+ },
+ {
+  "file": "R4XL-SeriesDeTiempo.xlsx",
+  "cell": "ST AutoRegresivos!G7",
+  "eng": "R",
+  "fn": "ST_Autoregresivos",
+  "nargs": 6,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "None",
+  "f": "=_xll.R.ST_Autoregresivos($D$2:$D$201,$G$1,$G$2,$G$3,$G$4,$G$5)"
+ },
+ {
+  "file": "R4XL-SeriesDeTiempo.xlsx",
+  "cell": "GARCH!C7",
+  "eng": "R",
+  "fn": "ST_Autoregresivos",
+  "nargs": 6,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "None",
+  "f": "=_xll.R.ST_Autoregresivos($A$2:$A$1860,$D$1,$D$2,$D$3,$D$4,$D$5)"
+ },
+ {
+  "file": "R4XL-SeriesDeTiempo.xlsx",
+  "cell": "ST Filtro!J1",
+  "eng": "R",
+  "fn": "ST_Filtro",
+  "nargs": 6,
+  "empty": [
+   4,
+   5
+  ],
+  "scalars_literal": [
+   2
+  ],
+  "cached": "0",
+  "f": "=_xll.R.ST_Filtro(C1:C169,3,$H$2,,,$H$3)"
+ },
+ {
+  "file": "R4XL-SeriesDeTiempo.xlsx",
+  "cell": "ST Cointegracion!K5",
+  "eng": "R",
+  "fn": "ST_Autoregresivos",
+  "nargs": 6,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "[1] ARMA",
+  "f": "=_xll.R.ST_Autoregresivos($D$2:$D$201,$G$1,$G$2,$L$1,$L$2,$L$3)"
+ },
+ {
+  "file": "R4XL-SeriesDeTiempo.xlsx",
+  "cell": "ST Cointegracion!F7",
+  "eng": "R",
+  "fn": "ST_SeriesTemporales",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "[1] TEST PHILLIPS-OULIARIS",
+  "f": "=_xll.R.ST_SeriesTemporales(D2:D201,$G$1,$G$2)"
+ },
+ {
+  "file": "R4XL-TextMining.xlsx",
+  "cell": "Hoja1!A9",
+  "eng": "R",
+  "fn": "TM_TextMining",
+  "nargs": 6,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "None",
+  "f": "=_xll.R.TM_TextMining($B$1,$B$2,$B$3,$B$4,$B$5,$B$6)"
+ },
+ {
+  "file": "R4XL-Tobit.xlsx",
+  "cell": "TOBIT!E1",
+  "eng": "R",
+  "fn": "MR_Tobit.C",
+  "nargs": 9,
+  "empty": [
+   8
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Tobit.C(DATOS!G6:G206,DATOS!B6:E206,C1,DATOS!H6:H206,C2,C3,C4,,C3)"
+ },
+ {
+  "file": "R4XL-Utilitarios.xlsx",
+  "cell": "UTILITARIOS!B1",
+  "eng": "R",
+  "fn": "UT_Computo_Vars",
+  "nargs": 1,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "#VALUE!",
+  "f": "=_xll.R.UT_Computo_Vars(A1:A12)"
+ },
+ {
+  "file": "R4XL-Utilitarios.xlsx",
+  "cell": "UTILITARIOS!N1",
+  "eng": "R",
+  "fn": "UT_Computo_Vars",
+  "nargs": 1,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "#VALUE!",
+  "f": "=_xll.R.UT_Computo_Vars(H2:K151)"
+ },
+ {
+  "file": "R4XL-VariableBinaria.xlsx",
+  "cell": "BINARIO!D1",
+  "eng": "R",
+  "fn": "MR_Binario.C",
+  "nargs": 8,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Binario.C(DATOS!A7:A407,DATOS!B7:D407,B3,DATOS!E7:E407,B2,DATOS!B1:D5,B4,B5)"
+ },
+ {
+  "file": "R4XL-VariableBinaria.xlsx",
+  "cell": "SPECTOR & MAZEO!H7",
+  "eng": "R",
+  "fn": "MR_Binario.C",
+  "nargs": 8,
+  "empty": [],
+  "scalars_literal": [
+   6
+  ],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Binario.C(E1:E33,B1:D33,I1,F1:F33,I2,0,I3,I4)"
+ },
+ {
+  "file": "R4XL-Wooldridge.xlsx",
+  "cell": "Hoja1!A1",
+  "eng": "R",
+  "fn": "DS_Wooldridge",
+  "nargs": 1,
+  "empty": [
+   1
+  ],
+  "scalars_literal": [],
+  "cached": "None",
+  "f": "=_xll.R.DS_Wooldridge()"
+ },
+ {
+  "file": "CAP03.xlsm",
+  "cell": "3.1!H1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A142,B1:C142,,,D1:D142,,,$F$2)"
+ },
+ {
+  "file": "CAP03.xlsm",
+  "cell": "3.1!J1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A142,C1:C142,,,D1:D142,,,$F$2)"
+ },
+ {
+  "file": "CAP03.xlsm",
+  "cell": "3.2!J1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B527,C1:E527,,,F1:F527,,,$H$2)"
+ },
+ {
+  "file": "CAP03.xlsm",
+  "cell": "3.2d!J1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B527,C1:E527,,,F1:F527,,,$H$2)"
+ },
+ {
+  "file": "CAP03.xlsm",
+  "cell": "3.2d!H19",
+  "eng": "R",
+  "fn": "UT_INSTALACION_WEB",
+  "nargs": 1,
+  "empty": [
+   1
+  ],
+  "scalars_literal": [],
+  "cached": "#VALUE!",
+  "f": "=_xll.R.UT_INSTALACION_WEB()"
+ },
+ {
+  "file": "CAP03.xlsm",
+  "cell": "3.2e!J1",
+  "eng": "R",
+  "fn": "MR_Lineal.C",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "None",
+  "f": "=_xll.R.MR_Lineal.C(B1:B527,C1:E527,,,F1:F527,,,$H$2)"
+ },
+ {
+  "file": "CAP03.xlsm",
+  "cell": "3.2e!S6",
+  "eng": "R",
+  "fn": "AD_ACP.C",
+  "nargs": 4,
+  "empty": [
+   2,
+   3
+  ],
+  "scalars_literal": [],
+  "cached": "None",
+  "f": "=_xll.R.AD_ACP.C(L1:O527,,,Q2)"
+ },
+ {
+  "file": "CAP03.xlsm",
+  "cell": "3.3!H1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A1535,B1:C1535,,,D1:D1535,,,$F$3)"
+ },
+ {
+  "file": "CAP03.xlsm",
+  "cell": "3.5!J1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A2726,B1:D2726,,,F1:F2726,,,$H$2)"
+ },
+ {
+  "file": "CAP03.xlsm",
+  "cell": "3.6!J1",
+  "eng": "R",
+  "fn": "MR_Lineal.C",
+  "nargs": 7,
+  "empty": [
+   3,
+   4,
+   6
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal.C(B1:B527,C1:C527,,,F1:F527,,$H$2)"
+ },
+ {
+  "file": "CAP03.xlsm",
+  "cell": "3.6!N1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_InflacionDeVarianza.Variables",
+  "f": "=_xll.R.MR_Lineal(B1:B527,C1:E527,,,F1:F527,,,$L$2)"
+ },
+ {
+  "file": "CAP04.xlsm",
+  "cell": "4.1!J1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B527,C1:E527,,,F1:F527,,,$H$2)"
+ },
+ {
+  "file": "CAP04.xlsm",
+  "cell": "4.2!L1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A409,B1:D409,,,H1:H409,,,$J$2)"
+ },
+ {
+  "file": "CAP04.xlsm",
+  "cell": "4.2!R1",
+  "eng": "R",
+  "fn": "MR_Lineal.C",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal.C(A1:A409,E1:G409,,,H1:H409,,,$J$2)"
+ },
+ {
+  "file": "CAP04.xlsm",
+  "cell": "4.10!O1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B409,F1:F409,,,K1:K409,,,$M$2)"
+ },
+ {
+  "file": "CAP04.xlsm",
+  "cell": "4.10!Q1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B409,F1:H409,,,K1:K409,,,$M$2)"
+ },
+ {
+  "file": "CAP04.xlsm",
+  "cell": "4.10!S1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B409,F1:J409,,,K1:K409,,,$M$2)"
+ },
+ {
+  "file": "CAP04.xlsm",
+  "cell": "4.3!I1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A142,B1:D142,,,E1:E142,,,$G$2)"
+ },
+ {
+  "file": "CAP04.xlsm",
+  "cell": "4.5!M1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(D1:D507,E1:H507,,,I1:I507,,,$K$2)"
+ },
+ {
+  "file": "CAP04.xlsm",
+  "cell": "4.6!I1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A1535,B1:D1535,,,E1:E1535,,,$G$2)"
+ },
+ {
+  "file": "CAP04.xlsm",
+  "cell": "4.7!Q1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(C1:C30,F1:H30,,,M1:M30,,,O2)"
+ },
+ {
+  "file": "CAP04.xlsm",
+  "cell": "4.8!H1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A33,B1:C33,,,D1:D33,,,F2)"
+ },
+ {
+  "file": "CAP04.xlsm",
+  "cell": "4.9!K1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A1389,B1:F1389,,,G1:G1389,,,I2)"
+ },
+ {
+  "file": "CAP05.xlsm",
+  "cell": "5.2!M1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A1389,C1:D1389,,,H1:H1389,,,K2)"
+ },
+ {
+  "file": "CAP05.xlsm",
+  "cell": "5.2!O1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A1389,C1:D1389,,,I1:I1389,,,K2)"
+ },
+ {
+  "file": "CAP05.xlsm",
+  "cell": "Hoja1!A1",
+  "eng": "R",
+  "fn": "DS_ObtenerDatos",
+  "nargs": 1,
+  "empty": [
+   1
+  ],
+  "scalars_literal": [],
+  "cached": "w",
+  "f": "=_xll.R.DS_ObtenerDatos()"
+ },
+ {
+  "file": "CAP05.xlsm",
+  "cell": "5.3!K1",
+  "eng": "R",
+  "fn": "MR_Lineal.C",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "None",
+  "f": "=_xll.R.MR_Lineal.C(A1:A2726,D1:F2726,,,G1:G2726,,,$I$2)"
+ },
+ {
+  "file": "CAP05.xlsm",
+  "cell": "5.3!P1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(L1:L2726,B1:F2726,,,G1:G2726,,,$N$2)"
+ },
+ {
+  "file": "CAP06.xlsm",
+  "cell": "6.1!N1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "#VALUE!",
+  "f": "=_xll.R.MR_Lineal(A1:A507,C1:G507,,$L$4,J1:J507,,,$L$2)"
+ },
+ {
+  "file": "CAP06.xlsm",
+  "cell": "6.2!N1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B507,E1:I507,,$L$4,J1:J507,,,$L$2)"
+ },
+ {
+  "file": "CAP06.xlsm",
+  "cell": "6.3!L1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A681,B1:G681,,,H1:H681,,,$J$2)"
+ },
+ {
+  "file": "CAP06.xlsm",
+  "cell": "6.4!J1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A210,B1:C210,,,F1:F210,,,$H$2)"
+ },
+ {
+  "file": "CAP06.xlsm",
+  "cell": "6.5!J1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 5,
+  "empty": [
+   3,
+   4
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A4138,B1:E4138,,,F1:F4138)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.1!J1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A527,B1:E527,,,F1:F527,,,$H$2)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.1!L1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(D1:D142,B1:B142,,,F1:F142,,,$H$2)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.5!M1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B527,C1:H527,,,I1:I527,,,$K$2)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.6!R1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B527,F1:M527,,,N1:N527,,,$P$2)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.10!N1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B527,C1:I527,,,J1:J527,,,$L$2)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.2!I1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A142,B1:D142,,,E1:E142,,,$G$2)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.2!K1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A142,D1:D142,,,E1:E142,,,$G$2)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.3!N1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B472,E1:G472,,,J1:J472,,,L2)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.4!M1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(D1:D89,E1:H89,,,I1:I89,,,K2)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.7!Q1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B1261,C1:J1261,,,L1:L89,,,O2)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.7!S1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B1261,C1:J1261,,,M1:M89,,,O2)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.8!V1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 5,
+  "empty": [
+   3,
+   4
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B157,E1:M157,,,P1:P157)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.11!T1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B354,G1:N354,,,P1:P354,,,R2)"
+ },
+ {
+  "file": "CAP07.xlsm",
+  "cell": "7.12!K1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(B1:B2726,C1:G2726,,,,,,I2)"
+ },
+ {
+  "file": "CAP07b.xlsm",
+  "cell": "7.1!H1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A142,B1:C142,,,D1:D142,,,$F$2)"
+ },
+ {
+  "file": "CAP07b.xlsm",
+  "cell": "7.1!J1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A142,C1:C142,,,D1:D142,,,$F$2)"
+ },
+ {
+  "file": "CAP07b.xlsm",
+  "cell": "7.2!I1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A142,B1:D142,,,E1:E142,,,$G$2)"
+ },
+ {
+  "file": "CAP07b.xlsm",
+  "cell": "7.2!K1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(A1:A142,D1:D142,,,E1:E142,,,$G$2)"
+ },
+ {
+  "file": "CAP07b.xlsm",
+  "cell": "7.3!R1",
+  "eng": "R",
+  "fn": "MR_Lineal",
+  "nargs": 8,
+  "empty": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "scalars_literal": [],
+  "cached": "R4XCL_ModeloEstimado",
+  "f": "=_xll.R.MR_Lineal(F1:F472,G1:I472,,,N1:N472,,,P2)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.1 Utilidades!A2",
+  "eng": "J",
+  "fn": "Utilidades",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "cached": "[01] Fecha y hora",
+  "f": "=_xll.J.Utilidades(0,0,0,0)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.1 Utilidades!B2",
+  "eng": "J",
+  "fn": "Utilidades",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "cached": "2026-04-27T21:47:46.761",
+  "f": "=_xll.J.Utilidades(0,0,0,1)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.1 Utilidades!C2",
+  "eng": "J",
+  "fn": "Utilidades",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "1",
+  "f": "=_xll.J.Utilidades($I$2,$I$3,$I$4,$I$11)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.1 Utilidades!D2",
+  "eng": "J",
+  "fn": "Utilidades",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "-0.7037098986059638",
+  "f": "=_xll.J.Utilidades($I$3,$I$5,$I$6,$I$12)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.1 Utilidades!E2",
+  "eng": "J",
+  "fn": "Utilidades",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "8.350046351127638",
+  "f": "=_xll.J.Utilidades($I$3,$I$7,$I$8,$I$12)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.1 Utilidades!F2",
+  "eng": "J",
+  "fn": "Utilidades",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "5.9423387260983285",
+  "f": "=_xll.J.Utilidades($I$3,$I$9,$I$10,$I$13)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.2 Algebra lineal!A6",
+  "eng": "J",
+  "fn": "JM_Algebra",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [
+   2
+  ],
+  "cached": "[01] Factorizacion LU",
+  "f": "=_xll.J.JM_Algebra($A$1:$B$2,0,$B$4)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.3 Cálculo numérico!D2",
+  "eng": "J",
+  "fn": "Calculo",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [
+   3
+  ],
+  "cached": "[01] Derivada numerica",
+  "f": "=_xll.J.Calculo($A$2:$A$6,$B$2:$B$6,0,$N$2)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.3 Cálculo numérico!E2",
+  "eng": "J",
+  "fn": "Calculo",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [
+   3
+  ],
+  "cached": "1",
+  "f": "=_xll.J.Calculo($A$2:$A$6,$B$2:$B$6,0,$N$3)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.3 Cálculo numérico!F2",
+  "eng": "J",
+  "fn": "Calculo",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [
+   3
+  ],
+  "cached": "22",
+  "f": "=_xll.J.Calculo($A$2:$A$6,$B$2:$B$6,0,$N$4)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.3 Cálculo numérico!G2",
+  "eng": "J",
+  "fn": "Calculo",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [
+   3
+  ],
+  "cached": "21.333333333333332",
+  "f": "=_xll.J.Calculo($A$2:$A$6,$B$2:$B$6,0,$N$5)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.3 Cálculo numérico!H2",
+  "eng": "J",
+  "fn": "Calculo",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "0.4999999995343387",
+  "f": "=_xll.J.Calculo(A11:A12,B11:B12,$N$11,$N$6)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.3 Cálculo numérico!I2",
+  "eng": "J",
+  "fn": "Calculo",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [
+   3
+  ],
+  "cached": "6.5",
+  "f": "=_xll.J.Calculo($A$2:$A$6,$B$2:$B$6,2.5,$N$7)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.3 Cálculo numérico!J2",
+  "eng": "J",
+  "fn": "Calculo",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [
+   3
+  ],
+  "cached": "6.25",
+  "f": "=_xll.J.Calculo($A$2:$A$6,$B$2:$B$6,2.5,$N$8)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.3 Cálculo numérico!K2",
+  "eng": "J",
+  "fn": "Calculo",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [
+   3
+  ],
+  "cached": "julia exception",
+  "f": "=_xll.J.Calculo($A$16:$A$16,$B$16:$B$18,1,$N$9)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.4 Ecuaciones diferenciales!E2",
+  "eng": "J",
+  "fn": "EDO",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "[01] Euler Explicito (dy/dt=-y)",
+  "f": "=_xll.J.EDO($B$2:$B$3,$C$2:$C$3,$N$7,$N$2)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.4 Ecuaciones diferenciales!F2",
+  "eng": "J",
+  "fn": "EDO",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "0",
+  "f": "=_xll.J.EDO($B$2:$B$3,$C$2:$C$3,$N$7,$N$3)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.5 Estadística Descriptiva!F13",
+  "eng": "J",
+  "fn": "Estadistica",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [
+   2
+  ],
+  "cached": "[01] Descriptiva completa",
+  "f": "=_xll.J.Estadistica($A$1:$C$11,0,$F$2)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.5 Estadística Descriptiva!F22",
+  "eng": "J",
+  "fn": "Estadistica",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [
+   2
+  ],
+  "cached": "10",
+  "f": "=_xll.J.Estadistica($A$2:$C$11,0,$F$3)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.5 Estadística Descriptiva!F26",
+  "eng": "J",
+  "fn": "Estadistica",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [
+   2
+  ],
+  "cached": "1",
+  "f": "=_xll.J.Estadistica($A$2:$C$11,0,$F$4)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.5 Estadística Descriptiva!F31",
+  "eng": "J",
+  "fn": "Estadistica",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [
+   2
+  ],
+  "cached": "31.37777777777778",
+  "f": "=_xll.J.Estadistica($A$2:$C$11,0,$F$5)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.5 Estadística Descriptiva!F36",
+  "eng": "J",
+  "fn": "Estadistica",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "-48.6",
+  "f": "=_xll.J.Estadistica($A$2:$A$11,$B$2:$B$11,$F$6)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.5 Estadística Descriptiva!F42",
+  "eng": "J",
+  "fn": "Estadistica",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [
+   2
+  ],
+  "cached": "0.16666666666666666",
+  "f": "=_xll.J.Estadistica($A$2:$C$11,0,$F$7)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.5 Estadística Descriptiva!F54",
+  "eng": "J",
+  "fn": "Estadistica",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [
+   2
+  ],
+  "cached": "-0.7854916722275354",
+  "f": "=_xll.J.Estadistica($A$2:$C$11,0,$F$8)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.5 Estadística Descriptiva!F66",
+  "eng": "J",
+  "fn": "Estadistica",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [
+   2
+  ],
+  "cached": "22",
+  "f": "=_xll.J.Estadistica($A$2:$C$11,0,$F$9)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.5 Estadística Descriptiva!F77",
+  "eng": "J",
+  "fn": "Estadistica",
+  "nargs": 3,
+  "empty": [],
+  "scalars_literal": [
+   2
+  ],
+  "cached": "25",
+  "f": "=_xll.J.Estadistica($A$2:$C$11,0,$F$10)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.6 KNN!F1",
+  "eng": "J",
+  "fn": "Clasificacion",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "Accuracy: 96.0%",
+  "f": "=_xll.J.Clasificacion($A$3:$D$152,$E$3:$E$152,$O$1,$L$3)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.6 KNN!G3",
+  "eng": "J",
+  "fn": "KNN",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "Setosa",
+  "f": "=_xll.J.KNN($A$3:$D$152,$E$3:$E$152,$O$1,$L$6)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.6 KNN!I3",
+  "eng": "J",
+  "fn": "KNN",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "0.09999999999999998",
+  "f": "=_xll.J.KNN($A$3:$D$152,$E$3:$E$152,$O$1,$L$7)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.6 KNN!L10",
+  "eng": "J",
+  "fn": "KNN",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "[01] Clasificacion KNN",
+  "f": "=_xll.J.KNN($A$3:$D$12,$E$3:$E$12,$O$1,$L$2)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.6 KNN!L18",
+  "eng": "J",
+  "fn": "Clasificacion",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "julia exception",
+  "f": "=_xll.J.Clasificacion($A$3:$D$152,$E$3:$E$152,$O$1,$L$4)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.6 KNN!L21",
+  "eng": "J",
+  "fn": "KNN",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "50",
+  "f": "=_xll.J.KNN($A$3:$D$152,$E$3:$E$152,$O$1,$L$5)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.7 K-Medias!F1",
+  "eng": "J",
+  "fn": "Clasificacion",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [
+   3
+  ],
+  "cached": "Accuracy: 96.0%",
+  "f": "=_xll.J.Clasificacion($A$3:$D$152,$E$3:$E$152,3,$J$3)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.7 K-Medias!G3",
+  "eng": "J",
+  "fn": "Clustering",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "2",
+  "f": "=_xll.J.Clustering($A$3:$D$152,$M$2,$M$3,$J$3)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.7 K-Medias!J13",
+  "eng": "J",
+  "fn": "Clustering",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "[01] K-Medias completo",
+  "f": "=_xll.J.Clustering($A$3:$D$152,$M$2,$M$3,$J$2)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.7 K-Medias!J21",
+  "eng": "J",
+  "fn": "Clustering",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "5.88360655737705",
+  "f": "=_xll.J.Clustering($A$3:$D$152,$M$2,$M$3,$J$4)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.7 K-Medias!J26",
+  "eng": "J",
+  "fn": "Clustering",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "78.85566582597725",
+  "f": "=_xll.J.Clustering($A$3:$D$152,$M$2,$M$3,$J$6)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.7 K-Medias!J29",
+  "eng": "J",
+  "fn": "Clustering",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "681.3705999999996",
+  "f": "=_xll.J.Clustering($A$3:$D$152,$M$4,$M$3,$J$7)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.7 K-Medias!J37",
+  "eng": "J",
+  "fn": "Clustering",
+  "nargs": 4,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "C1 V1: mu=5.884 sd=0.448",
+  "f": "=_xll.J.Clustering($A$3:$D$152,$M$2,$M$3,$J$8)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.8 Optimización!B7",
+  "eng": "J",
+  "fn": "Optimizar",
+  "nargs": 5,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "0.09090909310568884",
+  "f": "=_xll.J.Optimizar($B$3:$C$4,$D$3:$D$4,$J$2,$J$3,$G$4)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.8 Optimización!J8",
+  "eng": "J",
+  "fn": "Optimizar",
+  "nargs": 5,
+  "empty": [],
+  "scalars_literal": [
+   4
+  ],
+  "cached": "[01] Descenso Gradiente",
+  "f": "=_xll.J.Optimizar($B$3:$C$4,$D$3:$D$4,$J$2,1000,$G$3)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.8 Optimización!B11",
+  "eng": "J",
+  "fn": "Optimizar",
+  "nargs": 5,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "0.09090909209766411",
+  "f": "=_xll.J.Optimizar($B$3:$C$4,$D$3:$D$4,$J$2,$J$3,$G$5)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.8 Optimización!B15",
+  "eng": "J",
+  "fn": "Optimizar",
+  "nargs": 5,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "0.09090909090909091",
+  "f": "=_xll.J.Optimizar($B$3:$C$4,$D$3:$D$4,$J$2,$J$3,$G$6)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.8 Optimización!B19",
+  "eng": "J",
+  "fn": "Optimizar",
+  "nargs": 5,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "1.0046584300227126",
+  "f": "=_xll.J.Optimizar($B$3:$C$4,$D$3:$D$4,$J$2,$J$3,$G$7)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.8 Optimización!B23",
+  "eng": "J",
+  "fn": "Optimizar",
+  "nargs": 5,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "3",
+  "f": "=_xll.J.Optimizar($G$23:$I$24,$J$23:$J$24,$J$4,$J$3,$G$8)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.8 Optimización!B27",
+  "eng": "J",
+  "fn": "Optimizar",
+  "nargs": 5,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "0.09090909178273858",
+  "f": "=_xll.J.Optimizar($B$3:$C$4,$D$3:$D$4,$J$2,$J$3,$G$9)"
+ },
+ {
+  "file": "JULIA.xlsx",
+  "cell": "1.8 Optimización!B31",
+  "eng": "J",
+  "fn": "Optimizar",
+  "nargs": 5,
+  "empty": [],
+  "scalars_literal": [],
+  "cached": "0",
+  "f": "=_xll.J.Optimizar($B$3:$C$4,$D$3:$D$4,$J$2,$J$3,$G$10)"
+ }
+]

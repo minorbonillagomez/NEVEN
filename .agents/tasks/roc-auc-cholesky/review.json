@@ -1,0 +1,9 @@
+{
+    "verdict":  "APPROVED",
+    "findings":  [
+                     "Curva ROC cuadratica (likely): vapply por umbral en MR_ROC; reemplazar por order()+cumsum y calcularla solo para TipoOutput 1 y 4. No bloquea.",
+                     "Filtro con largo distinto se ignora en silencio (confirmed) en MR_ROC; devolver R4XCL_Error o informarlo en TipoOutput=9.",
+                     "Regresion Python parcial (confirmed): el runner completo no termina con Excel abierto; repetirlo con Excel cerrado antes del despliegue."
+                 ],
+    "reviewDoc":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\roc-auc-cholesky\\review.md"
+}

@@ -1,0 +1,38 @@
+﻿1: %% Section 6: Conclusions and Future Work â€” \neven{} Paper
+2: %% Sanitized and harmonized for arXiv and peer-reviewed submission
+3: 
+4: \section{Conclusions and Future Work}
+5: \label{sec:conclusion}
+6: 
+7: \subsection{Summary and Significance}
+8: 
+9: We have presented \neven{}, an open-source C++17 polyglot infrastructure that embeds R~4.4.1, Julia~1.12.6, Python~3.13, Quarto, and interactive JavaScript visualization engines directly into Microsoft Excel. By isolating each language runtime in an independent operating system process connected via Windows Named Pipes and Protocol Buffers serialization, the platform delivers the computational rigor of modern scientific ecosystems while preserving the familiar, fault-tolerant spreadsheet interface relied upon by domain practitioners.
+10: 
+11: Through a catalog of over 70 R econometric and statistical procedures, 70 high-level Julia procedures backed by more than 200 numerical functions, zero-boilerplate user script extensibility, an 11-format WebView2 unified viewer (\texttt{=NEVEN.v()}), reactive Pluto.jl notebooks, Quarto manuscript compilation (\texttt{=NEVEN.q()}), and the nine-module NEVEN Studio IDE, \neven{} consolidates the complete analytical lifecycle within a single open-source environment. Empirical validation across the econometric benchmarks of \citet{Wooldridge2016} and dense matrix factorizations confirms that the inter-process pipeline introduces zero numerical degradation, while a suite of 369 automated unit, property-based, and security tests provides a robust foundation for academic and enterprise adoption.
+12: 
+13: \subsection{Future Work}
+14: 
+15: We identify four concrete directions for future systems and empirical research:
+16: 
+17: \paragraph{1. Kernel-Level Process Containment via Windows AppContainer}
+18: To complement the five-layer static \texttt{SandboxVerifier}, we plan to encapsulate \texttt{ControlR.exe}, \texttt{ControlJulia.exe}, and \texttt{ControlPython.exe} within restricted Windows AppContainer security tokens and Job Objects. Enforcing mandatory access control at the OS kernel level will restrict outbound network sockets, registry modifications, and file-system writes outside designated scratch directories regardless of language-level reflection or dynamic code obfuscation.
+19: 
+20: \paragraph{2. Controlled Human-Factors Usability Study}
+21: To empirically evaluate the pedagogical and productivity impact of the \texttt{TipoOutput} and \texttt{FILTRO} paradigms, we are designing a randomized controlled study with undergraduate econometrics and applied statistics cohorts at the Universidad de Costa Rica. The protocol will measure task completion time, specification error rates, and cognitive load (via NASA-TLX) comparing native RStudio scripting against \neven{} formula and DataLab workflows on identical econometric assignments.
+22: 
+23: \paragraph{3. Shared-Memory Zero-Copy IPC Benchmarks}
+24: While Named Pipe serialization adds negligible latency (2--5~ms) for standard analytical tables, high-frequency quantitative finance and large-scale genomic matrices exceeding $10^6$ cells incur measurable copy overhead. We plan to benchmark a hybrid transport layer that retains Named Pipes for control framing while mapping large numeric tensors into POSIX/Win32 shared memory (\texttt{CreateFileMapping}) via Apache Arrow columnar buffers, quantifying throughput gains against PyXLL and xlwings.
+25: 
+26: \paragraph{4. Guardrails for LLM-Assisted Statistical Interpretation}
+27: Building upon the \texttt{=P.ai\_call()} and RAG assistant infrastructure, future research will investigate structured verification guardrails that cross-check LLM-generated narrative claims against exact model diagnostics (such as $p$-value thresholds, Hausman test rejections, and variance inflation factors) extracted via \texttt{TipoOutput = N}, mitigating hallucinated statistical inferences among non-expert users.
+28: 
+29: \subsection{Availability}
+30: 
+31: \neven{} is released under the GNU General Public License v3 (GPL~v3):
+32: \begin{itemize}
+33:     \item \textbf{Source code and CI suite:} \url{https://github.com/minorbonillagomez/NEVEN}
+34:     \item \textbf{Bilingual documentation:} Included in the repository (\texttt{docs/} directory, 26 chapters)
+35:     \item \textbf{Automated Windows installer:} \texttt{Install-NEVEN.exe} (with automatic runtime detection)
+36:     \item \textbf{Replication workbooks:} Distributed in \texttt{Ejemplos/Excel/WOOLDRIDGE/} and \texttt{Ejemplos/Excel/BONILLA/}
+37: \end{itemize}
+38: The platform requires 64-bit Windows~10 or~11, Microsoft Excel~2013 or later, and at least one supported runtime (R~4.4.1+, Julia~1.12.6+, or Python~3.13+).

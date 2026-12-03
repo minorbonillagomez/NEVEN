@@ -1,0 +1,4 @@
+OK   C:\NEVEN\functions\R4XCL-AD-ACP.R
+OK   C:\NEVEN\ControlR.exe
+Archivos: 2; distintos: 0
+exit 0

@@ -1,0 +1,71 @@
+......FFF..................................                              [100%]
+================================== FAILURES ===================================
+_________ TestLaunchControl.test_launches_with_correct_pipe_arg_julia _________
+
+self = <TaskPane.tests.test_start_studio_4_2.TestLaunchControl testMethod=test_launches_with_correct_pipe_arg_julia>
+
+    def test_launches_with_correct_pipe_arg_julia(self):
+        r"""launch_control passes -p \\.\pipe\neven_julia for lang='julia'."""
+        mock_proc = self._mock_popen()
+        with patch("subprocess.Popen", return_value=mock_proc) as mock_popen:
+            launch_control(r"C:\NEVEN\ControlJulia.exe", "julia", self.config)
+        args_passed = mock_popen.call_args[0][0]
+        pipe_idx = args_passed.index("-p")
+>       self.assertEqual(args_passed[pipe_idx + 1], r"\\.\pipe\neven_julia")
+E       AssertionError: 'neven_julia' != '\\\\.\\pipe\\neven_julia'
+E       - neven_julia
+E       + \\.\pipe\neven_julia
+
+TaskPane\tests\test_start_studio_4_2.py:126: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[NEVEN Launcher] INFO: Julia home: C:\Users\MINORB~1\AppData\Local\Programs\JULIA-~1.6
+[NEVEN Launcher] INFO: Launching: C:\NEVEN\ControlJulia.exe -p neven_julia
+[NEVEN Launcher] INFO: Launched ControlJulia.exe (PID 99)
+________ TestLaunchControl.test_launches_with_correct_pipe_arg_python _________
+
+self = <TaskPane.tests.test_start_studio_4_2.TestLaunchControl testMethod=test_launches_with_correct_pipe_arg_python>
+
+    def test_launches_with_correct_pipe_arg_python(self):
+        r"""launch_control passes -p \\.\pipe\neven_python for lang='python'."""
+        mock_proc = self._mock_popen()
+        with patch("subprocess.Popen", return_value=mock_proc) as mock_popen:
+            launch_control(r"C:\NEVEN\ControlPython.exe", "python", self.config)
+        args_passed = mock_popen.call_args[0][0]
+        pipe_idx = args_passed.index("-p")
+>       self.assertEqual(args_passed[pipe_idx + 1], r"\\.\pipe\neven_python")
+E       AssertionError: 'neven_python' != '\\\\.\\pipe\\neven_python'
+E       - neven_python
+E       + \\.\pipe\neven_python
+
+TaskPane\tests\test_start_studio_4_2.py:117: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[NEVEN Launcher] INFO: Launching: C:\NEVEN\ControlPython.exe -p neven_python
+[NEVEN Launcher] INFO: Launched ControlPython.exe (PID 99)
+___________ TestLaunchControl.test_launches_with_correct_pipe_arg_r ___________
+
+self = <TaskPane.tests.test_start_studio_4_2.TestLaunchControl testMethod=test_launches_with_correct_pipe_arg_r>
+
+    def test_launches_with_correct_pipe_arg_r(self):
+        r"""launch_control passes -p \\.\pipe\neven_r for lang='r' (Req 1.3)."""
+        mock_proc = self._mock_popen()
+        with patch("subprocess.Popen", return_value=mock_proc) as mock_popen:
+            launch_control(r"C:\NEVEN\ControlR.exe", "r", self.config)
+        args_passed = mock_popen.call_args[0][0]  # positional first arg = cmd list
+        self.assertIn("-p", args_passed)
+        pipe_idx = args_passed.index("-p")
+>       self.assertEqual(args_passed[pipe_idx + 1], r"\\.\pipe\neven_r")
+E       AssertionError: 'neven_r' != '\\\\.\\pipe\\neven_r'
+E       - neven_r
+E       + \\.\pipe\neven_r
+
+TaskPane\tests\test_start_studio_4_2.py:108: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[NEVEN Launcher] INFO: R home: C:\PROGRA~1\R\R-46~1.1
+[NEVEN Launcher] INFO: R PATH prepend: C:\PROGRA~1\R\R-46~1.1\bin\x64
+[NEVEN Launcher] INFO: Launching: C:\NEVEN\ControlR.exe -p neven_r -r C:\PROGRA~1\R\R-46~1.1
+[NEVEN Launcher] INFO: Launched ControlR.exe (PID 99)
+=========================== short test summary info ===========================
+FAILED TaskPane/tests/test_start_studio_4_2.py::TestLaunchControl::test_launches_with_correct_pipe_arg_julia
+FAILED TaskPane/tests/test_start_studio_4_2.py::TestLaunchControl::test_launches_with_correct_pipe_arg_python
+FAILED TaskPane/tests/test_start_studio_4_2.py::TestLaunchControl::test_launches_with_correct_pipe_arg_r
+3 failed, 40 passed in 1.22s

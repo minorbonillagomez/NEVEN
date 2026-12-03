@@ -1,0 +1,26 @@
+﻿{
+    "base_commit":  "9d44a80",
+    "head_commit":  "a5f9110",
+    "branch":  "datalab-reconnect-fix",
+    "generated":  "2026-11-28T12:06:40",
+    "pipes":  [
+                  "\\\\.\\pipe\\neven_r",
+                  "\\\\.\\pipe\\neven_python",
+                  "\\\\.\\pipe\\neven_julia"
+              ],
+    "port":  5555,
+    "files":  [
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\startup\\neven_http_server.py",
+                      "destination":  "C:\\NEVEN\\startup\\neven_http_server.py",
+                      "sha256_source":  "897892390015682942c0a73051988223d473448c94620b438a562215927931d7",
+                      "sha256_destination_current":  "df096d651537ea7c049c113fc8e25752580a92f7057bdbf03a32fe8092d1be41"
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\ControlPython\\startup\\datalab_handler.py",
+                      "destination":  "C:\\NEVEN\\startup\\datalab_handler.py",
+                      "sha256_source":  "4fbeb84b8e59f970e80c89f71f4bfdd67521784a9d04a7c5204962c0bbbf44b5",
+                      "sha256_destination_current":  "1526a08f5157e00864afa8edc8f51674f0b905819ee87e2e9cd7e09b3a6069a4"
+                  }
+              ]
+}

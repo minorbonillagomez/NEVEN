@@ -1,0 +1,18 @@
+{
+    "commit":  "3082b98",
+    "generated":  "2026-12-02 11:03:45",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_racp_registro_20261202-1103",
+    "neverenConfigModified":  false,
+    "files":  [
+                  {
+                      "name":  "R4XCL-AD-ACP.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-AD-ACP.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\racp-registro\\deploy\\files\\functions__R4XCL-AD-ACP.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-ACP.R",
+                      "sourceSha256":  "3735A5B9D7AF1549B12D1B9E6542D7D2CB83284245878BEFB733711448089B0F",
+                      "destSha256Current":  "19FA4C8C2E45F21AB8B3ECAC809FDBBA08357CEB9F34D455C768B6DCD611AB50"
+                  }
+              ]
+}

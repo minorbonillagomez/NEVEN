@@ -1,0 +1,13 @@
+E                                                                        [100%]
+=================================== ERRORS ====================================
+________________________ ERROR at setup of test_query _________________________
+file F:\ANTIGRAVITY\2026\NEVEN\.worktrees\r-named-args\src\Install\scripts\test_rag_queries.py, line 11
+  def test_query(rag, query, test_name):
+E       fixture 'rag' not found
+>       available fixtures: Install/scripts/test_rag_queries.py::<event_loop>, _session_event_loop, anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+F:\ANTIGRAVITY\2026\NEVEN\.worktrees\r-named-args\src\Install\scripts\test_rag_queries.py:11
+=========================== short test summary info ===========================
+ERROR Install/scripts/test_rag_queries.py::test_query
+1 error in 0.25s

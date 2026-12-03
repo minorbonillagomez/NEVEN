@@ -1,0 +1,1456 @@
+               NE
+   NE<v> : An Open-Source Polyglot Infrastructure Bridging
+ Statistical Computing and Spreadsheet Workflows for Reproducible
+                             Research
+
+                  Minor Bonilla-Gómez           Javier Trejos-Zelaya
+             minor.bonilla@ucr.ac.cr           javier.trejos@ucr.ac.cr
+
+
+
+
+Abstract
+     Microsoft Excel serves over 750 million users (Microsoft Corporation, 2023a), yet
+empirical audits indicate that 88% of operational spreadsheets contain errors (Panko, 2016).
+Although scientific computing environments (R for statistical modeling, Julia for numerical
+analysis, and Python for machine learning) provide rigorous alternatives, their adoption
+requires programming proficiency that many domain practitioners lack (Muenchen, 2012).
+                         NE
+     We present NE<v> , an open-source infrastructure that embeds R, Julia, Python,
+Quarto, and JavaScript visualization libraries directly into Excel through native worksheet
+formulas. Users invoke econometric estimators, solve differential equations, and compile re-
+producible reports by entering expressions such as =R.MR_Lineal(...), =J.Optimize(...),
+or =P.ai_call(...) in spreadsheet cells without writing procedural code. The platform
+exposes over 70 R statistical procedures, 70 high-level Julia procedures backed by more
+than 200 mathematical functions, and full Python 3 integration.
+     The system architecture isolates each language runtime in an independent operating
+system process communicating with the Excel XLL host via Windows Named Pipes and
+Protocol Buffers serialization. A fatal error in R, Julia, or Python terminates only the
+corresponding child process while leaving the Excel host operational. A static security
+sandbox inspects user-submitted code against 25–30 restricted patterns per language
+(blocking shell execution, file deletion, unauthorized network calls, and dynamic code
+evaluation) using five bypass-prevention mechanisms validated by 133 dedicated tests.
+     An embedded WebView2 engine renders interactive Plotly charts, D3.js network and
+hierarchical visualizations, Leaflet geographic maps, pivot tables, LATEX mathematical
+notation, PDF documents, and Pluto.jl reactive notebooks through a unified formula
+(=NEVEN.v()). In addition, the docked NEVEN Studio environment provides nine special-
+ized modules, including a Chart Gallery with 325 visualization templates, an in-memory
+DuckDB SQL console, a retrieval-augmented AI assistant, and a multi-language script
+editor with full English and Spanish localization. Econometric outputs match published
+benchmarks from Wooldridge (2016) to four decimal places, and linear algebra decompo-
+sitions in Julia achieve machine-precision accuracy (< 10−14 relative error). Released
+                                                     NE
+under the GNU General Public License v3, NE<v>            includes a suite of 369 automated
+unit, property-based, and integration tests.
+
+Keywords: Excel add-in, open source, polyglot computing, reproducible research,
+inter-process communication, statistical software, R, Julia, Python
+1. Introduction
+
+1.1. The Spreadsheet Dominance Problem
+    Microsoft Excel is estimated to serve over 750 million users worldwide
+(Microsoft Corporation, 2023a), making it the most widely deployed data
+analysis environment across academic research, corporate finance, public
+policy, and higher education. Despite this ubiquity, empirical audits have
+consistently documented that approximately 88% of operational spreadsheets
+contain material errors (Panko, 2016). High-profile institutional failures
+illustrate the consequences of fragile spreadsheet workflows: the $6.2 billion
+London Whale trading loss was attributed in part to unverified spreadsheet
+models (JPMorgan Chase & Co., 2013); the truncation of public health
+surveillance records in England resulted from legacy spreadsheet row limits
+(Kelion, 2020); and influential macroeconomic policy conclusions were shown
+to depend partly on formula range coding mistakes (Herndon et al., 2014).
+    Within scientific research, concerns over computational reproducibility
+have been extensively documented (Ioannidis, 2005; Baker, 2016). Spreadsheet-
+based workflows are particularly susceptible to replication failures because
+standard workbooks lack version control, programmatic audit trails, and
+automated testing mechanisms (Peng, 2011). Nevertheless, researchers and
+analysts continue to rely on spreadsheets due to their immediate visual
+feedback, direct data manipulation model, and low barrier to entry (Scaffidi
+et al., 2005). These vulnerabilities stem primarily from the absence of a rig-
+orous computational and auditing infrastructure coupled to the spreadsheet
+interface.
+
+1.2. The Programming Expertise Barrier
+    Scientific computing ecosystems such as R (R Core Team, 2024), Ju-
+lia (Bezanson et al., 2017), and Python (Van Rossum and Drake, 2009)
+provide validated, reproducible capabilities across econometrics, numerical
+optimization, machine learning, and data visualization. However, operat-
+ing these environments requires programming proficiency that represents a
+substantial adoption barrier for domain specialists in economics, biomedical
+sciences, social research, and business analytics. Muenchen (2012) docu-
+mented that the syntactic learning curve of R remains a primary obstacle
+among applied researchers. Julia, while delivering native-code numerical
+performance (Bezanson et al., 2017), presents an equally steep transition for
+spreadsheet-oriented practitioners.
+    This divide creates a persistent trade-off between interface accessibility
+and computational rigor. Existing Excel integration tools, including RExcel
+
+                                      2
+(Baier and Neuwirth, 2007), BERT (Structured Data LLC, 2018), xlwings
+(Marti, 2023), PyXLL (PyXLL Ltd, 2023), and Microsoft’s Python in Excel
+(Microsoft Corporation, 2023c), address isolated aspects of the problem.
+Each of these solutions is restricted to a single programming language
+and lacks either local process isolation, code sandboxing, or integrated
+multi-format visualization. Consequently, no unified open-source platform
+currently bridges multiple scientific runtimes within Excel under a fault-
+tolerant architecture.
+
+1.3. Contributions
+                                 NE
+    This paper presents NE<v> , an open-source polyglot infrastructure
+designed to bridge spreadsheet workflows and scientific computing through
+eight primary contributions:
+
+  1. Simultaneous polyglot integration: A C++17 XLL architecture
+     that unifies R 4.4.1, Julia 1.12.6, Python 3.13 (via the CPython Stable
+     ABI), Quarto, and JavaScript visualization libraries into a single plat-
+     form accessible through standard Excel formulas. Domain specialists
+     can invoke over 70 R statistical procedures, 70 high-level Julia proce-
+     dures (backed by more than 200 mathematical functions), and Python
+     analytical routines directly from worksheet cells.
+  2. Unified multi-format viewer: An embedded Microsoft WebView2
+     (Chromium-based) engine that renders interactive Plotly charts, D3.js
+     v7 visualizations, rpivotTable cross-tabulations, Leaflet geographic
+     maps, Markdown documents with LATEX mathematics, PDF files, Word
+     documents (via Pandoc), and Pluto.jl reactive notebooks through a
+     single worksheet function (=NEVEN.v()).
+  3. Process-isolated fault-tolerant architecture: Language runtimes
+     execute in independent operating system processes communicating
+     via Windows Named Pipes with Protocol Buffers serialization. A
+     segmentation fault or unhandled exception in any child runtime never
+     crashes the Excel host. A static security sandbox enforces five bypass-
+     prevention mechanisms across 25–30 restricted patterns per language,
+     verified by 133 automated security tests.
+  4. Zero-boilerplate user extensibility: A file-based extension mech-
+     anism whereby users register custom R, Julia, or Python functions
+     simply by placing script files (.R, .jl, .py) in a designated user profile
+     directory. Functions are automatically discovered at startup, exposed
+     as native Excel formulas, and documented in the Excel Function Wizard
+     without requiring C++ compilation or administrative privileges.
+
+                                      3
+  5. Reproducible scientific publishing: Native integration with the
+     Quarto publishing system (=NEVEN.q()) to compile publication-ready
+     manuscripts and regulatory reports (HTML, PDF, Word) that com-
+     bine narrative text, BibTeX citations, and live R, Julia, and Python
+     computations referencing workbook data.
+  6. Integrated development environment (NEVEN Studio): A
+     docked Office Web Add-in task pane comprising nine specialized mod-
+     ules, including a Chart Gallery with 325 interactive templates, an
+     in-memory DuckDB SQL console, a retrieval-augmented generation
+     (RAG) AI assistant supporting cloud and local large language models
+     (LLMs), and complete bilingual localization (English and Spanish).
+  7. Empirical benchmark validation: Systematic verification of sta-
+     tistical and numerical outputs against the econometric benchmarks
+     of Wooldridge (2016) and matrix factorization identities, confirming
+     that the inter-process serialization pipeline introduces zero numerical
+     degradation.
+  8. Open-source community architecture: Released under the GNU
+                                                       NE
+     General Public License v3 (GPL v3), NE<v>            evolves the single-
+     language R bridge introduced in R4XCL (Bonilla-Gómez, 2026) into
+     a modern, community-extensible polyglot platform backed by 369
+     automated unit, property-based, and integration tests.
+
+1.4. Paper Organization
+    The remainder of this paper is organized as follows. Section 2 details
+the four-layer system architecture, initialization sequence, inter-process com-
+munication protocol, security sandbox, and visualization engine. Section 3
+describes the unified viewer, file-based extensibility model, Pluto.jl reactive
+notebook pipeline, Quarto publishing workflow, and NEVEN Studio environ-
+ment. Section 4 presents the TipoOutput extraction paradigm and validates
+the platform across econometric benchmarks, aerospace trajectory simula-
+                                                                           NE
+tion, and enterprise credit risk modeling. Section 5 compares NE<v>
+against existing tools, reports software quality and security audit metrics,
+and examines architectural trade-offs and limitations. Section 6 summarizes
+the work and outlines four directions for future research.
+
+2. System Architecture and Design
+            NE
+   NE<v>       is structured as a four-layer architecture (Figure 1) that
+decouples the Microsoft Excel host interface from core orchestration services,
+
+
+                                      4
+external language runtimes, and the interactive visualization subsystem.
+This section details each architectural layer, the inter-process communication
+(IPC) protocol, and the security verification model.
+
+2.1. Architectural Overview
+
+        Layer 1: Excel Host Interface
+
+
+                 NEVEN64.xll                       NEVENRibbon.dll                          200+ Procedures
+               C++17 XLL Add-in                   COM Ribbon & Studio                       xlfRegister API
+
+
+
+
+        Layer 2: Core Orchestration & Security Services
+
+
+               ConfigService           LanguageManager           SandboxVerifier             DiscoveryService
+             neven-config.json         Process + Pipe Init      25–30 patterns/lang           Registry + PATH
+
+
+
+                        Named Pipes                                      Protocol Buffers
+        Layer 3: Isolated Language Runtimes (OS Processes)
+
+
+                 ControlR.exe                       ControlJulia.exe                    ControlPython.exe
+              R 4.4.1 (70+ procs)                Julia 1.12.6 (200+ funcs)            Python 3.13 (Stable ABI)
+
+
+
+
+        Layer 4: Interactive Visualization & Reproducible Publishing
+
+
+              WebView2 Engine                        Pluto.jl Server                          Quarto CLI
+              Plotly, D3.js, Leaflet                Reactive Notebooks                .qmd → HTML/PDF/Docx
+
+
+
+
+                    NE
+Figure 1: NE<v>       four-layer architecture. The C++17 XLL add-in (Layer 1) commu-
+nicates with isolated language runtimes (Layer 3) via Windows Named Pipes carrying
+Protocol Buffer messages, orchestrated by Layer 2 services. WebView2, Pluto.jl, and
+Quarto (Layer 4) provide interactive visualization and reproducible reporting.
+
+
+    The architectural design enforces three foundational systems engineering
+principles:
+
+   1. Process fault isolation: Each language runtime executes in a separate
+      operating system child process. Memory corruption, stack overflows,
+      or segmentation faults within R, Julia, or Python terminate only
+      the affected child process; the Excel host process remains stable and
+      automatically re-establishes the connection upon subsequent calls.
+
+
+
+                                                         5
+  2. Protocol neutrality: Cross-language data exchange relies exclusively
+     on Protocol Buffers (Google LLC, 2023), ensuring language-agnostic
+     binary serialization, strict type safety, and backward-compatible schema
+     evolution.
+  3. Defense-in-depth code verification: Dynamic code expressions
+     submitted from worksheet cells or interactive consoles are inspected by
+     a static verification engine and path sanitizer prior to execution.
+                         NE
+    Historically, NE<v>      traces its architectural lineage to the open-source
+Basic Excel R Toolkit (BERT; Structured Data LLC, 2018), which pioneered
+Named Pipe IPC for R 3.4, and to R4XCL (Bonilla-Gómez, 2026), the au-
+                                                                            NE
+thor’s master’s thesis project at the Universidad de Costa Rica. NE<v>
+represents a complete C++17 architectural overhaul that expands this
+paradigm into a simultaneous three-language infrastructure, replaces legacy
+Electron components with an in-process WebView2 engine, and introduces
+static sandboxing and automated testing.
+
+2.2. System Initialization
+     The primary binary entry point is NEVEN64.xll, a 64-bit native Excel
+add-in compiled as a dynamic-link library. When Excel loads the add-in,
+it invokes the standard xlAutoOpen() callback, triggering the initialization
+sequence formalized in Algorithm 1. During this phase, the XLL dynamically
+registers approximately 200 built-in and user-defined procedures with the
+Excel Function Wizard via the C API xlfRegister routine.
+     During the LoadUserFunctions step in Algorithm 1, custom scripts
+placed by the user in Documents\NEVEN\functions\ (.R, .Jl, .Py) are
+parsed by their respective runtimes and registered alongside the core library.
+Users make new functions available simply by restarting Excel, without
+requiring C++ compilation, configuration file edits, or elevated system
+privileges.
+     The XLL provides two distinct formula dispatch paths:
+
+  • Registered procedure calls (e.g., =R.MR_Lineal(...), =J.Algebra(...),
+    =P.ai_call(...)): Routed through RJ_FunctionCall, which serial-
+    izes cell arguments into Protocol Buffer messages and dispatches them
+    to the target language process.
+
+  • Ad-hoc code evaluation (e.g., =NEVEN.r("code"), =NEVEN.j("code"),
+    =NEVEN.p("code")): Routed through RJ_Exec_Generic, which sub-
+    jects the code string to the SandboxVerifier prior to IPC transmission.
+
+
+                                       6
+ Algorithm 1: System Initialization Sequence (xlAutoOpen)
+  Input: XLL binary loaded by the Microsoft Excel host process
+  Output: System initialized with all language runtimes and formulas
+          registered
+1 ZombieProcessKiller();        // Terminate orphaned child
+   processes
+2 ConfigService::Initialize("neven-config.json");
+3 DiscoveryService::FindLanguages();
+
+4 foreach language L ∈ {R, Julia, Python} do
+ 5    if L is enabled and discovered on host then
+ 6        proc ← CreateProcess(L.executable);
+ 7        pipe ← ConnectNamedPipe("RJ2XCL2-PIPE-" +L+ "-" +
+           PID);
+ 8        SendStartupScript(pipe, L.startup_file);
+ 9        LoadUserFunctions(pipe, L.functions_dir);
+10    end
+11 end
+
+12 f unctions ← MapFunctions();   // Query exported descriptors
+13 foreach f ∈ f unctions do
+14    xlfRegister(f .name, f .params, f .description);
+15 end
+16 ViewerManager::Initialize(); // Start WebView2 STA thread
+17 PlutoManager::Initialize();
+
+
+
+
+                                  7
+   In addition to formula registration, a companion COM add-in (NEVEN-
+Ribbon.dll) injects a native Excel Ribbon tab containing 13 action controls
+organized into five functional groups, providing direct GUI access to language
+consoles, the unified viewer, Pluto.jl notebooks, Quarto report compilation,
+and configuration settings.
+
+2.3. Core Services and Runtime Resilience
+Configuration Service. The ConfigService parses neven-config.json at
+startup and exposes strongly typed accessors for all operational parameters.
+To prevent configuration-based attacks, the parser rejects file paths containing
+directory traversal sequences (..) or shell metacharacters (|, &, ;), and
+enforces strict numeric bounds on IPC timeouts and retry counters.
+
+Discovery Service. The DiscoveryService locates installed R, Julia, and
+Python distributions by querying the Windows Registry (e.g., HKLM\Software\R-
+core), scanning standard user and system installation directories, and in-
+specting the environment PATH. Minimum and maximum version constraints
+specified in the configuration file are validated before launching any exe-
+cutable.
+
+Language Manager. The LanguageManager coordinates process lifecycle and
+IPC channels for all active runtimes. For each language, it spawns the
+worker executable via CreateProcessA (ControlR.exe, ControlJulia.exe,
+or ControlPython.exe), binds a duplex Named Pipe using the legacy-
+compatible identifier pattern RJ2XCL2-PIPE-{LANG}-{PID}, transmits the
+language initialization script, loads user function scripts, and retrieves the
+exported function catalog. A background health monitor polls child pro-
+cess states every 5 seconds via GetExitCodeProcess. If a worker process
+terminates unexpectedly, the manager flags the channel as disconnected and
+returns structured diagnostic strings to Excel cells instead of generic #VALUE!
+faults.
+
+Python Resilience Engineering. Embedding the CPython 3.13 runtime via
+the Stable ABI within an isolated worker process (ControlPython.exe) re-
+quired resolving four critical stability hazards: (1) intermittent startup.py
+initialization failures, which were resolved by implementing a bounded retry
+loop that invokes PyErr_Clear() between attempts;
+(2) STATUS_STACK_BUFFER_OVERRUN exceptions during CPython interpreter
+bootstrap, mitigated by strictly ordering interpreter initialization after Named
+Pipe handle binding and wrapping execution in Windows Structured Ex-
+ception Handling (SEH) guards; (3) IndentationError faults caused by
+
+                                       8
+line-by-line pipe streaming, solved by transmitting Python startup scripts
+as single atomic byte blocks that preserve multi-line docstrings and in-
+dentation blocks; and (4) indefinite host thread blocking when evaluating
+non-terminating Python expressions, prevented by coupling asynchronous
+pipe reads with pre-call health checks.
+
+2.4. Inter-Process Communication Protocol
+    Data exchange between NEVEN64.xll and the worker processes is gov-
+erned by the synchronous framing protocol specified in Algorithm 2.
+    The Protocol Buffers schema (variable.proto) defines a recursive Variable
+message supporting primitives (64-bit IEEE 754 float, 64-bit integer, UTF-
+8 string, boolean, and null/missing values), vectors, and two-dimensional
+matrices with explicit row and column dimension headers. A dedicated
+MessageValidator verifies the 4-byte length prefix and buffer bounds prior
+to deserialization, preventing heap corruption from truncated frames.
+
+Transport Performance. Named Pipes operate in byte-stream mode with a
+65,536-byte kernel buffer wrapped in thread-safe RAII handles (SafePipeHandle).
+For typical econometric calls (payloads under 10 KB), the complete serializa-
+tion, pipe transfer, and deserialization cycle introduces between 2 and 5 ms
+of latency on a standard workstation (Intel Core i7-12700K, 32 GB RAM).
+Payloads exceeding 100,000 cells are automatically segmented into chunked
+writes to prevent pipe buffer saturation.
+
+Julia Cold-Start Elimination. Because Julia relies on just-in-time (JIT)
+LLVM compilation, evaluating statistical or differential equation packages in
+a fresh session typically incurs a 30- to 60-second compilation delay on the
+                  NE
+first call. NE<v>      eliminates this latency by compiling a custom system
+image (neven_julia.dll, approximately 1 GB) via PackageCompiler.jl
+(Carlsson, 2023). This precompiled binary caches native machine code for
+all 10 core Julia modules (70 high-level procedures and 200+ underlying
+mathematical functions), reducing first-call latency in Excel to under one
+second.
+
+2.5. Security Sandbox
+    To protect users opening untrusted workbooks that contain dynamic evalu-
+ation formulas (=NEVEN.r(), =NEVEN.j(), =NEVEN.p()), the SandboxVerifier
+inspects all code strings before IPC dispatch. Table 1 summarizes the 25–30
+restricted operation patterns per language across five threat categories.
+    The verification engine enforces five complementary bypass-prevention
+mechanisms:
+
+                                     9
+ Algorithm 2: IPC Protocol for Function Dispatch
+  Input: Function identifier f , cell argument list {a1 , . . . , an } from
+         Excel
+  Output: Deserialized XLOPER12 result structure R for Excel grid
+           display
+     // Phase 1:    Argument Serialization
+1 msg ← Variable.new();
+2 msg.name ← f ;
+3 foreach argument ai ∈ {a1 , . . . , an } do
+ 4    if ai is scalar then
+ 5        msg.value[i] ← serialize_scalar(ai );
+ 6    else
+ 7        msg.value[i] ← serialize_range(ai );                // Row-major
+           matrix
+ 8    end
+ 9 end
+10 payload ← msg.SerializeToString();
+
+   // Phase 2: Length-Prefixed Pipe Transmission
+11 pipe ← GetPipe(language);
+12 WriteFile(pipe, uint32_length(payload)); // 4-byte frame
+    header
+13 WriteFile(pipe, payload);
+
+   // Phase 3: Worker Response Reception
+14 resp_len ← ReadFile(pipe, 4);
+15 resp_data ← ReadFile(pipe, resp_len);
+16 result ← Variable.ParseFromString(resp_data);
+
+   // Phase 4: Deserialization to Excel XLOPER12
+17 if result has error flag then
+18     return xloper_string(result.error_message);
+19 else
+20     return to_xloper12(result);        // 2D array or scalar
+21 end
+
+
+
+
+                                       10
+Table 1: Security sandbox: blocked operation categories per language. Each category
+encompasses multiple specific signatures (25–30 total patterns per language).
+
+Category           R                    Julia                 Python
+Shell execution    system(), shell(),   run(), pipeline(),    os.system(),
+                   pipe()               backticks             subprocess.*
+File system        file.remove(),       rm(), mv(), cp()      os.remove(),
+                   unlink()                                   shutil.*
+Network access     download.file(),     download(), HTTP.*    urllib.*,
+                   url()                                      requests.*
+Dynamic code       eval(parse()),       eval(),               exec(),      eval(),
+                   do.call()            Meta.parse()          compile()
+Native FFI         .Call(),             ccall(), unsafe_*     ctypes.*, cffi.*
+                   dyn.load()
+
+
+   1. Whitespace and comment normalization: Strips inline comments
+      and collapses tabs, newlines, and spaces prior to signature matching,
+      neutralizing obfuscations such as system().
+   2. String concatenation detection: Identifies dynamic string-building
+      expressions designed to assemble restricted identifiers at runtime.
+   3. Case-insensitive canonicalization: Normalizes character casing to
+      block mixed-case evasions (e.g., SYSTEM() or System()).
+   4. Context-aware nested call inspection: Detects indirect execution
+      idioms such as readLines(pipe(...)) in R or command backtick
+      streams within open(.̀..`) in Julia.
+   5. Unified allowlist path sanitization: Enforces character allowlists
+      via the InputSanitizer across all execution entry points (worksheet
+      cells, REPL console, and AutoLoader) prior to any OS process invoca-
+      tion.
+    Pre-registered functions loaded from the local Documents\NEVEN\functions\
+directory at startup bypass string inspection, as they represent trusted local
+scripts managed by the workstation owner or enterprise administrator.
+
+2.6. Visualization Subsystem
+              NE
+    NE<v>       embeds Microsoft WebView2 (Microsoft Corporation, 2023b),
+the Chromium-based rendering engine, directly within the Excel process space.
+The ViewerManager singleton executes on a dedicated Single-Threaded
+Apartment (STA) COM thread and manages up to eight concurrent vi-
+sualization windows without blocking worksheet recalculation.
+
+                                        11
+   The visualization pipeline integrates four client-side rendering frameworks:
+
+  • Plotly.js (Plotly Technologies Inc., 2023): Interactive scatter, line, bar,
+    box, histogram, violin, and contour charts with dynamic axis selectors.
+
+  • D3.js v7 (Bostock et al., 2011): Hierarchical treemaps, Sankey flow
+    diagrams, sunburst partitions, and force-directed network graphs.
+
+  • Leaflet.js (Agafonkin, 2023): Geospatial maps supporting coordinate
+    markers, choropleth layers, heatmaps, and proportional symbols.
+
+  • rpivotTable (Hayden, 2023): Drag-and-drop multidimensional pivot
+    tables with integrated chart rendering.
+
+    A bidirectional PostMessageBridge connects the JavaScript context
+inside WebView2 with the C++ host, enabling interactive visual selections
+to query workbook ranges or export rendered assets back to the file system.
+
+3. Unified Viewer, Extensibility, and Reproducible Publishing
+
+    The process-isolated architecture described in Section 2 supports four
+                                                    NE
+higher-level capabilities that distinguish NE<v>      from single-language
+Excel bridges: a unified multi-format viewer, a zero-boilerplate user exten-
+sibility model, a reactive notebook bridge, and an integrated development
+environment (NEVEN Studio) coupled with Quarto publishing.
+
+3.1. The Unified Viewer
+    The WebView2 subsystem functions as a unified document and visualiza-
+tion engine capable of rendering diverse analytical outputs directly within
+the spreadsheet workflow. All supported formats are invoked through a single
+polymorphic worksheet function: =NEVEN.v(content_or_path).
+
+Integrated Visual Analytics. In conventional workflows, spreadsheet users
+who require advanced visual representations (such as force-directed net-
+work graphs, geographic heatmaps, hierarchical treemaps, or interactive
+cross-tabulations) must export ranges to external platforms (e.g., Tableau,
+Power BI, Shiny, or standalone Python scripts) and maintain separate ren-
+dering pipelines. By embedding a Chromium-based rendering engine inside
+                                NE
+the Excel host process, NE<v>       executes D3.js, Plotly, Leaflet, and rpiv-
+otTable visualizations directly against worksheet ranges without requiring
+the user to write JavaScript, Python, or R plotting code.
+
+
+                                     12
+    For instance, evaluating =NEVEN.v(R.Dashboard(A1:E500, 1)) gener-
+ates an interactive six-tab analytical dashboard containing pivot tables,
+scatter matrices, treemaps, Sankey diagrams, sunburst charts, and force-
+directed network graphs. Every view is computed from the referenced cell
+range, supports interactive inspection (zooming, filtering, hovering, and node
+dragging), and recomputes automatically whenever the underlying worksheet
+cells change.
+    Table ?? summarizes the 11 content formats supported by =NEVEN.v()
+and their corresponding rendering pipelines.
+
+Content Type                    Rendering Engine      Supported Capabilities
+Statistical charts              Plotly.js             Zoom, pan, hover tooltips, dynamic axis
+                                                      selection, PNG/PDF export
+Hierarchical & network graphs   D3.js v7              Treemap, Sankey diagram, Sunburst
+                                                      partition, Force-directed network
+Multidimensional pivot tables   rpivotTable           Drag-and-drop field aggregation, condi-
+                                                      tional heatmaps, bar charts
+Geographic maps                 Leaflet.js            Coordinate markers, heatmaps, propor-
+                                                      tional circles, CartoDB tiles
+Markdown documents              marked.js + KaTeX     Section headers, formatted tables,
+                                                      syntax-highlighted code, LATEX math
+PDF documents                   WebView2 native PDF   Vector PDF viewing with zoom controls,
+                                                      text search, page navigation
+Word documents (.docx)          Pandoc → HTML         Automated conversion preserving head-
+                                                      ings, tables, and embedded images
+Plain text & log files          Monospace <pre>       High-contrast dark theme with strict
+                                                      whitespace preservation
+Pluto.jl notebooks              HTTP (localhost)      Reactive Julia computational notebooks
+                                                      linked to live Excel ranges
+Quarto reports (.qmd)           Quarto CLI → HTML     Compiled scientific manuscripts with
+                                                      embedded multi-language outputs
+Self-contained HTML             Direct navigation     Standalone dashboards, HTML5 slide
+                                                      decks, and interactive widgets
+
+                                                      NE
+Table 2: Content formats supported by the NE<v>          unified viewer. The =NEVEN.v()
+function automatically detects the payload type and routes it to the appropriate rendering
+engine.
+
+
+
+Automated Side-by-Side Snap Layout. When a visualization window is in-
+                         NE
+stantiated, NE<v>       automatically tiles the Excel application window to
+the left half of the primary monitor and docks the WebView2 viewer to
+the right half using the Win32 SetWindowPos API with taskbar work-area
+
+                                              13
+detection. This automated side-by-side workspace eliminates manual window
+management and allows analysts to modify model inputs on the worksheet
+while observing immediate visual updates on the right.
+
+Interactive Exploration and Export. Within the viewer, users can dynamically
+restructure pivot aggregations by dragging variable headers across row and
+column dimensions, toggle geospatial map layers, and export the active
+viewport as a standalone HTML file, high-resolution PNG image, or vector
+PDF document via an embedded action toolbar.
+
+3.2. User Extensibility
+                                  NE
+    A core design goal of NE<v>     is enabling domain specialists to expand
+the formula catalog without modifying or recompiling the C++ XLL binary.
+Users register new worksheet functions by placing standard script files inside
+their local profile directory:
+
+                       Documents\NEVEN\functions\
+                                                    NE
+   During initialization (Algorithm 1), NE<v>          scans this directory,
+loads all .R, .Jl, and .Py files into their corresponding worker processes,
+and registers each discovered function with Excel under a language-prefixed
+namespace:
+
+   • =R.function(...): R procedures (econometrics, statistical inference,
+     plotting)
+
+   • =J.function(...): Julia procedures (numerical linear algebra, differ-
+     ential equations, optimization)
+
+   • =P.function(...): Python procedures (machine learning, text pro-
+     cessing, LLM orchestration)
+
+Defining Custom Functions. Extending the platform requires no wrapper
+boilerplate or interface definition files. Listings 1 and 2 illustrate complete
+user-defined functions in R and Julia; Python scripts follow an analogous
+convention using standard function docstrings and type annotations.
+    Upon restarting Excel, =R.MiModelo() and =J.MonteCarlo() become
+immediately callable from the formula bar, and their metadata attributes
+(description and category) populate the native Excel Function Wizard.
+
+
+
+
+                                       14
+  Listing 1: User-defined R function automatically registered as =R.MiModelo(...)
+# File : Documents / NEVEN / functions / my _ analysis . R
+
+MiModelo <- function ( datos , parametro = 0.05) {
+  resultado <- t . test ( datos , conf . level = 1 - parametro )
+  data . frame (
+    statistic = resultado $ statistic ,
+    p . value    = resultado $ p . value ,
+    conf . low = resultado $ conf . int [1] ,
+    conf . high = resultado $ conf . int [2]
+  )
+}
+
+attr ( MiModelo , " description " ) <- " Custom t - test with
+   configurable alpha "
+attr ( MiModelo , " category " )    <- " My Functions "
+
+
+
+
+  Listing 2: User-defined Julia bootstrap function registered as =J.MonteCarlo(...)
+# File : Documents / NEVEN / functions / monte_carlo . jl
+
+using Statistics , DataFrames
+
+function MonteCarlo ( data , n_sims :: Int = 10000)
+    n = length ( data )
+    means = [ mean ( rand ( data , n ) ) for _ in 1: n_sims ]
+    m , s = mean ( means ) , std ( means )
+    ci_low , ci_high = quantile ( means , [0.025 , 0.975])
+    DataFrame ( mean =m , std =s , ci_low = ci_low , ci_high =
+        ci_high )
+end
+
+
+
+
+                                         15
+Community Library Distribution. Under this file-based extensibility model,
+        NE
+NE<v> ’s built-in catalog of over 70 R procedures and 70 Julia procedures
+(200+ mathematical functions) serves as a foundational baseline. Research
+groups, actuarial teams, and quantitative finance departments can author
+domain-specific script libraries (e.g., pharmacokinetic compartmental models
+or supply-chain network optimizers) and distribute them to non-programming
+colleagues who install them simply by copying the script files into their local
+functions folder.
+
+3.3. Reactive Notebooks with Pluto.jl
+             NE
+    NE<v>         integrates Pluto.jl (van der Plas and Dral, 2023) reactive
+notebooks via a bidirectional data bridge linking Excel cell ranges to Julia
+workspaces. Entering the formula =NEVEN.pluto.data(range, "dataset_name")
+serializes the selected Excel range to a tab-separated value (TSV) file within a
+managed exchange directory monitored by the local Pluto server. Whenever
+the user modifies cells in the Excel range, the TSV file updates and Pluto.jl
+automatically recomputes all dependent reactive cells across the notebook
+topology.
+                          NE
+    The standard NE<v>          distribution ships with 15 pre-configured Pluto.jl
+notebooks covering principal component analysis, matrix decompositions,
+nonlinear optimization, k-means clustering, and ordinary differential equa-
+tion (ODE) solvers, allowing users to combine spreadsheet data entry with
+reactive scientific narratives.
+
+3.4. Reproducible Publishing with Quarto
+                                                               NE
+    To support end-to-end reproducible research, NE<v>               integrates
+the Quarto scientific publishing system (Allaire et al., 2023). Calling
+=NEVEN.q("report.qmd") invokes the Quarto command-line interface via a
+sanitized child process to compile a Quarto markdown (.qmd) source file into
+HTML, PDF, or Microsoft Word format, displaying the rendered document
+inside the unified WebView2 viewer.
+    This capability consolidates four stages of the research lifecycle within a
+single environment:
+   1. Data preparation and auditing directly within Excel worksheets.
+                                                       NE
+   2. Interactive model exploration using NE<v>     worksheet formulas
+      (=R.MR_Lineal(...), =J.Algebra(...)).
+   3. Automated report compilation via Quarto documents containing
+      embedded R, Julia, and Python code chunks synchronized with the
+      workbook data.
+
+                                      16
+   4. Manuscript dissemination in journal-ready PDF (LATEX), interactive
+      HTML, or corporate Word formats with automated BibTeX citations,
+      equation numbering, and cross-references.
+
+3.5. NEVEN Studio: Integrated Development Environment
+    To complement cell-level formulas during complex analytical workflows,
+NEVEN Studio provides a docked task-pane IDE implemented as an Office
+Web Add-in using WebView2 and JavaScript. The environment organizes nine
+specialized functional modules within a unified tabbed interface, summarized
+in Table ??.
+
+Chart Gallery. The Chart Gallery exposes 325 interactive templates spanning
+exploratory plots (scatter, line, bar, histogram), statistical distributions (box,
+violin, kernel density), geospatial maps (choropleth, proportional bubble),
+hierarchical layouts (treemap, sunburst), and relational diagrams (Sankey,
+force-directed networks, correlation heatmaps). Each template provides an
+instant preview and a “Use my data” action that injects the corresponding
+        NE
+NE<v>        formula linked to the user’s currently highlighted Excel range.
+Under the hood, the gallery is driven by the custom anyplot R package,
+which abstracts Plotly, ggplot2, and D3.js rendering backends behind a
+consistent grammar.
+
+Bilingual Internationalization. All NEVEN Studio user interface strings and
+help files are externalized into modular locale dictionaries (en.js and es.js),
+allowing users to switch between English and Spanish at runtime without
+restarting Excel.
+
+Enterprise Office Add-in Deployment. NEVEN Studio is packaged via a
+standard Office Add-in manifest (manifest.xml) and communicates with
+a local loopback service on port 5555, enabling centralized IT deployment
+across corporate networks via Microsoft 365 Admin Center or SharePoint
+catalogs while preserving local execution security boundaries.
+
+
+
+
+                                       17
+4. Empirical Validation and Case Studies
+   Before presenting the empirical validation benchmarks, we introduce
+the TipoOutput extraction paradigm, the observation-level sensitivity filter
+(FILTRO), and the LLM-assisted interpretation interface that standardize
+                                  NE
+model interaction across NE<v> .
+
+4.1. The TipoOutput Paradigm and Interactive Sensitivity Analysis
+    Statistical modeling functions in R and Python typically return complex,
+nested object structures (such as lm, glm, or plm lists) that cannot be dis-
+played directly in a two-dimensional spreadsheet grid without writing custom
+extraction scripts. To resolve this mismatch, every analytical procedure
+           NE
+in NE<v>        accepts a standardized integer parameter, TipoOutput, that
+governs which tabular projection of the estimated model is returned to Excel:
+
+   • TipoOutput = 0: Returns a self-documenting catalog listing all valid
+     output indices and their descriptions for that specific procedure, allow-
+     ing users to discover capabilities directly within the worksheet.
+
+   • TipoOutput = 1, ..., N-1: Returns a specific, pre-formatted analyt-
+     ical table. For example, in =R.MR_Lineal(Y, X, ..., TipoOutput),
+     index 1 returns the parameter estimate table (coefficients, standard
+     errors, t-statistics, p-values, and confidence intervals); index 2 returns
+     in-sample fitted values and residuals; index 3 returns out-of-sample
+     forecasts; and index 4 returns partial and marginal effects.
+
+   • TipoOutput = i: Invokes the Universal Output Extraction routine
+     (Extraer_outputs), which decomposes the entire underlying R model
+     object into a single normalized four-column matrix ([Section, Parameter,
+     Metric, Value]) suitable for downstream lookup formulas or regulatory
+     archiving.
+                                                                           NE
+The Observation Filter (FILTRO). Every estimation function in NE<v>
+also incorporates a binary vector parameter, FILTRO, matching the row
+dimension of the input sample. Setting an element of FILTRO to 1 excludes
+the corresponding observation prior to model estimation, whereas 0 retains it.
+In conventional statistical packages, conducting observation-level sensitivity
+analysis requires writing subsetting code or duplicating datasets. Within
+        NE
+NE<v> , a researcher or student can flag suspected outliers by toggling
+cells from 0 to 1 in an adjacent worksheet column:
+              =R.MR_Lineal(Y, X, FILTRO, 0, 0, , 1, 1)
+
+                                       18
+      Tab    Module Name        Primary Capabilities
+       1     Run Script         Multi-language code editor (R, Julia, Python)
+                                with syntax highlighting, live execution pre-
+                                view, and inline rendering
+       2     DataLab            Guided point-and-click statistical workflows
+                                organized by analytical family (AD: descrip-
+                                tive, RG: regression, DS: data science, TM:
+                                time series)
+       3     DuckSQL            In-memory analytical SQL console powered
+                                by DuckDB for querying local CSV, TSV,
+                                Parquet, and JSON files alongside workbook
+                                tables
+       4     AI Assistant       Retrieval-augmented generation (RAG) con-
+                                versational assistant with domain knowledge
+                                bases; supports OpenAI, Azure, Ollama, and
+                                LM Studio
+       5     Chart Gallery      Interactive catalog of 325 visualization tem-
+                                plates powered by the anyplot R library with
+                                one-click formula generation
+       6     Files              Project workspace browser for managing Ex-
+                                cel workbooks, custom language scripts, and
+                                compiled Quarto reports
+       7     Slides             Automated presentation builder that exports
+                                selected charts and estimation tables directly
+                                into Microsoft PowerPoint slides
+       8     Variables          Real-time workspace inspector displaying ac-
+                                tive symbols, dimensions, and memory states
+                                across R, Julia, and Python sessions
+       9     Help               Searchable bilingual documentation browser
+                                (English and Spanish) with executable for-
+                                mula examples
+
+Table 3: NEVEN Studio functional modules accessible from the docked Excel task pane.
+
+
+
+
+                                        19
+Excel immediately triggers a reactive recalculation, allowing the analyst to
+inspect the exact impact of individual influential observations on parameter
+stability, standard errors, and overall goodness-of-fit.
+
+AI-Assisted Statistical Interpretation. Any numerical table generated by
+        NE
+NE<v>        can be paired with automated natural-language diagnostics via
+the Python bridge function =P.ai_call(data_range, "prompt"). This
+function serializes the selected output range to an LLM endpoint configured
+in neven-config.json, supporting both commercial cloud APIs (OpenAI,
+Azure OpenAI) and air-gapped local inference servers (Ollama, LM Studio).
+Domain-specific system prompts for regression diagnostics, time-series sta-
+tionarity tests, and multivariate clustering are stored as editable plain-text
+templates in the configuration directory, providing accessible narrative sum-
+maries while keeping the exact numerical estimates auditable in adjacent
+cells.
+    All validation workbooks referenced below are distributed in:
+Ejemplos/Excel/ directory of the repository, enabling independent replica-
+tion of every reported result.
+
+4.2. Econometric and Numerical Validation
+                                                NE
+    To verify the numerical fidelity of NE<v> ’s statistical pipeline, we
+replicate canonical econometric models across Chapters 3 through 12 of
+Wooldridge (2016) using the companion workbooks located in:
+
+   Ejemplos/Excel/WOOLDRIDGE/ (CAP03.xlsm to CAP12.xlsm).
+
+   For each specification, we compare three independent execution paths:
+published textbook tables, direct script execution in RStudio (R 4.4.1), and
+               NE
+native NE<v>      worksheet formulas.
+
+Ordinary Least Squares Regression (Chapter 6). Example 6.1 of Wooldridge
+(2016) estimates the log-hourly wage equation log(wage) = β0 + β1 educ +
+β2 exper + β3 tenure + u on the wage1 cross-section (n = 526). In CAP06.xlsm,
+this specification is evaluated via:
+
+         =R.MR_Lineal(B2:B527, C2:E527, 0, 0, 0, , 1, 1)
+
+where B2:B527 holds the dependent variable, C2:E527 holds the three ex-
+planatory variables, and the trailing 1 requests TipoOutput = 1. Table ??
+                       NE
+confirms that NE<v>       reproduces both direct R execution and the pub-
+lished textbook estimates to four decimal places. Setting TipoOutput =
+
+                                     20
+13 extracts the complete model object (including AIC, BIC, and variance-
+covariance components) into a single worksheet array.
+
+                       Wooldridge                               NE    Absolute
+Variable                                Direct R      NE<v>
+                       (2016)                                         Difference
+Intercept                  0.2844           0.2844       0.2844          0.0000
+Education (educ)           0.0920           0.0920       0.0920          0.0000
+Experience (exper)         0.0041           0.0041       0.0041          0.0000
+Tenure (tenure)            0.0221           0.0221       0.0221          0.0000
+R2                         0.316            0.3160       0.3160          0.0000
+Adjusted R̄2               0.312            0.3121       0.3121          0.0000
+F -statistic               80.39            80.39        80.39           0.0000
+
+Table 4: OLS regression estimates for the Mincer wage equation (Wooldridge, 2016,
+Chapter 6, Example 6.1; wage1 dataset, n = 526; workbook CAP06.xlsm).
+
+
+
+Binary Response Probit Models (Chapter 17). For the married women’s labor
+force participation probit specification, P (inlf = 1 | x) = Φ(β0 + β1 nwifeinc +
+β2 educ + β3 exper + β4 exper2 ) (CAP17.xlsm), the formula =R.MR_Binario(Y,
+X, 0, 0, 0, , 1, 1) yields maximum likelihood point estimates, average
+partial effects, Hosmer–Lemeshow goodness-of-fit statistics, and classification
+tables identical to direct R evaluation and consistent with Wooldridge (2016).
+
+Longitudinal Panel Data Models (Chapter 13). Panel data estimators pow-
+ered by the R plm package (Croissant and Millo, 2008) are exposed via
+=R.MR_PanelData(Y, X, ID, Time, TipoOutput), where TipoOutput se-
+lects among fixed-effects coefficients (1), extracted individual effects (2),
+the Hausman specification test (4), and universal extraction (16). Table ??
+verifies exact numerical agreement on the crime2 balanced panel (46 cities
+across 7 periods; CAP13.xlsm).
+
+Univariate and Multivariate Time Series (Chapter 11). The time-series
+procedure (=R.ST_SeriesTemporales) wraps the forecast package (Hyn-
+dman and Khandakar, 2008) to execute Augmented Dickey–Fuller unit
+root tests, ARIMA(p, d, q) estimation, GARCH volatility modeling, and sea-
+sonal decomposition. Applied to the expectations-augmented Phillips curve
+                                                         NE
+(∆inft = α0 + α1 unemt + et in CAP11.xlsm), NE<v>       matches direct R
+execution across all parameter estimates, AIC/BIC information criteria, and
+Ljung–Box portmanteau statistics.
+
+
+                                       21
+                                                                   NE
+Statistic                        Direct R (plm)         NE<v>             Exact Match
+Unemployment coefficient               0.0342               0.0342                ✓
+Cluster-robust SE                      0.0117               0.0117                ✓
+Hausman χ2 stat.                        14.73                14.73                ✓
+Hausman p-value                        0.0001               0.0001                ✓
+Within R2                              0.1282               0.1282                ✓
+
+Table 5: Fixed-effects panel estimation for municipal crime rates (Wooldridge, 2016,
+Chapter 13; crime2 dataset, N = 46, T = 7; workbook CAP13.xlsm).
+
+
+Julia Matrix Factorization Precision. To verify that Protocol Buffers se-
+rialization and Named Pipe framing preserve IEEE 754 double-precision
+accuracy, we evaluated the Julia linear algebra module (=J.Algebra(...))
+on randomly generated 100 × 100 dense matrices. As shown in Table 6,
+relative reconstruction errors ∥A − Â∥F /∥A∥F remain at machine epsilon
+(< 10−14 ) across all cinque canonical factorizations.
+                                                   NE
+Matrix                                  NE<v>                         Rel. Frobenius
+Decomposition                            Formula                           Error
+LU factorization                =J.Algebra(A, , "lu")                      < 10−15
+QR factorization                =J.Algebra(A, , "qr")                      < 10−15
+Singular Value (SVD)            =J.Algebra(A, , "svd")                     < 10−15
+Spectral
+                               =J.Algebra(A, , "eigen")                    < 10−14
+Eigendecomposition
+Cholesky
+                            =J.Algebra(A, , "cholesky")                    < 10−14
+(Symmetric PD)
+
+Table 6: Numerical precision of Julia matrix decompositions across the IPC pipeline for a
+100 × 100 dense matrix (∥A − Â∥F /∥A∥F ).
+
+
+
+Aerospace Engineering: HL-20 Atmospheric Reentry Simulation. To illus-
+                NE
+trate NE<v> ’s utility in computational physics and engineering, the
+distribution includes a three-degree-of-freedom (3-DOF) atmospheric reentry
+simulation of the NASA HL-20 lifting body (hl20_reentry.jl). The user
+specifies initial entry altitude (h0 = 120 km), orbital velocity (V0 = 7500 m/s),
+and flight-path angle (γ0 = −1.5◦ ) in Excel cells A1:C1 and streams them
+to Julia via =NEVEN.pluto.data(A1:C1, "hl20_params"). A fourth-order
+Runge–Kutta integrator inside the linked Pluto.jl notebook solves the coupled
+
+
+                                           22
+differential equations of motion in real time, rendering altitude-velocity phase
+portraits, peak dynamic pressure, and axial g-load profiles inside the unified
+viewer. Engineers can expand this baseline into a six-degree-of-freedom
+(6-DOF) trajectory simulator with Mach-dependent aerodynamic lookup
+tables simply by extending the Julia notebook.
+
+4.3. Enterprise Analytics: Credit Risk Modeling on German Credit Data
+                          NE
+    To evaluate NE<v>       within a regulated corporate workflow, we im-
+plement an end-to-end consumer credit scoring pipeline on the benchmark
+German Credit dataset (n = 1000 loan records, 20 covariates; Dua and Graff,
+2019), distributed in workbook:
+
+    Ejemplos/Excel/BONILLA/R4XL-GermanCredit.xlsx.
+
+In-Sheet Data Ingestion and Preparation. The analyst retrieves the bench-
+mark dataset directly from the R package environment into the worksheet
+via:
+
+          =NEVEN.r("data(’german’, package=’rchallenge’);
+                  print(as.data.frame(german))")
+
+Unique category levels across qualitative attributes are inspected using
+=R.DB_Unicos(A1:A1001), and cryptic legacy codes (such as A11 and A12
+for checking account status) are mapped to descriptive labels through
+=R.DB_Recodificar(range, old_values, new_values). A reproducible
+train-test partition is generated in an adjacent column via the seeded uniform
+generator =R.FX_AleatorioUniforme(1000, 0, 1, seed).
+
+Automated Categorical Factor Encoding. When estimating generalized linear
+                                                    NE
+models on mixed-type corporate tables, NE<v>         automatically detects
+string and categorical columns within the regressor matrix X and constructs
+the corresponding treatment contrast matrices internally. This eliminates
+the error-prone manual creation of dummy variable columns in Excel while
+returning explicit point estimates and standard errors for each factor level.
+
+Probability of Default Estimation and Regulatory Reporting. The binary
+logistic credit scoring model is estimated on the training partition via:
+
+      =R.MR_Binario.C(Y, X, 0, Filtro, 0, 0, 0, TipoOutput)
+
+
+
+
+                                      23
+Evaluating TipoOutput = 1 yields log-odds coefficients across all 20 co-
+variates; TipoOutput = 3 computes marginal effects at sample means; and
+TipoOutput = 5 extracts Receiver Operating Characteristic (ROC) curve
+coordinates and Area Under the Curve (AUC) metrics for out-of-sample val-
+idation. Interactive visual auditing is launched via =R.Dashboard(A1:U1001,
+1), while calling =NEVEN.q("credit_risk_report.qmd") compiles a Basel II-
+I/IV model validation dossier in PDF format. Table 7 contrasts this unified
+pipeline against a conventional fragmented enterprise toolchain.
+                                                                                 NE
+Workflow Dimension             Traditional Multi- Unified NE<v>
+                               Tool Pipeline      Pipeline
+Software stack                 Excel + SAS/SPSS + Microsoft              Excel     +
+                                                                    NE
+                               Tableau + Word     NE<v>
+Required user proficiency      VBA macros, SAS/R           Standard Excel for-
+                               syntax, BI tooling          mula syntax
+Data handoff points            4 manual export/im- 0 (all computation in-
+                               port transitions    place)
+Model recalculation            Manual script re- Reactive worksheet re-
+                               execution per tool calculation
+Software licensing             Proprietary per-seat li- Open source (GPL v3)
+                               censes
+Regulatory audit trail         Fragmented across dis- Single workbook              +
+                               parate files           Quarto (.qmd)
+
+Table 7: Comparison of enterprise credit risk modeling workflows on the German Credit
+dataset.
+
+
+
+5. Discussion
+
+5.1. Comparison with Existing Integration Tools
+                                  NE
+    Table ?? compares NE<v>      against five established tools that connect
+programming languages to Microsoft Excel.
+
+5.1.1. PyXLL and xlwings
+    PyXLL (PyXLL Ltd, 2023) embeds the Python runtime directly inside
+the Excel host process via an XLL binary, achieving low call latency but
+exposing Excel to in-process crashes if a native C extension faults. xlwings
+
+                                         24
+                                                NE
+Capability                            NE<v>                 BERT            PyXLL          xlwings      RExcel             Python in Excel
+Supported languages                 R, Julia, Python     R (Julia 0.6a )     Python        Python          R                     Python
+Process fault isolation                     ✓                 ✓                –             ✓             ✓                       ✓b
+Static code sandbox                         ✓                  –               –              –            –                       ✓b
+Embedded interactive viz.                   ✓                  –               –           Partial         –                     Partial
+Reactive notebooks (Pluto)                  ✓                  –               –              –            –                       –
+Reproducible Quarto reports                 ✓                  –               –              –            –                       –
+Docked multi-module IDE                    ✓c                  –               –              –            –                       –
+Native Excel Ribbon GUI                     ✓                  –               ✓             ✓             ✓                       ✓
+Automated test suite                       369                 0              N/A           N/A           N/A                     N/A
+License model                           GPL v3              GPL v2         Commercial     Open Core       GPL                  Proprietary
+Offline local execution                     ✓                 ✓                ✓             ✓             ✓                       –d
+a
+    Experimental Julia 0.6 support (unmaintained since 2018). b Azure container isolation. c NEVEN Studio (9 modules). d Requires cloud connectivity.
+
+
+                Table 8: Feature comparison of language-to-Excel integration platforms.
+
+
+(Marti, 2023) operates out-of-process via COM automation and favors a
+Python-centric scripting model. Both tools are restricted to Python, lack
+static sandboxing for untrusted cell expressions, and do not include an
+integrated multi-language visualization viewer or publishing pipeline.
+
+5.1.2. RExcel, BERT, and R4XCL
+    RExcel (Baier and Neuwirth, 2007) pioneered R connectivity in Excel via
+DCOM but has been unmaintained since 2015 and supports only legacy R 3.x
+releases. BERT (Structured Data LLC, 2018) introduced an out-of-process
+Named Pipe and Protocol Buffers architecture for R 3.4 (with partial support
+for Julia 0.6) alongside an Electron 1.8 REPL console before development
+ceased in 2018. In 2026, R4XCL (Bonilla-Gómez, 2026) adapted this IPC con-
+cept specifically to expose curated R econometric procedures for educational
+                                                                                               NE
+use at the Universidad de Costa Rica. NE<v>         re-engineers this lineage
+into a modern C++17 polyglot infrastructure supporting R 4.4.1, Julia 1.12.6,
+and Python 3.13 simultaneously, while introducing the 5-mechanism security
+sandbox, the WebView2 visualization and REPL engine, Pluto.jl and Quarto
+pipelines, NEVEN Studio, and a 369-test verification harness.
+
+5.1.3. Python in Excel (Microsoft)
+    Microsoft’s Python in Excel (Microsoft Corporation, 2023c) executes
+Python code inside remote Azure container instances. While cloud container-
+ization provides strong operating-system isolation, it restricts users to a fixed
+Python environment (excluding R and Julia), requires continuous internet
+connectivity, transmits sensitive corporate or clinical data outside the local
+workstation (raising data sovereignty compliance barriers), and outputs static
+raster images rather than interactive D3.js, Plotly, or Leaflet viewports.
+
+
+
+
+                                                                           25
+5.2. Software Quality Metrics and Security Audit
+    Table 9 summarizes the software engineering and verification metrics for
+        NE
+NE<v>        v2.0. All 369 automated tests execute in headless continuous
+integration (GitHub Actions) via a custom MockExcelBridge that emulates
+the Excel C SDK (XLOPER12 memory lifecycle and callback dispatch) without
+requiring a GUI Excel installation. Notice that the seven test subcategories
+sum exactly to the 369 total.
+
+Category             Metric / Test Suite                                    Value
+                     Total automated test cases                               369
+                     Security sandbox tests (R + Julia                        133
+                     + Python)
+                     Unified viewer and rendering tests                        34
+Automated Testing
+                     Process reliability and fault-                            32
+                     recovery tests
+                     Path and command input sani-                              16
+                     tizer tests
+                     Repository hygiene and configura-                         14
+                     tion tests
+                     Property-based invariant tests                            41
+                     (rapidcheck)
+                     Core unit and IPC serialization                           99
+                     tests
+                     Host implementation standard                          C++17
+Core Build           Build automation system                          CMake 3.15+
+                     Continuous integration pipeline                GitHub Actions
+                     Restricted signature patterns per                      25–30
+                     language
+Security Hardening
+                     Sandbox bypass-prevention mech-                            5
+                     anisms
+                     Allowlist command path sanitiza-      All CreateProcess calls
+                     tion
+                     Length-prefix IPC frame bounds          All Protobuf messages
+                     validation
+                     User manual chapters (English &                           26
+Documentation
+                     Spanish)
+                     JSON-sidecar documented proce-                            29
+                     dure families
+                                                                       NE
+        Table 9: Software engineering and verification metrics for NE<v>
+
+
+
+
+                                        26
+5.2.1. Static Security Audit and Remediation
+    Prior to release, a comprehensive static and dynamic security audit
+identified 36 vulnerabilities across the legacy codebase (8 critical, 7 high,
+5 medium, 14 low, and 2 informational). Every finding was remediated and
+locked behind regression tests:
+
+  • Command injection elimination: The centralized InputSanitizer
+    enforces strict character allowlists on all file paths and CLI arguments
+    prior to CreateProcessA invocation.
+
+  • Sandbox signature expansion: The SandboxVerifier was ex-
+    panded to 25–30 patterns per language across all five bypass-prevention
+    layers (Section 2.5) and enforced uniformly across worksheet cells, the
+    interactive REPL, and the script AutoLoader.
+
+  • Protobuf frame bounds checking: The MessageValidator veri-
+    fies 4-byte length headers and payload completeness before invoking
+    ParseFromString, eliminating buffer over-read vectors.
+
+  • Concurrency safety: A thread-safe SafePipeHandle RAII wrapper
+    synchronizes handle validation and read/write operations within a
+    critical section, eliminating time-of-check to time-of-use (TOCTOU)
+    race conditions.
+
+  • Compiler-level exploit mitigation: All C++ binaries are com-
+    piled with MSVC security flags enabled globally (/GS stack canaries,
+    /guard:cf Control Flow Guard, /DYNAMICBASE ASLR, /NXCOMPAT
+    DEP, and /CETCOMPAT shadow stack support).
+
+  • Legacy Electron removal: Replacing the legacy Electron 1.8.2 REPL
+    console with an in-process WebView2 terminal eliminated Node.js
+    dependency chains and resolved over 50 inherited Chromium/Electron
+    CVEs simultaneously.
+
+Furthermore, 17 property-based tests implemented with rapidcheck (Eriks-
+son, 2023) verify security invariants across randomized string mutations
+(100+ generated inputs per property).
+
+5.3. Architectural Trade-offs
+IPC Latency vs. Process Fault Isolation. Communicating across process
+boundaries via Named Pipes and Protocol Buffers adds 2–5 ms of round-trip
+overhead per formula evaluation compared to in-process XLL execution (such
+
+                                     27
+as PyXLL). In interactive analytical workflows where a regression, bootstrap
+simulation, or SQL query requires 50 ms to several seconds of compute
+time, this transport cost is imperceptible. However, in workbooks containing
+thousands of fine-grained scalar formulas recalculated simultaneously, IPC
+serialization overhead accumulates linearly. We accept this trade-off to
+guarantee host stability: a crash in any scientific library never corrupts the
+user’s open Excel workbook.
+Disk Footprint vs. Julia JIT Latency. Distributing the precompiled Julia
+system image (neven_julia.dll, ≈ 415 MB) increases installation storage
+requirements and initial RAM allocation, but reduces first-call Julia execution
+time from 30–60 seconds to under one second. Because runtimes are modular,
+users who only require R or Python can omit the Julia sysimage entirely.
+Static String Sandboxing vs. OS Kernel Containment. The SandboxVerifier
+inspects source strings prior to evaluation rather than confining child pro-
+cesses within OS kernel sandboxes (such as Windows AppContainer). While
+our five-layer static analyzer blocks accidental file deletion and standard
+code-injection patterns, a sophisticated adversary with source-level knowl-
+edge of the regular expressions could craft obfuscated reflection sequences in
+R, Julia, or Python to bypass string filters.
+
+5.4. Limitations and Threats to Validity
+    We note six operational limitations of the current release: (1) Windows
+dependency: reliance on the Win32 XLL C API, COM STA threads,
+                                                NE
+Named Pipes, and WebView2 restricts NE<v>           to 64-bit Windows 10/11
+environments; (2) External runtime installation: users must install R,
+Julia, or Python on the host machine (guided by the automated installer),
+                NE
+though NE<v>        degrades gracefully when a subset of languages is present;
+(3) Static sandbox boundary: as noted above, string-level filtering does
+not replace kernel-level mandatory access control; (4) Absence of formal
+human-factors evaluation: while numerical accuracy is benchmarked,
+empirical usability gains among non-programmers remain to be quantified
+in a controlled classroom or industry trial; (5) Mocked CI host testing:
+automated CI tests execute against MockExcelBridge rather than a live
+GUI Excel process; and (6) Bus factor: as an academically originated
+open-source project, long-term sustainability requires expanding the core
+maintainer community beyond the primary author.
+    Regarding threats to validity, internal numerical validation (Section 4.2)
+confirms the transparency of the IPC serialization pipeline rather than re-
+proving the mathematical correctness of CRAN or Julia packages. Similarly,
+
+                                      28
+the 2–5 ms latency figures reflect measurements on a representative desktop
+workstation (Intel Core i7-12700K, 32 GB RAM) and will vary with matrix
+dimensions and storage I/O bandwidth.
+
+6. Conclusions and Future Work
+
+6.1. Summary and Significance
+                                NE
+    We have presented NE<v> , an open-source C++17 polyglot infras-
+tructure that embeds R 4.4.1, Julia 1.12.6, Python 3.13, Quarto, and in-
+teractive JavaScript visualization engines directly into Microsoft Excel. By
+isolating each language runtime in an independent operating system process
+connected via Windows Named Pipes and Protocol Buffers serialization, the
+platform delivers the computational rigor of modern scientific ecosystems
+while preserving the familiar, fault-tolerant spreadsheet interface relied upon
+by domain practitioners.
+    Through a catalog of over 70 R econometric and statistical procedures,
+70 high-level Julia procedures backed by more than 200 numerical functions,
+zero-boilerplate user script extensibility, an 11-format WebView2 unified
+viewer (=NEVEN.v()), reactive Pluto.jl notebooks, Quarto manuscript compi-
+                                                                           NE
+lation (=NEVEN.q()), and the nine-module NEVEN Studio IDE, NE<v>
+consolidates the complete analytical lifecycle within a single open-source
+environment. Empirical validation across the econometric benchmarks of
+Wooldridge (2016) and dense matrix factorizations confirms that the inter-
+process pipeline introduces zero numerical degradation, while a suite of
+369 automated unit, property-based, and security tests provides a robust
+foundation for academic and enterprise adoption.
+
+6.2. Future Work
+    We identify four concrete directions for future systems and empirical
+research:
+
+1. Kernel-Level Process Containment via Windows AppContainer. To com-
+plement the five-layer static SandboxVerifier, we plan to encapsulate
+ControlR.exe, ControlJulia.exe, and ControlPython.exe within restricted
+Windows AppContainer security tokens and Job Objects. Enforcing manda-
+tory access control at the OS kernel level will restrict outbound network
+sockets, registry modifications, and file-system writes outside designated
+scratch directories regardless of language-level reflection or dynamic code
+obfuscation.
+
+
+                                      29
+2. Controlled Human-Factors Usability Study. To empirically evaluate
+the pedagogical and productivity impact of the TipoOutput and FILTRO
+paradigms, we are designing a randomized controlled study with under-
+graduate econometrics and applied statistics cohorts at the Universidad de
+Costa Rica. The protocol will measure task completion time, specification
+error rates, and cognitive load (via NASA-TLX) comparing native RStudio
+                          NE
+scripting against NE<v>        formula and DataLab workflows on identical
+econometric assignments.
+3. Shared-Memory Zero-Copy IPC Benchmarks. While Named Pipe serial-
+ization adds negligible latency (2–5 ms) for standard analytical tables, high-
+frequency quantitative finance and large-scale genomic matrices exceeding 106
+cells incur measurable copy overhead. We plan to benchmark a hybrid trans-
+port layer that retains Named Pipes for control framing while mapping large
+numeric tensors into POSIX/Win32 shared memory (CreateFileMapping)
+via Apache Arrow columnar buffers, quantifying throughput gains against
+PyXLL and xlwings.
+4. Guardrails for LLM-Assisted Statistical Interpretation. Building upon
+the =P.ai_call() and RAG assistant infrastructure, future research will
+investigate structured verification guardrails that cross-check LLM-generated
+narrative claims against exact model diagnostics (such as p-value thresh-
+olds, Hausman test rejections, and variance inflation factors) extracted via
+TipoOutput = N, mitigating hallucinated statistical inferences among non-
+expert users.
+
+6.3. Availability
+           NE
+    NE<v>       is released under the GNU General Public License v3 (GPL v3):
+  • Source code and CI suite: https://github.com/minorbonillagomez/
+    NEVEN
+  • Bilingual documentation: Included in the repository (docs/ direc-
+    tory, 26 chapters)
+  • Automated Windows installer: Install-NEVEN.exe (with auto-
+    matic runtime detection)
+  • Replication workbooks: Distributed in Ejemplos/Excel/WOOLDRIDGE/
+    and Ejemplos/Excel/BONILLA/
+The platform requires 64-bit Windows 10 or 11, Microsoft Excel 2013 or
+later, and at least one supported runtime (R 4.4.1+, Julia 1.12.6+, or
+Python 3.13+).
+
+                                     30
+References
+
+Agafonkin, V., 2023. Leaflet: An open-source JavaScript library for interac-
+  tive maps. https://leafletjs.com.
+
+Allaire, J.J., Teague, C., Scheidegger, C., Xie, Y., Dervieux, C., 2023.
+  Quarto: An open-source scientific and technical publishing system. https:
+  //quarto.org. doi:10.5281/zenodo.5960048.
+
+Baier, T., Neuwirth, E., 2007. Excel :: COM :: R. Computational Statistics
+  22, 91–108. doi:10.1007/s00180-007-0023-6.
+
+Baker, M., 2016. 1,500 scientists lift the lid on reproducibility. Nature 533,
+ 452–454. doi:10.1038/533452a.
+
+Bezanson, J., Edelman, A., Karpinski, S., Shah, V.B., 2017. Julia: A fresh
+  approach to numerical computing. SIAM Review 59, 65–98. doi:10.1137/
+  141000671.
+
+Bonilla-Gómez, M., 2026. Rompiendo barreras en el análisis de datos: R4XCL
+  un puente de integración entre R y Excel. Tesis de maestría en matemática
+  aplicada. Universidad de Costa Rica. San José, Costa Rica. URL: https://
+  kerwa.ucr.ac.cr/items/220372b6-f386-49a5-b704-89afb50fd82a.
+
+Bostock, M., Ogievetsky, V., Heer, J., 2011. D3 : Data-driven documents.
+  IEEE Transactions on Visualization and Computer Graphics 17, 2301–2309.
+  doi:10.1109/TVCG.2011.185.
+
+Carlsson, K., 2023. PackageCompiler.jl: Create a system image for Julia.
+  https://github.com/JuliaLang/PackageCompiler.jl.
+
+Croissant, Y., Millo, G., 2008. Panel data econometrics in R: The plm package.
+  Journal of Statistical Software 27, 1–43. doi:10.18637/jss.v027.i02.
+
+Dua, D., Graff, C., 2019. UCI machine learning repository. https://archive.
+ ics.uci.edu/ml.
+
+Eriksson, E., 2023. rapidcheck: Property-based testing for C++. https:
+  //github.com/emil-e/rapidcheck.
+
+Google LLC, 2023. Protocol Buffers: Language-neutral, platform-neutral
+ extensible mechanisms for serializing structured data. https://protobuf.
+ dev.
+
+
+
+                                     31
+Hayden, N., 2023. rpivottable: Build pivot tables with R. https://CRAN.
+ R-project.org/package=rpivotTable.
+
+Herndon, T., Ash, M., Pollin, R., 2014. Does high public debt consistently
+  stifle economic growth? A critique of Reinhart and Rogoff. Cambridge
+ Journal of Economics 38, 257–279. doi:10.1093/cje/bet075.
+
+Hyndman, R.J., Khandakar, Y., 2008. Automatic time series forecasting:
+ The forecast package for R. Journal of Statistical Software 27, 1–22.
+ doi:10.18637/jss.v027.i03.
+
+Ioannidis, J.P.A., 2005. Why most published research findings are false.
+  PLoS Medicine 2, e124. doi:10.1371/journal.pmed.0020124.
+
+JPMorgan Chase & Co., 2013. Report of JPMorgan Chase & Co. Manage-
+  ment Task Force Regarding 2012 CIO Losses. Technical Report. JPMorgan
+  Chase & Co. URL: https://files.shareholder.com/downloads/ONE/
+  2272984969x0x628656/4cb574a0-0bf5-4728-9582-625e4519b5ab/
+  Task_Force_Report.pdf.
+
+Kelion, L., 2020. Excel: Why using Microsoft’s tool caused COVID-19 results
+  to be lost. BBC News, 5 October 2020. URL: https://www.bbc.com/
+  news/technology-54423988.
+
+Marti, F., 2023. xlwings: Make Excel fly with Python. https://www.
+ xlwings.org.
+
+Microsoft Corporation, 2023a. Microsoft by the numbers. https://news.
+ microsoft.com/bythenumbers/.
+
+Microsoft Corporation, 2023b. Microsoft Edge WebView2. https://
+ developer.microsoft.com/en-us/microsoft-edge/webview2/.
+
+Microsoft Corporation, 2023c. Python in Excel.          https://support.
+ microsoft.com/en-us/office/python-in-excel.
+
+Muenchen, R.A., 2012. The popularity of data analysis software. http:
+ //r4stats.com/articles/popularity/.
+
+Panko, R.R., 2016. What we don’t know about spreadsheet errors today:
+  The facts, why we don’t believe them, and what we need to do. Journal of
+  Organizational and End User Computing 28, 1–21. doi:10.4018/JOEUC.
+  2016010101.
+
+
+                                    32
+Peng, R.D., 2011. Reproducible research in computational science. Science
+  334, 1226–1227. doi:10.1126/science.1213847.
+
+van der Plas, F., Dral, M., 2023. Pluto.jl: Reactive notebooks for Julia.
+  https://plutojl.org.
+
+Plotly Technologies Inc., 2023. Plotly.js: Open source graphing library for
+  JavaScript. https://plotly.com/javascript/.
+
+PyXLL Ltd, 2023. PyXLL: The Python Excel add-in. https://www.pyxll.
+  com.
+
+R Core Team, 2024. R: A Language and Environment for Statistical Com-
+  puting. R Foundation for Statistical Computing. Vienna, Austria. URL:
+  https://www.R-project.org/.
+
+Scaffidi, C., Shaw, M., Myers, B., 2005. Estimating the numbers of end
+  users and end user programmers. Proceedings of the IEEE Symposium on
+  Visual Languages and Human-Centric Computing , 207–214doi:10.1109/
+  VLHCC.2005.34.
+
+Structured Data LLC, 2018. BERT: Basic Excel R Toolkit. https://
+  bert-toolkit.com.
+
+Van Rossum, G., Drake, F.L., 2009. Python 3 reference manual.
+
+Wooldridge, J.M., 2016. Introductory Econometrics: A Modern Approach.
+ 6th ed., Cengage Learning, Boston, MA.
+
+
+
+
+                                    33
+

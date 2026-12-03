@@ -1,0 +1,142 @@
+{
+    "id":  "ST_ECM",
+    "family":  "ST",
+    "family_label":  "Series de Tiempo",
+    "name":  "ECM / VECM â€” Modelo de CorrecciÃ³n de Error",
+    "description":  "Detecta cointegraciÃ³n y estima la velocidad de ajuste al equilibrio de largo plazo. Flujo completo: ADF para raÃ­ces unitarias â†’ Johansen para cointegraciÃ³n â†’ VECM si hay cointegraciÃ³n, VAR en diferencias si no. Wooldridge Cap. 18.",
+    "wikipedia_url":  "https://es.wikipedia.org/wiki/Modelo_de_correcciÃ³n_de_error",
+    "languages":  [
+                      "r"
+                  ],
+    "function_name":  "ST_ECM.Studio",
+    "file":  "ST_ECM.Studio.R",
+    "variable_roles":  {
+                           "Series":  {
+                                          "label":  "Series de tiempo (mÃ­nimo 2 columnas numÃ©ricas)",
+                                          "types":  [
+                                                        "numeric"
+                                                    ],
+                                          "multiple":  true,
+                                          "required":  true
+                                      }
+                       },
+    "parameters":  [
+                       {
+                           "name":  "MaxRezagos",
+                           "label":  "MÃ¡ximo de rezagos VAR a evaluar",
+                           "type":  "integer",
+                           "default":  8,
+                           "tier":  1
+                       },
+                       {
+                           "name":  "CriterioSel",
+                           "label":  "Criterio de selecciÃ³n de rezagos",
+                           "type":  "select",
+                           "default":  2,
+                           "tier":  1,
+                           "options":  [
+                                           {
+                                               "value":  1,
+                                               "label":  "AIC (Akaike)"
+                                           },
+                                           {
+                                               "value":  2,
+                                               "label":  "BIC/SC (Schwarz â€” recomendado para ECM)"
+                                           },
+                                           {
+                                               "value":  3,
+                                               "label":  "HQ (Hannan-Quinn)"
+                                           },
+                                           {
+                                               "value":  4,
+                                               "label":  "FPE"
+                                           }
+                                       ]
+                       },
+                       {
+                           "name":  "NivelCoint",
+                           "label":  "Nivel de significancia para Johansen",
+                           "type":  "select",
+                           "default":  1,
+                           "tier":  1,
+                           "options":  [
+                                           {
+                                               "value":  1,
+                                               "label":  "10% (mÃ¡s permisivo)"
+                                           },
+                                           {
+                                               "value":  2,
+                                               "label":  "5% (estÃ¡ndar)"
+                                           },
+                                           {
+                                               "value":  3,
+                                               "label":  "1% (mÃ¡s restrictivo)"
+                                           }
+                                       ]
+                       },
+                       {
+                           "name":  "TipoPrueba",
+                           "label":  "EstadÃ­stico de Johansen",
+                           "type":  "select",
+                           "default":  1,
+                           "tier":  2,
+                           "options":  [
+                                           {
+                                               "value":  1,
+                                               "label":  "Traza (Trace)"
+                                           },
+                                           {
+                                               "value":  2,
+                                               "label":  "Valor propio mÃ¡ximo (Max-Eigen)"
+                                           }
+                                       ]
+                       }
+                   ],
+    "categoria":  "Series de tiempo",
+    "function_name_xll":  "ECM",
+    "nevenx_positions":  {
+        "a0":  {
+            "name":  "SetDatosX",
+            "label":  "Series de tiempo (rango con encabezado, mínimo 2 columnas)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a3":  {
+            "name":  "Escala",
+            "label":  "Estandarizar variables (0=No, 1=Si)",
+            "type":  "boolean",
+            "required":  false,
+            "default":  0
+        },
+        "a4":  {
+            "name":  "Filtro",
+            "label":  "Excluir observaciones (0=incluir)",
+            "type":  "range",
+            "required":  false,
+            "default":  null
+        }
+    },
+    "tipo_outputs":  [
+        {
+            "id":  0,
+            "label":  "Ayuda -- salidas disponibles"
+        },
+        {
+            "id":  1,
+            "label":  "Resumen del modelo ECM"
+        },
+        {
+            "id":  2,
+            "label":  "Raíz unitaria (ADF)"
+        },
+        {
+            "id":  3,
+            "label":  "Prueba de cointegración de Johansen"
+        },
+        {
+            "id":  4,
+            "label":  "Términos de corrección de error (ECT)"
+        }
+    ]
+}

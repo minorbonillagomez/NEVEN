@@ -1,0 +1,66 @@
+{
+    "commit":  "5fac7fd",
+    "generated":  "2026-11-25 21:14:45",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_20261126-1045",
+    "cleanPycache":  [
+                         "C:\\NEVEN\\startup\\__pycache__",
+                         "C:\\NEVEN\\taskpane\\__pycache__"
+                     ],
+    "files":  [
+                  {
+                      "source":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\deploy-5fac7fd\\src\\startup\\neven_http_server.py",
+                      "destination":  "C:\\NEVEN\\startup\\neven_http_server.py",
+                      "sourceSha256":  "BA9753B4459EC7CAFFFAA927AC7628C38E62FFE239219222FB10F0BB097A5F95",
+                      "destSha256Current":  "2F74824D39C364D40B6E6612A6EA14F2E9094963B14E97AD69597BF174D4C1C0"
+                  },
+                  {
+                      "source":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\deploy-5fac7fd\\src\\TaskPane\\start_studio.py",
+                      "destination":  "C:\\NEVEN\\taskpane\\start_studio.py",
+                      "sourceSha256":  "2D6D3D2445C2E5B0D8D68966CD85C1ECA0FDFC9BB5953D0C5E05415F58658587",
+                      "destSha256Current":  "B334A6C4C308C32633C35C46043880624A591893833127F66EC75F5B17807914"
+                  },
+                  {
+                      "source":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\deploy-5fac7fd\\src\\TaskPane\\start_http_server.py",
+                      "destination":  "C:\\NEVEN\\taskpane\\start_http_server.py",
+                      "sourceSha256":  "F97F8E84DE6FEA44E72E085A2C7EE9E6393097267DD9E0BA9DDC66CAD692EA6F",
+                      "destSha256Current":  "DB0460E54686BFCFC09287413DB4BE6787C7CE365A13EDC1868556BA9D3768CC"
+                  },
+                  {
+                      "source":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\deploy-5fac7fd\\src\\TaskPane\\taskpane.html",
+                      "destination":  "C:\\NEVEN\\taskpane\\taskpane.html",
+                      "sourceSha256":  "ED4B6F8F0C9CDA21B8F975EEBA72149319664226BF192B496CC1D93B2D78895E",
+                      "destSha256Current":  "F7F78DEEDE874FA1E65C24D22B46CBD2A4439258EFAFE825E14CBBCA04E767F8"
+                  },
+                  {
+                      "source":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\deploy-5fac7fd\\src\\TaskPane\\taskpane.js",
+                      "destination":  "C:\\NEVEN\\taskpane\\taskpane.js",
+                      "sourceSha256":  "B453F072D1CCE02E39573FCCD16DC34FD7AF4880B7DC0614855FF254E095F00E",
+                      "destSha256Current":  "A6761237B836F9760EF1FCA6D4E2CCA2D9A3C27E353A1ABFCB427D00482A8F87"
+                  },
+                  {
+                      "source":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\deploy-5fac7fd\\src\\TaskPane\\neven-auth.js",
+                      "destination":  "C:\\NEVEN\\taskpane\\neven-auth.js",
+                      "sourceSha256":  "0EC3A8587C9A63BEE06421E687C0ADA48EA12E47494F333395F4E130396BF7C9",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "source":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\deploy-5fac7fd\\src\\TaskPane\\laboratorio-econometria.html",
+                      "destination":  "C:\\NEVEN\\taskpane\\laboratorio-econometria.html",
+                      "sourceSha256":  "4CEC37FE44ADD54F226AC123CAB2C1856815655DEEFE861C8653889855A64723",
+                      "destSha256Current":  "785BCF4E86C7EF57C736062F3208E677AF00D114959B4917E7E886507E8412A3"
+                  },
+                  {
+                      "source":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\deploy-5fac7fd\\build-deploy\\Core\\Release\\NEVEN64.xll",
+                      "destination":  "C:\\NEVEN\\NEVEN64.xll",
+                      "sourceSha256":  "7F85254399CD8C72BB5D7396391370E0B2712A6CC309497B6FF6101BA08028BF",
+                      "destSha256Current":  "34255CDA93A6B46253EDFB3F0908DB451798AA31CC8BB2FE54905395960E3AFD"
+                  },
+                  {
+                      "source":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\deploy-5fac7fd\\build-deploy\\Ribbon\\Release\\NEVENRibbon.dll",
+                      "destination":  "C:\\NEVEN\\NEVENRibbon.dll",
+                      "sourceSha256":  "BB75C9CA53324DDEA6CE2AD8F716F019C062D1AC7B9FE686CA6067F6146C682B",
+                      "destSha256Current":  "190867982F8766B9D9EC4B57D9728E71891E05C2015F71B2763CE2FAD9206BD5"
+                  }
+              ]
+}

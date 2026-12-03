@@ -1,0 +1,41 @@
+﻿--- compactado (lo que hace RCallSEXP con huecos): MR_Lineal(Y,X,Filtro,12) 
+[1] "ERROR R: the condition has length > 1"
+Rscript.exe : Warning message:
+En línea: 1 Carácter: 1
++ & "C:\Program Files\R\R-4.6.1\bin\Rscript.exe" "$d\mrl.R" 2>&1 | Out- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning message::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+In R4XCL_INT_DATOS(SetDatosY = SetDatosY, SetDatosX = SetDatosX,  :
+  NAs introduced by coercion
+--- control como en el libro: (Y,X,0,0,Filtro,P,1,2) 
+  R4XCL_PrediccionDentroDeMuestra
+1                       2.2783105
+2                       4.7778539
+3                       0.3061644
+4                       6.0751142
+5                       4.8728311
+6                       7.3723744
+7                      15.9783105
+8                      11.9390411
+--- control con 12: (Y,X,0,0,Filtro,P,1,12) 
+  R4XCL_Residuos
+1     0.12168950
+2    -0.07785388
+3    -0.30616438
+4    -0.17511416
+5     0.42716895
+6     0.22762557
+7     0.02168950
+8    -0.23904110
+--- nombrado (propuesta): Filtro=,TipoOutput=12 
+  R4XCL_Residuos
+1     0.12168950
+2    -0.07785388
+3    -0.30616438
+4    -0.17511416
+5     0.42716895
+6     0.22762557
+7     0.02168950
+8    -0.23904110

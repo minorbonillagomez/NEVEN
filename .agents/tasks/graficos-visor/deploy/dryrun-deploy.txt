@@ -1,0 +1,47 @@
+== DRY RUN: no se modifica nada ==
+[aprobacion] -Aprobado=False (dry-run: en real se exigiria)
+AVISO: Excel esta abierto (en real se negaria).
+AVISO: produccion difiere de la base 3082b98 en C:\NEVEN\functions\R4XCL-AD-ACP.R; el artefacto es produccion + los cambios de esta rama (fusion), y el backup conserva la version actual.
+AVISO: produccion difiere de la base 3082b98 en C:\NEVEN\startup\startup.r; el artefacto es produccion + los cambios de esta rama (fusion), y el backup conserva la version actual.
+[backup] (nuevo, sin copia) functions\R4XCL-0-Visor.R
+[backup] C:\NEVEN\functions\R4XCL-AD-ACP.R -> C:\NEVEN_backup_graficos_visor_20261202-1719\functions\R4XCL-AD-ACP.R
+[backup] C:\NEVEN\functions\R4XCL-AD-D3.R -> C:\NEVEN_backup_graficos_visor_20261202-1719\functions\R4XCL-AD-D3.R
+[backup] C:\NEVEN\functions\R4XCL-AD-Dashboard.R -> C:\NEVEN_backup_graficos_visor_20261202-1719\functions\R4XCL-AD-Dashboard.R
+[backup] C:\NEVEN\functions\R4XCL-AD-Esquisse.R -> C:\NEVEN_backup_graficos_visor_20261202-1719\functions\R4XCL-AD-Esquisse.R
+[backup] C:\NEVEN\functions\R4XCL-AD-Map.R -> C:\NEVEN_backup_graficos_visor_20261202-1719\functions\R4XCL-AD-Map.R
+[backup] C:\NEVEN\functions\R4XCL-AD-NonParRolCor.R -> C:\NEVEN_backup_graficos_visor_20261202-1719\functions\R4XCL-AD-NonParRolCor.R
+[backup] C:\NEVEN\functions\R4XCL-AD-Pivot.R -> C:\NEVEN_backup_graficos_visor_20261202-1719\functions\R4XCL-AD-Pivot.R
+[backup] C:\NEVEN\functions\R4XCL-AD-TextMining.R -> C:\NEVEN_backup_graficos_visor_20261202-1719\functions\R4XCL-AD-TextMining.R
+[backup] C:\NEVEN\functions\R4XCL-GR-Graficacion.R -> C:\NEVEN_backup_graficos_visor_20261202-1719\functions\R4XCL-GR-Graficacion.R
+[backup] C:\NEVEN\functions\R4XCL-GR-Mapa.R -> C:\NEVEN_backup_graficos_visor_20261202-1719\functions\R4XCL-GR-Mapa.R
+[backup] C:\NEVEN\functions\R4XCL-GR-PlotlyView.R -> C:\NEVEN_backup_graficos_visor_20261202-1719\functions\R4XCL-GR-PlotlyView.R
+[backup] C:\NEVEN\functions\R4XCL-GR-QuickPlot.R -> C:\NEVEN_backup_graficos_visor_20261202-1719\functions\R4XCL-GR-QuickPlot.R
+[backup] (nuevo, sin copia) functions\J4XCL-Visor.jl
+[backup] (nuevo, sin copia) functions\neven_visor.py
+[backup] C:\NEVEN\startup\startup.r -> C:\NEVEN_backup_graficos_visor_20261202-1719\startup\startup.r
+[backup] C:\NEVEN\startup\neven_http_server.py -> C:\NEVEN_backup_graficos_visor_20261202-1719\startup\neven_http_server.py
+[backup] C:\NEVEN\taskpane\datalab.js -> C:\NEVEN_backup_graficos_visor_20261202-1719\taskpane\datalab.js
+[backup] (nuevo, sin copia) taskpane\visor.js
+[backup] C:\NEVEN\taskpane\taskpane.html -> C:\NEVEN_backup_graficos_visor_20261202-1719\taskpane\taskpane.html
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-0-Visor.R -> C:\NEVEN\functions\R4XCL-0-Visor.R
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-AD-ACP.R -> C:\NEVEN\functions\R4XCL-AD-ACP.R
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-AD-D3.R -> C:\NEVEN\functions\R4XCL-AD-D3.R
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-AD-Dashboard.R -> C:\NEVEN\functions\R4XCL-AD-Dashboard.R
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-AD-Esquisse.R -> C:\NEVEN\functions\R4XCL-AD-Esquisse.R
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-AD-Map.R -> C:\NEVEN\functions\R4XCL-AD-Map.R
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-AD-NonParRolCor.R -> C:\NEVEN\functions\R4XCL-AD-NonParRolCor.R
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-AD-Pivot.R -> C:\NEVEN\functions\R4XCL-AD-Pivot.R
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-AD-TextMining.R -> C:\NEVEN\functions\R4XCL-AD-TextMining.R
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-GR-Graficacion.R -> C:\NEVEN\functions\R4XCL-GR-Graficacion.R
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-GR-Mapa.R -> C:\NEVEN\functions\R4XCL-GR-Mapa.R
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-GR-PlotlyView.R -> C:\NEVEN\functions\R4XCL-GR-PlotlyView.R
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\R4XCL-GR-QuickPlot.R -> C:\NEVEN\functions\R4XCL-GR-QuickPlot.R
+[copy:copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\J4XCL-Visor.jl -> C:\NEVEN\functions\J4XCL-Visor.jl
+[copy:copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\functions\neven_visor.py -> C:\NEVEN\functions\neven_visor.py
+[copy:utf8] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\startup\startup.r -> C:\NEVEN\startup\startup.r
+[copy:copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\startup\neven_http_server.py -> C:\NEVEN\startup\neven_http_server.py
+[copy:copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\taskpane\datalab.js -> C:\NEVEN\taskpane\datalab.js
+[copy:copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\taskpane\visor.js -> C:\NEVEN\taskpane\visor.js
+[copy:copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\graficos-visor\deploy\files\taskpane\taskpane.html -> C:\NEVEN\taskpane\taskpane.html
+[pycache] C:\NEVEN\startup\__pycache__
+DRY RUN completado: sin errores.

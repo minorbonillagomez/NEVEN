@@ -1,0 +1,10 @@
+== DRY RUN: no se modifica nada ==
+AVISO: EXCEL esta en ejecucion (en real se negaria).
+AVISO: ControlR esta en ejecucion (en real se negaria).
+[backup] C:\NEVEN\functions\R4XCL-AD-ACP.R -> C:\NEVEN_backup_sin_rownames_20261202-121740\functions\R4XCL-AD-ACP.R
+[backup] C:\NEVEN\ControlR.exe -> C:\NEVEN_backup_sin_rownames_20261202-121740\ControlR.exe
+[backup] C:\NEVEN\functions\R4XCL-AD-KMediass.R -> C:\NEVEN_backup_sin_rownames_20261202-121740\functions\R4XCL-AD-KMediass.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\sin-rownames\deploy\files\functions__R4XCL-AD-ACP.R -> C:\NEVEN\functions\R4XCL-AD-ACP.R
+[copy:B] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\sin-rownames\deploy\files\ControlR.exe -> C:\NEVEN\ControlR.exe
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\sin-rownames\deploy\files\functions__R4XCL-AD-KMediass.R -> C:\NEVEN\functions\R4XCL-AD-KMediass.R
+DRY RUN completado: sin errores.

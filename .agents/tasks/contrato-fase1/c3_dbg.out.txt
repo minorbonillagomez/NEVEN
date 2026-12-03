@@ -1,0 +1,14 @@
+﻿--- NeweyWest directo
+`[.data.frame`(ct, , 2)
+[1] "undefined columns selected"
+--- NeweyWest Rezagos=2
+`[.data.frame`(ct, , 2)
+[1] "undefined columns selected"
+--- Davidson directo
+round(c(t_AvB, t_BvA), 4)
+[1] "non-numeric argument to mathematical function"
+--- ECM directo, serie con dinamica
+[1] "Error en Johansen: \nK must be at least K=2.\n"
+[1] "Error en Johansen: \nK must be at least K=2.\n"
+[1] "Error en Johansen: \nK must be at least K=2.\n"
+[1] "subscript out of bounds"

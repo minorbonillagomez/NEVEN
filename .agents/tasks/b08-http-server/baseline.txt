@@ -1,0 +1,2 @@
+Linea base 5256fce (del mensaje de commit de A-08; no se re-ejecuto antes de cambiar): ctest 438/438; run_python_tests 623 pasados, 14 esperado-fallo, 4 start_studio_4_4 por mutex del servidor de produccion en marcha.
+Final b08: ctest 438/438 (build en .agents\tasks\b08-http-server\build); run_python_tests 558 pasados, 14 esperado-fallo, 4 start_studio_4_4 (mutex). El total baja por las copias retiradas (sec_01_03 y engine_availability pasan de 3 copias a 1) y sube 7 por los tests nuevos de reconexion.

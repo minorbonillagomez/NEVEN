@@ -1,0 +1,237 @@
+{
+    "commit":  "890e19a",
+    "baseline":  "3082b98",
+    "generated":  "2026-12-02 17:19:19",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_graficos_visor_20261202-1719",
+    "neverenConfigModified":  false,
+    "cleanPycache":  [
+                         "C:\\NEVEN\\startup\\__pycache__"
+                     ],
+    "restart":  [
+                    "NEVEN Studio (start_studio.py), por neven_http_server.py",
+                    "Excel, por R4XCL-0-Visor.R nuevo y las funciones R cambiadas"
+                ],
+    "files":  [
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-0-Visor.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-0-Visor.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-0-Visor.R",
+                      "sourceSha256":  "61B5294F27D3D812CC411D353DE5120F8867A12A25C776DA39552FBC42EE2971",
+                      "destSha256Current":  null,
+                      "baseLfSha256":  null,
+                      "destMatchesBase":  false,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-AD-ACP.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-ACP.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-AD-ACP.R",
+                      "sourceSha256":  "5BC7E680EDD202547807C0B508756C3E46902EF9A60FCDCCB071004D1AC7789A",
+                      "destSha256Current":  "658E2571E955AE3C1E432FB2FE9D120EE3D85CF978673CE1F6994BBEA5F10C60",
+                      "baseLfSha256":  "00A1D9C1C5818CAF4A1442A922931F5B278107233F9079C6F8CDBE7953D6C4C8",
+                      "destMatchesBase":  false,
+                      "mergedWithProduction":  true
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-AD-D3.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-D3.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-AD-D3.R",
+                      "sourceSha256":  "8C06D5D0C01527F8ED1210D3889DAC48851D10A0E675721488E52D7F74282247",
+                      "destSha256Current":  "6A4D037C306F67CDF469A0496F8219C10BBF7D340763A16E83DE3BD8C2BCE6E2",
+                      "baseLfSha256":  "D06CC04AC90878CF735AA4E1C1ACC372DF20AC3DA635DBC42A3D6DA71FC02715",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-AD-Dashboard.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-Dashboard.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-AD-Dashboard.R",
+                      "sourceSha256":  "6069565E7655980F467099A4DD3EAF5DC626A759D8EA600407368891EBC1C95D",
+                      "destSha256Current":  "15E1A5D3900A88C795E3754E8E85F3ACD4C5C9AB744E58A4BE8604AD53EC720E",
+                      "baseLfSha256":  "EE13AA9676A8AB9B0FCF988CC3FBB380FA342B8B8CEE1356A14AC9F3DB710C82",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-AD-Esquisse.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-Esquisse.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-AD-Esquisse.R",
+                      "sourceSha256":  "46DE4451117E378082C2016B2661E3468B05BC19A0003176155358ED7B2A5AC2",
+                      "destSha256Current":  "ACC17D6E11C6639FFDD5D3F08EDBD6B57CDB68152FC7387ADC984006FE6AC587",
+                      "baseLfSha256":  "F240AD4D5B8147D32631D9D27B7921588111A5073D7DA947A3F9DD43057155FD",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-AD-Map.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-Map.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-AD-Map.R",
+                      "sourceSha256":  "5B1ADF5ABBD960479279136C2B5C49E544C83A562FF9EE4D1E5A181817AD17C5",
+                      "destSha256Current":  "2D33A3AD5DBD5E41BF02A6D7FCD2D46572C24D6348FB8EA5AEE0111C24024030",
+                      "baseLfSha256":  "209994BC417CF93DB24AC64083F725BD3410F4B81EEB433B3615A0A221960EFB",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-AD-NonParRolCor.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-NonParRolCor.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-AD-NonParRolCor.R",
+                      "sourceSha256":  "E8C4226C4EA1E05BF69B84DB9CD3E5F4C44F57E5E7D94A9151D0DC09BED67BAD",
+                      "destSha256Current":  "49A46FC3FA5101C18D201E45C0F45FDC62F40B3386E7CAA130A0FDD6D0CB9AAC",
+                      "baseLfSha256":  "7B524FD5C0590E9F656AF2C0D7C4846F20F384AD967D3EA70084248D33D9EDC0",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-AD-Pivot.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-Pivot.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-AD-Pivot.R",
+                      "sourceSha256":  "71374A29DD383D61FD52F8464F00118F97049004661516F1DEC2299230A8A978",
+                      "destSha256Current":  "3966E1162AA6E157E78D90899E81D5A23EEE8A7E1EF08705E33F2B64F229B7E9",
+                      "baseLfSha256":  "FDC7F3D29431E3D7BFCFD47CEA311F73BAA1BA8B4E38882E24F4851DCBB52987",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-AD-TextMining.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-TextMining.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-AD-TextMining.R",
+                      "sourceSha256":  "23FA102B8B1194AB40062B2AEE2A1D4332FAEFE8BD5CEB03053380C71F5A3284",
+                      "destSha256Current":  "03605A7768022EB4E2FD70D72D42703AD05EEC6D060C6AE38C5EFC161F2F8DC2",
+                      "baseLfSha256":  "1516B53FDB4174CC7373F0C354413BEEB02C763223A5C80352FDB323B03307F9",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-GR-Graficacion.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-GR-Graficacion.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-GR-Graficacion.R",
+                      "sourceSha256":  "65A3BCE8899A4E2C2F249B790914FAD9F1EE953CE2D124CD611A4A33C0A8A668",
+                      "destSha256Current":  "D07CFBA194D4F6F9C59B7A1BF915AF2458BEE3D720711172EF3258CE2D073355",
+                      "baseLfSha256":  "677B2DACDB2D07363D5A9773786D96B93A8F4D14288148863DEDD877CFC5E102",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-GR-Mapa.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-GR-Mapa.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-GR-Mapa.R",
+                      "sourceSha256":  "0C11597D87EC1729D7297BCDFE91C9663544C92ED4A687E74880CA72049DD6A8",
+                      "destSha256Current":  "F5A59BD1B84E2B7108D7FB9A0AB29366ED226B43996432AF58C41AD8DC9107FF",
+                      "baseLfSha256":  "926FA483D45DAABB52BDDB82F1673611E6317E5D61B6A4636141FD29D0F6D376",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-GR-PlotlyView.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-GR-PlotlyView.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-GR-PlotlyView.R",
+                      "sourceSha256":  "C35044F9679E75A0E08B178BB879CA8F17B4E0661F82DEA69CACC19CC600E1BB",
+                      "destSha256Current":  "75D117C625010106F0EB6EB4EBD2753E4A0B68A8BDC39259432B790E42EFF6F9",
+                      "baseLfSha256":  "4012E71BB205DA6D14626D1F2E11CA7E16E5CC69730F6B86D079DF5553E41A4C",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\R4XCL-GR-QuickPlot.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-GR-QuickPlot.R",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\R\\R4XCL-GR-QuickPlot.R",
+                      "sourceSha256":  "E095526A09A4544CBDEE07E8B8AD53D6C6377290EEE4370DB0B2544103E16A8A",
+                      "destSha256Current":  "97E2932419240A114378AA112750464B25B42B75C2760AA318BA0959A96AAD73",
+                      "baseLfSha256":  "3359501CA7248DE221C7243DC5B4FD254DC26044D74EAF90D2D6B12B9B7C9791",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\J4XCL-Visor.jl",
+                      "destination":  "C:\\NEVEN\\functions\\J4XCL-Visor.jl",
+                      "mode":  "copy",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\visor-julia-json\\src\\libreria\\JULIA\\J4XCL-Visor.jl",
+                      "sourceSha256":  "1B4E8824FCE3C039D23E9BE9E7434202C11592B4F2174B9A2CDD5D753D7E30C2",
+                      "destSha256Current":  null,
+                      "baseLfSha256":  null,
+                      "destMatchesBase":  false,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\functions\\neven_visor.py",
+                      "destination":  "C:\\NEVEN\\functions\\neven_visor.py",
+                      "mode":  "copy",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\libreria\\PYTHON\\neven_visor.py",
+                      "sourceSha256":  "E44B5ACA3FC9EBF8E6FACA4FE6E50D4928A28FB3BE5438D558E2E8C1FA0EAA3D",
+                      "destSha256Current":  null,
+                      "baseLfSha256":  null,
+                      "destMatchesBase":  false,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\startup\\startup.r",
+                      "destination":  "C:\\NEVEN\\startup\\startup.r",
+                      "mode":  "utf8",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\startup\\startup.r",
+                      "sourceSha256":  "16E57F2C737C8CD6B4880E0BD75B23268E1FBE41802A3ADC835C8CEF213E9CD8",
+                      "destSha256Current":  "4D413BC31D1D6567A806D47E0C9ABB12D4DB586F8113D1967F5508713A5D222C",
+                      "baseLfSha256":  "5D73FEAAC4FDE24EBE212C7413FEA042C54C7F54816ED6921DE48D89BA155FDC",
+                      "destMatchesBase":  false,
+                      "mergedWithProduction":  true
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\startup\\neven_http_server.py",
+                      "destination":  "C:\\NEVEN\\startup\\neven_http_server.py",
+                      "mode":  "copy",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\startup\\neven_http_server.py",
+                      "sourceSha256":  "F20DDC64FEDCC70CCE113B059AFCFC23CFEC94D02C72D3241C59659EF5B017BF",
+                      "destSha256Current":  "D334476D67962C5C0DE977C60424102C74DA8543E50C56D0F026D2E01FEDE86D",
+                      "baseLfSha256":  "2D633C076515E2F9C104FF22C559C9F190D1BB12025518775D34A40CFD8A16A5",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\taskpane\\datalab.js",
+                      "destination":  "C:\\NEVEN\\taskpane\\datalab.js",
+                      "mode":  "copy",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\TaskPane\\datalab.js",
+                      "sourceSha256":  "8C2ED285955C7ED7B344F55C0FF448EC6F7DD45DB68D501A6475C87804CAACAB",
+                      "destSha256Current":  "AD4C361C45B5A8BA82D49A1471E22F45B2BB32F143536E1E6182C3516EF8E4C7",
+                      "baseLfSha256":  "542E98E1B0D419774C72E789492BBAEAF247D9DDBE14AA95B96C1E27151F2322",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\taskpane\\visor.js",
+                      "destination":  "C:\\NEVEN\\taskpane\\visor.js",
+                      "mode":  "copy",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\TaskPane\\visor.js",
+                      "sourceSha256":  "6836C11BDDC7EE0752EBFE48A9CCBAC88905C2A05C9C6145E6706BAF518E46AF",
+                      "destSha256Current":  null,
+                      "baseLfSha256":  null,
+                      "destMatchesBase":  false,
+                      "mergedWithProduction":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\graficos-visor\\deploy\\files\\taskpane\\taskpane.html",
+                      "destination":  "C:\\NEVEN\\taskpane\\taskpane.html",
+                      "mode":  "copy",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\graficos-visor\\src\\TaskPane\\taskpane.html",
+                      "sourceSha256":  "F43A6DD2E92872B48573A27C364364A4FCECFE54F5525EED74FC823805105A35",
+                      "destSha256Current":  "ADE5E27886512C379C2309914701F8E962D7E3001B34BC4F48EA645F1FA5E806",
+                      "baseLfSha256":  "2EA44BB6E2640906193D80464CF7491149846A0D1220A3D34784EDF80200712C",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false
+                  }
+              ]
+}

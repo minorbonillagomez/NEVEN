@@ -1,0 +1,22 @@
+{
+  "id": "MT_Cholesky_R",
+  "family": "MT",
+  "family_label": "Matematicas",
+  "name": "Factorizacion de Cholesky (R)",
+  "description": "Factorizacion de Cholesky A = L*L' de una matriz simetrica definida positiva. Entrada con encabezado en la primera fila. Aliases: Cholesky, Choleski (en NevenX.R).",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/Factorizaci%C3%B3n_de_Cholesky",
+  "languages": ["r"],
+  "function_name": "MM_Cholesky",
+  "function_name_xll": "MM_Cholesky",
+  "file": "R4XCL-MT-Cholesky.R",
+  "nevenx_positions": {
+    "a1": { "name": "SetDatosX", "label": "Matriz cuadrada simetrica definida positiva (con header)", "type": "range", "required": true, "default": null }
+  },
+  "tipo_outputs": [
+    { "id": 0, "label": "Ayuda -- salidas disponibles" },
+    { "id": 1, "label": "L (triangular inferior)" },
+    { "id": 2, "label": "U = L'" },
+    { "id": 3, "label": "L*L'" },
+    { "id": 4, "label": "Error maximo |A - L*L'|" }
+  ]
+}

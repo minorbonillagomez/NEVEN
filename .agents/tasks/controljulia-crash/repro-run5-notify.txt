@@ -1,0 +1,41 @@
+﻿t=  0.01 spawn pid=212332
+t=  0.11 main pipe connected
+t=  0.11 callback pipe connected
+t=  1.08 startup.jl sent (334 lines, wait=false)
+t=  1.56 read-source-file Ejemplo_J.jl ok in 0.5s
+t=  1.58 read-source-file J4XCL-AD-Descriptiva.Studio.jl ok in 0.0s
+t=  1.62 read-source-file J4XCL-CN-Conectividad.jl ok in 0.0s
+t=  1.68 read-source-file J4XCL-ML-Aprendizaje.jl ok in 0.1s
+t=  1.79 read-source-file J4XCL-ML-Avanzado.jl ok in 0.1s
+t=  1.85 read-source-file J4XCL-MT-Matematicas.jl ok in 0.1s
+t=  1.88 read-source-file J4XCL-OP-Optimizacion.jl ok in 0.0s
+t=  1.91 read-source-file J4XCL-RG-Lineal.Studio.jl ok in 0.0s
+t=  1.91 read-source-file J4XCL-UT-Paquetes.jl ok in 0.0s
+t=  1.97 read-source-file R4XCL-0-NevenX.jl ok in 0.1s
+t=  2.09 read-source-file functions.jl ok in 0.1s
+t=  3.20 list-functions FAILED: PipeProtocolError: Unexpected CallResponse.operation variant: 'function_list'
+t= 33.26 ALIVE at end of 30s watch; killing test process
+--- %TEMP%\controlcontroljulia.log
+[INFO] Julia version reports 1.12.6
+[INFO] pipe: neven_julia_test
+[INFO] start management pipe on neven_julia_test-M
+[INFO] connect stdio pipe 0
+[INFO] connect stdio pipe 1
+[INFO] first pipe connected
+[INFO] Sysimage version OK (1.12.6) ÔÇö will use sysimage
+[INFO] Loading Julia sysimage: C:\NEVEN\neven_julia.dll (bindir: C:\Users\Minor Bonilla G\AppData\Local\Programs\Julia-1.12.6\bin)
+[INFO] connect (0)
+[INFO] connect (1)
+[INFO] read source: C:\NEVEN\functions\Ejemplo_J.jl
+[INFO] read source: C:\NEVEN\functions\J4XCL-AD-Descriptiva.Studio.jl
+[INFO] read source: C:\NEVEN\functions\J4XCL-CN-Conectividad.jl
+[INFO] read source: C:\NEVEN\functions\J4XCL-ML-Aprendizaje.jl
+[INFO] read source: C:\NEVEN\functions\J4XCL-ML-Avanzado.jl
+[INFO] read source: C:\NEVEN\functions\J4XCL-MT-Matematicas.jl
+[INFO] read source: C:\NEVEN\functions\J4XCL-OP-Optimizacion.jl
+[INFO] read source: C:\NEVEN\functions\J4XCL-RG-Lineal.Studio.jl
+[INFO] read source: C:\NEVEN\functions\J4XCL-UT-Paquetes.jl
+[INFO] read source: C:\NEVEN\functions\R4XCL-0-NevenX.jl
+[INFO] read source: C:\NEVEN\functions\functions.jl
+[INFO] array length 57
+

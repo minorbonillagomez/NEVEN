@@ -1,0 +1,62 @@
+{
+    "commit":  "9d44a80",
+    "baseline":  "5256fce",
+    "generated":  "2026-11-27 19:46:38",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_20261127-1946",
+    "neverenConfigModified":  false,
+    "cleanPycache":  [
+                         "C:\\NEVEN\\taskpane\\__pycache__\\neven_http_server*.pyc",
+                         "C:\\NEVEN\\startup\\__pycache__\\neven_http_server*.pyc",
+                         "C:\\NEVEN\\startup\\__pycache__\\datalab_handler*.pyc"
+                     ],
+    "files":  [
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\b08-http-server\\src\\TaskPane\\start_studio.py",
+                      "destination":  "C:\\NEVEN\\taskpane\\start_studio.py",
+                      "sourceSha256":  "F155FF6CEA4220BDC65B0EA321AFD6B39B2D1B6975B4141BA84A8BD568233B41",
+                      "destSha256Current":  "2D6D3D2445C2E5B0D8D68966CD85C1ECA0FDFC9BB5953D0C5E05415F58658587",
+                      "action":  "copy"
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\b08-http-server\\src\\TaskPane\\start_http_server.py",
+                      "destination":  "C:\\NEVEN\\taskpane\\start_http_server.py",
+                      "sourceSha256":  "CDC1B0C698D59A4D9B9CC4D1973CDEDE0B3C7C279CC559760A0F72B67064D1FC",
+                      "destSha256Current":  "F97F8E84DE6FEA44E72E085A2C7EE9E6393097267DD9E0BA9DDC66CAD692EA6F",
+                      "action":  "copy"
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\b08-http-server\\src\\startup\\neven_http_server.py",
+                      "destination":  "C:\\NEVEN\\startup\\neven_http_server.py",
+                      "sourceSha256":  "DF096D651537EA7C049C113FC8E25752580A92F7057BDBF03A32FE8092D1BE41",
+                      "destSha256Current":  "D9E319ADEF899B17F6243D0F8D4B14AAFA477E827601D159B73EB11389C02294",
+                      "action":  "copy"
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\b08-http-server\\src\\ControlPython\\startup\\datalab_handler.py",
+                      "destination":  "C:\\NEVEN\\startup\\datalab_handler.py",
+                      "sourceSha256":  "1526A08F5157E00864AFA8EDC8F51674F0B905819EE87E2E9CD7E09B3A6069A4",
+                      "destSha256Current":  "56BD1E86B7F260F001F3DA033610FCC0D3C78C1E9401D337576020AB7AD44915",
+                      "action":  "copy"
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\b08-http-server\\src\\docs\\ontologia\\neven-core\\neven-ontology-p2.yaml",
+                      "destination":  "C:\\NEVEN\\docs\\ontologia\\neven-core\\neven-ontology-p2.yaml",
+                      "sourceSha256":  "4E6F93027D625D02256DAE1222711D9380FCC2B3C9AC62595E38AA3841054EDC",
+                      "destSha256Current":  "379CBF053094EC2B93FA3A0246DD1EF1CDE50D727E3A805EAA0DDBE46C70FC93",
+                      "action":  "copy"
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\b08-http-server\\src\\docs\\ontologia\\neven-core\\neven-ontology-p4.yaml",
+                      "destination":  "C:\\NEVEN\\docs\\ontologia\\neven-core\\neven-ontology-p4.yaml",
+                      "sourceSha256":  "E1FCA9B4988F5E2B18EF69E0D097FBEB08D722B37E0F959270B0E1BF47E1F9B5",
+                      "destSha256Current":  "316FF6FBF987792E406957E44521489E9ED8C31C28E4EC91E34C6020DF9A1488",
+                      "action":  "copy"
+                  }
+              ],
+    "retire":  {
+                   "path":  "C:\\NEVEN\\taskpane\\neven_http_server.py",
+                   "sha256Current":  "F11972977B8B373A02C6C96FA2EEFDAE5B76E66048AA6DD344D74C5BE2B6D99C",
+                   "action":  "retire"
+               }
+}

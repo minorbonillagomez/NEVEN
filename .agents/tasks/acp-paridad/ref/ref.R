@@ -1,0 +1,18 @@
+d <- "F:/ANTIGRAVITY/2026/NEVEN/.agents/tasks/acp-paridad/ref/"
+DT <- iris[,1:4]; write.csv(DT, paste0(d,"iris4.csv"), row.names=FALSE)
+res.pca <- princomp(DT, cor=TRUE)
+w <- function(x,n) write.csv(unclass(as.data.frame(unclass(x))), paste0(d,"R_",n,".csv"), row.names=FALSE)
+w(cor(DT),"t1"); w(cov(DT),"t2")
+A <- res.pca$loadings; w(rbind(A, SIGMA_2=res.pca$sdev^2),"t4")
+w(res.pca$scores,"t5")
+getd2 <- function(x_i, center, scale){sum(((x_i-center)/scale)^2)}
+d2 <- apply(DT,1,getd2,res.pca$center,res.pca$scale)
+w(apply(res.pca$scores,2,function(x,d2) x^2/d2, d2),"t6")
+w(t(apply(res.pca$scores,1,function(x,s,n) 100*(1/n)*x^2/s^2, res.pca$sdev, nrow(DT))),"t7")
+w(cbind(v=res.pca$sdev^2, p=res.pca$sdev^2/sum(res.pca$sdev^2), a=cumsum(res.pca$sdev^2/sum(res.pca$sdev^2))),"t8")
+vc <- t(apply(A,1,function(l,s) l*s, res.pca$sdev)); w(vc^2,"t9")
+cs <- vc^2; w(t(apply(cs,1,function(v,cc) v*100/cc, colSums(cs))),"t10")
+nuevo <- DT[c(1,51,101),]; w(predict(res.pca,newdata=nuevo),"t11")
+cat("sdev^2:", res.pca$sdev^2, "\n"); cat("scale (div n):", res.pca$scale, "\n"); cat("sd n-1:", apply(DT,2,sd), "\n")
+cat("sum scores^2 col1 / n:", sum(res.pca$scores[,1]^2)/150, "\n")
+print(A)

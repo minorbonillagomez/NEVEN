@@ -1,0 +1,7 @@
+{
+  "task_id": "motores-opcionales",
+  "task_description": "Hacer que NEVEN y sus dos instaladores funcionen correctamente para las 8 combinaciones de motores R/Julia/Python presentes o ausentes: corregir el despacho por claves de lenguaje fijas que hoy envia =NevenX.R(...) al motor equivocado, dar mensajes claros con los enlaces oficiales cuando falta un motor (sin descargar ni instalar nada), persistir la deteccion como NEVEN.<Lang>.enabled y permitir cambiar la eleccion sin reinstalar NEVEN. El detalle item por item esta en .agents/tasks/motores-opcionales/plan.md; la investigacion previa, en investigacion.md.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004"],
+  "blocked_reason": null
+}

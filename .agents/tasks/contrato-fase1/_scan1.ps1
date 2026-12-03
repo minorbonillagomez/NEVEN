@@ -1,0 +1,3 @@
+Set-Location F:\ANTIGRAVITY\2026\NEVEN\.worktrees\contrato-fase1
+$names='AD_ClusteringJerarquico.C','AD_Correlacion.C','GR_Histograma.C','GR_BoxPlot.C','GR_Scatter.C','GR_Correlaciones.C','GR_Barras.C','MR_Davidson_MacKinnon','MR_FGLS','MR_HECKIT','MR_Newey_West','MR_RESET','ST_ECM','ST_VAR'
+foreach($n in $names){ "=== $n"; $hits = @(git grep -l -F -e $n -- . ':!.agents' ':!*.jsonl' ':!*.xlsx'); $hits | select -first 30; "   total repo files: " + $hits.Count; $p=Select-String -Path C:\NEVEN\functions\* -Pattern ([regex]::Escape($n)) -List -ErrorAction SilentlyContinue | % {Split-Path $_.Path -Leaf}; "   prod: "+($p -join ', ') }

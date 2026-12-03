@@ -1,0 +1,30 @@
+﻿== DRY RUN: no se modifica nada ==
+AVISO: el backup aun no existe (se crea en el despliegue real): C:\NEVEN_backup_fase1_filtro_20261202-0733
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-0-Interno-1.R -> C:\NEVEN\functions\R4XCL-0-Interno-1.R
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-0-Interno-2.R -> C:\NEVEN\functions\R4XCL-0-Interno-2.R
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-0-Interno-3.R -> C:\NEVEN\functions\R4XCL-0-Interno-3.R
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-0-NevenX.R -> C:\NEVEN\functions\R4XCL-0-NevenX.R
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-AD-ACP.R -> C:\NEVEN\functions\R4XCL-AD-ACP.R
+[delete] C:\NEVEN\functions\R4XCL-AD-ClusteringJerarquico.R (no existia antes)
+[delete] C:\NEVEN\functions\R4XCL-RG-Econometria.R (no existia antes)
+[delete] C:\NEVEN\functions\R4XCL-ST-Multivariadas.R (no existia antes)
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-RG-ML-Avanzado.R -> C:\NEVEN\functions\R4XCL-RG-ML-Avanzado.R
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-FX-Aleatorios.R -> C:\NEVEN\functions\R4XCL-FX-Aleatorios.R
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-RG-Binaria.R -> C:\NEVEN\functions\R4XCL-RG-Binaria.R
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_Davidson_MacKinnon.Studio.R -> C:\NEVEN\functions\RG_Davidson_MacKinnon.Studio.R
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_Newey_West.Studio.R -> C:\NEVEN\functions\RG_Newey_West.Studio.R
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_RESET.Studio.R -> C:\NEVEN\functions\RG_RESET.Studio.R
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\ST_ECM.Studio.R -> C:\NEVEN\functions\ST_ECM.Studio.R
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\functions.jl -> C:\NEVEN\functions\functions.jl
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-AD-ACP.json -> C:\NEVEN\functions\R4XCL-AD-ACP.json
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-AD-ClusteringJerarquico.json -> C:\NEVEN\functions\R4XCL-AD-ClusteringJerarquico.json
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_Davidson_MacKinnon.json -> C:\NEVEN\functions\RG_Davidson_MacKinnon.json
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_FGLS.json -> C:\NEVEN\functions\RG_FGLS.json
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_HECKIT.json -> C:\NEVEN\functions\RG_HECKIT.json
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_Newey_West.json -> C:\NEVEN\functions\RG_Newey_West.json
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_RESET.json -> C:\NEVEN\functions\RG_RESET.json
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\ST_ECM.json -> C:\NEVEN\functions\ST_ECM.json
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\ST_VAR.json -> C:\NEVEN\functions\ST_VAR.json
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\aliases.json -> C:\NEVEN\functions\aliases.json
+[restore] C:\NEVEN_backup_fase1_filtro_20261202-0733\startup\functions_catalog.json -> C:\NEVEN\startup\functions_catalog.json
+DRY RUN completado.

@@ -1,0 +1,56 @@
+﻿== DRY RUN: no se modifica nada ==
+[backup] C:\NEVEN\functions\R4XCL-0-Interno-1.R -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-0-Interno-1.R
+[backup] C:\NEVEN\functions\R4XCL-0-Interno-2.R -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-0-Interno-2.R
+[backup] C:\NEVEN\functions\R4XCL-0-Interno-3.R -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-0-Interno-3.R
+[backup] C:\NEVEN\functions\R4XCL-0-NevenX.R -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-0-NevenX.R
+[backup] C:\NEVEN\functions\R4XCL-AD-ACP.R -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-AD-ACP.R
+[backup] (nuevo, sin copia) functions\R4XCL-AD-ClusteringJerarquico.R
+[backup] (nuevo, sin copia) functions\R4XCL-RG-Econometria.R
+[backup] (nuevo, sin copia) functions\R4XCL-ST-Multivariadas.R
+[backup] C:\NEVEN\functions\R4XCL-RG-ML-Avanzado.R -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-RG-ML-Avanzado.R
+[backup] C:\NEVEN\functions\R4XCL-FX-Aleatorios.R -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-FX-Aleatorios.R
+[backup] C:\NEVEN\functions\R4XCL-RG-Binaria.R -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-RG-Binaria.R
+[backup] C:\NEVEN\functions\RG_Davidson_MacKinnon.Studio.R -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_Davidson_MacKinnon.Studio.R
+[backup] C:\NEVEN\functions\RG_Newey_West.Studio.R -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_Newey_West.Studio.R
+[backup] C:\NEVEN\functions\RG_RESET.Studio.R -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_RESET.Studio.R
+[backup] C:\NEVEN\functions\ST_ECM.Studio.R -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\ST_ECM.Studio.R
+[backup] C:\NEVEN\functions\functions.jl -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\functions.jl
+[backup] C:\NEVEN\functions\R4XCL-AD-ACP.json -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-AD-ACP.json
+[backup] C:\NEVEN\functions\R4XCL-AD-ClusteringJerarquico.json -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\R4XCL-AD-ClusteringJerarquico.json
+[backup] C:\NEVEN\functions\RG_Davidson_MacKinnon.json -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_Davidson_MacKinnon.json
+[backup] C:\NEVEN\functions\RG_FGLS.json -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_FGLS.json
+[backup] C:\NEVEN\functions\RG_HECKIT.json -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_HECKIT.json
+[backup] C:\NEVEN\functions\RG_Newey_West.json -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_Newey_West.json
+[backup] C:\NEVEN\functions\RG_RESET.json -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\RG_RESET.json
+[backup] C:\NEVEN\functions\ST_ECM.json -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\ST_ECM.json
+[backup] C:\NEVEN\functions\ST_VAR.json -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\ST_VAR.json
+[backup] C:\NEVEN\functions\aliases.json -> C:\NEVEN_backup_fase1_filtro_20261202-0733\functions\aliases.json
+[backup] C:\NEVEN\startup\functions_catalog.json -> C:\NEVEN_backup_fase1_filtro_20261202-0733\startup\functions_catalog.json
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-0-Interno-1.R -> C:\NEVEN\functions\R4XCL-0-Interno-1.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-0-Interno-2.R -> C:\NEVEN\functions\R4XCL-0-Interno-2.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-0-Interno-3.R -> C:\NEVEN\functions\R4XCL-0-Interno-3.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-0-NevenX.R -> C:\NEVEN\functions\R4XCL-0-NevenX.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-AD-ACP.R -> C:\NEVEN\functions\R4XCL-AD-ACP.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-AD-ClusteringJerarquico.R -> C:\NEVEN\functions\R4XCL-AD-ClusteringJerarquico.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-RG-Econometria.R -> C:\NEVEN\functions\R4XCL-RG-Econometria.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-ST-Multivariadas.R -> C:\NEVEN\functions\R4XCL-ST-Multivariadas.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-RG-ML-Avanzado.R -> C:\NEVEN\functions\R4XCL-RG-ML-Avanzado.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-FX-Aleatorios.R -> C:\NEVEN\functions\R4XCL-FX-Aleatorios.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-RG-Binaria.R -> C:\NEVEN\functions\R4XCL-RG-Binaria.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__RG_Davidson_MacKinnon.Studio.R -> C:\NEVEN\functions\RG_Davidson_MacKinnon.Studio.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__RG_Newey_West.Studio.R -> C:\NEVEN\functions\RG_Newey_West.Studio.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__RG_RESET.Studio.R -> C:\NEVEN\functions\RG_RESET.Studio.R
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__ST_ECM.Studio.R -> C:\NEVEN\functions\ST_ECM.Studio.R
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__functions.jl -> C:\NEVEN\functions\functions.jl
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-AD-ACP.json -> C:\NEVEN\functions\R4XCL-AD-ACP.json
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__R4XCL-AD-ClusteringJerarquico.json -> C:\NEVEN\functions\R4XCL-AD-ClusteringJerarquico.json
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__RG_Davidson_MacKinnon.json -> C:\NEVEN\functions\RG_Davidson_MacKinnon.json
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__RG_FGLS.json -> C:\NEVEN\functions\RG_FGLS.json
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__RG_HECKIT.json -> C:\NEVEN\functions\RG_HECKIT.json
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__RG_Newey_West.json -> C:\NEVEN\functions\RG_Newey_West.json
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__RG_RESET.json -> C:\NEVEN\functions\RG_RESET.json
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__ST_ECM.json -> C:\NEVEN\functions\ST_ECM.json
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__ST_VAR.json -> C:\NEVEN\functions\ST_VAR.json
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\functions__aliases.json -> C:\NEVEN\functions\aliases.json
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\filtro-fix\deploy\files\startup__functions_catalog.json -> C:\NEVEN\startup\functions_catalog.json
+DRY RUN completado: sin errores.

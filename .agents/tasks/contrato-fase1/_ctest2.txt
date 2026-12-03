@@ -1,0 +1,938 @@
+Test project F:/ANTIGRAVITY/2026/NEVEN/.worktrees/contrato-fase1/src/Build
+        Start   1: ResultTest.SuccessValue
+  1/466 Test   #1: ResultTest.SuccessValue ................................................................   Passed    0.02 sec
+        Start   2: ResultTest.FailureError
+  2/466 Test   #2: ResultTest.FailureError ................................................................   Passed    0.02 sec
+        Start   3: ResultTest.VoidSuccess
+  3/466 Test   #3: ResultTest.VoidSuccess .................................................................   Passed    0.02 sec
+        Start   4: ConfigServiceTest.Singleton
+  4/466 Test   #4: ConfigServiceTest.Singleton ............................................................   Passed    0.02 sec
+        Start   5: ConfigServiceTest.DefaultValues
+  5/466 Test   #5: ConfigServiceTest.DefaultValues ........................................................   Passed    0.02 sec
+        Start   6: ConfigServiceTest.ReadJsonFileMalformedJson
+  6/466 Test   #6: ConfigServiceTest.ReadJsonFileMalformedJson ............................................   Passed    0.02 sec
+        Start   7: ConfigServiceTest.ReadJsonFileValidJson
+  7/466 Test   #7: ConfigServiceTest.ReadJsonFileValidJson ................................................   Passed    0.02 sec
+        Start   8: ConfigServiceTest.ParseErrorEnumHasThreeValue
+  8/466 Test   #8: ConfigServiceTest.ParseErrorEnumHasThreeValue ..........................................   Passed    0.02 sec
+        Start   9: VersionCheckTest.R35IsSupported
+  9/466 Test   #9: VersionCheckTest.R35IsSupported ........................................................   Passed    0.02 sec
+        Start  10: VersionCheckTest.R36IsSupported
+ 10/466 Test  #10: VersionCheckTest.R36IsSupported ........................................................   Passed    0.02 sec
+        Start  11: VersionCheckTest.R40IsSupported
+ 11/466 Test  #11: VersionCheckTest.R40IsSupported ........................................................   Passed    0.02 sec
+        Start  12: VersionCheckTest.R43IsSupported
+ 12/466 Test  #12: VersionCheckTest.R43IsSupported ........................................................   Passed    0.02 sec
+        Start  13: VersionCheckTest.R34IsRejected
+ 13/466 Test  #13: VersionCheckTest.R34IsRejected .........................................................   Passed    0.02 sec
+        Start  14: VersionCheckTest.R30IsRejected
+ 14/466 Test  #14: VersionCheckTest.R30IsRejected .........................................................   Passed    0.02 sec
+        Start  15: VersionCheckTest.R100ExceedMaxIsRejected
+ 15/466 Test  #15: VersionCheckTest.R100ExceedMaxIsRejected ...............................................   Passed    0.02 sec
+        Start  16: LogServiceTest.SingletonAndInit
+ 16/466 Test  #16: LogServiceTest.SingletonAndInit ........................................................   Passed    0.02 sec
+        Start  17: RaiiXlOperTest.DefaultConstructor
+ 17/466 Test  #17: RaiiXlOperTest.DefaultConstructor ......................................................   Passed    0.02 sec
+        Start  18: RaiiXlOperTest.ResetClearsPrevious
+ 18/466 Test  #18: RaiiXlOperTest.ResetClearsPrevious .....................................................   Passed    0.02 sec
+        Start  19: RaiiXlOperTest.MoveConstructorTransfersOwnership
+ 19/466 Test  #19: RaiiXlOperTest.MoveConstructorTransfersOwnership .......................................   Passed    0.02 sec
+        Start  20: RaiiXlOperTest.OwnershipInVector
+ 20/466 Test  #20: RaiiXlOperTest.OwnershipInVector .......................................................   Passed    0.02 sec
+        Start  21: CallbackDispatcherTest.RegisterAndDispatch
+ 21/466 Test  #21: CallbackDispatcherTest.RegisterAndDispatch .............................................   Passed    0.02 sec
+        Start  22: CallbackDispatcherTest.MissingHandler
+ 22/466 Test  #22: CallbackDispatcherTest.MissingHandler ..................................................   Passed    0.02 sec
+        Start  23: DiscoveryServiceTest.Singleton
+ 23/466 Test  #23: DiscoveryServiceTest.Singleton .........................................................   Passed    0.02 sec
+        Start  24: DiscoveryServiceTest.FindRDoesNotCrash
+ 24/466 Test  #24: DiscoveryServiceTest.FindRDoesNotCrash .................................................   Passed    0.02 sec
+        Start  25: DiscoveryServiceTest.FindJuliaDoesNotCrash
+ 25/466 Test  #25: DiscoveryServiceTest.FindJuliaDoesNotCrash .............................................   Passed    0.02 sec
+        Start  26: DiscoveryServiceTest.GetBestVersionOverrides
+ 26/466 Test  #26: DiscoveryServiceTest.GetBestVersionOverrides ...........................................   Passed    0.02 sec
+        Start  27: EngineMatrixTest.StatusWithoutAnyEngineNamesAllThreeAndTheirUrls
+ 27/466 Test  #27: EngineMatrixTest.StatusWithoutAnyEngineNamesAllThreeAndTheirUrls .......................   Passed    0.02 sec
+        Start  28: EngineMatrixTest.ConfigStatesDistinguishDisabledFromMissing
+ 28/466 Test  #28: EngineMatrixTest.ConfigStatesDistinguishDisabledFromMissing ............................   Passed    0.02 sec
+        Start  29: EngineMatrixTest.UndiscoverableEngineIsReportedAsNotFound
+ 29/466 Test  #29: EngineMatrixTest.UndiscoverableEngineIsReportedAsNotFound ..............................   Passed    0.02 sec
+        Start  30: EngineMatrixTest.NumericKeysOutOfRangeStillFail
+ 30/466 Test  #30: EngineMatrixTest.NumericKeysOutOfRangeStillFail ........................................   Passed    0.02 sec
+        Start  31: EngineMatrixTest.PlutoStartWithoutJuliaNamesJuliaAndItsUrl
+ 31/466 Test  #31: EngineMatrixTest.PlutoStartWithoutJuliaNamesJuliaAndItsUrl .............................   Passed    0.02 sec
+        Start  32: SecurityServiceTest.CalculateSHA256
+ 32/466 Test  #32: SecurityServiceTest.CalculateSHA256 ....................................................   Passed    0.02 sec
+        Start  33: SecurityServiceTest.VerifyIntegritySuccess
+ 33/466 Test  #33: SecurityServiceTest.VerifyIntegritySuccess .............................................   Passed    0.03 sec
+        Start  34: SecurityServiceTest.VerifyIntegrityMismatch
+ 34/466 Test  #34: SecurityServiceTest.VerifyIntegrityMismatch ............................................   Passed    0.03 sec
+        Start  35: SecurityServiceTest.VerifyIntegrityNoHashFile
+ 35/466 Test  #35: SecurityServiceTest.VerifyIntegrityNoHashFile ..........................................   Passed    0.02 sec
+        Start  36: SandboxTest.R_BlocksSystem
+ 36/466 Test  #36: SandboxTest.R_BlocksSystem .............................................................   Passed    0.02 sec
+        Start  37: SandboxTest.R_BlocksSystem2
+ 37/466 Test  #37: SandboxTest.R_BlocksSystem2 ............................................................   Passed    0.02 sec
+        Start  38: SandboxTest.R_BlocksShell
+ 38/466 Test  #38: SandboxTest.R_BlocksShell ..............................................................   Passed    0.02 sec
+        Start  39: SandboxTest.R_BlocksShellExec
+ 39/466 Test  #39: SandboxTest.R_BlocksShellExec ..........................................................   Passed    0.02 sec
+        Start  40: SandboxTest.R_BlocksPipe
+ 40/466 Test  #40: SandboxTest.R_BlocksPipe ...............................................................   Passed    0.02 sec
+        Start  41: SandboxTest.R_BlocksFileRemove
+ 41/466 Test  #41: SandboxTest.R_BlocksFileRemove .........................................................   Passed    0.02 sec
+        Start  42: SandboxTest.R_BlocksUnlink
+ 42/466 Test  #42: SandboxTest.R_BlocksUnlink .............................................................   Passed    0.02 sec
+        Start  43: SandboxTest.R_BlocksFileRename
+ 43/466 Test  #43: SandboxTest.R_BlocksFileRename .........................................................   Passed    0.02 sec
+        Start  44: SandboxTest.R_BlocksFileCopy
+ 44/466 Test  #44: SandboxTest.R_BlocksFileCopy ...........................................................   Passed    0.02 sec
+        Start  45: SandboxTest.R_BlocksFileCreate
+ 45/466 Test  #45: SandboxTest.R_BlocksFileCreate .........................................................   Passed    0.02 sec
+        Start  46: SandboxTest.R_BlocksDownloadFile
+ 46/466 Test  #46: SandboxTest.R_BlocksDownloadFile .......................................................   Passed    0.02 sec
+        Start  47: SandboxTest.R_BlocksUrl
+ 47/466 Test  #47: SandboxTest.R_BlocksUrl ................................................................   Passed    0.02 sec
+        Start  48: SandboxTest.R_BlocksSocketConnection
+ 48/466 Test  #48: SandboxTest.R_BlocksSocketConnection ...................................................   Passed    0.02 sec
+        Start  49: SandboxTest.R_BlocksEvalParse
+ 49/466 Test  #49: SandboxTest.R_BlocksEvalParse ..........................................................   Passed    0.02 sec
+        Start  50: SandboxTest.R_BlocksDoCall
+ 50/466 Test  #50: SandboxTest.R_BlocksDoCall .............................................................   Passed    0.02 sec
+        Start  51: SandboxTest.R_BlocksMatchFun
+ 51/466 Test  #51: SandboxTest.R_BlocksMatchFun ...........................................................   Passed    0.02 sec
+        Start  52: SandboxTest.R_BlocksDynLoad
+ 52/466 Test  #52: SandboxTest.R_BlocksDynLoad ............................................................   Passed    0.02 sec
+        Start  53: SandboxTest.R_BlocksDotC
+ 53/466 Test  #53: SandboxTest.R_BlocksDotC ...............................................................   Passed    0.02 sec
+        Start  54: SandboxTest.R_BlocksDotCall
+ 54/466 Test  #54: SandboxTest.R_BlocksDotCall ............................................................   Passed    0.02 sec
+        Start  55: SandboxTest.R_BlocksDotFortran
+ 55/466 Test  #55: SandboxTest.R_BlocksDotFortran .........................................................   Passed    0.02 sec
+        Start  56: SandboxTest.R_BlocksDotExternal
+ 56/466 Test  #56: SandboxTest.R_BlocksDotExternal ........................................................   Passed    0.02 sec
+        Start  57: SandboxTest.R_BlocksSysGetenv
+ 57/466 Test  #57: SandboxTest.R_BlocksSysGetenv ..........................................................   Passed    0.02 sec
+        Start  58: SandboxTest.R_BlocksSysGetenv_CaseInsensitive
+ 58/466 Test  #58: SandboxTest.R_BlocksSysGetenv_CaseInsensitive ..........................................   Passed    0.02 sec
+        Start  59: SandboxTest.R_BlocksSysSetenv
+ 59/466 Test  #59: SandboxTest.R_BlocksSysSetenv ..........................................................   Passed    0.02 sec
+        Start  60: SandboxTest.R_BlocksSetwd
+ 60/466 Test  #60: SandboxTest.R_BlocksSetwd ..............................................................   Passed    0.02 sec
+        Start  61: SandboxTest.R_CaseInsensitive_System
+ 61/466 Test  #61: SandboxTest.R_CaseInsensitive_System ...................................................   Passed    0.02 sec
+        Start  62: SandboxTest.R_CaseInsensitive_DotCall
+ 62/466 Test  #62: SandboxTest.R_CaseInsensitive_DotCall ..................................................   Passed    0.02 sec
+        Start  63: SandboxTest.R_WhitespaceBypass_System
+ 63/466 Test  #63: SandboxTest.R_WhitespaceBypass_System ..................................................   Passed    0.02 sec
+        Start  64: SandboxTest.R_PasteBypass_System
+ 64/466 Test  #64: SandboxTest.R_PasteBypass_System .......................................................   Passed    0.02 sec
+        Start  65: SandboxTest.R_PasteBypass_Shell
+ 65/466 Test  #65: SandboxTest.R_PasteBypass_Shell ........................................................   Passed    0.02 sec
+        Start  66: SandboxTest.R_PasteBypass_Unlink
+ 66/466 Test  #66: SandboxTest.R_PasteBypass_Unlink .......................................................   Passed    0.02 sec
+        Start  67: SandboxTest.R_AssignEnvirBypass
+ 67/466 Test  #67: SandboxTest.R_AssignEnvirBypass ........................................................   Passed    0.02 sec
+        Start  68: SandboxTest.R_BlocksGet
+ 68/466 Test  #68: SandboxTest.R_BlocksGet ................................................................   Passed    0.02 sec
+        Start  69: SandboxTest.R_BlocksGet_DynamicLookup
+ 69/466 Test  #69: SandboxTest.R_BlocksGet_DynamicLookup ..................................................   Passed    0.02 sec
+        Start  70: SandboxTest.R_BlocksSource
+ 70/466 Test  #70: SandboxTest.R_BlocksSource .............................................................   Passed    0.02 sec
+        Start  71: SandboxTest.R_BlocksSource_URL
+ 71/466 Test  #71: SandboxTest.R_BlocksSource_URL .........................................................   Passed    0.02 sec
+        Start  72: SandboxTest.R_BlocksLibrary_Arbitrary
+ 72/466 Test  #72: SandboxTest.R_BlocksLibrary_Arbitrary ..................................................   Passed    0.02 sec
+        Start  73: SandboxTest.R_BlocksOpen
+ 73/466 Test  #73: SandboxTest.R_BlocksOpen ...............................................................   Passed    0.02 sec
+        Start  74: SandboxTest.R_BlocksOpen_Connection
+ 74/466 Test  #74: SandboxTest.R_BlocksOpen_Connection ....................................................   Passed    0.02 sec
+        Start  75: SandboxTest.R_BlocksDotInternal
+ 75/466 Test  #75: SandboxTest.R_BlocksDotInternal ........................................................   Passed    0.02 sec
+        Start  76: SandboxTest.R_BlocksDotInternal_CaseInsensitive
+ 76/466 Test  #76: SandboxTest.R_BlocksDotInternal_CaseInsensitive ........................................   Passed    0.02 sec
+        Start  77: SandboxTest.R_BlocksReadLines_Pipe
+ 77/466 Test  #77: SandboxTest.R_BlocksReadLines_Pipe .....................................................   Passed    0.02 sec
+        Start  78: SandboxTest.R_BlocksReadLines_Pipe_Whitespace
+ 78/466 Test  #78: SandboxTest.R_BlocksReadLines_Pipe_Whitespace ..........................................   Passed    0.02 sec
+        Start  79: SandboxTest.R_BlocksReadLines_Url
+ 79/466 Test  #79: SandboxTest.R_BlocksReadLines_Url ......................................................   Passed    0.02 sec
+        Start  80: SandboxTest.R_BlocksReadLines_SocketConnection
+ 80/466 Test  #80: SandboxTest.R_BlocksReadLines_SocketConnection .........................................   Passed    0.02 sec
+        Start  81: SandboxTest.R_AllowsReadLines_File
+ 81/466 Test  #81: SandboxTest.R_AllowsReadLines_File .....................................................   Passed    0.02 sec
+        Start  82: SandboxTest.R_AllowsReadLines_NConnections
+ 82/466 Test  #82: SandboxTest.R_AllowsReadLines_NConnections .............................................   Passed    0.02 sec
+        Start  83: SandboxTest.R_AllowsArithmetic
+ 83/466 Test  #83: SandboxTest.R_AllowsArithmetic .........................................................   Passed    0.02 sec
+        Start  84: SandboxTest.R_AllowsSqrt
+ 84/466 Test  #84: SandboxTest.R_AllowsSqrt ...............................................................   Passed    0.02 sec
+        Start  85: SandboxTest.R_AllowsPaste
+ 85/466 Test  #85: SandboxTest.R_AllowsPaste ..............................................................   Passed    0.02 sec
+        Start  86: SandboxTest.R_AllowsSum
+ 86/466 Test  #86: SandboxTest.R_AllowsSum ................................................................   Passed    0.02 sec
+        Start  87: SandboxTest.R_BlocksLibrary
+ 87/466 Test  #87: SandboxTest.R_BlocksLibrary ............................................................   Passed    0.02 sec
+        Start  88: SandboxTest.R_AllowsDataFrame
+ 88/466 Test  #88: SandboxTest.R_AllowsDataFrame ..........................................................   Passed    0.02 sec
+        Start  89: SandboxTest.R_AllowsProcTime
+ 89/466 Test  #89: SandboxTest.R_AllowsProcTime ...........................................................   Passed    0.02 sec
+        Start  90: SandboxTest.R_AllowsLm
+ 90/466 Test  #90: SandboxTest.R_AllowsLm .................................................................   Passed    0.02 sec
+        Start  91: SandboxTest.R_AllowsPlot
+ 91/466 Test  #91: SandboxTest.R_AllowsPlot ...............................................................   Passed    0.02 sec
+        Start  92: SandboxTest.R_AllowsRVersion
+ 92/466 Test  #92: SandboxTest.R_AllowsRVersion ...........................................................   Passed    0.02 sec
+        Start  93: SandboxTest.Julia_BlocksRun
+ 93/466 Test  #93: SandboxTest.Julia_BlocksRun ............................................................   Passed    0.02 sec
+        Start  94: SandboxTest.Julia_BlocksRunParen
+ 94/466 Test  #94: SandboxTest.Julia_BlocksRunParen .......................................................   Passed    0.02 sec
+        Start  95: SandboxTest.Julia_BlocksPipeline
+ 95/466 Test  #95: SandboxTest.Julia_BlocksPipeline .......................................................   Passed    0.02 sec
+        Start  96: SandboxTest.Julia_BlocksBacktick
+ 96/466 Test  #96: SandboxTest.Julia_BlocksBacktick .......................................................   Passed    0.02 sec
+        Start  97: SandboxTest.Julia_BlocksRm
+ 97/466 Test  #97: SandboxTest.Julia_BlocksRm .............................................................   Passed    0.02 sec
+        Start  98: SandboxTest.Julia_BlocksMv
+ 98/466 Test  #98: SandboxTest.Julia_BlocksMv .............................................................   Passed    0.02 sec
+        Start  99: SandboxTest.Julia_BlocksCp
+ 99/466 Test  #99: SandboxTest.Julia_BlocksCp .............................................................   Passed    0.02 sec
+        Start 100: SandboxTest.Julia_BlocksMkpath
+100/466 Test #100: SandboxTest.Julia_BlocksMkpath .........................................................   Passed    0.02 sec
+        Start 101: SandboxTest.Julia_BlocksCcall
+101/466 Test #101: SandboxTest.Julia_BlocksCcall ..........................................................   Passed    0.02 sec
+        Start 102: SandboxTest.Julia_BlocksAtCcall
+102/466 Test #102: SandboxTest.Julia_BlocksAtCcall ........................................................   Passed    0.02 sec
+        Start 103: SandboxTest.Julia_BlocksCglobal
+103/466 Test #103: SandboxTest.Julia_BlocksCglobal ........................................................   Passed    0.02 sec
+        Start 104: SandboxTest.Julia_BlocksEval
+104/466 Test #104: SandboxTest.Julia_BlocksEval ...........................................................   Passed    0.02 sec
+        Start 105: SandboxTest.Julia_BlocksMetaParse
+105/466 Test #105: SandboxTest.Julia_BlocksMetaParse ......................................................   Passed    0.02 sec
+        Start 106: SandboxTest.Julia_BlocksInclude
+106/466 Test #106: SandboxTest.Julia_BlocksInclude ........................................................   Passed    0.02 sec
+        Start 107: SandboxTest.Julia_BlocksUnsafeLoad
+107/466 Test #107: SandboxTest.Julia_BlocksUnsafeLoad .....................................................   Passed    0.02 sec
+        Start 108: SandboxTest.Julia_BlocksUnsafeStore
+108/466 Test #108: SandboxTest.Julia_BlocksUnsafeStore ....................................................   Passed    0.02 sec
+        Start 109: SandboxTest.Julia_BlocksUnsafePointer
+109/466 Test #109: SandboxTest.Julia_BlocksUnsafePointer ..................................................   Passed    0.02 sec
+        Start 110: SandboxTest.Julia_BlocksDownload
+110/466 Test #110: SandboxTest.Julia_BlocksDownload .......................................................   Passed    0.02 sec
+        Start 111: SandboxTest.Julia_BlocksUnsafePointerToObjref
+111/466 Test #111: SandboxTest.Julia_BlocksUnsafePointerToObjref ..........................................   Passed    0.02 sec
+        Start 112: SandboxTest.Julia_BlocksUnsafeWrap
+112/466 Test #112: SandboxTest.Julia_BlocksUnsafeWrap .....................................................   Passed    0.02 sec
+        Start 113: SandboxTest.Julia_BlocksENV_DictAccess
+113/466 Test #113: SandboxTest.Julia_BlocksENV_DictAccess .................................................   Passed    0.02 sec
+        Start 114: SandboxTest.Julia_BlocksENV_Standalone
+114/466 Test #114: SandboxTest.Julia_BlocksENV_Standalone .................................................   Passed    0.02 sec
+        Start 115: SandboxTest.Julia_BlocksENV_HasKey
+115/466 Test #115: SandboxTest.Julia_BlocksENV_HasKey .....................................................   Passed    0.02 sec
+        Start 116: SandboxTest.Julia_BlocksENV_Assignment
+116/466 Test #116: SandboxTest.Julia_BlocksENV_Assignment .................................................   Passed    0.02 sec
+        Start 117: SandboxTest.Julia_BlocksOpen_Backtick
+117/466 Test #117: SandboxTest.Julia_BlocksOpen_Backtick ..................................................   Passed    0.02 sec
+        Start 118: SandboxTest.Julia_BlocksOpen_Cmd
+118/466 Test #118: SandboxTest.Julia_BlocksOpen_Cmd .......................................................   Passed    0.02 sec
+        Start 119: SandboxTest.Julia_BlocksSocketsConnect
+119/466 Test #119: SandboxTest.Julia_BlocksSocketsConnect .................................................   Passed    0.02 sec
+        Start 120: SandboxTest.Julia_BlocksSocketsConnect_CaseInsensitive
+120/466 Test #120: SandboxTest.Julia_BlocksSocketsConnect_CaseInsensitive .................................   Passed    0.02 sec
+        Start 121: SandboxTest.Julia_AllowsArithmetic
+121/466 Test #121: SandboxTest.Julia_AllowsArithmetic .....................................................   Passed    0.02 sec
+        Start 122: SandboxTest.Julia_AllowsSqrt
+122/466 Test #122: SandboxTest.Julia_AllowsSqrt ...........................................................   Passed    0.02 sec
+        Start 123: SandboxTest.Julia_AllowsString
+123/466 Test #123: SandboxTest.Julia_AllowsString .........................................................   Passed    0.02 sec
+        Start 124: SandboxTest.Julia_AllowsArray
+124/466 Test #124: SandboxTest.Julia_AllowsArray ..........................................................   Passed    0.02 sec
+        Start 125: SandboxTest.Julia_AllowsMap
+125/466 Test #125: SandboxTest.Julia_AllowsMap ............................................................   Passed    0.02 sec
+        Start 126: SandboxTest.Python_BlocksOsSystem
+126/466 Test #126: SandboxTest.Python_BlocksOsSystem ......................................................   Passed    0.02 sec
+        Start 127: SandboxTest.Python_BlocksOsPopen
+127/466 Test #127: SandboxTest.Python_BlocksOsPopen .......................................................   Passed    0.02 sec
+        Start 128: SandboxTest.Python_BlocksSubprocessCall
+128/466 Test #128: SandboxTest.Python_BlocksSubprocessCall ................................................   Passed    0.02 sec
+        Start 129: SandboxTest.Python_BlocksSubprocessRun
+129/466 Test #129: SandboxTest.Python_BlocksSubprocessRun .................................................   Passed    0.02 sec
+        Start 130: SandboxTest.Python_BlocksSubprocessPopen
+130/466 Test #130: SandboxTest.Python_BlocksSubprocessPopen ...............................................   Passed    0.02 sec
+        Start 131: SandboxTest.Python_BlocksSubprocessCheckOutput
+131/466 Test #131: SandboxTest.Python_BlocksSubprocessCheckOutput .........................................   Passed    0.02 sec
+        Start 132: SandboxTest.Python_BlocksSubprocessCheckCall
+132/466 Test #132: SandboxTest.Python_BlocksSubprocessCheckCall ...........................................   Passed    0.02 sec
+        Start 133: SandboxTest.Python_BlocksOsRemove
+133/466 Test #133: SandboxTest.Python_BlocksOsRemove ......................................................   Passed    0.02 sec
+        Start 134: SandboxTest.Python_BlocksOsUnlink
+134/466 Test #134: SandboxTest.Python_BlocksOsUnlink ......................................................   Passed    0.02 sec
+        Start 135: SandboxTest.Python_BlocksOsRmdir
+135/466 Test #135: SandboxTest.Python_BlocksOsRmdir .......................................................   Passed    0.02 sec
+        Start 136: SandboxTest.Python_BlocksOsRename
+136/466 Test #136: SandboxTest.Python_BlocksOsRename ......................................................   Passed    0.02 sec
+        Start 137: SandboxTest.Python_BlocksShutilRmtree
+137/466 Test #137: SandboxTest.Python_BlocksShutilRmtree ..................................................   Passed    0.02 sec
+        Start 138: SandboxTest.Python_BlocksShutilMove
+138/466 Test #138: SandboxTest.Python_BlocksShutilMove ....................................................   Passed    0.02 sec
+        Start 139: SandboxTest.Python_BlocksShutilCopy
+139/466 Test #139: SandboxTest.Python_BlocksShutilCopy ....................................................   Passed    0.02 sec
+        Start 140: SandboxTest.Python_BlocksExec
+140/466 Test #140: SandboxTest.Python_BlocksExec ..........................................................   Passed    0.02 sec
+        Start 141: SandboxTest.Python_BlocksEval
+141/466 Test #141: SandboxTest.Python_BlocksEval ..........................................................   Passed    0.02 sec
+        Start 142: SandboxTest.Python_BlocksCompile
+142/466 Test #142: SandboxTest.Python_BlocksCompile .......................................................   Passed    0.02 sec
+        Start 143: SandboxTest.Python_BlocksDunderImport
+143/466 Test #143: SandboxTest.Python_BlocksDunderImport ..................................................   Passed    0.02 sec
+        Start 144: SandboxTest.Python_BlocksImportlib
+144/466 Test #144: SandboxTest.Python_BlocksImportlib .....................................................   Passed    0.02 sec
+        Start 145: SandboxTest.Python_BlocksCtypesCdll
+145/466 Test #145: SandboxTest.Python_BlocksCtypesCdll ....................................................   Passed    0.02 sec
+        Start 146: SandboxTest.Python_BlocksCtypesWindll
+146/466 Test #146: SandboxTest.Python_BlocksCtypesWindll ..................................................   Passed    0.02 sec
+        Start 147: SandboxTest.Python_BlocksCtypesCDLL
+147/466 Test #147: SandboxTest.Python_BlocksCtypesCDLL ....................................................   Passed    0.02 sec
+        Start 148: SandboxTest.Python_BlocksCtypesWinDLL
+148/466 Test #148: SandboxTest.Python_BlocksCtypesWinDLL ..................................................   Passed    0.02 sec
+        Start 149: SandboxTest.Python_BlocksUrllib
+149/466 Test #149: SandboxTest.Python_BlocksUrllib ........................................................   Passed    0.02 sec
+        Start 150: SandboxTest.Python_BlocksSocket
+150/466 Test #150: SandboxTest.Python_BlocksSocket ........................................................   Passed    0.02 sec
+        Start 151: SandboxTest.Python_BlocksHttpClient
+151/466 Test #151: SandboxTest.Python_BlocksHttpClient ....................................................   Passed    0.02 sec
+        Start 152: SandboxTest.Python_BlocksOsEnviron
+152/466 Test #152: SandboxTest.Python_BlocksOsEnviron .....................................................   Passed    0.02 sec
+        Start 153: SandboxTest.Python_BlocksOsPutenv
+153/466 Test #153: SandboxTest.Python_BlocksOsPutenv ......................................................   Passed    0.02 sec
+        Start 154: SandboxTest.Python_BlocksOsChdir
+154/466 Test #154: SandboxTest.Python_BlocksOsChdir .......................................................   Passed    0.02 sec
+        Start 155: SandboxTest.Python_WhitespaceBypass_OsSystem
+155/466 Test #155: SandboxTest.Python_WhitespaceBypass_OsSystem ...........................................   Passed    0.02 sec
+        Start 156: SandboxTest.Python_WhitespaceBypass_OsSystemParen
+156/466 Test #156: SandboxTest.Python_WhitespaceBypass_OsSystemParen ......................................   Passed    0.02 sec
+        Start 157: SandboxTest.Python_CaseBypass_Upper
+157/466 Test #157: SandboxTest.Python_CaseBypass_Upper ....................................................   Passed    0.02 sec
+        Start 158: SandboxTest.Python_CaseBypass_Mixed
+158/466 Test #158: SandboxTest.Python_CaseBypass_Mixed ....................................................   Passed    0.02 sec
+        Start 159: SandboxTest.Python_GetattrBypass
+159/466 Test #159: SandboxTest.Python_GetattrBypass .......................................................   Passed    0.02 sec
+        Start 160: SandboxTest.Python_StringConcatBypass
+160/466 Test #160: SandboxTest.Python_StringConcatBypass ..................................................   Passed    0.02 sec
+        Start 161: SandboxTest.Python_AllowsImportPandas
+161/466 Test #161: SandboxTest.Python_AllowsImportPandas ..................................................   Passed    0.02 sec
+        Start 162: SandboxTest.Python_AllowsDescribe
+162/466 Test #162: SandboxTest.Python_AllowsDescribe ......................................................   Passed    0.02 sec
+        Start 163: SandboxTest.Python_AllowsNpMean
+163/466 Test #163: SandboxTest.Python_AllowsNpMean ........................................................   Passed    0.02 sec
+        Start 164: SandboxTest.Python_AllowsLen
+164/466 Test #164: SandboxTest.Python_AllowsLen ...........................................................   Passed    0.02 sec
+        Start 165: SandboxTest.Python_AllowsArithmetic
+165/466 Test #165: SandboxTest.Python_AllowsArithmetic ....................................................   Passed    0.02 sec
+        Start 166: SandboxTest.Python_AllowsPrint
+166/466 Test #166: SandboxTest.Python_AllowsPrint .........................................................   Passed    0.02 sec
+        Start 167: SandboxTest.Python_AllowsListComprehension
+167/466 Test #167: SandboxTest.Python_AllowsListComprehension .............................................   Passed    0.02 sec
+        Start 168: SandboxTest.Python_AllowsStringFormat
+168/466 Test #168: SandboxTest.Python_AllowsStringFormat ..................................................   Passed    0.02 sec
+        Start 169: PythonSandboxPBT.Property5_BlocksAllDangerousPatterns
+169/466 Test #169: PythonSandboxPBT.Property5_BlocksAllDangerousPatterns ..................................   Passed    0.02 sec
+        Start 170: PythonSandboxPBT.Property7_AllowsSafePythonCode
+170/466 Test #170: PythonSandboxPBT.Property7_AllowsSafePythonCode ........................................   Passed    0.02 sec
+        Start 171: PythonSandboxPBT.Property8_IdempotentValidation
+171/466 Test #171: PythonSandboxPBT.Property8_IdempotentValidation ........................................   Passed    0.02 sec
+        Start 172: ConfigGettersTest.GetCallTimeoutMs_Returns600000WhenEmpty
+172/466 Test #172: ConfigGettersTest.GetCallTimeoutMs_Returns600000WhenEmpty ..............................   Passed    0.02 sec
+        Start 173: ConfigGettersTest.GetMaxRetries_Returns2WhenEmpty
+173/466 Test #173: ConfigGettersTest.GetMaxRetries_Returns2WhenEmpty ......................................   Passed    0.02 sec
+        Start 174: ConfigGettersTest.IsSandboxEnabled_ReturnsTrueWhenEmpty
+174/466 Test #174: ConfigGettersTest.IsSandboxEnabled_ReturnsTrueWhenEmpty ................................   Passed    0.02 sec
+        Start 175: ConfigGettersTest.GetGraphicsDirectory_ReturnsDefaultWhenEmpty
+175/466 Test #175: ConfigGettersTest.GetGraphicsDirectory_ReturnsDefaultWhenEmpty .........................   Passed    0.02 sec
+        Start 176: ConfigJsonTest.ValidConfigParsesCorrectly
+176/466 Test #176: ConfigJsonTest.ValidConfigParsesCorrectly ..............................................   Passed    0.02 sec
+        Start 177: ConfigJsonTest.MissingKeysReturnDefaults
+177/466 Test #177: ConfigJsonTest.MissingKeysReturnDefaults ...............................................   Passed    0.02 sec
+        Start 178: ConfigJsonTest.MalformedJsonReportsError
+178/466 Test #178: ConfigJsonTest.MalformedJsonReportsError ...............................................   Passed    0.02 sec
+        Start 179: ConfigPathValidation.NormalPathIsValid
+179/466 Test #179: ConfigPathValidation.NormalPathIsValid .................................................   Passed    0.02 sec
+        Start 180: ConfigPathValidation.EmptyPathIsValid
+180/466 Test #180: ConfigPathValidation.EmptyPathIsValid ..................................................   Passed    0.02 sec
+        Start 181: ConfigPathValidation.PathTraversalBlocked
+181/466 Test #181: ConfigPathValidation.PathTraversalBlocked ..............................................   Passed    0.02 sec
+        Start 182: ConfigPathValidation.CommandInjectionBlocked
+182/466 Test #182: ConfigPathValidation.CommandInjectionBlocked ...........................................   Passed    0.02 sec
+        Start 183: TypeConversionsTest.WideStringToUtf8_ThreadSafety
+183/466 Test #183: TypeConversionsTest.WideStringToUtf8_ThreadSafety ......................................   Passed    0.02 sec
+        Start 184: TypeConversionsTest.XLOPERToString_MultiByte
+184/466 Test #184: TypeConversionsTest.XLOPERToString_MultiByte ...........................................   Passed    0.02 sec
+        Start 185: TypeConversionsTest.XLOPERToVariable_Matrix
+185/466 Test #185: TypeConversionsTest.XLOPERToVariable_Matrix ............................................   Passed    0.02 sec
+        Start 186: CallbackBehaviorTest.TracksRegistrationCalls
+186/466 Test #186: CallbackBehaviorTest.TracksRegistrationCalls ...........................................   Passed    0.02 sec
+        Start 187: CallbackBehaviorTest.RoutesCOMCallback
+187/466 Test #187: CallbackBehaviorTest.RoutesCOMCallback .................................................   Passed    0.02 sec
+        Start 188: BasicFunctionsTest.RJVersionReturnsAllocatedString
+188/466 Test #188: BasicFunctionsTest.RJVersionReturnsAllocatedString .....................................   Passed    0.02 sec
+        Start 189: BasicFunctionsTest.RJFunctionCall_HandlesOutOfBoundsIndex
+189/466 Test #189: BasicFunctionsTest.RJFunctionCall_HandlesOutOfBoundsIndex ..............................   Passed    0.02 sec
+        Start 190: BasicFunctionsTest.RJExecGeneric_HandlesInvalidInputType
+190/466 Test #190: BasicFunctionsTest.RJExecGeneric_HandlesInvalidInputType ...............................   Passed    0.02 sec
+        Start 191: BasicFunctionsTest.RJCallGeneric_HandlesInvalidInputType
+191/466 Test #191: BasicFunctionsTest.RJCallGeneric_HandlesInvalidInputType ...............................   Passed    0.02 sec
+        Start 192: COMObjectMapTest.MapObject_FailsGracefullyWithNullDispatch
+192/466 Test #192: COMObjectMapTest.MapObject_FailsGracefullyWithNullDispatch .............................   Passed    0.02 sec
+        Start 193: COMObjectMapTest.InvokeCOMFunction_InvalidPointerReturnsError
+193/466 Test #193: COMObjectMapTest.InvokeCOMFunction_InvalidPointerReturnsError ..........................   Passed    0.02 sec
+        Start 194: COMObjectMapTest.RemoveCOMPointer_ReleasesMemory
+194/466 Test #194: COMObjectMapTest.RemoveCOMPointer_ReleasesMemory .......................................   Passed    0.02 sec
+        Start 195: LanguageServiceTest.ValidFile_ChecksExtensionsCorrectly
+195/466 Test #195: LanguageServiceTest.ValidFile_ChecksExtensionsCorrectly ................................   Passed    0.02 sec
+        Start 196: LanguageServiceTest.InterpolateString_ReplacesTokens
+196/466 Test #196: LanguageServiceTest.InterpolateString_ReplacesTokens ...................................   Passed    0.02 sec
+        Start 197: LanguageServiceTest.LoadFunctionFiles_ReadsOnlyValidFilesOfTheDirectory
+197/466 Test #197: LanguageServiceTest.LoadFunctionFiles_ReadsOnlyValidFilesOfTheDirectory ................   Passed    0.02 sec
+        Start 198: LanguageServiceTest.LoadFunctionFiles_EmptyOrMissingDirectoryLoadsNothing
+198/466 Test #198: LanguageServiceTest.LoadFunctionFiles_EmptyOrMissingDirectoryLoadsNothing ..............   Passed    0.02 sec
+        Start 199: IPCIntegrationTest.FullNamedPipeLifecycle_ConnectsAndSendsProtobuf
+199/466 Test #199: IPCIntegrationTest.FullNamedPipeLifecycle_ConnectsAndSendsProtobuf .....................   Passed    0.13 sec
+        Start 200: ConsoleIndependenceTests.CoreHasNoConsoleIncludes
+200/466 Test #200: ConsoleIndependenceTests.CoreHasNoConsoleIncludes ......................................   Passed    0.03 sec
+        Start 201: ConsoleIndependenceTests.CommonHasNoConsoleIncludes
+201/466 Test #201: ConsoleIndependenceTests.CommonHasNoConsoleIncludes ....................................   Passed    0.03 sec
+        Start 202: ConsoleIndependenceTests.ConsoleDirectoryDoesNotExist
+202/466 Test #202: ConsoleIndependenceTests.ConsoleDirectoryDoesNotExist ..................................   Passed    0.02 sec
+        Start 203: ConfigTimeoutTest.NonExistentLanguage_ReturnsGlobalDefault
+203/466 Test #203: ConfigTimeoutTest.NonExistentLanguage_ReturnsGlobalDefault .............................   Passed    0.02 sec
+        Start 204: ConfigTimeoutTest.EmptyLanguageName_ReturnsGlobalDefault
+204/466 Test #204: ConfigTimeoutTest.EmptyLanguageName_ReturnsGlobalDefault ...............................   Passed    0.02 sec
+        Start 205: ConfigTimeoutTest.GlobalDefault_Is600000
+205/466 Test #205: ConfigTimeoutTest.GlobalDefault_Is600000 ...............................................   Passed    0.02 sec
+        Start 206: TimeoutClampingLogic.ValidValue_ReturnedAsIs
+206/466 Test #206: TimeoutClampingLogic.ValidValue_ReturnedAsIs ...........................................   Passed    0.02 sec
+        Start 207: TimeoutClampingLogic.BoundaryLow_1000_ReturnedAsIs
+207/466 Test #207: TimeoutClampingLogic.BoundaryLow_1000_ReturnedAsIs .....................................   Passed    0.02 sec
+        Start 208: TimeoutClampingLogic.BoundaryHigh_1800000_ReturnedAsIs
+208/466 Test #208: TimeoutClampingLogic.BoundaryHigh_1800000_ReturnedAsIs .................................   Passed    0.02 sec
+        Start 209: TimeoutClampingLogic.BelowRange_500_ClampedTo1000
+209/466 Test #209: TimeoutClampingLogic.BelowRange_500_ClampedTo1000 ......................................   Passed    0.02 sec
+        Start 210: TimeoutClampingLogic.BelowRange_1_ClampedTo1000
+210/466 Test #210: TimeoutClampingLogic.BelowRange_1_ClampedTo1000 ........................................   Passed    0.02 sec
+        Start 211: TimeoutClampingLogic.AboveRange_2000000_ClampedTo1800000
+211/466 Test #211: TimeoutClampingLogic.AboveRange_2000000_ClampedTo1800000 ...............................   Passed    0.02 sec
+        Start 212: TimeoutClampingLogic.Zero_FallsBackToGlobal
+212/466 Test #212: TimeoutClampingLogic.Zero_FallsBackToGlobal ............................................   Passed    0.02 sec
+        Start 213: TimeoutClampingLogic.Negative_FallsBackToGlobal
+213/466 Test #213: TimeoutClampingLogic.Negative_FallsBackToGlobal ........................................   Passed    0.02 sec
+        Start 214: TimeoutClampingLogic.MidRange_ReturnedAsIs
+214/466 Test #214: TimeoutClampingLogic.MidRange_ReturnedAsIs .............................................   Passed    0.02 sec
+        Start 215: HealthStatusTest.EnumValuesExistAndAreDistinct
+215/466 Test #215: HealthStatusTest.EnumValuesExistAndAreDistinct .........................................   Passed    0.02 sec
+        Start 216: HealthStatusTest.UnknownIsNotHealthy
+216/466 Test #216: HealthStatusTest.UnknownIsNotHealthy ...................................................   Passed    0.02 sec
+        Start 217: HealthStatusTest.UnavailableIsNotHealthy
+217/466 Test #217: HealthStatusTest.UnavailableIsNotHealthy ...............................................   Passed    0.02 sec
+        Start 218: HealthStatusTest.EnumCanBeCompared
+218/466 Test #218: HealthStatusTest.EnumCanBeCompared .....................................................   Passed    0.02 sec
+        Start 219: ErrorMessageTest.BrokenPipe_ContainsLanguageName
+219/466 Test #219: ErrorMessageTest.BrokenPipe_ContainsLanguageName .......................................   Passed    0.02 sec
+        Start 220: ErrorMessageTest.BrokenPipe_ContainsRestartGuidance
+220/466 Test #220: ErrorMessageTest.BrokenPipe_ContainsRestartGuidance ....................................   Passed    0.02 sec
+        Start 221: ErrorMessageTest.Timeout_ContainsLanguageName
+221/466 Test #221: ErrorMessageTest.Timeout_ContainsLanguageName ..........................................   Passed    0.02 sec
+        Start 222: ErrorMessageTest.Timeout_ContainsSeconds
+222/466 Test #222: ErrorMessageTest.Timeout_ContainsSeconds ...............................................   Passed    0.02 sec
+        Start 223: ErrorMessageTest.Timeout_ContainsCheckLogGuidance
+223/466 Test #223: ErrorMessageTest.Timeout_ContainsCheckLogGuidance ......................................   Passed    0.02 sec
+        Start 224: ErrorMessageTest.MaxRetries_ContainsLanguageName
+224/466 Test #224: ErrorMessageTest.MaxRetries_ContainsLanguageName .......................................   Passed    0.02 sec
+        Start 225: ErrorMessageTest.MaxRetries_ContainsCount
+225/466 Test #225: ErrorMessageTest.MaxRetries_ContainsCount ..............................................   Passed    0.02 sec
+        Start 226: ErrorMessageTest.MaxRetries_ContainsRestartGuidance
+226/466 Test #226: ErrorMessageTest.MaxRetries_ContainsRestartGuidance ....................................   Passed    0.02 sec
+        Start 227: ErrorMessageTest.DeadProcess_ContainsLanguageName
+227/466 Test #227: ErrorMessageTest.DeadProcess_ContainsLanguageName ......................................   Passed    0.02 sec
+        Start 228: ErrorMessageTest.DeadProcess_ContainsExitCode
+228/466 Test #228: ErrorMessageTest.DeadProcess_ContainsExitCode ..........................................   Passed    0.02 sec
+        Start 229: ErrorMessageTest.ProcessNotRunning_ContainsLanguageName
+229/466 Test #229: ErrorMessageTest.ProcessNotRunning_ContainsLanguageName ................................   Passed    0.02 sec
+        Start 230: ErrorMessageTest.ProcessNotRunning_ContainsExitCode
+230/466 Test #230: ErrorMessageTest.ProcessNotRunning_ContainsExitCode ....................................   Passed    0.02 sec
+        Start 231: ErrorMessageTest.NotConnected_ContainsLanguageName
+231/466 Test #231: ErrorMessageTest.NotConnected_ContainsLanguageName .....................................   Passed    0.02 sec
+        Start 232: ErrorMessageTest.ParseError_ContainsLanguageName
+232/466 Test #232: ErrorMessageTest.ParseError_ContainsLanguageName .......................................   Passed    0.02 sec
+        Start 233: ErrorMessageTest.Unavailable_ContainsLanguageName
+233/466 Test #233: ErrorMessageTest.Unavailable_ContainsLanguageName ......................................   Passed    0.02 sec
+        Start 234: ErrorMessageTest.AllFormats_WorkWithLongLanguageName
+234/466 Test #234: ErrorMessageTest.AllFormats_WorkWithLongLanguageName ...................................   Passed    0.02 sec
+        Start 235: ReliabilityPBT.Property5_TimeoutValueClamping
+235/466 Test #235: ReliabilityPBT.Property5_TimeoutValueClamping ..........................................   Passed    0.02 sec
+        Start 236: ReliabilityPBT.Property2_ErrorMessagesContainLanguageName
+236/466 Test #236: ReliabilityPBT.Property2_ErrorMessagesContainLanguageName ..............................   Passed    0.02 sec
+        Start 237: ReliabilityPBT.Property3_ErrorMessageFormattingIncludesContextValues
+237/466 Test #237: ReliabilityPBT.Property3_ErrorMessageFormattingIncludesContextValues ...................   Passed    0.02 sec
+        Start 238: WebView2PBT.Property2_SizeBasedRoutingThreshold
+238/466 Test #238: WebView2PBT.Property2_SizeBasedRoutingThreshold ........................................   Passed    0.02 sec
+        Start 239: WebView2PBT.Property3_ContentTypeDetection
+239/466 Test #239: WebView2PBT.Property3_ContentTypeDetection .............................................   Passed    0.02 sec
+        Start 240: WebView2PBT.Property9_ConfigurationIntegerClamping
+240/466 Test #240: WebView2PBT.Property9_ConfigurationIntegerClamping .....................................   Passed    0.02 sec
+        Start 241: WebView2PBT.Property11_ViewerIdFormat
+241/466 Test #241: WebView2PBT.Property11_ViewerIdFormat ..................................................   Passed    0.02 sec
+        Start 242: WebView2PBT.Property20_ExportFilenameSanitization
+242/466 Test #242: WebView2PBT.Property20_ExportFilenameSanitization ......................................   Passed    0.02 sec
+        Start 243: E2ETest.FuncTemplatesHaveNevenCategory
+243/466 Test #243: E2ETest.FuncTemplatesHaveNevenCategory .................................................   Passed    0.02 sec
+        Start 244: E2ETest.CallTemplatesHaveNevenCategory
+244/466 Test #244: E2ETest.CallTemplatesHaveNevenCategory .................................................   Passed    0.02 sec
+        Start 245: E2ETest.FuncTemplatesUseNevenPrefix
+245/466 Test #245: E2ETest.FuncTemplatesUseNevenPrefix ....................................................   Passed    0.02 sec
+        Start 246: E2ETest.CallTemplatesUseNevenPrefix
+246/466 Test #246: E2ETest.CallTemplatesUseNevenPrefix ....................................................   Passed    0.02 sec
+        Start 247: E2ETest.ConfigServiceUsesNevenKey
+247/466 Test #247: E2ETest.ConfigServiceUsesNevenKey ......................................................   Passed    0.02 sec
+        Start 248: E2ETest.SandboxBlocksInclude
+248/466 Test #248: E2ETest.SandboxBlocksInclude ...........................................................   Passed    0.02 sec
+        Start 249: E2ETest.SandboxAllowsSqrt
+249/466 Test #249: E2ETest.SandboxAllowsSqrt ..............................................................   Passed    0.02 sec
+        Start 250: E2ETest.VersionContainsNeven
+250/466 Test #250: E2ETest.VersionContainsNeven ...........................................................   Passed    0.02 sec
+        Start 251: NewFunctionsSandboxTest.R_AllowsPivotCall
+251/466 Test #251: NewFunctionsSandboxTest.R_AllowsPivotCall ..............................................   Passed    0.02 sec
+        Start 252: NewFunctionsSandboxTest.R_AllowsPlotlyCall
+252/466 Test #252: NewFunctionsSandboxTest.R_AllowsPlotlyCall .............................................   Passed    0.02 sec
+        Start 253: NewFunctionsSandboxTest.R_AllowsJsonliteCall
+253/466 Test #253: NewFunctionsSandboxTest.R_AllowsJsonliteCall ...........................................   Passed    0.02 sec
+        Start 254: NewFunctionsSandboxTest.R_AllowsHtmlwidgetsCall
+254/466 Test #254: NewFunctionsSandboxTest.R_AllowsHtmlwidgetsCall ........................................   Passed    0.02 sec
+        Start 255: NewFunctionsSandboxTest.R_AllowsWriteLines
+255/466 Test #255: NewFunctionsSandboxTest.R_AllowsWriteLines .............................................   Passed    0.02 sec
+        Start 256: NewFunctionsSandboxTest.R_AllowsToJSON
+256/466 Test #256: NewFunctionsSandboxTest.R_AllowsToJSON .................................................   Passed    0.02 sec
+        Start 257: NewFunctionsSandboxTest.R_AllowsSaveWidget
+257/466 Test #257: NewFunctionsSandboxTest.R_AllowsSaveWidget .............................................   Passed    0.02 sec
+        Start 258: NewFunctionsSandboxTest.R_BlocksSystemInPivotContext
+258/466 Test #258: NewFunctionsSandboxTest.R_BlocksSystemInPivotContext ...................................   Passed    0.02 sec
+        Start 259: NewFunctionsSandboxTest.R_BlocksShellInD3Context
+259/466 Test #259: NewFunctionsSandboxTest.R_BlocksShellInD3Context .......................................   Passed    0.02 sec
+        Start 260: NewFunctionsSandboxTest.R_BlocksDownloadFile
+260/466 Test #260: NewFunctionsSandboxTest.R_BlocksDownloadFile ...........................................   Passed    0.02 sec
+        Start 261: NewFunctionsSandboxTest.R_BlocksFileRemove
+261/466 Test #261: NewFunctionsSandboxTest.R_BlocksFileRemove .............................................   Passed    0.02 sec
+        Start 262: NewFunctionsSandboxTest.Julia_AllowsSqrt
+262/466 Test #262: NewFunctionsSandboxTest.Julia_AllowsSqrt ...............................................   Passed    0.02 sec
+        Start 263: NewFunctionsSandboxTest.Julia_AllowsReshape
+263/466 Test #263: NewFunctionsSandboxTest.Julia_AllowsReshape ............................................   Passed    0.02 sec
+        Start 264: NewFunctionsSandboxTest.Julia_BlocksInclude
+264/466 Test #264: NewFunctionsSandboxTest.Julia_BlocksInclude ............................................   Passed    0.02 sec
+        Start 265: NewFunctionsSandboxTest.Julia_BlocksCcall
+265/466 Test #265: NewFunctionsSandboxTest.Julia_BlocksCcall ..............................................   Passed    0.02 sec
+        Start 266: NewFunctionsSandboxTest.SHA256_EvalParseBlocked
+266/466 Test #266: NewFunctionsSandboxTest.SHA256_EvalParseBlocked ........................................   Passed    0.02 sec
+        Start 267: ViewerProfessional_FileDetection.PdfFile_LowerCase
+267/466 Test #267: ViewerProfessional_FileDetection.PdfFile_LowerCase .....................................   Passed    0.02 sec
+        Start 268: ViewerProfessional_FileDetection.PdfFile_UpperCase
+268/466 Test #268: ViewerProfessional_FileDetection.PdfFile_UpperCase .....................................   Passed    0.02 sec
+        Start 269: ViewerProfessional_FileDetection.PdfFile_MixedCase
+269/466 Test #269: ViewerProfessional_FileDetection.PdfFile_MixedCase .....................................   Passed    0.02 sec
+        Start 270: ViewerProfessional_FileDetection.PdfFile_NotTxt
+270/466 Test #270: ViewerProfessional_FileDetection.PdfFile_NotTxt ........................................   Passed    0.02 sec
+        Start 271: ViewerProfessional_FileDetection.TxtFile_LowerCase
+271/466 Test #271: ViewerProfessional_FileDetection.TxtFile_LowerCase .....................................   Passed    0.02 sec
+        Start 272: ViewerProfessional_FileDetection.TxtFile_UpperCase
+272/466 Test #272: ViewerProfessional_FileDetection.TxtFile_UpperCase .....................................   Passed    0.02 sec
+        Start 273: ViewerProfessional_FileDetection.TxtFile_NotPdf
+273/466 Test #273: ViewerProfessional_FileDetection.TxtFile_NotPdf ........................................   Passed    0.02 sec
+        Start 274: ViewerProfessional_FileDetection.DocxFile_LowerCase
+274/466 Test #274: ViewerProfessional_FileDetection.DocxFile_LowerCase ....................................   Passed    0.03 sec
+        Start 275: ViewerProfessional_FileDetection.DocxFile_UpperCase
+275/466 Test #275: ViewerProfessional_FileDetection.DocxFile_UpperCase ....................................   Passed    0.02 sec
+        Start 276: ViewerProfessional_FileDetection.DocxFile_NotDoc
+276/466 Test #276: ViewerProfessional_FileDetection.DocxFile_NotDoc .......................................   Passed    0.02 sec
+        Start 277: ViewerProfessional_FileDetection.DocFile_LowerCase
+277/466 Test #277: ViewerProfessional_FileDetection.DocFile_LowerCase .....................................   Passed    0.02 sec
+        Start 278: ViewerProfessional_FileDetection.DocFile_UpperCase
+278/466 Test #278: ViewerProfessional_FileDetection.DocFile_UpperCase .....................................   Passed    0.02 sec
+        Start 279: ViewerProfessional_FileDetection.DocFile_NotDocx
+279/466 Test #279: ViewerProfessional_FileDetection.DocFile_NotDocx .......................................   Passed    0.02 sec
+        Start 280: ViewerProfessional_FileDetection.HtmlFile_NotPdf
+280/466 Test #280: ViewerProfessional_FileDetection.HtmlFile_NotPdf .......................................   Passed    0.02 sec
+        Start 281: ViewerProfessional_FileDetection.HtmlFile_IsHtml
+281/466 Test #281: ViewerProfessional_FileDetection.HtmlFile_IsHtml .......................................   Passed    0.02 sec
+        Start 282: ViewerProfessional_FileDetection.HtmlFile_NotDocument
+282/466 Test #282: ViewerProfessional_FileDetection.HtmlFile_NotDocument ..................................   Passed    0.02 sec
+        Start 283: ViewerProfessional_FileDetection.MutualExclusivity_Pdf
+283/466 Test #283: ViewerProfessional_FileDetection.MutualExclusivity_Pdf .................................   Passed    0.02 sec
+        Start 284: ViewerProfessional_FileDetection.MutualExclusivity_Txt
+284/466 Test #284: ViewerProfessional_FileDetection.MutualExclusivity_Txt .................................   Passed    0.02 sec
+        Start 285: ViewerProfessional_FileDetection.MutualExclusivity_Docx
+285/466 Test #285: ViewerProfessional_FileDetection.MutualExclusivity_Docx ................................   Passed    0.02 sec
+        Start 286: ViewerProfessional_FileDetection.MutualExclusivity_Doc
+286/466 Test #286: ViewerProfessional_FileDetection.MutualExclusivity_Doc .................................   Passed    0.02 sec
+        Start 287: ViewerProfessional_FileDetection.IsDocumentFile_AllTypes
+287/466 Test #287: ViewerProfessional_FileDetection.IsDocumentFile_AllTypes ...............................   Passed    0.02 sec
+        Start 288: ViewerProfessional_FileDetection.ShortPaths
+288/466 Test #288: ViewerProfessional_FileDetection.ShortPaths ............................................   Passed    0.02 sec
+        Start 289: ViewerProfessional_ContentHash.Deterministic
+289/466 Test #289: ViewerProfessional_ContentHash.Deterministic ...........................................   Passed    0.02 sec
+        Start 290: ViewerProfessional_ContentHash.DifferentContent_DifferentHash
+290/466 Test #290: ViewerProfessional_ContentHash.DifferentContent_DifferentHash ..........................   Passed    0.02 sec
+        Start 291: ViewerProfessional_ContentHash.EmptyString
+291/466 Test #291: ViewerProfessional_ContentHash.EmptyString .............................................   Passed    0.02 sec
+        Start 292: ViewerProfessional_ContentHash.LargeContent
+292/466 Test #292: ViewerProfessional_ContentHash.LargeContent ............................................   Passed    0.02 sec
+        Start 293: ViewerProfessional_TxtWrap.BasicContent
+293/466 Test #293: ViewerProfessional_TxtWrap.BasicContent ................................................   Passed    0.02 sec
+        Start 294: ViewerProfessional_TxtWrap.DarkTheme
+294/466 Test #294: ViewerProfessional_TxtWrap.DarkTheme ...................................................   Passed    0.02 sec
+        Start 295: ViewerProfessional_TxtWrap.HtmlEscaping
+295/466 Test #295: ViewerProfessional_TxtWrap.HtmlEscaping ................................................   Passed    0.02 sec
+        Start 296: ViewerProfessional_TxtWrap.NonExistentFile
+296/466 Test #296: ViewerProfessional_TxtWrap.NonExistentFile .............................................   Passed    0.02 sec
+        Start 297: ViewerProfessional_TxtWrap.ValidHtmlStructure
+297/466 Test #297: ViewerProfessional_TxtWrap.ValidHtmlStructure ..........................................   Passed    0.02 sec
+        Start 298: ViewerProfessional_Pandoc.ConvertWithPandoc_FileNotFound
+298/466 Test #298: ViewerProfessional_Pandoc.ConvertWithPandoc_FileNotFound ...............................   Passed    0.02 sec
+        Start 299: ViewerProfessional_Pandoc.FindPandoc_ReturnsStringOrEmpty
+299/466 Test #299: ViewerProfessional_Pandoc.FindPandoc_ReturnsStringOrEmpty ..............................   Passed    0.02 sec
+        Start 300: ViewerProfessional_SaveRequest.SaveFilterString
+300/466 Test #300: ViewerProfessional_SaveRequest.SaveFilterString ........................................   Passed    0.02 sec
+        Start 301: BuildVerificationTests.CMakeListsContainsGSFlag
+301/466 Test #301: BuildVerificationTests.CMakeListsContainsGSFlag ........................................   Passed    0.02 sec
+        Start 302: BuildVerificationTests.CMakeListsContainsGuardCFFlag
+302/466 Test #302: BuildVerificationTests.CMakeListsContainsGuardCFFlag ...................................   Passed    0.02 sec
+        Start 303: BuildVerificationTests.CMakeListsContainsDynamicBaseFlag
+303/466 Test #303: BuildVerificationTests.CMakeListsContainsDynamicBaseFlag ...............................   Passed    0.02 sec
+        Start 304: BuildVerificationTests.CMakeListsContainsNXCompatFlag
+304/466 Test #304: BuildVerificationTests.CMakeListsContainsNXCompatFlag ..................................   Passed    0.02 sec
+        Start 305: RepoHygieneTests.CIWorkflowHasPermissionsBlock
+305/466 Test #305: RepoHygieneTests.CIWorkflowHasPermissionsBlock .........................................   Passed    0.02 sec
+        Start 306: RepoHygieneTests.CIWorkflowHasContentsReadPermission
+306/466 Test #306: RepoHygieneTests.CIWorkflowHasContentsReadPermission ...................................   Passed    0.02 sec
+        Start 307: RepoHygieneTests.GitignoreExcludesBuildDirectory
+307/466 Test #307: RepoHygieneTests.GitignoreExcludesBuildDirectory .......................................   Passed    0.02 sec
+        Start 308: RepoHygieneTests.GitignoreExcludesNodeModules
+308/466 Test #308: RepoHygieneTests.GitignoreExcludesNodeModules ..........................................   Passed    0.02 sec
+        Start 309: RepoHygieneTests.GitignoreExcludesPdbFiles
+309/466 Test #309: RepoHygieneTests.GitignoreExcludesPdbFiles .............................................   Passed    0.02 sec
+        Start 310: RepoHygieneTests.GitignoreExcludesPycache
+310/466 Test #310: RepoHygieneTests.GitignoreExcludesPycache ..............................................   Passed    0.02 sec
+        Start 311: RepoHygieneTests.GitignoreExcludesNevenConfig
+311/466 Test #311: RepoHygieneTests.GitignoreExcludesNevenConfig ..........................................   Passed    0.02 sec
+        Start 312: RepoHygieneTests.GitignoreExcludesEnvFiles
+312/466 Test #312: RepoHygieneTests.GitignoreExcludesEnvFiles .............................................   Passed    0.02 sec
+        Start 313: RepoHygieneTests.GitignoreExcludesKeyFiles
+313/466 Test #313: RepoHygieneTests.GitignoreExcludesKeyFiles .............................................   Passed    0.02 sec
+        Start 314: RepoHygieneTests.GitignoreExcludesPemFiles
+314/466 Test #314: RepoHygieneTests.GitignoreExcludesPemFiles .............................................   Passed    0.02 sec
+        Start 315: RepoHygieneTests.GitignoreExcludesCrashesDirectory
+315/466 Test #315: RepoHygieneTests.GitignoreExcludesCrashesDirectory .....................................   Passed    0.02 sec
+        Start 316: RepoHygieneTests.DeadCode_JuliaInterface07_DoesNotExist
+316/466 Test #316: RepoHygieneTests.DeadCode_JuliaInterface07_DoesNotExist ................................   Passed    0.02 sec
+        Start 317: RepoHygieneTests.DeadCode_PycacheDirectory_IsNotVersioned
+317/466 Test #317: RepoHygieneTests.DeadCode_PycacheDirectory_IsNotVersioned ..............................   Passed    0.19 sec
+        Start 318: RepoHygieneTests.DeadCode_NevenWebviewDir_DefinedOnce
+318/466 Test #318: RepoHygieneTests.DeadCode_NevenWebviewDir_DefinedOnce ..................................   Passed    0.03 sec
+        Start 319: RepoHygieneTests.RibbonCallbacksAreWiredInTheThreePlaces
+319/466 Test #319: RepoHygieneTests.RibbonCallbacksAreWiredInTheThreePlaces ...............................   Passed    0.02 sec
+        Start 320: RepoHygieneTests.ConfigTemplateDeclaresEnabledForTheThreeEngines
+320/466 Test #320: RepoHygieneTests.ConfigTemplateDeclaresEnabledForTheThreeEngines .......................   Passed    0.02 sec
+        Start 321: RepoHygieneTests.RealConfigIsNotInTheRepository
+321/466 Test #321: RepoHygieneTests.RealConfigIsNotInTheRepository ........................................   Passed    0.02 sec
+        Start 322: RepoHygieneTests.InstallerChecksEveryPermissionOperationExitCode
+322/466 Test #322: RepoHygieneTests.InstallerChecksEveryPermissionOperationExitCode .......................   Passed    0.02 sec
+        Start 323: RepoHygieneTests.ConfigureOnlyDoesNotTouchPermissions
+323/466 Test #323: RepoHygieneTests.ConfigureOnlyDoesNotTouchPermissions ..................................   Passed    0.02 sec
+        Start 324: RepoHygieneTests.AddinPackagesTheConfigTemplate
+324/466 Test #324: RepoHygieneTests.AddinPackagesTheConfigTemplate ........................................   Passed    0.02 sec
+        Start 325: InputSanitizerPBT.ValidPathAccepted
+325/466 Test #325: InputSanitizerPBT.ValidPathAccepted ....................................................   Passed    0.02 sec
+        Start 326: InputSanitizerPBT.InvalidPathRejected
+326/466 Test #326: InputSanitizerPBT.InvalidPathRejected ..................................................   Passed    0.03 sec
+        Start 327: InputSanitizerPBT.ValidArgumentAccepted
+327/466 Test #327: InputSanitizerPBT.ValidArgumentAccepted ................................................   Passed    0.02 sec
+        Start 328: InputSanitizerPBT.InvalidArgumentRejected
+328/466 Test #328: InputSanitizerPBT.InvalidArgumentRejected ..............................................   Passed    0.02 sec
+        Start 329: InputSanitizerPBT.SanitizePathIdempotent
+329/466 Test #329: InputSanitizerPBT.SanitizePathIdempotent ...............................................   Passed    0.02 sec
+        Start 330: InputSanitizerTests.ValidatePath_EmptyPath_ReturnsInvalid
+330/466 Test #330: InputSanitizerTests.ValidatePath_EmptyPath_ReturnsInvalid ..............................   Passed    0.02 sec
+        Start 331: InputSanitizerTests.ValidatePath_ExceedsMaxPath_ReturnsInvalid
+331/466 Test #331: InputSanitizerTests.ValidatePath_ExceedsMaxPath_ReturnsInvalid .........................   Passed    0.02 sec
+        Start 332: InputSanitizerTests.ValidatePath_ValidDriveLetter_ReturnsValid
+332/466 Test #332: InputSanitizerTests.ValidatePath_ValidDriveLetter_ReturnsValid .........................   Passed    0.02 sec
+        Start 333: InputSanitizerTests.ValidatePath_MetacharAmpersand_ReturnsInvalid
+333/466 Test #333: InputSanitizerTests.ValidatePath_MetacharAmpersand_ReturnsInvalid ......................   Passed    0.02 sec
+        Start 334: InputSanitizerTests.ValidatePath_MetacharPipe_ReturnsInvalid
+334/466 Test #334: InputSanitizerTests.ValidatePath_MetacharPipe_ReturnsInvalid ...........................   Passed    0.02 sec
+        Start 335: InputSanitizerTests.ValidatePath_MetacharSemicolon_ReturnsInvalid
+335/466 Test #335: InputSanitizerTests.ValidatePath_MetacharSemicolon_ReturnsInvalid ......................   Passed    0.02 sec
+        Start 336: InputSanitizerTests.ValidatePath_MetacharBacktick_ReturnsInvalid
+336/466 Test #336: InputSanitizerTests.ValidatePath_MetacharBacktick_ReturnsInvalid .......................   Passed    0.02 sec
+        Start 337: InputSanitizerTests.ValidatePath_MetacharAngleBrackets_ReturnsInvalid
+337/466 Test #337: InputSanitizerTests.ValidatePath_MetacharAngleBrackets_ReturnsInvalid ..................   Passed    0.02 sec
+        Start 338: InputSanitizerTests.ValidatePath_MetacharNewline_ReturnsInvalid
+338/466 Test #338: InputSanitizerTests.ValidatePath_MetacharNewline_ReturnsInvalid ........................   Passed    0.02 sec
+        Start 339: InputSanitizerTests.ValidatePath_MetacharPercent_ReturnsInvalid
+339/466 Test #339: InputSanitizerTests.ValidatePath_MetacharPercent_ReturnsInvalid ........................   Passed    0.02 sec
+        Start 340: InputSanitizerTests.ValidateArgument_MetacharQuote_ReturnsInvalid
+340/466 Test #340: InputSanitizerTests.ValidateArgument_MetacharQuote_ReturnsInvalid ......................   Passed    0.02 sec
+        Start 341: InputSanitizerTests.BuildSafeCommandLine_SeparatesAppNameFromCmdLine
+341/466 Test #341: InputSanitizerTests.BuildSafeCommandLine_SeparatesAppNameFromCmdLine ...................   Passed    0.02 sec
+        Start 342: InputSanitizerTests.BuildSafeCommandLine_InvalidExecutable_ReturnsEmpty
+342/466 Test #342: InputSanitizerTests.BuildSafeCommandLine_InvalidExecutable_ReturnsEmpty ................   Passed    0.02 sec
+        Start 343: InputSanitizerTests.BuildSafeCommandLine_InvalidArgument_ReturnsEmpty
+343/466 Test #343: InputSanitizerTests.BuildSafeCommandLine_InvalidArgument_ReturnsEmpty ..................   Passed    0.02 sec
+        Start 344: InputSanitizerTests.SanitizePath_RemovesMetachars
+344/466 Test #344: InputSanitizerTests.SanitizePath_RemovesMetachars ......................................   Passed    0.02 sec
+        Start 345: InputSanitizerTests.SanitizePath_Idempotent
+345/466 Test #345: InputSanitizerTests.SanitizePath_Idempotent ............................................   Passed    0.02 sec
+        Start 346: SandboxPathPBT.SameVerdictRegardlessOfSource
+346/466 Test #346: SandboxPathPBT.SameVerdictRegardlessOfSource ...........................................   Passed    0.02 sec
+        Start 347: SandboxPathPBT.VerificationIsIdempotent
+347/466 Test #347: SandboxPathPBT.VerificationIsIdempotent ................................................   Passed    0.02 sec
+        Start 348: SandboxBlocklistPBT.RBlockedPatternsAlwaysBlocked
+348/466 Test #348: SandboxBlocklistPBT.RBlockedPatternsAlwaysBlocked ......................................   Passed    0.02 sec
+        Start 349: SandboxBlocklistPBT.JuliaBlockedPatternsAlwaysBlocked
+349/466 Test #349: SandboxBlocklistPBT.JuliaBlockedPatternsAlwaysBlocked ..................................   Passed    0.02 sec
+        Start 350: SandboxBlocklistPBT.WhitespaceBypassAttemptStillBlocked
+350/466 Test #350: SandboxBlocklistPBT.WhitespaceBypassAttemptStillBlocked ................................   Passed    0.02 sec
+        Start 351: SandboxBlocklistPBT.RejectionReasonContainsBlockedFunctionName
+351/466 Test #351: SandboxBlocklistPBT.RejectionReasonContainsBlockedFunctionName .........................   Passed    0.03 sec
+        Start 352: ProtobufIpcPBT.FrameUnframeRoundTrip
+352/466 Test #352: ProtobufIpcPBT.FrameUnframeRoundTrip ...................................................   Passed    0.02 sec
+        Start 353: ProtobufIpcPBT.UnframeRejectsRandomGarbage
+353/466 Test #353: ProtobufIpcPBT.UnframeRejectsRandomGarbage .............................................   Passed    0.04 sec
+        Start 354: ProtobufIpcPBT.UnframeRejectsOversizedLengthPrefix
+354/466 Test #354: ProtobufIpcPBT.UnframeRejectsOversizedLengthPrefix .....................................   Passed    0.03 sec
+        Start 355: ProtobufIpcPBT.UnframeRejectsTruncatedBuffer
+355/466 Test #355: ProtobufIpcPBT.UnframeRejectsTruncatedBuffer ...........................................   Passed    0.04 sec
+        Start 356: ProtobufIpcPBT.UnframeRejectsEmptyBuffer
+356/466 Test #356: ProtobufIpcPBT.UnframeRejectsEmptyBuffer ...............................................   Passed    0.02 sec
+        Start 357: ProtobufIpcPBT.UnframeRejectsNullPointer
+357/466 Test #357: ProtobufIpcPBT.UnframeRejectsNullPointer ...............................................   Passed    0.02 sec
+        Start 358: PipeLifecycleTests.SafePipeHandle_DefaultConstruction_IsInvalid
+358/466 Test #358: PipeLifecycleTests.SafePipeHandle_DefaultConstruction_IsInvalid ........................   Passed    0.02 sec
+        Start 359: PipeLifecycleTests.SafePipeHandle_ValidHandle_IsValid
+359/466 Test #359: PipeLifecycleTests.SafePipeHandle_ValidHandle_IsValid ..................................   Passed    0.02 sec
+        Start 360: PipeLifecycleTests.SafePipeHandle_Close_InvalidatesHandle
+360/466 Test #360: PipeLifecycleTests.SafePipeHandle_Close_InvalidatesHandle ..............................   Passed    0.02 sec
+        Start 361: PipeLifecycleTests.SafePipeHandle_Destructor_ClosesHandle
+361/466 Test #361: PipeLifecycleTests.SafePipeHandle_Destructor_ClosesHandle ..............................   Passed    0.02 sec
+        Start 362: PipeLifecycleTests.SafePipeHandle_MoveConstruction_TransfersOwnership
+362/466 Test #362: PipeLifecycleTests.SafePipeHandle_MoveConstruction_TransfersOwnership ..................   Passed    0.02 sec
+        Start 363: PipeLifecycleTests.SafePipeHandle_MoveAssignment_TransfersOwnership
+363/466 Test #363: PipeLifecycleTests.SafePipeHandle_MoveAssignment_TransfersOwnership ....................   Passed    0.02 sec
+        Start 364: PipeLifecycleTests.SafePipeHandle_AtomicRead_InvalidHandle_ReturnsFalse
+364/466 Test #364: PipeLifecycleTests.SafePipeHandle_AtomicRead_InvalidHandle_ReturnsFalse ................   Passed    0.02 sec
+        Start 365: PipeLifecycleTests.SafePipeHandle_AtomicWrite_InvalidHandle_ReturnsFalse
+365/466 Test #365: PipeLifecycleTests.SafePipeHandle_AtomicWrite_InvalidHandle_ReturnsFalse ...............   Passed    0.02 sec
+        Start 366: RLibraryTests.NoEvalParseInRLibraryFiles
+366/466 Test #366: RLibraryTests.NoEvalParseInRLibraryFiles ...............................................   Passed    0.04 sec
+        Start 367: EnvLookupPBT.NevenWinsOverAll
+367/466 Test #367: EnvLookupPBT.NevenWinsOverAll ..........................................................   Passed    0.03 sec
+        Start 368: EnvLookupPBT.Rj2xclWinsOverBert
+368/466 Test #368: EnvLookupPBT.Rj2xclWinsOverBert ........................................................   Passed    0.03 sec
+        Start 369: EnvLookupPBT.BertReturnedWhenOnlyOption
+369/466 Test #369: EnvLookupPBT.BertReturnedWhenOnlyOption ................................................   Passed    0.03 sec
+        Start 370: EnvLookupPBT.EmptyWhenNoneSet
+370/466 Test #370: EnvLookupPBT.EmptyWhenNoneSet ..........................................................   Passed    0.03 sec
+        Start 371: PythonReactivationExplorationPBT_RapidCheck.Bug3_SingleBlockPreservesStartupCode
+371/466 Test #371: PythonReactivationExplorationPBT_RapidCheck.Bug3_SingleBlockPreservesStartupCode .......   Passed    0.02 sec
+        Start 372: PythonReactivationExplorationPBT_RapidCheck.Bug3_RandomScriptsPreservedBySingleBlock
+372/466 Test #372: PythonReactivationExplorationPBT_RapidCheck.Bug3_RandomScriptsPreservedBySingleBlock ...   Passed    0.03 sec
+        Start 373: PythonReactivationExplorationPBT.Bug4_HealthCheckPreventsBlocking
+373/466 Test #373: PythonReactivationExplorationPBT.Bug4_HealthCheckPreventsBlocking ......................   Passed    0.02 sec
+        Start 374: PythonReactivationExplorationPBT.Bug1_RetryContractStructure
+374/466 Test #374: PythonReactivationExplorationPBT.Bug1_RetryContractStructure ...........................   Passed    0.02 sec
+        Start 375: PythonReactivationPreservationPBT_RapidCheck.RStartupCodeSentLineByLine
+375/466 Test #375: PythonReactivationPreservationPBT_RapidCheck.RStartupCodeSentLineByLine ................   Passed    0.02 sec
+        Start 376: PythonReactivationPreservationPBT_RapidCheck.JuliaStartupCodeSentLineByLine
+376/466 Test #376: PythonReactivationPreservationPBT_RapidCheck.JuliaStartupCodeSentLineByLine ............   Passed    0.03 sec
+        Start 377: PythonReactivationPreservationPBT_RapidCheck.ConfigParsingPreservedWithPythonSection
+377/466 Test #377: PythonReactivationPreservationPBT_RapidCheck.ConfigParsingPreservedWithPythonSection ...   Passed    0.02 sec
+        Start 378: PythonReactivationPreservationPBT_RapidCheck.SplitPreservedForNonPythonScripts
+378/466 Test #378: PythonReactivationPreservationPBT_RapidCheck.SplitPreservedForNonPythonScripts .........   Passed    0.03 sec
+        Start 379: PythonReactivationPreservationPBT.PythonDisabledConfigParsing
+379/466 Test #379: PythonReactivationPreservationPBT.PythonDisabledConfigParsing ..........................   Passed    0.02 sec
+        Start 380: PythonReactivationPreservationPBT.NoPythonSectionConfigParsing
+380/466 Test #380: PythonReactivationPreservationPBT.NoPythonSectionConfigParsing .........................   Passed    0.02 sec
+        Start 381: PythonReactivationPreservationPBT.HealthCheckOnlyAffectsUnavailable
+381/466 Test #381: PythonReactivationPreservationPBT.HealthCheckOnlyAffectsUnavailable ....................   Passed    0.02 sec
+        Start 382: PythonReactivationPreservationPBT.SharedConstantsUnchanged
+382/466 Test #382: PythonReactivationPreservationPBT.SharedConstantsUnchanged .............................   Passed    0.02 sec
+        Start 383: StudioEndpoint.UrlUsesHttpsWhenCertificateConfigured
+383/466 Test #383: StudioEndpoint.UrlUsesHttpsWhenCertificateConfigured ...................................   Passed    0.02 sec
+        Start 384: StudioEndpoint.UrlUsesHttpWithoutCertificate
+384/466 Test #384: StudioEndpoint.UrlUsesHttpWithoutCertificate ...........................................   Passed    0.02 sec
+        Start 385: StudioEndpoint.WinHttpFlagFollowsScheme
+385/466 Test #385: StudioEndpoint.WinHttpFlagFollowsScheme ................................................   Passed    0.02 sec
+        Start 386: StudioEndpoint.HttpsOnlyWhenBothPathsSetAndFilesExist
+386/466 Test #386: StudioEndpoint.HttpsOnlyWhenBothPathsSetAndFilesExist ..................................   Passed    0.02 sec
+        Start 387: StudioEndpoint.CertPathsAreReadFromTaskPaneSection
+387/466 Test #387: StudioEndpoint.CertPathsAreReadFromTaskPaneSection .....................................   Passed    0.02 sec
+        Start 388: StudioEndpoint.EmptyOrMissingCertPathsMeanHttp
+388/466 Test #388: StudioEndpoint.EmptyOrMissingCertPathsMeanHttp .........................................   Passed    0.02 sec
+        Start 389: StudioEndpoint.NavigationPolicyAcceptsHttpAndHttpsOnTheStudioPort
+389/466 Test #389: StudioEndpoint.NavigationPolicyAcceptsHttpAndHttpsOnTheStudioPort ......................   Passed    0.02 sec
+        Start 390: StudioEndpoint.ProbeOfClosedPortFindsNoServer
+390/466 Test #390: StudioEndpoint.ProbeOfClosedPortFindsNoServer ..........................................   Passed    8.04 sec
+        Start 391: JuliaResolveTests.MissingModuleReturnsNothingWithoutDereferencingNull
+391/466 Test #391: JuliaResolveTests.MissingModuleReturnsNothingWithoutDereferencingNull ..................   Passed    0.02 sec
+        Start 392: JuliaResolveTests.MissingFunctionInExistingModuleReturnsNothing
+392/466 Test #392: JuliaResolveTests.MissingFunctionInExistingModuleReturnsNothing ........................   Passed    0.02 sec
+        Start 393: JuliaResolveTests.IntermediateNonModuleReturnsNothing
+393/466 Test #393: JuliaResolveTests.IntermediateNonModuleReturnsNothing ..................................   Passed    0.02 sec
+        Start 394: JuliaResolveTests.ResolvesExistingFunctionAndSimpleName
+394/466 Test #394: JuliaResolveTests.ResolvesExistingFunctionAndSimpleName ................................   Passed    0.02 sec
+        Start 395: NamedArgsConfig.REntryHasNamedArgumentsAndOthersDoNot
+395/466 Test #395: NamedArgsConfig.REntryHasNamedArgumentsAndOthersDoNot ..................................   Passed    0.02 sec
+        Start 396: NamedArgsPlan.HolesAreOmittedAndNamesKept
+396/466 Test #396: NamedArgsPlan.HolesAreOmittedAndNamesKept ..............................................   Passed    0.02 sec
+        Start 397: NamedArgsPlan.UnnamedStaysPositionalAndDropsOnlyMissing
+397/466 Test #397: NamedArgsPlan.UnnamedStaysPositionalAndDropsOnlyMissing ................................   Passed    0.02 sec
+        Start 398: NamedArgsPlan.DotsDottedAndExtraArguments
+398/466 Test #398: NamedArgsPlan.DotsDottedAndExtraArguments ..............................................   Passed    0.02 sec
+        Start 399: NamedArgsPlan.AllMissingGivesEmptyPlan
+399/466 Test #399: NamedArgsPlan.AllMissingGivesEmptyPlan .................................................   Passed    0.02 sec
+        Start 400: RCallError.StripsErrorInPrefix
+400/466 Test #400: RCallError.StripsErrorInPrefix .........................................................   Passed    0.02 sec
+        Start 401: RCallError.StripsErrorColonPrefix
+401/466 Test #401: RCallError.StripsErrorColonPrefix ......................................................   Passed    0.02 sec
+        Start 402: RCallError.KeepsMessageWithoutPrefix
+402/466 Test #402: RCallError.KeepsMessageWithoutPrefix ...................................................   Passed    0.02 sec
+        Start 403: RCallError.CollapsesMultiline
+403/466 Test #403: RCallError.CollapsesMultiline ..........................................................   Passed    0.02 sec
+        Start 404: RCallError.EmptyMessage
+404/466 Test #404: RCallError.EmptyMessage ................................................................   Passed    0.02 sec
+        Start 405: RCallError.TruncatesLongMessage
+405/466 Test #405: RCallError.TruncatesLongMessage ........................................................   Passed    0.02 sec
+        Start 406: RCallError.LabelFromQualifiedFunctionAndDispatcher
+406/466 Test #406: RCallError.LabelFromQualifiedFunctionAndDispatcher .....................................   Passed    0.02 sec
+        Start 407: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/0
+407/466 Test #407: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/0 ........................   Passed    0.02 sec
+        Start 408: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/1
+408/466 Test #408: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/1 ........................   Passed    0.02 sec
+        Start 409: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/2
+409/466 Test #409: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/2 ........................   Passed    0.02 sec
+        Start 410: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/3
+410/466 Test #410: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/3 ........................   Passed    0.02 sec
+        Start 411: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/4
+411/466 Test #411: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/4 ........................   Passed    0.03 sec
+        Start 412: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/5
+412/466 Test #412: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/5 ........................   Passed    0.02 sec
+        Start 413: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/6
+413/466 Test #413: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/6 ........................   Passed    0.02 sec
+        Start 414: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/7
+414/466 Test #414: EngineMatrix/EngineSubsetTest.ServicesContainExactlyTheSubset/7 ........................   Passed    0.02 sec
+        Start 415: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/0
+415/466 Test #415: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/0 .........   Passed    0.02 sec
+        Start 416: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/1
+416/466 Test #416: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/1 .........   Passed    0.02 sec
+        Start 417: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/2
+417/466 Test #417: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/2 .........   Passed    0.03 sec
+        Start 418: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/3
+418/466 Test #418: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/3 .........   Passed    0.02 sec
+        Start 419: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/4
+419/466 Test #419: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/4 .........   Passed    0.02 sec
+        Start 420: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/5
+420/466 Test #420: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/5 .........   Passed    0.02 sec
+        Start 421: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/6
+421/466 Test #421: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/6 .........   Passed    0.02 sec
+        Start 422: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/7
+422/466 Test #422: EngineMatrix/EngineSubsetTest.AbsentEngineReportsItselfAndNeverAnotherEngine/7 .........   Passed    0.02 sec
+        Start 423: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/0
+423/466 Test #423: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/0 ..............   Passed    0.02 sec
+        Start 424: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/1
+424/466 Test #424: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/1 ..............   Passed    0.02 sec
+        Start 425: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/2
+425/466 Test #425: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/2 ..............   Passed    0.03 sec
+        Start 426: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/3
+426/466 Test #426: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/3 ..............   Passed    0.02 sec
+        Start 427: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/4
+427/466 Test #427: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/4 ..............   Passed    0.02 sec
+        Start 428: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/5
+428/466 Test #428: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/5 ..............   Passed    0.02 sec
+        Start 429: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/6
+429/466 Test #429: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/6 ..............   Passed    0.02 sec
+        Start 430: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/7
+430/466 Test #430: EngineMatrix/EngineSubsetTest.NevenXFunctionsReportTheirOwnAbsentEngine/7 ..............   Passed    0.02 sec
+        Start 431: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/0
+431/466 Test #431: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/0 ........   Passed    0.03 sec
+        Start 432: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/1
+432/466 Test #432: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/1 ........   Passed    0.02 sec
+        Start 433: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/2
+433/466 Test #433: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/2 ........   Passed    0.03 sec
+        Start 434: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/3
+434/466 Test #434: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/3 ........   Passed    0.03 sec
+        Start 435: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/4
+435/466 Test #435: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/4 ........   Passed    0.03 sec
+        Start 436: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/5
+436/466 Test #436: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/5 ........   Passed    0.03 sec
+        Start 437: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/6
+437/466 Test #437: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/6 ........   Passed    0.02 sec
+        Start 438: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/7
+438/466 Test #438: EngineMatrix/EngineSubsetTest.ChartAndPlutoWrappersReportTheirOwnAbsentEngine/7 ........   Passed    0.03 sec
+        Start 439: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/0
+439/466 Test #439: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/0 .........   Passed    0.02 sec
+        Start 440: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/1
+440/466 Test #440: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/1 .........   Passed    0.03 sec
+        Start 441: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/2
+441/466 Test #441: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/2 .........   Passed    0.03 sec
+        Start 442: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/3
+442/466 Test #442: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/3 .........   Passed    0.03 sec
+        Start 443: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/4
+443/466 Test #443: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/4 .........   Passed    0.03 sec
+        Start 444: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/5
+444/466 Test #444: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/5 .........   Passed    0.03 sec
+        Start 445: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/6
+445/466 Test #445: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/6 .........   Passed    0.03 sec
+        Start 446: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/7
+446/466 Test #446: EngineMatrix/EngineSubsetTest.PresentButUnconnectedEngineReportsNotConnected/7 .........   Passed    0.03 sec
+        Start 447: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/0
+447/466 Test #447: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/0 ................   Passed    0.02 sec
+        Start 448: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/1
+448/466 Test #448: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/1 ................   Passed    0.02 sec
+        Start 449: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/2
+449/466 Test #449: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/2 ................   Passed    0.03 sec
+        Start 450: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/3
+450/466 Test #450: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/3 ................   Passed    0.03 sec
+        Start 451: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/4
+451/466 Test #451: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/4 ................   Passed    0.02 sec
+        Start 452: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/5
+452/466 Test #452: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/5 ................   Passed    0.02 sec
+        Start 453: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/6
+453/466 Test #453: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/6 ................   Passed    0.02 sec
+        Start 454: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/7
+454/466 Test #454: EngineMatrix/EngineSubsetTest.StatusNamesTheThreeEnginesWithTheirUrls/7 ................   Passed    0.02 sec
+        Start 455: ControlPythonConvertTest.ListOfLists3x3IsMatrixColumnMajor
+455/466 Test #455: ControlPythonConvertTest.ListOfLists3x3IsMatrixColumnMajor .............................   Passed    0.04 sec
+        Start 456: ControlPythonConvertTest.NonSquareMatrixKeepsRowsAndCols
+456/466 Test #456: ControlPythonConvertTest.NonSquareMatrixKeepsRowsAndCols ...............................   Passed    0.03 sec
+        Start 457: ControlPythonConvertTest.FlatListStaysColumn
+457/466 Test #457: ControlPythonConvertTest.FlatListStaysColumn ...........................................   Passed    0.03 sec
+        Start 458: ControlPythonConvertTest.NestedTupleIsMatrix
+458/466 Test #458: ControlPythonConvertTest.NestedTupleIsMatrix ...........................................   Passed    0.03 sec
+        Start 459: ControlPythonConvertTest.RaggedRowsArePaddedWithNil
+459/466 Test #459: ControlPythonConvertTest.RaggedRowsArePaddedWithNil ....................................   Passed    0.03 sec
+        Start 460: ControlPythonConvertTest.EmptyListIsEmptyArray
+460/466 Test #460: ControlPythonConvertTest.EmptyListIsEmptyArray .........................................   Passed    0.03 sec
+        Start 461: ControlPythonConvertTest.ListOfDictsKeepsColumnOfArrays
+461/466 Test #461: ControlPythonConvertTest.ListOfDictsKeepsColumnOfArrays ................................   Passed    0.03 sec
+        Start 462: ControlPythonConvertTest.MixedListAndScalarKeepsColumn
+462/466 Test #462: ControlPythonConvertTest.MixedListAndScalarKeepsColumn .................................   Passed    0.03 sec
+        Start 463: ControlPythonConvertTest.DictStaysKeyValueRows
+463/466 Test #463: ControlPythonConvertTest.DictStaysKeyValueRows .........................................   Passed    0.03 sec
+        Start 464: ControlPythonConvertTest.ObjectWithToListIsConverted
+464/466 Test #464: ControlPythonConvertTest.ObjectWithToListIsConverted ...................................   Passed    0.03 sec
+        Start 465: ControlPythonConvertTest.ObjectWithToNumpyIsConverted
+465/466 Test #465: ControlPythonConvertTest.ObjectWithToNumpyIsConverted ..................................   Passed    0.03 sec
+        Start 466: ControlPythonConvertTest.SelfReferentialToListDoesNotRecurseForever
+466/466 Test #466: ControlPythonConvertTest.SelfReferentialToListDoesNotRecurseForever ....................   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 466
+
+Total Test time (real) =  18.69 sec
+=== CTEST EXIT 0

@@ -1,0 +1,7 @@
+﻿Set-Location F:\ANTIGRAVITY\2026\NEVEN\.worktrees\contrato-fase1\src\libreria
+$pat='function (JM_Algebra|JM_Calculo|JM_EDO|JO_Optimizar|JC_Archivos|JC_Transformar|JC_Utilidades|JML_Estadistica|InteresCompuesto)\b'
+Select-String -Path JULIA\*.jl -Pattern $pat -Context 3,0 -Encoding UTF8 | % { $_.Path.Split('\')[-1]+": "+(($_.Context.PreContext+$_.Line) -join ' | ') } | % { $_.Substring(0,[Math]::Min(330,$_.Length)) }
+"--- R"
+foreach($n in 'D3','IMC','AD_prueba','UT_Computo_Vars','MM_Algebra.C','DB_Pivote','DB_Recodificar','DB_Unicos','DB_Union','FX_Distancias','FX_Muestreo','ST_Filtro','ST_SeriesTemporales','DS_ObtenerDatos','Dashboard','Pivot','Map','Esquisse'){ $m=Select-String -Path R\*.R -Pattern ("^"+[regex]::Escape($n)+"\s*(<-|=)\s*function") -Encoding UTF8 | select -first 1; if($m){ $ctx=(Get-Content $m.Path -Encoding UTF8 | select -skip ([Math]::Max(0,$m.LineNumber-4)) -first 3) -join ' | '; "{0} [{1}]: {2}" -f $n,$m.Path.Split('\')[-1],$ctx.Substring(0,[Math]::Min(200,$ctx.Length)) } else {"$n : (no def .R)"} }
+"--- P"
+foreach($n in 'Metricas','distancia','Red','Normalizar','Descriptiva','Geodata','Timeline'){ $m=Select-String -Path PYTHON\*.py -Pattern ("^def "+$n+"\b") -Context 0,3 -Encoding UTF8 | select -first 1; if($m){ "{0} [{1}]: {2}" -f $n,$m.Path.Split('\')[-1],(($m.Line,$m.Context.PostContext) -join ' | ').Substring(0,150) } }

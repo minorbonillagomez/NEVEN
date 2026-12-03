@@ -1,0 +1,13 @@
+{
+    "files":  [
+                  {
+                      "name":  "ControlPython.exe",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\controlpython-2d\\src\\Build\\ControlPython\\Release\\ControlPython.exe",
+                      "destination":  "C:\\NEVEN\\ControlPython.exe",
+                      "sha256":  "84AD4742B1155017784629A066278ACC32C41C4829C3B57394A423478AA9F205",
+                      "staged":  "files\\ControlPython.exe",
+                      "destination_current_sha256":  "CF1C8E1C672B074B966407B5A3598B238EE6A8C58297234FC1DBF5AE19303A01"
+                  }
+              ],
+    "commit":  "e88e551"
+}

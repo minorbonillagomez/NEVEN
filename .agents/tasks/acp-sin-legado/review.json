@@ -1,0 +1,7 @@
+﻿{
+    "reviewDoc":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\acp-sin-legado\\review.md",
+    "verdict":  "APPROVED",
+    "findings":  [
+                     "Doc desactualizada (confirmed, no bloqueante): src/docs/CONTRATO_FUNCIONES.md:155 menciona _acp_legado, que ya no existe; actualizar la nota."
+                 ]
+}

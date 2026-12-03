@@ -1,0 +1,10 @@
+refactor: B-08 una sola copia de neven_http_server.py (src/startup) y reconexion de pipe en DataLab
+
+- Se borran src/TaskPane/neven_http_server.py y src/ControlPython/startup/neven_http_server.py.
+- start_studio.py, start_http_server.py, neven_studio_server.py, conftest y las pruebas http_server_* resuelven el servidor en startup/; ControlPython/startup queda al final de sys.path solo para modulos hermanos.
+- Build-Setup.ps1 empaqueta el servidor desde startup/. Install-NEVEN.ps1: Remove-LegacyTaskPaneServer retira taskpane\neven_http_server.py con respaldo <InstallDir>_backup_<fecha>[-N] verificado por SHA-256.
+- Pruebas parametrizadas por copia pasan a una sola. Nuevo test_b08_single_http_server.py.
+- Ontologia P2 (copia_unica_del_servidor, INV-SB-07, INV-SB-08) y P4 (install_scripts) actualizadas; yaml.safe_load OK.
+- Alcance adicional: pipe roto (OSError, Win32 232/109/233) en DataLab y /api/{lang} descarta el cliente cacheado, redescubre con _discover_pipe y reintenta una vez (_get_pipe_client(lang, reconnect=True)). Test test_b08_datalab_pipe_reconnect.py. El taskkill del XLL no se toca.
+
+Verificacion: ctest -C Release 438/438 (100% passed); python src/scripts/run_python_tests.py: 558 pasados, 14 esperado-fallo, 4 start_studio_4_4 por mutex del servidor de produccion en marcha (conocidos), sin fallos nuevos; pytest test_b08_* 16 OK. Linea base 5256fce: 623 pasados (baja por las copias retiradas).

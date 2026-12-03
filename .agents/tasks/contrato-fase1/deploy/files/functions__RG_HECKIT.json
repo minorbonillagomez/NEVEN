@@ -1,0 +1,142 @@
+{
+    "id":  "RG_HECKIT",
+    "family":  "RG",
+    "family_label":  "RegresiÃ³n",
+    "name":  "Heckman (Heckit) â€” CorrecciÃ³n de Sesgo de SelecciÃ³n",
+    "description":  "Corrige el sesgo cuando la muestra no es aleatoria (ej: solo observamos salarios de quienes trabajan). Modelo en 2 etapas: Probit de selecciÃ³n â†’ MCO con RazÃ³n de Mills Inversa (Î»). Si Î» es significativa, hay sesgo de selecciÃ³n. Wooldridge Cap. 17.",
+    "wikipedia_url":  "https://es.wikipedia.org/wiki/Modelo_de_Heckman",
+    "languages":  [
+                      "r"
+                  ],
+    "function_name":  "RG_HECKIT.Studio",
+    "file":  "RG_HECKIT.Studio.R",
+    "variable_roles":  {
+                           "Y_obs":  {
+                                         "label":  "Variable de resultado (solo observada cuando S=1)",
+                                         "types":  [
+                                                       "numeric"
+                                                   ],
+                                         "multiple":  false,
+                                         "required":  true
+                                     },
+                           "X_outcome":  {
+                                             "label":  "Regresores de la ecuaciÃ³n de resultado",
+                                             "types":  [
+                                                           "numeric"
+                                                       ],
+                                             "multiple":  true,
+                                             "required":  true
+                                         },
+                           "S_binary":  {
+                                            "label":  "Indicador de selecciÃ³n (0=censurado, 1=observado)",
+                                            "types":  [
+                                                          "numeric"
+                                                      ],
+                                            "multiple":  false,
+                                            "required":  true
+                                        },
+                           "X_selection":  {
+                                               "label":  "Regresores adicionales de selecciÃ³n (opcional â€” exclusiÃ³n recomendada)",
+                                               "types":  [
+                                                             "numeric"
+                                                         ],
+                                               "multiple":  true,
+                                               "required":  false
+                                           }
+                       },
+    "parameters":  [
+                       {
+                           "name":  "NivelAlpha",
+                           "label":  "Nivel de significancia (alpha)",
+                           "type":  "select",
+                           "default":  0.05,
+                           "tier":  1,
+                           "options":  [
+                                           {
+                                               "value":  0.01,
+                                               "label":  "1%"
+                                           },
+                                           {
+                                               "value":  0.05,
+                                               "label":  "5% (estÃ¡ndar)"
+                                           },
+                                           {
+                                               "value":  0.10,
+                                               "label":  "10%"
+                                           }
+                                       ]
+                       }
+                   ],
+    "categoria":  "Regresión",
+    "function_name_xll":  "Heckit",
+    "nevenx_positions":  {
+        "a0":  {
+            "name":  "SetDatosY",
+            "label":  "Variable dependiente Y (rango con encabezado)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a1":  {
+            "name":  "SetDatosX",
+            "label":  "Variables independientes X (rango con encabezado)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a3":  {
+            "name":  "Escala",
+            "label":  "Estandarizar variables (0=No, 1=Si)",
+            "type":  "boolean",
+            "required":  false,
+            "default":  0
+        },
+        "a4":  {
+            "name":  "Filtro",
+            "label":  "Excluir observaciones (0=incluir)",
+            "type":  "range",
+            "required":  false,
+            "default":  null
+        },
+        "a6":  {
+            "name":  "SetDatosS",
+            "label":  "Indicador de selección 0/1 (rango con encabezado)",
+            "type":  "range",
+            "required":  true,
+            "default":  null
+        },
+        "a7":  {
+            "name":  "SetDatosXSeleccion",
+            "label":  "Regresores adicionales de selección (opcional)",
+            "type":  "range",
+            "required":  false,
+            "default":  null
+        }
+    },
+    "tipo_outputs":  [
+        {
+            "id":  0,
+            "label":  "Ayuda -- salidas disponibles"
+        },
+        {
+            "id":  1,
+            "label":  "Resumen científico del modelo (texto)"
+        },
+        {
+            "id":  2,
+            "label":  "Ecuación de resultado"
+        },
+        {
+            "id":  3,
+            "label":  "Ecuación de selección (Probit)"
+        },
+        {
+            "id":  4,
+            "label":  "Diagnóstico de selección (razón de Mills)"
+        },
+        {
+            "id":  5,
+            "label":  "Resumen del modelo"
+        }
+    ]
+}

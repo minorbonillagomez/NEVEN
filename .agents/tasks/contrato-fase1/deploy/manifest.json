@@ -1,0 +1,252 @@
+{
+    "commit":  "13f902c",
+    "generated":  "2026-12-01 20:25:01",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_contrato_fase1_20261201-2025",
+    "neverenConfigModified":  false,
+    "files":  [
+                  {
+                      "name":  "R4XCL-0-Interno-1.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-0-Interno-1.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-0-Interno-1.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-0-Interno-1.R",
+                      "sourceSha256":  "95353C53E5C3C63FAB8CEF68FE7570EEA5776FEAB57B11C68659C57A89DAE186",
+                      "destSha256Current":  "D2781D6C16549782F4003AA9C3A02B7C91F3D05C0491D70FBC45C7C3C3595259"
+                  },
+                  {
+                      "name":  "R4XCL-0-Interno-2.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-0-Interno-2.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-0-Interno-2.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-0-Interno-2.R",
+                      "sourceSha256":  "5D4EFB9A74030F050C45934E3866B1F850E5577497CD9BD0744B7DE2EF90886E",
+                      "destSha256Current":  "1DA8A54B15F53606DBB0B19B38707662560C71804E12919954BC9AAEFECB33D4"
+                  },
+                  {
+                      "name":  "R4XCL-0-Interno-3.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-0-Interno-3.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-0-Interno-3.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-0-Interno-3.R",
+                      "sourceSha256":  "3A963225C91B999FC147F85FDFF6605BCFFCCF59ED9EF5075BB63F1D0B995630",
+                      "destSha256Current":  "259C9888461D707D8619D84710211107687B57CA536A50E81A2DF6C01B8DC2F9"
+                  },
+                  {
+                      "name":  "R4XCL-0-NevenX.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-0-NevenX.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-0-NevenX.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-0-NevenX.R",
+                      "sourceSha256":  "B7B69BFD80A0C52F97F2F3C354845577492867114461C2D8153ED2D82F4A5312",
+                      "destSha256Current":  "3BF61D373CD4E59910692F1029AFB6DE9100745834B3EDCA41C17350B7BE3F98"
+                  },
+                  {
+                      "name":  "R4XCL-AD-ACP.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-AD-ACP.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-AD-ACP.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-ACP.R",
+                      "sourceSha256":  "19FA4C8C2E45F21AB8B3ECAC809FDBBA08357CEB9F34D455C768B6DCD611AB50",
+                      "destSha256Current":  "BF0FF019BBF432829C54C437ED6BE6ED55354F18CB430DF2E57E1B8E66D50998"
+                  },
+                  {
+                      "name":  "R4XCL-AD-ClusteringJerarquico.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-AD-ClusteringJerarquico.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-AD-ClusteringJerarquico.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-ClusteringJerarquico.R",
+                      "sourceSha256":  "1AF123B17AB3AF99705A3140E7202B61AD6AD7687AD4C70F24B1CA584DDC5DDD",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "R4XCL-RG-Econometria.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-RG-Econometria.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-RG-Econometria.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-RG-Econometria.R",
+                      "sourceSha256":  "DD7D20E97D26156D85A91BDADA5B0092610918AEA8EB6C602F737ABE1AC60112",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "R4XCL-ST-Multivariadas.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-ST-Multivariadas.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-ST-Multivariadas.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-ST-Multivariadas.R",
+                      "sourceSha256":  "3E8D6DDA71ACA96962BEBE68CF602341720F77E2DA51320830EF48441A5DEDDD",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "R4XCL-RG-ML-Avanzado.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-RG-ML-Avanzado.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-RG-ML-Avanzado.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-RG-ML-Avanzado.R",
+                      "sourceSha256":  "CD6DD357F6004F346B4D001C7882E9A839B075CF1B624A133EF726C043CAA172",
+                      "destSha256Current":  "3FDFA32FDB254239CE875377EC57EA1138EA1085F3B3BE4C7B229E7599375E3A"
+                  },
+                  {
+                      "name":  "R4XCL-FX-Aleatorios.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-FX-Aleatorios.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-FX-Aleatorios.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-FX-Aleatorios.R",
+                      "sourceSha256":  "1A2B85D7161CC27A3A85A2C77F76BB1650C996D367FA286B14B69A63BBD580F8",
+                      "destSha256Current":  "218EC1766A94CA216FBC32E8EBB21452104546422610BA06C4E53C2EBAB33499"
+                  },
+                  {
+                      "name":  "R4XCL-RG-Binaria.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-RG-Binaria.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-RG-Binaria.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-RG-Binaria.R",
+                      "sourceSha256":  "7DBA8C0889378D39468F460AD21CE2DE9041AF06C21668D8C519E93DE41C77EA",
+                      "destSha256Current":  "2E3621852397FA6EB1D0C5227D3450DA47F682C4CDF3D7AEDA37D3DA64DC6C0F"
+                  },
+                  {
+                      "name":  "RG_Davidson_MacKinnon.Studio.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\RG_Davidson_MacKinnon.Studio.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__RG_Davidson_MacKinnon.Studio.R",
+                      "destination":  "C:\\NEVEN\\functions\\RG_Davidson_MacKinnon.Studio.R",
+                      "sourceSha256":  "B7D0E28662F529CB77EA6FF0334891D9D2A2C37D65736C020CB7D101F9FFEB6F",
+                      "destSha256Current":  "81B879A533361CE2821EDB75C84D0CD8FAC03DF0FC9BBB54EED9E11A01AAF38B"
+                  },
+                  {
+                      "name":  "RG_Newey_West.Studio.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\RG_Newey_West.Studio.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__RG_Newey_West.Studio.R",
+                      "destination":  "C:\\NEVEN\\functions\\RG_Newey_West.Studio.R",
+                      "sourceSha256":  "F8BB3349C34D393F83074CED280ECE746C2FAC8F17EED359E81F6A8F9FB3E637",
+                      "destSha256Current":  "1903DB4A5C8FFBD0188BAF550F184FAC234CE79E4F684B9F64F7C61C7A75891F"
+                  },
+                  {
+                      "name":  "RG_RESET.Studio.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\RG_RESET.Studio.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__RG_RESET.Studio.R",
+                      "destination":  "C:\\NEVEN\\functions\\RG_RESET.Studio.R",
+                      "sourceSha256":  "7D2167B6041B430F4955C7DA666446B855A27180C527F9EC2C1E37469BF3E9DA",
+                      "destSha256Current":  "F5564952F8BB9B75FDA60F926F9BCB2F87ACDAF24DE449DAB20965AFE08EA8E1"
+                  },
+                  {
+                      "name":  "ST_ECM.Studio.R",
+                      "mode":  "R",
+                      "repoPath":  "src\\libreria\\R\\ST_ECM.Studio.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__ST_ECM.Studio.R",
+                      "destination":  "C:\\NEVEN\\functions\\ST_ECM.Studio.R",
+                      "sourceSha256":  "40F251E7D781CF41F47391BF7826F92FFB6B732C9C00AAD28865903293DA7991",
+                      "destSha256Current":  "264AF6109B1D54CAC9DF8470F8451AC92B2052E08EECC9A5336E9FA1DBAE129B"
+                  },
+                  {
+                      "name":  "functions.jl",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\libreria\\JULIA\\functions.jl",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__functions.jl",
+                      "destination":  "C:\\NEVEN\\functions\\functions.jl",
+                      "sourceSha256":  "A5B9AE9B51181895B6BE7DEFEE34E0530CB02BACAED5BA112EB980E91AF577AD",
+                      "destSha256Current":  "B4BB72BAC7942BBC4B980AA3B1CEEF6DC149E39CCEDB0195384BFDF79282B787"
+                  },
+                  {
+                      "name":  "R4XCL-AD-ACP.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\Install\\functions\\R4XCL-AD-ACP.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-AD-ACP.json",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-ACP.json",
+                      "sourceSha256":  "EA2DBB4A59A34423BF5221580A30143E4108FD520BDDF2F4E4902DB506AFB612",
+                      "destSha256Current":  "92896D5234CAA76EFB6FAF294BD5D6D6A094FDC85255A6A3EAC6FF1730E54017"
+                  },
+                  {
+                      "name":  "R4XCL-AD-ClusteringJerarquico.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\Install\\functions\\R4XCL-AD-ClusteringJerarquico.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__R4XCL-AD-ClusteringJerarquico.json",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-ClusteringJerarquico.json",
+                      "sourceSha256":  "D6569B70EF8D7D73D3497A8E03753C201273296D645A17EFCE4EF45665FC8FB5",
+                      "destSha256Current":  "EC147B5DA23824D09B84A41F5BE6C8FF091C09CF4801A495325405FEC3FA2FB1"
+                  },
+                  {
+                      "name":  "RG_Davidson_MacKinnon.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\Install\\functions\\RG_Davidson_MacKinnon.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__RG_Davidson_MacKinnon.json",
+                      "destination":  "C:\\NEVEN\\functions\\RG_Davidson_MacKinnon.json",
+                      "sourceSha256":  "3AA8318F7A1A338F7AAE6B262EDF0366602E541818B963615C8DEC0BDFA94DCD",
+                      "destSha256Current":  "21B3D343E095DCE2FCB6AD53679D2F2932E0F263E5E585761C8A53593AF33992"
+                  },
+                  {
+                      "name":  "RG_FGLS.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\Install\\functions\\RG_FGLS.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__RG_FGLS.json",
+                      "destination":  "C:\\NEVEN\\functions\\RG_FGLS.json",
+                      "sourceSha256":  "317D84D864341BBD30B50554E5F4125702E191D54FC0418CDD22C1BC61C3438E",
+                      "destSha256Current":  "BE9044071ED34D242F8A9485DE053DE35B298A3C1597AD250CEF0CFC8CCBFC93"
+                  },
+                  {
+                      "name":  "RG_HECKIT.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\Install\\functions\\RG_HECKIT.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__RG_HECKIT.json",
+                      "destination":  "C:\\NEVEN\\functions\\RG_HECKIT.json",
+                      "sourceSha256":  "A93964BFDECB7FDD52FB8039A383BAFD78A479446E2B69EC1645A39455B8A8B7",
+                      "destSha256Current":  "7082E1ED22E0E26B65B36DAAE1C5FA7BFFE0750DC8959CF1D6D9346A878B2842"
+                  },
+                  {
+                      "name":  "RG_Newey_West.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\Install\\functions\\RG_Newey_West.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__RG_Newey_West.json",
+                      "destination":  "C:\\NEVEN\\functions\\RG_Newey_West.json",
+                      "sourceSha256":  "832EAA5DF4E343477BFF7F3E43F1DD17EC031D25DEFFA786441365229070149B",
+                      "destSha256Current":  "7CBD306A5F50E0EE927754E15E12DB615589507AF4C1DBE3D32EC433C7284626"
+                  },
+                  {
+                      "name":  "RG_RESET.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\Install\\functions\\RG_RESET.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__RG_RESET.json",
+                      "destination":  "C:\\NEVEN\\functions\\RG_RESET.json",
+                      "sourceSha256":  "012D861690894BD80BC0185AF6423E82183CFDB4F95160C6D60AC725C18BF0FB",
+                      "destSha256Current":  "254DDB840A4505C70F2E358531942AF867AC5AA24302E86E27E3AE3B31F4E0DB"
+                  },
+                  {
+                      "name":  "ST_ECM.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\Install\\functions\\ST_ECM.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__ST_ECM.json",
+                      "destination":  "C:\\NEVEN\\functions\\ST_ECM.json",
+                      "sourceSha256":  "B7B33857267ED71D699563BE0897A648CD2D1E42F9C96FDC8ABF228B831C0B3B",
+                      "destSha256Current":  "FCEF6B135117345EFE77DCFAC06CE3DF27F1016627A45E286D8A478C7859425C"
+                  },
+                  {
+                      "name":  "ST_VAR.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\Install\\functions\\ST_VAR.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__ST_VAR.json",
+                      "destination":  "C:\\NEVEN\\functions\\ST_VAR.json",
+                      "sourceSha256":  "E134215D6587D17672A0FC182FCF6F8EBCB526126131A59137E0AB246C7807E5",
+                      "destSha256Current":  "C8B1ADCCCD99B0C18C3785B841CC8DEE4F1E1EB532EAB0FEDB333E15C139014D"
+                  },
+                  {
+                      "name":  "aliases.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\Install\\functions\\aliases.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\functions__aliases.json",
+                      "destination":  "C:\\NEVEN\\functions\\aliases.json",
+                      "sourceSha256":  "64FA9F3739B84F6EDFBE495721FAA357A7B0A7BF86F58ECA15AB4D00E86B813D",
+                      "destSha256Current":  "FDCE1DBFA602C9938CA9D8AA98F7E448A9ECE807ADF8B3B022B0964272E8FF5A"
+                  },
+                  {
+                      "name":  "functions_catalog.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\ControlPython\\startup\\functions_catalog.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-fase1\\deploy\\files\\startup__functions_catalog.json",
+                      "destination":  "C:\\NEVEN\\startup\\functions_catalog.json",
+                      "sourceSha256":  "4C7890E925E2D0C64A22FBA1A49ADDD20DE8AB401F0AF2F7017B1760C7F03E5A",
+                      "destSha256Current":  "3FE68ED53D864668FAA3468BDD98100304B526DC4B4D0BC35F803125F6C91FB5"
+                  }
+              ]
+}

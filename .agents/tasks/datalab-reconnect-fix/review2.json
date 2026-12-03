@@ -1,0 +1,8 @@
+﻿{
+    "reviewDoc":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\datalab-reconnect-fix\\review2.md",
+    "verdict":  "APPROVED",
+    "findings":  [
+                     "Set global _invalidated_pipe_langs sin lock (possible, menor): proteger con _discovered_pipes_lock si se quiere.",
+                     "cause.md: la seccion Verificacion conserva la cifra antigua de 20 tests; el total actual es 32 (cosmetico)."
+                 ]
+}

@@ -1,0 +1,520 @@
+FFFF.F.FFFF.                                                             [100%]
+================================== FAILURES ===================================
+_ TestEnabledLanguagesControlProcessLaunch.test_each_process_has_correct_pipe_name_arg _
+
+self = <TaskPane.tests.test_start_studio_4_4.TestEnabledLanguagesControlProcessLaunch testMethod=test_each_process_has_correct_pipe_name_arg>
+
+    @given(
+>       enabled=st.frozensets(st.sampled_from(["r", "python", "julia"]))
+               ^^^^^^^
+    )
+
+TaskPane\tests\test_start_studio_4_4.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+TaskPane\tests\test_start_studio_4_4.py:171: in test_each_process_has_correct_pipe_name_arg
+    _run_main_with_mocked_popen(config_path, popen_calls)
+TaskPane\tests\test_start_studio_4_4.py:116: in _run_main_with_mocked_popen
+    start_studio.main(["--config", config_path, "--no-browser"])
+TaskPane\start_studio.py:1221: in main
+    _instance_lock = _acquire_instance_lock()  # noqa: F841 — kept alive intentionally
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _acquire_instance_lock() -> object:
+        """Acquire a Windows named mutex that prevents multiple launcher instances.
+    
+        Returns the mutex handle or None on non-Windows.
+        Raises SystemExit(1) if another launcher is actively running.
+        If the previous launcher died, the abandoned mutex is reclaimed.
+        """
+        if not _IS_WINDOWS:
+            return None
+    
+        import ctypes
+        import ctypes.wintypes as wt
+    
+        _k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        _k32.CreateMutexW.restype         = wt.HANDLE
+        _k32.CreateMutexW.argtypes        = [ctypes.c_void_p, wt.BOOL, wt.LPCWSTR]
+        _k32.WaitForSingleObject.restype  = wt.DWORD
+        _k32.WaitForSingleObject.argtypes = [wt.HANDLE, wt.DWORD]
+    
+        MUTEX_NAME     = "Global\\NEVEN_Studio_Launcher"
+        WAIT_OBJECT_0  = 0x00000000
+        WAIT_ABANDONED = 0x00000080
+        WAIT_TIMEOUT   = 0x00000102
+    
+        handle = _k32.CreateMutexW(None, False, MUTEX_NAME)
+        if not handle:
+            _warn("Could not create instance mutex — continuing without single-instance guard")
+            return None
+    
+        result = _k32.WaitForSingleObject(handle, 0)
+    
+        if result == WAIT_OBJECT_0:
+            return handle
+        if result == WAIT_ABANDONED:
+            _warn("Previous launcher exited uncleanly — taking over")
+            return handle
+        if result == WAIT_TIMEOUT:
+            _error(
+                "NEVEN Studio is already running. "
+                "Stop the existing instance (Ctrl+C in its terminal) before starting a new one."
+            )
+>           sys.exit(1)
+E           SystemExit: 1
+E           Failing test case: test_each_process_has_correct_pipe_name_arg(
+E               self=<TaskPane.tests.test_start_studio_4_4.TestEnabledLanguagesControlProcessLaunch testMethod=test_each_process_has_correct_pipe_name_arg>,
+E               enabled=frozenset(),  # or any other generated value
+E           )
+
+TaskPane\start_studio.py:517: SystemExit
+---------------------------- Captured stderr call -----------------------------
+[NEVEN Launcher] WARNING: No engine is enabled in the configuration — starting the server without engines
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] WARNING: No engine is enabled in the configuration — starting the server without engines
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] WARNING: No engine is enabled in the configuration — starting the server without engines
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+_ TestEnabledLanguagesControlProcessLaunch.test_each_process_has_rj2xcl_home_in_env _
+
+self = <TaskPane.tests.test_start_studio_4_4.TestEnabledLanguagesControlProcessLaunch testMethod=test_each_process_has_rj2xcl_home_in_env>
+
+    @given(
+>       enabled=st.frozensets(st.sampled_from(["r", "python", "julia"]))
+               ^^^^^^^
+    )
+
+TaskPane\tests\test_start_studio_4_4.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+TaskPane\tests\test_start_studio_4_4.py:204: in test_each_process_has_rj2xcl_home_in_env
+    _run_main_with_mocked_popen(config_path, popen_calls)
+TaskPane\tests\test_start_studio_4_4.py:116: in _run_main_with_mocked_popen
+    start_studio.main(["--config", config_path, "--no-browser"])
+TaskPane\start_studio.py:1221: in main
+    _instance_lock = _acquire_instance_lock()  # noqa: F841 — kept alive intentionally
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _acquire_instance_lock() -> object:
+        """Acquire a Windows named mutex that prevents multiple launcher instances.
+    
+        Returns the mutex handle or None on non-Windows.
+        Raises SystemExit(1) if another launcher is actively running.
+        If the previous launcher died, the abandoned mutex is reclaimed.
+        """
+        if not _IS_WINDOWS:
+            return None
+    
+        import ctypes
+        import ctypes.wintypes as wt
+    
+        _k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        _k32.CreateMutexW.restype         = wt.HANDLE
+        _k32.CreateMutexW.argtypes        = [ctypes.c_void_p, wt.BOOL, wt.LPCWSTR]
+        _k32.WaitForSingleObject.restype  = wt.DWORD
+        _k32.WaitForSingleObject.argtypes = [wt.HANDLE, wt.DWORD]
+    
+        MUTEX_NAME     = "Global\\NEVEN_Studio_Launcher"
+        WAIT_OBJECT_0  = 0x00000000
+        WAIT_ABANDONED = 0x00000080
+        WAIT_TIMEOUT   = 0x00000102
+    
+        handle = _k32.CreateMutexW(None, False, MUTEX_NAME)
+        if not handle:
+            _warn("Could not create instance mutex — continuing without single-instance guard")
+            return None
+    
+        result = _k32.WaitForSingleObject(handle, 0)
+    
+        if result == WAIT_OBJECT_0:
+            return handle
+        if result == WAIT_ABANDONED:
+            _warn("Previous launcher exited uncleanly — taking over")
+            return handle
+        if result == WAIT_TIMEOUT:
+            _error(
+                "NEVEN Studio is already running. "
+                "Stop the existing instance (Ctrl+C in its terminal) before starting a new one."
+            )
+>           sys.exit(1)
+E           SystemExit: 1
+E           Failing test case: test_each_process_has_rj2xcl_home_in_env(
+E               self=<TaskPane.tests.test_start_studio_4_4.TestEnabledLanguagesControlProcessLaunch testMethod=test_each_process_has_rj2xcl_home_in_env>,
+E               enabled=frozenset(),  # or any other generated value
+E           )
+
+TaskPane\start_studio.py:517: SystemExit
+---------------------------- Captured stderr call -----------------------------
+[NEVEN Launcher] WARNING: No engine is enabled in the configuration — starting the server without engines
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] WARNING: No engine is enabled in the configuration — starting the server without engines
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] WARNING: No engine is enabled in the configuration — starting the server without engines
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+_ TestEnabledLanguagesControlProcessLaunch.test_exactly_enabled_languages_are_launched _
+
+self = <TaskPane.tests.test_start_studio_4_4.TestEnabledLanguagesControlProcessLaunch testMethod=test_exactly_enabled_languages_are_launched>
+
+    @given(
+>       enabled=st.frozensets(st.sampled_from(["r", "python", "julia"]))
+               ^^^^^^^
+    )
+
+TaskPane\tests\test_start_studio_4_4.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+TaskPane\tests\test_start_studio_4_4.py:145: in test_exactly_enabled_languages_are_launched
+    _run_main_with_mocked_popen(config_path, popen_calls)
+TaskPane\tests\test_start_studio_4_4.py:116: in _run_main_with_mocked_popen
+    start_studio.main(["--config", config_path, "--no-browser"])
+TaskPane\start_studio.py:1221: in main
+    _instance_lock = _acquire_instance_lock()  # noqa: F841 — kept alive intentionally
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _acquire_instance_lock() -> object:
+        """Acquire a Windows named mutex that prevents multiple launcher instances.
+    
+        Returns the mutex handle or None on non-Windows.
+        Raises SystemExit(1) if another launcher is actively running.
+        If the previous launcher died, the abandoned mutex is reclaimed.
+        """
+        if not _IS_WINDOWS:
+            return None
+    
+        import ctypes
+        import ctypes.wintypes as wt
+    
+        _k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        _k32.CreateMutexW.restype         = wt.HANDLE
+        _k32.CreateMutexW.argtypes        = [ctypes.c_void_p, wt.BOOL, wt.LPCWSTR]
+        _k32.WaitForSingleObject.restype  = wt.DWORD
+        _k32.WaitForSingleObject.argtypes = [wt.HANDLE, wt.DWORD]
+    
+        MUTEX_NAME     = "Global\\NEVEN_Studio_Launcher"
+        WAIT_OBJECT_0  = 0x00000000
+        WAIT_ABANDONED = 0x00000080
+        WAIT_TIMEOUT   = 0x00000102
+    
+        handle = _k32.CreateMutexW(None, False, MUTEX_NAME)
+        if not handle:
+            _warn("Could not create instance mutex — continuing without single-instance guard")
+            return None
+    
+        result = _k32.WaitForSingleObject(handle, 0)
+    
+        if result == WAIT_OBJECT_0:
+            return handle
+        if result == WAIT_ABANDONED:
+            _warn("Previous launcher exited uncleanly — taking over")
+            return handle
+        if result == WAIT_TIMEOUT:
+            _error(
+                "NEVEN Studio is already running. "
+                "Stop the existing instance (Ctrl+C in its terminal) before starting a new one."
+            )
+>           sys.exit(1)
+E           SystemExit: 1
+E           Failing test case: test_exactly_enabled_languages_are_launched(
+E               self=<TaskPane.tests.test_start_studio_4_4.TestEnabledLanguagesControlProcessLaunch testMethod=test_exactly_enabled_languages_are_launched>,
+E               enabled=frozenset(),  # or any other generated value
+E           )
+
+TaskPane\start_studio.py:517: SystemExit
+---------------------------- Captured stderr call -----------------------------
+[NEVEN Launcher] WARNING: No engine is enabled in the configuration — starting the server without engines
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] WARNING: No engine is enabled in the configuration — starting the server without engines
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+[NEVEN Launcher] WARNING: No engine is enabled in the configuration — starting the server without engines
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+_ TestEnabledLanguagesControlProcessLaunch.test_no_binary_in_control_dir_launches_nothing _
+
+self = <TaskPane.tests.test_start_studio_4_4.TestEnabledLanguagesControlProcessLaunch testMethod=test_no_binary_in_control_dir_launches_nothing>
+
+    def test_no_binary_in_control_dir_launches_nothing(self) -> None:
+        """When executables are absent, no processes are started."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            config_path = os.path.join(tmpdir, "config.json")
+            # Config says all three enabled, but no binaries created
+            with open(config_path, "w", encoding="utf-8") as fh:
+                json.dump(_make_config(tmpdir, frozenset(["r", "python", "julia"])), fh)
+    
+            popen_calls: list[dict] = []
+>           _run_main_with_mocked_popen(config_path, popen_calls)
+
+TaskPane\tests\test_start_studio_4_4.py:229: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+TaskPane\tests\test_start_studio_4_4.py:116: in _run_main_with_mocked_popen
+    start_studio.main(["--config", config_path, "--no-browser"])
+TaskPane\start_studio.py:1221: in main
+    _instance_lock = _acquire_instance_lock()  # noqa: F841 — kept alive intentionally
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _acquire_instance_lock() -> object:
+        """Acquire a Windows named mutex that prevents multiple launcher instances.
+    
+        Returns the mutex handle or None on non-Windows.
+        Raises SystemExit(1) if another launcher is actively running.
+        If the previous launcher died, the abandoned mutex is reclaimed.
+        """
+        if not _IS_WINDOWS:
+            return None
+    
+        import ctypes
+        import ctypes.wintypes as wt
+    
+        _k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        _k32.CreateMutexW.restype         = wt.HANDLE
+        _k32.CreateMutexW.argtypes        = [ctypes.c_void_p, wt.BOOL, wt.LPCWSTR]
+        _k32.WaitForSingleObject.restype  = wt.DWORD
+        _k32.WaitForSingleObject.argtypes = [wt.HANDLE, wt.DWORD]
+    
+        MUTEX_NAME     = "Global\\NEVEN_Studio_Launcher"
+        WAIT_OBJECT_0  = 0x00000000
+        WAIT_ABANDONED = 0x00000080
+        WAIT_TIMEOUT   = 0x00000102
+    
+        handle = _k32.CreateMutexW(None, False, MUTEX_NAME)
+        if not handle:
+            _warn("Could not create instance mutex — continuing without single-instance guard")
+            return None
+    
+        result = _k32.WaitForSingleObject(handle, 0)
+    
+        if result == WAIT_OBJECT_0:
+            return handle
+        if result == WAIT_ABANDONED:
+            _warn("Previous launcher exited uncleanly — taking over")
+            return handle
+        if result == WAIT_TIMEOUT:
+            _error(
+                "NEVEN Studio is already running. "
+                "Stop the existing instance (Ctrl+C in its terminal) before starting a new one."
+            )
+>           sys.exit(1)
+E           SystemExit: 1
+
+TaskPane\start_studio.py:517: SystemExit
+---------------------------- Captured stderr call -----------------------------
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+_ TestEnabledLanguagesControlProcessLaunch.test_only_enabled_subsets_are_launched _
+
+self = <TaskPane.tests.test_start_studio_4_4.TestEnabledLanguagesControlProcessLaunch testMethod=test_only_enabled_subsets_are_launched>
+
+    def test_only_enabled_subsets_are_launched(self) -> None:
+        """Only the specified subset launches; others are skipped."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            # Create only R and Python binaries; Julia deliberately absent
+            _write_fake_exes(tmpdir, frozenset(["r", "python"]))
+            config_path = os.path.join(tmpdir, "config.json")
+            with open(config_path, "w", encoding="utf-8") as fh:
+                json.dump(_make_config(tmpdir, frozenset(["r", "python", "julia"])), fh)
+    
+            popen_calls: list[dict] = []
+>           _run_main_with_mocked_popen(config_path, popen_calls)
+
+TaskPane\tests\test_start_studio_4_4.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+TaskPane\tests\test_start_studio_4_4.py:116: in _run_main_with_mocked_popen
+    start_studio.main(["--config", config_path, "--no-browser"])
+TaskPane\start_studio.py:1221: in main
+    _instance_lock = _acquire_instance_lock()  # noqa: F841 — kept alive intentionally
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _acquire_instance_lock() -> object:
+        """Acquire a Windows named mutex that prevents multiple launcher instances.
+    
+        Returns the mutex handle or None on non-Windows.
+        Raises SystemExit(1) if another launcher is actively running.
+        If the previous launcher died, the abandoned mutex is reclaimed.
+        """
+        if not _IS_WINDOWS:
+            return None
+    
+        import ctypes
+        import ctypes.wintypes as wt
+    
+        _k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        _k32.CreateMutexW.restype         = wt.HANDLE
+        _k32.CreateMutexW.argtypes        = [ctypes.c_void_p, wt.BOOL, wt.LPCWSTR]
+        _k32.WaitForSingleObject.restype  = wt.DWORD
+        _k32.WaitForSingleObject.argtypes = [wt.HANDLE, wt.DWORD]
+    
+        MUTEX_NAME     = "Global\\NEVEN_Studio_Launcher"
+        WAIT_OBJECT_0  = 0x00000000
+        WAIT_ABANDONED = 0x00000080
+        WAIT_TIMEOUT   = 0x00000102
+    
+        handle = _k32.CreateMutexW(None, False, MUTEX_NAME)
+        if not handle:
+            _warn("Could not create instance mutex — continuing without single-instance guard")
+            return None
+    
+        result = _k32.WaitForSingleObject(handle, 0)
+    
+        if result == WAIT_OBJECT_0:
+            return handle
+        if result == WAIT_ABANDONED:
+            _warn("Previous launcher exited uncleanly — taking over")
+            return handle
+        if result == WAIT_TIMEOUT:
+            _error(
+                "NEVEN Studio is already running. "
+                "Stop the existing instance (Ctrl+C in its terminal) before starting a new one."
+            )
+>           sys.exit(1)
+E           SystemExit: 1
+
+TaskPane\start_studio.py:517: SystemExit
+---------------------------- Captured stderr call -----------------------------
+[NEVEN Launcher] ERROR: NEVEN Studio is already running. Stop the existing instance (Ctrl+C in its terminal) before starting a new one.
+___________ TestLaunchControlArguments.test_julia_pipe_name_in_args ___________
+
+self = <TaskPane.tests.test_start_studio_4_4.TestLaunchControlArguments testMethod=test_julia_pipe_name_in_args>
+
+    def test_julia_pipe_name_in_args(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cmd, _ = self._run_launch("julia", tmpdir)
+>       self.assertIn(_pipe_name_for("julia"), cmd)
+E       AssertionError: '\\\\.\\pipe\\neven_julia' not found in ['C:\\Users\\MINORB~1\\AppData\\Local\\Temp\\tmpl08po9ue\\ControlJulia.exe', '-p', 'neven_julia']
+
+TaskPane\tests\test_start_studio_4_4.py:319: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[NEVEN Launcher] INFO: Julia home: C:\Users\MINORB~1\AppData\Local\Programs\JULIA-~1.6
+[NEVEN Launcher] INFO: Launching: C:\Users\MINORB~1\AppData\Local\Temp\tmpl08po9ue\ControlJulia.exe -p neven_julia
+[NEVEN Launcher] INFO: Launched ControlJulia.exe (PID 9001)
+________ TestLaunchControlArguments.test_pipe_flag_precedes_pipe_name _________
+
+self = <TaskPane.tests.test_start_studio_4_4.TestLaunchControlArguments testMethod=test_pipe_flag_precedes_pipe_name>
+
+    def test_pipe_flag_precedes_pipe_name(self):
+        """``-p`` flag appears immediately before the pipe name."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cmd, _ = self._run_launch("python", tmpdir)
+        pipe_idx = cmd.index("-p")
+>       self.assertEqual(cmd[pipe_idx + 1], _pipe_name_for("python"))
+E       AssertionError: 'neven_python' != '\\\\.\\pipe\\neven_python'
+E       - neven_python
+E       + \\.\pipe\neven_python
+
+TaskPane\tests\test_start_studio_4_4.py:338: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[NEVEN Launcher] INFO: Launching: C:\Users\MINORB~1\AppData\Local\Temp\tmpabrvthek\ControlPython.exe -p neven_python
+[NEVEN Launcher] INFO: Launched ControlPython.exe (PID 9001)
+__________ TestLaunchControlArguments.test_python_pipe_name_in_args ___________
+
+self = <TaskPane.tests.test_start_studio_4_4.TestLaunchControlArguments testMethod=test_python_pipe_name_in_args>
+
+    def test_python_pipe_name_in_args(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cmd, _ = self._run_launch("python", tmpdir)
+>       self.assertIn(_pipe_name_for("python"), cmd)
+E       AssertionError: '\\\\.\\pipe\\neven_python' not found in ['C:\\Users\\MINORB~1\\AppData\\Local\\Temp\\tmpfq_6qo7u\\ControlPython.exe', '-p', 'neven_python']
+
+TaskPane\tests\test_start_studio_4_4.py:314: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[NEVEN Launcher] INFO: Launching: C:\Users\MINORB~1\AppData\Local\Temp\tmpfq_6qo7u\ControlPython.exe -p neven_python
+[NEVEN Launcher] INFO: Launched ControlPython.exe (PID 9001)
+_____________ TestLaunchControlArguments.test_r_pipe_name_in_args _____________
+
+self = <TaskPane.tests.test_start_studio_4_4.TestLaunchControlArguments testMethod=test_r_pipe_name_in_args>
+
+    def test_r_pipe_name_in_args(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cmd, _ = self._run_launch("r", tmpdir)
+>       self.assertIn(_pipe_name_for("r"), cmd)
+E       AssertionError: '\\\\.\\pipe\\neven_r' not found in ['C:\\Users\\MINORB~1\\AppData\\Local\\Temp\\tmpcwgm80vz\\ControlR.exe', '-p', 'neven_r', '-r', 'C:\\PROGRA~1\\R\\R-46~1.1']
+
+TaskPane\tests\test_start_studio_4_4.py:308: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[NEVEN Launcher] INFO: R home: C:\PROGRA~1\R\R-46~1.1
+[NEVEN Launcher] INFO: R PATH prepend: C:\PROGRA~1\R\R-46~1.1\bin\x64
+[NEVEN Launcher] INFO: Launching: C:\Users\MINORB~1\AppData\Local\Temp\tmpcwgm80vz\ControlR.exe -p neven_r -r C:\PROGRA~1\R\R-46~1.1
+[NEVEN Launcher] INFO: Launched ControlR.exe (PID 9001)
+=========================== short test summary info ===========================
+FAILED TaskPane/tests/test_start_studio_4_4.py::TestEnabledLanguagesControlProcessLaunch::test_each_process_has_correct_pipe_name_arg
+FAILED TaskPane/tests/test_start_studio_4_4.py::TestEnabledLanguagesControlProcessLaunch::test_each_process_has_rj2xcl_home_in_env
+FAILED TaskPane/tests/test_start_studio_4_4.py::TestEnabledLanguagesControlProcessLaunch::test_exactly_enabled_languages_are_launched
+FAILED TaskPane/tests/test_start_studio_4_4.py::TestEnabledLanguagesControlProcessLaunch::test_no_binary_in_control_dir_launches_nothing
+FAILED TaskPane/tests/test_start_studio_4_4.py::TestEnabledLanguagesControlProcessLaunch::test_only_enabled_subsets_are_launched
+FAILED TaskPane/tests/test_start_studio_4_4.py::TestLaunchControlArguments::test_julia_pipe_name_in_args
+FAILED TaskPane/tests/test_start_studio_4_4.py::TestLaunchControlArguments::test_pipe_flag_precedes_pipe_name
+FAILED TaskPane/tests/test_start_studio_4_4.py::TestLaunchControlArguments::test_python_pipe_name_in_args
+FAILED TaskPane/tests/test_start_studio_4_4.py::TestLaunchControlArguments::test_r_pipe_name_in_args
+9 failed, 3 passed in 9.91s

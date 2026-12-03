@@ -1,0 +1,82 @@
+{
+  "_comment": "Mapeo de aliases a funciones XLL. Alias -> function_name_xll",
+  "_reverse_comment": "También incluye mapeo inverso: function_name_xll -> [aliases]",
+  
+  "alias_to_function": {
+    "AD_ACP.C": "ACP",
+    "PCA": "ACP",
+    "KMeans": "AD_KMedias.C",
+    "KMedias": "AD_KMedias.C",
+    "HClust": "Jerarquico",
+    "Arbol": "AD_ArbolDeDecision.C",
+    "DecisionTree": "AD_ArbolDeDecision.C",
+    "CART": "AD_ArbolDeDecision.C",
+    
+    "Lineal": "MR_Lineal",
+    "LM": "MR_Lineal",
+    "OLS": "MR_Lineal",
+    "Logistica": "MR_Binario.C",
+    "Logit": "MR_Binario.C",
+    "Binario": "MR_Binario.C",
+    "Poisson": "MR_Poisson.C",
+    "Tobit": "MR_Tobit.C",
+    "IV": "MR_2SLS",
+    "2SLS": "MR_2SLS",
+    "Instrumentales": "MR_2SLS",
+    "Panel": "MR_PanelData.C",
+    "PanelData": "MR_PanelData.C",
+    "HAC": "NeweyWest",
+    "GLS": "FGLS",
+    "Heckman": "Heckit",
+    "SVM": "MR_SVM",
+    "SupportVector": "MR_SVM",
+    "Davidson": "DavidsonMacKinnon",
+    "MacKinnon": "DavidsonMacKinnon",
+    
+    "AR": "ST_AutoRegresivos",
+    "AutoRegresivo": "ST_AutoRegresivos",
+    "ARIMA": "ST_AutoRegresivos",
+    "SeriesTiempo": "ST_AutoRegresivos",
+    "Cointegracion": "ECM",
+    "ErrorCorrection": "ECM",
+    "VectorAR": "VAR",
+    
+    "TextMining": "TM_TextMining",
+    "NLP": "TM_TextMining",
+    "Texto": "TM_TextMining",
+    
+    "ROC": "MR_ROC",
+    "AUC": "MR_ROC",
+    "CurvaROC": "MR_ROC",
+    "Cholesky": "MM_Cholesky",
+    "Choleski": "MM_Cholesky"
+  },
+  
+  "function_to_aliases": {
+    "ACP": ["AD_ACP.C", "PCA"],
+    "AD_KMedias.C": ["KMeans", "KMedias"],
+    "Jerarquico": ["HClust"],
+    "AD_ArbolDeDecision.C": ["Arbol", "DecisionTree", "CART"],
+    
+    "MR_Lineal": ["Lineal", "LM", "OLS"],
+    "MR_Binario.C": ["Logistica", "Logit", "Binario"],
+    "MR_Poisson.C": ["Poisson"],
+    "MR_Tobit.C": ["Tobit"],
+    "MR_2SLS": ["IV", "2SLS", "Instrumentales"],
+    "MR_PanelData.C": ["Panel", "PanelData"],
+    "NeweyWest": ["HAC"],
+    "FGLS": ["GLS"],
+    "Heckit": ["Heckman"],
+    "MR_SVM": ["SVM", "SupportVector"],
+    "DavidsonMacKinnon": ["Davidson", "MacKinnon"],
+    
+    "ST_AutoRegresivos": ["AR", "AutoRegresivo", "ARIMA", "SeriesTiempo"],
+    "ECM": ["Cointegracion", "ErrorCorrection"],
+    "VAR": ["VectorAR"],
+    
+    "TM_TextMining": ["TextMining", "NLP", "Texto"],
+    
+    "MR_ROC": ["ROC", "AUC", "CurvaROC"],
+    "MM_Cholesky": ["Cholesky", "Choleski"]
+  }
+}

@@ -1,0 +1,21 @@
+
+=================================== ERRORS ====================================
+___________ ERROR collecting scripts/ontology/test_wiley_search.py ____________
+scripts\ontology\test_wiley_search.py:24: in <module>
+    chunks = results.get("chunks", [])[:3]
+             ^^^^^^^^^^^
+E   AttributeError: 'list' object has no attribute 'get'
+------------------------------- Captured stdout -------------------------------
+[RAG] Usando ontologia: C:\NEVEN\ontology
+[RAG] Nota sobre indice HNSW: Binder Error: HNSW indexes can only be created in in-memory databases, or when the configuration option 'hnsw_enable_experimental_persistence' is set to true.
+[RAG] Error cargando C:\NEVEN\ontology\algebra_lineal\graph.jsonl: Expecting value: line 1 column 1 (char 0)
+[RAG] Error cargando C:\NEVEN\ontology\econometria\graph.jsonl: Expecting value: line 1 column 1 (char 0)
+[RAG] Ontologia cargada: 1 schemas, 28282 entidades, 29127 relaciones
+[RAG] Singleton creado: 28282 entidades
+
+Query: Black-Scholes option pricing VBA
+============================================================
+=========================== short test summary info ===========================
+ERROR scripts/ontology/test_wiley_search.py - AttributeError: 'list' object h...
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 6.69s

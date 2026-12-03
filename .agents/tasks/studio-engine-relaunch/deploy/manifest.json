@@ -1,0 +1,33 @@
+﻿{
+    "commit":  "c29b351",
+    "base":  "a5f9110",
+    "generated":  "2026-11-28 12:46:24",
+    "note":  "Destinos actuales = despliegue anterior (a5f9110). Tras copiar: reiniciar Studio (start_studio.py) y reabrir el panel.",
+    "files":  [
+                  {
+                      "repo_path":  "src/startup/neven_http_server.py",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\studio-engine-relaunch\\deploy\\files\\neven_http_server.py",
+                      "destination":  "C:\\NEVEN\\startup\\neven_http_server.py",
+                      "sha256_source":  "d334476d67962c5c0de977c60424102c74da8543e50c56d0f026d2e01fede86d",
+                      "sha256_destination_current":  "897892390015682942c0a73051988223d473448c94620b438a562215927931d7"
+                  },
+                  {
+                      "repo_path":  "src/ControlPython/startup/datalab_handler.py",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\studio-engine-relaunch\\deploy\\files\\datalab_handler.py",
+                      "destination":  "C:\\NEVEN\\startup\\datalab_handler.py",
+                      "sha256_source":  "f84ce8411b18deb98d59e7100ee158ff661fd7098ea64ab222e3cccdd7e0771c",
+                      "sha256_destination_current":  "4fbeb84b8e59f970e80c89f71f4bfdd67521784a9d04a7c5204962c0bbbf44b5"
+                  },
+                  {
+                      "repo_path":  "src/TaskPane/start_studio.py",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\studio-engine-relaunch\\deploy\\files\\start_studio.py",
+                      "destination":  "C:\\NEVEN\\taskpane\\start_studio.py",
+                      "sha256_source":  "25ad4941ab9549e80a6f0cdb7160f8cb27202a3c495c13fa0178abbcc3ea4f10",
+                      "sha256_destination_current":  "f155ff6cea4220bdc65b0ea321afd6b39b2d1b6975b4141ba84a8bd568233b41"
+                  }
+              ],
+    "pipes":  [
+                  "\\\\.\\pipe\\neven_r"
+              ],
+    "port":  5555
+}

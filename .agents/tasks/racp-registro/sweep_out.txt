@@ -1,0 +1,11 @@
+NEVEN R startup complete
+NEVEN Data Lab: r_object_to_slots cargado
+NEVEN: paquetes econometria precargados
+[NevenX] Dispatcher v6 listo -- sidecar como fuente primaria, THIRD_ROLE como fallback
+funciones en lista: 120  con descripcion: 45  items medidos: 175 
+ACP en lista: TRUE 
+                fn       item chars bytes
+               ACP TipoOutput   361   361
+          AD_ACP.C TipoOutput   361   361
+ ST_Autoregresivos TipoOutput   222   227
+MAX chars: 361  >255 chars: 2  >255 bytes: 2 

@@ -1,0 +1,3 @@
+$ids='A-04','A-05','A-06','A-07','A-09','A-10','A-11','A-12','A-13','A-14','A-15','A-16','A-17','A-18','A-19','A-20','A-21','A-22','A-23','B-03','B-04','B-05','B-06','B-07','B-09','B-10','B-11','B-12','B-13','B-14','B-15','B-16','B-17','B-18','B-19','B-20','C-01','C-02','C-03','C-04','C-05','C-06','C-07','C-08','C-09','C-11','SEC-04','SEC-05','SEC-06','SEC-09','SEC-11','SEC-08','SEC-02','PROD-24','COD-46','COD-47','COD-48'
+$log=git -C F:\ANTIGRAVITY\2026\NEVEN log --all --format='%h %s' --since=2026-11-21
+foreach($i in $ids){ $m=@($log | ?{ $_ -match [regex]::Escape($i) -and $_ -notmatch 'auditoria' }); "$i : $($m.Count) commits " + (($m | select -first 2 | % { $_.Substring(0,[Math]::Min(70,$_.Length)) }) -join ' || ') }

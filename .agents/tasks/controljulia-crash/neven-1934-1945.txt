@@ -1,0 +1,243 @@
+﻿[2026-11-28 19:34:38] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-28 19:34:38] [INFO] InitOrchestrator: CancelAndWait complete
+[2026-11-28 19:34:38] [INFO] Advanced Mode disabled (port 1234)
+[2026-11-28 19:34:38] [INFO] All viewers closed
+[2026-11-28 19:34:38] [INFO] WebView2 viewer subsystem shut down
+[2026-11-28 19:34:38] [INFO] REPLManager: shutdown complete
+[2026-11-28 19:34:38] [ERROR] ERR in GORE: 109
+[2026-11-28 19:34:38] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 19:34:38] [INFO] StartChildProcess for Julia, prepend_path_='$HOME\bin'
+[2026-11-28 19:34:38] [INFO] PrependPath: C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32\bin
+[2026-11-28 19:34:38] [INFO] Arguments: 
+[2026-11-28 19:34:38] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-126532 
+[2026-11-28 19:34:38] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-126532 
+[2026-11-28 19:34:38] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-28 19:34:38] [ERROR] err opening pipe [2]: 2
+[2026-11-28 19:34:38] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-126532, Retries: 1
+[2026-11-28 19:34:38] [INFO] Callback thread started for Julia
+[2026-11-28 19:34:38] [INFO] Connected to callback pipe
+[2026-11-28 19:34:38] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 19:34:42] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-28 19:34:42] [ERROR] ERR in GORE: 109
+[2026-11-28 19:34:42] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 19:34:43] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 19:34:48] [INFO] xlAutoOpen called
+[2026-11-28 19:34:48] [INFO] CrashHandler installed â€” reports go to C:\NEVEN\crashes\
+[2026-11-28 19:34:48] [INFO] NEVEN: Engine::Init called
+[2026-11-28 19:34:48] [INFO] Discovered R version 4.6.1 at C:\Program Files\R\R-4.6.1
+[2026-11-28 19:34:48] [INFO] Discovered Julia version Override at C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32
+[2026-11-28 19:34:48] [INFO] Discovered Python version Python313 at C:\Users\Minor Bonilla G\AppData\Local\Programs\Python\Python313
+[2026-11-28 19:34:48] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-28 19:34:48] [INFO] StartChildProcess for R, prepend_path_='$HOME\bin\x64'
+[2026-11-28 19:34:48] [INFO] PrependPath: C:\Program Files\R\R-4.6.1\bin\x64
+[2026-11-28 19:34:48] [INFO] Arguments: -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 19:34:48] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-133024 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 19:34:48] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-133024 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 19:34:48] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-28 19:34:48] [ERROR] err opening pipe [2]: 2
+[2026-11-28 19:34:48] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-133024, Retries: 1
+[2026-11-28 19:34:48] [INFO] StartChildProcess for Julia, prepend_path_='$HOME\bin'
+[2026-11-28 19:34:48] [INFO] PrependPath: C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32\bin
+[2026-11-28 19:34:48] [INFO] Arguments: 
+[2026-11-28 19:34:48] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-133024 
+[2026-11-28 19:34:48] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-133024 
+[2026-11-28 19:34:48] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-28 19:34:48] [ERROR] err opening pipe [2]: 2
+[2026-11-28 19:34:48] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-133024, Retries: 1
+[2026-11-28 19:34:48] [INFO] StartChildProcess for Python, prepend_path_='$HOME'
+[2026-11-28 19:34:48] [INFO] PrependPath: C:\Users\Minor Bonilla G\AppData\Local\Programs\Python\Python313
+[2026-11-28 19:34:48] [INFO] Arguments: 
+[2026-11-28 19:34:48] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-133024 
+[2026-11-28 19:34:48] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-133024 
+[2026-11-28 19:34:48] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-28 19:34:48] [ERROR] err opening pipe [2]: 2
+[2026-11-28 19:34:48] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-133024, Retries: 1
+[2026-11-28 19:34:48] [INFO] Callback thread started for R
+[2026-11-28 19:34:48] [INFO] Connected to callback pipe
+[2026-11-28 19:34:50] [INFO] Callback thread started for Julia
+[2026-11-28 19:34:50] [INFO] Connected to callback pipe
+[2026-11-28 19:34:50] [INFO] Callback thread skipped for Python (not needed)
+[2026-11-28 19:34:52] [INFO] RJ2XCL: RegisterBasicFunctions started
+[2026-11-28 19:34:52] [WARN] xlGetName failed in RegisterFunctions, using fallback
+[2026-11-28 19:34:52] [DEBUG] Registered function 1000: R.ACP (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1001: R.AD_ACP.C (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1002: R.AD_ACP.Studio (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1003: R.AD_ArbolDeDecision.C (7 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1004: R.AD_ClusteringJerarquico.Studio (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1005: R.AD_KMedias.C (8 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1006: R.AD_KMedias.Studio (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1007: R.AD_KmediasClasificar (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1008: R.AD_NonParRolCor (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1010: R.AD_prueba (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1012: R.D3 (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1013: R.Dashboard (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1014: R.DB_Pivote (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1015: R.DB_Recodificar (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1016: R.DB_Unicos (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1017: R.DB_Union (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1018: R.DS_ObtenerDatos (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1019: R.DS_Wooldridge (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1020: R.DS_Wooldridge.Studio (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1021: R.DS_Wooldridge_Benchmark.Studio (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1022: R.Esquisse (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1023: R.FX_AleatorioNormal (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1024: R.FX_AleatorioUniforme (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1025: R.FX_Distancias (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1026: R.FX_Muestreo (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1027: R.GR_GraficoInteractivo (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1028: R.GR_Graficos.D (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1029: R.GR_PlotlyView (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1030: R.GR_QuickPlot (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1031: R.GradientBoosting (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1032: R.IMC (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1033: R.instalar (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1034: R.KNN (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1035: R.Map (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1036: R.MM_Algebra.C (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1037: R.MP_MapaISO03 (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1038: R.MR_2SLS (9 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1039: R.MR_Binario.C (8 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1040: R.MR_Lineal (9 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1041: R.MR_PanelData.C (6 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1042: R.MR_Poisson.C (7 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1043: R.MR_SVM (6 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1044: R.MR_Tobit.C (8 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1046: R.NEVEN.pluto_list (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1047: R.NEVEN.pluto_read (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1048: R.paquetes (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1049: R.Pivot (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1050: R.r_object_to_slots (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1067: R.RandomForest (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1068: R.RedNeuronal (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1069: R.RG_2SLS.Studio (6 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1070: R.RG_ArbolDecision.Studio (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1071: R.RG_DatosPanel.Studio (6 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1072: R.RG_Davidson_MacKinnon.Studio (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1073: R.RG_FGLS.Studio (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1074: R.RG_HECKIT.Studio (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1075: R.RG_Lineal.Studio (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1076: R.RG_Logistica.Studio (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1077: R.RG_Newey_West.Studio (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1078: R.RG_Poisson.Studio (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1079: R.RG_RESET.Studio (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1080: R.RG_SeriesTiempo.Studio (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1081: R.RG_SVM.Studio (6 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1082: R.RG_Tobit.Studio (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1083: R.ST_Autoregresivos (6 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1084: R.ST_ECM.Studio (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1085: R.ST_Filtro (6 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1086: R.ST_SeriesTemporales (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1087: R.ST_VAR.Studio (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1088: R.TM_TextMining (6 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1089: R.UC_EjemploAvanzado.Studio (5 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1090: R.UC_EjemploBasico.Studio (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1091: R.UC_EjemploFactoMineR.Studio (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1092: R.UT_Computo_Vars (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1093: R.UT_INSTALACION_LOCAL (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1094: R.UT_INSTALACION_WEB (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1095: R.UT_Referencias (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1096: R.verificar (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1097: J.ACP (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1098: J.AD_Descriptiva_Studio (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1099: J.Algebra (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1100: J.ArbolDecision (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1101: J.Calculo (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1102: J.Clasificacion (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1103: J.Clustering (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1104: J.EDO (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1105: J.EigenValues (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1106: J.Estadistica (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1107: J.GradientBoosting (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1108: J.Instalar (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1109: J.InteresCompuesto (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1110: J.JC_Archivos (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1111: J.JC_Transformar (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1112: J.JC_Utilidades (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1113: J.JML_Clasificacion (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1114: J.JML_Clustering (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1115: J.JML_Estadistica (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1116: J.JML_KNN (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1117: J.JML_Regresion (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1118: J.JM_Algebra (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1119: J.JM_Calculo (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1120: J.JM_EDO (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1121: J.JO_Optimizar (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1122: J.KNN (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1123: J.Optimizar (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1124: J.Paquetes (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1125: J.RG_Lineal_Studio (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1126: J.RandomForest (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1127: J.RedNeuronal (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1128: J.Regresion (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1129: J.TestAdd (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1130: J.Transformar (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1131: J.Utilidades (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1132: J.Verificar (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1154: P.ai_call (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1155: P.ai_setup (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1156: P.ai_list_prompts (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1157: P.check_package (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1158: P.get_available_packages (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1159: P.render_plot (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1160: P.ai_apply_template (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1161: P.ai_batch_call (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1162: P.ai_get_config (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1163: P.Dashboard (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1164: P.DataStudio (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1165: P.DataSQL (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1166: P.distancia (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1167: P.Geodata (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1168: P.KNN (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1169: P.RandomForest (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1170: P.GradientBoosting (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1171: P.LogisticRegression (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1172: P.SVM (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1173: P.DecisionTree (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1174: P.NeuralNetwork (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1175: P.Metricas (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1176: P.RegresionLineal (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1177: P.RandomForestReg (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1178: P.GradientBoostingReg (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1179: P.ACP (3 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1180: P.KMeans (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1181: P.Normalizar (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1182: P.Correlacion (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1183: P.Descriptiva (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1184: P.Red (4 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1185: P.instalar (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1186: P.verificar (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1187: P.paquetes (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1188: P.quarto_render (2 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1189: P.quarto_check (0 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1190: P.quarto_preview (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1191: P.quarto_render_inline (1 args)
+[2026-11-28 19:34:52] [DEBUG] Registered function 1192: P.Timeline (5 args)
+[2026-11-28 19:34:53] [INFO] ** Directory list change, restart
+[2026-11-28 19:34:53] [INFO] WebView2 runtime detected: 158.0.4370.45
+[2026-11-28 19:34:53] [INFO] WebView2 viewer subsystem initializing asynchronously (max 8 viewers, 512 MB limit)
+[2026-11-28 19:34:53] [INFO] PlutoManager: Julia found at C:\Users\Minor Bonilla G\AppData\Local\Programs\Julia-1.12.6\bin\julia.exe
+[2026-11-28 19:34:53] [INFO] PlutoManager initialized (port 1234, secret=rj2xcl)
+[2026-11-28 19:34:53] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-28 19:34:53] [INFO] WebView2 environment created successfully
+[2026-11-28 19:34:53] [ERROR] ERR in GORE: 109
+[2026-11-28 19:34:53] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 19:34:54] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 19:39:23] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-28 19:39:23] [INFO] InitOrchestrator: CancelAndWait complete
+[2026-11-28 19:39:23] [INFO] Advanced Mode disabled (port 1234)
+[2026-11-28 19:39:23] [INFO] All viewers closed
+[2026-11-28 19:39:23] [INFO] WebView2 viewer subsystem shut down
+[2026-11-28 19:39:23] [INFO] REPLManager: shutdown complete
+[2026-11-28 19:39:23] [ERROR] ERR in GORE: 109
+[2026-11-28 19:39:23] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 19:39:23] [INFO] StartChildProcess for Julia, prepend_path_='$HOME\bin'
+[2026-11-28 19:39:23] [INFO] PrependPath: C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32\bin
+[2026-11-28 19:39:23] [INFO] Arguments: 
+[2026-11-28 19:39:23] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-133024 
+[2026-11-28 19:39:23] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-133024 
+[2026-11-28 19:39:23] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-28 19:39:23] [ERROR] err opening pipe [2]: 2
+[2026-11-28 19:39:24] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-133024, Retries: 1
+[2026-11-28 19:39:24] [INFO] Callback thread started for Julia
+[2026-11-28 19:39:24] [INFO] Connected to callback pipe
+[2026-11-28 19:39:24] [ERROR] Callback pipe reconnect failed: 2

@@ -1,0 +1,560 @@
+﻿[2026-11-26 10:07:22] [INFO] xlAutoOpen called
+[2026-11-26 10:07:22] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-26 10:07:22] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-56144 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-26 10:07:22] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-56144, Retries: 1
+[2026-11-26 10:07:22] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-56144 
+[2026-11-26 10:07:23] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-56144, Retries: 1
+[2026-11-26 10:07:23] [INFO] Callback thread started for R
+[2026-11-26 10:07:23] [INFO] Connected to callback pipe
+[2026-11-26 10:07:26] [INFO] Callback thread started for Julia
+[2026-11-26 10:07:26] [INFO] Connected to callback pipe
+[2026-11-26 10:07:33] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-26 10:21:26] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-26 10:21:26] [ERROR] ERR in GORE: 109
+[2026-11-26 10:21:26] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:21:26] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 10:21:28] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-26 10:21:28] [ERROR] ERR in GORE: 109
+[2026-11-26 10:21:28] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:21:28] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 10:21:34] [INFO] xlAutoOpen called
+[2026-11-26 10:21:35] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-26 10:21:35] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-44096 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-26 10:21:35] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-44096, Retries: 1
+[2026-11-26 10:21:35] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-44096 
+[2026-11-26 10:21:35] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-44096, Retries: 1
+[2026-11-26 10:21:35] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-44096 
+[2026-11-26 10:21:35] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-44096, Retries: 1
+[2026-11-26 10:21:35] [INFO] Callback thread started for R
+[2026-11-26 10:21:35] [INFO] Connected to callback pipe
+[2026-11-26 10:21:36] [INFO] Callback thread started for Julia
+[2026-11-26 10:21:36] [INFO] Connected to callback pipe
+[2026-11-26 10:21:41] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-26 10:21:42] [ERROR] ERR in GORE: 109
+[2026-11-26 10:21:42] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:21:42] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 10:29:17] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-26 10:29:17] [ERROR] ERR in GORE: 109
+[2026-11-26 10:29:17] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:29:17] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-44096 
+[2026-11-26 10:29:17] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-44096, Retries: 1
+[2026-11-26 10:29:17] [INFO] Callback thread started for Julia
+[2026-11-26 10:29:17] [INFO] Connected to callback pipe
+[2026-11-26 10:29:17] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 10:29:20] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-26 10:29:20] [ERROR] ERR in GORE: 109
+[2026-11-26 10:29:20] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:29:21] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 10:29:22] [WARN] Force-terminated Python (did not exit within 2s)
+[2026-11-26 10:29:25] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-26 10:36:18] [INFO] xlAutoOpen called
+[2026-11-26 10:36:19] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-26 10:36:19] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-62364 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-26 10:36:19] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-62364, Retries: 1
+[2026-11-26 10:36:19] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-62364 
+[2026-11-26 10:36:19] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-62364, Retries: 3
+[2026-11-26 10:36:19] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-62364 
+[2026-11-26 10:36:19] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-62364, Retries: 1
+[2026-11-26 10:36:19] [INFO] Callback thread started for R
+[2026-11-26 10:36:19] [INFO] Connected to callback pipe
+[2026-11-26 10:36:21] [INFO] Callback thread started for Julia
+[2026-11-26 10:36:21] [INFO] Connected to callback pipe
+[2026-11-26 10:36:24] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-26 10:36:25] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-26 10:36:25] [ERROR] ERR in GORE: 109
+[2026-11-26 10:36:25] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:36:25] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 10:36:27] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-26 10:36:27] [ERROR] ERR in GORE: 109
+[2026-11-26 10:36:27] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:36:27] [INFO] xlAutoOpen called
+[2026-11-26 10:36:27] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 10:36:28] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-26 10:36:28] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-78464 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-26 10:36:28] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-78464, Retries: 1
+[2026-11-26 10:36:28] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-78464 
+[2026-11-26 10:36:28] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-78464, Retries: 1
+[2026-11-26 10:36:28] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-78464 
+[2026-11-26 10:36:28] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-78464, Retries: 1
+[2026-11-26 10:36:28] [INFO] Callback thread started for R
+[2026-11-26 10:36:28] [INFO] Connected to callback pipe
+[2026-11-26 10:36:29] [INFO] Callback thread started for Julia
+[2026-11-26 10:36:29] [INFO] Connected to callback pipe
+[2026-11-26 10:36:31] [ERROR] ERR in GORE: 109
+[2026-11-26 10:36:31] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:36:31] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-78464 
+[2026-11-26 10:36:31] [ERROR] ERR in GORE: 109
+[2026-11-26 10:36:31] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:46:35] [INFO] xlAutoOpen called
+[2026-11-26 10:46:36] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-26 10:46:36] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-75208 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-26 10:46:36] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-75208, Retries: 1
+[2026-11-26 10:46:36] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-75208 
+[2026-11-26 10:46:36] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-75208, Retries: 1
+[2026-11-26 10:46:36] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-75208 
+[2026-11-26 10:46:36] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-75208, Retries: 1
+[2026-11-26 10:46:36] [INFO] Callback thread started for R
+[2026-11-26 10:46:36] [INFO] Connected to callback pipe
+[2026-11-26 10:46:37] [INFO] Callback thread started for Julia
+[2026-11-26 10:46:37] [INFO] Connected to callback pipe
+[2026-11-26 10:46:40] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-26 10:46:41] [ERROR] ERR in GORE: 109
+[2026-11-26 10:46:41] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:46:41] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 10:46:53] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-75208 
+[2026-11-26 10:46:54] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-75208, Retries: 1
+[2026-11-26 10:46:54] [INFO] Callback thread started for Julia
+[2026-11-26 10:46:54] [INFO] Connected to callback pipe
+[2026-11-26 10:52:43] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-26 10:52:43] [ERROR] ERR in GORE: 109
+[2026-11-26 10:52:43] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:52:43] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 10:52:45] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-26 10:52:45] [ERROR] ERR in GORE: 109
+[2026-11-26 10:52:45] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:52:45] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 10:52:48] [WARN] Force-terminated Python (did not exit within 2s)
+[2026-11-26 10:52:57] [INFO] xlAutoOpen called
+[2026-11-26 10:52:58] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-26 10:52:58] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-33968 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-26 10:52:58] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-33968, Retries: 1
+[2026-11-26 10:52:58] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-33968 
+[2026-11-26 10:52:58] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-33968, Retries: 1
+[2026-11-26 10:52:58] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-33968 
+[2026-11-26 10:52:58] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-33968, Retries: 1
+[2026-11-26 10:52:58] [INFO] Callback thread started for R
+[2026-11-26 10:52:58] [INFO] Connected to callback pipe
+[2026-11-26 10:52:59] [INFO] Callback thread started for Julia
+[2026-11-26 10:52:59] [INFO] Connected to callback pipe
+[2026-11-26 10:53:03] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-26 10:53:03] [ERROR] ERR in GORE: 109
+[2026-11-26 10:53:03] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 10:53:03] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 11:02:27] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-33968 
+[2026-11-26 11:02:27] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-33968, Retries: 3
+[2026-11-26 11:02:27] [INFO] Callback thread started for Julia
+[2026-11-26 11:02:27] [INFO] Connected to callback pipe
+[2026-11-26 11:09:11] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-26 11:09:11] [ERROR] ERR in GORE: 109
+[2026-11-26 11:09:11] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 11:09:11] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 11:09:13] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-26 11:09:13] [ERROR] ERR in GORE: 109
+[2026-11-26 11:09:13] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 11:09:13] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 11:09:15] [WARN] Force-terminated Python (did not exit within 2s)
+[2026-11-26 11:11:30] [INFO] xlAutoOpen called
+[2026-11-26 11:11:31] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-26 11:11:31] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-33968 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-26 11:11:31] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-33968, Retries: 1
+[2026-11-26 11:11:31] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-33968 
+[2026-11-26 11:11:31] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-33968, Retries: 1
+[2026-11-26 11:11:31] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-33968 
+[2026-11-26 11:11:31] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-33968, Retries: 1
+[2026-11-26 11:11:31] [INFO] Callback thread started for R
+[2026-11-26 11:11:31] [INFO] Connected to callback pipe
+[2026-11-26 11:11:33] [INFO] Callback thread started for Julia
+[2026-11-26 11:11:33] [INFO] Connected to callback pipe
+[2026-11-26 11:11:36] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-26 11:21:03] [INFO] xlAutoOpen called
+[2026-11-26 11:21:03] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-26 11:21:03] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-79460 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-26 11:21:04] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-79460, Retries: 1
+[2026-11-26 11:21:04] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-79460 
+[2026-11-26 11:21:04] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-79460, Retries: 1
+[2026-11-26 11:21:04] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-79460 
+[2026-11-26 11:21:04] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-79460, Retries: 1
+[2026-11-26 11:21:04] [INFO] Callback thread started for R
+[2026-11-26 11:21:04] [INFO] Connected to callback pipe
+[2026-11-26 11:21:05] [INFO] Callback thread started for Julia
+[2026-11-26 11:21:05] [INFO] Connected to callback pipe
+[2026-11-26 11:21:08] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-26 11:21:09] [ERROR] ERR in GORE: 109
+[2026-11-26 11:21:09] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 11:21:09] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 11:21:23] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-79460 
+[2026-11-26 11:21:23] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-79460, Retries: 1
+[2026-11-26 11:21:23] [INFO] Callback thread started for Julia
+[2026-11-26 11:21:23] [INFO] Connected to callback pipe
+[2026-11-26 11:23:08] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-26 11:23:08] [ERROR] ERR in GORE: 109
+[2026-11-26 11:23:08] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 11:23:09] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 11:23:10] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-26 11:23:10] [ERROR] ERR in GORE: 109
+[2026-11-26 11:23:10] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 11:23:11] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 11:23:12] [WARN] Force-terminated Python (did not exit within 2s)
+[2026-11-26 11:23:49] [INFO] xlAutoOpen called
+[2026-11-26 11:23:49] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-26 11:23:49] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-79460 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-26 11:23:49] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-79460, Retries: 1
+[2026-11-26 11:23:49] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-79460 
+[2026-11-26 11:23:50] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-79460, Retries: 1
+[2026-11-26 11:23:50] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-79460 
+[2026-11-26 11:23:50] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-79460, Retries: 1
+[2026-11-26 11:23:50] [INFO] Callback thread started for R
+[2026-11-26 11:23:50] [INFO] Connected to callback pipe
+[2026-11-26 11:23:51] [INFO] Callback thread started for Julia
+[2026-11-26 11:23:51] [INFO] Connected to callback pipe
+[2026-11-26 11:23:54] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-26 11:41:45] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-26 11:41:45] [ERROR] ERR in GORE: 109
+[2026-11-26 11:41:45] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-26 11:41:45] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-26 11:41:48] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-26 11:41:48] [ERROR] ERR in GORE: 109
+[2026-11-26 11:41:48] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 10:29:31] [INFO] xlAutoOpen called
+[2026-11-27 10:29:32] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-27 10:29:32] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-130988 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 10:29:32] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-130988, Retries: 1
+[2026-11-27 10:29:32] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-130988 
+[2026-11-27 10:29:32] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-130988, Retries: 1
+[2026-11-27 10:29:32] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-130988 
+[2026-11-27 10:29:33] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-130988, Retries: 1
+[2026-11-27 10:29:33] [INFO] Callback thread started for R
+[2026-11-27 10:29:33] [INFO] Connected to callback pipe
+[2026-11-27 10:29:36] [INFO] Callback thread started for Julia
+[2026-11-27 10:29:36] [INFO] Connected to callback pipe
+[2026-11-27 10:29:42] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-27 10:29:42] [ERROR] ERR in GORE: 109
+[2026-11-27 10:29:42] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 10:29:42] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 10:29:55] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-130988 
+[2026-11-27 10:29:55] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-130988, Retries: 1
+[2026-11-27 10:29:55] [INFO] Callback thread started for Julia
+[2026-11-27 10:29:55] [INFO] Connected to callback pipe
+[2026-11-27 10:41:43] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-27 10:41:43] [ERROR] ERR in GORE: 109
+[2026-11-27 10:41:43] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 10:41:43] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 10:41:45] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-27 10:41:45] [ERROR] ERR in GORE: 109
+[2026-11-27 10:41:45] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 10:43:38] [INFO] xlAutoOpen called
+[2026-11-27 10:43:39] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-27 10:43:39] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-133828 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 10:43:39] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-133828, Retries: 1
+[2026-11-27 10:43:39] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-133828 
+[2026-11-27 10:43:39] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-133828, Retries: 1
+[2026-11-27 10:43:39] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-133828 
+[2026-11-27 10:43:39] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-133828, Retries: 1
+[2026-11-27 10:43:39] [INFO] Callback thread started for R
+[2026-11-27 10:43:39] [INFO] Connected to callback pipe
+[2026-11-27 10:43:40] [INFO] Callback thread started for Julia
+[2026-11-27 10:43:40] [INFO] Connected to callback pipe
+[2026-11-27 10:43:44] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-27 10:43:44] [ERROR] ERR in GORE: 109
+[2026-11-27 10:43:44] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 10:43:44] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 10:47:09] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-27 10:47:09] [ERROR] ERR in GORE: 109
+[2026-11-27 10:47:09] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 10:47:09] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-133828 
+[2026-11-27 10:47:09] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-133828, Retries: 1
+[2026-11-27 10:47:09] [INFO] Callback thread started for Julia
+[2026-11-27 10:47:09] [INFO] Connected to callback pipe
+[2026-11-27 10:47:10] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 10:47:13] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-27 10:47:13] [ERROR] ERR in GORE: 109
+[2026-11-27 10:47:13] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 10:47:13] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 10:47:15] [WARN] Force-terminated Python (did not exit within 2s)
+[2026-11-27 10:47:30] [INFO] xlAutoOpen called
+[2026-11-27 10:47:31] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-27 10:47:31] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-137628 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 10:47:31] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-137628, Retries: 1
+[2026-11-27 10:47:31] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-137628 
+[2026-11-27 10:47:31] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-137628, Retries: 1
+[2026-11-27 10:47:31] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-137628 
+[2026-11-27 10:47:31] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-137628, Retries: 1
+[2026-11-27 10:47:31] [INFO] Callback thread started for R
+[2026-11-27 10:47:31] [INFO] Connected to callback pipe
+[2026-11-27 10:47:33] [INFO] Callback thread started for Julia
+[2026-11-27 10:47:33] [INFO] Connected to callback pipe
+[2026-11-27 10:47:36] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-27 10:47:37] [ERROR] ERR in GORE: 109
+[2026-11-27 10:47:37] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 10:47:37] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 10:48:13] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-137628 
+[2026-11-27 10:48:13] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-137628, Retries: 1
+[2026-11-27 10:48:13] [INFO] Callback thread started for Julia
+[2026-11-27 10:48:13] [INFO] Connected to callback pipe
+[2026-11-27 11:08:12] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-27 11:08:12] [ERROR] ERR in GORE: 109
+[2026-11-27 11:08:12] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 11:08:13] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 11:08:14] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-27 11:08:14] [ERROR] ERR in GORE: 109
+[2026-11-27 11:08:14] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 11:43:20] [INFO] xlAutoOpen called
+[2026-11-27 11:43:21] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-27 11:43:21] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-133900 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 11:43:21] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-133900, Retries: 1
+[2026-11-27 11:43:21] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-133900 
+[2026-11-27 11:43:21] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-133900, Retries: 1
+[2026-11-27 11:43:21] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-133900 
+[2026-11-27 11:43:21] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-133900, Retries: 1
+[2026-11-27 11:43:21] [INFO] Callback thread started for R
+[2026-11-27 11:43:21] [INFO] Connected to callback pipe
+[2026-11-27 11:43:22] [INFO] Callback thread started for Julia
+[2026-11-27 11:43:22] [INFO] Connected to callback pipe
+[2026-11-27 11:43:26] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-27 11:43:26] [ERROR] ERR in GORE: 109
+[2026-11-27 11:43:26] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 11:43:26] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 11:43:38] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-133900 
+[2026-11-27 11:43:38] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-133900, Retries: 1
+[2026-11-27 11:43:38] [INFO] Callback thread started for Julia
+[2026-11-27 11:43:38] [INFO] Connected to callback pipe
+[2026-11-27 13:04:45] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-27 13:04:45] [ERROR] ERR in GORE: 109
+[2026-11-27 13:04:45] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 13:04:46] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 13:04:47] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-27 13:04:47] [ERROR] ERR in GORE: 109
+[2026-11-27 13:04:47] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 13:04:48] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 13:04:49] [WARN] Force-terminated Python (did not exit within 2s)
+[2026-11-27 14:21:36] [INFO] xlAutoOpen called
+[2026-11-27 14:21:38] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-27 14:21:38] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-124876 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 14:21:38] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-124876, Retries: 1
+[2026-11-27 14:21:38] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-124876 
+[2026-11-27 14:21:38] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-124876, Retries: 1
+[2026-11-27 14:21:38] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-124876 
+[2026-11-27 14:21:38] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-124876, Retries: 1
+[2026-11-27 14:21:38] [INFO] Callback thread started for R
+[2026-11-27 14:21:38] [INFO] Connected to callback pipe
+[2026-11-27 14:21:41] [INFO] Callback thread started for Julia
+[2026-11-27 14:21:41] [INFO] Connected to callback pipe
+[2026-11-27 14:21:46] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-27 14:21:46] [ERROR] ERR in GORE: 109
+[2026-11-27 14:21:46] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 14:21:46] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 16:40:26] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-27 16:40:26] [ERROR] ERR in GORE: 109
+[2026-11-27 16:40:26] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 16:40:26] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-124876 
+[2026-11-27 16:40:26] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-124876, Retries: 3
+[2026-11-27 16:40:26] [INFO] Callback thread started for Julia
+[2026-11-27 16:40:26] [INFO] Connected to callback pipe
+[2026-11-27 16:40:26] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 17:00:35] [INFO] xlAutoOpen called
+[2026-11-27 17:00:36] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-27 17:00:36] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-59524 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 17:00:36] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-59524, Retries: 1
+[2026-11-27 17:00:36] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-59524 
+[2026-11-27 17:00:36] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-59524, Retries: 1
+[2026-11-27 17:00:36] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-59524 
+[2026-11-27 17:00:36] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-59524, Retries: 1
+[2026-11-27 17:00:36] [INFO] Callback thread started for R
+[2026-11-27 17:00:36] [INFO] Connected to callback pipe
+[2026-11-27 17:00:38] [INFO] Callback thread started for Julia
+[2026-11-27 17:00:38] [INFO] Connected to callback pipe
+[2026-11-27 17:00:41] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-27 17:00:41] [ERROR] ERR in GORE: 109
+[2026-11-27 17:00:41] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 17:00:42] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 17:18:41] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-27 17:18:41] [ERROR] ERR in GORE: 109
+[2026-11-27 17:18:41] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 17:18:41] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-59524 
+[2026-11-27 17:18:41] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-59524, Retries: 1
+[2026-11-27 17:18:41] [INFO] Callback thread started for Julia
+[2026-11-27 17:18:41] [INFO] Connected to callback pipe
+[2026-11-27 17:18:41] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 17:37:31] [INFO] xlAutoOpen called
+[2026-11-27 17:37:32] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-27 17:37:32] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-43472 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 17:37:32] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-43472, Retries: 1
+[2026-11-27 17:37:32] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-43472 
+[2026-11-27 17:37:33] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-43472, Retries: 3
+[2026-11-27 17:37:33] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-43472 
+[2026-11-27 17:37:33] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-43472, Retries: 1
+[2026-11-27 17:37:33] [INFO] Callback thread started for R
+[2026-11-27 17:37:33] [INFO] Connected to callback pipe
+[2026-11-27 17:37:34] [INFO] Callback thread started for Julia
+[2026-11-27 17:37:34] [INFO] Connected to callback pipe
+[2026-11-27 17:37:37] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-27 17:37:38] [ERROR] ERR in GORE: 109
+[2026-11-27 17:37:38] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 17:37:38] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 17:40:50] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-43472 
+[2026-11-27 17:40:50] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-43472, Retries: 1
+[2026-11-27 17:40:50] [INFO] Callback thread started for Julia
+[2026-11-27 17:40:50] [INFO] Connected to callback pipe
+[2026-11-27 17:57:39] [INFO] xlAutoOpen called
+[2026-11-27 17:57:40] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-27 17:57:40] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-164580 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 17:57:41] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-164580, Retries: 1
+[2026-11-27 17:57:41] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-164580 
+[2026-11-27 17:57:41] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-164580, Retries: 1
+[2026-11-27 17:57:41] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-164580 
+[2026-11-27 17:57:41] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-164580, Retries: 1
+[2026-11-27 17:57:41] [INFO] Callback thread started for R
+[2026-11-27 17:57:41] [INFO] Connected to callback pipe
+[2026-11-27 17:57:42] [INFO] Callback thread started for Julia
+[2026-11-27 17:57:42] [INFO] Connected to callback pipe
+[2026-11-27 17:57:46] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-27 17:57:46] [ERROR] ERR in GORE: 109
+[2026-11-27 17:57:46] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 17:57:46] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 21:44:56] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-27 21:44:56] [ERROR] ERR in GORE: 109
+[2026-11-27 21:44:56] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 21:44:56] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-164580 
+[2026-11-27 21:44:56] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 21:44:59] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-164580, Retries: 6
+[2026-11-27 21:44:59] [INFO] Callback thread started for Julia
+[2026-11-27 21:44:59] [INFO] Connected to callback pipe
+[2026-11-27 21:48:46] [INFO] xlAutoOpen called
+[2026-11-27 21:48:47] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-27 21:48:47] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-179052 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 21:48:47] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-179052, Retries: 1
+[2026-11-27 21:48:47] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-179052 
+[2026-11-27 21:48:47] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-179052, Retries: 1
+[2026-11-27 21:48:47] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-179052 
+[2026-11-27 21:48:47] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-179052, Retries: 1
+[2026-11-27 21:48:47] [INFO] Callback thread started for R
+[2026-11-27 21:48:47] [INFO] Connected to callback pipe
+[2026-11-27 21:48:52] [INFO] Callback thread started for Julia
+[2026-11-27 21:48:52] [INFO] Connected to callback pipe
+[2026-11-27 21:49:00] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-27 21:49:00] [ERROR] ERR in GORE: 109
+[2026-11-27 21:49:00] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 21:49:00] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 21:49:33] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-179052 
+[2026-11-27 21:49:33] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-179052, Retries: 1
+[2026-11-27 21:49:33] [INFO] Callback thread started for Julia
+[2026-11-27 21:49:33] [INFO] Connected to callback pipe
+[2026-11-27 21:51:26] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-27 21:51:26] [ERROR] ERR in GORE: 109
+[2026-11-27 21:51:26] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 21:51:26] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 21:51:28] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-27 21:51:28] [ERROR] ERR in GORE: 109
+[2026-11-27 21:51:28] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 21:51:28] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 21:51:30] [WARN] Force-terminated Python (did not exit within 2s)
+[2026-11-27 21:51:46] [INFO] xlAutoOpen called
+[2026-11-27 21:51:47] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-27 21:51:47] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-167564 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 21:51:47] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-167564, Retries: 1
+[2026-11-27 21:51:47] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-167564 
+[2026-11-27 21:51:47] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-167564, Retries: 1
+[2026-11-27 21:51:47] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-167564 
+[2026-11-27 21:51:47] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-167564, Retries: 1
+[2026-11-27 21:51:47] [INFO] Callback thread started for R
+[2026-11-27 21:51:47] [INFO] Connected to callback pipe
+[2026-11-27 21:51:49] [INFO] Callback thread started for Julia
+[2026-11-27 21:51:49] [INFO] Connected to callback pipe
+[2026-11-27 21:51:52] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-27 21:51:52] [ERROR] ERR in GORE: 109
+[2026-11-27 21:51:52] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 21:51:53] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-27 22:14:21] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-27 22:14:21] [ERROR] ERR in GORE: 109
+[2026-11-27 22:14:21] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 22:14:22] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-167564 
+[2026-11-27 22:14:22] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-167564, Retries: 3
+[2026-11-27 22:14:22] [INFO] Callback thread started for Julia
+[2026-11-27 22:14:22] [INFO] Connected to callback pipe
+[2026-11-27 22:14:22] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 12:13:06] [INFO] xlAutoOpen called
+[2026-11-28 12:13:07] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-28 12:13:07] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-225260 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 12:13:08] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-225260, Retries: 1
+[2026-11-28 12:13:08] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-225260 
+[2026-11-28 12:13:09] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-225260, Retries: 11
+[2026-11-28 12:13:09] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-225260 
+[2026-11-28 12:13:09] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-225260, Retries: 1
+[2026-11-28 12:13:09] [INFO] Callback thread started for R
+[2026-11-28 12:13:09] [INFO] Connected to callback pipe
+[2026-11-28 12:13:12] [INFO] Callback thread started for Julia
+[2026-11-28 12:13:12] [INFO] Connected to callback pipe
+[2026-11-28 12:13:20] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-28 12:13:20] [ERROR] ERR in GORE: 109
+[2026-11-28 12:13:20] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 12:13:21] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 12:16:04] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-225260 
+[2026-11-28 12:16:05] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-225260, Retries: 1
+[2026-11-28 12:16:05] [INFO] Callback thread started for Julia
+[2026-11-28 12:16:05] [INFO] Connected to callback pipe
+[2026-11-28 12:20:16] [INFO] xlAutoOpen called
+[2026-11-28 12:20:17] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-28 12:20:17] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-240776 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 12:20:17] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-240776, Retries: 1
+[2026-11-28 12:20:17] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-240776 
+[2026-11-28 12:20:17] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-240776, Retries: 1
+[2026-11-28 12:20:17] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-240776 
+[2026-11-28 12:20:17] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-240776, Retries: 1
+[2026-11-28 12:20:17] [INFO] Callback thread started for R
+[2026-11-28 12:20:17] [INFO] Connected to callback pipe
+[2026-11-28 12:20:19] [INFO] Callback thread started for Julia
+[2026-11-28 12:20:19] [INFO] Connected to callback pipe
+[2026-11-28 12:20:22] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-28 12:20:22] [ERROR] ERR in GORE: 109
+[2026-11-28 12:20:22] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 12:20:23] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 12:25:38] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-28 12:25:38] [ERROR] ERR in GORE: 109
+[2026-11-28 12:25:38] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 12:25:39] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-240776 
+[2026-11-28 12:25:39] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-240776, Retries: 1
+[2026-11-28 12:25:39] [INFO] Callback thread started for Julia
+[2026-11-28 12:25:39] [INFO] Connected to callback pipe
+[2026-11-28 12:25:39] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 19:33:06] [INFO] xlAutoOpen called
+[2026-11-28 19:33:07] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-28 19:33:07] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-126532 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 19:33:07] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-126532, Retries: 1
+[2026-11-28 19:33:07] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-126532 
+[2026-11-28 19:33:08] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-126532, Retries: 8
+[2026-11-28 19:33:08] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-126532 
+[2026-11-28 19:33:08] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-126532, Retries: 1
+[2026-11-28 19:33:08] [INFO] Callback thread started for R
+[2026-11-28 19:33:08] [INFO] Connected to callback pipe
+[2026-11-28 19:33:11] [INFO] Callback thread started for Julia
+[2026-11-28 19:33:11] [INFO] Connected to callback pipe
+[2026-11-28 19:33:19] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-28 19:33:19] [ERROR] ERR in GORE: 109
+[2026-11-28 19:33:19] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 19:33:20] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 19:34:38] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-28 19:34:38] [ERROR] ERR in GORE: 109
+[2026-11-28 19:34:38] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 19:34:38] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-126532 
+[2026-11-28 19:34:38] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-126532, Retries: 1
+[2026-11-28 19:34:38] [INFO] Callback thread started for Julia
+[2026-11-28 19:34:38] [INFO] Connected to callback pipe
+[2026-11-28 19:34:38] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 19:34:42] [WARN] Force-terminated Julia (did not exit within 2s)
+[2026-11-28 19:34:42] [ERROR] ERR in GORE: 109
+[2026-11-28 19:34:42] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 19:34:43] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 19:34:48] [INFO] xlAutoOpen called
+[2026-11-28 19:34:48] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-28 19:34:48] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-133024 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 19:34:48] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-133024, Retries: 1
+[2026-11-28 19:34:48] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-133024 
+[2026-11-28 19:34:48] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-133024, Retries: 1
+[2026-11-28 19:34:48] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-133024 
+[2026-11-28 19:34:48] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-133024, Retries: 1
+[2026-11-28 19:34:48] [INFO] Callback thread started for R
+[2026-11-28 19:34:48] [INFO] Connected to callback pipe
+[2026-11-28 19:34:50] [INFO] Callback thread started for Julia
+[2026-11-28 19:34:50] [INFO] Connected to callback pipe
+[2026-11-28 19:34:53] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-28 19:34:53] [ERROR] ERR in GORE: 109
+[2026-11-28 19:34:53] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 19:34:54] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 19:39:23] [INFO] InitOrchestrator: CancelAndWait called (timeout=5000 ms)
+[2026-11-28 19:39:23] [ERROR] ERR in GORE: 109
+[2026-11-28 19:39:23] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 19:39:23] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-133024 
+[2026-11-28 19:39:24] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-133024, Retries: 1
+[2026-11-28 19:39:24] [INFO] Callback thread started for Julia
+[2026-11-28 19:39:24] [INFO] Connected to callback pipe
+[2026-11-28 19:39:24] [ERROR] Callback pipe reconnect failed: 2

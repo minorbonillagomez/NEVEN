@@ -1,0 +1,22 @@
+{
+  "id": "MT_Cholesky_Julia",
+  "family": "MT",
+  "family_label": "Matematicas",
+  "name": "Factorizacion de Cholesky (Julia)",
+  "description": "Factorizacion de Cholesky A = L*L' de una matriz simetrica definida positiva. Primer argumento: matriz sin encabezado; TipoOutput es el ultimo argumento. Llamada: =NevenX.J(\"JM_Cholesky\",A2:C4,1).",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/Factorizaci%C3%B3n_de_Cholesky",
+  "languages": ["julia"],
+  "function_name": "JM_Cholesky",
+  "function_name_xll": "JM_Cholesky",
+  "file": "J4XCL-MT-Matematicas.jl",
+  "nevenx_positions": {
+    "a0": { "name": "Matriz", "label": "Matriz cuadrada simetrica definida positiva (sin header)", "type": "range", "required": true, "default": null }
+  },
+  "tipo_outputs": [
+    { "id": 0, "label": "Ayuda -- salidas disponibles" },
+    { "id": 1, "label": "L (triangular inferior)" },
+    { "id": 2, "label": "U = L'" },
+    { "id": 3, "label": "L*L'" },
+    { "id": 4, "label": "Error maximo |A - L*L'|" }
+  ]
+}

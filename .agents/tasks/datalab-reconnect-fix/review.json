@@ -1,0 +1,9 @@
+﻿{
+    "reviewDoc":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\datalab-reconnect-fix\\review.md",
+    "verdict":  "APPROVED",
+    "findings":  [
+                     "/api/{lang} sin test propio: cubierto solo por el clasificador compartido; anadir un test del endpoint si se quiere (no bloqueante).",
+                     "Tras KeyError de reconexion la factory conserva el cliente cerrado; depende de reconocer el 6. Considerar invalidarlo (no bloqueante).",
+                     "Test: rama redundante en _Client.send_code y falta salto de linea final (menor)."
+                 ]
+}

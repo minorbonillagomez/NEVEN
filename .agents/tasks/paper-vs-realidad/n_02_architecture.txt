@@ -1,0 +1,186 @@
+﻿1: %% Section 2: System Architecture and Design â€” \neven{} Paper
+2: 
+3: \section{System Architecture and Design}
+4: \label{sec:architecture}
+5: 
+6: \neven{} is structured as a four-layer architecture (Figure~\ref{fig:architecture}) that decouples the Microsoft Excel host interface from core orchestration services, external language runtimes, and the interactive visualization subsystem. This section details each architectural layer, the inter-process communication (IPC) protocol, and the security verification model.
+7: 
+8: \subsection{Architectural Overview}
+9: 
+10: \begin{figure}[htbp]
+11:     \centering
+12:     \resizebox{0.92\textwidth}{!}{\input{sections/architecture_diagram.tex}}
+13:     \caption{\neven{} four-layer architecture. The C++17 XLL add-in (Layer~1) communicates with isolated language runtimes (Layer~3) via Windows Named Pipes carrying Protocol Buffer messages, orchestrated by Layer~2 services. WebView2, Pluto.jl, and Quarto (Layer~4) provide interactive visualization and reproducible reporting.}
+14:     \label{fig:architecture}
+15: \end{figure}
+16: 
+17: The architectural design enforces three foundational systems engineering principles:
+18: 
+19: \begin{enumerate}
+20:     \item \textbf{Process fault isolation:} Each language runtime executes in a separate operating system child process. Memory corruption, stack overflows, or segmentation faults within R, Julia, or Python terminate only the affected child process; the Excel host process remains stable and automatically re-establishes the connection upon subsequent calls.
+21:     \item \textbf{Protocol neutrality:} Cross-language data exchange relies exclusively on Protocol Buffers \citep{Protobuf2023}, ensuring language-agnostic binary serialization, strict type safety, and backward-compatible schema evolution.
+22:     \item \textbf{Defense-in-depth code verification:} Dynamic code expressions submitted from worksheet cells or interactive consoles are inspected by a static verification engine and path sanitizer prior to execution.
+23: \end{enumerate}
+24: 
+25: Historically, \neven{} traces its architectural lineage to the open-source Basic Excel R Toolkit (BERT; \citealp{BERT2018}), which pioneered Named Pipe IPC for R~3.4, and to R4XCL \citep{BonillaR4XCL2026}, the author's master's thesis project at the Universidad de Costa Rica. \neven{} represents a complete C++17 architectural overhaul that expands this paradigm into a simultaneous three-language infrastructure, replaces legacy Electron components with an in-process WebView2 engine, and introduces static sandboxing and automated testing.
+26: 
+27: \subsection{System Initialization}
+28: \label{subsec:initialization}
+29: 
+30: The primary binary entry point is \texttt{NEVEN64.xll}, a 64-bit native Excel add-in compiled as a dynamic-link library. When Excel loads the add-in, it invokes the standard \texttt{xlAutoOpen()} callback, triggering the initialization sequence formalized in Algorithm~\ref{alg:init}. During this phase, the XLL dynamically registers approximately 200 built-in and user-defined procedures with the Excel Function Wizard via the C API \texttt{xlfRegister} routine.
+31: 
+32: \begin{algorithm}[htbp]
+33: \SetAlgoLined
+34: \KwInput{XLL binary loaded by the Microsoft Excel host process}
+35: \KwOutput{System initialized with all language runtimes and formulas registered}
+36: \BlankLine
+37: \texttt{ZombieProcessKiller()}\Comment*[r]{Terminate orphaned child processes}
+38: \texttt{ConfigService::Initialize}(\texttt{"neven-config.json"})\;
+39: \texttt{DiscoveryService::FindLanguages()}\;
+40: \BlankLine
+41: \ForEach{language $L \in \{\text{R}, \text{Julia}, \text{Python}\}$}{
+42:     \If{$L$ is enabled and discovered on host}{
+43:         $proc \leftarrow$ \texttt{CreateProcess}($L$.executable)\;
+44:         $pipe \leftarrow$ \texttt{ConnectNamedPipe}(\texttt{"RJ2XCL2-PIPE-"} $+ L +$ \texttt{"-"} $+$ PID)\;
+45:         \texttt{SendStartupScript}($pipe$, $L$.startup\_file)\;
+46:         \texttt{LoadUserFunctions}($pipe$, $L$.functions\_dir)\;
+47:     }
+48: }
+49: \BlankLine
+50: $functions \leftarrow$ \texttt{MapFunctions()}\Comment*[r]{Query exported descriptors}
+51: \ForEach{$f \in functions$}{
+52:     \texttt{xlfRegister}($f$.name, $f$.params, $f$.description)\;
+53: }
+54: \texttt{ViewerManager::Initialize()}\Comment*[r]{Start WebView2 STA thread}
+55: \texttt{PlutoManager::Initialize()}\;
+56: \caption{System Initialization Sequence (\texttt{xlAutoOpen})}
+57: \label{alg:init}
+58: \end{algorithm}
+59: 
+60: During the \texttt{LoadUserFunctions} step in Algorithm~\ref{alg:init}, custom scripts placed by the user in \texttt{Documents\textbackslash NEVEN\textbackslash functions\textbackslash} (\texttt{.R}, \texttt{.Jl}, \texttt{.Py}) are parsed by their respective runtimes and registered alongside the core library. Users make new functions available simply by restarting Excel, without requiring C++ compilation, configuration file edits, or elevated system privileges.
+61: 
+62: The XLL provides two distinct formula dispatch paths:
+63: \begin{itemize}
+64:     \item \textbf{Registered procedure calls} (e.g., \texttt{=R.MR\_Lineal(...)}, \texttt{=J.Algebra(...)}, \texttt{=P.ai\_call(...)}): Routed through \texttt{RJ\_FunctionCall}, which serializes cell arguments into Protocol Buffer messages and dispatches them to the target language process.
+65:     \item \textbf{Ad-hoc code evaluation} (e.g., \texttt{=NEVEN.r("code")}, \texttt{=NEVEN.j("code")}, \texttt{=NEVEN.p("code")}): Routed through \texttt{RJ\_Exec\_Generic}, which subjects the code string to the \texttt{SandboxVerifier} prior to IPC transmission.
+66: \end{itemize}
+67: 
+68: In addition to formula registration, a companion COM add-in (NEVENRibbon.dll) injects a native Excel Ribbon tab containing 13 action controls organized into five functional groups, providing direct GUI access to language consoles, the unified viewer, Pluto.jl notebooks, Quarto report compilation, and configuration settings.
+69: 
+70: \subsection{Core Services and Runtime Resilience}
+71: 
+72: \paragraph{Configuration Service}
+73: The \texttt{ConfigService} parses \texttt{neven-config.json} at startup and exposes strongly typed accessors for all operational parameters. To prevent configuration-based attacks, the parser rejects file paths containing directory traversal sequences (\texttt{..}) or shell metacharacters (\texttt{|}, \texttt{\&}, \texttt{;}), and enforces strict numeric bounds on IPC timeouts and retry counters.
+74: 
+75: \paragraph{Discovery Service}
+76: The \texttt{DiscoveryService} locates installed R, Julia, and Python distributions by querying the Windows Registry (e.g., HKLM\textbackslash Software\textbackslash R-core), scanning standard user and system installation directories, and inspecting the environment \texttt{PATH}. Minimum and maximum version constraints specified in the configuration file are validated before launching any executable.
+77: 
+78: \paragraph{Language Manager}
+79: The \texttt{LanguageManager} coordinates process lifecycle and IPC channels for all active runtimes. For each language, it spawns the worker executable via \texttt{CreateProcessA} (\texttt{ControlR.exe}, \texttt{ControlJulia.exe}, or \texttt{ControlPython.exe}), binds a duplex Named Pipe using the legacy-compatible identifier pattern \texttt{RJ2XCL2-PIPE-\{LANG\}-\{PID\}}, transmits the language initialization script, loads user function scripts, and retrieves the exported function catalog. A background health monitor polls child process states every 5 seconds via \texttt{GetExitCodeProcess}. If a worker process terminates unexpectedly, the manager flags the channel as disconnected and returns structured diagnostic strings to Excel cells instead of generic \texttt{\#VALUE!} faults.
+80: 
+81: \paragraph{Python Resilience Engineering}
+82: Embedding the CPython 3.13 runtime via the Stable ABI within an isolated worker process (\texttt{ControlPython.exe}) required resolving four critical stability hazards: (1)~intermittent \texttt{startup.py} initialization failures, which were resolved by implementing a bounded retry loop that invokes \texttt{PyErr\_Clear()} between attempts;\\ (2)~\texttt{STATUS\_STACK\_BUFFER\_OVERRUN} exceptions during CPython interpreter bootstrap, mitigated by strictly ordering interpreter initialization after Named Pipe handle binding and wrapping execution in Windows Structured Exception Handling (SEH) guards; (3)~\texttt{IndentationError} faults caused by line-by-line pipe streaming, solved by transmitting Python startup scripts as single atomic byte blocks that preserve multi-line docstrings and indentation blocks; and (4)~indefinite host thread blocking when evaluating non-terminating Python expressions, prevented by coupling asynchronous pipe reads with pre-call health checks.
+83: 
+84: \subsection{Inter-Process Communication Protocol}
+85: \label{subsec:ipc}
+86: 
+87: Data exchange between \texttt{NEVEN64.xll} and the worker processes is governed by the synchronous framing protocol specified in Algorithm~\ref{alg:ipc}.
+88: 
+89: \begin{algorithm}[htbp]
+90: \SetAlgoLined
+91: \KwInput{Function identifier $f$, cell argument list $\{a_1, \ldots, a_n\}$ from Excel}
+92: \KwOutput{Deserialized \texttt{XLOPER12} result structure $R$ for Excel grid display}
+93: \BlankLine
+94: \Comment{Phase 1: Argument Serialization}
+95: $msg \leftarrow$ \texttt{Variable.new()}\;
+96: $msg.name \leftarrow f$\;
+97: \ForEach{argument $a_i \in \{a_1, \ldots, a_n\}$}{
+98:     \eIf{$a_i$ is scalar}{
+99:         $msg.value[i] \leftarrow$ \texttt{serialize\_scalar}($a_i$)\;
+100:     }{
+101:         $msg.value[i] \leftarrow$ \texttt{serialize\_range}($a_i$)\Comment*[r]{Row-major matrix}
+102:     }
+103: }
+104: $payload \leftarrow$ \texttt{msg.SerializeToString()}\;
+105: \BlankLine
+106: \Comment{Phase 2: Length-Prefixed Pipe Transmission}
+107: $pipe \leftarrow$ \texttt{GetPipe}(language)\;
+108: \texttt{WriteFile}($pipe$, \texttt{uint32\_length}($payload$))\Comment*[r]{4-byte frame header}
+109: \texttt{WriteFile}($pipe$, $payload$)\;
+110: \BlankLine
+111: \Comment{Phase 3: Worker Response Reception}
+112: $resp\_len \leftarrow$ \texttt{ReadFile}($pipe$, 4)\;
+113: $resp\_data \leftarrow$ \texttt{ReadFile}($pipe$, $resp\_len$)\;
+114: $result \leftarrow$ \texttt{Variable.ParseFromString}($resp\_data$)\;
+115: \BlankLine
+116: \Comment{Phase 4: Deserialization to Excel XLOPER12}
+117: \eIf{$result$ has error flag}{
+118:     \Return \texttt{xloper\_string}($result.error\_message$)\;
+119: }{
+120:     \Return \texttt{to\_xloper12}($result$)\Comment*[r]{2D array or scalar}
+121: }
+122: \caption{IPC Protocol for Function Dispatch}
+123: \label{alg:ipc}
+124: \end{algorithm}
+125: 
+126: The Protocol Buffers schema (\texttt{variable.proto}) defines a recursive \texttt{Variable} message supporting primitives (64-bit IEEE~754 float, 64-bit integer, UTF-8 string, boolean, and null/missing values), vectors, and two-dimensional matrices with explicit row and column dimension headers. A dedicated \texttt{MessageValidator} verifies the 4-byte length prefix and buffer bounds prior to deserialization, preventing heap corruption from truncated frames.
+127: 
+128: \paragraph{Transport Performance}
+129: Named Pipes operate in byte-stream mode with a 65,536-byte kernel buffer wrapped in thread-safe RAII handles (\texttt{SafePipeHandle}). For typical econometric calls (payloads under 10~KB), the complete serialization, pipe transfer, and deserialization cycle introduces between 2 and 5~ms of latency on a standard workstation (Intel Core i7-12700K, 32~GB RAM). Payloads exceeding 100,000 cells are automatically segmented into chunked writes to prevent pipe buffer saturation.
+130: 
+131: \paragraph{Julia Cold-Start Elimination}
+132: Because Julia relies on just-in-time (JIT) LLVM compilation, evaluating statistical or differential equation packages in a fresh session typically incurs a 30- to 60-second compilation delay on the first call. \neven{} eliminates this latency by compiling a custom system image (\texttt{neven\_julia.dll}, approximately 1~GB) via \texttt{PackageCompiler.jl} \citep{PackageCompiler2023}. This precompiled binary caches native machine code for all 10 core Julia modules (70 high-level procedures and 200+ underlying mathematical functions), reducing first-call latency in Excel to under one second.
+133: 
+134: \subsection{Security Sandbox}
+135: \label{subsec:sandbox}
+136: 
+137: To protect users opening untrusted workbooks that contain dynamic evaluation formulas (\texttt{=NEVEN.r()}, \texttt{=NEVEN.j()}, \texttt{=NEVEN.p()}), the \texttt{SandboxVerifier} inspects all code strings before IPC dispatch. Table~\ref{tab:sandbox} summarizes the 25--30 restricted operation patterns per language across five threat categories.
+138: 
+139: \begin{table}[htbp]
+140: \centering
+141: \small
+142: \caption{Security sandbox: blocked operation categories per language. Each category encompasses multiple specific signatures (25--30 total patterns per language).}
+143: \label{tab:sandbox}
+144: \resizebox{\textwidth}{!}{%
+145: \begin{tabular}{@{}lp{3.2cm}p{3.2cm}p{3.2cm}@{}}
+146: \toprule
+147: \textbf{Category} & \textbf{R} & \textbf{Julia} & \textbf{Python} \\
+148: \midrule
+149: Shell execution & \texttt{system()}, \texttt{shell()}, \texttt{pipe()} & \texttt{run()}, \texttt{pipeline()}, backticks & \texttt{os.system()}, \texttt{subprocess.*} \\
+150: \addlinespace
+151: File system & \texttt{file.remove()}, \texttt{unlink()} & \texttt{rm()}, \texttt{mv()}, \texttt{cp()} & \texttt{os.remove()}, \texttt{shutil.*} \\
+152: \addlinespace
+153: Network access & \texttt{download.file()}, \texttt{url()} & \texttt{download()}, \texttt{HTTP.*} & \texttt{urllib.*}, \texttt{requests.*} \\
+154: \addlinespace
+155: Dynamic code & \texttt{eval(parse())}, \texttt{do.call()} & \texttt{eval()}, \texttt{Meta.parse()} & \texttt{exec()}, \texttt{eval()}, \texttt{compile()} \\
+156: \addlinespace
+157: Native FFI & \texttt{.Call()}, \texttt{dyn.load()} & \texttt{ccall()}, \texttt{unsafe\_*} & \texttt{ctypes.*}, \texttt{cffi.*} \\
+158: \bottomrule
+159: \end{tabular}%
+160: }
+161: \end{table}
+162: 
+163: The verification engine enforces five complementary bypass-prevention mechanisms:
+164: \begin{enumerate}
+165:     \item \textbf{Whitespace and comment normalization:} Strips inline comments and collapses tabs, newlines, and spaces prior to signature matching, neutralizing obfuscations such as \texttt{sys\allowbreak tem\allowbreak ()}.
+166:     \item \textbf{String concatenation detection:} Identifies dynamic string-building expressions designed to assemble restricted identifiers at runtime.
+167:     \item \textbf{Case-insensitive canonicalization:} Normalizes character casing to block mixed-case evasions (e.g., \texttt{SYSTEM()} or \texttt{System()}).
+168:     \item \textbf{Context-aware nested call inspection:} Detects indirect execution idioms such as \texttt{readLines(pipe(...))} in R or command backtick streams within \texttt{open(\`...\`)} in Julia.
+169:     \item \textbf{Unified allowlist path sanitization:} Enforces character allowlists via the \texttt{InputSanitizer} across all execution entry points (worksheet cells, REPL console, and AutoLoader) prior to any OS process invocation.
+170: \end{enumerate}
+171: 
+172: Pre-registered functions loaded from the local \texttt{Documents\textbackslash NEVEN\textbackslash functions\textbackslash} directory at startup bypass string inspection, as they represent trusted local scripts managed by the workstation owner or enterprise administrator.
+173: 
+174: \subsection{Visualization Subsystem}
+175: 
+176: \neven{} embeds Microsoft WebView2 \citep{WebView2_2023}, the Chromium-based rendering engine, directly within the Excel process space. The \texttt{ViewerManager} singleton executes on a dedicated Single-Threaded Apartment (STA) COM thread and manages up to eight concurrent visualization windows without blocking worksheet recalculation.
+177: 
+178: The visualization pipeline integrates four client-side rendering frameworks:
+179: \begin{itemize}
+180:     \item \textbf{Plotly.js} \citep{Plotly2023}: Interactive scatter, line, bar, box, histogram, violin, and contour charts with dynamic axis selectors.
+181:     \item \textbf{D3.js v7} \citep{Bostock2011}: Hierarchical treemaps, Sankey flow diagrams, sunburst partitions, and force-directed network graphs.
+182:     \item \textbf{Leaflet.js} \citep{Leaflet2023}: Geospatial maps supporting coordinate markers, choropleth layers, heatmaps, and proportional symbols.
+183:     \item \textbf{rpivotTable} \citep{rpivotTable2023}: Drag-and-drop multidimensional pivot tables with integrated chart rendering.
+184: \end{itemize}
+185: 
+186: A bidirectional \texttt{PostMessageBridge} connects the JavaScript context inside WebView2 with the C++ host, enabling interactive visual selections to query workbook ranges or export rendered assets back to the file system.

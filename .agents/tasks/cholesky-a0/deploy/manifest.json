@@ -1,0 +1,43 @@
+{
+    "generado":  "2026-11-29T16:42:26",
+    "rama":  "cholesky-a0",
+    "base":  "ffb23f7",
+    "archivos":  [
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\cholesky-a0\\deploy\\files\\R4XCL-0-NevenX.R",
+                         "origen_worktree":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\cholesky-a0\\src\\libreria\\R\\R4XCL-0-NevenX.R",
+                         "destino":  "C:\\NEVEN\\functions\\R4XCL-0-NevenX.R",
+                         "sha256_origen":  "3BF61D373CD4E59910692F1029AFB6DE9100745834B3EDCA41C17350B7BE3F98",
+                         "destino_existe":  true,
+                         "sha256_destino_actual":  "5A4E3E79D19949106E72D3E32EA95789E0C30273B70091703FE9938262196A70",
+                         "tipo":  "R"
+                     },
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\cholesky-a0\\deploy\\files\\MT_Cholesky_R.json",
+                         "origen_worktree":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\cholesky-a0\\src\\Install\\functions\\MT_Cholesky_R.json",
+                         "destino":  "C:\\NEVEN\\functions\\MT_Cholesky_R.json",
+                         "sha256_origen":  "0883AC1465AC105A717795E6FDF97085A6BB3CC0C37874095F2F8BE3AF57E095",
+                         "destino_existe":  true,
+                         "sha256_destino_actual":  "3C4D0F6A9CC68DDD5F15265C57B5A347E9C1E592C0EBB4649C04BF56B41B8DF7",
+                         "tipo":  "J"
+                     },
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\cholesky-a0\\deploy\\files\\MT_Cholesky_Julia.json",
+                         "origen_worktree":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\cholesky-a0\\src\\Install\\functions\\MT_Cholesky_Julia.json",
+                         "destino":  "C:\\NEVEN\\functions\\MT_Cholesky_Julia.json",
+                         "sha256_origen":  "DC3D582BDB583FD0EB674D82ACBBCEF0B1555B3C8402442CAF7C7F3C077F7A0F",
+                         "destino_existe":  true,
+                         "sha256_destino_actual":  "3194513671CF790427BC44B63242A2C2448F62F2E246B30470AA6379BF4CCB8E",
+                         "tipo":  "J"
+                     },
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\cholesky-a0\\deploy\\files\\MT_Cholesky_Python.json",
+                         "origen_worktree":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\cholesky-a0\\src\\Install\\functions\\MT_Cholesky_Python.json",
+                         "destino":  "C:\\NEVEN\\functions\\MT_Cholesky_Python.json",
+                         "sha256_origen":  "07EE64C366346BC345D61A658789497435E3802106E5FE541E624EAA5393DBF2",
+                         "destino_existe":  true,
+                         "sha256_destino_actual":  "C2AA4D9D1941E75C868081A961D85F2C577F77136D6EEB1B1088DCC24C6F8C72",
+                         "tipo":  "J"
+                     }
+                 ]
+}

@@ -1,0 +1,3083 @@
+{
+ "files_total": 213,
+ "unique": 86,
+ "skipped": [
+  [
+   "F:\\ordenar\\Tareas pendientes del Comité Ejecutivo de abril.xls",
+   "formato no soportado por openpyxl"
+  ]
+ ],
+ "books": [
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-unico\\ensayo-huecos-v2.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "Ensayo",
+     "celda": "B12",
+     "col": 2,
+     "row": 12,
+     "ref": "B12:B19",
+     "name": "KNN",
+     "fn": "KNN",
+     "to": 6,
+     "to_how": "celda $B$11 = 6",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.KNN(DatosML!$A$1:$B$20,DatosML!$C$1:$C$20,,$B$11)"
+    },
+    {
+     "hoja": "Ensayo",
+     "celda": "C12",
+     "col": 3,
+     "row": 12,
+     "ref": "C12:C19",
+     "name": "KNN",
+     "fn": "KNN",
+     "to": 6,
+     "to_how": "celda $B$11 = 6",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.KNN(DatosML!$A$1:$B$20,DatosML!$C$1:$C$20,5,$B$11)"
+    },
+    {
+     "hoja": "Ensayo",
+     "celda": "D12",
+     "col": 4,
+     "row": 12,
+     "ref": "D12:D19",
+     "name": "KNN",
+     "fn": "KNN",
+     "to": 6,
+     "to_how": "celda $B$11 = 6",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.KNN(DatosML!$A$1:$B$20,DatosML!$C$1:$C$20,1,$B$11)"
+    },
+    {
+     "hoja": "Ensayo",
+     "celda": "E12",
+     "col": 5,
+     "row": 12,
+     "ref": "E12:E41",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 12,
+     "to_how": "celda $E$11 = 12",
+     "clase": "AFECTA",
+     "formula": "=_xll.R.MR_Lineal(Datos!$A$1:$A$13,Datos!$B$1:$C$13,,,Datos!$D$1:$D$13,,,$E$11)",
+     "ancho_guardado": 1,
+     "alto_guardado": 30,
+     "cache": {
+      "ancla": null,
+      "debajo": "1",
+      "derecha": null
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    },
+    {
+     "hoja": "Ensayo",
+     "celda": "F12",
+     "col": 6,
+     "row": 12,
+     "ref": "F12:F41",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 12,
+     "to_how": "celda $E$11 = 12",
+     "clase": "AFECTA",
+     "formula": "=_xll.R.MR_Lineal(Datos!$A$1:$A$13,Datos!$B$1:$C$13,0,0,Datos!$D$1:$D$13,Datos!$F$1:$G$4,1,$E$11)",
+     "ancho_guardado": 1,
+     "alto_guardado": 30,
+     "cache": {
+      "ancla": null,
+      "debajo": "1",
+      "derecha": null
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 5
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\contrato-unico\\ensayo-huecos.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "Ensayo",
+     "celda": "B12",
+     "col": 2,
+     "row": 12,
+     "ref": "B12:B19",
+     "name": "KNN",
+     "fn": "KNN",
+     "to": 1,
+     "to_how": "literal",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.KNN(DatosML!$A$1:$B$20,DatosML!$C$1:$C$20,,1)"
+    },
+    {
+     "hoja": "Ensayo",
+     "celda": "C12",
+     "col": 3,
+     "row": 12,
+     "ref": "C12:C19",
+     "name": "KNN",
+     "fn": "KNN",
+     "to": 1,
+     "to_how": "literal",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.KNN(DatosML!$A$1:$B$20,DatosML!$C$1:$C$20,1,1)"
+    },
+    {
+     "hoja": "Ensayo",
+     "celda": "D12",
+     "col": 4,
+     "row": 12,
+     "ref": "D12:D41",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 12,
+     "to_how": "literal",
+     "clase": "AFECTA",
+     "formula": "=_xll.R.MR_Lineal(Datos!$A$1:$A$13,Datos!$B$1:$C$13,,,Datos!$D$1:$D$13,,,12)",
+     "ancho_guardado": 1,
+     "alto_guardado": 30,
+     "cache": {
+      "ancla": "parse error",
+      "debajo": "parse error",
+      "derecha": null
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    },
+    {
+     "hoja": "Ensayo",
+     "celda": "E12",
+     "col": 5,
+     "row": 12,
+     "ref": "E12:E41",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 2,
+     "to_how": "celda E11 = 2",
+     "clase": "AFECTA",
+     "formula": "=_xll.R.MR_Lineal(Datos!$A$1:$A$13,Datos!$B$1:$C$13,0,0,Datos!$D$1:$D$13,Datos!$F$1:$G$4,1,E11)",
+     "ancho_guardado": 1,
+     "alto_guardado": 30,
+     "cache": {
+      "ancla": null,
+      "debajo": "1",
+      "derecha": "julia exception"
+     },
+     "ids_en_cache": true,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 4
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\NEvEN-GermanCredit.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\NEvEN-GermanCredit.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\NEvEN-GermanCredit.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\NEvEN-GermanCredit.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "german",
+     "celda": "Z1",
+     "col": 26,
+     "row": 1,
+     "ref": "Z1:Z9",
+     "name": "MR_Binario.C",
+     "fn": "MR_Binario.C",
+     "to": 0,
+     "to_how": "celda Y5 = 0",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Binario.C($V$1:$V$1001,$A$1:$T$1001,Y2,W1:W1001,Y3,0,Y4,Y5)"
+    },
+    {
+     "hoja": "calculos",
+     "celda": "B2",
+     "col": 2,
+     "row": 2,
+     "ref": null,
+     "name": "DB_Unicos",
+     "fn": "DB_Unicos",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=R.DB_Unicos(german!A1:A1001)"
+    },
+    {
+     "hoja": "calculos",
+     "celda": "B3",
+     "col": 2,
+     "row": 3,
+     "ref": null,
+     "name": "DB_Recodificar",
+     "fn": "DB_Recodificar",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=R.DB_Recodificar(german!A$2:A$1001,calculos!$A$5:$A$8,calculos!$B$5:$B$8)"
+    },
+    {
+     "hoja": "calculos",
+     "celda": "B4",
+     "col": 2,
+     "row": 4,
+     "ref": null,
+     "name": "FX_AleatorioUniforme",
+     "fn": "FX_AleatorioUniforme",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=R.FX_AleatorioUniforme(1000,0,1,123456788)"
+    }
+   ],
+   "indirect": 1,
+   "r_formulas": 4,
+   "indirect_list": [
+    {
+     "hoja": "calculos",
+     "celda": "B1",
+     "formula": "=NEVEN.R(\"data('german', package = 'rchallenge');df_german <- as.data.frame(german);print(df_german)\")"
+    }
+   ]
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-ACP.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-ACP.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "ACP",
+     "celda": "A5",
+     "col": 1,
+     "row": 5,
+     "ref": "A5:E9",
+     "name": "AD_ACP.C",
+     "fn": "ACP",
+     "to": 2,
+     "to_how": "celda B2 = 2",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.AD_ACP.C(DATOS!C1:F51,B3,DATOS!G1:G51,B2)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-AlgebraLineal.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-AlgebraLineal.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-AlgebraLineal.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-AlgebraLineal.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "ALGEBRA LINEAL",
+     "celda": "H3",
+     "col": 8,
+     "row": 3,
+     "ref": "H3:H10",
+     "name": "MM_Algebra.C",
+     "fn": "MM_Algebra.C",
+     "to": 0,
+     "to_how": "celda B9 = 0",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MM_Algebra.C(A2:E7,B9)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-ArbolDecision.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-ArbolDecision.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-ArbolDecision.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-ArbolDecision.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "ARBOLES DECISION",
+     "celda": "D1",
+     "col": 4,
+     "row": 1,
+     "ref": "D1:I14",
+     "name": "AD_ArbolDeDecision.C",
+     "fn": "AD_ArbolDeDecision.C",
+     "to": 4,
+     "to_how": "celda B3 = 4",
+     "clase": "AFECTA",
+     "formula": "=_xll.R.AD_ArbolDeDecision.C(DATOS!M12:M412,DATOS!C12:L412,$B$1,$B$2,DATOS!N12:N412,B3)",
+     "ancho_guardado": 6,
+     "alto_guardado": 14,
+     "cache": {
+      "ancla": null,
+      "debajo": "1",
+      "derecha": "CP"
+     },
+     "ids_en_cache": true,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-InstalaLibrerias.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-InstalaLibrerias.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-InstalaLibrerias.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-InstalaLibrerias.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "EJEMPLO",
+     "celda": "C1",
+     "col": 3,
+     "row": 1,
+     "ref": "C1:C17",
+     "name": "R4XCL_INSTALACION",
+     "fn": "R4XCL_INSTALACION",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.R4XCL_INSTALACION(A2,A3)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-KMedias.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-KMedias.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-KMedias.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-KMedias.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "KMEANS",
+     "celda": "D1",
+     "col": 4,
+     "row": 1,
+     "ref": "D1:H5",
+     "name": "AD_KMedias.C",
+     "fn": "AD_KMedias.C",
+     "to": 2,
+     "to_how": "celda B7 = 2",
+     "clase": "AFECTA",
+     "formula": "=_xll.R.AD_KMedias.C(DATOS!$B$1:$E$151,0,DATOS!G1:G151,B3,B2,B6,B6,B7)",
+     "ancho_guardado": 5,
+     "alto_guardado": 5,
+     "cache": {
+      "ancla": null,
+      "debajo": "1",
+      "derecha": "Centros.sepal.length"
+     },
+     "ids_en_cache": true,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-Mapas.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-Mapas.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-Mapas.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-Mapas.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "MAPA",
+     "celda": "E2",
+     "col": 5,
+     "row": 2,
+     "ref": "E2",
+     "name": "MP_MapaISO03",
+     "fn": "MP_MapaISO03",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.MP_MapaISO03($B$3:$B$97,$C$3:$C$97,\"CLUSTER\")"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-PanelData.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-PanelData.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-PanelData.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-PanelData.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "PANEL DATA",
+     "celda": "B4",
+     "col": 2,
+     "row": 4,
+     "ref": "B4:B91",
+     "name": "MR_PanelData.C",
+     "fn": "MR_PanelData.C",
+     "to": 1,
+     "to_how": "celda B2 = 1",
+     "clase": "NO_MEDIDA(error en barrido)",
+     "formula": "=_xll.R.MR_PanelData.C(DATOS!$C$1:$C$1950,DATOS!$D$1:$I$1950,DATOS!$A$1:$A$1950,DATOS!$B$1:$B$1950,DATOS!$L$1:$L$1950,B2)",
+     "ancho_guardado": 1,
+     "alto_guardado": 88,
+     "cache": {
+      "ancla": null,
+      "debajo": "============",
+      "derecha": null
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-Pivote.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-Pivote.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-Pivote.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-Pivote.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "PIVOT",
+     "celda": "J4",
+     "col": 10,
+     "row": 4,
+     "ref": "J4:O7",
+     "name": "DB_Pivote",
+     "fn": "DB_Pivote",
+     "to": 3,
+     "to_how": "celda K2 = 3",
+     "clase": "NO_MEDIDA(funcion no barrida)",
+     "formula": "=_xll.R.DB_Pivote(B1:G151,F1:G151,H1:H151,K2)",
+     "ancho_guardado": 6,
+     "alto_guardado": 4,
+     "cache": {
+      "ancla": "Species",
+      "debajo": "setosa",
+      "derecha": "VAR"
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    },
+    {
+     "hoja": "UNION",
+     "celda": "C15",
+     "col": 3,
+     "row": 15,
+     "ref": "C15:G18",
+     "name": "DB_Union",
+     "fn": "DB_Union",
+     "to": 1,
+     "to_how": "celda F10 = 1",
+     "clase": "NO_MEDIDA(funcion no barrida)",
+     "formula": "=_xll.R.DB_Union(A4:C12,E4:G8,F10)",
+     "ancho_guardado": 5,
+     "alto_guardado": 4,
+     "cache": {
+      "ancla": "ID",
+      "debajo": "1",
+      "derecha": "ID2.x"
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 2
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-Poisson.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-Poisson.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-Poisson.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-Poisson.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "POISSON",
+     "celda": "D2",
+     "col": 4,
+     "row": 2,
+     "ref": "D2:D17",
+     "name": "MR_Poisson.C",
+     "fn": "MR_Poisson.C",
+     "to": 1,
+     "to_how": "celda B3 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Poisson.C(DATOS!$B$9:$B$209,DATOS!$C$9:$D$209,$B$2,DATOS!E9:E209,B3,$B$3,,$B$5)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-RegresionLineal v2.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-RegresionLineal v2.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-RegresionLineal v2.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-RegresionLineal v2.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "DATOS",
+     "celda": "J8",
+     "col": 10,
+     "row": 8,
+     "ref": "J8:J26",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda K5 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(DATOS!B3:B160,DATOS!C3:E160,K6,K4,DATOS!F3:F160,K3,K5,K5)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-RegresionLineal.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-RegresionLineal.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-RegresionLineal.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-RegresionLineal.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "REGRESION LINEAL",
+     "celda": "B7",
+     "col": 2,
+     "row": 7,
+     "ref": "B7:B25",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda C4 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(DATOS!B3:B160,DATOS!C3:E160,C5,C3,DATOS!F3:F160,C2,C4,C4)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-SeriesDeTiempo.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-SeriesDeTiempo.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-SeriesDeTiempo.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-SeriesDeTiempo.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "GRAFICACION",
+     "celda": "A1",
+     "col": 1,
+     "row": 1,
+     "ref": "A1",
+     "name": "GR_Graficos.D",
+     "fn": "GR_Graficos.D",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.GR_Graficos.D()"
+    },
+    {
+     "hoja": "APOYO",
+     "celda": "A1",
+     "col": 1,
+     "row": 1,
+     "ref": "A1",
+     "name": "UT_Referencias",
+     "fn": "UT_Referencias",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.UT_Referencias()"
+    },
+    {
+     "hoja": "APOYO",
+     "celda": "E1",
+     "col": 5,
+     "row": 1,
+     "ref": null,
+     "name": "UT_InstalaPaquetes",
+     "fn": "UT_InstalaPaquetes",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=R.UT_InstalaPaquetes()"
+    },
+    {
+     "hoja": "ST Descomponer",
+     "celda": "O1",
+     "col": 15,
+     "row": 1,
+     "ref": "O1",
+     "name": "ST_RaizUnitaria",
+     "fn": "ST_RaizUnitaria",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.ST_RaizUnitaria(B1:B469,D6)"
+    },
+    {
+     "hoja": "ST Descomponer",
+     "celda": "D8",
+     "col": 4,
+     "row": 8,
+     "ref": "D8:G35",
+     "name": "ST_SeriesTemporales",
+     "fn": "ST_SeriesTemporales",
+     "to": 5,
+     "to_how": "celda $D$4 = 5",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.ST_SeriesTemporales(B2:B469,$D$6,$D$4)"
+    },
+    {
+     "hoja": "ST AutoRegresivos",
+     "celda": "G7",
+     "col": 7,
+     "row": 7,
+     "ref": "G7:G37",
+     "name": "ST_Autoregresivos",
+     "fn": "ST_Autoregresivos",
+     "to": 4,
+     "to_how": "celda $G$2 = 4",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.ST_Autoregresivos($D$2:$D$201,$G$1,$G$2,$G$3,$G$4,$G$5)"
+    },
+    {
+     "hoja": "GARCH",
+     "celda": "C7",
+     "col": 3,
+     "row": 7,
+     "ref": "C7:C39",
+     "name": "ST_Autoregresivos",
+     "fn": "ST_Autoregresivos",
+     "to": 4,
+     "to_how": "celda $D$2 = 4",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.ST_Autoregresivos($A$2:$A$1860,$D$1,$D$2,$D$3,$D$4,$D$5)"
+    },
+    {
+     "hoja": "ST Filtro",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1",
+     "name": "ST_Filtro",
+     "fn": "ST_Filtro",
+     "to": 0,
+     "to_how": "celda $H$3 = 0",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.ST_Filtro(C1:C169,3,$H$2,,,$H$3)"
+    },
+    {
+     "hoja": "ST Cointegracion",
+     "celda": "K5",
+     "col": 11,
+     "row": 5,
+     "ref": "K5:K14",
+     "name": "ST_Autoregresivos",
+     "fn": "ST_Autoregresivos",
+     "to": 0,
+     "to_how": "celda $G$2 = 0",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.ST_Autoregresivos($D$2:$D$201,$G$1,$G$2,$L$1,$L$2,$L$3)"
+    },
+    {
+     "hoja": "ST Cointegracion",
+     "celda": "F7",
+     "col": 6,
+     "row": 7,
+     "ref": "F7:F13",
+     "name": "ST_SeriesTemporales",
+     "fn": "ST_SeriesTemporales",
+     "to": 0,
+     "to_how": "celda $G$2 = 0",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.ST_SeriesTemporales(D2:D201,$G$1,$G$2)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 10
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-SVM.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-SVM.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-SVM.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-SVM.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "Support Vector Machine",
+     "celda": "M1",
+     "col": 13,
+     "row": 1,
+     "ref": "M1:N151",
+     "name": "MR_SVM",
+     "fn": "MR_SVM",
+     "to": 1,
+     "to_how": "celda K1 = 1",
+     "clase": "NO_MEDIDA(error en barrido)",
+     "formula": "=_xll.R.MR_SVM(F1:F151,B1:E151,H1:H151,K3,K2,K1)",
+     "ancho_guardado": 2,
+     "alto_guardado": 151,
+     "cache": {
+      "ancla": null,
+      "debajo": "1",
+      "derecha": "Y.estimado"
+     },
+     "ids_en_cache": true,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-TextMining.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-TextMining.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-TextMining.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-TextMining.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "Hoja1",
+     "celda": "A9",
+     "col": 1,
+     "row": 9,
+     "ref": "A9:C19",
+     "name": "TM_TextMining",
+     "fn": "TM_TextMining",
+     "to": 2,
+     "to_how": "celda $B$6 = 2",
+     "clase": "NO_MEDIDA(funcion no barrida)",
+     "formula": "=_xll.R.TM_TextMining($B$1,$B$2,$B$3,$B$4,$B$5,$B$6)",
+     "ancho_guardado": 3,
+     "alto_guardado": 11,
+     "cache": {
+      "ancla": null,
+      "debajo": "will",
+      "derecha": "word"
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-Tobit.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-Tobit.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-Tobit.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-Tobit.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "TOBIT",
+     "celda": "E1",
+     "col": 5,
+     "row": 1,
+     "ref": "E1:E32",
+     "name": "MR_Tobit.C",
+     "fn": "MR_Tobit.C",
+     "to": 1,
+     "to_how": "celda C4 = 1",
+     "clase": "NO_MEDIDA(error en barrido)",
+     "formula": "=_xll.R.MR_Tobit.C(DATOS!G6:G206,DATOS!B6:E206,C1,DATOS!H6:H206,C2,C3,C4,,C3)",
+     "ancho_guardado": 1,
+     "alto_guardado": 32,
+     "cache": {
+      "ancla": "R4XCL_ModeloEstimado",
+      "debajo": null,
+      "derecha": null
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-Utilitarios.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-Utilitarios.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-Utilitarios.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-Utilitarios.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "UTILITARIOS",
+     "celda": "B1",
+     "col": 2,
+     "row": 1,
+     "ref": "B1",
+     "name": "UT_Computo_Vars",
+     "fn": "UT_Computo_Vars",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.UT_Computo_Vars(A1:A12)"
+    },
+    {
+     "hoja": "UTILITARIOS",
+     "celda": "N1",
+     "col": 14,
+     "row": 1,
+     "ref": "N1",
+     "name": "UT_Computo_Vars",
+     "fn": "UT_Computo_Vars",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.UT_Computo_Vars(H2:K151)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 2
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-VariableBinaria.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-VariableBinaria.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-VariableBinaria.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-VariableBinaria.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "BINARIO",
+     "celda": "D1",
+     "col": 4,
+     "row": 1,
+     "ref": "D1:D17",
+     "name": "MR_Binario.C",
+     "fn": "MR_Binario.C",
+     "to": 1,
+     "to_how": "celda B5 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Binario.C(DATOS!A7:A407,DATOS!B7:D407,B3,DATOS!E7:E407,B2,DATOS!B1:D5,B4,B5)"
+    },
+    {
+     "hoja": "SPECTOR & MAZEO",
+     "celda": "H7",
+     "col": 8,
+     "row": 7,
+     "ref": "H7:H23",
+     "name": "MR_Binario.C",
+     "fn": "MR_Binario.C",
+     "to": 1,
+     "to_how": "celda I4 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Binario.C(E1:E33,B1:D33,I1,F1:F33,I2,0,I3,I4)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 2
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\BONILLA\\R4XL-Wooldridge.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-Wooldridge.xlsx",
+    "C:\\NEVEN\\examples\\Excel\\BONILLA\\R4XL-Wooldridge.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-Wooldridge.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "Hoja1",
+     "celda": "A1",
+     "col": 1,
+     "row": 1,
+     "ref": "A1:I1535",
+     "name": "DS_Wooldridge",
+     "fn": "DS_Wooldridge",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.DS_Wooldridge()"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP03.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP03.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP03.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP03.xlsm"
+   ],
+   "calls": [
+    {
+     "hoja": "3.1",
+     "celda": "H1",
+     "col": 8,
+     "row": 1,
+     "ref": "H1:H18",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $F$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A142,B1:C142,,,D1:D142,,,$F$2)"
+    },
+    {
+     "hoja": "3.1",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1:J17",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $F$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A142,C1:C142,,,D1:D142,,,$F$2)"
+    },
+    {
+     "hoja": "3.2",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1:J19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $H$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B527,C1:E527,,,F1:F527,,,$H$2)"
+    },
+    {
+     "hoja": "3.2d",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1:J19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $H$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B527,C1:E527,,,F1:F527,,,$H$2)"
+    },
+    {
+     "hoja": "3.2d",
+     "celda": "H19",
+     "col": 8,
+     "row": 19,
+     "ref": "H19",
+     "name": "UT_INSTALACION_WEB",
+     "fn": "UT_INSTALACION_WEB",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.UT_INSTALACION_WEB()"
+    },
+    {
+     "hoja": "3.2e",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1:K527",
+     "name": "MR_Lineal.C",
+     "fn": "MR_Lineal.C",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.MR_Lineal.C(B1:B527,C1:E527,,,F1:F527,,,$H$2)"
+    },
+    {
+     "hoja": "3.2e",
+     "celda": "S6",
+     "col": 19,
+     "row": 6,
+     "ref": "S6:W10",
+     "name": "AD_ACP.C",
+     "fn": "ACP",
+     "to": 2,
+     "to_how": "celda Q2 = 2",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.AD_ACP.C(L1:O527,,,Q2)"
+    },
+    {
+     "hoja": "3.3",
+     "celda": "H1",
+     "col": 8,
+     "row": 1,
+     "ref": "H1:H18",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $F$3 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A1535,B1:C1535,,,D1:D1535,,,$F$3)"
+    },
+    {
+     "hoja": "3.5",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1:J19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $H$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A2726,B1:D2726,,,F1:F2726,,,$H$2)"
+    },
+    {
+     "hoja": "3.6",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1:J17",
+     "name": "MR_Lineal.C",
+     "fn": "MR_Lineal.C",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.MR_Lineal.C(B1:B527,C1:C527,,,F1:F527,,$H$2)"
+    },
+    {
+     "hoja": "3.6",
+     "celda": "N1",
+     "col": 14,
+     "row": 1,
+     "ref": "N1:O5",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 5,
+     "to_how": "celda $L$2 = 5",
+     "clase": "NO_MEDIDA(error en barrido)",
+     "formula": "=_xll.R.MR_Lineal(B1:B527,C1:E527,,,F1:F527,,,$L$2)",
+     "ancho_guardado": 2,
+     "alto_guardado": 5,
+     "cache": {
+      "ancla": "R4XCL_InflacionDeVarianza.Vari",
+      "debajo": "educ",
+      "derecha": "R4XCL_InflacionDeVarianza.VIF"
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 11
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP04.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP04.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP04.xlsm"
+   ],
+   "calls": [
+    {
+     "hoja": "4.1",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1:J19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $H$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B527,C1:E527,,,F1:F527,,,$H$2)"
+    },
+    {
+     "hoja": "4.2",
+     "celda": "L1",
+     "col": 12,
+     "row": 1,
+     "ref": "L1:L19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $J$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A409,B1:D409,,,H1:H409,,,$J$2)"
+    },
+    {
+     "hoja": "4.2",
+     "celda": "R1",
+     "col": 18,
+     "row": 1,
+     "ref": "R1:R19",
+     "name": "MR_Lineal.C",
+     "fn": "MR_Lineal.C",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.MR_Lineal.C(A1:A409,E1:G409,,,H1:H409,,,$J$2)"
+    },
+    {
+     "hoja": "4.10",
+     "celda": "O1",
+     "col": 15,
+     "row": 1,
+     "ref": "O1:O17",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $M$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B409,F1:F409,,,K1:K409,,,$M$2)"
+    },
+    {
+     "hoja": "4.10",
+     "celda": "Q1",
+     "col": 17,
+     "row": 1,
+     "ref": "Q1:Q19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $M$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B409,F1:H409,,,K1:K409,,,$M$2)"
+    },
+    {
+     "hoja": "4.10",
+     "celda": "S1",
+     "col": 19,
+     "row": 1,
+     "ref": "S1:S21",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $M$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B409,F1:J409,,,K1:K409,,,$M$2)"
+    },
+    {
+     "hoja": "4.3",
+     "celda": "I1",
+     "col": 9,
+     "row": 1,
+     "ref": "I1:I19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $G$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A142,B1:D142,,,E1:E142,,,$G$2)"
+    },
+    {
+     "hoja": "4.5",
+     "celda": "M1",
+     "col": 13,
+     "row": 1,
+     "ref": "M1:M20",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $K$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(D1:D507,E1:H507,,,I1:I507,,,$K$2)"
+    },
+    {
+     "hoja": "4.6",
+     "celda": "I1",
+     "col": 9,
+     "row": 1,
+     "ref": "I1:I19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $G$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A1535,B1:D1535,,,E1:E1535,,,$G$2)"
+    },
+    {
+     "hoja": "4.7",
+     "celda": "Q1",
+     "col": 17,
+     "row": 1,
+     "ref": "Q1:Q19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda O2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(C1:C30,F1:H30,,,M1:M30,,,O2)"
+    },
+    {
+     "hoja": "4.8",
+     "celda": "H1",
+     "col": 8,
+     "row": 1,
+     "ref": "H1:H18",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda F2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A33,B1:C33,,,D1:D33,,,F2)"
+    },
+    {
+     "hoja": "4.9",
+     "celda": "K1",
+     "col": 11,
+     "row": 1,
+     "ref": "K1:K21",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda I2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A1389,B1:F1389,,,G1:G1389,,,I2)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 12
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP05.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP05.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP05.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP05.xlsm"
+   ],
+   "calls": [
+    {
+     "hoja": "5.2",
+     "celda": "M1",
+     "col": 13,
+     "row": 1,
+     "ref": "M1:M21",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 11,
+     "to_how": "celda K2 = 11",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A1389,C1:D1389,,,H1:H1389,,,K2)"
+    },
+    {
+     "hoja": "5.2",
+     "celda": "O1",
+     "col": 15,
+     "row": 1,
+     "ref": "O1:O21",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 11,
+     "to_how": "celda K2 = 11",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A1389,C1:D1389,,,I1:I1389,,,K2)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "A1",
+     "col": 1,
+     "row": 1,
+     "ref": "A1:C242",
+     "name": "DS_ObtenerDatos",
+     "fn": "DS_ObtenerDatos",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.DS_ObtenerDatos()"
+    },
+    {
+     "hoja": "5.3",
+     "celda": "K1",
+     "col": 11,
+     "row": 1,
+     "ref": "K1:L2726",
+     "name": "MR_Lineal.C",
+     "fn": "MR_Lineal.C",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.MR_Lineal.C(A1:A2726,D1:F2726,,,G1:G2726,,,$I$2)"
+    },
+    {
+     "hoja": "5.3",
+     "celda": "P1",
+     "col": 16,
+     "row": 1,
+     "ref": "P1:P22",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 11,
+     "to_how": "celda $N$2 = 11",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(L1:L2726,B1:F2726,,,G1:G2726,,,$N$2)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 5
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP06.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP06.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP06.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP06.xlsm"
+   ],
+   "calls": [
+    {
+     "hoja": "6.1",
+     "celda": "N1",
+     "col": 14,
+     "row": 1,
+     "ref": "N1",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $L$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A507,C1:G507,,$L$4,J1:J507,,,$L$2)"
+    },
+    {
+     "hoja": "6.2",
+     "celda": "N1",
+     "col": 14,
+     "row": 1,
+     "ref": "N1:N21",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $L$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B507,E1:I507,,$L$4,J1:J507,,,$L$2)"
+    },
+    {
+     "hoja": "6.3",
+     "celda": "L1",
+     "col": 12,
+     "row": 1,
+     "ref": "L1:L22",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $J$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A681,B1:G681,,,H1:H681,,,$J$2)"
+    },
+    {
+     "hoja": "6.4",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1:J18",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $H$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A210,B1:C210,,,F1:F210,,,$H$2)"
+    },
+    {
+     "hoja": "6.5",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1:J20",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "defecto",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A4138,B1:E4138,,,F1:F4138)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 5
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP07.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP07.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP07.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP07.xlsm"
+   ],
+   "calls": [
+    {
+     "hoja": "7.1",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1:J20",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $H$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A527,B1:E527,,,F1:F527,,,$H$2)"
+    },
+    {
+     "hoja": "7.1",
+     "celda": "L1",
+     "col": 12,
+     "row": 1,
+     "ref": "L1:L17",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $H$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(D1:D142,B1:B142,,,F1:F142,,,$H$2)"
+    },
+    {
+     "hoja": "7.5",
+     "celda": "M1",
+     "col": 13,
+     "row": 1,
+     "ref": "M1:M22",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $K$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B527,C1:H527,,,I1:I527,,,$K$2)"
+    },
+    {
+     "hoja": "7.6",
+     "celda": "R1",
+     "col": 18,
+     "row": 1,
+     "ref": "R1:R24",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $P$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B527,F1:M527,,,N1:N527,,,$P$2)"
+    },
+    {
+     "hoja": "7.10",
+     "celda": "N1",
+     "col": 14,
+     "row": 1,
+     "ref": "N1:N23",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $L$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B527,C1:I527,,,J1:J527,,,$L$2)"
+    },
+    {
+     "hoja": "7.2",
+     "celda": "I1",
+     "col": 9,
+     "row": 1,
+     "ref": "I1:I19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $G$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A142,B1:D142,,,E1:E142,,,$G$2)"
+    },
+    {
+     "hoja": "7.2",
+     "celda": "K1",
+     "col": 11,
+     "row": 1,
+     "ref": "K1:K17",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $G$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A142,D1:D142,,,E1:E142,,,$G$2)"
+    },
+    {
+     "hoja": "7.3",
+     "celda": "N1",
+     "col": 14,
+     "row": 1,
+     "ref": "N1:N19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda L2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B472,E1:G472,,,J1:J472,,,L2)"
+    },
+    {
+     "hoja": "7.4",
+     "celda": "M1",
+     "col": 13,
+     "row": 1,
+     "ref": "M1:M20",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda K2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(D1:D89,E1:H89,,,I1:I89,,,K2)"
+    },
+    {
+     "hoja": "7.7",
+     "celda": "Q1",
+     "col": 17,
+     "row": 1,
+     "ref": "Q1:Q24",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda O2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B1261,C1:J1261,,,L1:L89,,,O2)"
+    },
+    {
+     "hoja": "7.7",
+     "celda": "S1",
+     "col": 19,
+     "row": 1,
+     "ref": "S1:S24",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda O2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B1261,C1:J1261,,,M1:M89,,,O2)"
+    },
+    {
+     "hoja": "7.8",
+     "celda": "V1",
+     "col": 22,
+     "row": 1,
+     "ref": "V1:V25",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "defecto",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B157,E1:M157,,,P1:P157)"
+    },
+    {
+     "hoja": "7.11",
+     "celda": "T1",
+     "col": 20,
+     "row": 1,
+     "ref": "T1:T24",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda R2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B354,G1:N354,,,P1:P354,,,R2)"
+    },
+    {
+     "hoja": "7.12",
+     "celda": "K1",
+     "col": 11,
+     "row": 1,
+     "ref": "K1:K21",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda I2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B2726,C1:G2726,,,,,,I2)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 14
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP07b.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP07b.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP07b.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP07b.xlsm"
+   ],
+   "calls": [
+    {
+     "hoja": "7.1",
+     "celda": "H1",
+     "col": 8,
+     "row": 1,
+     "ref": "H1:H18",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $F$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A142,B1:C142,,,D1:D142,,,$F$2)"
+    },
+    {
+     "hoja": "7.1",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1:J17",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $F$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A142,C1:C142,,,D1:D142,,,$F$2)"
+    },
+    {
+     "hoja": "7.2",
+     "celda": "I1",
+     "col": 9,
+     "row": 1,
+     "ref": "I1:I19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $G$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A142,B1:D142,,,E1:E142,,,$G$2)"
+    },
+    {
+     "hoja": "7.2",
+     "celda": "K1",
+     "col": 11,
+     "row": 1,
+     "ref": "K1:K17",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $G$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A142,D1:D142,,,E1:E142,,,$G$2)"
+    },
+    {
+     "hoja": "7.3",
+     "celda": "R1",
+     "col": 18,
+     "row": 1,
+     "ref": "R1:R19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda P2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(F1:F472,G1:I472,,,N1:N472,,,P2)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 5
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP08.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP09.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP10.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP11.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP12.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP13.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP14.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP15.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP16.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP17.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP18.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Excel\\WOOLDRIDGE\\CAP19.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP08.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP09.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP10.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP11.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP12.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP13.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP14.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP15.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP16.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP17.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP18.xlsm",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\WOOLDRIDGE\\CAP19.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP08.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP09.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP10.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP11.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP12.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP13.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP14.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP15.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP16.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP17.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP18.xlsm",
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP19.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP08.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP09.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP10.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP11.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP12.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP13.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP14.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP15.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP16.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP17.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP18.xlsm",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\WOOLDRIDGE\\CAP19.xlsm"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Julia\\JULIA.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Julia\\JULIA.xlsx",
+    "C:\\NEVEN\\examples\\Julia\\JULIA.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Julia\\JULIA.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\Install\\Dist\\examples\\Quarto\\QUARTO.xlsx",
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Quarto\\QUARTO.xlsx",
+    "C:\\NEVEN\\examples\\Quarto\\QUARTO.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Quarto\\QUARTO.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\libreria\\EJEMPLOS\\Excel\\BONILLA\\R4XL-ACP.xlsx",
+    "F:\\ordenar\\NEVEN\\NEVEN\\ejemplos\\Excel\\BONILLA\\R4XL-ACP.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "ACP",
+     "celda": "A5",
+     "col": 1,
+     "row": 5,
+     "ref": "A5",
+     "name": "AD_ACP.C",
+     "fn": "ACP",
+     "to": 12,
+     "to_how": "celda B2 = 12",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.AD_ACP.C(DATOS!C1:F51,B3,DATOS!G1:G51,B2)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "C:\\NEVEN\\examples\\Excel\\WOOLDRIDGE\\CAP04.xlsm"
+   ],
+   "calls": [
+    {
+     "hoja": "4.1",
+     "celda": "J1",
+     "col": 10,
+     "row": 1,
+     "ref": "J1:J19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $H$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B527,C1:E527,,,F1:F527,,,$H$2)"
+    },
+    {
+     "hoja": "4.2",
+     "celda": "L1",
+     "col": 12,
+     "row": 1,
+     "ref": "L1:L19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $J$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A409,B1:D409,,,H1:H409,,,$J$2)"
+    },
+    {
+     "hoja": "4.2",
+     "celda": "R1",
+     "col": 18,
+     "row": 1,
+     "ref": "R1:R19",
+     "name": "MR_Lineal.C",
+     "fn": "MR_Lineal.C",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.MR_Lineal.C(A1:A409,E1:G409,,,H1:H409,,,$J$2)"
+    },
+    {
+     "hoja": "4.10",
+     "celda": "O1",
+     "col": 15,
+     "row": 1,
+     "ref": "O1:O17",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $M$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B409,F1:F409,,,K1:K409,,,$M$2)"
+    },
+    {
+     "hoja": "4.10",
+     "celda": "Q1",
+     "col": 17,
+     "row": 1,
+     "ref": "Q1:Q19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $M$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B409,F1:H409,,,K1:K409,,,$M$2)"
+    },
+    {
+     "hoja": "4.10",
+     "celda": "S1",
+     "col": 19,
+     "row": 1,
+     "ref": "S1:S21",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $M$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(B1:B409,F1:J409,,,K1:K409,,,$M$2)"
+    },
+    {
+     "hoja": "4.10",
+     "celda": "O22",
+     "col": 15,
+     "row": 22,
+     "ref": "O22",
+     "name": "ACP",
+     "fn": "ACP",
+     "to": 0,
+     "to_how": "defecto",
+     "clase": "SIN_CAMBIO",
+     "formula": "=R.ACP()"
+    },
+    {
+     "hoja": "4.3",
+     "celda": "I1",
+     "col": 9,
+     "row": 1,
+     "ref": "I1:I19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $G$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A142,B1:D142,,,E1:E142,,,$G$2)"
+    },
+    {
+     "hoja": "4.5",
+     "celda": "M1",
+     "col": 13,
+     "row": 1,
+     "ref": "M1:M20",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $K$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(D1:D507,E1:H507,,,I1:I507,,,$K$2)"
+    },
+    {
+     "hoja": "4.6",
+     "celda": "I1",
+     "col": 9,
+     "row": 1,
+     "ref": "I1:I19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda $G$2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A1535,B1:D1535,,,E1:E1535,,,$G$2)"
+    },
+    {
+     "hoja": "4.7",
+     "celda": "Q1",
+     "col": 17,
+     "row": 1,
+     "ref": "Q1:Q19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda O2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(C1:C30,F1:H30,,,M1:M30,,,O2)"
+    },
+    {
+     "hoja": "4.8",
+     "celda": "H1",
+     "col": 8,
+     "row": 1,
+     "ref": "H1:H18",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda F2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A33,B1:C33,,,D1:D33,,,F2)"
+    },
+    {
+     "hoja": "4.9",
+     "celda": "K1",
+     "col": 11,
+     "row": 1,
+     "ref": "K1:K21",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 1,
+     "to_how": "celda I2 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal(A1:A1389,B1:F1389,,,G1:G1389,,,I2)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 13
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\2025-05 Servicios TI por Empresa.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\2025-08-26 NOTAS 3-101-675402 2024vf (version 1).xlsb.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\2025-08-26 NOTAS 3-101-675402 2024vf.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\2026-01-05 Flujo Caja GM - Del  05.01.2026 al 11.01.2026 - enviado.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\BlueBrix Patient Portal_Grey Box_Web_Application_Security_Audit_Initial_Report.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\CentralMC.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Copia de XS-202510 1.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\CreaMD.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Evaluacion_Candidato_RRHH_Comite_Ejecutivo_Andara4.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\F0 2025 Tecnologia.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Formato Reintegro Gastos - Grupo Montecristo.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\HC IT Variable-Fija distribuir.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\HC IT Variable-Fija.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Inventario_Tableau.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\OLS-IA.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "Hoja3",
+     "celda": "G1",
+     "col": 7,
+     "row": 1,
+     "ref": "G1:G19",
+     "name": "MR_Lineal",
+     "fn": "MR_Lineal",
+     "to": 0,
+     "to_how": "literal",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.MR_Lineal($A$1:$A$527,$B$1:$D$527,0,0,$E$1:$E$527,,,0)"
+    }
+   ],
+   "indirect": 2,
+   "r_formulas": 1,
+   "indirect_list": [
+    {
+     "hoja": "Hoja2",
+     "celda": "A1",
+     "formula": "=_xll.NEVEN.R(\"data(wage1, package='wooldridge'); as.data.frame(wage1)\")"
+    },
+    {
+     "hoja": "Hoja3",
+     "celda": "I1",
+     "formula": "=_xll.NevenX.R(\"MR_Lineal\", A1:A527, B1:D527, 1,0,E1:E527)"
+    }
+   ]
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\PCA Dent v2.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "PCA-Data",
+     "celda": "D27",
+     "col": 4,
+     "row": 27,
+     "ref": "D27:J34",
+     "name": "AD_ACP.C",
+     "fn": "ACP",
+     "to": 4,
+     "to_how": "celda $D$25 = 4",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.AD_ACP.C($I$2:$N$22,$D$26,$P$2:$P$22,$D$25)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Prueba GRAFICO.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\PRUEBA IA.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\PRUEBA JULIA 0.xlsm"
+   ],
+   "calls": [
+    {
+     "hoja": "JR test basicos",
+     "celda": "I7",
+     "col": 9,
+     "row": 7,
+     "ref": "I7",
+     "name": "TestAdd",
+     "fn": "TestAdd",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.TestAdd(5)"
+    },
+    {
+     "hoja": "Python",
+     "celda": "B2",
+     "col": 2,
+     "row": 2,
+     "ref": "B2",
+     "name": "TestAdd",
+     "fn": "TestAdd",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.TestAdd(5)"
+    },
+    {
+     "hoja": "HL20",
+     "celda": "H10",
+     "col": 8,
+     "row": 10,
+     "ref": "H10:H17",
+     "name": "TestAdd",
+     "fn": "TestAdd",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.TestAdd(H7:H9)"
+    },
+    {
+     "hoja": "RPIVOT",
+     "celda": "G1",
+     "col": 7,
+     "row": 1,
+     "ref": "G1",
+     "name": "Pivot",
+     "fn": "Pivot",
+     "to": 1,
+     "to_how": "literal",
+     "clase": "NO_MEDIDA(funcion no barrida)",
+     "formula": "=_xll.NEVEN.v(_xll.R.Pivot(A1:E11, 1))",
+     "ancho_guardado": 1,
+     "alto_guardado": 1,
+     "cache": {
+      "ancla": "viewer-2",
+      "debajo": null,
+      "derecha": null
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    },
+    {
+     "hoja": "MAPAS",
+     "celda": "E6",
+     "col": 5,
+     "row": 6,
+     "ref": "E6",
+     "name": "Dashboard",
+     "fn": "Dashboard",
+     "to": 0,
+     "to_how": "literal",
+     "clase": "NO_MEDIDA(funcion no barrida)",
+     "formula": "=_xll.NEVEN.v(_xll.R.Dashboard(A1:D6, 0))",
+     "ancho_guardado": 1,
+     "alto_guardado": 1,
+     "cache": {
+      "ancla": "Error: file not found — 쌏ɾ",
+      "debajo": null,
+      "derecha": null
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    },
+    {
+     "hoja": "MAPAS",
+     "celda": "E7",
+     "col": 5,
+     "row": 7,
+     "ref": null,
+     "name": "Map",
+     "fn": "Map",
+     "to": 1,
+     "to_how": "literal",
+     "clase": "NO_MEDIDA(funcion no barrida)",
+     "formula": "=NEVEN.v(R.Map(A1:D6,1))",
+     "ancho_guardado": 1,
+     "alto_guardado": 1,
+     "cache": {
+      "ancla": "=NEVEN.v(R.Map(A1:D6,1))",
+      "debajo": null,
+      "derecha": null
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    },
+    {
+     "hoja": "ESQUISSE",
+     "celda": "G1",
+     "col": 7,
+     "row": 1,
+     "ref": "G1:G3",
+     "name": "Esquisse",
+     "fn": "Esquisse",
+     "to": 0,
+     "to_how": "literal",
+     "clase": "NO_MEDIDA(funcion no barrida)",
+     "formula": "=_xll.R.Esquisse(A1:E11, 0)",
+     "ancho_guardado": 1,
+     "alto_guardado": 3,
+     "cache": {
+      "ancla": "[00] Lista de procedimientos",
+      "debajo": "[01] Explora",
+      "derecha": null
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    },
+    {
+     "hoja": "GRAFICOS",
+     "celda": "D8",
+     "col": 4,
+     "row": 8,
+     "ref": null,
+     "name": "GR_PlotlyView",
+     "fn": "GR_PlotlyView",
+     "to": 1,
+     "to_how": "literal",
+     "clase": "NO_MEDIDA(funcion no barrida)",
+     "formula": "=R.GR_PlotlyView(A1:C7,0,0,\"Test\",1)",
+     "ancho_guardado": 1,
+     "alto_guardado": 1,
+     "cache": {
+      "ancla": "=R.GR_PlotlyView(A1:C7,0,0,\"Te",
+      "debajo": null,
+      "derecha": null
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    },
+    {
+     "hoja": "PLOTLY",
+     "celda": "E1",
+     "col": 5,
+     "row": 1,
+     "ref": null,
+     "name": "GR_PlotlyView",
+     "fn": "GR_PlotlyView",
+     "to": 5,
+     "to_how": "literal",
+     "clase": "NO_MEDIDA(funcion no barrida)",
+     "formula": "=R.GR_PlotlyView(A1:C6,0,0,\"Dashboard\",5)",
+     "ancho_guardado": 1,
+     "alto_guardado": 1,
+     "cache": {
+      "ancla": "=R.GR_PlotlyView(A1:C6,0,0,\"Da",
+      "debajo": null,
+      "derecha": "#NAME?"
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    },
+    {
+     "hoja": "PLOTLY",
+     "celda": "E5",
+     "col": 5,
+     "row": 5,
+     "ref": "E5:E9",
+     "name": "GR_PlotlyView",
+     "fn": "GR_PlotlyView",
+     "to": 0,
+     "to_how": "literal",
+     "clase": "NO_MEDIDA(funcion no barrida)",
+     "formula": "=_xll.R.GR_PlotlyView(A1:C7,0,0,\"Test\",0)",
+     "ancho_guardado": 1,
+     "alto_guardado": 5,
+     "cache": {
+      "ancla": "[01] Lineas",
+      "debajo": "[02] Barras",
+      "derecha": null
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    },
+    {
+     "hoja": "Viewer",
+     "celda": "A12",
+     "col": 1,
+     "row": 12,
+     "ref": null,
+     "name": "GR_PlotlyView",
+     "fn": "GR_PlotlyView",
+     "to": 1,
+     "to_how": "literal",
+     "clase": "NO_MEDIDA(funcion no barrida)",
+     "formula": "=R.GR_PlotlyView(A1:C4,0,0,\"debug\",1)",
+     "ancho_guardado": 1,
+     "alto_guardado": 1,
+     "cache": {
+      "ancla": "=R.GR_PlotlyView(A1:C4,0,0,\"de",
+      "debajo": null,
+      "derecha": null
+     },
+     "ids_en_cache": false,
+     "refs_desplazadas": [],
+     "n_refs_desplazadas": 0,
+     "charts": [],
+     "nombres_definidos": []
+    }
+   ],
+   "indirect": 2,
+   "r_formulas": 11,
+   "indirect_list": [
+    {
+     "hoja": "JR test basicos",
+     "celda": "D2",
+     "formula": "=_xll.NEVEN.R(\"1+1\")"
+    },
+    {
+     "hoja": "ESQUISSE",
+     "celda": "I1",
+     "formula": "=NEVEN.R(\"install.packages(c('esquisse','callr'), repos='https://cran.r-project.org', quiet=TRUE)\")"
+    }
+   ]
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\PRUEBA JULIA 0.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Prueba NEVEN (13OCT2026).xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "Hoja1",
+     "celda": "F5",
+     "col": 6,
+     "row": 5,
+     "ref": "F5",
+     "name": "ACP",
+     "fn": "ACP",
+     "to": 0,
+     "to_how": "defecto",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.ACP(C2:D13,4,1)"
+    }
+   ],
+   "indirect": 3,
+   "r_formulas": 1,
+   "indirect_list": [
+    {
+     "hoja": "Hoja1",
+     "celda": "F1",
+     "formula": "=_xll.NevenX.R(\"AD_ACP.C\", C2:D13, , 2)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "F13",
+     "formula": "=NevenX.R(\"AD_ACP.C\", B1:D13,0, 99)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "B17",
+     "formula": "=_xll.NEVEN.R(\"1+1\")"
+    }
+   ]
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Prueba NEVEN (21OCT2026).xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "Hoja1",
+     "celda": "F5",
+     "col": 6,
+     "row": 5,
+     "ref": "F5",
+     "name": "ACP",
+     "fn": "ACP",
+     "to": 0,
+     "to_how": "defecto",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.ACP(C2:D13,4,1)"
+    }
+   ],
+   "indirect": 3,
+   "r_formulas": 1,
+   "indirect_list": [
+    {
+     "hoja": "Hoja1",
+     "celda": "F1",
+     "formula": "=_xll.NevenX.R(\"AD_ACP.C\", C2:D13, , 2)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "F13",
+     "formula": "=NevenX.R(\"AD_ACP.C\", B1:D13,0, 99)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "B17",
+     "formula": "=_xll.NEVEN.R(\"1+1\")"
+    }
+   ]
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Prueba NEVEN (version 1).xlsb.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "Hoja1",
+     "celda": "F5",
+     "col": 6,
+     "row": 5,
+     "ref": "F5:F9",
+     "name": "ACP",
+     "fn": "ACP",
+     "to": 0,
+     "to_how": "defecto",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.ACP(C2:D13,4,1)"
+    }
+   ],
+   "indirect": 3,
+   "r_formulas": 1,
+   "indirect_list": [
+    {
+     "hoja": "Hoja1",
+     "celda": "F1",
+     "formula": "=_xll.NevenX.R(\"AD_ACP.C\", C2:D13, , 2)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "F13",
+     "formula": "=NevenX.R(\"AD_ACP.C\", B1:D13,0, 99)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "K13",
+     "formula": "=_xll.NevenX.R(\"DEBUG\", B1:D13, , 99)"
+    }
+   ]
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Prueba NEVEN (version 2).xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "Hoja1",
+     "celda": "F5",
+     "col": 6,
+     "row": 5,
+     "ref": "F5:F9",
+     "name": "ACP",
+     "fn": "ACP",
+     "to": 0,
+     "to_how": "defecto",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.ACP(C2:D13,4,1)"
+    }
+   ],
+   "indirect": 3,
+   "r_formulas": 1,
+   "indirect_list": [
+    {
+     "hoja": "Hoja1",
+     "celda": "F1",
+     "formula": "=_xll.NevenX.R(\"AD_ACP.C\", C2:D13, , 2)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "F13",
+     "formula": "=_xll.NevenX.R(\"ACP\", B1:D13,0, 99)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "K13",
+     "formula": "=_xll.NevenX.R(\"DEBUG\", B1:D13, , 99)"
+    }
+   ]
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Prueba NEVEN.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "Hoja1",
+     "celda": "F5",
+     "col": 6,
+     "row": 5,
+     "ref": "F5:F9",
+     "name": "ACP",
+     "fn": "ACP",
+     "to": 0,
+     "to_how": "defecto",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.ACP(C2:D13,4,1)"
+    }
+   ],
+   "indirect": 3,
+   "r_formulas": 1,
+   "indirect_list": [
+    {
+     "hoja": "Hoja1",
+     "celda": "F1",
+     "formula": "=_xll.NevenX.R(\"AD_ACP.C\", C2:D13, , 2)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "F13",
+     "formula": "=NevenX.R(\"AD_ACP.C\", B1:D13,0, 99)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "K13",
+     "formula": "=_xll.NevenX.R(\"DEBUG\", B1:D13, , 99)"
+    }
+   ]
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Prueba.xlsx"
+   ],
+   "calls": [],
+   "indirect": 2,
+   "r_formulas": 0,
+   "indirect_list": [
+    {
+     "hoja": "Hoja1",
+     "celda": "B1",
+     "formula": "=_xll.NEVEN.R(\"1+1\")"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "C1",
+     "formula": "=_xll.NEVEN.R(\"R.version.string\")"
+    }
+   ]
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Pruebas NEVEN AI.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Pruebas NEvEN.xlsx"
+   ],
+   "calls": [],
+   "indirect": 8,
+   "r_formulas": 0,
+   "indirect_list": [
+    {
+     "hoja": "Hoja1",
+     "celda": "A1",
+     "formula": "=_xll.NevenX.R(\"MR_PanelData.C\",,, 0)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "G1",
+     "formula": "=_xll.NevenX.R(\"MR_2SLS\",,, 0)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "M1",
+     "formula": "=_xll.NevenX.R(\"AD_ACP.C\",,, 0)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "S1",
+     "formula": "=_xll.NevenX.R(\"AD_KMedias.C\",,, 0)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "C2",
+     "formula": "=NevenX.R(\"MR_PanelData.C\", ...)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "I2",
+     "formula": "=NevenX.R(\"MR_2SLS\", ...)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "O2",
+     "formula": "=NevenX.R(\"AD_ACP.C\", ...)"
+    },
+    {
+     "hoja": "Hoja1",
+     "celda": "U2",
+     "formula": "=NevenX.R(\"AD_KMedias.C\", ...)"
+    }
+   ]
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\PRUEBA_RJP v2.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\PRUEBA_RJP.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\R4XL-ACP (version 1).xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "ACP",
+     "celda": "A5",
+     "col": 1,
+     "row": 5,
+     "ref": "A5",
+     "name": "AD_ACP.C",
+     "fn": "ACP",
+     "to": 12,
+     "to_how": "celda B2 = 12",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.AD_ACP.C(DATOS!C1:F51,B3,DATOS!G1:G51,B2)"
+    },
+    {
+     "hoja": "ACP",
+     "celda": "E22",
+     "col": 5,
+     "row": 22,
+     "ref": "E22",
+     "name": "TestAdd",
+     "fn": "TestAdd",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.TestAdd(1,2,3)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 2
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Rueba NEVEN.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "EJEMPLO R",
+     "celda": "B5",
+     "col": 2,
+     "row": 5,
+     "ref": "B5",
+     "name": "IMC",
+     "fn": "IMC",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.IMC(B3,B4)"
+    },
+    {
+     "hoja": "EJEMPLO R",
+     "celda": "B7",
+     "col": 2,
+     "row": 7,
+     "ref": "B7",
+     "name": "verificar",
+     "fn": "verificar",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.verificar(\"ggplot2\")"
+    },
+    {
+     "hoja": "EJEMPLO R",
+     "celda": "B8",
+     "col": 2,
+     "row": 8,
+     "ref": "B8:C382",
+     "name": "paquetes",
+     "fn": "paquetes",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.paquetes()"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 3
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\SINPE BNCR.xlsm"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Tipo cambio de compra y de venta del dólar de los Estados Unidos de América.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Índice mensual de actividad económica.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\EJEMPLOS\\sample-data.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Ejemplos NEVEN\\AnalisisDeTexto v2.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Ejemplos NEVEN\\AnalisisDeTexto.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Ejemplos NEVEN\\BigData v2.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Ejemplos NEVEN\\BigData.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Ejemplos NEVEN\\Comunicacion Bidireccional.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Ejemplos NEVEN\\Dashboard.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Ejemplos NEVEN\\GANT.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Ejemplos NEVEN\\GRAFOS.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Ejemplos NEVEN\\Mapas.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Ejemplos NEVEN\\ML.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "RandomForest",
+     "celda": "C5",
+     "col": 3,
+     "row": 5,
+     "ref": "C5:C11",
+     "name": "RandomForest",
+     "fn": "RandomForest",
+     "to": 4,
+     "to_how": "celda $B$1 = 4",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.RandomForest(IRIS!$A$2:$D$151, IRIS!$E$2:$E$151, $B$2, $B$1)"
+    },
+    {
+     "hoja": "PCA",
+     "celda": "C4",
+     "col": 3,
+     "row": 4,
+     "ref": "C4:C10",
+     "name": "ACP",
+     "fn": "ACP",
+     "to": 0,
+     "to_how": "defecto",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.ACP(IRIS.x, $B$2, $B$1)"
+    },
+    {
+     "hoja": "KNN",
+     "celda": "D4",
+     "col": 4,
+     "row": 4,
+     "ref": "D4:D8",
+     "name": "KNN",
+     "fn": "KNN",
+     "to": 1,
+     "to_how": "celda $C$1 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.KNN(IRIS.x,IRIS.y, $C$2, $C$1)"
+    },
+    {
+     "hoja": "Gradient Boost",
+     "celda": "D4",
+     "col": 4,
+     "row": 4,
+     "ref": "D4:D102",
+     "name": "GradientBoosting",
+     "fn": "GradientBoosting",
+     "to": 3,
+     "to_how": "celda $C$1 = 3",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.GradientBoosting(IRIS!$A$2:$D$100,IRIS!$E$2:$E$100, $C$2, $C$1)"
+    },
+    {
+     "hoja": "NN",
+     "celda": "D4",
+     "col": 4,
+     "row": 4,
+     "ref": "D4:D7",
+     "name": "RedNeuronal",
+     "fn": "RedNeuronal",
+     "to": 1,
+     "to_how": "celda $C$1 = 1",
+     "clase": "SIN_CAMBIO",
+     "formula": "=_xll.R.RedNeuronal(IRIS!$A$2:$D$100,IRIS!$E$2:$E$100, $C$2, $C$1)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 5
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Ejemplos NEVEN\\NEVEN Studio.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\Ejemplos NEVEN\\Neven-SIM.xlsx"
+   ],
+   "calls": [
+    {
+     "hoja": "Hoja1",
+     "celda": "B7",
+     "col": 2,
+     "row": 7,
+     "ref": "B7:B106",
+     "name": "FX_AleatorioNormal",
+     "fn": "FX_AleatorioNormal",
+     "to": null,
+     "to_how": "sin parametro TipoOutput",
+     "clase": "NO_APLICA",
+     "formula": "=_xll.R.FX_AleatorioNormal($B$1,$B$2,$B$3,$B$4)"
+    }
+   ],
+   "indirect": 0,
+   "r_formulas": 1
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\PDF2XCL\\MARIA_PAZ_VERDIAS__statement 1230991-1231000-1231080.pdf - 20240923145901.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\PDF2XCL\\MARIA_PAZ_VERDIAS__statement 1231103-1233710-1233870.pdf - 20240923151433.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\PDF2XCL\\MARIA_PAZ_VERDIAS__statement 1235840-1236365.pdf - 20240923151755.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\PDF2XCL\\MARIA_PAZ_VERDIAS__statement 1236365.pdf - 20240923151931.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\PDF2XCL\\MARIA_PAZ_VERDIAS__statement 1236600-1250226.pdf - 20240923152022.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  },
+  {
+   "paths": [
+    "F:\\ordenar\\PDF2XCL\\MARIA_PAZ_VERDIAS__statement 1254149-1271954.pdf - 20240923152100.xlsx"
+   ],
+   "calls": [],
+   "indirect": 0,
+   "r_formulas": 0
+  }
+ ]
+}

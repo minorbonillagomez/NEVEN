@@ -1,0 +1,57 @@
+{
+    "commit":  "e7710b2",
+    "baseline":  "e8e9acb",
+    "generated":  "2026-12-02 18:37:45",
+    "prodRoot":  "C:\\NEVEN",
+    "backupPrefix":  "NEVEN_backup_julia_argnames",
+    "neverenConfigModified":  false,
+    "cleanPycache":  [
+                         "C:\\NEVEN\\startup\\__pycache__",
+                         "C:\\NEVEN\\functions\\__pycache__"
+                     ],
+    "restart":  [
+                    "NEVEN Studio (start_studio.py), por datalab_handler.py",
+                    "Excel (y ControlJulia), por functions.jl"
+                ],
+    "files":  [
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\julia-argnames\\deploy\\files\\functions\\functions.jl",
+                      "destination":  "C:\\NEVEN\\functions\\functions.jl",
+                      "mode":  "copy",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\julia-argnames\\src\\libreria\\JULIA\\functions.jl",
+                      "sourceSha256":  "1C3ED9A101C68CFCFC79830DA961DA9C2039DB485945E643903C17063E6A5AB2",
+                      "destSha256Current":  "A5B9AE9B51181895B6BE7DEFEE34E0530CB02BACAED5BA112EB980E91AF577AD",
+                      "baseLfSha256":  "11C55CB71A766A0032A00E0B57B2C03EC2AF8604052E77A1CE3212B35B871737",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false,
+                      "sharedWith":  null,
+                      "destSha256AfterOther":  null
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\julia-argnames\\deploy\\files\\functions\\J4XCL-Visor.jl",
+                      "destination":  "C:\\NEVEN\\functions\\J4XCL-Visor.jl",
+                      "mode":  "copy",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\julia-argnames\\src\\libreria\\JULIA\\J4XCL-Visor.jl",
+                      "sourceSha256":  "1B4E8824FCE3C039D23E9BE9E7434202C11592B4F2174B9A2CDD5D753D7E30C2",
+                      "destSha256Current":  null,
+                      "baseLfSha256":  "B8F26E4C1F26FF40C6E382DF986666E5993320A3FD5E8AA7A3C165D760E89A2A",
+                      "destMatchesBase":  false,
+                      "mergedWithProduction":  false,
+                      "sharedWith":  "graficos-visor",
+                      "destSha256AfterOther":  "1B4E8824FCE3C039D23E9BE9E7434202C11592B4F2174B9A2CDD5D753D7E30C2"
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\julia-argnames\\deploy\\files\\startup\\datalab_handler.py",
+                      "destination":  "C:\\NEVEN\\startup\\datalab_handler.py",
+                      "mode":  "copy",
+                      "worktreeSource":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\julia-argnames\\src\\ControlPython\\startup\\datalab_handler.py",
+                      "sourceSha256":  "259FD8549F4A7EA72D39FFA13840F05657872D6B22DB6751ED96EC8E3F98C5CB",
+                      "destSha256Current":  "F84CE8411B18DEB98D59E7100EE158FF661FD7098EA64AB222E3CCCDD7E0771C",
+                      "baseLfSha256":  "9EEB012F8CF81E309A4DEC95B38122AAFE551E9EC02FB8D05CF3C9BAA842EF38",
+                      "destMatchesBase":  true,
+                      "mergedWithProduction":  false,
+                      "sharedWith":  null,
+                      "destSha256AfterOther":  null
+                  }
+              ]
+}

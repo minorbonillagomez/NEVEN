@@ -1,0 +1,22 @@
+{
+  "id": "MT_Cholesky_Python",
+  "family": "MT",
+  "family_label": "Matematicas",
+  "name": "Factorizacion de Cholesky (Python)",
+  "description": "Factorizacion de Cholesky A = L*L' de una matriz simetrica definida positiva. Primer argumento: matriz sin encabezado; tipo_output es el ultimo argumento.",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/Factorizaci%C3%B3n_de_Cholesky",
+  "languages": ["python"],
+  "function_name": "PM_Cholesky",
+  "function_name_xll": "PM_Cholesky",
+  "file": "neven_linalg_functions.py",
+  "nevenx_positions": {
+    "a0": { "name": "Matriz", "label": "Matriz cuadrada simetrica definida positiva (sin header)", "type": "range", "required": true, "default": null }
+  },
+  "tipo_outputs": [
+    { "id": 0, "label": "Ayuda -- salidas disponibles" },
+    { "id": 1, "label": "L (triangular inferior)" },
+    { "id": 2, "label": "U = L'" },
+    { "id": 3, "label": "L*L'" },
+    { "id": 4, "label": "Error maximo |A - L*L'|" }
+  ]
+}

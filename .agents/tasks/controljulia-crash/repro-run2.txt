@@ -1,0 +1,17 @@
+﻿start pid=161748
+t=0.039171 main pipe connected
+t=0.0475121 callback pipe connected
+ALIVE after 40s; killing
+stderr: 
+stdout: 
+--- controlcontroljulia.log
+[INFO] Julia version reports 1.12.6
+[INFO] pipe: neven_julia_test
+[INFO] start management pipe on neven_julia_test-M
+[INFO] connect stdio pipe 0
+[INFO] connect stdio pipe 1
+[INFO] first pipe connected
+[INFO] Sysimage version OK (1.12.6) â?" will use sysimage
+[INFO] Loading Julia sysimage: C:\NEVEN\neven_julia.dll (bindir: C:\Users\Minor Bonilla G\AppData\Local\Programs\Julia-1.12.6\bin)
+[INFO] connect (0)
+[INFO] connect (1)

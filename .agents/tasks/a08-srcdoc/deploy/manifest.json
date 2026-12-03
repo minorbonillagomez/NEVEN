@@ -1,0 +1,62 @@
+{
+    "a08Commit":  "5256fce",
+    "masterCommit":  "f23ef76",
+    "generated":  "2026-11-27 16:55:30",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_20261127-1655",
+    "neverenConfigModified":  false,
+    "cleanPycache":  [
+                         "C:\\NEVEN\\taskpane\\__pycache__",
+                         "C:\\NEVEN\\startup\\__pycache__"
+                     ],
+    "files":  [
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\a08-srcdoc\\src\\TaskPane\\chart-gallery.js",
+                      "destination":  "C:\\NEVEN\\taskpane\\chart-gallery.js",
+                      "sourceSha256":  "EB7C35629725C772F3193E6DD1DCB7585A97C03B7AB5C0ABB7866759F0B4283F",
+                      "destSha256Current":  "CC5A54B97B176D6FAFA01006AF3FF31AE4226449A435755E201EFAD64AA220FA",
+                      "sourceCommit":  "HEAD",
+                      "destMatchesBaseContent":  true
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\a08-srcdoc\\src\\TaskPane\\datalab.js",
+                      "destination":  "C:\\NEVEN\\taskpane\\datalab.js",
+                      "sourceSha256":  "AD4C361C45B5A8BA82D49A1471E22F45B2BB32F143536E1E6182C3516EF8E4C7",
+                      "destSha256Current":  "A20805E12C384C8AFBEC28F5CE73659E755E92DC2CAECFC16E710F52E6676D54",
+                      "sourceCommit":  "HEAD",
+                      "destMatchesBaseContent":  true
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\a08-srcdoc\\src\\TaskPane\\html-sandbox.js",
+                      "destination":  "C:\\NEVEN\\taskpane\\html-sandbox.js",
+                      "sourceSha256":  "BBF25F63D04EA2C937F83D5F04C1DA5AA279FFAFCBA9F9E00F05EAE9C0867AAF",
+                      "destSha256Current":  null,
+                      "sourceCommit":  "HEAD",
+                      "destMatchesBaseContent":  false
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\a08-srcdoc\\src\\TaskPane\\taskpane.html",
+                      "destination":  "C:\\NEVEN\\taskpane\\taskpane.html",
+                      "sourceSha256":  "ADE5E27886512C379C2309914701F8E962D7E3001B34BC4F48EA645F1FA5E806",
+                      "destSha256Current":  "ED4B6F8F0C9CDA21B8F975EEBA72149319664226BF192B496CC1D93B2D78895E",
+                      "sourceCommit":  "HEAD",
+                      "destMatchesBaseContent":  true
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\a08-srcdoc\\src\\TaskPane\\taskpane.js",
+                      "destination":  "C:\\NEVEN\\taskpane\\taskpane.js",
+                      "sourceSha256":  "875A032F7BE02B56C7C148E17C204010EB3A6AF7C355BB09F90AB1C156648E8A",
+                      "destSha256Current":  "B453F072D1CCE02E39573FCCD16DC34FD7AF4880B7DC0614855FF254E095F00E",
+                      "sourceCommit":  "HEAD",
+                      "destMatchesBaseContent":  true
+                  },
+                  {
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\src\\startup\\neven_http_server.py",
+                      "destination":  "C:\\NEVEN\\startup\\neven_http_server.py",
+                      "sourceSha256":  "D9E319ADEF899B17F6243D0F8D4B14AAFA477E827601D159B73EB11389C02294",
+                      "destSha256Current":  "874544EE45DE6237231E7D7D400BC91DF285D003C884F9F0D9B0B616D584FC24",
+                      "sourceCommit":  "f23ef76",
+                      "destMatchesBaseContent":  null
+                  }
+              ]
+}

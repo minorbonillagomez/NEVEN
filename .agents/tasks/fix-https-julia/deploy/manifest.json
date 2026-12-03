@@ -1,0 +1,30 @@
+﻿{
+    "commit":  "8a8bc81",
+    "generated":  "2026-11-26 12:46:06",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_20261126-1246",
+    "cleanPycache":  [
+                         "C:\\NEVEN\\startup\\__pycache__",
+                         "C:\\NEVEN\\taskpane\\__pycache__"
+                     ],
+    "files":  [
+                  {
+                      "source":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\fix-https-julia\\build-fix\\Dist\\NEVEN64.xll",
+                      "destination":  "C:\\NEVEN\\NEVEN64.xll",
+                      "sourceSha256":  "3419923F03B5390FC284201A0340A6C528E2A6EBB04C7FAF4E0830B86F4D7C94",
+                      "destSha256Current":  "7F85254399CD8C72BB5D7396391370E0B2712A6CC309497B6FF6101BA08028BF"
+                  },
+                  {
+                      "source":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\fix-https-julia\\build-fix\\Ribbon\\Release\\NEVENRibbon.dll",
+                      "destination":  "C:\\NEVEN\\NEVENRibbon.dll",
+                      "sourceSha256":  "C99F62501A8B6C15FCCEB267F0D0E04D4AACC556522DF76BC8D896CE2F83257C",
+                      "destSha256Current":  "BB75C9CA53324DDEA6CE2AD8F716F019C062D1AC7B9FE686CA6067F6146C682B"
+                  },
+                  {
+                      "source":  "f:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\fix-https-julia\\build-fix\\ControlJulia\\Release\\ControlJulia.exe",
+                      "destination":  "C:\\NEVEN\\ControlJulia.exe",
+                      "sourceSha256":  "AA80B02D285176DAAAF467B665EAEEA7F10D43EF47634EB850421A520D5BECDE",
+                      "destSha256Current":  "BA869B9BB82B04646D83C31B12D0A28821DC4A6ABF0DB50AD869F9AFA2872698"
+                  }
+              ]
+}

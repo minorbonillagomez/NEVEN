@@ -1,0 +1,440 @@
+﻿[2026-11-27 17:40:50] [INFO] StartChildProcess for Julia, prepend_path_='$HOME\bin'
+[2026-11-27 17:40:50] [INFO] PrependPath: C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32\bin
+[2026-11-27 17:40:50] [INFO] Arguments: 
+[2026-11-27 17:40:50] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-43472 
+[2026-11-27 17:40:50] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-43472 
+[2026-11-27 17:40:50] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-27 17:40:50] [ERROR] err opening pipe [2]: 2
+[2026-11-27 17:40:50] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-43472, Retries: 1
+[2026-11-27 17:40:50] [INFO] Callback thread started for Julia
+[2026-11-27 17:40:50] [INFO] Connected to callback pipe
+[2026-11-27 17:57:39] [INFO] xlAutoOpen called
+[2026-11-27 17:57:39] [INFO] CrashHandler installed â€” reports go to C:\NEVEN\crashes\
+[2026-11-27 17:57:39] [INFO] NEVEN: Engine::Init called
+[2026-11-27 17:57:39] [INFO] Discovered R version 4.6.1 at C:\Program Files\R\R-4.6.1
+[2026-11-27 17:57:39] [INFO] Discovered Julia version Override at C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32
+[2026-11-27 17:57:39] [INFO] Discovered Python version Python313 at C:\Users\Minor Bonilla G\AppData\Local\Programs\Python\Python313
+[2026-11-27 17:57:40] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-27 17:57:40] [INFO] StartChildProcess for R, prepend_path_='$HOME\bin\x64'
+[2026-11-27 17:57:40] [INFO] PrependPath: C:\Program Files\R\R-4.6.1\bin\x64
+[2026-11-27 17:57:40] [INFO] Arguments: -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 17:57:40] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-164580 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 17:57:40] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-164580 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-27 17:57:40] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-27 17:57:40] [ERROR] err opening pipe [2]: 2
+[2026-11-27 17:57:41] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-164580, Retries: 1
+[2026-11-27 17:57:41] [INFO] StartChildProcess for Julia, prepend_path_='$HOME\bin'
+[2026-11-27 17:57:41] [INFO] PrependPath: C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32\bin
+[2026-11-27 17:57:41] [INFO] Arguments: 
+[2026-11-27 17:57:41] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-164580 
+[2026-11-27 17:57:41] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-164580 
+[2026-11-27 17:57:41] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-27 17:57:41] [ERROR] err opening pipe [2]: 2
+[2026-11-27 17:57:41] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-164580, Retries: 1
+[2026-11-27 17:57:41] [INFO] StartChildProcess for Python, prepend_path_='$HOME'
+[2026-11-27 17:57:41] [INFO] PrependPath: C:\Users\Minor Bonilla G\AppData\Local\Programs\Python\Python313
+[2026-11-27 17:57:41] [INFO] Arguments: 
+[2026-11-27 17:57:41] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-164580 
+[2026-11-27 17:57:41] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-164580 
+[2026-11-27 17:57:41] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-27 17:57:41] [ERROR] err opening pipe [2]: 2
+[2026-11-27 17:57:41] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-164580, Retries: 1
+[2026-11-27 17:57:41] [INFO] Callback thread started for R
+[2026-11-27 17:57:41] [INFO] Connected to callback pipe
+[2026-11-27 17:57:42] [INFO] Callback thread started for Julia
+[2026-11-27 17:57:42] [INFO] Connected to callback pipe
+[2026-11-27 17:57:42] [INFO] Callback thread skipped for Python (not needed)
+[2026-11-27 17:57:45] [INFO] RJ2XCL: RegisterBasicFunctions started
+[2026-11-27 17:57:45] [WARN] xlGetName failed in RegisterFunctions, using fallback
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\ai_functions.py to Python
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\bridge_excel_reader.py to Python
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\bridge_functions.py to Python
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\bridge_send.py to Python
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\bridge_viewer.py to Python
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\dashboard_builder.py to Python
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\data_studio.py to Python
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\DS_Wooldridge_Benchmark.Studio.R to R
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\Ejemplo_J.jl to Julia
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\Ejemplo_P.py to Python
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\Ejemplo_R.r to R
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\functions.jl to Julia
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\geo_visualization.py to Python
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-AD-Descriptiva.Studio.jl to Julia
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-CN-Conectividad.jl to Julia
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-ML-Aprendizaje.jl to Julia
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-ML-Avanzado.jl to Julia
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-MT-Matematicas.jl to Julia
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-OP-Optimizacion.jl to Julia
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-RG-Lineal.Studio.jl to Julia
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-UT-Paquetes.jl to Julia
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\ml_classification.py to Python
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\ml_regression.py to Python
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\network_graph.py to Python
+[2026-11-27 17:57:45] [DEBUG] File watch: matched C:\NEVEN\functions\package_manager.py to Python
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\quarto_functions.py to Python
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-Interno-1.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-Interno-2.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-Interno-3.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-NevenX.jl to Julia
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-NevenX.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-Shared-WebView.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-UT-Ayuda.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-UT-InstalaPaqueterias.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-ACP.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-ACP.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-ClusteringJerarquico.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-D3.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-Dashboard.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-Esquisse.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-KMediass.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-KMediass.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-Map.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-NonParRolCor.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-Pivot.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-TextMining.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-BD-ObtieneDatos.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-DS-Wooldridge.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-DS-Wooldridge.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-FX-Aleatorios.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-FX-Calculos.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-Graficacion.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-Interactivos.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-Mapa.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-PlotlyView.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-QuickPlot.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-MT-AlgebraLineal.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-2SLS.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-ArbolDecision.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-ArbolDecision.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Binaria.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-DatosPanel.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-DatosPanel.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Lineal.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Lineal.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Logistica.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-ML-Avanzado.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Poisson.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Poisson.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-SeriesTiempo.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-SeriesTiempo.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-SVM.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-SVM.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Tobit.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Tobit.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-UT-Paquetes.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-UT-Pivote.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\RG_2SLS.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\RG_Davidson_MacKinnon.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\RG_FGLS.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\RG_HECKIT.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\RG_Newey_West.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\RG_RESET.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\ST_ECM.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\ST_VAR.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\text_analysis.py to Python
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\timeline_viewer.py to Python
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\TM_TextAnalysis.Studio.py to Python
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\UC_EjemploAvanzado.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\UC_EjemploBasico.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\UC_EjemploFactoMineR.Studio.R to R
+[2026-11-27 17:57:46] [DEBUG] File watch: matched C:\NEVEN\functions\z_geo_live.py to Python
+[2026-11-27 17:57:46] [INFO] ** Directory list change, restart
+[2026-11-27 17:57:46] [INFO] WebView2 runtime detected: 158.0.4370.45
+[2026-11-27 17:57:46] [INFO] WebView2 viewer subsystem initializing asynchronously (max 8 viewers, 512 MB limit)
+[2026-11-27 17:57:46] [INFO] PlutoManager: Julia found at C:\Users\Minor Bonilla G\AppData\Local\Programs\Julia-1.12.6\bin\julia.exe
+[2026-11-27 17:57:46] [INFO] PlutoManager initialized (port 1234, secret=rj2xcl)
+[2026-11-27 17:57:46] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-27 17:57:46] [INFO] WebView2 environment created successfully
+[2026-11-27 17:57:46] [ERROR] ERR in GORE: 109
+[2026-11-27 17:57:46] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-27 17:57:46] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 12:16:04] [INFO] StartChildProcess for Julia, prepend_path_='$HOME\bin'
+[2026-11-28 12:16:04] [INFO] PrependPath: C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32\bin
+[2026-11-28 12:16:04] [INFO] Arguments: 
+[2026-11-28 12:16:04] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-225260 
+[2026-11-28 12:16:04] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-225260 
+[2026-11-28 12:16:04] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-28 12:16:04] [ERROR] err opening pipe [2]: 2
+[2026-11-28 12:16:05] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-225260, Retries: 1
+[2026-11-28 12:16:05] [INFO] Callback thread started for Julia
+[2026-11-28 12:16:05] [INFO] Connected to callback pipe
+[2026-11-28 12:20:16] [INFO] xlAutoOpen called
+[2026-11-28 12:20:16] [INFO] CrashHandler installed â€” reports go to C:\NEVEN\crashes\
+[2026-11-28 12:20:16] [INFO] NEVEN: Engine::Init called
+[2026-11-28 12:20:16] [INFO] Discovered R version 4.6.1 at C:\Program Files\R\R-4.6.1
+[2026-11-28 12:20:16] [INFO] Discovered Julia version Override at C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32
+[2026-11-28 12:20:16] [INFO] Discovered Python version Python313 at C:\Users\Minor Bonilla G\AppData\Local\Programs\Python\Python313
+[2026-11-28 12:20:17] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-28 12:20:17] [INFO] StartChildProcess for R, prepend_path_='$HOME\bin\x64'
+[2026-11-28 12:20:17] [INFO] PrependPath: C:\Program Files\R\R-4.6.1\bin\x64
+[2026-11-28 12:20:17] [INFO] Arguments: -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 12:20:17] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-240776 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 12:20:17] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-240776 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 12:20:17] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-28 12:20:17] [ERROR] err opening pipe [2]: 2
+[2026-11-28 12:20:17] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-240776, Retries: 1
+[2026-11-28 12:20:17] [INFO] StartChildProcess for Julia, prepend_path_='$HOME\bin'
+[2026-11-28 12:20:17] [INFO] PrependPath: C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32\bin
+[2026-11-28 12:20:17] [INFO] Arguments: 
+[2026-11-28 12:20:17] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-240776 
+[2026-11-28 12:20:17] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-240776 
+[2026-11-28 12:20:17] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-28 12:20:17] [ERROR] err opening pipe [2]: 2
+[2026-11-28 12:20:17] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-240776, Retries: 1
+[2026-11-28 12:20:17] [INFO] StartChildProcess for Python, prepend_path_='$HOME'
+[2026-11-28 12:20:17] [INFO] PrependPath: C:\Users\Minor Bonilla G\AppData\Local\Programs\Python\Python313
+[2026-11-28 12:20:17] [INFO] Arguments: 
+[2026-11-28 12:20:17] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-240776 
+[2026-11-28 12:20:17] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-240776 
+[2026-11-28 12:20:17] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-28 12:20:17] [ERROR] err opening pipe [2]: 2
+[2026-11-28 12:20:17] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-240776, Retries: 1
+[2026-11-28 12:20:17] [INFO] Callback thread started for R
+[2026-11-28 12:20:17] [INFO] Connected to callback pipe
+[2026-11-28 12:20:19] [INFO] Callback thread started for Julia
+[2026-11-28 12:20:19] [INFO] Connected to callback pipe
+[2026-11-28 12:20:19] [INFO] Callback thread skipped for Python (not needed)
+[2026-11-28 12:20:21] [INFO] RJ2XCL: RegisterBasicFunctions started
+[2026-11-28 12:20:21] [WARN] xlGetName failed in RegisterFunctions, using fallback
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\ai_functions.py to Python
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\bridge_excel_reader.py to Python
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\bridge_functions.py to Python
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\bridge_send.py to Python
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\bridge_viewer.py to Python
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\dashboard_builder.py to Python
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\data_studio.py to Python
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\DS_Wooldridge_Benchmark.Studio.R to R
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\Ejemplo_J.jl to Julia
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\Ejemplo_P.py to Python
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\Ejemplo_R.r to R
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\functions.jl to Julia
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\geo_visualization.py to Python
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-AD-Descriptiva.Studio.jl to Julia
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-CN-Conectividad.jl to Julia
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-ML-Aprendizaje.jl to Julia
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-ML-Avanzado.jl to Julia
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-MT-Matematicas.jl to Julia
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-OP-Optimizacion.jl to Julia
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-RG-Lineal.Studio.jl to Julia
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-UT-Paquetes.jl to Julia
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\ml_classification.py to Python
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\ml_regression.py to Python
+[2026-11-28 12:20:21] [DEBUG] File watch: matched C:\NEVEN\functions\network_graph.py to Python
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\package_manager.py to Python
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\quarto_functions.py to Python
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-Interno-1.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-Interno-2.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-Interno-3.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-NevenX.jl to Julia
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-NevenX.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-Shared-WebView.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-UT-Ayuda.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-UT-InstalaPaqueterias.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-ACP.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-ACP.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-ClusteringJerarquico.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-D3.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-Dashboard.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-Esquisse.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-KMediass.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-KMediass.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-Map.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-NonParRolCor.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-Pivot.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-TextMining.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-BD-ObtieneDatos.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-DS-Wooldridge.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-DS-Wooldridge.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-FX-Aleatorios.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-FX-Calculos.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-Graficacion.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-Interactivos.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-Mapa.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-PlotlyView.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-QuickPlot.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-MT-AlgebraLineal.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-2SLS.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-ArbolDecision.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-ArbolDecision.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Binaria.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-DatosPanel.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-DatosPanel.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Lineal.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Lineal.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Logistica.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-ML-Avanzado.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Poisson.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Poisson.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-SeriesTiempo.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-SeriesTiempo.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-SVM.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-SVM.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Tobit.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Tobit.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-UT-Paquetes.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-UT-Pivote.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\RG_2SLS.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\RG_Davidson_MacKinnon.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\RG_FGLS.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\RG_HECKIT.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\RG_Newey_West.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\RG_RESET.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\ST_ECM.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\ST_VAR.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\text_analysis.py to Python
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\timeline_viewer.py to Python
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\TM_TextAnalysis.Studio.py to Python
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\UC_EjemploAvanzado.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\UC_EjemploBasico.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\UC_EjemploFactoMineR.Studio.R to R
+[2026-11-28 12:20:22] [DEBUG] File watch: matched C:\NEVEN\functions\z_geo_live.py to Python
+[2026-11-28 12:20:22] [INFO] ** Directory list change, restart
+[2026-11-28 12:20:22] [INFO] WebView2 runtime detected: 158.0.4370.45
+[2026-11-28 12:20:22] [INFO] WebView2 viewer subsystem initializing asynchronously (max 8 viewers, 512 MB limit)
+[2026-11-28 12:20:22] [INFO] PlutoManager: Julia found at C:\Users\Minor Bonilla G\AppData\Local\Programs\Julia-1.12.6\bin\julia.exe
+[2026-11-28 12:20:22] [INFO] PlutoManager initialized (port 1234, secret=rj2xcl)
+[2026-11-28 12:20:22] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-28 12:20:22] [INFO] WebView2 environment created successfully
+[2026-11-28 12:20:22] [ERROR] ERR in GORE: 109
+[2026-11-28 12:20:22] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 12:20:23] [ERROR] Callback pipe reconnect failed: 2
+[2026-11-28 19:34:48] [INFO] xlAutoOpen called
+[2026-11-28 19:34:48] [INFO] CrashHandler installed â€” reports go to C:\NEVEN\crashes\
+[2026-11-28 19:34:48] [INFO] NEVEN: Engine::Init called
+[2026-11-28 19:34:48] [INFO] Discovered R version 4.6.1 at C:\Program Files\R\R-4.6.1
+[2026-11-28 19:34:48] [INFO] Discovered Julia version Override at C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32
+[2026-11-28 19:34:48] [INFO] Discovered Python version Python313 at C:\Users\Minor Bonilla G\AppData\Local\Programs\Python\Python313
+[2026-11-28 19:34:48] [INFO] Zombie cleanup: killed orphaned ControlR/Julia/Python processes
+[2026-11-28 19:34:48] [INFO] StartChildProcess for R, prepend_path_='$HOME\bin\x64'
+[2026-11-28 19:34:48] [INFO] PrependPath: C:\Program Files\R\R-4.6.1\bin\x64
+[2026-11-28 19:34:48] [INFO] Arguments: -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 19:34:48] [INFO] StartChildProcess: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-133024 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 19:34:48] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlR.exe" -p RJ2XCL2-PIPE-R-133024 -r "C:\Program Files\R\R-4.6.1"
+[2026-11-28 19:34:48] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-28 19:34:48] [ERROR] err opening pipe [2]: 2
+[2026-11-28 19:34:48] [INFO] Pipe connected OK! Language: R, Pipe: \\.\pipe\RJ2XCL2-PIPE-R-133024, Retries: 1
+[2026-11-28 19:34:48] [INFO] StartChildProcess for Julia, prepend_path_='$HOME\bin'
+[2026-11-28 19:34:48] [INFO] PrependPath: C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32\bin
+[2026-11-28 19:34:48] [INFO] Arguments: 
+[2026-11-28 19:34:48] [INFO] StartChildProcess: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-133024 
+[2026-11-28 19:34:48] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlJulia.exe" -p RJ2XCL2-PIPE-J-133024 
+[2026-11-28 19:34:48] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-28 19:34:48] [ERROR] err opening pipe [2]: 2
+[2026-11-28 19:34:48] [INFO] Pipe connected OK! Language: Julia, Pipe: \\.\pipe\RJ2XCL2-PIPE-J-133024, Retries: 1
+[2026-11-28 19:34:48] [INFO] StartChildProcess for Python, prepend_path_='$HOME'
+[2026-11-28 19:34:48] [INFO] PrependPath: C:\Users\Minor Bonilla G\AppData\Local\Programs\Python\Python313
+[2026-11-28 19:34:48] [INFO] Arguments: 
+[2026-11-28 19:34:48] [INFO] StartChildProcess: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-133024 
+[2026-11-28 19:34:48] [DEBUG] CreateProcessA command line: "C:\NEVEN\\ControlPython.exe" -p RJ2XCL2-PIPE-P-133024 
+[2026-11-28 19:34:48] [DEBUG] dev_flags: 0, creation_flags: 134217728
+[2026-11-28 19:34:48] [ERROR] err opening pipe [2]: 2
+[2026-11-28 19:34:48] [INFO] Pipe connected OK! Language: Python, Pipe: \\.\pipe\RJ2XCL2-PIPE-P-133024, Retries: 1
+[2026-11-28 19:34:48] [INFO] Callback thread started for R
+[2026-11-28 19:34:48] [INFO] Connected to callback pipe
+[2026-11-28 19:34:50] [INFO] Callback thread started for Julia
+[2026-11-28 19:34:50] [INFO] Connected to callback pipe
+[2026-11-28 19:34:50] [INFO] Callback thread skipped for Python (not needed)
+[2026-11-28 19:34:52] [INFO] RJ2XCL: RegisterBasicFunctions started
+[2026-11-28 19:34:52] [WARN] xlGetName failed in RegisterFunctions, using fallback
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\ai_functions.py to Python
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\bridge_excel_reader.py to Python
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\bridge_functions.py to Python
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\bridge_send.py to Python
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\bridge_viewer.py to Python
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\dashboard_builder.py to Python
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\data_studio.py to Python
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\DS_Wooldridge_Benchmark.Studio.R to R
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\Ejemplo_J.jl to Julia
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\Ejemplo_P.py to Python
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\Ejemplo_R.r to R
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\functions.jl to Julia
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\geo_visualization.py to Python
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-AD-Descriptiva.Studio.jl to Julia
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-CN-Conectividad.jl to Julia
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-ML-Aprendizaje.jl to Julia
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-ML-Avanzado.jl to Julia
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-MT-Matematicas.jl to Julia
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-OP-Optimizacion.jl to Julia
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-RG-Lineal.Studio.jl to Julia
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\J4XCL-UT-Paquetes.jl to Julia
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\ml_classification.py to Python
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\ml_regression.py to Python
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\network_graph.py to Python
+[2026-11-28 19:34:52] [DEBUG] File watch: matched C:\NEVEN\functions\package_manager.py to Python
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\quarto_functions.py to Python
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-Interno-1.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-Interno-2.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-Interno-3.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-NevenX.jl to Julia
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-NevenX.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-Shared-WebView.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-UT-Ayuda.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-0-UT-InstalaPaqueterias.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-ACP.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-ACP.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-ClusteringJerarquico.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-D3.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-Dashboard.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-Esquisse.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-KMediass.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-KMediass.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-Map.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-NonParRolCor.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-Pivot.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-AD-TextMining.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-BD-ObtieneDatos.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-DS-Wooldridge.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-DS-Wooldridge.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-FX-Aleatorios.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-FX-Calculos.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-Graficacion.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-Interactivos.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-Mapa.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-PlotlyView.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-GR-QuickPlot.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-MT-AlgebraLineal.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-2SLS.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-ArbolDecision.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-ArbolDecision.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Binaria.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-DatosPanel.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-DatosPanel.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Lineal.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Lineal.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Logistica.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-ML-Avanzado.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Poisson.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Poisson.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-SeriesTiempo.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-SeriesTiempo.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-SVM.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-SVM.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Tobit.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-RG-Tobit.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-UT-Paquetes.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\R4XCL-UT-Pivote.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\RG_2SLS.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\RG_Davidson_MacKinnon.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\RG_FGLS.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\RG_HECKIT.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\RG_Newey_West.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\RG_RESET.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\ST_ECM.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\ST_VAR.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\text_analysis.py to Python
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\timeline_viewer.py to Python
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\TM_TextAnalysis.Studio.py to Python
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\UC_EjemploAvanzado.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\UC_EjemploBasico.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\UC_EjemploFactoMineR.Studio.R to R
+[2026-11-28 19:34:53] [DEBUG] File watch: matched C:\NEVEN\functions\z_geo_live.py to Python
+[2026-11-28 19:34:53] [INFO] ** Directory list change, restart
+[2026-11-28 19:34:53] [INFO] WebView2 runtime detected: 158.0.4370.45
+[2026-11-28 19:34:53] [INFO] WebView2 viewer subsystem initializing asynchronously (max 8 viewers, 512 MB limit)
+[2026-11-28 19:34:53] [INFO] PlutoManager: Julia found at C:\Users\Minor Bonilla G\AppData\Local\Programs\Julia-1.12.6\bin\julia.exe
+[2026-11-28 19:34:53] [INFO] PlutoManager initialized (port 1234, secret=rj2xcl)
+[2026-11-28 19:34:53] [INFO] NEVEN: Init complete — all functions registered during xlAutoOpen
+[2026-11-28 19:34:53] [INFO] WebView2 environment created successfully
+[2026-11-28 19:34:53] [ERROR] ERR in GORE: 109
+[2026-11-28 19:34:53] [WARN] Callback pipe broken, attempting to reconnect...
+[2026-11-28 19:34:54] [ERROR] Callback pipe reconnect failed: 2

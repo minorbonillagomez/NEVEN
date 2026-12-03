@@ -1,0 +1,13 @@
+[INFO] Julia version reports 1.12.6
+[INFO] pipe: RJ2XCL2-PIPE-J-DIAG69792
+[INFO] start management pipe on RJ2XCL2-PIPE-J-DIAG69792-M
+[INFO] connect stdio pipe 0
+[INFO] connect stdio pipe 1
+[INFO] first pipe connected
+[INFO] Sysimage version OK (1.12.6) — will use sysimage
+[INFO] Loading Julia sysimage: C:\NEVEN\neven_julia.dll (bindir: C:\Users\Minor Bonilla G\AppData\Local\Programs\Julia-1.12.6\bin)
+[INFO] connect (0)
+[INFO] connect (1)
+[INFO] read source: C:\NEVEN\functions\Ejemplo_J.jl
+[ERROR] broken pipe (1)
+[ERROR] broken pipe (0)

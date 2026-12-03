@@ -1,0 +1,87 @@
+{
+    "generado":  "2026-11-29T10:07:08",
+    "rama":  "roc-auc-cholesky",
+    "commit":  "ae7c47b6664d7d70b16869799318ddee0a539857",
+    "archivos":  [
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\roc-auc-cholesky\\src\\libreria\\R\\R4XCL-RG-ROC.R",
+                         "destino":  "C:\\NEVEN\\functions\\R4XCL-RG-ROC.R",
+                         "sha256_origen":  "4102C0088A85704DDD19743865D6BBE7BE1347285EFAB868578ACA54A80000B3",
+                         "destino_existe":  false,
+                         "sha256_destino_actual":  null,
+                         "tipo":  "R"
+                     },
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\roc-auc-cholesky\\src\\libreria\\R\\R4XCL-MT-Cholesky.R",
+                         "destino":  "C:\\NEVEN\\functions\\R4XCL-MT-Cholesky.R",
+                         "sha256_origen":  "0A9AD3EAEC74CB9FD80AD43F6159C4033FBDAC06DFE333A6B613D4A6CC37B67C",
+                         "destino_existe":  false,
+                         "sha256_destino_actual":  null,
+                         "tipo":  "R"
+                     },
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\roc-auc-cholesky\\src\\libreria\\R\\R4XCL-0-NevenX.R",
+                         "destino":  "C:\\NEVEN\\functions\\R4XCL-0-NevenX.R",
+                         "sha256_origen":  "5A4E3E79D19949106E72D3E32EA95789E0C30273B70091703FE9938262196A70",
+                         "destino_existe":  true,
+                         "sha256_destino_actual":  "FBF4F23F3BBDA49D0FC9479540696AD1FD1B97D3B77D4B52B1C26E4E80C761FC",
+                         "tipo":  "R"
+                     },
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\roc-auc-cholesky\\src\\libreria\\JULIA\\J4XCL-MT-Matematicas.jl",
+                         "destino":  "C:\\NEVEN\\functions\\J4XCL-MT-Matematicas.jl",
+                         "sha256_origen":  "952974A1A0051886A1DD25F64E11B28F5B0C8A6D430C691A5F48EE2B16108054",
+                         "destino_existe":  true,
+                         "sha256_destino_actual":  "B3D8EAFBF035483507A08FAE8A3AD43C12E54CF1776E58ABBFE967D157AEBD79",
+                         "tipo":  "copy"
+                     },
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\roc-auc-cholesky\\src\\libreria\\PYTHON\\neven_linalg_functions.py",
+                         "destino":  "C:\\NEVEN\\functions\\neven_linalg_functions.py",
+                         "sha256_origen":  "5196790D1B91D3B97A52A006D4B895727CD0BA48BA058741385E7A823E60F363",
+                         "destino_existe":  false,
+                         "sha256_destino_actual":  null,
+                         "tipo":  "copy"
+                     },
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\roc-auc-cholesky\\src\\Install\\functions\\RG_ROC.json",
+                         "destino":  "C:\\NEVEN\\functions\\RG_ROC.json",
+                         "sha256_origen":  "F790A4946FB0EBD717C203ED6FAD5A31EFFEFA563634AF172FC384A2231A144C",
+                         "destino_existe":  false,
+                         "sha256_destino_actual":  null,
+                         "tipo":  "copy"
+                     },
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\roc-auc-cholesky\\src\\Install\\functions\\MT_Cholesky_R.json",
+                         "destino":  "C:\\NEVEN\\functions\\MT_Cholesky_R.json",
+                         "sha256_origen":  "3C4D0F6A9CC68DDD5F15265C57B5A347E9C1E592C0EBB4649C04BF56B41B8DF7",
+                         "destino_existe":  false,
+                         "sha256_destino_actual":  null,
+                         "tipo":  "copy"
+                     },
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\roc-auc-cholesky\\src\\Install\\functions\\MT_Cholesky_Julia.json",
+                         "destino":  "C:\\NEVEN\\functions\\MT_Cholesky_Julia.json",
+                         "sha256_origen":  "3194513671CF790427BC44B63242A2C2448F62F2E246B30470AA6379BF4CCB8E",
+                         "destino_existe":  false,
+                         "sha256_destino_actual":  null,
+                         "tipo":  "copy"
+                     },
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\roc-auc-cholesky\\src\\Install\\functions\\MT_Cholesky_Python.json",
+                         "destino":  "C:\\NEVEN\\functions\\MT_Cholesky_Python.json",
+                         "sha256_origen":  "C2AA4D9D1941E75C868081A961D85F2C577F77136D6EEB1B1088DCC24C6F8C72",
+                         "destino_existe":  false,
+                         "sha256_destino_actual":  null,
+                         "tipo":  "copy"
+                     },
+                     {
+                         "origen":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.worktrees\\roc-auc-cholesky\\src\\Install\\functions\\aliases.json",
+                         "destino":  "C:\\NEVEN\\functions\\aliases.json",
+                         "sha256_origen":  "FDCE1DBFA602C9938CA9D8AA98F7E448A9ECE807ADF8B3B022B0964272E8FF5A",
+                         "destino_existe":  true,
+                         "sha256_destino_actual":  "8E640F12DA6D7CBE4647AE6451B59878166E83E02B2EED673A67D0CABA64D1D2",
+                         "tipo":  "copy"
+                     }
+                 ]
+}

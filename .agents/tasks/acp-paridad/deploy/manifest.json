@@ -1,0 +1,88 @@
+{
+    "generated":  "2026-12-02T16:09:52",
+    "worktree":  "F:/ANTIGRAVITY/2026/NEVEN/.worktrees/acp-paridad",
+    "branch":  "acp-paridad",
+    "commit":  "e2d4de1b077f4f5dac12fd77f6b15d38da999182",
+    "items":  [
+                  {
+                      "file":  "R4XCL-AD-ACP.R",
+                      "repo_path":  "src/libreria/R/R4XCL-AD-ACP.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-AD-ACP.R",
+                      "kind":  "R",
+                      "sha256_origin":  "658e2571e955ae3c1e432fb2fe9d120ee3d85cf978673ce1f6994bbea5f10c60",
+                      "sha256_destination_actual":  "3735a5b9d7af1549b12d1b9e6542d7d2cb83284245878befb733711448089b0f",
+                      "destination_exists":  true,
+                      "origin_has_bom":  false
+                  },
+                  {
+                      "file":  "J4XCL-0-Contrato.jl",
+                      "repo_path":  "src/libreria/JULIA/J4XCL-0-Contrato.jl",
+                      "destination":  "C:\\NEVEN\\functions\\J4XCL-0-Contrato.jl",
+                      "kind":  "other",
+                      "sha256_origin":  "515085ca6a04f603684d4c5330ab53721b42f422d8a33ec4ee0804c038e6cf9b",
+                      "sha256_destination_actual":  null,
+                      "destination_exists":  false,
+                      "origin_has_bom":  false
+                  },
+                  {
+                      "file":  "J4XCL-AD-ACP.jl",
+                      "repo_path":  "src/libreria/JULIA/J4XCL-AD-ACP.jl",
+                      "destination":  "C:\\NEVEN\\functions\\J4XCL-AD-ACP.jl",
+                      "kind":  "other",
+                      "sha256_origin":  "7459ad0d50abf23fe19b79799cc9af851074e4f13ec58ac20986e107375e7e9d",
+                      "sha256_destination_actual":  null,
+                      "destination_exists":  false,
+                      "origin_has_bom":  false
+                  },
+                  {
+                      "file":  "J4XCL-ML-Avanzado.jl",
+                      "repo_path":  "src/libreria/JULIA/J4XCL-ML-Avanzado.jl",
+                      "destination":  "C:\\NEVEN\\functions\\J4XCL-ML-Avanzado.jl",
+                      "kind":  "other",
+                      "sha256_origin":  "98408633ad1472ae3c2c67dfb2891545fa892796b895f328c9eb675e066b0c8e",
+                      "sha256_destination_actual":  "6d03ac63b4cd32ec9449f61b9a4feae38c61e5635d9be5aebec0ef0a477e292e",
+                      "destination_exists":  true,
+                      "origin_has_bom":  false
+                  },
+                  {
+                      "file":  "neven_contrato.py",
+                      "repo_path":  "src/libreria/PYTHON/neven_contrato.py",
+                      "destination":  "C:\\NEVEN\\functions\\neven_contrato.py",
+                      "kind":  "other",
+                      "sha256_origin":  "83b3ee476b22bc8ea545cc72b38b6f9e38b9892c9714d06df114977dc52c308e",
+                      "sha256_destination_actual":  null,
+                      "destination_exists":  false,
+                      "origin_has_bom":  false
+                  },
+                  {
+                      "file":  "ad_acp.py",
+                      "repo_path":  "src/libreria/PYTHON/ad_acp.py",
+                      "destination":  "C:\\NEVEN\\functions\\ad_acp.py",
+                      "kind":  "other",
+                      "sha256_origin":  "f2f2d0ce73dda7528ffd9e75b68afcc0b6b58c6a9c9ec8a7b7ce253fd3cf359f",
+                      "sha256_destination_actual":  null,
+                      "destination_exists":  false,
+                      "origin_has_bom":  false
+                  },
+                  {
+                      "file":  "ml_regression.py",
+                      "repo_path":  "src/libreria/PYTHON/ml_regression.py",
+                      "destination":  "C:\\NEVEN\\functions\\ml_regression.py",
+                      "kind":  "other",
+                      "sha256_origin":  "d8d6d92960a07d3ef110d8896771e4c8c9e4380036d695fb402d21069c59c19b",
+                      "sha256_destination_actual":  "f9eb97cb7a4a800ea5ee52eb25e6aa0ac8a589e05bc4eabe8a8d31f38004341c",
+                      "destination_exists":  true,
+                      "origin_has_bom":  false
+                  },
+                  {
+                      "file":  "functions_catalog.json",
+                      "repo_path":  "src/ControlPython/startup/functions_catalog.json",
+                      "destination":  "C:\\NEVEN\\startup\\functions_catalog.json",
+                      "kind":  "other",
+                      "sha256_origin":  "e85afc4a86f99f19daa56a1c813873a551d426d28053a999afe7ec366904724a",
+                      "sha256_destination_actual":  "4c7890e925e2d0c64a22fba1a49addd20de8ab401f0af2f7017b1760c7f03e5a",
+                      "destination_exists":  true,
+                      "origin_has_bom":  false
+                  }
+              ]
+}

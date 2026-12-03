@@ -1,0 +1,12 @@
+[INFO] Julia version reports 1.12.6
+[INFO] pipe: RJ2XCL2-PIPE-J-DIAG7384
+[INFO] start management pipe on RJ2XCL2-PIPE-J-DIAG7384-M
+[INFO] connect stdio pipe 0
+[INFO] connect stdio pipe 1
+[INFO] first pipe connected
+[INFO] Using standard Julia init (no sysimage or version mismatch)
+[INFO] connect (0)
+[INFO] connect (1)
+[INFO] read source: C:\NEVEN\functions\Ejemplo_J.jl
+[ERROR] broken pipe (0)
+[ERROR] broken pipe (1)

@@ -1,0 +1,14 @@
+docs: CONTRATO_FUNCIONES.md, correccion de CF-12 y avisos en COMO_AGREGAR_FUNCIONES (Fase 1, C1-C2)
+
+C1: src/docs/CONTRATO_FUNCIONES.md es la referencia unica: forma Motor.Procedimiento, reglas D1-D7,
+semantica medida de los argumentos omitidos, formato #NEVEN!, como agregar una funcion en R, Julia y
+Python, papel del sidecar, aliases, categorias, lint y ubicacion unica. Las tres copias de
+COMO_AGREGAR_FUNCIONES.md quedan con un aviso que remite al nuevo documento y sin su seccion de aliases;
+SIDECAR_FORMAT.md remite al contrato para la parte de NevenX.
+C2: se eliminan las formulas =NEVEN.R/r/j/p("Nombre", ...) y las citas a _function_aliases en 14
+documentos (alias en aliases.json y en la tabla .neven_aliases), incluido .kiro/steering/neven-pre-cambios.md.
+ALIASES.md, Diccionario_Funciones.md (y su copia Docusaurus) e INVARIANTES.md reflejan los nombres nuevos.
+Ontologia P2: nota de una sola ubicacion (yaml.safe_load OK).
+
+Verificacion ejecutada: neven_lint.py CF-12 sin coincidencias (antes 49 en 14 archivos);
+python -m pytest tests/test_neven_lint.py: pasa; ctest -C Release 466/466.

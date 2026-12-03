@@ -1,0 +1,12 @@
+f <- "F:/ANTIGRAVITY/2026/NEVEN/.worktrees/contrato-fase1/src/libreria/R/R4XCL-0-UT-InstalaPaqueterias.R"
+e <- parse(f, encoding = "UTF-8")
+cat("expresiones:", length(e), "\n")
+env <- new.env()
+suppressWarnings(sys.source(f, envir = env))
+fn <- ls(env, all.names = TRUE)
+cat("objetos definidos:", paste(fn, collapse = ", "), "\n")
+for (n in c("R.instalar", "UT_INSTALACION_LOCAL", "UT_INSTALACION_WEB", "instalar", "paquetes", "verificar")) cat(n, exists(n, envir = env, inherits = FALSE), "\n")
+w <- get("UT_INSTALACION_WEB", envir = env)
+txt <- paste(deparse(w), collapse = "\n")
+for (p in c("AER", "sampleSelection", "vars", "urca", "lmtest", "sandwich")) cat("UT_INSTALACION_WEB incluye", p, ":", grepl(p, txt, fixed = TRUE), "\n")
+cat("repos:", regmatches(txt, regexpr("https?://[^\"']+", txt)), "\n")
