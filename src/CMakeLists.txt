@@ -20,7 +20,8 @@ if(MSVC)
     # /DYNAMICBASE: ASLR (Address Space Layout Randomization)
     # /NXCOMPAT: DEP (Data Execution Prevention)
     # /CETCOMPAT: Intel CET Shadow Stack (hardware-enforced control flow)
-    add_link_options(/DYNAMICBASE /NXCOMPAT /CETCOMPAT)
+    # /guard:cf (link): marks the PE GUARD_CF (0x4000) and builds the CFG tables; compile-only is not enough (A-06)
+    add_link_options(/DYNAMICBASE /NXCOMPAT /CETCOMPAT /guard:cf)
 endif()
 
 # Directorio base para archivos comúnes e interfaces

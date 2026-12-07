@@ -97,3 +97,28 @@ TEST_F(BuildVerificationTests, CMakeListsContainsNXCompatFlag) {
     EXPECT_TRUE(ContainsFlag("/NXCOMPAT"))
         << "Root CMakeLists.txt must declare /NXCOMPAT (DEP)";
 }
+
+// A-06: the flag in CMakeLists is not enough (compile-only /guard:cf left the XLL
+// without CFG). Read DllCharacteristics from the built NEVEN64.xll itself.
+// Skipped when the XLL has not been built yet.
+#include <cstdint>
+#include <vector>
+#ifdef NEVEN_XLL_PATH
+TEST(BuiltBinaryVerification, XllDllCharacteristicsHasGuardCfDynamicBaseNxCompat) {
+    std::ifstream f(NEVEN_XLL_PATH, std::ios::binary);
+    if (!f.is_open()) GTEST_SKIP() << "NEVEN64.xll not built: " << NEVEN_XLL_PATH;
+    std::vector<unsigned char> h(4096);
+    f.read(reinterpret_cast<char*>(h.data()), static_cast<std::streamsize>(h.size()));
+    ASSERT_GT(f.gcount(), 0x100);
+    ASSERT_EQ(h[0], 'M');
+    ASSERT_EQ(h[1], 'Z');
+    uint32_t pe = h[0x3C] | (h[0x3D] << 8) | (h[0x3E] << 16) | (static_cast<uint32_t>(h[0x3F]) << 24);
+    ASSERT_LT(pe + 24 + 72, h.size());
+    ASSERT_EQ(std::string(reinterpret_cast<char*>(&h[pe]), 4), std::string("PE\0\0", 4));
+    // optional header starts at pe+24; DllCharacteristics is at offset 70
+    uint16_t dc = static_cast<uint16_t>(h[pe + 24 + 70] | (h[pe + 24 + 71] << 8));
+    EXPECT_NE(dc & 0x0040, 0) << "DYNAMIC_BASE missing, DllCharacteristics=0x" << std::hex << dc;
+    EXPECT_NE(dc & 0x0100, 0) << "NX_COMPAT missing, DllCharacteristics=0x" << std::hex << dc;
+    EXPECT_NE(dc & 0x4000, 0) << "GUARD_CF missing in NEVEN64.xll, DllCharacteristics=0x" << std::hex << dc;
+}
+#endif

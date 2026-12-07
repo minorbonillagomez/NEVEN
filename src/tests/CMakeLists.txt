@@ -78,6 +78,9 @@ target_include_directories(rj2xcl_tests PRIVATE
 target_compile_definitions(rj2xcl_tests PRIVATE
     CMAKE_SOURCE_DIR="${CMAKE_SOURCE_DIR}"
 )
+# A-06: path of the built XLL so build_verification_tests can read its PE header
+add_dependencies(rj2xcl_tests NEVEN_Core)
+target_compile_definitions(rj2xcl_tests PRIVATE NEVEN_XLL_PATH="$<TARGET_FILE:NEVEN_Core>")
 
 include(GoogleTest)
 gtest_discover_tests(rj2xcl_tests)
