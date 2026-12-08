@@ -85,11 +85,11 @@ test_that("ACP TipoOutput 11 proyecta datos nuevos sobre el modelo", {
   XaH <- rango(Xa)
   F0  <- rango(data.frame(Filtro = rep(0, n)))
   nuevo <- XaH[1:4, , drop = FALSE]
-  p <- ACP(XaH, 0, F0, 11, nuevo)
+  p <- ACP(XaH, Filtro = F0, TipoOutput = 11, SetDatosPredecir = nuevo)
   expect_equal(nrow(p), 3)
   ref <- predict(princomp(Xa, cor = TRUE), newdata = Xa[1:3, ])
   expect_equal(unname(as.matrix(p)), unname(ref), tolerance = 1e-8)
-  expect_equal(nrow(ACP(XaH, 0, F0, 11)), n)
+  expect_equal(nrow(ACP(XaH, Filtro = F0, TipoOutput = 11)), n)
 })
 
 test_that("los aliases de aliases.json y de la tabla R coinciden y ya no hay aliases fantasma", {

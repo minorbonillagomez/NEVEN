@@ -14,14 +14,10 @@ ACP <- function(
 {
   # PerformanceAnalytics se carga solo cuando se necesita (TipoOutput==3)
   #-------------------------->>>
-  # FORMA ANTIGUA (transitoria): ACP(SetDatosX, Escala, Filtro, TipoOutput, SetDatosPredecir).
-  # Si la posicion 2 llega como numero escalar es la forma antigua: SetDatosY no puede ser un
-  # numero porque la ACP lo ignora. Se retira cuando se migren R4XL-ACP.xlsx y ML.xlsx.
+  # La forma antigua (X, Escala, Filtro, TipoOutput) ya no se admite: SetDatosY es un rango.
   #-------------------------->>>
   if (is.numeric(SetDatosY) && length(SetDatosY) == 1 && is.null(dim(SetDatosY))) {
-    Esc <- SetDatosY; Fil <- Escala; Tip <- Categorica; Pre <- Filtro
-    Escala <- Esc; Filtro <- Fil; TipoOutput <- Tip; SetDatosPredecir <- Pre
-    SetDatosY <- NULL; Categorica <- 0
+    stop("SetDatosY debe ser un rango; la forma antigua (X, Escala, Filtro, TipoOutput) ya no se admite, use =R.ACP(X,,Escala,,Filtro,TipoOutput)")
   }
   #-------------------------->>>   
   # VALIDACIONES

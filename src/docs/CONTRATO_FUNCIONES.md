@@ -153,7 +153,7 @@ register_function("Procedimiento",
 - Archivos: `R4XCL-AD-ACP.R`, `J4XCL-AD-ACP.jl` y `ad_acp.py`.
 - Ayudantes comunes de Julia y Python, con los mismos nombres: `_def` (argumento omitido), `_entero`, `_matriz_con_encabezado` (descarta el encabezado una sola vez), `_mascara_filtro`, `_err` y `_ejecutar` (error de entrada como `#NEVEN! J.ACP: mensaje`). Están en `J4XCL-0-Contrato.jl` y `neven_contrato.py`.
 - Una prueba de paridad por motor compara las salidas con los valores que genera R (`src/tests/acp_golden.R` escribe `src/tests/data/acp/`): `test_acp_paridad.R`, `test_acp_paridad.jl` y `test_acp_paridad.py`, con tolerancia 1e-8 y sin Excel.
-- Mientras exista la forma antigua (`J.ACP(datos, n_componentes, TipoOutput)`), una llamada con un número en la posición 2 se enruta a `_acp_legado`. Se retira al migrar `ML.xlsx` y `R4XL-ACP.xlsx`.
+- La forma antigua ya no existe en R, J ni P. Una llamada con un número escalar en la posición 2 (SetDatosY) devuelve `#NEVEN! R.ACP: SetDatosY debe ser un rango; la forma antigua (X, Escala, Filtro, TipoOutput) ya no se admite, use =R.ACP(X,,Escala,,Filtro,TipoOutput)` (equivalente en J y P).
 
 ### 5.4 Qué comprobar siempre
 

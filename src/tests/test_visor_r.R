@@ -136,9 +136,9 @@ test_that("se conservan como maximo 12 claves", {
 
 test_that("R.ACP 12 y 99 publican el biplot (puntos y flechas) y 3 el mapa de correlaciones", {
   X <- .datos()
-  expect_equal(ACP(X, 0, NULL, 12), "Grafico en el visor: Biplot ACP")
-  expect_equal(ACP(X, 0, NULL, 99), "Grafico en el visor: Biplot ACP")
-  expect_equal(ACP(X, 0, NULL, 3), "Grafico en el visor: Grafico de correlaciones")
+  expect_equal(ACP(X, TipoOutput = 12), "Grafico en el visor: Biplot ACP")
+  expect_equal(ACP(X, TipoOutput = 99), "Grafico en el visor: Biplot ACP")
+  expect_equal(ACP(X, TipoOutput = 3), "Grafico en el visor: Grafico de correlaciones")
   fs <- sub("\\.json$", "", list.files(.vdir, pattern = "^R\\.ACP"))
   expect_setequal(sub("\\.[0-9a-f]{8}$", "", fs), c("R.ACP.12", "R.ACP.3", "R.ACP.99"))
   e12 <- .leer(fs[grepl("^R\\.ACP\\.12\\.", fs)])
@@ -157,8 +157,8 @@ test_that("R.ACP 12 y 99 publican el biplot (puntos y flechas) y 3 el mapa de co
 })
 test_that("el biplot y el mapa de calor declaran su tipo de color para la paleta", {
   X <- .datos()
-  ACP(X, 0, NULL, 12)
-  ACP(X, 0, NULL, 3)
+  ACP(X, TipoOutput = 12)
+  ACP(X, TipoOutput = 3)
   fs <- sub("\\.json$", "", list.files(.vdir, pattern = "^R\\.ACP"))
   f12 <- .decodificar(.leer(fs[grepl("^R\\.ACP\\.12\\.", fs)])$valor)
   expect_equal(f12$data[[1]]$meta$neven$color, "categorical")
@@ -171,19 +171,19 @@ test_that("el biplot y el mapa de calor declaran su tipo de color para la paleta
 
 test_that("al cambiar los datos de la hoja el grafico se regenera en la misma clave", {
   X1 <- .datos(1); X2 <- .datos(-3)
-  ACP(X1, 0, NULL, 12)
+  ACP(X1, TipoOutput = 12)
   clave <- sub("\\.json$", "", list.files(.vdir, pattern = "^R\\.ACP\\.12\\."))
   h1 <- .leer(clave)$hash
-  ACP(X1, 0, NULL, 12)
+  ACP(X1, TipoOutput = 12)
   expect_equal(.leer(clave)$hash, h1)
-  ACP(X2, 0, NULL, 12)
+  ACP(X2, TipoOutput = 12)
   expect_equal(sub("\\.json$", "", list.files(.vdir, pattern = "^R\\.ACP\\.12\\.")), clave)
   expect_false(identical(.leer(clave)$hash, h1))
 })
 
 test_that("ACP con una sola variable da un error claro", {
   X <- .lm2(c("A", "B"), cbind(rnorm(10), rnorm(10)))[, 1, drop = FALSE]
-  expect_error(ACP(X, 0, NULL, 12))
+  expect_error(ACP(X, TipoOutput = 12))
 })
 
 test_that("MP_MapaISO03 publica un choropleth y devuelve texto (clave por huella)", {

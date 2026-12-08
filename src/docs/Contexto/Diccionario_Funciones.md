@@ -296,7 +296,7 @@ Para funciones que generan visualizaciones HTML, use el visor: `=NEVEN.v(R.funci
 
 #### ACP (antes AD_ACP.C)
 
-**Nombre Excel:** `=R.ACP(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir)`. Misma firma y mismas salidas en `=J.ACP(...)` y `=P.ACP(...)` (D10). SetDatosY no se usa. El encabezado va en la fila 1. La forma antigua `=R.ACP(SetDatosX, Escala, Filtro, TipoOutput, SetDatosPredecir)` sigue funcionando de forma transitoria.
+**Nombre Excel:** `=R.ACP(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir)`. Misma firma y mismas salidas en `=J.ACP(...)` y `=P.ACP(...)` (D10). SetDatosY no se usa. El encabezado va en la fila 1. La forma antigua `=R.ACP(SetDatosX, Escala, Filtro, TipoOutput, SetDatosPredecir)` ya no se admite: devuelve `#NEVEN! R.ACP: SetDatosY debe ser un rango...`; use `=R.ACP(X,,Escala,,Filtro,TipoOutput)`.
 
 **Descripción:** Análisis de Componentes Principales (PCA) para reducción de dimensionalidad.
 

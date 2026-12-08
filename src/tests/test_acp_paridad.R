@@ -39,14 +39,12 @@ test_that("TipoOutput inexistente y datos ausentes dan error claro", {
   expect_error(ACP(SetDatosX = X, TipoOutput = 100), "no existe")
   expect_error(ACP(TipoOutput = 1), "SetDatosX es obligatorio")
 })
-test_that("la forma antigua ACP(X, Escala, Filtro, TipoOutput, Predecir) sigue funcionando", {
-  X <- .rango_csv("iris.csv"); Fl <- .rango_csv("iris_filtro.csv"); Nw <- .rango_csv("iris_nuevo.csv")
-  for (k in c(1, 2, 5, 8, 13)) {
-    expect_equal(ACP(X, 1, Fl, k), ACP(SetDatosX = X, Escala = 1, Filtro = Fl, TipoOutput = k))
-  }
-  expect_equal(ACP(X, 0, NULL, 11, Nw), ACP(SetDatosX = X, TipoOutput = 11, SetDatosPredecir = Nw))
-  expect_equal(ACP(X, 0, NULL, 0), ACP(TipoOutput = 0))
-  expect_equal(AD_ACP.C(X, 1, NULL, 2), ACP(SetDatosX = X, Escala = 1, TipoOutput = 2))
+test_that("la forma antigua ACP(X, Escala, Filtro, TipoOutput) da un error claro", {
+  X <- .rango_csv("iris.csv"); Fl <- .rango_csv("iris_filtro.csv")
+  expect_error(ACP(X, 1, Fl, 2), "SetDatosY debe ser un rango; la forma antigua .* ya no se admite, use =R.ACP\\(X,,Escala,,Filtro,TipoOutput\\)")
+  expect_error(AD_ACP.C(X, 0, NULL, 0), "ya no se admite")
+  expect_error(ACP(X, 0), "SetDatosY debe ser un rango")
+  expect_equal(ACP(X, , 1, , Fl, 2), ACP(SetDatosX = X, Escala = 1, Filtro = Fl, TipoOutput = 2))
 })
 test_that("la salida 13 es la tabla larga Seccion, Parametro, Metrica, Valor", {
   r <- ACP(SetDatosX = .rango_csv("iris.csv"), TipoOutput = 13)
