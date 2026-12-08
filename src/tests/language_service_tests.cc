@@ -2,6 +2,7 @@
 #include <fstream>
 #include <gmock/gmock.h>
 #include "language_service.h"
+#include "LanguageManager.h"
 #include "mocks/mock_language_service.h"
 #include "callback_info.h"
 #include "com_object_map.h"
@@ -101,5 +102,46 @@ TEST_F(LanguageServiceTest, LoadFunctionFiles_EmptyOrMissingDirectoryLoadsNothin
     EXPECT_EQ(svc.LoadFunctionFiles(""), 0);
     EXPECT_EQ(svc.LoadFunctionFiles("C:\\neven_dir_that_does_not_exist_12345"), 0);
     EXPECT_TRUE(svc.loaded.empty());
+}
+// ---- ConnectLanguages: a child that dies at startup is retried before registration ----
+namespace {
+class FlakyConnectService : public MockLanguageService {
+public:
+    using MockLanguageService::MockLanguageService;
+    int connect_calls = 0;
+    int succeed_on_call = 1;   // 1-based; 0 = never
+    void Connect(HANDLE) override {
+        ++connect_calls;
+        if (succeed_on_call != 0 && connect_calls >= succeed_on_call) connected_ = true;
+    }
+};
+}
+TEST_F(LanguageServiceTest, ConnectLanguages_RetriesWhenFirstConnectFails) {
+    LanguageManager::Instance().ResetForTesting();
+    auto svc = std::make_shared<FlakyConnectService>(cb_info_, map_);
+    svc->succeed_on_call = 2;
+    LanguageManager::Instance().AddServiceForTesting(svc);
+    LanguageManager::Instance().ConnectLanguages(nullptr, 2, 0);
+    EXPECT_TRUE(svc->connected());
+    EXPECT_EQ(svc->connect_calls, 2);
+    LanguageManager::Instance().ResetForTesting();
+}
+TEST_F(LanguageServiceTest, ConnectLanguages_GivesUpAfterMaxRetries) {
+    LanguageManager::Instance().ResetForTesting();
+    auto svc = std::make_shared<FlakyConnectService>(cb_info_, map_);
+    svc->succeed_on_call = 0;
+    LanguageManager::Instance().AddServiceForTesting(svc);
+    LanguageManager::Instance().ConnectLanguages(nullptr, 2, 0);
+    EXPECT_FALSE(svc->connected());
+    EXPECT_EQ(svc->connect_calls, 3);   // first attempt + 2 retries
+    LanguageManager::Instance().ResetForTesting();
+}
+TEST_F(LanguageServiceTest, ConnectLanguages_ConnectedFirstTimeIsNotRetried) {
+    LanguageManager::Instance().ResetForTesting();
+    auto svc = std::make_shared<FlakyConnectService>(cb_info_, map_);
+    LanguageManager::Instance().AddServiceForTesting(svc);
+    LanguageManager::Instance().ConnectLanguages(nullptr, 2, 0);
+    EXPECT_EQ(svc->connect_calls, 1);
+    LanguageManager::Instance().ResetForTesting();
 }
 } // namespace rj2xcl

@@ -119,8 +119,14 @@ namespace rj2xcl {
         /**
          * @brief Phase 2: Starts language processes and connects Named Pipes.
          * @param job_handle Windows Job Object handle for child process management.
+         * @param max_retries Extra Connect attempts for an engine that did not connect
+         *        (its child process died at startup). Runs before function registration,
+         *        which only happens once in xlAutoOpen.
+         * @param retry_delay_ms Pause before each extra attempt.
          */
-        void ConnectLanguages(HANDLE job_handle);
+        void ConnectLanguages(HANDLE job_handle, int max_retries = 2, DWORD retry_delay_ms = 500);
+        /** @brief Adds a service without configuration. Only for the test suite. */
+        void AddServiceForTesting(std::shared_ptr<LanguageService> service) { language_services_.push_back(std::move(service)); }
 
         /** @brief Phase 3: Sends initialization commands to connected engines. */
         void InitializeConnectedLanguages();

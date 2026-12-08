@@ -32,10 +32,19 @@ namespace rj2xcl {
         }
     }
 
-    void LanguageManager::ConnectLanguages(HANDLE job_handle) {
+    void LanguageManager::ConnectLanguages(HANDLE job_handle, int max_retries, DWORD retry_delay_ms) {
         for (auto& service : language_services_) {
             if (!service->connected() && !service->lazy_load()) {
                 service->Connect(job_handle);
+                // A child that exits at startup leaves the engine unconnected and its
+                // functions are never registered (registration only runs in xlAutoOpen).
+                // Not when the child is still alive (pipe timeout): a second child would clash on the pipe.
+                for (int attempt = 0; attempt < max_retries && !service->connected(); ++attempt) {
+                    DWORD exit_code = 0;
+                    if (service->ProcessExitCode(&exit_code) && exit_code == STILL_ACTIVE) break;
+                    if (retry_delay_ms > 0) Sleep(retry_delay_ms);
+                    service->Connect(job_handle);
+                }
             }
         }
     }
