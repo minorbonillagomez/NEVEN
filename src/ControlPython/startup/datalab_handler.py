@@ -208,7 +208,8 @@ class DataLabHandler:
     # ------------------------------------------------------------------
     @staticmethod
     def _declares_no_roles(function_id: str, functions_dir: str) -> bool:
-        """True solo si existe el sidecar de *function_id* y su variable_roles esta vacio."""
+        """True si existe el sidecar de *function_id* y no declara ningun rol obligatorio
+        (variable_roles vacio o con todos los roles required:false)."""
         try:
             for fname in os.listdir(functions_dir):
                 if not fname.lower().endswith(".json"):
@@ -219,7 +220,11 @@ class DataLabHandler:
                 except (json.JSONDecodeError, OSError):
                     continue
                 if isinstance(card, dict) and card.get("id") == function_id:
-                    return card.get("variable_roles") == {}
+                    roles = card.get("variable_roles")
+                    if not isinstance(roles, dict):
+                        return False
+                    return not any(isinstance(r, dict) and r.get("required") is True
+                                   for r in roles.values())
         except OSError:
             pass
         return False
@@ -267,7 +272,7 @@ class DataLabHandler:
                     "message": f"Idioma '{language}' no soportado. Use 'r', 'python' o 'julia'.",
                     "code": "VALIDATION_ERROR"}
         # Un column_roles vacio (sin ninguna columna asignada) es un error en los tres idiomas,
-        # salvo que el sidecar de la funcion no declare roles (p. ej. TM_TextAnalysis).
+        # salvo que el sidecar no declare roles obligatorios (p. ej. TM_TextAnalysis, DS_Wooldridge_Benchmark).
         if (not isinstance(column_roles, dict) or not any(column_roles.values())) \
                 and not self._declares_no_roles(function_id, functions_dir):
             return {"status": "error",

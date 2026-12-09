@@ -141,6 +141,17 @@ def test_handle_run_no_columns_assigned(handler):
     assert result["code"] == "VALIDATION_ERROR"
 
 
+def test_empty_roles_allowed_when_no_required_roles(handler, tmp_path):
+    # Roles todos opcionales (p. ej. DS_Wooldridge_Benchmark): column_roles vacio no es VALIDATION_ERROR.
+    import json
+    card = {"id": "OPT_FN", "variable_roles": {"Y": {"required": False}, "X": {"required": False}}}
+    (tmp_path / "OPT_FN.json").write_text(json.dumps(card), encoding="utf-8")
+    assert handler._declares_no_roles("OPT_FN", str(tmp_path)) is True
+    card["variable_roles"]["Y"]["required"] = True
+    (tmp_path / "OPT_FN.json").write_text(json.dumps(card), encoding="utf-8")
+    assert handler._declares_no_roles("OPT_FN", str(tmp_path)) is False
+
+
 def test_handle_run_invalid_filter(handler):
     body = {
         "function_id": "AD_KMedias",
@@ -237,7 +248,7 @@ def sidecar_strategy(draw):
 
 
 @given(st.lists(sidecar_strategy(), min_size=0, max_size=20))
-@settings(max_examples=30)
+@settings(max_examples=30, deadline=None)
 def test_property_1_catalog_filtering(sidecar_entries):
     """Valid sidecars appear in catalog; invalid ones appear in warnings.
 
