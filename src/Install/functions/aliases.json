@@ -49,7 +49,8 @@
     "AUC": "MR_ROC",
     "CurvaROC": "MR_ROC",
     "Cholesky": "MM_Cholesky",
-    "Choleski": "MM_Cholesky"
+    "Choleski": "MM_Cholesky",
+    "Algebra": "MM_Algebra.C"
   },
   
   "function_to_aliases": {
@@ -77,6 +78,7 @@
     "TM_TextMining": ["TextMining", "NLP", "Texto"],
     
     "MR_ROC": ["ROC", "AUC", "CurvaROC"],
-    "MM_Cholesky": ["Cholesky", "Choleski"]
+    "MM_Cholesky": ["Cholesky", "Choleski"],
+    "MM_Algebra.C": ["Algebra"]
   }
 }

@@ -9,6 +9,7 @@
   "function_name": "JM_Cholesky",
   "function_name_xll": "JM_Cholesky",
   "file": "J4XCL-MT-Matematicas.jl",
+  "categoria": "Álgebra lineal",
   "nevenx_positions": {
     "a0": { "name": "Matriz", "label": "Matriz cuadrada simetrica definida positiva (sin header)", "type": "range", "required": true, "default": null }
   },

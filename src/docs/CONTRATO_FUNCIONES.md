@@ -155,6 +155,23 @@ register_function("Procedimiento",
 - Una prueba de paridad por motor compara las salidas con los valores que genera R (`src/tests/acp_golden.R` escribe `src/tests/data/acp/`): `test_acp_paridad.R`, `test_acp_paridad.jl` y `test_acp_paridad.py`, con tolerancia 1e-8 y sin Excel.
 - La forma antigua ya no existe en R, J ni P. Una llamada con un número escalar en la posición 2 (SetDatosY) devuelve `#NEVEN! R.ACP: SetDatosY debe ser un rango; la forma antigua (X, Escala, Filtro, TipoOutput) ya no se admite, use =R.ACP(X,,Escala,,Filtro,TipoOutput)` (equivalente en J y P).
 
+### 5.3.2 Funciones de matrices num?ricas: ?lgebra lineal
+`Descomposicion`, `PropiedadesMatriz` y `ResolverSistema` (`R.`, `J.`) aplican el contrato a funciones cuya entrada y salida son matrices. Archivos: `R4XCL-MT-AlgebraLineal.R` y `J4XCL-MT-AlgebraLineal.jl`; sidecars `MT_<Funci?n>_<Motor>.json` con categor?a `?lgebra lineal`.
+- Decisi?n D4 para matrices: `SetDatosX` (y `SetDatosY` en `ResolverSistema` 1) exige el encabezado en la primera fila y lo descarta una sola vez, como `Cholesky`. La salida es num?rica pura (`Float64`, doble precisi?n completa, sin redondeo), sin encabezado ni nombres de fila, para usarla directamente en otras f?rmulas. Solo la ayuda (`TipoOutput = 0`) es texto.
+- Se ignoran `Escala`, `Categorica`, `Filtro` y `SetDatosPredecir` (D3): filtrar filas romper?a la matriz cuadrada. `SetDatosY` solo lo usa `ResolverSistema` 1 (el vector b, una columna con encabezado).
+- Errores `#NEVEN!` (una l?nea) para matriz no cuadrada (determinante, traza, inversa), matriz singular en `ResolverSistema`, celdas vac?as, texto, NaN o infinitos, y `TipoOutput` fuera del cat?logo.
+- Cat?logos de `TipoOutput`, id?nticos en R y J (0 = ayuda sin datos):
+
+| Funci?n | TipoOutput |
+|:---|:---|
+| `Descomposicion` | 1 L, 2 U, 3 P (permutaci?n, `P*A = L*U`), 4 Q, 5 R, 6 U de la SVD, 7 valores singulares (columna), 8 Vt, 9 valores propios, 10 vectores propios, 11 pseudoinversa |
+| `PropiedadesMatriz` | 1 determinante, 2 rango, 3 traza, 4 n?mero de condici?n, 5 norma Frobenius, 6 norma 1, 7 norma 2, 8 norma infinito |
+| `ResolverSistema` | 1 soluci?n x de `Ax = b`, 2 inversa de A |
+
+- Convenciones comunes (paridad R/J): LU con pivoteo parcial; QR con la diagonal de R no negativa; cada vector de la SVD y propio con su primer componente no nulo no negativo; valores propios en orden descendente (con valores complejos la salida son columnas [Re Im]).
+- Alias antiguos, con su entrada original y num?rica a precisi?n completa: `JM_Algebra(Matriz, VectorB, TipoOutput)` y `J.Algebra` (sin encabezado, numeraci?n antigua 1 a 12, los bloques se apilan en vertical), y `MM_Algebra.C(SetDatosX, TipoOutput)` (con encabezado, numeraci?n antigua 1 a 8, mismos resultados de siempre). `Algebra` es alias de NevenX de `MM_Algebra.C` (`.neven_aliases` y `aliases.json`).
+- Mapa de `JM_Algebra` antiguo a la forma nueva: 1 = `Descomposicion` 1 y 2; 2 = 4 y 5; 3 = 6, 7 y 8; 4 = 9; 5 = 9 sobre 10; 6 = `PropiedadesMatriz` 1; 7 = 2; 8 = 5 a 8; 9 = 4; 10 = `Descomposicion` 11; 11 = `PropiedadesMatriz` 3; 12 = `ResolverSistema` 1.
+- Python no tiene equivalente (solo `PM_Cholesky`).
 ### 5.4 Qué comprobar siempre
 
 - `TipoOutput = 0` devuelve la ayuda sin necesidad de datos.

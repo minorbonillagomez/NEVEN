@@ -38,8 +38,9 @@ def test_ids_and_xll_names_unique():
             assert j["id"] not in ids, f"id duplicado {j['id']}: {name} y {ids[j['id']]}"
             ids[j["id"]] = name
         if j.get("function_name_xll"):
-            assert j["function_name_xll"] not in xll, f"function_name_xll duplicado: {name}"
-            xll[j["function_name_xll"]] = name
+            key = (j["languages"][0], j["function_name_xll"])
+            assert key not in xll, f"function_name_xll duplicado por motor: {name} y {xll[key]}"
+            xll[key] = name
 
 
 @pytest.mark.parametrize("name", NEW)

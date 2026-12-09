@@ -376,26 +376,24 @@ Julia utiliza compilacion JIT (Just-In-Time) que requiere tiempo la primera vez.
 | `=J.Utilidades(50,0,10,4)` | 50 valores $\sim \text{Uniforme}(0, 10)$ |
 
 ## 4.2 Algebra lineal
+**Firmas:** `=J.Descomposicion(Matriz,,,,,TipoOutput)`, `=J.PropiedadesMatriz(Matriz,,,,,TipoOutput)` y `=J.ResolverSistema(Matriz,b,,,,TipoOutput)`. La matriz lleva el encabezado en la primera fila; la salida es numerica a doble precision. Los alias `=J.Algebra(Matriz, VectorB, TipoOutput)` y `JM_Algebra` (entrada sin encabezado) siguen funcionando con la numeracion antigua. Ver `CONTRATO_FUNCIONES.md`, seccion 5.3.2.
 
-**Firma:** `=J.Algebra(Matriz, VectorB, TipoOutput)`
-
-Ejemplo: matriz $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ en celdas A1:B2.
+Ejemplo: matriz $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ con encabezado en A1:B1 y valores en A2:B3, y $b$ con encabezado en C1 y valores en C2:C3.
 
 | Formula | Resultado |
 |:---|:---|
-| `=J.Algebra(A1:B2,0,0)` | Lista de 12 procedimientos |
-| `=J.Algebra(A1:B2,0,6)` | $\det(A) = -2$ |
-| `=J.Algebra(A1:B2,0,4)` | Valores propios $\lambda_1, \lambda_2$ |
-| `=J.Algebra(A1:B2,0,5)` | Vectores propios |
-| `=J.Algebra(A1:B2,0,7)` | $\text{rango}(A) = 2$ |
-| `=J.Algebra(A1:B2,0,11)` | $\text{tr}(A) = 5$ |
-| `=J.Algebra(A1:B2,0,10)` | Pseudoinversa $A^+$ (Moore-Penrose) |
-| `=J.Algebra(A1:B2,0,1)` | Factorizacion $PA = LU$ |
-| `=J.Algebra(A1:B2,0,2)` | Factorizacion $A = QR$ |
-| `=J.Algebra(A1:B2,0,3)` | Descomposicion $A = U\Sigma V^T$ (SVD) |
-| `=J.Algebra(A1:B2,0,9)` | Numero de condicion $\kappa(A)$ |
-| `=J.Algebra(A1:B2,C1:C2,12)` | Resolver $Ax = b$ |
-
+| `=J.Descomposicion(A1:B3,,,,,0)` | Lista de salidas |
+| `=J.PropiedadesMatriz(A1:B3,,,,,1)` | $\det(A) = -2$ |
+| `=J.Descomposicion(A1:B3,,,,,9)` | Valores propios $\lambda_1, \lambda_2$ |
+| `=J.Descomposicion(A1:B3,,,,,10)` | Vectores propios |
+| `=J.PropiedadesMatriz(A1:B3,,,,,2)` | $\text{rango}(A) = 2$ |
+| `=J.PropiedadesMatriz(A1:B3,,,,,3)` | $\text{tr}(A) = 5$ |
+| `=J.Descomposicion(A1:B3,,,,,11)` | Pseudoinversa $A^+$ (Moore-Penrose) |
+| `=J.Descomposicion(A1:B3,,,,,1)` y `,,,,,2)` | $L$ y $U$ de $PA = LU$ |
+| `=J.Descomposicion(A1:B3,,,,,4)` y `,,,,,5)` | $Q$ y $R$ de $A = QR$ |
+| `=J.Descomposicion(A1:B3,,,,,6)`, `7`, `8` | $U$, valores singulares y $V^T$ de $A = U\Sigma V^T$ |
+| `=J.PropiedadesMatriz(A1:B3,,,,,4)` | Numero de condicion $\kappa(A)$ |
+| `=J.ResolverSistema(A1:B3,C1:C3,,,,1)` | Resolver $Ax = b$ |
 ## 4.3 Calculo numerico
 
 **Firma:** `=J.Calculo(VectorX, VectorY, Parametro, TipoOutput)`

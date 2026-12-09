@@ -9,6 +9,7 @@
   "function_name": "MM_Cholesky",
   "function_name_xll": "MM_Cholesky",
   "file": "R4XCL-MT-Cholesky.R",
+  "categoria": "Álgebra lineal",
   "nevenx_positions": {
     "a0": { "name": "SetDatosX", "label": "Matriz cuadrada simetrica definida positiva (con header)", "type": "range", "required": true, "default": null }
   },

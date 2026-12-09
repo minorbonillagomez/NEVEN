@@ -1,0 +1,45 @@
+{
+  "id": "MT_ResolverSistema_R",
+  "family": "MT",
+  "family_label": "Matematicas",
+  "name": "Sistemas lineales e inversa (R)",
+  "description": "Resuelve A*x = b (SetDatosY = b, una columna con encabezado) o calcula la inversa de A. Matriz singular devuelve error. Salida numerica a doble precision. Llamada: =R.ResolverSistema(A1:C4,D1:D4,,,,1).",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/Sistema_de_ecuaciones_lineales",
+  "languages": [
+    "r"
+  ],
+  "function_name": "ResolverSistema",
+  "function_name_xll": "ResolverSistema",
+  "file": "R4XCL-MT-AlgebraLineal.R",
+  "categoria": "Álgebra lineal",
+  "nevenx_positions": {
+    "a0": {
+      "name": "SetDatosX",
+      "label": "Matriz A (rango con encabezado en la primera fila)",
+      "type": "range",
+      "required": true,
+      "default": null
+    },
+    "a1": {
+      "name": "SetDatosY",
+      "label": "Vector b (una columna con encabezado; solo TipoOutput 1)",
+      "type": "range",
+      "required": false,
+      "default": null
+    }
+  },
+  "tipo_outputs": [
+    {
+      "id": 0,
+      "label": "Ayuda -- salidas disponibles"
+    },
+    {
+      "id": 1,
+      "label": "Solucion x de A*x = b (SetDatosY = b, una columna con encabezado)"
+    },
+    {
+      "id": 2,
+      "label": "Inversa de A"
+    }
+  ]
+}

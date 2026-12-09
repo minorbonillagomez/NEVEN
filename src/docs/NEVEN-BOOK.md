@@ -1308,6 +1308,8 @@ module JM_Algebra
 end
 ```
 
+> **Hist?rico.** El m?dulo `JM_Algebra` y los aliases `J_Algebra` descritos en 17.1 y 17.2 ya no existen. `JM_Algebra` es hoy una funci?n en `J4XCL-MT-AlgebraLineal.jl` que delega en `J.Descomposicion`, `J.PropiedadesMatriz` y `J.ResolverSistema` (contrato D4, salida num?rica a doble precisi?n; v?ase `CONTRATO_FUNCIONES.md`, secci?n 5.3.2). Los ejemplos de m?dulos y aliases de esta secci?n se conservan solo como referencia de la versi?n anterior.
+
 ### 17.2 Aliases de nombres cortos
 
 El módulo de startup de Julia define aliases para que el usuario pueda escribir `J.Algebra` en lugar de `J.JM_Algebra`:

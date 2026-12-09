@@ -253,7 +253,8 @@
     "AUC"           = "MR_ROC",
     "CurvaROC"      = "MR_ROC",
     "Cholesky"      = "MM_Cholesky",
-    "Choleski"      = "MM_Cholesky"
+    "Choleski"      = "MM_Cholesky",
+    "Algebra"       = "MM_Algebra.C"
   )
   
   # Resolver alias (case-insensitive para mayor flexibilidad)
