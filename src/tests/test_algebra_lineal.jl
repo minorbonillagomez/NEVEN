@@ -166,10 +166,37 @@ end
     fj = read(joinpath(_LIB, "functions.jl"), String)
     @test occursin("Algebra(a...) = JM_Algebra(a...)", fj)
 end
+# Lee un CSV de tests/data/algebra (todas las celdas entre comillas) como Matrix{String}
+function _csv_alg(f)
+    filas = [[m.captures[1] for m in eachmatch(r"\"((?:[^\"]|\"\")*)\"", l)] for l in eachline(joinpath(_DAT, f)) if !isempty(l)]
+    return permutedims(reduce(hcat, filas))
+end
+function _rango_csv(f)
+    S = _csv_alg(f)
+    return vcat(permutedims(Any[S[1, j] for j in 1:size(S, 2)]), Matrix{Any}(parse.(Float64, S[2:end, :])))
+end
 @testset "Paridad con R (CSV de tests/data/algebra)" begin
-    if !isdir(_DAT) || isempty(filter(f -> endswith(f, ".csv"), readdir(_DAT)))
-        @test_skip "los CSV de R los genera algebra_golden.R en FEAT-002"
-    else
-        @test_skip "paridad con CSV: se activa en FEAT-002"
+    @test isfile(joinpath(_DAT, "casos.csv"))
+    man = _csv_alg("casos.csv")
+    @test size(man, 1) > 70
+    n_comparados = 0
+    for i in 2:size(man, 1)
+        mat, fn, k, arch = man[i, 1], man[i, 2], parse(Int, man[i, 3]), man[i, 4]
+        X = _rango_csv(mat * ".csv")
+        ref = parse.(Float64, _csv_alg(arch))
+        r = if fn == "desc"
+            Descomposicion(X, nothing, 0, 0, nothing, k)
+        elseif fn == "prop"
+            PropiedadesMatriz(X, nothing, 0, 0, nothing, k)
+        else
+            ResolverSistema(X, k == 1 ? _rango_csv(mat * "_b.csv") : nothing, 0, 0, nothing, k)
+        end
+        r isa AbstractString && error("$arch: $r")
+        got = r isa Number ? fill(Float64(r), 1, 1) : (r isa AbstractVector ? reshape(Float64.(r), :, 1) : Matrix{Float64}(r))
+        tol = mat == "H6" ? 1e-8 : 1e-9
+        @test size(got) == size(ref)
+        size(got) == size(ref) && @test maximum(abs.(got .- ref)) <= tol * max(1.0, maximum(abs.(ref)))
+        n_comparados += 1
     end
+    @test n_comparados == size(man, 1) - 1
 end
