@@ -11,7 +11,8 @@ library(testthat)
 .neven_source_fn <- function(filename) {
   candidates <- c(
     file.path("C:/NEVEN/functions", filename),
-    file.path(getwd(), "libreria/R", filename)
+    file.path(getwd(), "libreria/R", filename),
+    file.path(getwd(), "..", "libreria/R", filename)
   )
   for (p in candidates) {
     if (file.exists(p)) { source(p, local = FALSE); return(invisible(p)) }

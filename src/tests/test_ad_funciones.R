@@ -69,11 +69,6 @@ datos_numericos <- data.frame(
 # ═══════════════════════════════════════════════════════════════════════════════
 
 test_that("AD_KMedias — carga y llama sin error con K=3", {
-  skip_if_not(.neven_source_fn_exists <- function(f)
-    any(file.exists(c(
-      file.path("C:/NEVEN/functions", f),
-      file.path(getwd(), "libreria/R", f)
-    ))), "Archivo Studio no encontrado")
   if (!exists("AD_KMediass.Studio", mode = "function")) {
     tryCatch(.neven_source_fn("R4XCL-AD-KMediass.Studio.R"),
              error = function(e) skip(paste("No se pudo cargar AD_KMedias:", e$message)))

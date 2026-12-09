@@ -1,17 +1,5 @@
-# Fallos y errores de Python presentes en la base db8dde1 (antes de B-02), medidos con scripts/run_python_tests.py.
-# Esperado-fallo (deuda de la base): 14 tests que ya fallaban en 7b207f4 y en db8dde1. Se arreglan en B-03, no en B-02.
-# Un id por linea. No estan ocultos: el runner los cuenta e imprime en cada ejecucion.
-Install/scripts/test_rag_queries.py::test_query
-TaskPane/tests/test_pipe_client_2_1.py::TestPipeClientConstructor::test_max_response_bytes_class_constant
-TaskPane/tests/test_start_studio_4_2.py::TestLaunchControl::test_launches_with_correct_pipe_arg_julia
-TaskPane/tests/test_start_studio_4_2.py::TestLaunchControl::test_launches_with_correct_pipe_arg_python
-TaskPane/tests/test_start_studio_4_2.py::TestLaunchControl::test_launches_with_correct_pipe_arg_r
-TaskPane/tests/test_start_studio_4_4.py::TestEnabledLanguagesControlProcessLaunch::test_each_process_has_correct_pipe_name_arg
-TaskPane/tests/test_start_studio_4_4.py::TestLaunchControlArguments::test_julia_pipe_name_in_args
-TaskPane/tests/test_start_studio_4_4.py::TestLaunchControlArguments::test_pipe_flag_precedes_pipe_name
-TaskPane/tests/test_start_studio_4_4.py::TestLaunchControlArguments::test_python_pipe_name_in_args
-TaskPane/tests/test_start_studio_4_4.py::TestLaunchControlArguments::test_r_pipe_name_in_args
-scripts/ontology/test_wiley_search.py
-startup/test_rag_queries.py::test_query
-tests/test_datalab_handler.py::test_handle_run_no_columns_assigned
-tests/test_datalab_handler.py::test_handle_run_unsupported_language
+# Fallos y errores de Python conocidos en la base. Un id por linea. No estan ocultos: el runner los cuenta e imprime en cada ejecucion.
+# D8 (tests-paper): los 14 que figuraban aqui se repararon (tests obsoletos actualizados, scripts sacados de la recoleccion con collect_ignore
+# en src/conftest.py, test_handle_run_no_columns_assigned cumplido por datalab_handler.py). Hoy no queda ninguno.
+# Los tests que dependen de produccion (pipes neven_* reales o el mutex del lanzador de Studio) no son fallos: salen como skipped con motivo
+# (ver _NEEDS_NO_ENGINE_PIPES y _NEEDS_NO_LAUNCHER en src/conftest.py). Su reparacion real queda pendiente (informe tests-paper).

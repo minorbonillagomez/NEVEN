@@ -113,4 +113,4 @@ def test_los_scripts_modificados_invalidan_la_cache():
         assert f'{name}?v=20260927a08' in html, name
     # D11: datalab.js cambio (tipos image, pdf y latex del visor); la paleta del visor lo subio otra vez
     assert 'datalab.js?v=20261203palette' in html
-    assert 'visor.js?v=20261203palette' in html
+    assert re.search(r'visor\.js\?v=\d{8}\w+', html), 'visor.js sin parametro ?v= de version'

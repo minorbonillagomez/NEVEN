@@ -105,7 +105,7 @@ class TestLaunchControl(unittest.TestCase):
         args_passed = mock_popen.call_args[0][0]  # positional first arg = cmd list
         self.assertIn("-p", args_passed)
         pipe_idx = args_passed.index("-p")
-        self.assertEqual(args_passed[pipe_idx + 1], r"\\.\pipe\neven_r")
+        self.assertEqual(args_passed[pipe_idx + 1], "neven_r")
 
     def test_launches_with_correct_pipe_arg_python(self):
         r"""launch_control passes -p \\.\pipe\neven_python for lang='python'."""
@@ -114,7 +114,7 @@ class TestLaunchControl(unittest.TestCase):
             launch_control(r"C:\NEVEN\ControlPython.exe", "python", self.config)
         args_passed = mock_popen.call_args[0][0]
         pipe_idx = args_passed.index("-p")
-        self.assertEqual(args_passed[pipe_idx + 1], r"\\.\pipe\neven_python")
+        self.assertEqual(args_passed[pipe_idx + 1], "neven_python")
 
     def test_launches_with_correct_pipe_arg_julia(self):
         r"""launch_control passes -p \\.\pipe\neven_julia for lang='julia'."""
@@ -123,7 +123,7 @@ class TestLaunchControl(unittest.TestCase):
             launch_control(r"C:\NEVEN\ControlJulia.exe", "julia", self.config)
         args_passed = mock_popen.call_args[0][0]
         pipe_idx = args_passed.index("-p")
-        self.assertEqual(args_passed[pipe_idx + 1], r"\\.\pipe\neven_julia")
+        self.assertEqual(args_passed[pipe_idx + 1], "neven_julia")
 
     # ------------------------------------------------------------------
     # exe is first element of the command (Requirement 1.3)

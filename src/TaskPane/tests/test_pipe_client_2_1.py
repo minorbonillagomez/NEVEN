@@ -60,7 +60,7 @@ class TestPipeClientConstructor(unittest.TestCase):
         self.assertIsNone(c._handle)
 
     def test_max_response_bytes_class_constant(self):
-        self.assertEqual(PipeClient.MAX_RESPONSE_BYTES, 256 * 1024)
+        self.assertEqual(PipeClient.MAX_RESPONSE_BYTES, 2 * 1024 * 1024)
 
 
 # ---------------------------------------------------------------------------

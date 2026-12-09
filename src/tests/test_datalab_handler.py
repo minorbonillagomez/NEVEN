@@ -115,7 +115,7 @@ def test_handle_run_missing_function_id(handler):
 
 
 def test_handle_run_unsupported_language(handler):
-    body = {"function_id": "AD_KMedias", "language": "python"}
+    body = {"function_id": "AD_KMedias", "language": "javascript"}
     result = handler.handle_run(body, {}, MagicMock(), threading.Lock(), MagicMock())
     assert result["status"] == "error"
     assert result["code"] == "VALIDATION_ERROR"

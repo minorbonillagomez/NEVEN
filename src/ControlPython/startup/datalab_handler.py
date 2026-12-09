@@ -204,6 +204,27 @@ class DataLabHandler:
         }
 
     # ------------------------------------------------------------------
+    # _declares_no_roles
+    # ------------------------------------------------------------------
+    @staticmethod
+    def _declares_no_roles(function_id: str, functions_dir: str) -> bool:
+        """True solo si existe el sidecar de *function_id* y su variable_roles esta vacio."""
+        try:
+            for fname in os.listdir(functions_dir):
+                if not fname.lower().endswith(".json"):
+                    continue
+                try:
+                    with open(os.path.join(functions_dir, fname), "r", encoding="utf-8") as f:
+                        card = json.load(f)
+                except (json.JSONDecodeError, OSError):
+                    continue
+                if isinstance(card, dict) and card.get("id") == function_id:
+                    return card.get("variable_roles") == {}
+        except OSError:
+            pass
+        return False
+
+    # ------------------------------------------------------------------
     # handle_run
     # ------------------------------------------------------------------
     def handle_run(self, body: dict, config: dict,
@@ -244,6 +265,13 @@ class DataLabHandler:
         if language not in ("r", "python", "julia"):
             return {"status": "error",
                     "message": f"Idioma '{language}' no soportado. Use 'r', 'python' o 'julia'.",
+                    "code": "VALIDATION_ERROR"}
+        # Un column_roles vacio (sin ninguna columna asignada) es un error en los tres idiomas,
+        # salvo que el sidecar de la funcion no declare roles (p. ej. TM_TextAnalysis).
+        if (not isinstance(column_roles, dict) or not any(column_roles.values())) \
+                and not self._declares_no_roles(function_id, functions_dir):
+            return {"status": "error",
+                    "message": "No hay columnas asignadas. Asigne al menos una columna a un rol antes de ejecutar.",
                     "code": "VALIDATION_ERROR"}
 
         # ── Caso Python: ejecutar función Python directamente ──────────────────

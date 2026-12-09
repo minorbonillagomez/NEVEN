@@ -44,7 +44,7 @@ if _TASKPANE not in sys.path:
 import start_studio  # noqa: E402
 from start_studio import (  # noqa: E402
     EXE_MAP,
-    _pipe_name_for,
+    _pipe_arg_for,
     _STANDALONE_DEFAULTS,
     launch_control,
 )
@@ -172,7 +172,7 @@ class TestEnabledLanguagesControlProcessLaunch(unittest.TestCase):
 
         for call_info in popen_calls:
             lang = call_info["lang"]
-            expected_pipe = _pipe_name_for(lang)
+            expected_pipe = _pipe_arg_for(lang)
             cmd = call_info["cmd"]
             with self.subTest(lang=lang):
                 self.assertIn("-p", cmd,
@@ -305,18 +305,18 @@ class TestLaunchControlArguments(unittest.TestCase):
     def test_r_pipe_name_in_args(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             cmd, _ = self._run_launch("r", tmpdir)
-        self.assertIn(_pipe_name_for("r"), cmd)
+        self.assertIn(_pipe_arg_for("r"), cmd)
         self.assertIn("-p", cmd)
 
     def test_python_pipe_name_in_args(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             cmd, _ = self._run_launch("python", tmpdir)
-        self.assertIn(_pipe_name_for("python"), cmd)
+        self.assertIn(_pipe_arg_for("python"), cmd)
 
     def test_julia_pipe_name_in_args(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             cmd, _ = self._run_launch("julia", tmpdir)
-        self.assertIn(_pipe_name_for("julia"), cmd)
+        self.assertIn(_pipe_arg_for("julia"), cmd)
 
     def test_rj2xcl_home_matches_control_dir(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -335,7 +335,7 @@ class TestLaunchControlArguments(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             cmd, _ = self._run_launch("python", tmpdir)
         pipe_idx = cmd.index("-p")
-        self.assertEqual(cmd[pipe_idx + 1], _pipe_name_for("python"))
+        self.assertEqual(cmd[pipe_idx + 1], _pipe_arg_for("python"))
 
 
 if __name__ == "__main__":
