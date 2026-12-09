@@ -1,0 +1,9 @@
+[
+    {
+        "name":  "NEVEN64.xll",
+        "dest":  "C:\\NEVEN\\NEVEN64.xll",
+        "sha256_source":  "039458d6d3e939ab081b53338558d1668dc37cd784f45e54d807327cdce0523c",
+        "sha256_dest_before":  "1b664de6538b8a7c673645f651bd954b363e6c56c1b80ab7d0bd396bb5c08467",
+        "dllcharacteristics_source":  "0x4160"
+    }
+]

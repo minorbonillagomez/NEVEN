@@ -1,0 +1,12 @@
+{
+    "files":  [
+                  {
+                      "dest":  "C:\\NEVEN\\functions\\R4XCL-AD-ACP.R",
+                      "name":  "R4XCL-AD-ACP.R",
+                      "note":  "sha256_dest_before = fuente previo del repo (e39c075) con CRLF; debe coincidir con produccion",
+                      "sha256_dest_before":  "5bc7e680edd202547807c0b508756c3e46902ef9a60fcdccb071004d1ac7789a",
+                      "sha256_source":  "55788211b804e06ad7dd267c61946f81d308788674738b4a9727b90f3bd1dba9"
+                  }
+              ],
+    "commit":  "1c9ba949d27416f8d58a0979eb1d89f1575b1361"
+}

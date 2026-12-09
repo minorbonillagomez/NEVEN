@@ -1,0 +1,58 @@
+﻿[
+    {
+        "name":  "J4XCL-AD-ACP.jl",
+        "source_repo":  "src/libreria/JULIA/J4XCL-AD-ACP.jl",
+        "dest":  "C:\\NEVEN\\functions\\J4XCL-AD-ACP.jl",
+        "sha256_source":  "d4e1918f7f70a70bff5dae94193729ea714a0da0f3b162ee926a1370142feedb",
+        "sha256_dest_before":  "9d6a7b8b9c2525c2864833d28518d46d6a069c8cd4e4cbefb14c139d594b0f7b",
+        "measured":  "2026-12-03T10:30:13"
+    },
+    {
+        "name":  "J4XCL-ML-Avanzado.jl",
+        "source_repo":  "src/libreria/JULIA/J4XCL-ML-Avanzado.jl",
+        "dest":  "C:\\NEVEN\\functions\\J4XCL-ML-Avanzado.jl",
+        "sha256_source":  "4e2837aa827c4a87c61b278030170f4ff2bfc19207b4ab7a3b291899b954c94b",
+        "sha256_dest_before":  "98408633ad1472ae3c2c67dfb2891545fa892796b895f328c9eb675e066b0c8e",
+        "measured":  "2026-12-03T10:30:13"
+    },
+    {
+        "name":  "J4XCL-Visor.jl",
+        "source_repo":  "src/libreria/JULIA/J4XCL-Visor.jl",
+        "dest":  "C:\\NEVEN\\functions\\J4XCL-Visor.jl",
+        "sha256_source":  "a502d21cf469c845127182090433eedac9c97ba728bc72006e0d44f2e857382a",
+        "sha256_dest_before":  "a6fd920f4676a5d21f10cac90761ddd0583003b5abfc102a98a1b2aea253c793",
+        "measured":  "2026-12-03T10:30:13"
+    },
+    {
+        "name":  "ad_acp.py",
+        "source_repo":  "src/libreria/PYTHON/ad_acp.py",
+        "dest":  "C:\\NEVEN\\functions\\ad_acp.py",
+        "sha256_source":  "b6d28ffef0558524f560b837eedb0b07395c2c68b4e3db49965b95bc0d4b8a37",
+        "sha256_dest_before":  "b9dc8906f01934bf045bdab46650d62892310a9a431f06a3e3a90ce7f695ff14",
+        "measured":  "2026-12-03T10:30:13"
+    },
+    {
+        "name":  "ml_classification.py",
+        "source_repo":  "src/libreria/PYTHON/ml_classification.py",
+        "dest":  "C:\\NEVEN\\functions\\ml_classification.py",
+        "sha256_source":  "f2c25778cffa10704524bf924c1d700605a32d28f4a704e67174e1e1e655e4fc",
+        "sha256_dest_before":  "f25b991b7f156f6c5d1659d745f997073a305c66561e0755cfdf5c3e0e94a098",
+        "measured":  "2026-12-03T10:30:13"
+    },
+    {
+        "name":  "neven_visor.py",
+        "source_repo":  "src/libreria/PYTHON/neven_visor.py",
+        "dest":  "C:\\NEVEN\\functions\\neven_visor.py",
+        "sha256_source":  "42cd5e37bb06666a2023287442293b1ca7e6523d9162fbca0b69c9d3c32f4819",
+        "sha256_dest_before":  "2e89d75abdd2c1c6a160d7287a2323bc3085e1e63e577840d785629210dee3ec",
+        "measured":  "2026-12-03T10:30:13"
+    },
+    {
+        "name":  "text_analysis.py",
+        "source_repo":  "src/libreria/PYTHON/text_analysis.py",
+        "dest":  "C:\\NEVEN\\functions\\text_analysis.py",
+        "sha256_source":  "468bfbd80cbabfe81e4a63c3981a63d61ac21b131c8262e66e16e5b4d58e0cbf",
+        "sha256_dest_before":  "6def342f3a719ac3f16036f0377be6c7f66bbac1402c7d74524b5a30116aff12",
+        "measured":  "2026-12-03T10:30:13"
+    }
+]
