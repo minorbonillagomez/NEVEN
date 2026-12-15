@@ -21,7 +21,8 @@ PALABRAS = {
     "diagnostico": "diagnóstico", "estadistica": "estadística", "estadisticas": "estadísticas",
     "estadistico": "estadístico", "estadisticos": "estadísticos", "estan": "están", "estandar": "estándar",
     "espanol": "español", "explicito": "explícito", "formula": "fórmula", "formulas": "fórmulas", "funcion": "función",
-    "grafica": "gráfica", "graficas": "gráficas", "grafico": "gráfico", "graficos": "gráficos", "hipotesis": "hipótesis",
+    # 'grafica'/'graficas' no van en la lista: tambien son el verbo graficar, que no lleva tilde
+    "grafico": "gráfico", "graficos": "gráficos", "hipotesis": "hipótesis",
     "indice": "índice", "indices": "índices", "ingles": "inglés", "interes": "interés", "jerarquico": "jerárquico",
     "lexicas": "léxicas", "linea": "línea", "lineas": "líneas", "logistica": "logística", "maquinas": "máquinas",
     "mas": "más", "matematica": "matemática", "matematicas": "matemáticas", "maxima": "máxima", "maximo": "máximo",
