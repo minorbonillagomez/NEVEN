@@ -154,7 +154,7 @@ AD_prueba = function()
                              widthwin_1=29, widthwin_N=51)
 }
 attr(CorrelacionMovil, "description") <- list(
-  Detalle = "Calcula la correlaci\u00f3n m\u00f3vil no param\u00e9trica entre dos series y grafica sus valores cr\u00edticos",
+  Detalle = "Calcula la correlaci\u00f3n m\u00f3vil no param\u00e9trica entre dos series y gr\u00e1fica sus valores cr\u00edticos",
   SetDatosX = "Dos series num\u00e9ricas en columnas, encabezado en la fila 1",
   MCSim = "Cantidad de simulaciones Monte Carlo (usar al menos 1000)",
   Np = "Cantidad de procesadores para el c\u00e1lculo en paralelo",

@@ -110,13 +110,13 @@ end
 # === KNN ======================================================================
 
 """
-K vecinos mas cercanos (KNN) para clasificacion: metricas, distancias, predicciones y matriz de confusion.
+K vecinos más cercanos (KNN) para clasificación: métricas, distancias, predicciones y matriz de confusión.
 
 # Arguments
-- `SetDatosX`: Matriz numerica de variables explicativas, sin encabezado.
+- `SetDatosX`: Matriz numérica de variables explicativas, sin encabezado.
 - `SetDatosY`: Vector con la clase de cada fila de SetDatosX.
-- `K`: Numero de vecinos (Default 5).
-- `TipoOutput`: 0 lista las salidas. 1 metricas (Default), 2 distancias promedio, 3 predicciones, 4 matriz de confusion, 5 resumen.
+- `K`: Número de vecinos (Default 5).
+- `TipoOutput`: 0 lista las salidas. 1 métricas (Default), 2 distancias promedio, 3 predicciones, 4 matriz de confusión, 5 resumen.
 """
 function KNN(SetDatosX, SetDatosY, K=5, TipoOutput=1)
     X = Float64.(SetDatosX)
@@ -216,13 +216,13 @@ function _rf_pred(node::_RFNode, x)
 end
 
 """
-Random Forest para clasificacion: metricas, importancia de variables, predicciones y matriz de confusion.
+Random Forest para clasificación: métricas, importancia de variables, predicciones y matriz de confusión.
 
 # Arguments
-- `SetDatosX`: Matriz numerica de variables explicativas, sin encabezado.
+- `SetDatosX`: Matriz numérica de variables explicativas, sin encabezado.
 - `SetDatosY`: Vector con la clase de cada fila de SetDatosX.
-- `n_arboles`: Cantidad de arboles (Default 100).
-- `TipoOutput`: 0 lista las salidas. 1 metricas (Default), 2 importancia, 3 predicciones, 4 matriz de confusion, 5 resumen.
+- `n_arboles`: Cantidad de árboles (Default 100).
+- `TipoOutput`: 0 lista las salidas. 1 métricas (Default), 2 importancia, 3 predicciones, 4 matriz de confusión, 5 resumen.
 """
 function RandomForest(SetDatosX, SetDatosY, n_arboles=100, TipoOutput=1)
     X = Float64.(SetDatosX); y = vec(SetDatosY)
@@ -319,13 +319,13 @@ end
 # === ARBOL DE DECISION ========================================================
 
 """
-Arbol de decision CART para clasificacion: metricas, importancia de variables, predicciones y matriz de confusion.
+Árbol de decisión CART para clasificación: métricas, importancia de variables, predicciones y matriz de confusión.
 
 # Arguments
-- `SetDatosX`: Matriz numerica de variables explicativas, sin encabezado.
+- `SetDatosX`: Matriz numérica de variables explicativas, sin encabezado.
 - `SetDatosY`: Vector con la clase de cada fila de SetDatosX.
-- `max_depth`: Profundidad maxima del arbol (Default 5).
-- `TipoOutput`: 0 lista las salidas. 1 metricas (Default), 2 importancia, 3 predicciones, 4 matriz de confusion, 5 resumen.
+- `max_depth`: Profundidad máxima del árbol (Default 5).
+- `TipoOutput`: 0 lista las salidas. 1 métricas (Default), 2 importancia, 3 predicciones, 4 matriz de confusión, 5 resumen.
 """
 function ArbolDecision(SetDatosX, SetDatosY, max_depth=5, TipoOutput=1)
     X = Float64.(SetDatosX); y = vec(SetDatosY); n = size(X,1)
@@ -394,13 +394,13 @@ function _gb_pred_stump(s::_GBStump, X)
 end
 
 """
-Gradient Boosting propio de NEVEN (stumps) para clasificacion: metricas, importancia, predicciones, matriz de confusion e informe HTML.
+Gradient Boosting propio de NEVEN (stumps) para clasificación: métricas, importancia, predicciones, matriz de confusión e informe HTML.
 
 # Arguments
-- `SetDatosX`: Matriz numerica de variables explicativas, sin encabezado.
+- `SetDatosX`: Matriz numérica de variables explicativas, sin encabezado.
 - `SetDatosY`: Vector con la clase de cada fila de SetDatosX.
 - `n_estimadores`: Cantidad de stumps (Default 100).
-- `TipoOutput`: 0 lista las salidas. 1 metricas (Default), 2 importancia, 3 predicciones, 4 matriz de confusion, 5 informe HTML.
+- `TipoOutput`: 0 lista las salidas. 1 métricas (Default), 2 importancia, 3 predicciones, 4 matriz de confusión, 5 informe HTML.
 """
 function GradientBoosting(SetDatosX, SetDatosY, n_estimadores=100, TipoOutput=1)
     X = Float64.(SetDatosX); y_raw = vec(SetDatosY); n, p = size(X)
@@ -497,13 +497,13 @@ end
 # === RED NEURONAL =============================================================
 
 """
-Red neuronal de una capa oculta (sigmoide) para clasificacion: metricas, arquitectura, predicciones, matriz de confusion e informe HTML.
+Red neuronal de una capa oculta (sigmoide) para clasificación: métricas, arquitectura, predicciones, matriz de confusión e informe HTML.
 
 # Arguments
-- `SetDatosX`: Matriz numerica de variables explicativas, sin encabezado.
+- `SetDatosX`: Matriz numérica de variables explicativas, sin encabezado.
 - `SetDatosY`: Vector con la clase de cada fila de SetDatosX.
 - `n_ocultas`: Neuronas de la capa oculta (Default 50).
-- `TipoOutput`: 0 lista las salidas. 1 metricas (Default), 2 arquitectura, 3 predicciones, 4 matriz de confusion, 5 informe HTML.
+- `TipoOutput`: 0 lista las salidas. 1 métricas (Default), 2 arquitectura, 3 predicciones, 4 matriz de confusión, 5 informe HTML.
 """
 function RedNeuronal(SetDatosX, SetDatosY, n_ocultas=50, TipoOutput=1)
     X = Float64.(SetDatosX); y_raw = vec(SetDatosY); n, p = size(X)

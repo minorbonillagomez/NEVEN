@@ -81,8 +81,8 @@ Detalle = "Calcula distancias entre individuos"
 attr(Distancias, "description") = 
   list(Detalle,
        SetDatosX = "Datos por Analizar",
-       pEscalaDatos = "Normalizar Datos: 0-NO, 1-SI",
-       pTipoDistancia= "1:Euclidea, 2:Maxima, 3: Manhattan, 4:Canberra, 5: Binaria, 6: Minkowski",
+       pEscalaDatos = "Normalizar Datos: 0-NO, 1-S\u00cd",
+       pTipoDistancia= "1:Eucl\u00eddea, 2:M\u00e1xima, 3: Manhattan, 4:Canberra, 5: Binaria, 6: Minkowski",
        pPotenciaMinkowski= "Potencia distancia Minkowski")
 
 
@@ -155,7 +155,7 @@ attr(AleatorioUniforme, "description") =
        Min = "Valor M\u00ednimo",
        Max = "Valor M\u00e1ximo",
        Semilla = "Semilla de generaci\u00f3n aleatoria (\u00fatil para re generar los mismos resultados)",
-       Histograma= "0:NO, 1:SI")
+       Histograma= "0:NO, 1:S\u00cd")
 
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
@@ -228,7 +228,7 @@ attr(AleatorioNormal, "description") =
        Mu = "Media de la distribuci\u00f3n normal",
        Sigma = "Desviaci\u00f3n est\u00e1ndar de la distribuci\u00f3n normal",
        Semilla = "Semilla de generaci\u00f3n aleatoria (\u00fatil para re generar los mismos resultados)",
-       Histograma= "0:NO, 1:SI")
+       Histograma= "0:NO, 1:S\u00cd")
 
 Muestreo = function(SetDatos, Semilla, Porc_Muestral, TipoOutput=0)
 {

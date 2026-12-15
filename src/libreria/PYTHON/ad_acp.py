@@ -222,12 +222,12 @@ def ACP(SetDatosX=None, SetDatosY=None, Escala=0, Categorica=0, Filtro=None, Tip
     return _ejecutar("P", "ACP", lambda: _acp_principal(
         SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir))
 register_function("ACP",
-    "Analisis de Componentes Principales. TipoOutput 0 lista las salidas (0 a 14). Encabezado en la fila 1.",
+    "Análisis de Componentes Principales. TipoOutput 0 lista las salidas (0 a 14). Encabezado en la fila 1.",
     "Análisis de datos",
-    [{"name": "SetDatosX", "description": "Variables numericas, encabezado en la fila 1"},
+    [{"name": "SetDatosX", "description": "Variables numéricas, encabezado en la fila 1"},
      {"name": "SetDatosY", "description": "No se usa en ACP (reservado)"},
-     {"name": "Escala", "description": "Escalar datos? 1:SI, 0:NO (0:Default)"},
+     {"name": "Escala", "description": "¿Escalar datos? 1:SÍ, 0:NO (0:Default)"},
      {"name": "Categorica", "description": "Reservado: el texto en los datos produce un error en P.ACP (0:Default)"},
      {"name": "Filtro", "description": "Una columna con encabezado. 0:Incluir registro, distinto de 0:Excluir registro"},
-     {"name": "TipoOutput", "description": "0:Ayuda, 1:Correlacion, 2:Covarianza, 3:Graf. correlaciones, 4:Cargas, 5:Coord. individuos, 6:COS2 indiv., 7:Contrib. indiv., 8:Varianza, 9:COS2 var., 10:Contrib. var., 11:Prediccion, 12:Biplot, 13:Tabla, 14:Informe visual"},
+     {"name": "TipoOutput", "description": "0:Ayuda, 1:Correlación, 2:Covarianza, 3:Graf. correlaciones, 4:Cargas, 5:Coord. individuos, 6:COS2 indiv., 7:Contrib. indiv., 8:Varianza, 9:COS2 var., 10:Contrib. var., 11:Predicción, 12:Biplot, 13:Tabla, 14:Informe visual"},
      {"name": "SetDatosPredecir", "description": "Observaciones nuevas con encabezado (solo TipoOutput 11)"}])

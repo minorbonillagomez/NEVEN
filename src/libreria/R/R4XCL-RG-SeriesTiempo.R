@@ -312,8 +312,8 @@ attr(Suavizado, "description") <- list(
   SetDatosX = "Serie de tiempo observada",
   Periodicidad = "Periodicidad. 1:Anual, 2:Semestral, 3:Trimestral, 4:Mensual (1:Default)",
   TipoModelo = "1:Hodrick-Prescott, 2:Baxter-King, 3:Christiano-Fitzgerald, 4:Butterworth, 5:Regresi\u00f3n trigonom\u00e9trica",
-  Drift = "Hay presencia de Drift T|F (0:NO, 1:SI)",
-  RaizUnitaria = "Hay presencia de ra\u00edz unitaria T|F (0:NO, 1:SI)",
+  Drift = "Hay presencia de Drift T|F (0:NO, 1:S\u00cd)",
+  RaizUnitaria = "Hay presencia de ra\u00edz unitaria T|F (0:NO, 1:S\u00cd)",
   TipoOutput = "0:Lista, 1:Tendencia y ciclo, 2:Tabla completa"
 )
 attr(SeriesTemporales, "category") <- "Series de tiempo"

@@ -161,7 +161,7 @@ end
     @test count(r"function\s+JM_Algebra\s*\(", nuevo) == 1
     @test [m.captures[1] for m in eachmatch(r"(?m)^using\s+(\S+)", nuevo)] == ["LinearAlgebra"]
     @test !occursin(r"\bround\s*\(", nuevo)
-    @test isascii(nuevo)
+    @test isvalid(nuevo) && !startswith(nuevo, "\ufeff")   # UTF-8 sin BOM (la ayuda de Excel lleva tildes)
     # @neven_alias Algebra JM_Algebra (antes Algebra(a...) = JM_Algebra(a...)) sigue en functions.jl
     fj = read(joinpath(_LIB, "functions.jl"), String)
     @test occursin("@neven_alias Algebra JM_Algebra", fj)

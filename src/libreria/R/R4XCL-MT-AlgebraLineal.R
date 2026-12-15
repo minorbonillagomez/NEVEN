@@ -238,13 +238,13 @@ Descomposicion <- function(
 attr(Descomposicion, "description") =
   list(
         Detalle          = "Factorizaciones de una matriz: LU, QR, SVD, valores y vectores propios, pseudoinversa",
-        SetDatosX        = "Matriz numerica, encabezado en la fila 1 (cuadrada salvo LU, QR, SVD y pseudoinversa)",
-        SetDatosY        = "No se usa en esta funcion (reservado)",
-        Escala           = "No se usa en esta funcion (reservado)",
-        Categorica       = "No se usa en esta funcion (reservado)",
-        Filtro           = "No se usa en esta funcion (reservado)",
+        SetDatosX        = "Matriz num\u00e9rica, encabezado en la fila 1 (cuadrada salvo LU, QR, SVD y pseudoinversa)",
+        SetDatosY        = "No se usa en esta funci\u00f3n (reservado)",
+        Escala           = "No se usa en esta funci\u00f3n (reservado)",
+        Categorica       = "No se usa en esta funci\u00f3n (reservado)",
+        Filtro           = "No se usa en esta funci\u00f3n (reservado)",
         TipoOutput       = "0:Ayuda, 1:L, 2:U, 3:P, 4:Q, 5:R, 6:U SVD, 7:Val. singulares, 8:Vt, 9:Val. propios, 10:Vec. propios, 11:Pseudoinversa",
-        SetDatosPredecir = "No se usa en esta funcion (reservado)"
+        SetDatosPredecir = "No se usa en esta funci\u00f3n (reservado)"
       )
 PropiedadesMatriz <- function(
                               SetDatosX=NULL,
@@ -263,14 +263,14 @@ PropiedadesMatriz <- function(
 }
 attr(PropiedadesMatriz, "description") =
   list(
-        Detalle          = "Propiedades de una matriz: determinante, rango, traza, condicion y normas",
-        SetDatosX        = "Matriz numerica, encabezado en la fila 1 (cuadrada para determinante y traza)",
-        SetDatosY        = "No se usa en esta funcion (reservado)",
-        Escala           = "No se usa en esta funcion (reservado)",
-        Categorica       = "No se usa en esta funcion (reservado)",
-        Filtro           = "No se usa en esta funcion (reservado)",
-        TipoOutput       = "0:Ayuda, 1:Determinante, 2:Rango, 3:Traza, 4:Num. condicion, 5:Norma Frobenius, 6:Norma 1, 7:Norma 2, 8:Norma infinito",
-        SetDatosPredecir = "No se usa en esta funcion (reservado)"
+        Detalle          = "Propiedades de una matriz: determinante, rango, traza, condici\u00f3n y normas",
+        SetDatosX        = "Matriz num\u00e9rica, encabezado en la fila 1 (cuadrada para determinante y traza)",
+        SetDatosY        = "No se usa en esta funci\u00f3n (reservado)",
+        Escala           = "No se usa en esta funci\u00f3n (reservado)",
+        Categorica       = "No se usa en esta funci\u00f3n (reservado)",
+        Filtro           = "No se usa en esta funci\u00f3n (reservado)",
+        TipoOutput       = "0:Ayuda, 1:Determinante, 2:Rango, 3:Traza, 4:Num. condici\u00f3n, 5:Norma Frobenius, 6:Norma 1, 7:Norma 2, 8:Norma infinito",
+        SetDatosPredecir = "No se usa en esta funci\u00f3n (reservado)"
       )
 ResolverSistema <- function(
                             SetDatosX=NULL,
@@ -296,13 +296,13 @@ ResolverSistema <- function(
 attr(ResolverSistema, "description") =
   list(
         Detalle          = "Resuelve el sistema A*x = b o calcula la inversa de A",
-        SetDatosX        = "Matriz cuadrada A, numerica, encabezado en la fila 1",
-        SetDatosY        = "Vector b: una columna numerica con encabezado (solo para TipoOutput=1)",
-        Escala           = "No se usa en esta funcion (reservado)",
-        Categorica       = "No se usa en esta funcion (reservado)",
-        Filtro           = "No se usa en esta funcion (reservado)",
-        TipoOutput       = "0:Ayuda, 1:Solucion x de A*x = b, 2:Inversa de A",
-        SetDatosPredecir = "No se usa en esta funcion (reservado)"
+        SetDatosX        = "Matriz cuadrada A, num\u00e9rica, encabezado en la fila 1",
+        SetDatosY        = "Vector b: una columna num\u00e9rica con encabezado (solo para TipoOutput=1)",
+        Escala           = "No se usa en esta funci\u00f3n (reservado)",
+        Categorica       = "No se usa en esta funci\u00f3n (reservado)",
+        Filtro           = "No se usa en esta funci\u00f3n (reservado)",
+        TipoOutput       = "0:Ayuda, 1:Soluci\u00f3n x de A*x = b, 2:Inversa de A",
+        SetDatosPredecir = "No se usa en esta funci\u00f3n (reservado)"
       )
 #------------------------------------>>>
 # ALIAS ANTIGUO: MM_Algebra.C (numeracion vieja, mismos resultados)

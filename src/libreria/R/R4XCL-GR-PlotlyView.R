@@ -48,12 +48,12 @@ Plotly <- function(SetDatosX, SetDatosY=NULL, TipoGrafico=0, Titulo="RJ2XCL Char
 }
 
 attr(Plotly, "description") = list(
-  "Genera graficos Plotly interactivos para WebView2",
+  "Genera gr\u00e1ficos Plotly interactivos para WebView2",
   SetDatosX="Rango con encabezados",
   SetDatosY="No utilizado",
   TipoGrafico="No utilizado",
-  Titulo="Titulo del grafico",
-  TipoOutput="0:Procedimientos, 1:Lineas, 2:Barras, 3:Scatter, 4:Area, 5:Combinado"
+  Titulo="T\u00edtulo del gr\u00e1fico",
+  TipoOutput="0:Procedimientos, 1:L\u00edneas, 2:Barras, 3:Scatter, 4:\u00c1rea, 5:Combinado"
 )
 attr(Plotly, "category") <- "Gr\u00e1ficos y mapas"
 # Nombre anterior (D6): =R.GR_PlotlyView() sigue funcionando como alias de =R.Plotly().

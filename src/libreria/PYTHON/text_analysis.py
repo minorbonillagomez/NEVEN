@@ -438,7 +438,7 @@ document.getElementById('bigrams').innerHTML=bg.map(function(b){{return '<span s
     # El informe sale por el visor; AnalizarTexto sigue devolviendo las estadisticas a la celda
     neven_visor(html, nombre="AnalisisTexto", titulo="Analisis de texto")
 register_function("AnalizarTexto",
-    "Analisis de texto: estadisticas lexicas y 15 palabras mas frecuentes. Acepta texto o la ruta de un PDF, DOCX o TXT.",
+    "Análisis de texto: estadísticas léxicas y 15 palabras más frecuentes. Acepta texto o la ruta de un PDF, DOCX o TXT.",
     "Miner\u00eda de texto",
     [{"name": "input_data", "description": "Texto directo o ruta a PDF, DOCX o TXT"},
-     {"name": "reporte", "description": "1: abre la nube de palabras en el visor; 0: solo estadisticas (def: 0)"}])
+     {"name": "reporte", "description": "1: abre la nube de palabras en el visor; 0: solo estadísticas (def: 0)"}])

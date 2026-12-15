@@ -41,8 +41,9 @@ nombres_arg(e) = [first(split(a, '\x1f')) for a in e[4:end]]
     @test !any(e -> startswith(e[1], "_"), LISTA)
     acp = entrada("ACP")
     @test nombres_arg(acp) == ["SetDatosX", "SetDatosY", "Escala", "Categorica", "Filtro", "TipoOutput", "SetDatosPredecir"]
-    @test startswith(acp[2], "Analisis de Componentes Principales")
+    @test startswith(acp[2], "An\u00e1lisis de Componentes Principales")
     @test !occursin("```", acp[2]) && !occursin('\n', acp[2])
+    @test occursin("num\u00e9ricas", acp[2]) && any(a -> occursin("num\u00e9ricos", a), acp[4:end])
     knn = entrada("KNN")
     @test nombres_arg(knn) == ["SetDatosX", "SetDatosY", "K", "TipoOutput"]
     @test !occursin("```", knn[2])

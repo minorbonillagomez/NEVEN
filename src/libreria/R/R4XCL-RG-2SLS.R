@@ -231,16 +231,16 @@ DialogosXCL <- R4XCL_INT_DIALOGOS()
 attr(Regresion2SLS, DialogosXCL$Descripcion) =
 
   list(
-    Detalle.2SLS     = "Estimacion 2SLS para correccion de endogeneidad",
+    Detalle.2SLS     = "Estimaci\u00f3n 2SLS para correcci\u00f3n de endogeneidad",
     SetDatosY        = DialogosXCL$SetDatosY,
-    SetDatosX        = "Variables endogenas X (rango con header)",
+    SetDatosX        = "Variables end\u00f3genas X (rango con header)",
     Escala           = DialogosXCL$Escala,
     Filtro           = DialogosXCL$Filtro,
     Constante        = DialogosXCL$Constante,
     SetInstrumentos  = "Instrumentos externos Z (rango con header, requerido)",
-    SetDatosExo      = "Variables exogenas de control (rango con header, opcional)",
+    SetDatosExo      = "Variables ex\u00f3genas de control (rango con header, opcional)",
     NivelAlpha       = "Nivel de significancia (default: 0.05)",
-    TipoOutput       = "1=Tabla 2SLS, 2=Prediccion, 3=Wu-Hausman, 4=F instrumentos, 5=Sargan, 9=Info"
+    TipoOutput       = "1=Tabla 2SLS, 2=Predicci\u00f3n, 3=Wu-Hausman, 4=F instrumentos, 5=Sargan, 9=Info"
   )
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++

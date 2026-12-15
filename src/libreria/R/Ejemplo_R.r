@@ -7,7 +7,7 @@ IMC <- function(peso_kg, altura_m) {
 }
 
 attr(IMC, "description") <- list(
-  "Calcula el Indice de Masa Corporal (IMC) a partir del peso y la altura",
+  "Calcula el \u00cdndice de Masa Corporal (IMC) a partir del peso y la altura",
   peso_kg  = "Peso de la persona en kilogramos (ej: 70)",
   altura_m = "Altura de la persona en metros (ej: 1.75)"
 )

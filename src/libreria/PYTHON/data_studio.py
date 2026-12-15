@@ -395,16 +395,16 @@ def SQL(consulta_sql):
 
 DataSQL = SQL
 register_function("DataStudio",
-    "Data Studio: analisis de archivos grandes (DuckDB). TipoOutput 0-10.",
+    "Data Studio: análisis de archivos grandes (DuckDB). TipoOutput 0-10.",
     "Gr\u00e1ficos y mapas",
     [{"name": "ruta_archivo", "description": "Ruta CSV/TSV/Parquet/JSON"},
      {"name": "TipoOutput", "description": "0=info,1=viewer,2=resumen,3=outliers,4=calidad,5=top10,6=percentiles,7=freq,8=shape,9=corr,10=dups"}])
 
 register_function("SQL",
-    "SQL sobre ultimo dataset. Tabla: dataset.",
+    "SQL sobre último dataset. Tabla: dataset.",
     "Manejo de datos",
     [{"name": "consulta_sql", "description": "SELECT ... FROM dataset ..."}])
 register_function("DataSQL",
-    "SQL sobre ultimo dataset. Tabla: dataset.",
+    "SQL sobre último dataset. Tabla: dataset.",
     "Manejo de datos",
     [{"name": "consulta_sql", "description": "SELECT ... FROM dataset ..."}])

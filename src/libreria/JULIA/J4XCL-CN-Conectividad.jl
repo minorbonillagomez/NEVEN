@@ -47,13 +47,13 @@ const PROC_UTILIDADES = [
 # =====================================================
 
 """
-Lectura y escritura de archivos CSV y de texto, informacion de archivos y listado de carpetas.
+Lectura y escritura de archivos CSV y de texto, información de archivos y listado de carpetas.
 
 # Arguments
 - `Ruta`: Ruta del archivo; con TipoOutput 5, ruta de la carpeta.
 - `Datos`: Rango de celdas a escribir. Solo se usa con TipoOutput 2.
-- `Delimitador`: Caracter separador de columnas para TipoOutput 3 (Default coma).
-- `TipoOutput`: 0 lista los procedimientos. 1 leer CSV, 2 escribir CSV, 3 leer con delimitador, 4 informacion del archivo, 5 listar carpeta.
+- `Delimitador`: Carácter separador de columnas para TipoOutput 3 (Default coma).
+- `TipoOutput`: 0 lista los procedimientos. 1 leer CSV, 2 escribir CSV, 3 leer con delimitador, 4 información del archivo, 5 listar carpeta.
 """
 function JC_Archivos(Ruta="", Datos=nothing, Delimitador=",", TipoOutput=0)
 
@@ -140,13 +140,13 @@ end
 # =====================================================
 
 """
-Transformacion de datos tabulares: transponer, ordenar, filtrar, seleccionar columnas, unicos, frecuencias, unir y pivotar.
+Transformación de datos tabulares: transponer, ordenar, filtrar, seleccionar columnas, únicos, frecuencias, unir y pivotar.
 
 # Arguments
 - `Datos`: Rango de datos a transformar.
-- `Columna`: Numero de columna (Default 1). En seleccionar admite un vector de columnas.
+- `Columna`: Número de columna (Default 1). En seleccionar admite un vector de columnas.
 - `Valor`: Valor de filtro (filtrar) o segunda tabla (unir). Opcional.
-- `TipoOutput`: 0 lista los procedimientos. 1 transponer, 2 ordenar, 3 filtrar, 4 seleccionar, 5 columna calculada, 6 unicos, 7 frecuencias, 8 unir, 9 pivotar.
+- `TipoOutput`: 0 lista los procedimientos. 1 transponer, 2 ordenar, 3 filtrar, 4 seleccionar, 5 columna calculada, 6 únicos, 7 frecuencias, 8 unir, 9 pivotar.
 """
 function Transformar(Datos, Columna=1, Valor=nothing, TipoOutput=0)
 
@@ -280,12 +280,12 @@ end
 # =====================================================
 
 """
-Utilidades generales: fecha y hora, secuencias, numeros aleatorios, cruce de vectores, buscar y reemplazar, redondeo y conversion de tipos.
+Utilidades generales: fecha y hora, secuencias, números aleatorios, cruce de vectores, buscar y reemplazar, redondeo y conversión de tipos.
 
 # Arguments
 - `Dato1`: Primer dato: inicio (TipoOutput 2), cantidad n (3 y 4), primer vector (5) o datos (6 a 8). No se usa en 1.
-- `Dato2`: Segundo dato: fin (2), media (3), minimo (4), segundo vector (5), texto a buscar (6) o decimales (7).
-- `Dato3`: Tercer dato: paso (2), desviacion estandar (3), maximo (4) o texto de reemplazo (6).
+- `Dato2`: Segundo dato: fin (2), media (3), mínimo (4), segundo vector (5), texto a buscar (6) o decimales (7).
+- `Dato3`: Tercer dato: paso (2), desviación estándar (3), máximo (4) o texto de reemplazo (6).
 - `TipoOutput`: 0 lista los procedimientos. 1 fecha y hora, 2 secuencia, 3 normal, 4 uniforme, 5 cruzada, 6 reemplazar, 7 redondear, 8 convertir tipos.
 """
 function JC_Utilidades(Dato1=0, Dato2=0, Dato3=0, TipoOutput=0)

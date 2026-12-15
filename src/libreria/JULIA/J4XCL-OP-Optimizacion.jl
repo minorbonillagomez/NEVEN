@@ -25,14 +25,14 @@ const PROC_OPTIMIZACION = [
 # =====================================================
 
 """
-Optimizacion matematica: descenso de gradiente, Newton, seccion aurea, simplex, minimos cuadrados no negativos y programacion cuadratica.
+Optimización matemática: descenso de gradiente, Newton, sección áurea, simplex, mínimos cuadrados no negativos y programación cuadrática.
 
 # Arguments
-- `Matriz`: Matriz numerica sin encabezado; segun TipoOutput es A, el intervalo [a, b] o las restricciones.
-- `Vector`: Vector numerico sin encabezado; segun TipoOutput es b, las evaluaciones [f(a), f(b)] o los costos c.
+- `Matriz`: Matriz numérica sin encabezado; según TipoOutput es A, el intervalo [a, b] o las restricciones.
+- `Vector`: Vector numérico sin encabezado; según TipoOutput es b, las evaluaciones [f(a), f(b)] o los costos c.
 - `Tasa`: Tasa de aprendizaje (TipoOutput 1, 2, 6 y 7) o tolerancia (4). Default 0.01.
-- `MaxIter`: Maximo de iteraciones (Default 1000).
-- `TipoOutput`: 0 lista los procedimientos. 1 gradiente, 2 momentum, 3 Newton, 4 seccion aurea, 5 simplex, 6 minimos cuadrados no negativos, 7 programacion cuadratica.
+- `MaxIter`: Máximo de iteraciones (Default 1000).
+- `TipoOutput`: 0 lista los procedimientos. 1 gradiente, 2 momentum, 3 Newton, 4 sección áurea, 5 simplex, 6 mínimos cuadrados no negativos, 7 programación cuadrática.
 """
 function Optimizar(Matriz, Vector=nothing, Tasa=0.01, MaxIter=1000, TipoOutput=0)
 

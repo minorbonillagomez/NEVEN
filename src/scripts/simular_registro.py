@@ -28,6 +28,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import listar_funciones_excel  # noqa: E402
 import neven_lint  # noqa: E402
+import ortografia_ayuda  # noqa: E402
 
 REGLAS_JSON = os.path.join(neven_lint.SRC, "tests", "data", "registro_reglas.json")
 MAX_ANCHO = 255          # xlfRegister: limite de cada texto
@@ -162,6 +163,12 @@ def evaluar(motor, nombre, descripcion, args):
     corruptos = [t[:60] for t in todos if MOJIBAKE.search(t)]
     if corruptos:
         h["acento_corrupto"] = corruptos
+    sin_tilde = sorted({f"{w}->{ok}" for t in [descripcion or ""] + descs for w, ok in ortografia_ayuda.palabras_sin_tilde(t)})
+    if sin_tilde:
+        h["palabra_sin_tilde"] = sin_tilde
+    sin_signo = [t[:60] for t in [descripcion or ""] + descs if ortografia_ayuda.signos_sin_apertura(t)]
+    if sin_signo:
+        h["signo_sin_apertura"] = sin_signo
     finales = [textos["argumentos"], textos["ayuda_funcion"]] + textos["ayuda_argumentos"]
     if any(largo_ancho(t) > MAX_ANCHO for t in finales):
         h["texto_final_mayor_255"] = True

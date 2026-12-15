@@ -54,7 +54,7 @@ attr(Instalar, "description") <- list(
 attr(Instalar, "category") <- "Sistema y utilidades"
 
 attr(Verificar, "description") <- list(
-  "Verifica si un paquete R esta instalado y su version.",
+  "Verifica si un paquete R est\u00e1 instalado y su versi\u00f3n.",
   paquete = "Nombre del paquete a verificar"
 )
 attr(Verificar, "category") <- "Sistema y utilidades"

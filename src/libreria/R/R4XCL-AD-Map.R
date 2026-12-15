@@ -154,7 +154,7 @@ L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
 attr(Mapa, "description") = list(
   "Mapas interactivos con Leaflet.js en WebView2",
   SetDatosX="Rango: Col1=Lat, Col2=Lon, Col3=Etiqueta/Valor, Col4=Popup(opcional)",
-  TipoOutput="0:Procedimientos, 1:Marcadores, 2:Mapa de calor, 3:Circulos proporcionales"
+  TipoOutput="0:Procedimientos, 1:Marcadores, 2:Mapa de calor, 3:C\u00edrculos proporcionales"
 )
 attr(Mapa, "category") <- "Gr\u00e1ficos y mapas"
 # Nombre anterior (D6): =R.Map() sigue funcionando como alias de =R.Mapa().

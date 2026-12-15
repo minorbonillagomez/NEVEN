@@ -26,7 +26,7 @@ function Instalar(paquetes)
 end
 
 """
-Verifica si un paquete de Julia esta instalado y muestra su version.
+Verifica si un paquete de Julia está instalado y muestra su versión.
 
 # Arguments
 - `paquete`: Nombre del paquete, por ejemplo LinearAlgebra.
@@ -46,7 +46,7 @@ function Verificar(paquete)
 end
 
 """
-Lista los paquetes de Julia instalados con su version.
+Lista los paquetes de Julia instalados con su versión.
 """
 function Paquetes()
     try

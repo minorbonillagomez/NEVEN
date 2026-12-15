@@ -40,7 +40,7 @@ def test_texto_largo_se_recorta_a_253_en_unidades_utf16():
 
 
 def _ok():
-    return sr.evaluar("R", "Buena", "Calcula medias por columna", [("SetDatosX", "Variables numericas"), ("Escala", "1:SI, 0:NO")])
+    return sr.evaluar("R", "Buena", "Calcula medias por columna", [("SetDatosX", "Variables num\u00e9ricas"), ("Escala", "1:S\u00cd, 0:NO")])
 
 
 def test_funcion_correcta_no_tiene_hallazgos():
@@ -84,7 +84,7 @@ def test_acento_corrupto_es_hallazgo(texto):
 
 
 def test_acentos_correctos_y_signos_de_pregunta_normales_no_son_hallazgo():
-    h = sr.evaluar("R", "F", "An\u00e1lisis de regresi\u00f3n", [("SetDatosX", "Escalar datos? 1:SI, 0:NO"), ("Escala", "Correlaci\u00f3n")])[1]
+    h = sr.evaluar("R", "F", "An\u00e1lisis de regresi\u00f3n", [("SetDatosX", "\u00bfEscalar datos? 1:S\u00cd, 0:NO"), ("Escala", "Correlaci\u00f3n")])[1]
     assert "acento_corrupto" not in h
 
 
@@ -95,8 +95,47 @@ def test_resumen_cuenta_funciones_con_y_sin_hallazgos():
     assert (r["visibles"], r["con_hallazgos"], r["sin_hallazgos"], r["motivos"]) == (2, 1, 1, {"nombre_generico": 1})
 
 
+PALABRAS_SIN_TILDE = ["asignacion", "metodo", "numerica", "simetrica", "regresion", "funcion", "parametro", "numero",
+                      "analisis", "simulacion", "descripcion", "informacion", "codigo", "prediccion", "clasificacion",
+                      "estadistica", "Factorizacion", "algebra", "grafico", "titulo", "maximo", "minimo", "version"]
+@pytest.mark.parametrize("palabra", PALABRAS_SIN_TILDE)
+def test_palabra_comun_sin_tilde_en_la_ayuda_visible_es_hallazgo(palabra):
+    _, h = sr.evaluar("J", "F", "Texto con " + palabra + " en la descripcion", [("SetDatosX", "Rango")])
+    assert "palabra_sin_tilde" in h and any(palabra.lower() in x.lower() for x in h["palabra_sin_tilde"])
+    _, h = sr.evaluar("P", "F", "Calcula algo", [("SetDatosX", "Valor de " + palabra)])
+    assert "palabra_sin_tilde" in h
+def test_ayuda_con_tildes_y_enies_no_es_hallazgo():
+    textos = ["An\u00e1lisis de regresi\u00f3n con transformaci\u00f3n", "Matriz sim\u00e9trica definida positiva",
+              "N\u00famero de per\u00edodos", "Espa\u00f1ol o ingl\u00e9s", "Eval\u00faa el polinomio", "1:S\u00cd, 0:NO",
+              "Verifica si un paquete est\u00e1 instalado", "Regresi\u00f3n lineal m\u00faltiple", "Ping\u00fcino \u00fanico"]
+    for t in textos:
+        assert sr.evaluar("J", "F", t, [("SetDatosX", t)])[1].get("palabra_sin_tilde") is None, t
+def test_si_en_mayusculas_y_esta_instalado_sin_tilde_son_hallazgo():
+    h = sr.evaluar("R", "F", "Verifica si esta instalado", [("Escala", "1:SI, 0:NO")])[1]
+    assert sorted(h["palabra_sin_tilde"]) == ["SI->S\u00cd", "esta instalado->est\u00e1 + participio"]
+def test_signo_de_apertura_faltante_es_hallazgo():
+    assert "signo_sin_apertura" in sr.evaluar("R", "F", "Calcula algo", [("Escala", "Escalar datos? 1:S\u00cd, 0:NO")])[1]
+    assert "signo_sin_apertura" in sr.evaluar("R", "F", "Calcula algo", [("Escala", "Cuidado!")])[1]
+    assert "signo_sin_apertura" not in sr.evaluar("R", "F", "Calcula algo", [("Escala", "\u00bfEscalar datos? \u00a1Si!")])[1]
+def test_textos_con_todos_los_acentos_llegan_intactos_a_los_textos_de_registro():
+    t = "\u00e1 \u00e9 \u00ed \u00f3 \u00fa \u00f1 \u00fc \u00bf \u00a1"
+    r = sr.construir_textos("J.X", t, ["A"], [t])
+    assert r["ayuda_funcion"] == t and r["ayuda_argumentos"] == [t + "  "]
+    assert sr.largo_ancho(t) == len(t)
+@pytest.mark.parametrize("sub,ext", [("JULIA", ".jl"), ("PYTHON", ".py")])
+def test_fuentes_de_la_libreria_son_utf8_sin_bom(sub, ext):
+    carpeta = os.path.join(SRC, "libreria", sub)
+    for nombre in sorted(os.listdir(carpeta)):
+        if nombre.endswith(ext):
+            datos = open(os.path.join(carpeta, nombre), "rb").read()
+            assert not datos.startswith(b"\xef\xbb\xbf"), nombre + " tiene BOM"
+            datos.decode("utf-8")
+
 def _validar_corrida(res, motor):
     d = res[motor]
+    for f in d["funciones"]:
+        assert "palabra_sin_tilde" not in f["hallazgos"], (f["excel"], f["hallazgos"])
+        assert "signo_sin_apertura" not in f["hallazgos"], (f["excel"], f["hallazgos"])
     assert d["errores_carga"] == [] or motor == "P"
     assert len(d["funciones"]) > 10
     for f in d["funciones"]:
@@ -111,12 +150,16 @@ def test_corrida_real_de_r():
     res = sr.simular(REPO, ("R",))
     _validar_corrida(res, "R")
     assert any(f["excel"] == "R.ACP" for f in res["R"]["funciones"])
+    acp = next(f for f in res["R"]["funciones"] if f["excel"] == "R.ACP")
+    assert "\u00c1nalisis" not in acp["pxFunctionHelp"] and "An\u00e1lisis" in acp["pxFunctionHelp"]
 
 
 def test_corrida_real_de_python():
     res = sr.simular(REPO, ("P",))
     _validar_corrida(res, "P")
     assert any(f["excel"] == "P.ACP" for f in res["P"]["funciones"])
+    acp = next(f for f in res["P"]["funciones"] if f["excel"] == "P.ACP")
+    assert acp["pxFunctionHelp"].startswith("An\u00e1lisis") and "\u00bfEscalar datos?" in " ".join(acp["pxArgumentHelp"])
 
 
 @pytest.mark.skipif(os.environ.get("NEVEN_TEST_JULIA") != "1" or not sr._buscar_julia(), reason="NEVEN_TEST_JULIA!=1 o sin Julia")
@@ -124,6 +167,8 @@ def test_corrida_real_de_julia():
     res = sr.simular(REPO, ("J",))
     _validar_corrida(res, "J")
     assert any(f["excel"] == "J.ACP" for f in res["J"]["funciones"])
+    acp = next(f for f in res["J"]["funciones"] if f["excel"] == "J.ACP")
+    assert acp["pxFunctionHelp"].startswith("An\u00e1lisis") and "num\u00e9ricas" in acp["pxFunctionHelp"]
 
 
 def test_main_escribe_listado_y_estricto_falla_con_hallazgos(tmp_path):

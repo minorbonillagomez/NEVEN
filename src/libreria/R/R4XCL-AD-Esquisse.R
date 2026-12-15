@@ -163,7 +163,7 @@ document.getElementById("selType").onchange = updateChart;
 }
 
 attr(Esquisse, "description") = list(
-  "Explorador interactivo de datos con seleccion de ejes y tipo de grafico",
+  "Explorador interactivo de datos con selecci\u00f3n de ejes y tipo de gr\u00e1fico",
   SetDatosX="Rango con encabezados en la primera fila",
   TipoOutput="0:Procedimientos, 1:Explorador interactivo"
 )

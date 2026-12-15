@@ -188,15 +188,15 @@ function _acp_principal(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOu
     end
 end
 """
-Analisis de Componentes Principales sobre las columnas numericas de SetDatosX, con las mismas salidas que R.ACP.
+Análisis de Componentes Principales sobre las columnas numéricas de SetDatosX, con las mismas salidas que R.ACP.
 
 # Arguments
-- `SetDatosX`: Datos numericos con encabezado en la primera fila; una variable por columna.
-- `SetDatosY`: No se usa. Dejar vacio.
+- `SetDatosX`: Datos numéricos con encabezado en la primera fila; una variable por columna.
+- `SetDatosY`: No se usa. Dejar vacío.
 - `Escala`: 0 = variables sin estandarizar (Default), 1 = variables estandarizadas.
-- `Categorica`: 0 (Default). Las variables categoricas aun no estan disponibles en J.ACP.
-- `Filtro`: Opcional. Columna con encabezado y una celda por fila de datos: 0, vacio o texto incluye la fila; otro numero la excluye.
-- `TipoOutput`: 0 lista las salidas. 1 correlaciones, 2 covarianza, 3 grafico, 4 componentes, 5 coordenadas, 8 varianza, 11 prediccion, 12 biplot, 13 tabla completa, 14 informe. Default 0.
+- `Categorica`: 0 (Default). Las variables categóricas aún no están disponibles en J.ACP.
+- `Filtro`: Opcional. Columna con encabezado y una celda por fila de datos: 0, vacío o texto incluye la fila; otro número la excluye.
+- `TipoOutput`: 0 lista las salidas. 1 correlaciones, 2 covarianza, 3 gráfico, 4 componentes, 5 coordenadas, 8 varianza, 11 predicción, 12 biplot, 13 tabla completa, 14 informe. Default 0.
 - `SetDatosPredecir`: Opcional. Datos nuevos con encabezado y las mismas columnas que SetDatosX; solo con TipoOutput 11.
 """
 function ACP(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing)

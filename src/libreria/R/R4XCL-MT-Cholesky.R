@@ -56,9 +56,9 @@ if (exists("R4XCL_INT_DIALOGOS", mode = "function")) {
   DialogosXCL <- R4XCL_INT_DIALOGOS()
   attr(Cholesky, DialogosXCL$Descripcion) =
     list(
-      Detalle.Cholesky = "Factorizacion de Cholesky de una matriz simetrica definida positiva",
+      Detalle.Cholesky = "Factorizaci\u00f3n de Cholesky de una matriz sim\u00e9trica definida positiva",
       SetDatosX        = "Matriz cuadrada (rango con header)",
-      TipoOutput       = "1=L, 2=U=t(L), 3=L*t(L), 4=Error maximo"
+      TipoOutput       = "1=L, 2=U=t(L), 3=L*t(L), 4=Error m\u00e1ximo"
     )
 }
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++

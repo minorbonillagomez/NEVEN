@@ -330,7 +330,7 @@ def Dashboard(datos, encabezados="", layout="auto", TipoOutput=1):
 # ─── Registro ─────────────────────────────────────────────────────────────────
 
 register_function("Dashboard",
-    "Dashboard: Paneles + Correlaciones + Scatter. TipoOutput: 0=info, 1=paneles, 2=barras, 3=lineas, 4=correlaciones, 5=resumen",
+    "Dashboard: Paneles + Correlaciones + Scatter. TipoOutput: 0=info, 1=paneles, 2=barras, 3=líneas, 4=correlaciones, 5=resumen",
     "Gr\u00e1ficos y mapas",
     [{"name": "datos", "description": "Rango NxM con datos numéricos"},
      {"name": "encabezados", "description": "Fila con nombres (opcional)"},

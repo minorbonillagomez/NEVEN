@@ -147,7 +147,7 @@ register_function("Instalar",
     [{"name": "paquetes", "description": "Nombre(s) del paquete a instalar (ej: 'scikit-learn numpy')"}])
 
 register_function("Verificar",
-    "Verifica si un paquete Python esta instalado y su version.",
+    "Verifica si un paquete Python está instalado y su versión.",
     "Sistema y utilidades",
     [{"name": "paquete", "description": "Nombre del paquete a verificar"}])
 

@@ -218,7 +218,7 @@ end
 Factorizaciones de una matriz: LU, QR, SVD, valores y vectores propios, y pseudoinversa.
 
 # Arguments
-- `SetDatosX`: Matriz numerica con encabezado en la primera fila.
+- `SetDatosX`: Matriz numérica con encabezado en la primera fila.
 - `SetDatosY`: No se usa.
 - `Escala`: No se usa.
 - `Categorica`: No se usa.
@@ -233,15 +233,15 @@ function Descomposicion(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categori
     end)
 end
 """
-Propiedades de una matriz: determinante, rango, traza, numero de condicion y normas.
+Propiedades de una matriz: determinante, rango, traza, número de condición y normas.
 
 # Arguments
-- `SetDatosX`: Matriz numerica con encabezado en la primera fila.
+- `SetDatosX`: Matriz numérica con encabezado en la primera fila.
 - `SetDatosY`: No se usa.
 - `Escala`: No se usa.
 - `Categorica`: No se usa.
 - `Filtro`: No se usa.
-- `TipoOutput`: 0 lista las salidas. 1 determinante, 2 rango, 3 traza, 4 numero de condicion, 5 norma de Frobenius, 6 norma 1, 7 norma 2, 8 norma infinito.
+- `TipoOutput`: 0 lista las salidas. 1 determinante, 2 rango, 3 traza, 4 número de condición, 5 norma de Frobenius, 6 norma 1, 7 norma 2, 8 norma infinito.
 - `SetDatosPredecir`: No se usa.
 """
 function PropiedadesMatriz(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing)
@@ -259,7 +259,7 @@ Resuelve el sistema lineal A x = b o calcula la inversa de A.
 - `Escala`: No se usa.
 - `Categorica`: No se usa.
 - `Filtro`: No se usa.
-- `TipoOutput`: 0 lista las salidas. 1 solucion x de A x = b, 2 inversa de A.
+- `TipoOutput`: 0 lista las salidas. 1 solución x de A x = b, 2 inversa de A.
 - `SetDatosPredecir`: No se usa.
 """
 function ResolverSistema(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing)
@@ -325,12 +325,12 @@ function _alg_vieja(Matriz, VectorB, TipoOutput)
     return _alg_resolver(A, b, 1)
 end
 """
-Algebra lineal con matriz sin encabezado: factorizaciones, propiedades y sistemas lineales. Se conserva por compatibilidad; prefiera Descomposicion, PropiedadesMatriz o ResolverSistema.
+Álgebra lineal con matriz sin encabezado: factorizaciones, propiedades y sistemas lineales. Se conserva por compatibilidad; prefiera Descomposición, PropiedadesMatriz o ResolverSistema.
 
 # Arguments
-- `Matriz`: Matriz numerica sin encabezado.
+- `Matriz`: Matriz numérica sin encabezado.
 - `VectorB`: Vector b del sistema A x = b; solo se usa con TipoOutput 12.
-- `TipoOutput`: 0 lista las 12 salidas. 1 LU, 2 QR, 3 SVD, 4 valores propios, 5 vectores propios, 6 determinante, 7 rango, 8 norma, 9 condicion, 10 pseudoinversa, 11 traza, 12 resolver A x = b.
+- `TipoOutput`: 0 lista las 12 salidas. 1 LU, 2 QR, 3 SVD, 4 valores propios, 5 vectores propios, 6 determinante, 7 rango, 8 norma, 9 condición, 10 pseudoinversa, 11 traza, 12 resolver A x = b.
 """
 function JM_Algebra(Matriz, VectorB=nothing, TipoOutput=0)
     try

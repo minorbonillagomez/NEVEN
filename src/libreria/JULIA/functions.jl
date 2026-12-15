@@ -197,12 +197,12 @@ end
 @neven_alias JML_KNN KNN
 
 """
-Regresion lineal multiple por minimos cuadrados: coeficientes, ajustados, residuos, resumen e intervalos de confianza.
+Regresión lineal múltiple por mínimos cuadrados: coeficientes, ajustados, residuos, resumen e intervalos de confianza.
 
 # Arguments
-- `SetDatosX`: Matriz numerica de variables explicativas, sin encabezado.
+- `SetDatosX`: Matriz numérica de variables explicativas, sin encabezado.
 - `SetDatosY`: Vector de la variable dependiente: una sola columna.
-- `Reservado`: No se usa; dejar vacio (Default 0).
+- `Reservado`: No se usa; dejar vacío (Default 0).
 - `TipoOutput`: 0 lista las salidas. 1 coeficientes y R2, 2 valores ajustados, 3 residuos, 4 resumen completo, 5 intervalos de confianza al 95%.
 """
 function RegresionLineal(SetDatosX, SetDatosY, Reservado=0, TipoOutput=0)

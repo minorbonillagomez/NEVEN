@@ -273,7 +273,7 @@ sim.on("tick",function(){
 
 attr(D3, "description") = list(
   "Visualizaciones D3.js avanzadas: Treemap, Sankey, Sunburst, Force Graph",
-  SetDatosX="Rango con encabezados. Columnas categoricas = jerarquia, numerica = valor",
+  SetDatosX="Rango con encabezados. Columnas categ\u00f3ricas = jerarqu\u00eda, num\u00e9rica = valor",
   TipoOutput="0:Procedimientos, 1:Treemap, 2:Sankey, 3:Sunburst, 4:Force Graph"
 )
 attr(D3, "category") <- "Gr\u00e1ficos y mapas"

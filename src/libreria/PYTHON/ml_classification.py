@@ -302,7 +302,7 @@ def RedNeuronal(datos_X, datos_Y, capas="100,50", TipoOutput=1):
 
 
 def Metricas(reales, predichos):
-    """Métricas de clasificación: Accuracy, Precision, Recall, F1."""
+    """Métricas de clasificación: Accuracy, Precisión, Recall, F1."""
     from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
     y_true = _to_labels(reales)
     y_pred = _to_labels(predichos)
@@ -334,7 +334,7 @@ register_function("KNN",
      {"name": "TipoOutput", "description": "0-5 (def: 1=métricas)"}])
 
 register_function("RandomForest",
-    "Random Forest. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer Y continua: regresion (usa nuevos_datos).",
+    "Random Forest. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer Y continua: regresión (usa nuevos_datos).",
     "Aprendizaje autom\u00e1tico",
     [{"name": "datos_X", "description": "Features (rango)"},
      {"name": "datos_Y", "description": "Etiquetas (rango)"},
@@ -343,7 +343,7 @@ register_function("RandomForest",
      {"name": "nuevos_datos", "description": "Datos a predecir, solo si Y es continua (opcional)"}])
 
 register_function("GradientBoosting",
-    "Gradient Boosting. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer Y continua: regresion (usa nuevos_datos).",
+    "Gradient Boosting. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer Y continua: regresión (usa nuevos_datos).",
     "Aprendizaje autom\u00e1tico",
     [{"name": "datos_X", "description": "Features (rango)"},
      {"name": "datos_Y", "description": "Etiquetas (rango)"},
@@ -405,7 +405,7 @@ register_function("NeuralNetwork",
      {"name": "TipoOutput", "description": "0-5 (def: 1=métricas)"}])
 
 register_function("Metricas",
-    "Métricas de clasificación: Accuracy, Precision, Recall, F1.",
+    "Métricas de clasificación: Accuracy, Precisión, Recall, F1.",
     "Aprendizaje autom\u00e1tico",
     [{"name": "reales", "description": "Valores reales (rango)"},
      {"name": "predichos", "description": "Valores predichos (rango)"}])

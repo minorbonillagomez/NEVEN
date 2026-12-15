@@ -70,12 +70,12 @@ def Cholesky(matriz, tipo_output=1):
     return max(abs(a[i][j] - prod[i][j]) for i in range(n) for j in range(n))
 PM_Cholesky = Cholesky
 register_function("Cholesky",
-    "Factorizacion de Cholesky A = L*L' de una matriz simetrica definida positiva, sin encabezado. tipo_output 0 lista las salidas (1 a 4).",
+    "Factorización de Cholesky A = L*L' de una matriz simétrica definida positiva, sin encabezado. tipo_output 0 lista las salidas (1 a 4).",
     "\u00c1lgebra lineal",
-    [{"name": "matriz", "description": "Matriz cuadrada simetrica definida positiva, sin encabezado"},
-     {"name": "tipo_output", "description": "0:Ayuda, 1:L (triangular inferior), 2:U = L', 3:L*L', 4:Error maximo |A - L*L'| (def: 1)"}])
+    [{"name": "matriz", "description": "Matriz cuadrada simétrica definida positiva, sin encabezado"},
+     {"name": "tipo_output", "description": "0:Ayuda, 1:L (triangular inferior), 2:U = L', 3:L*L', 4:Error máximo |A - L*L'| (def: 1)"}])
 register_function("PM_Cholesky",
-    "Factorizacion de Cholesky A = L*L' de una matriz simetrica definida positiva, sin encabezado. tipo_output 0 lista las salidas (1 a 4).",
+    "Factorización de Cholesky A = L*L' de una matriz simétrica definida positiva, sin encabezado. tipo_output 0 lista las salidas (1 a 4).",
     "\u00c1lgebra lineal",
-    [{"name": "matriz", "description": "Matriz cuadrada simetrica definida positiva, sin encabezado"},
-     {"name": "tipo_output", "description": "0:Ayuda, 1:L (triangular inferior), 2:U = L', 3:L*L', 4:Error maximo |A - L*L'| (def: 1)"}])
+    [{"name": "matriz", "description": "Matriz cuadrada simétrica definida positiva, sin encabezado"},
+     {"name": "tipo_output", "description": "0:Ayuda, 1:L (triangular inferior), 2:U = L', 3:L*L', 4:Error máximo |A - L*L'| (def: 1)"}])

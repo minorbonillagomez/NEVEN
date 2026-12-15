@@ -256,13 +256,13 @@ ACP <- function(
 }
 attr(ACP, "description") = 
   list(
-        Detalle          = "Analisis de Componentes Principales [ACP]",
-        SetDatosX        = "Variables numericas, encabezado en la fila 1",
+        Detalle          = "An\u00e1lisis de Componentes Principales [ACP]",
+        SetDatosX        = "Variables num\u00e9ricas, encabezado en la fila 1",
         SetDatosY        = "No se usa en ACP (reservado)",
-        Escala           = "Escalar datos? 1:SI, 0:NO (0:Default)",
+        Escala           = "\u00bfEscalar datos? 1:S\u00cd, 0:NO (0:Default)",
         Categorica       = "Texto en los datos: 0:Auto, 1:Elegir variables, 2:Auto silencioso (0:Default)",
         Filtro           = "0:Incluir registro, 1:Excluir registro (0:Default)", 
-        TipoOutput       = "0:Ayuda, 1:Correlacion, 2:Covarianza, 3:Graf. correlaciones, 4:Cargas, 5:Coord. individuos, 6:COS2 indiv., 7:Contrib. indiv., 8:Varianza, 9:COS2 var., 10:Contrib. var., 11:Prediccion, 12:Biplot, 13:Tabla, 14:Informe visual", 
+        TipoOutput       = "0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Graf. correlaciones, 4:Cargas, 5:Coord. individuos, 6:COS2 indiv., 7:Contrib. indiv., 8:Varianza, 9:COS2 var., 10:Contrib. var., 11:Predicci\u00f3n, 12:Biplot, 13:Tabla, 14:Informe visual", 
         SetDatosPredecir = "Computar datos fuera de muestra"
       )
 attr(ACP, "category") <- "An\u00e1lisis de datos"

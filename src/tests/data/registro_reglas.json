@@ -31,6 +31,13 @@
    "esperado": "An\u00e1lisis de regresi\u00f3n con transformaci\u00f3n logar\u00edtmica"
   },
   {
+   "id": "ayuda_todas_las_tildes_enie_dieresis_y_signos",
+   "tipo": "ayuda_funcion",
+   "entrada": "\u00e1 \u00e9 \u00ed \u00f3 \u00fa \u00f1 \u00fc \u00bf \u00a1 Cuadro de argumentos: \u00bfEscalar datos? 1:S\u00cd, 0:NO. \u00a1Atenci\u00f3n con la se\u00f1al!",
+   "nombre": "J.X",
+   "esperado": "\u00e1 \u00e9 \u00ed \u00f3 \u00fa \u00f1 \u00fc \u00bf \u00a1 Cuadro de argumentos: \u00bfEscalar datos? 1:S\u00cd, 0:NO. \u00a1Atenci\u00f3n con la se\u00f1al!"
+  },
+  {
    "id": "ayuda_larga_acentos",
    "tipo": "ayuda_funcion",
    "entrada": "Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. ",

@@ -100,12 +100,12 @@ GraficoRapido <- function(SetDatosX, SetDatosY=NULL, TipoGrafico=0, Titulo="RJ2X
 }
 
 attr(GraficoRapido, "description") = list(
-  "Genera graficos rapidos para WebView2 (R base + ggplot2)",
+  "Genera gr\u00e1ficos r\u00e1pidos para WebView2 (R base + ggplot2)",
   SetDatosX="Rango con encabezados",
   SetDatosY="No utilizado",
   TipoGrafico="No utilizado",
-  Titulo="Titulo del grafico",
-  TipoOutput="0:Procedimientos, 1-6:R base (Barras/Lineas/Scatter/Hist/Box/Pie), 7-9:ggplot2"
+  Titulo="T\u00edtulo del gr\u00e1fico",
+  TipoOutput="0:Procedimientos, 1-6:R base (Barras/L\u00edneas/Scatter/Hist/Box/Pie), 7-9:ggplot2"
 )
 attr(GraficoRapido, "category") <- "Gr\u00e1ficos y mapas"
 # Nombre anterior (D6): =R.GR_QuickPlot() sigue funcionando como alias de =R.GraficoRapido().

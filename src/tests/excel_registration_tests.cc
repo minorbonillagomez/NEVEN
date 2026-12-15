@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 #include "excel_registration_text.h"
+#include "type_conversions.h"
 
 namespace rt = rj2xcl::registration_text;
 
@@ -193,4 +194,24 @@ TEST(ExcelRegistrationText, MoreThanSixteenArgumentsAreDropped) {
   const auto texts = rt::BuildRegistrationTexts("R.F", "ayuda", names, {});
   EXPECT_EQ(texts.argument_help.size(), 16u);
   EXPECT_EQ(texts.dropped_arguments, 4u);
+}
+
+TEST(ExcelRegistrationText, AccentsSurviveUtf8ToXloperUtf16) {
+  // Camino del XLL hacia xlfRegister: el texto llega en UTF-8 (protobuf) y Convert::StringToXLOPER lo pasa a UTF-16.
+  // Cubre a, e, i, o, u con tilde, enie, u con dieresis, signos de apertura y mayusculas.
+  const std::string utf8 = "\xC3\xA1 \xC3\xA9 \xC3\xAD \xC3\xB3 \xC3\xBA \xC3\xB1 \xC3\xBC \xC2\xBF \xC2\xA1 \xC3\x81 \xC3\x91";
+  const std::wstring wide = L"\u00e1 \u00e9 \u00ed \u00f3 \u00fa \u00f1 \u00fc \u00bf \u00a1 \u00c1 \u00d1";
+  const auto texts = rt::BuildRegistrationTexts("J.X", utf8, {"A"}, {utf8});
+  EXPECT_EQ(texts.function_help, utf8);
+  EXPECT_EQ(texts.argument_help[0], utf8 + "  ");  // el relleno del ultimo argumento no altera los acentos
+  for (const std::string& t : {texts.function_help, texts.argument_help[0]}) {
+    XLOPER12 x;
+    Convert::StringToXLOPER(&x, t, false);
+    ASSERT_EQ(x.xltype, static_cast<DWORD>(xltypeStr));
+    const std::wstring got(x.val.str + 1, static_cast<size_t>(x.val.str[0]));
+    EXPECT_EQ(got.substr(0, wide.size()), wide);
+    EXPECT_EQ(static_cast<int>(x.val.str[0]), rt::WideLength(t));
+    EXPECT_EQ(Convert::XLOPERToString(&x), t);
+    delete[] x.val.str;
+  }
 }
