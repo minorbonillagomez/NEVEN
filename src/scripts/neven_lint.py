@@ -8,7 +8,7 @@ Uso (desde la raiz del repositorio):
         --out-md   .agents/tasks/contrato-unico/linea-base.md
 
 Analisis estatico sobre ficheros: no arranca R, Julia, Python embebido ni Excel.
-Mide las reglas CF-01..CF-16 (report.md, seccion 5.9) ajustadas a las decisiones
+Mide las reglas CF-01..CF-17 (report.md, seccion 5.9) ajustadas a las decisiones
 D1-D6 de decisiones.md. En modo informe el codigo de salida es siempre 0, salvo
 que el propio script no pueda ejecutarse (2).
 
@@ -86,6 +86,7 @@ RULES = {
     "CF-14": "Graficos: sin BERT.graphics.device ni dispositivos graficos (png, pdf, ggsave, savefig...) fuera del helper del visor; sin lista blanca",
     "CF-15": "Julia: todo using/import de los .jl de la libreria es stdlib o paquete del entorno/sysimage de NEVEN; sin lista blanca",
     "CF-16": "Nombre publico <MOTOR>.<PROCEDIMIENTO>: PascalCase alfanumerico, sin prefijo de familia ni sufijo (.C/.D/_Studio); excluye alias y ocultos",
+    "CF-17": "Ayuda de funciones visibles: sin parametros genericos (a, x1, args, ParametroN), descripcion de 3 a 30 palabras no generica, ayuda no vacia y <= 255 por parametro, etiquetas R = formals en nombre y orden, alias heredan",
 }
 HELP_MAX = 255
 R_INTERNAL_NAMES = {"Extraer_outputs", "AD_plot_rolcor_estim_heatmap"}
@@ -291,6 +292,7 @@ def r_functions(path):
         has_cat = bool(re.search(pre + r"(?:DialogosXCL\$Categoria|[\"']category[\"'])", text))
         has_to = bool(re.search(pre + r"[\"']tipo_outputs[\"']", text))
         helps = r_help_lengths(text, name)
+        dinfo = r_description_info(text, name, r_dialogos(os.path.dirname(path)))
         if name.startswith((".", "_")) or name.startswith("R4XCL_INT") or name in R_INTERNAL_NAMES or fname.startswith("R4XCL-0-"):
             kind = "interna"
         elif name.endswith(".Studio"):
@@ -298,14 +300,17 @@ def r_functions(path):
         else:
             kind = "excel"
         out.append(dict(motor="R", name=name, file=fname, kind=kind, params=params,
-                        has_desc=has_desc, has_cat=has_cat, has_to=has_to, registered=True, helps=helps))
+                        has_desc=has_desc, has_cat=has_cat, has_to=has_to, registered=True, helps=helps, desc_info=dinfo))
     # Alias R de una linea (`Viejo <- Nuevo`, D6): el nombre viejo sigue registrado en Excel como alias.
     defs = {f["name"]: f for f in out if f["kind"] in ("excel", "studio")}
     for m in re.finditer(r"^(`?)([A-Za-z.][A-Za-z0-9._]*)\1\s*<-\s*(`?)([A-Za-z.][A-Za-z0-9._]*)\3\s*(?:#.*)?$", text, re.M):
         alias, tgt = m.group(2), m.group(4)
         if tgt in defs and alias != tgt:
+            # el alias hereda la ayuda solo si va despues del ultimo attr() del destino
+            attrs = [a.start() for a in re.finditer(r"attr\(\s*`?" + re.escape(tgt) + r"`?\s*,", text)]
             out.append(dict(motor="R", name=alias, file=fname, kind="alias", target=tgt, params=defs[tgt]["params"],
-                            has_desc=False, has_cat=False, has_to=False, registered=True, helps=[]))
+                            has_desc=False, has_cat=False, has_to=False, registered=True, helps=[],
+                            alias_antes_attr=bool(attrs) and m.start() < max(attrs)))
     return out
 
 
@@ -342,6 +347,7 @@ def jl_functions(path):
             params = parse_params(text[open_idx + 1:close_idx])
         j = idx - 1
         has_doc = j >= 0 and lines[j].rstrip().endswith('"""')
+        doc = jl_docstring(lines, j) if has_doc else None
         if name.startswith("_"):
             kind = "interna"
         elif short and any("..." in p["name"] for p in params):
@@ -351,7 +357,7 @@ def jl_functions(path):
         else:
             kind = "excel"
         out.append(dict(motor="J", name=name, file=fname, kind=kind, params=params,
-                        has_desc=has_doc, has_cat=False, has_to=False, registered=True))
+                        has_desc=has_doc, has_cat=False, has_to=False, registered=True, doc=doc))
     # Varios metodos de la misma funcion en un fichero son una sola funcion: se conserva el de mas argumentos
     merged = {}
     for f in out:
@@ -361,6 +367,7 @@ def jl_functions(path):
         else:
             keep = f if len(f["params"]) > len(g["params"]) else g
             keep["has_desc"] = f["has_desc"] or g["has_desc"]
+            keep["doc"] = f.get("doc") or g.get("doc")
             merged[f["name"]] = keep
     return list(merged.values())
 
@@ -375,6 +382,7 @@ def py_functions(path):
                      has_desc=False, has_cat=False, has_to=False, registered=False)]
     regs = {}
     helps_py = {}
+    pydesc = {}
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
             f = node.func
@@ -386,6 +394,7 @@ def py_functions(path):
                 cat = a[2].value if len(a) > 2 and isinstance(a[2], ast.Constant) else None
                 regs[a[0].value] = (bool(desc), bool(cat))
                 hl = [] if not isinstance(desc, str) else [("<funcion>", len(desc))]
+                rargs = []
                 if len(a) > 3 and isinstance(a[3], ast.List):
                     for el in a[3].elts:
                         if isinstance(el, ast.Dict):
@@ -393,7 +402,9 @@ def py_functions(path):
                                  if isinstance(k, ast.Constant) and isinstance(v, ast.Constant)}
                             if isinstance(d.get("description"), str):
                                 hl.append((str(d.get("name", "?")), len(d["description"])))
+                            rargs.append((str(d.get("name", "?")), d.get("description") if isinstance(d.get("description"), str) else ""))
                 helps_py[a[0].value] = hl
+                pydesc[a[0].value] = (desc if isinstance(desc, str) else ("" if desc is None else None), rargs)
     out = []
     defs = {}
     for node in tree.body:
@@ -442,8 +453,216 @@ def py_functions(path):
         desc, cat = regs.get(name, (False, False))
         out.append(dict(motor="P", name=name, file=fname, kind=kind, params=params,
                         has_desc=desc, has_cat=cat, has_to=False, registered=registered,
-                        helps=helps_py.get(name, [])))
+                        helps=helps_py.get(name, []), py_reg=pydesc.get(name)))
     return out
+
+
+# ---------------------------------------------------------------------------
+# CF-17: ayuda de las funciones visibles (analisis estatico de lo declarado)
+# ---------------------------------------------------------------------------
+CF17_PARAM_GENERICO = re.compile(r"^(?:a|x|x\d+|args|kwargs|\.\.\.|parametro\d*)$", re.I)
+CF17_DESC_GENERICA = {"exported function", "exported r functions", "function", "funcion", "descripcion",
+                      "description", "argument", "argumento"}
+CF17_MIN_PALABRAS, CF17_MAX_PALABRAS = 3, 30
+_DIAL_CACHE = {}
+
+
+def _r_decode(lit):
+    """Valor de un literal de cadena de R: sin comillas, con \\uXXXX y escapes simples resueltos."""
+    s = lit[1:-1]
+    s = re.sub(r"\\u\{?([0-9a-fA-F]{4})\}?", lambda m: chr(int(m.group(1), 16)), s)
+    return re.sub(r"\\(.)", lambda m: " " if m.group(1) in "nrt" else m.group(1), s)
+
+
+def r_dialogos(lib_dir):
+    """Textos de DialogosXCL (R4XCL_INT_DIALOGOS en R4XCL-0-Interno-2.R): clave -> cadena literal."""
+    path = os.path.join(lib_dir, "R4XCL-0-Interno-2.R")
+    if path not in _DIAL_CACHE:
+        d = {}
+        if os.path.isfile(path):
+            text = read_text(path)
+            m = re.search(r"R4XCL_INT_DIALOGOS\s*<-\s*function\s*\(\s*\)\s*\{", text)
+            if m:
+                for k in re.finditer(r"^\s*([A-Za-z_][A-Za-z0-9._]*)\s*=\s*(\"(?:[^\"\\]|\\.)*\")", text[m.end():], re.M):
+                    d.setdefault(k.group(1), _r_decode(k.group(2)))
+        _DIAL_CACHE[path] = d
+    return _DIAL_CACHE[path]
+
+
+def _r_value(expr, dial):
+    """Texto de una expresion R simple (literal o DialogosXCL$Clave); None si no se puede resolver."""
+    e = expr.strip()
+    if re.fullmatch(r"\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'", e, re.S):
+        return _r_decode(e)
+    m = re.fullmatch(r"DialogosXCL\$`?([A-Za-z_][A-Za-z0-9._]*)`?", e)
+    if m:
+        return dial.get(m.group(1))
+    return None
+
+
+def r_description_info(text, name, dial):
+    """attr(f, "description"): None si no existe; si es una lista, [(etiqueta o None, texto o None)] en orden;
+    si es una cadena, una lista de un solo elemento sin etiqueta; otra forma queda sin resolver (items=None)."""
+    m = re.search(r"attr\(\s*`?" + re.escape(name) + r"`?\s*,\s*(?:[\"']description[\"']|DialogosXCL\$Descripcion)\s*\)"
+                  r"\s*(?:<-|=)\s*", text)
+    if not m:
+        return None
+    i = m.end()
+    if text.startswith("list(", i):
+        close = match_paren(text, i + 4)
+        if close < 0:
+            return dict(items=None)
+        items = []
+        for it in split_top(text[i + 5:close]):
+            k = re.match(r"^`?([A-Za-z.][A-Za-z0-9._]*)`?\s*=\s*(.*)$", it, re.S)
+            items.append((k.group(1), _r_value(k.group(2), dial)) if k else (None, _r_value(it, dial)))
+        return dict(items=items)
+    if i < len(text) and text[i] in "\"'":
+        j = skip_string_or_comment(text, i)
+        return dict(items=[(None, _r_decode(text[i:j]))])
+    return dict(items=None)
+
+
+def jl_docstring(lines, j):
+    """Texto del docstring que termina en la linea j (con triple comilla), o None."""
+    last = lines[j].strip()
+    if last.startswith('"""') and last.endswith('"""') and len(last) >= 6:
+        return last[3:-3]
+    k = j - 1
+    while k >= 0 and not lines[k].lstrip().startswith('"""'):
+        k -= 1
+    if k < 0:
+        return None
+    first = lines[k].lstrip()[3:]
+    return "\n".join([first] + lines[k + 1:j] + [last[:-3]])
+
+
+def jl_doc_info(doc):
+    """Resumen (texto antes del primer encabezado, sin codigo ni firma) y bloque Arguments de un docstring."""
+    resumen, args, hay, en_args, fence = [], {}, False, False, False
+    for ln in doc.split("\n"):
+        if ln.strip().startswith("```"):
+            fence = not fence
+            continue
+        if fence:
+            continue
+        h = re.match(r"^\s*#+\s*(.*?)\s*$", ln)
+        if h:
+            en_args = bool(re.match(r"^(Arguments|Argumentos)$", h.group(1), re.I))
+            hay = hay or en_args
+            resumen.append(None)  # marca el fin del resumen
+            continue
+        if en_args:
+            b = re.match(r"^\s*[-*]\s*`?([^\s`:]+)`?\s*[:\-]\s*(.+)$", ln)
+            if b:
+                args[b.group(1)] = b.group(2).strip()
+            continue
+        if None not in resumen and not ln.startswith("    "):
+            resumen.append(ln)
+    texto = re.sub(r"\s+", " ", " ".join(x for x in resumen if x)).strip()
+    return dict(resumen=texto, args=args, hay_args=hay)
+
+
+def _p_generico(name):
+    n = name.lstrip("*")
+    if n.endswith("..."):
+        n = n[:-3] or "..."
+    return bool(CF17_PARAM_GENERICO.match(n))
+
+
+def _largo16(s):
+    return len(s.encode("utf-16-le")) // 2
+
+
+def _desc_motivos(texto, mot):
+    """Descripcion de la funcion: presente, 3-30 palabras, no generica."""
+    if not texto or not texto.strip():
+        mot["descripcion_ausente"] = True
+        return
+    t = texto.strip()
+    if t.rstrip(".").lower() in CF17_DESC_GENERICA:
+        mot["descripcion_generica"] = t
+        return
+    n = len(t.split())
+    if n < CF17_MIN_PALABRAS or n > CF17_MAX_PALABRAS:
+        mot["descripcion_palabras"] = n
+
+
+def cf17_motivos(f):
+    """Motivos de incumplimiento de CF-17 de una funcion visible: {motivo: detalle}. Vacio si cumple."""
+    mot = {}
+    if f["kind"] == "alias":
+        if f.get("alias_antes_attr"):
+            mot["alias_antes_del_attr"] = f.get("target")
+        return mot
+    nombres = [p["name"] for p in f["params"]]
+    gen = [n for n in nombres if _p_generico(n)]
+    if gen:
+        mot["parametro_generico"] = gen
+    motor = f["motor"]
+    ayudas = None  # etiqueta -> texto (None = sin resolver)
+    if motor == "R":
+        di = f.get("desc_info")
+        if di is None:
+            mot["descripcion_ausente"] = True
+            ayudas = {}
+        elif di["items"] is not None:
+            items = di["items"]
+            formales = set(nombres)
+            k = next((n for n, (lab, _) in enumerate(items) if lab not in formales), None)
+            if k is None:
+                mot["descripcion_ausente"] = True
+                resto = items
+            else:
+                texto = items[k][1]
+                if texto is not None:
+                    _desc_motivos(texto, mot)
+                resto = items[:k] + items[k + 1:]
+            etiquetas = [lab for lab, _ in resto]
+            if len(items) > 1 or k is None:
+                if etiquetas != nombres:
+                    mot["etiquetas_distintas_de_formals"] = dict(etiquetas=etiquetas, formals=nombres)
+            ayudas = {lab: v for lab, v in resto if lab is not None}
+    elif motor == "J":
+        doc = f.get("doc")
+        if not doc:
+            mot["descripcion_ausente"] = True
+            ayudas = {}
+        else:
+            info = jl_doc_info(doc)
+            _desc_motivos(info["resumen"], mot)
+            ayudas = info["args"]
+    elif motor == "P":
+        reg = f.get("py_reg")
+        if reg is None:
+            return mot
+        desc, rargs = reg
+        if desc is not None:
+            _desc_motivos(desc, mot)
+        ayudas = dict(rargs)
+        faltan = [n for n in nombres if n.lstrip("*") not in ayudas and not n.startswith("*")]
+        if faltan:
+            mot["argumentos_sin_registrar"] = faltan
+    if ayudas is not None:
+        vacias, largas = [], []
+        for n in nombres:
+            if motor == "P" and (n.startswith("*") or n not in ayudas):
+                continue  # los omitidos se informan aparte
+            if n not in ayudas:
+                vacias.append(n)
+                continue
+            v = ayudas[n]
+            if v is None:
+                continue  # texto no resoluble por analisis estatico: lo mide simular_registro.py
+            if not v.strip() or v.strip().lower() in CF17_DESC_GENERICA:
+                vacias.append(n)
+            elif _largo16(v) > HELP_MAX:
+                largas.append(n)
+        if vacias:
+            mot["ayuda_vacia_o_generica"] = vacias
+        if largas:
+            mot["ayuda_mayor_255"] = largas
+    return mot
 
 
 EXTRACT = {".r": ("R", r_functions), ".jl": ("J", jl_functions), ".py": ("P", py_functions)}
@@ -838,6 +1057,18 @@ def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, 
     ids16 = {fid(f) for f in vis}
     rules["CF-16"] = result(ids16, ids16 - ko16, ko16, None,
                             "los alias (nombre viejo) y las funciones ocultas no se miden; la lista blanca solo encoge")
+    # CF-17: ayuda de las funciones visibles (el nombre viejo, alias, hereda la del destino)
+    ko17, det17 = set(), {}
+    ids17 = {fid(f) for f in vis}
+    alias17 = [f for f in funcs if f["kind"] == "alias" and f["motor"] == "R" and not is_hidden_from_excel("R", f["name"])]
+    ids17 |= {fid(f) for f in alias17}
+    for f in vis + alias17:
+        motivos = cf17_motivos(f)
+        if motivos:
+            ko17.add(fid(f))
+            det17[fid(f)] = motivos
+    rules["CF-17"] = result(ids17, ids17 - ko17, ko17, dict(motivos=det17),
+                            "analisis estatico de lo declarado; los textos que dependen de codigo en ejecucion los mide simular_registro.py")
     # info de decisiones
     info = dict(
         D1_funciones_con_CentrarDatos=sorted({fid(f) for f in exc if any(p["name"] == "CentrarDatos" for p in f["params"])}),
@@ -946,7 +1177,7 @@ def analyze(source="repo", prod_dir=None, repo_root=REPO, with_docs=True):
 
 
 def render_md(res, prod=None):
-    L = ["# Linea base del lint de conformidad (CF-01..CF-16), modo informe", ""]
+    L = ["# Linea base del lint de conformidad (CF-01..CF-17), modo informe", ""]
     L.append(f"Fuente: {res['fuente']}. Generado por `src/scripts/neven_lint.py`. No falla: solo informa.")
     L.append("")
     L.append("Firma estandar (D1-D3): " + ", ".join(f"{i + 1} {s}" for i, s in enumerate(STD)) + "; extras desde la posicion 8.")
@@ -1039,7 +1270,7 @@ def render_md(res, prod=None):
     return "\n".join(L)
 
 
-ENFORCED = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-06", "CF-07", "CF-08", "CF-09", "CF-10", "CF-12", "CF-13", "CF-14", "CF-15", "CF-16"]
+ENFORCED = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-06", "CF-07", "CF-08", "CF-09", "CF-10", "CF-12", "CF-13", "CF-14", "CF-15", "CF-16", "CF-17"]
 SIN_LISTA_BLANCA = {"CF-13", "CF-14", "CF-15"}  # romper el registro hace que la funcion no exista: no admite excepciones
 DEFAULT_ALLOWLIST = os.path.join(SRC, "scripts", "neven_lint_allowlist.json")
 

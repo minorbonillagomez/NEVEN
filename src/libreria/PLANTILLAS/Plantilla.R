@@ -37,6 +37,16 @@ Plantilla <- function(
   data.frame(Variable = names(DT), Valor = round(as.numeric(Valores), Decimales),
              stringsAsFactors = FALSE)
 }
-attr(Plantilla, "description") <- "Medias o desviaciones estandar por columna. TipoOutput: 0=ayuda, 1=medias, 2=desviaciones"
+attr(Plantilla, "description") <- list(
+  Detalle          = "Medias o desviaciones estandar por columna de un rango",
+  SetDatosX        = "Variables numericas, encabezado en la fila 1",
+  SetDatosY        = "No se usa en esta funcion (reservado)",
+  Escala           = "Escalar datos? 1:SI, 0:NO (0:Default)",
+  Categorica       = "Texto en los datos: 0:Auto, 1:Elegir variables (0:Default)",
+  Filtro           = "0:Incluir registro, 1:Excluir registro (0:Default)",
+  TipoOutput       = "0:Ayuda, 1:Medias por columna, 2:Desviaciones estandar por columna",
+  SetDatosPredecir = "No se usa en esta funcion (reservado)",
+  Decimales        = "Cantidad de decimales del resultado (4:Default)"
+)
 attr(Plantilla, "category") <- "Plantillas"
 attr(Plantilla, "tipo_outputs") <- c("Ayuda", "Medias por columna", "Desviaciones estandar por columna")

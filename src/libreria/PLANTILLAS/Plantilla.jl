@@ -23,7 +23,19 @@ function _plantilla_datos(SetDatosX)
     datos = Float64.(M[2:end, :])
     return nombres, datos
 end
-"""Medias o desviaciones estandar por columna. TipoOutput: 0=ayuda, 1=medias, 2=desviaciones."""
+"""
+    Plantilla(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, Decimales)
+Medias o desviaciones estandar por columna de un rango.
+# Arguments
+- `SetDatosX`: Variables numericas, encabezado en la fila 1
+- `SetDatosY`: No se usa en esta funcion (reservado)
+- `Escala`: Escalar datos? 1:SI, 0:NO (0:Default)
+- `Categorica`: Texto en los datos: 0:Auto, 1:Elegir variables (0:Default)
+- `Filtro`: 0:Incluir registro, 1:Excluir registro (0:Default)
+- `TipoOutput`: 0:Ayuda, 1:Medias por columna, 2:Desviaciones estandar por columna
+- `SetDatosPredecir`: No se usa en esta funcion (reservado)
+- `Decimales`: Cantidad de decimales del resultado (4:Default)
+"""
 function Plantilla(SetDatosX, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing,
                    TipoOutput=0, SetDatosPredecir=nothing, Decimales=nothing)
     try

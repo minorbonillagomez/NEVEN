@@ -1,7 +1,7 @@
 """El lint de conformidad (Fase 0, modo informe) corre y produce el informe.
 
 No verifica conformidad: solo que el script se ejecuta sobre el repositorio, que
-no falla y que el informe Markdown y JSON contiene las reglas CF-01..CF-16.
+no falla y que el informe Markdown y JSON contiene las reglas CF-01..CF-17.
 """
 import json
 import os
@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(SRC, "scripts"))
 
 import neven_lint  # noqa: E402
 
-RULE_IDS = ["CF-%02d" % i for i in range(1, 17)]
+RULE_IDS = ["CF-%02d" % i for i in range(1, 18)]
 
 
 def test_lint_runs_and_writes_report(tmp_path):
