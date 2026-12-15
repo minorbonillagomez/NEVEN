@@ -1,0 +1,41 @@
+{
+  "id": "MT_Derivada_Julia",
+  "family": "MT",
+  "family_label": "Matematicas",
+  "name": "Derivada numerica (Julia)",
+  "description": "Derivada numerica por diferencias finitas centrales de f(x). Rangos con encabezado en la primera fila. Llamada: =J.Derivada(A1:A6,B1:B6,,,,1). Equivale a =J.JM_Calculo(X,Y,0,1) sin encabezado.",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/Diferencia_finita",
+  "languages": [
+    "julia"
+  ],
+  "function_name": "Derivada",
+  "function_name_xll": "Derivada",
+  "file": "J4XCL-MT-Matematicas.jl",
+  "categoria": "Cálculo numérico",
+  "nevenx_positions": {
+    "a0": {
+      "name": "SetDatosX",
+      "label": "Valores de x (una columna con encabezado en la primera fila)",
+      "type": "range",
+      "required": true,
+      "default": null
+    },
+    "a1": {
+      "name": "SetDatosY",
+      "label": "Valores f(x) (una columna con encabezado en la primera fila)",
+      "type": "range",
+      "required": true,
+      "default": null
+    }
+  },
+  "tipo_outputs": [
+    {
+      "id": 0,
+      "label": "Ayuda -- salidas disponibles"
+    },
+    {
+      "id": 1,
+      "label": "Derivada numerica (diferencias finitas centrales)"
+    }
+  ]
+}

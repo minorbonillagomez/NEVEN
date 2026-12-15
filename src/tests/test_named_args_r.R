@@ -7,7 +7,7 @@ library(testthat)
 .src_root <- Filter(function(d) dir.exists(file.path(d, "libreria/R")), c(getwd(), file.path(getwd(), "..")))[1]
 .src_all <- function(files) for (f in files) suppressWarnings(source(file.path(.src_root, "libreria/R", f), encoding = "UTF-8", local = FALSE))
 .src_all(c("R4XCL-0-Interno-1.R", "R4XCL-0-Interno-2.R", "R4XCL-0-Interno-3.R", "R4XCL-RG-Lineal.R"))
-.src_all(c("R4XCL-RG-ROC.R", "R4XCL-MT-Cholesky.R"))
+.src_all(c("R4XCL-MT-Cholesky.R"))
 .rango <- function(nombre, v) data.frame(V1 = c(nombre, as.character(v)), stringsAsFactors = FALSE)
 .mat_df <- function(A) {
   d <- as.data.frame(rbind(paste0("c", seq_len(ncol(A))), matrix(as.character(A), nrow(A), ncol(A))),
@@ -82,7 +82,7 @@ test_that("Nombrar por posicion de formals iguala al matching posicional", {
 .set_home <- function() {
   tmp <- file.path(tempdir(), "neven_home_named")
   dir.create(file.path(tmp, "functions"), recursive = TRUE, showWarnings = FALSE)
-  for (j in c("RG_ROC.json", "MT_Cholesky_R.json"))
+  for (j in c("MT_Cholesky_R.json"))
     file.copy(file.path(.src_root, "Install/functions", j), file.path(tmp, "functions", j), overwrite = TRUE)
   Sys.setenv(NEVEN_HOME = tmp)
 }
@@ -96,8 +96,6 @@ test_that("Despachador NevenX: formas compactadas sin nombres siguen funcionando
   A0 <- matrix(c(4, 2, 2, 2, 5, 3, 2, 3, 6), 3, 3)
   L0 <- t(chol(A0))
   y0 <- c(0, 0, 1, 1); s0 <- c(0.1, 0.4, 0.35, 0.8)
-  r <- .nevenx_dispatch("AUC", .rango("y", y0), .rango("p", s0), 2L)
-  expect_equal(r$R4XCL_AUC, 0.75, tolerance = 1e-12)
   L <- as.matrix(.nevenx_dispatch("Cholesky", .mat_df(A0), 1L)); dimnames(L) <- NULL   # a1 escalar
   expect_equal(L, L0, tolerance = 1e-12)
   L <- as.matrix(.nevenx_dispatch("Cholesky", a0 = .mat_df(A0), a2 = 1)); dimnames(L) <- NULL

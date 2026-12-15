@@ -196,9 +196,8 @@ end
 Algebra(a...) = JM_Algebra(a...)
 Calculo(a...) = JM_Calculo(a...)
 Estadistica(a...) = Descriptiva(a...)
-Clasificacion(a...) = JML_Clasificacion(a...)
 Clustering(a...) = KMedias(a...)
-Transformar(a...) = JC_Transformar(a...)
+JC_Transformar(a...) = Transformar(a...)
 Utilidades(a...) = JC_Utilidades(a...)
 # RegresionLineal esta definida en este archivo; Regresion y JML_Regresion son alias.
 JML_Regresion(a...) = RegresionLineal(a...)

@@ -140,7 +140,7 @@ Transformación y manipulación de datos tabulares.
 TipoOutput=0: lista procedimientos, 1:Transponer, 2:Ordenar, 3:Filtrar,
 4:Seleccionar, 5:Columna calculada, 6:Únicos, 7:Frecuencias, 8:Unir, 9:Pivotar
 """
-function JC_Transformar(Datos, Columna=1, Valor=nothing, TipoOutput=0)
+function Transformar(Datos, Columna=1, Valor=nothing, TipoOutput=0)
 
     TipoOutput = Int(TipoOutput)
 

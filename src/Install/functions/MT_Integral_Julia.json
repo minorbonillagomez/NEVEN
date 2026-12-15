@@ -1,0 +1,45 @@
+{
+  "id": "MT_Integral_Julia",
+  "family": "MT",
+  "family_label": "Matematicas",
+  "name": "Integral numerica (Julia)",
+  "description": "Integral numerica de f(x) por la regla del trapecio o de Simpson 1/3. Rangos con encabezado en la primera fila. Llamada: =J.Integral(A1:A6,B1:B6,,,,1). Equivale a =J.JM_Calculo(X,Y,0,2 o 3).",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/Integraci%C3%B3n_num%C3%A9rica",
+  "languages": [
+    "julia"
+  ],
+  "function_name": "Integral",
+  "function_name_xll": "Integral",
+  "file": "J4XCL-MT-Matematicas.jl",
+  "categoria": "Cálculo numérico",
+  "nevenx_positions": {
+    "a0": {
+      "name": "SetDatosX",
+      "label": "Valores de x (una columna con encabezado en la primera fila)",
+      "type": "range",
+      "required": true,
+      "default": null
+    },
+    "a1": {
+      "name": "SetDatosY",
+      "label": "Valores f(x) (una columna con encabezado en la primera fila)",
+      "type": "range",
+      "required": true,
+      "default": null
+    }
+  },
+  "tipo_outputs": [
+    {
+      "id": 0,
+      "label": "Ayuda -- salidas disponibles"
+    },
+    {
+      "id": 1,
+      "label": "Regla del trapecio"
+    },
+    {
+      "id": 2,
+      "label": "Regla de Simpson 1/3 (numero impar de puntos)"
+    }
+  ]
+}

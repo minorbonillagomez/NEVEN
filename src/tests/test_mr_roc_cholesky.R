@@ -1,4 +1,4 @@
-# Tests MR_ROC y MM_Cholesky (R4XCL-RG-ROC.R, R4XCL-MT-Cholesky.R)
+# Tests del nucleo ROC (.neven_roc_core en R4XCL-RG-Binaria.R, TipoOutput 10-12 de RegresionBinaria) y MM_Cholesky (R4XCL-MT-Cholesky.R)
 # Ejecutar desde src: Rscript -e "testthat::test_file('tests/test_mr_roc_cholesky.R')"
 library(testthat)
 
@@ -9,7 +9,7 @@ library(testthat)
   source(p, local = FALSE)
   invisible(p)
 }
-.src_fn("R4XCL-RG-ROC.R")
+for (.f in c("R4XCL-0-Interno-1.R", "R4XCL-0-Interno-2.R", "R4XCL-0-Interno-3.R", "R4XCL-RG-Binaria.R")) suppressWarnings(suppressMessages(source(file.path(.src_root, "libreria/R", .f), encoding = "UTF-8", local = FALSE)))
 .src_fn("R4XCL-MT-Cholesky.R")
 
 # Rango como llega de Excel: data.frame con el encabezado en la fila 1
@@ -33,23 +33,21 @@ y0 <- c(0, 0, 1, 1)
 s0 <- c(0.1, 0.4, 0.35, 0.8)
 
 test_that("ROC: AUC y Gini de un ejemplo calculado a mano", {
-  r <- MR_ROC(.rango("y", y0), .rango("p", s0), TipoOutput = 2)
-  expect_equal(r$R4XCL_AUC, 0.75, tolerance = 1e-12)
-  r3 <- MR_ROC(.rango("y", y0), .rango("p", s0), TipoOutput = 3)
-  expect_equal(r3$R4XCL_Valor[r3$R4XCL_Metrica == "Gini"], 0.5, tolerance = 1e-12)
-  expect_equal(r3$R4XCL_Valor[r3$R4XCL_Metrica == "N"], 4)
-  cv <- MR_ROC(.rango("y", y0), .rango("p", s0), TipoOutput = 1)
+  r <- .neven_roc_core(y0, s0, 3)
+  expect_equal(r$R4XCL_Valor[r$R4XCL_Metrica == "AUC"], 0.75, tolerance = 1e-12)
+  expect_equal(r$R4XCL_Valor[r$R4XCL_Metrica == "Gini"], 0.5, tolerance = 1e-12)
+  expect_equal(r$R4XCL_Valor[r$R4XCL_Metrica == "N"], 4)
+  cv <- .neven_roc_core(y0, s0, 1)
   expect_equal(c(cv$R4XCL_FPR[1], cv$R4XCL_TPR[1]), c(0, 0))
   expect_equal(c(tail(cv$R4XCL_FPR, 1), tail(cv$R4XCL_TPR, 1)), c(1, 1))
   expect_true(is.infinite(cv$R4XCL_Umbral[1]))
 })
 
+.auc <- function(y, s) .neven_roc_core(y, s, 2)$R4XCL_AUC
 test_that("ROC: separacion perfecta y empates", {
-  r <- MR_ROC(.rango("y", c(0, 0, 1, 1)), .rango("p", c(0.1, 0.2, 0.8, 0.9)), TipoOutput = 2)
-  expect_equal(r$R4XCL_AUC, 1)
-  r <- MR_ROC(.rango("y", c(0, 1)), .rango("p", c(0.5, 0.5)), TipoOutput = 2)
-  expect_equal(r$R4XCL_AUC, 0.5)
-  cv <- MR_ROC(.rango("y", c(0, 1)), .rango("p", c(0.5, 0.5)), TipoOutput = 1)
+  expect_equal(.auc(c(0, 0, 1, 1), c(0.1, 0.2, 0.8, 0.9)), 1)
+  expect_equal(.auc(c(0, 1), c(0.5, 0.5)), 0.5)
+  cv <- .neven_roc_core(c(0, 1), c(0.5, 0.5), 1)
   expect_equal(nrow(cv), 2)  # Inf y un solo punto por el empate
 })
 
@@ -57,38 +55,50 @@ test_that("ROC: coincide con referencia brute-force (n=200, con empates)", {
   set.seed(1)
   y <- rbinom(200, 1, 0.4)
   s <- round(runif(200) + 0.3 * y, 2)
-  r <- MR_ROC(.rango("y", y), .rango("p", s), TipoOutput = 2)
-  expect_equal(r$R4XCL_AUC, .auc_ref(y, s), tolerance = 1e-12)
+  expect_equal(.auc(y, s), .auc_ref(y, s), tolerance = 1e-12)
   # El area bajo la curva por trapecios coincide con el AUC
-  cv <- MR_ROC(.rango("y", y), .rango("p", s), TipoOutput = 1)
+  cv <- .neven_roc_core(y, s, 1)
   trap <- sum(diff(cv$R4XCL_FPR) * (head(cv$R4XCL_TPR, -1) + tail(cv$R4XCL_TPR, -1)) / 2)
-  expect_equal(trap, r$R4XCL_AUC, tolerance = 1e-12)
+  expect_equal(trap, .auc(y, s), tolerance = 1e-12)
 })
 
 test_that("ROC: umbral de Youden", {
-  r <- MR_ROC(.rango("y", y0), .rango("p", s0), TipoOutput = 4)
+  r <- .neven_roc_core(y0, s0, 4)
   # umbral 0.8: TPR 0.5, FPR 0 -> J=0.5; primer maximo
   expect_equal(r$R4XCL_Youden, 0.5, tolerance = 1e-12)
   expect_equal(r$R4XCL_Umbral, 0.8)
 })
 
-test_that("ROC: filtro, NA y errores", {
+test_that("ROC: NA descartados y errores", {
   y <- c(0, 0, 1, 1, 1, 0); s <- c(0.1, 0.4, 0.35, 0.8, NA, 0.9)
-  r9 <- MR_ROC(.rango("y", y), .rango("p", s), TipoOutput = 9)
-  expect_true(any(grepl("NA descartados: 1", r9$R4XCL_InfoEjecucion)))
-  expect_true(any(grepl("N usado: 5", r9$R4XCL_InfoEjecucion)))
-  # Filtro: excluir la ultima fila (0.9, negativo) -> vuelve al caso base
-  fl <- .rango("f", c(0, 0, 0, 0, 1, 1))
-  r <- MR_ROC(.rango("y", y), .rango("p", s), Filtro = fl, TipoOutput = 2)
-  expect_equal(r$R4XCL_AUC, 0.75, tolerance = 1e-12)
-  expect_true("R4XCL_Error" %in% names(MR_ROC(.rango("y", c(0, 1, 2)), .rango("p", c(1, 2, 3)))))
-  expect_true("R4XCL_Error" %in% names(MR_ROC(.rango("y", c(1, 1)), .rango("p", c(1, 2)))))
-  expect_true("R4XCL_Error" %in% names(MR_ROC(.rango("y", c(0, 0)), .rango("p", c(1, 2)))))
-  expect_true("R4XCL_Error" %in% names(MR_ROC(.rango("y", c(0, 1, 1)), .rango("p", c(1, 2)))))
-  expect_true("R4XCL_Error" %in% names(MR_ROC(.rango("y", y0), .rango("p", s0), TipoOutput = 7)))
-  expect_true("R4XCL_Ayuda" %in% names(MR_ROC(NULL, NULL, TipoOutput = 0)))
+  r <- .neven_roc_core(y, s, 3)
+  expect_equal(r$R4XCL_Valor[r$R4XCL_Metrica == "N"], 5)
+  chk <- function(r) expect_true("R4XCL_Error" %in% names(r))
+  chk(.neven_roc_core(c(0, 1, 2), c(1, 2, 3), 1))
+  chk(.neven_roc_core(c(1, 1), c(1, 2), 1))
+  chk(.neven_roc_core(c(0, 0), c(1, 2), 1))
+  chk(.neven_roc_core(c(0, 1, 1), c(1, 2), 1))
+  chk(.neven_roc_core(y0, s0, 7))
 })
 
+test_that("RegresionBinaria TipoOutput 10, 11 y 12 reproducen la curva, el resumen y Youden del modelo", {
+  set.seed(7)
+  n <- 150; x1 <- rnorm(n); x2 <- rnorm(n)
+  yb <- as.numeric(runif(n) < plogis(0.3 + 1.0 * x1 - 0.6 * x2))
+  .m2 <- function(hdr, vals, nc) { m <- matrix(list(), nrow = nrow(vals) + 1, ncol = nc); for (j in 1:nc) { m[1, j] <- list(hdr[j]); m[-1, j] <- as.list(vals[, j]) }; m }
+  XB <- .m2(c("x1", "x2"), cbind(x1, x2), 2); YB <- .m2("yb", matrix(yb, ncol = 1), 1)
+  p <- RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 2)[[1]]
+  expect_identical(RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 10), .neven_roc_core(yb, p, 1))
+  r11 <- RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 11)
+  expect_identical(r11, .neven_roc_core(yb, p, 3))
+  expect_equal(r11$R4XCL_Valor[r11$R4XCL_Metrica == "AUC"], .auc_ref(yb, p), tolerance = 1e-12)
+  r12 <- RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 12)
+  expect_identical(r12, .neven_roc_core(yb, p, 4))
+  cv <- RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 10)
+  expect_equal(r12$R4XCL_Youden, max(cv$R4XCL_TPR - cv$R4XCL_FPR))
+  expect_equal(c(names(r12)), c("R4XCL_Umbral", "R4XCL_TPR", "R4XCL_FPR", "R4XCL_Youden"))
+  expect_false(exists("MR_ROC", mode = "function"))
+})
 A0 <- matrix(c(4, 12, -16, 12, 37, -43, -16, -43, 98), 3, 3, byrow = TRUE)
 L0 <- matrix(c(2, 0, 0, 6, 1, 0, -8, 5, 3), 3, 3, byrow = TRUE)
 
@@ -128,17 +138,16 @@ test_that("Dispatcher: aliases y TipoOutput via .nevenx_dispatch", {
   expect_true(ok)
   tmp <- file.path(tempdir(), "neven_home_test")
   dir.create(file.path(tmp, "functions"), recursive = TRUE, showWarnings = FALSE)
-  for (j in c("RG_ROC.json", "MT_Cholesky_R.json")) {
+  for (j in c("MT_Cholesky_R.json")) {
     file.copy(file.path(.src_root, "Install/functions", j), file.path(tmp, "functions", j), overwrite = TRUE)
   }
   old <- Sys.getenv("NEVEN_HOME", unset = NA)
   Sys.setenv(NEVEN_HOME = tmp)
   on.exit(if (is.na(old)) Sys.unsetenv("NEVEN_HOME") else Sys.setenv(NEVEN_HOME = old), add = TRUE)
 
+  # Los alias ROC/AUC/CurvaROC se retiraron con MR_ROC
   r <- .nevenx_dispatch("AUC", .rango("y", y0), .rango("p", s0), 2L)
-  expect_equal(r$R4XCL_AUC, 0.75, tolerance = 1e-12)
-  r <- .nevenx_dispatch("CurvaROC", .rango("y", y0), .rango("p", s0), 1L)
-  expect_true("R4XCL_TPR" %in% names(r))
+  expect_match(r$R4XCL_Error, "no encontrado")
   # Cholesky: matriz en a0 (convencion de AD_ACP.C), TipoOutput en a2
   L <- as.matrix(.nevenx_dispatch("Cholesky", a0 = .mat_df(A0), a2 = 1))
   dimnames(L) <- NULL
@@ -154,8 +163,6 @@ test_that("Dispatcher: aliases y TipoOutput via .nevenx_dispatch", {
   # TipoOutput = 4 y ayuda por el escalar de a1
   expect_lt(.nevenx_dispatch("Cholesky", .mat_df(A0), 4L)$R4XCL_ErrorMaximo, 1e-12)
   h <- .nevenx_dispatch("Cholesky", .mat_df(A0), 0L)
-  expect_true(is.data.frame(h) && nrow(h) >= 6)
-  h <- .nevenx_dispatch("MR_ROC", NULL, NULL, 0L)
   expect_true(is.data.frame(h) && nrow(h) >= 6)
 })
 test_that("Sidecar de Cholesky: la matriz va en a0 y no en a1", {

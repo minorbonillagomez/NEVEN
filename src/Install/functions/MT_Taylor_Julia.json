@@ -1,0 +1,48 @@
+{
+  "id": "MT_Taylor_Julia",
+  "family": "MT",
+  "family_label": "Matematicas",
+  "name": "Aproximacion de Taylor (Julia)",
+  "description": "Evalua en Punto (posicion 8) el polinomio de Taylor alrededor de a = SetDatosX con coeficientes SetDatosY = [f(a), f'(a), f''(a)/2!, ...], con encabezado. Equivale a =J.JM_Calculo(a,coefs,Punto,8).",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/Serie_de_Taylor",
+  "languages": [
+    "julia"
+  ],
+  "function_name": "Taylor",
+  "function_name_xll": "Taylor",
+  "file": "J4XCL-MT-Matematicas.jl",
+  "categoria": "Cálculo numérico",
+  "nevenx_positions": {
+    "a0": {
+      "name": "SetDatosX",
+      "label": "Punto de expansion a (con encabezado)",
+      "type": "range",
+      "required": true,
+      "default": null
+    },
+    "a1": {
+      "name": "SetDatosY",
+      "label": "Coeficientes [f(a), f'(a), f''(a)/2!, ...] (con encabezado)",
+      "type": "range",
+      "required": true,
+      "default": null
+    },
+    "a7": {
+      "name": "Punto",
+      "label": "Valor de x donde se evalua el polinomio",
+      "type": "number",
+      "required": false,
+      "default": 0
+    }
+  },
+  "tipo_outputs": [
+    {
+      "id": 0,
+      "label": "Ayuda -- salidas disponibles"
+    },
+    {
+      "id": 1,
+      "label": "Polinomio de Taylor evaluado en Punto"
+    }
+  ]
+}

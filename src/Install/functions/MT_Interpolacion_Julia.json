@@ -1,0 +1,52 @@
+{
+  "id": "MT_Interpolacion_Julia",
+  "family": "MT",
+  "family_label": "Matematicas",
+  "name": "Interpolacion (Julia)",
+  "description": "Interpolacion lineal o de Lagrange de f(x) en el valor Punto (posicion 8). Rangos con encabezado en la primera fila. Equivale a =J.JM_Calculo(X,Y,Punto,6 o 7).",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/Interpolaci%C3%B3n",
+  "languages": [
+    "julia"
+  ],
+  "function_name": "Interpolacion",
+  "function_name_xll": "Interpolacion",
+  "file": "J4XCL-MT-Matematicas.jl",
+  "categoria": "Cálculo numérico",
+  "nevenx_positions": {
+    "a0": {
+      "name": "SetDatosX",
+      "label": "Valores de x (una columna con encabezado en la primera fila)",
+      "type": "range",
+      "required": true,
+      "default": null
+    },
+    "a1": {
+      "name": "SetDatosY",
+      "label": "Valores f(x) (una columna con encabezado en la primera fila)",
+      "type": "range",
+      "required": true,
+      "default": null
+    },
+    "a7": {
+      "name": "Punto",
+      "label": "Valor de x donde se interpola",
+      "type": "number",
+      "required": false,
+      "default": 0
+    }
+  },
+  "tipo_outputs": [
+    {
+      "id": 0,
+      "label": "Ayuda -- salidas disponibles"
+    },
+    {
+      "id": 1,
+      "label": "Interpolacion lineal"
+    },
+    {
+      "id": 2,
+      "label": "Interpolacion de Lagrange"
+    }
+  ]
+}

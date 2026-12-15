@@ -213,7 +213,7 @@ def _save_map(html_content, title):
     return path
 
 
-def Geodatos(latitudes, longitudes, datos, TipoOutput=1):
+def Mapa(latitudes, longitudes, datos, TipoOutput=1):
     """Visualización geoespacial interactiva.
     datos: Nx1=valor escalar, NxT=serie temporal por punto.
     TipoOutput: 0=info, 1=scatter, 2=heatmap, 3=burbujas, 4=clusters, 5=resumen
@@ -294,7 +294,16 @@ def Geodatos(latitudes, longitudes, datos, TipoOutput=1):
 
 # ─── Registro ─────────────────────────────────────────────────────────────────
 
-Geodata = Geodatos
+# Nombres anteriores: =P.Geodatos() y =P.Geodata() siguen funcionando como alias de =P.Mapa().
+Geodatos = Mapa
+Geodata = Mapa
+register_function("Mapa",
+    "Mapa geoespacial interactivo. Nx1=color escalar, NxT=series temporales en popup. TipoOutput: 0-5",
+    "Gr\u00e1ficos y mapas",
+    [{"name": "latitudes", "description": "Columna de latitudes (rango)"},
+     {"name": "longitudes", "description": "Columna de longitudes (rango)"},
+     {"name": "datos", "description": "Nx1=valor o NxT=serie temporal (rango)"},
+     {"name": "TipoOutput", "description": "0-5 (def: 1=scatter map)"}])
 register_function("Geodatos",
     "Mapa geoespacial interactivo. Nx1=color escalar, NxT=series temporales en popup. TipoOutput: 0-5",
     "Gr\u00e1ficos y mapas",

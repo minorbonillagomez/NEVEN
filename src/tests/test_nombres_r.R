@@ -18,7 +18,7 @@ for (f in c("R4XCL-0-Interno-1.R", "R4XCL-0-Interno-2.R", "R4XCL-0-Interno-3.R",
             "R4XCL-DS-Wooldridge.R", "R4XCL-FX-Aleatorios.R", "R4XCL-GR-Graficacion.R", "R4XCL-GR-Interactivos.R",
             "R4XCL-GR-PlotlyView.R", "R4XCL-GR-QuickPlot.R", "R4XCL-MT-Cholesky.R", "R4XCL-RG-2SLS.R",
             "R4XCL-RG-ArbolDecision.R", "R4XCL-RG-Binaria.R", "R4XCL-RG-DatosPanel.R", "R4XCL-RG-Econometria.R",
-            "R4XCL-RG-Lineal.R", "R4XCL-RG-Poisson.R", "R4XCL-RG-ROC.R", "R4XCL-RG-SeriesTiempo.R",
+            "R4XCL-RG-Lineal.R", "R4XCL-RG-Poisson.R", "R4XCL-RG-SeriesTiempo.R",
             "R4XCL-RG-SVM.R", "R4XCL-RG-Tobit.R", "R4XCL-ST-Multivariadas.R", "R4XCL-UT-Paquetes.R",
             "R4XCL-UT-Pivote.R", "R4XCL-MT-AlgebraLineal.R", "R4XCL-RG-ML-Avanzado.R")) .src_try(f)
 CATEGORIAS <- c("An\u00e1lisis de datos", "Regresi\u00f3n", "Series de tiempo", "\u00c1lgebra lineal", "C\u00e1lculo num\u00e9rico",
@@ -82,7 +82,7 @@ test_that("cada nombre viejo es el mismo objeto que el nuevo, con la misma descr
 })
 test_that("las funciones sin cambio de nombre llevan categoria de las 14", {
   for (f in c("ACP", "Jerarquico", "ECM", "VAR", "Descomposicion", "PropiedadesMatriz", "ResolverSistema",
-              "KNN", "RandomForest", "GradientBoosting", "RedNeuronal", "MR_ROC", "D3", "Dashboard", "Esquisse")) {
+              "KNN", "RandomForest", "GradientBoosting", "RedNeuronal", "D3", "Dashboard", "Esquisse")) {
     if (!exists(f, mode = "function")) next
     expect_true(attr(get(f), "category") %in% CATEGORIAS, info = f)
   }
@@ -115,23 +115,22 @@ test_that("RegresionBinaria y RegresionPoisson equivalen a sus nombres viejos", 
   expect_identical(RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 2), MR_Binario.C(YB, XB, 0, 0, 0, NULL, 0, 2))
   expect_identical(RegresionPoisson(YC, XB, 0, 0, 2), MR_Poisson.C(YC, XB, 0, 0, 2))
 })
-test_that("RegresionBinaria TipoOutput 10 y 11 coinciden con MR_ROC sobre las probabilidades del modelo", {
-  skip_if(!exists("RegresionBinaria") || !exists("MR_ROC"))
+test_that("RegresionBinaria TipoOutput 10, 11 y 12 usan el nucleo .neven_roc_core sobre las probabilidades del modelo y MR_ROC ya no existe", {
+  skip_if(!exists("RegresionBinaria"))
   p  <- RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 2)[[1]]
-  Pr <- data.frame(V1 = c("p", as.character(p)), stringsAsFactors = FALSE)
-  Yr <- data.frame(V1 = c("Y", as.character(yb)), stringsAsFactors = FALSE)
   curva <- RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 10)
-  expect_identical(curva, MR_ROC(Yr, Pr, TipoOutput = 1))
-  expect_identical(RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 11), MR_ROC(Yr, Pr, TipoOutput = 3))
+  expect_identical(curva, .neven_roc_core(yb, p, 1))
+  expect_identical(RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 11), .neven_roc_core(yb, p, 3))
+  expect_identical(RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 12), .neven_roc_core(yb, p, 4))
   expect_identical(MR_Binario.C(YB, XB, 0, 0, 0, NULL, 0, 11), RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 11))
-  auc <- RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 11)
-  expect_equal(auc$R4XCL_Valor[auc$R4XCL_Metrica == "AUC"], MR_ROC(Yr, Pr, TipoOutput = 2)$R4XCL_AUC)
   expect_equal(curva$R4XCL_TPR[nrow(curva)], 1)
+  expect_false(exists("MR_ROC", mode = "function"))
 })
-test_that("TipoOutput de ayuda de RegresionBinaria lista las salidas 10 y 11", {
+test_that("TipoOutput de ayuda de RegresionBinaria lista las salidas 10, 11 y 12", {
   skip_if(!exists("RegresionBinaria"))
   h <- unlist(RegresionBinaria(YB, XB, 0, 0, 0, NULL, 0, 0))
   expect_true(any(grepl("ROC", h)))
+  expect_true(any(grepl("Youden", h)))
 })
 Z <- cbind(c(rnorm(30), rnorm(30, 6)), c(rnorm(30), rnorm(30, 6)))
 ZH <- .lm2(c("a", "b"), Z, 2)
@@ -139,8 +138,8 @@ test_that("KMedias equivale a AD_KMedias.C", {
   skip_if(!exists("KMedias"))
   for (to in c(1, 2, 3)) expect_identical(KMedias(ZH, 0, 0, 2, 5, 99, 1, to), AD_KMedias.C(ZH, 0, 0, 2, 5, 99, 1, to))
 })
-test_that("KMedias TipoOutput 11 clasifica datos nuevos con el nucleo de AD_KmediasClasificar", {
-  skip_if(!exists("KMedias") || !exists("AD_KmediasClasificar"))
+test_that("KMedias TipoOutput 11 clasifica datos nuevos con el nucleo interno y AD_KmediasClasificar ya no existe", {
+  skip_if(!exists("KMedias"))
   nuevos <- .lm2(c("a", "b"), rbind(c(0, 0), c(6, 6), c(5.5, 6.5), c(-0.5, 0.3)), 2)
   cen <- as.matrix(KMedias(ZH, 0, 0, 2, 5, 99, 1, 2)[, 2:3])
   esperado <- apply(as.matrix(rbind(c(0, 0), c(6, 6), c(5.5, 6.5), c(-0.5, 0.3))), 1,
@@ -149,17 +148,63 @@ test_that("KMedias TipoOutput 11 clasifica datos nuevos con el nucleo de AD_Kmed
   expect_equal(unname(r[[1]]), unname(esperado))
   # misma salida que llamar al nucleo viejo con los centros del modelo
   cent <- as.data.frame(rbind(rep(0, 2), unname(cen)))
-  expect_identical(r, AD_KmediasClasificar(nuevos, Escala = 0, Centroides = cent, FactorMu = 0, FactorSigma = 1))
+  expect_identical(r, .neven_kmedias_clasificar(nuevos, Escala = 0, Centroides = cent, FactorMu = 0, FactorSigma = 1))
   # con Escala = 1 el modelo y los datos nuevos usan el mismo centro y escala
   r1 <- KMedias(ZH, 1, 0, 2, 5, 99, 1, 11, nuevos)
   expect_equal(sort(unique(r1[[1]])), c(1, 2))
   expect_identical(r1[[1]][2], r1[[1]][3])
   err <- KMedias(ZH, 0, 0, 2, 5, 99, 1, 11)
   expect_true("R4XCL_Error" %in% names(err))
-  # AD_KmediasClasificar queda intacta
-  expect_true(is.function(AD_KmediasClasificar))
+  # la funcion AD_KmediasClasificar se elimino (misma funcion que KMedias con SetDatosPredecir)
+  expect_false(exists("AD_KmediasClasificar", mode = "function"))
+  # SetDatosPredecir sigue en la posicion 9
+  expect_identical(names(formals(KMedias))[9], "SetDatosPredecir")
 })
-test_that("Cholesky equivale a MM_Cholesky y MR_ROC queda igual", {
+test_that("KMedias TipoOutput 5 devuelve mu y sigma reales con Escala=1 y 0/1 con Escala=0", {
+  skip_if(!exists("KMedias"))
+  r1 <- KMedias(ZH, 1, 0, 2, 5, 99, 1, 5)
+  expect_false(is.null(r1))
+  expect_equal(dim(unname(r1)), c(2, 2))
+  expect_true(all(is.finite(unlist(r1))))
+  expect_equal(unname(unlist(r1[1, ])), unname(colMeans(Z)), tolerance = 1e-8)
+  expect_equal(unname(unlist(r1[2, ])), unname(apply(Z, 2, sd)), tolerance = 1e-8)
+  r0 <- KMedias(ZH, 0, 0, 2, 5, 99, 1, 5)
+  expect_equal(unname(unlist(r0[1, ])), c(0, 0))
+  expect_equal(unname(unlist(r0[2, ])), c(1, 1))
+})
+test_that("cada funcion aleatoria lleva su propia descripcion de funcion y de argumentos", {
+  skip_if(!exists("AleatorioNormal") || !exists("AleatorioUniforme"))
+  dn <- attr(AleatorioNormal, "description"); du <- attr(AleatorioUniforme, "description")
+  expect_match(dn[[1]], "normal", ignore.case = TRUE)
+  expect_match(du[[1]], "uniforme", ignore.case = TRUE)
+  expect_false(identical(dn, du))
+  expect_identical(names(dn)[-1], names(formals(AleatorioNormal)))
+  expect_identical(names(du)[-1], names(formals(AleatorioUniforme)))
+  expect_identical(attr(FX_AleatorioNormal, "description"), dn)
+})
+test_that("MapaISO y Dummies reemplazan a MP_MapaISO03 y UT_Computo_Vars (alias del mismo objeto)", {
+  for (p in list(c("MapaISO", "MP_MapaISO03", "R4XCL-GR-Mapa.R"), c("Dummies", "UT_Computo_Vars", "R4XCL-FX-Calculos.R"))) {
+    ok <- .src_try(p[3])
+    if (!exists(p[1], mode = "function")) skip(paste("no se pudo cargar", p[3]))
+    expect_true(exists(p[2], mode = "function"), info = p[2])
+    expect_identical(get(p[1]), get(p[2]), info = p[1])
+    expect_true(attr(get(p[1]), "category") %in% CATEGORIAS, info = p[1])
+  }
+})
+test_that("el alias SeriesTiempo apunta a SeriesTemporales y los alias de ROC se retiraron", {
+  skip_if_not_installed("jsonlite")
+  a <- jsonlite::fromJSON(file.path(.src_root, "Install/functions/aliases.json"))
+  expect_identical(a$alias_to_function$SeriesTiempo, "SeriesTemporales")
+  expect_true("SeriesTiempo" %in% unlist(a$function_to_aliases$SeriesTemporales))
+  expect_false("SeriesTiempo" %in% unlist(a$function_to_aliases$ARIMA))
+  expect_identical(a$alias_to_function$MP_MapaISO03, "MapaISO")
+  expect_identical(a$alias_to_function$UT_Computo_Vars, "Dummies")
+  expect_false(any(c("ROC", "AUC", "CurvaROC") %in% names(a$alias_to_function)))
+  txt <- paste(readLines(file.path(.src_root, "libreria/R/R4XCL-0-NevenX.R")), collapse = "\n")
+  expect_match(txt, "\"SeriesTiempo\"\\s*=\\s*\"SeriesTemporales\"")
+  expect_false(grepl("MR_ROC", txt, fixed = TRUE))
+})
+test_that("Cholesky equivale a MM_Cholesky", {
   skip_if(!exists("Cholesky") || !exists("MM_Cholesky"))
   A <- data.frame(V1 = c("c1", "4", "2"), V2 = c("c2", "2", "3"), stringsAsFactors = FALSE)
   expect_identical(Cholesky(A, TipoOutput = 1), MM_Cholesky(A, TipoOutput = 1))

@@ -115,6 +115,257 @@ end
 # CÁLCULO NUMÉRICO
 # =====================================================
 
+# Nucleos de calculo numerico (movidos sin cambios desde JM_Calculo; x ya es Vector{Float64}).
+function _calc_derivada(x, VectorY, Parametro)
+    # Derivada numérica por diferencias finitas centrales
+    if isnothing(VectorY)
+        return "Error: VectorY (valores f(x)) es requerido"
+    end
+    y = Float64.(vec(VectorY))
+    n = length(x)
+    dy = zeros(n)
+    dy[1] = (y[2] - y[1]) / (x[2] - x[1])
+    dy[n] = (y[n] - y[n-1]) / (x[n] - x[n-1])
+    for i in 2:n-1
+        dy[i] = (y[i+1] - y[i-1]) / (x[i+1] - x[i-1])
+    end
+    return dy
+
+end
+function _calc_trapecio(x, VectorY, Parametro)
+    # Integral numérica — Regla del Trapecio
+    if isnothing(VectorY)
+        return "Error: VectorY (valores f(x)) es requerido"
+    end
+    y = Float64.(vec(VectorY))
+    n = length(x)
+    integral = 0.0
+    for i in 1:n-1
+        integral += (x[i+1] - x[i]) * (y[i] + y[i+1]) / 2.0
+    end
+    return integral
+
+end
+function _calc_simpson(x, VectorY, Parametro)
+    # Integral numérica — Regla de Simpson 1/3
+    if isnothing(VectorY)
+        return "Error: VectorY (valores f(x)) es requerido"
+    end
+    y = Float64.(vec(VectorY))
+    n = length(x)
+    if n < 3 || (n - 1) % 2 != 0
+        return "Error: Simpson requiere número impar de puntos (n >= 3)"
+    end
+    h = (x[end] - x[1]) / (n - 1)
+    integral = y[1] + y[n]
+    for i in 2:2:n-1
+        integral += 4.0 * y[i]
+    end
+    for i in 3:2:n-2
+        integral += 2.0 * y[i]
+    end
+    integral *= h / 3.0
+    return integral
+
+end
+function _calc_biseccion(x, VectorY, Parametro)
+    # Raíz por bisección: x=[a,b], Parametro=tolerancia
+    if length(x) < 2
+        return "Error: VectorX debe contener [a, b] (intervalo)"
+    end
+    if isnothing(VectorY)
+        return "Error: VectorY debe contener los valores f(a) y f(b)"
+    end
+    y = Float64.(vec(VectorY))
+    tol = Parametro > 0 ? Parametro : 1e-8
+    a, b = x[1], x[2]
+    fa, fb = y[1], y[2]
+    if fa * fb > 0
+        return "Error: f(a) y f(b) deben tener signos opuestos"
+    end
+    resultado = ["Iteración\ta\t\tb\t\tf(mid)"]
+    for iter in 1:100
+        mid = (a + b) / 2.0
+        # Interpolación lineal para f(mid)
+        fmid = fa + (fb - fa) * (mid - a) / (b - a)
+        push!(resultado, string(iter, "\t", round(a, digits=8), "\t", round(b, digits=8), "\t", round(fmid, digits=10)))
+        if abs(b - a) < tol
+            push!(resultado, "Raíz encontrada: " * string(round(mid, digits=10)))
+            return resultado
+        end
+        if fa * fmid < 0
+            b = mid; fb = fmid
+        else
+            a = mid; fa = fmid
+        end
+    end
+    push!(resultado, "No convergió en 100 iteraciones")
+    return resultado
+
+end
+function _calc_newton(x, VectorY, Parametro)
+    # Newton-Raphson: x=[x0], VectorY=[f(x0), f'(x0)]
+    if isnothing(VectorY)
+        return "Error: VectorY debe contener [f(x0), f'(x0)]"
+    end
+    y = Float64.(vec(VectorY))
+    tol = Parametro > 0 ? Parametro : 1e-8
+    x0 = x[1]
+    resultado = ["Iteración\tx\t\tf(x)"]
+    for iter in 1:100
+        fx = y[1]
+        fpx = y[2]
+        if abs(fpx) < 1e-15
+            push!(resultado, "Error: derivada cercana a cero")
+            return resultado
+        end
+        x1 = x0 - fx / fpx
+        push!(resultado, string(iter, "\t", round(x0, digits=8), "\t", round(fx, digits=10)))
+        if abs(x1 - x0) < tol
+            push!(resultado, "Raíz encontrada: " * string(round(x1, digits=10)))
+            return resultado
+        end
+        x0 = x1
+    end
+    push!(resultado, "No convergió en 100 iteraciones")
+    return resultado
+
+end
+function _calc_interp_lineal(x, VectorY, Parametro)
+    # Interpolación lineal en punto Parametro
+    if isnothing(VectorY)
+        return "Error: VectorY es requerido"
+    end
+    y = Float64.(vec(VectorY))
+    xp = Parametro
+    # Encontrar intervalo
+    n = length(x)
+    for i in 1:n-1
+        if x[i] <= xp <= x[i+1]
+            t = (xp - x[i]) / (x[i+1] - x[i])
+            return y[i] + t * (y[i+1] - y[i])
+        end
+    end
+    return "Error: punto fuera del rango de interpolación"
+
+end
+function _calc_lagrange(x, VectorY, Parametro)
+    # Interpolación de Lagrange en punto Parametro
+    if isnothing(VectorY)
+        return "Error: VectorY es requerido"
+    end
+    y = Float64.(vec(VectorY))
+    xp = Parametro
+    n = length(x)
+    result = 0.0
+    for i in 1:n
+        Li = 1.0
+        for j in 1:n
+            if i != j
+                Li *= (xp - x[j]) / (x[i] - x[j])
+            end
+        end
+        result += y[i] * Li
+    end
+    return result
+
+end
+function _calc_taylor(x, VectorY, Parametro)
+    # Aproximación de Taylor: coeficientes en VectorY, punto en Parametro
+    if isnothing(VectorY)
+        return "Error: VectorY debe contener coeficientes [f(a), f'(a), f''(a)/2!, ...]"
+    end
+    coefs = Float64.(vec(VectorY))
+    a = x[1]  # punto de expansión
+    xp = Parametro  # punto a evaluar
+    result = 0.0
+    for (k, c) in enumerate(coefs)
+        result += c * (xp - a)^(k-1)
+    end
+    return result
+
+end
+
+# Funciones visibles de calculo numerico (division de JM_Calculo, como JM_Algebra en J4XCL-MT-AlgebraLineal.jl).
+# Contrato de 7 posiciones (rangos con encabezado en la fila 1, ayudantes de J4XCL-0-Contrato.jl); los extras van desde la 8.
+# JM_Calculo conserva su firma (vectores sin encabezado) y delega en los mismos nucleos; Calculo sigue como alias.
+const _CALC_AYUDA_DERIVADA = String["[01] Derivada numerica (diferencias finitas centrales)"]
+const _CALC_AYUDA_INTEGRAL = String["[01] Integral numerica (regla del trapecio)", "[02] Integral numerica (regla de Simpson 1/3)"]
+const _CALC_AYUDA_RAICES = String["[01] Raiz por biseccion (SetDatosX = [a, b], SetDatosY = [f(a), f(b)])",
+                                  "[02] Raiz por Newton-Raphson (SetDatosX = [x0], SetDatosY = [f(x0), f'(x0)])"]
+const _CALC_AYUDA_INTERPOLACION = String["[01] Interpolacion lineal en Punto", "[02] Interpolacion de Lagrange en Punto"]
+const _CALC_AYUDA_TAYLOR = String["[01] Polinomio de Taylor evaluado en Punto (SetDatosX = [a], SetDatosY = coeficientes)"]
+function _calc_columna(rango, nombre)
+    _, M = _matriz_con_encabezado(rango, nombre)
+    return vec(M)
+end
+function _calc_numero(x, d, nombre)
+    x = _def(x, d)
+    if x isa Bool || !(x isa Real) || !isfinite(x)
+        throw(_NevenError(string(nombre, " debe ser un numero")))
+    end
+    return Float64(x)
+end
+function _calc_ejecutar(proc, ayuda, TipoOutput, f)
+    return _ejecutar("J", proc, function ()
+        to = _entero(TipoOutput, 0, "TipoOutput"; minimo=0, maximo=length(ayuda))
+        return to == 0 ? copy(ayuda) : f(to)
+    end)
+end
+
+"""
+    Derivada(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir)
+Derivada numerica por diferencias finitas centrales de SetDatosY = f(SetDatosX). TipoOutput 0 lista las salidas (1). Escala, Categorica, Filtro y SetDatosPredecir se ignoran.
+"""
+function Derivada(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing)
+    return _calc_ejecutar("Derivada", _CALC_AYUDA_DERIVADA, TipoOutput, to ->
+        _calc_derivada(_calc_columna(SetDatosX, "SetDatosX"), _calc_columna(SetDatosY, "SetDatosY"), 0.0))
+end
+
+"""
+    Integral(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir)
+Integral numerica de SetDatosY = f(SetDatosX) por trapecio o Simpson 1/3. TipoOutput 0 lista las salidas (1 y 2). Escala, Categorica, Filtro y SetDatosPredecir se ignoran.
+"""
+function Integral(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing)
+    return _calc_ejecutar("Integral", _CALC_AYUDA_INTEGRAL, TipoOutput, function (to)
+        x = _calc_columna(SetDatosX, "SetDatosX"); y = _calc_columna(SetDatosY, "SetDatosY")
+        return to == 1 ? _calc_trapecio(x, y, 0.0) : _calc_simpson(x, y, 0.0)
+    end)
+end
+
+"""
+    Raices(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, Tolerancia)
+Raiz de una funcion por biseccion o Newton-Raphson; Tolerancia 0 usa 1e-8. TipoOutput 0 lista las salidas (1 y 2). Escala, Categorica, Filtro y SetDatosPredecir se ignoran.
+"""
+function Raices(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing, Tolerancia=0.0)
+    return _calc_ejecutar("Raices", _CALC_AYUDA_RAICES, TipoOutput, function (to)
+        x = _calc_columna(SetDatosX, "SetDatosX"); y = _calc_columna(SetDatosY, "SetDatosY")
+        tol = _calc_numero(Tolerancia, 0.0, "Tolerancia")
+        return to == 1 ? _calc_biseccion(x, y, tol) : _calc_newton(x, y, tol)
+    end)
+end
+
+"""
+    Interpolacion(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, Punto)
+Interpolacion lineal o de Lagrange de SetDatosY = f(SetDatosX) en el valor Punto. TipoOutput 0 lista las salidas (1 y 2). Escala, Categorica, Filtro y SetDatosPredecir se ignoran.
+"""
+function Interpolacion(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing, Punto=0.0)
+    return _calc_ejecutar("Interpolacion", _CALC_AYUDA_INTERPOLACION, TipoOutput, function (to)
+        x = _calc_columna(SetDatosX, "SetDatosX"); y = _calc_columna(SetDatosY, "SetDatosY")
+        p = _calc_numero(Punto, 0.0, "Punto")
+        return to == 1 ? _calc_interp_lineal(x, y, p) : _calc_lagrange(x, y, p)
+    end)
+end
+
+"""
+    Taylor(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, Punto)
+Evalua en Punto el polinomio de Taylor alrededor de a = SetDatosX con coeficientes SetDatosY = [f(a), f'(a), f''(a)/2!, ...]. TipoOutput 0 lista las salidas (1). Escala, Categorica, Filtro y SetDatosPredecir se ignoran.
+"""
+function Taylor(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing, Punto=0.0)
+    return _calc_ejecutar("Taylor", _CALC_AYUDA_TAYLOR, TipoOutput, to ->
+        _calc_taylor(_calc_columna(SetDatosX, "SetDatosX"), _calc_columna(SetDatosY, "SetDatosY"), _calc_numero(Punto, 0.0, "Punto")))
+end
+
 """
 Cálculo numérico: derivadas, integrales, raíces, interpolación.
 TipoOutput=0: lista procedimientos, 1:Derivada, 2:Trapecio, 3:Simpson,
@@ -130,170 +381,15 @@ function JM_Calculo(VectorX, VectorY=nothing, Parametro=0.0, TipoOutput=0)
 
     x = Float64.(vec(VectorX))
 
-    if TipoOutput == 1
-        # Derivada numérica por diferencias finitas centrales
-        if isnothing(VectorY)
-            return "Error: VectorY (valores f(x)) es requerido"
-        end
-        y = Float64.(vec(VectorY))
-        n = length(x)
-        dy = zeros(n)
-        dy[1] = (y[2] - y[1]) / (x[2] - x[1])
-        dy[n] = (y[n] - y[n-1]) / (x[n] - x[n-1])
-        for i in 2:n-1
-            dy[i] = (y[i+1] - y[i-1]) / (x[i+1] - x[i-1])
-        end
-        return dy
-
-    elseif TipoOutput == 2
-        # Integral numérica — Regla del Trapecio
-        if isnothing(VectorY)
-            return "Error: VectorY (valores f(x)) es requerido"
-        end
-        y = Float64.(vec(VectorY))
-        n = length(x)
-        integral = 0.0
-        for i in 1:n-1
-            integral += (x[i+1] - x[i]) * (y[i] + y[i+1]) / 2.0
-        end
-        return integral
-
-    elseif TipoOutput == 3
-        # Integral numérica — Regla de Simpson 1/3
-        if isnothing(VectorY)
-            return "Error: VectorY (valores f(x)) es requerido"
-        end
-        y = Float64.(vec(VectorY))
-        n = length(x)
-        if n < 3 || (n - 1) % 2 != 0
-            return "Error: Simpson requiere número impar de puntos (n >= 3)"
-        end
-        h = (x[end] - x[1]) / (n - 1)
-        integral = y[1] + y[n]
-        for i in 2:2:n-1
-            integral += 4.0 * y[i]
-        end
-        for i in 3:2:n-2
-            integral += 2.0 * y[i]
-        end
-        integral *= h / 3.0
-        return integral
-
-    elseif TipoOutput == 4
-        # Raíz por bisección: x=[a,b], Parametro=tolerancia
-        if length(x) < 2
-            return "Error: VectorX debe contener [a, b] (intervalo)"
-        end
-        if isnothing(VectorY)
-            return "Error: VectorY debe contener los valores f(a) y f(b)"
-        end
-        y = Float64.(vec(VectorY))
-        tol = Parametro > 0 ? Parametro : 1e-8
-        a, b = x[1], x[2]
-        fa, fb = y[1], y[2]
-        if fa * fb > 0
-            return "Error: f(a) y f(b) deben tener signos opuestos"
-        end
-        resultado = ["Iteración\ta\t\tb\t\tf(mid)"]
-        for iter in 1:100
-            mid = (a + b) / 2.0
-            # Interpolación lineal para f(mid)
-            fmid = fa + (fb - fa) * (mid - a) / (b - a)
-            push!(resultado, string(iter, "\t", round(a, digits=8), "\t", round(b, digits=8), "\t", round(fmid, digits=10)))
-            if abs(b - a) < tol
-                push!(resultado, "Raíz encontrada: " * string(round(mid, digits=10)))
-                return resultado
-            end
-            if fa * fmid < 0
-                b = mid; fb = fmid
-            else
-                a = mid; fa = fmid
-            end
-        end
-        push!(resultado, "No convergió en 100 iteraciones")
-        return resultado
-
-    elseif TipoOutput == 5
-        # Newton-Raphson: x=[x0], VectorY=[f(x0), f'(x0)]
-        if isnothing(VectorY)
-            return "Error: VectorY debe contener [f(x0), f'(x0)]"
-        end
-        y = Float64.(vec(VectorY))
-        tol = Parametro > 0 ? Parametro : 1e-8
-        x0 = x[1]
-        resultado = ["Iteración\tx\t\tf(x)"]
-        for iter in 1:100
-            fx = y[1]
-            fpx = y[2]
-            if abs(fpx) < 1e-15
-                push!(resultado, "Error: derivada cercana a cero")
-                return resultado
-            end
-            x1 = x0 - fx / fpx
-            push!(resultado, string(iter, "\t", round(x0, digits=8), "\t", round(fx, digits=10)))
-            if abs(x1 - x0) < tol
-                push!(resultado, "Raíz encontrada: " * string(round(x1, digits=10)))
-                return resultado
-            end
-            x0 = x1
-        end
-        push!(resultado, "No convergió en 100 iteraciones")
-        return resultado
-
-    elseif TipoOutput == 6
-        # Interpolación lineal en punto Parametro
-        if isnothing(VectorY)
-            return "Error: VectorY es requerido"
-        end
-        y = Float64.(vec(VectorY))
-        xp = Parametro
-        # Encontrar intervalo
-        n = length(x)
-        for i in 1:n-1
-            if x[i] <= xp <= x[i+1]
-                t = (xp - x[i]) / (x[i+1] - x[i])
-                return y[i] + t * (y[i+1] - y[i])
-            end
-        end
-        return "Error: punto fuera del rango de interpolación"
-
-    elseif TipoOutput == 7
-        # Interpolación de Lagrange en punto Parametro
-        if isnothing(VectorY)
-            return "Error: VectorY es requerido"
-        end
-        y = Float64.(vec(VectorY))
-        xp = Parametro
-        n = length(x)
-        result = 0.0
-        for i in 1:n
-            Li = 1.0
-            for j in 1:n
-                if i != j
-                    Li *= (xp - x[j]) / (x[i] - x[j])
-                end
-            end
-            result += y[i] * Li
-        end
-        return result
-
-    elseif TipoOutput == 8
-        # Aproximación de Taylor: coeficientes en VectorY, punto en Parametro
-        if isnothing(VectorY)
-            return "Error: VectorY debe contener coeficientes [f(a), f'(a), f''(a)/2!, ...]"
-        end
-        coefs = Float64.(vec(VectorY))
-        a = x[1]  # punto de expansión
-        xp = Parametro  # punto a evaluar
-        result = 0.0
-        for (k, c) in enumerate(coefs)
-            result += c * (xp - a)^(k-1)
-        end
-        return result
-
-    else
-        return "TipoOutput no válido. Use 0 para ver procedimientos disponibles."
-    end
+    TipoOutput == 1 && return _calc_derivada(x, VectorY, Parametro)
+    TipoOutput == 2 && return _calc_trapecio(x, VectorY, Parametro)
+    TipoOutput == 3 && return _calc_simpson(x, VectorY, Parametro)
+    TipoOutput == 4 && return _calc_biseccion(x, VectorY, Parametro)
+    TipoOutput == 5 && return _calc_newton(x, VectorY, Parametro)
+    TipoOutput == 6 && return _calc_interp_lineal(x, VectorY, Parametro)
+    TipoOutput == 7 && return _calc_lagrange(x, VectorY, Parametro)
+    TipoOutput == 8 && return _calc_taylor(x, VectorY, Parametro)
+    return "TipoOutput no válido. Use 0 para ver procedimientos disponibles."
 end
 
 # =====================================================

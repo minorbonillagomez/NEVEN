@@ -85,3 +85,59 @@ end
     @test all(v -> v in CATEGORIAS, values(_neven_categorias))
     @test cat("Cholesky") != "Julia"
 end
+@testset "Transformar es la funcion real y JC_Transformar su alias" begin
+    @test isequal(Transformar(_D, 1, 1.0, 2), JC_Transformar(_D, 1, 1.0, 2))
+    @test any(l -> occursin(r"^function\s+Transformar\(", l), eachline(joinpath(lib, "J4XCL-CN-Conectividad.jl")))
+    @test any(l -> occursin(r"^JC_Transformar\(a\.\.\.\)\s*=\s*Transformar\(a\.\.\.\)", l), eachline(joinpath(lib, "functions.jl")))
+end
+@testset "JM_Calculo y Calculo delegan en Derivada, Integral, Raices, Interpolacion y Taylor (8 TipoOutput)" begin
+    col(n, v) = vcat(Any[n], Any[x for x in v])   # rango de Excel: encabezado en la fila 1
+    xs = [1.0, 2.0, 3.0, 4.0, 5.0]; ys = xs .^ 2
+    X = col("x", xs); Y = col("y", ys)
+    casos = [
+        (1, (xs, ys, 0.0),                  () -> Derivada(X, Y, 0, 0, nothing, 1)),
+        (2, (xs, ys, 0.0),                  () -> Integral(X, Y, 0, 0, nothing, 1)),
+        (3, (xs, ys, 0.0),                  () -> Integral(X, Y, 0, 0, nothing, 2)),
+        (4, ([0.0, 1.0], [-1.0, 1.0], 1e-4), () -> Raices(col("x", [0.0, 1.0]), col("f", [-1.0, 1.0]), 0, 0, nothing, 1, nothing, 1e-4)),
+        (5, ([1.0], [2.0, 4.0], 0.0),       () -> Raices(col("x", [1.0]), col("f", [2.0, 4.0]), 0, 0, nothing, 2)),
+        (6, (xs, ys, 2.5),                  () -> Interpolacion(X, Y, 0, 0, nothing, 1, nothing, 2.5)),
+        (7, (xs, ys, 2.5),                  () -> Interpolacion(X, Y, 0, 0, nothing, 2, nothing, 2.5)),
+        (8, ([0.0], [1.0, 1.0, 0.5], 1.0),  () -> Taylor(col("a", [0.0]), col("c", [1.0, 1.0, 0.5]), 0, 0, nothing, 1, nothing, 1.0)),
+    ]
+    for (t, args, nuevo) in casos
+        viejo = JM_Calculo(args..., t)
+        @test isequal(viejo, nuevo())
+        @test isequal(Calculo(args..., t), viejo)
+    end
+    @test Integral(X, Y, 0, 0, nothing, 1) == 42.0
+    @test Interpolacion(X, Y, 0, 0, nothing, 2, nothing, 2.5) == 6.25
+    @test Taylor(col("a", [0.0]), col("c", [1.0, 1.0, 0.5]), 0, 0, nothing, 1, nothing, 1.0) == 2.5
+    # TipoOutput 0 (por defecto) lista las salidas de cada funcion
+    for f in (Derivada, Integral, Raices, Interpolacion, Taylor)
+        @test f() isa Vector{String} && !isempty(f())
+        @test f(X, Y) == f()
+    end
+    @test length(Integral()) == 2 && length(Raices()) == 2 && length(Interpolacion()) == 2
+    # errores de entrada con el formato del contrato
+    @test startswith(Integral(X, Y, 0, 0, nothing, 3), "#NEVEN! J.Integral:")
+    @test startswith(Derivada(xs, ys, 0, 0, nothing, 1), "#NEVEN! J.Derivada:")   # sin encabezado
+    @test startswith(Derivada(X, nothing, 0, 0, nothing, 1), "#NEVEN! J.Derivada:")
+    @test startswith(Interpolacion(X, Y, 0, 0, nothing, 1, nothing, "a"), "#NEVEN! J.Interpolacion:")
+    # JM_Calculo conserva su firma y sus salidas de ayuda y de error
+    @test JM_Calculo(xs, ys, 0, 0) == PROC_CALCULO
+    @test isequal(JM_Calculo(xs, ys, 0, 9), "TipoOutput no v\u00e1lido. Use 0 para ver procedimientos disponibles.")
+    @test JM_Calculo(xs, nothing, 0, 1) == "Error: VectorY (valores f(x)) es requerido"
+end
+@testset "ListFunctions incluye las funciones de calculo y no Clasificacion" begin
+    nombres = Set(e[1] for e in NEVEN.ListFunctions())
+    for n in ("Derivada", "Integral", "Raices", "Interpolacion", "Taylor", "JM_Calculo", "Calculo", "Transformar", "JC_Transformar")
+        @test n in nombres
+    end
+    @test !("Clasificacion" in nombres)
+    @test !("JML_Clasificacion" in nombres)
+    cat(n) = only(filter(e -> e[1] == n, NEVEN.ListFunctions()))[3]
+    for n in ("Derivada", "Integral", "Raices", "Interpolacion", "Taylor")
+        @test cat(n) == cat("JM_Calculo")
+    end
+    @test cat("Transformar") == cat("JC_Transformar")
+end

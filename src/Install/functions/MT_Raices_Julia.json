@@ -1,0 +1,52 @@
+{
+  "id": "MT_Raices_Julia",
+  "family": "MT",
+  "family_label": "Matematicas",
+  "name": "Raiz de una funcion (Julia)",
+  "description": "Raiz por biseccion (SetDatosX=[a,b], SetDatosY=[f(a),f(b)]) o Newton-Raphson (SetDatosX=[x0], SetDatosY=[f(x0),f'(x0)]), con encabezado. Tolerancia en la posicion 8 (0 = 1e-8). Equivale a =J.JM_Calculo(X,Y,tol,4 o 5).",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/M%C3%A9todo_de_bisecci%C3%B3n",
+  "languages": [
+    "julia"
+  ],
+  "function_name": "Raices",
+  "function_name_xll": "Raices",
+  "file": "J4XCL-MT-Matematicas.jl",
+  "categoria": "Cálculo numérico",
+  "nevenx_positions": {
+    "a0": {
+      "name": "SetDatosX",
+      "label": "Intervalo [a, b] o punto inicial x0 (con encabezado)",
+      "type": "range",
+      "required": true,
+      "default": null
+    },
+    "a1": {
+      "name": "SetDatosY",
+      "label": "[f(a), f(b)] o [f(x0), f'(x0)] (con encabezado)",
+      "type": "range",
+      "required": true,
+      "default": null
+    },
+    "a7": {
+      "name": "Tolerancia",
+      "label": "Tolerancia de convergencia (0 = 1e-8)",
+      "type": "number",
+      "required": false,
+      "default": 0
+    }
+  },
+  "tipo_outputs": [
+    {
+      "id": 0,
+      "label": "Ayuda -- salidas disponibles"
+    },
+    {
+      "id": 1,
+      "label": "Biseccion"
+    },
+    {
+      "id": 2,
+      "label": "Newton-Raphson"
+    }
+  ]
+}

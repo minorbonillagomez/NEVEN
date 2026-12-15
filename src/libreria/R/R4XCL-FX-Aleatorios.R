@@ -149,15 +149,13 @@ AleatorioUniforme <- function(
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Detalle = "Genera N datos aleatorios a partir de la Función de Distribución elegida"
-
 attr(AleatorioUniforme, "description") = 
-  list(Detalle,
+  list("Genera N datos aleatorios con distribuci\u00f3n uniforme entre Min y Max",
        N = "Cantidad de Datos a Generar",
-       Min = "Valor Mínimo",
-       Max = "Valor Máximo",
-       Semilla = "Semilla de generación aleatoria (?til para re generar los mismos resultados)",
-       Histograma= "0:NO, 1:SI, ")
+       Min = "Valor M\u00ednimo",
+       Max = "Valor M\u00e1ximo",
+       Semilla = "Semilla de generaci\u00f3n aleatoria (\u00fatil para re generar los mismos resultados)",
+       Histograma= "0:NO, 1:SI")
 
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
@@ -224,15 +222,13 @@ AleatorioNormal <- function(
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Detalle = "Genera N datos aleatorios a partir de la Función de Distribución elegida"
-
-attr(AleatorioUniforme, "description") = 
-  list(Detalle,
+attr(AleatorioNormal, "description") = 
+  list("Genera N datos aleatorios con distribuci\u00f3n normal de media Mu y desviaci\u00f3n Sigma",
        N = "Cantidad de Datos a Generar",
-       Min = "Valor Mínimo",
-       Max = "Valor Máximo",
-       Semilla = "Semilla de generación aleatoria (útil para re generar los mismos resultados)",
-       Histograma= "0:NO, 1:SI, ")
+       Mu = "Media de la distribuci\u00f3n normal",
+       Sigma = "Desviaci\u00f3n est\u00e1ndar de la distribuci\u00f3n normal",
+       Semilla = "Semilla de generaci\u00f3n aleatoria (\u00fatil para re generar los mismos resultados)",
+       Histograma= "0:NO, 1:SI")
 
 Muestreo = function(SetDatos, Semilla, Porc_Muestral, TipoOutput=0)
 {

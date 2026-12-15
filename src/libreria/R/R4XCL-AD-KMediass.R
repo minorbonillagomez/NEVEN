@@ -122,8 +122,10 @@ KMedias <- function(
     } 
     else 
     { 
-      mu    <- attr(DT,"scaled:center")
-      sigma <- attr(DT,"scaled:scale")
+      # R4XCL_INT_DATOS descarta los atributos de scale(): se recalculan con los datos sin escalar
+      DT0   <- R4XCL_INT_DATOS(SetDatosX=SetDatosX, Escala=0, Filtro=Filtro)
+      mu    <- colMeans(DT0)
+      sigma <- apply(DT0, 2, sd)
       
       OutPut = rbind(mu, sigma)
     }
@@ -171,7 +173,7 @@ KMedias <- function(
     OutPut <- Extraer_outputs(res.kmns, "AD_KMedias")
     
   } else if (TipoOutput == 11){
-    # Clasificar datos nuevos con los centros del modelo ajustado: reutiliza AD_KmediasClasificar.
+    # Clasificar datos nuevos con los centros del modelo ajustado (nucleo interno .neven_kmedias_clasificar).
     # SetDatosPredecir: rango con encabezado en la fila 1 y las mismas variables que SetDatosX.
     if (is.null(SetDatosPredecir)) {
       OutPut <- data.frame(R4XCL_Error = "KMedias: TipoOutput=11 requiere SetDatosPredecir.")
@@ -186,8 +188,8 @@ KMedias <- function(
         mu    <- 0
         sigma <- 1
       }
-      OutPut <- AD_KmediasClasificar(SetDatosPredecir, Escala = Escala, Centroides = Cent,
-                                     FactorMu = mu, FactorSigma = sigma)
+      OutPut <- .neven_kmedias_clasificar(SetDatosPredecir, Escala = Escala, Centroides = Cent,
+                                          FactorMu = mu, FactorSigma = sigma)
     }
   } else if (TipoOutput > 11){   
     
@@ -220,14 +222,14 @@ attr(KMedias, "description") =
 
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
-# ALGORITMO DE K MEDIAS FUERA DE MUESTRA               +
+# ALGORITMO DE K MEDIAS FUERA DE MUESTRA (interno)      +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-AD_KmediasClasificar = function(SetDatosPredecir,
-                                Escala=0,
-                                Centroides=NULL,
-                                FactorMu=0,
-                                FactorSigma=1)
+.neven_kmedias_clasificar = function(SetDatosPredecir,
+                                     Escala=0,
+                                     Centroides=NULL,
+                                     FactorMu=0,
+                                     FactorSigma=1)
 {
   #-------------------------->>>
   # VALIDACIONES
@@ -310,15 +312,6 @@ AD_KmediasClasificar = function(SetDatosPredecir,
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
 
-attr(AD_KmediasClasificar, "description") = 
-  list(
-    Detalle            = "Algoritmo de K-Medias",
-    SetDatosPredecir   = "Datos por Analizar",
-    Centroides         = "Centros obtenidos del proceso de K-Medias",
-    Escala             = "Escalar datos? 1:SI, 0:NO (0:Default)",
-    FactorEscalamiento = "Criterio de Escalamiento Original"
-  )
 attr(KMedias, "category") <- "An\u00e1lisis de datos"
-attr(AD_KmediasClasificar, "category") <- "An\u00e1lisis de datos"
 # Nombre anterior (D6): =R.AD_KMedias.C() sigue funcionando como alias de =R.KMedias().
 AD_KMedias.C <- KMedias

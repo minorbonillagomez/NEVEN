@@ -2,6 +2,59 @@
 # MODELO BINARIO                                       +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+# NUCLEO ROC / AUC / YOUDEN (interno, no visible en Excel)
+# AUC por Mann-Whitney (rangos con empates promedio).
+# Lo usa RegresionBinaria TipoOutput 10, 11 y 12. Reemplaza a la funcion MR_ROC.
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.neven_roc_core <- function(y, s, TipoOutput = 1)
+{
+  Err <- function(msg) data.frame(R4XCL_Error = paste0("RegresionBinaria: ", msg))
+  y <- suppressWarnings(as.numeric(as.character(y)))
+  s <- suppressWarnings(as.numeric(as.character(s)))
+  if (length(y) != length(s)) {
+    return(Err(paste0("Y (", length(y), " filas) y probabilidades (", length(s), " filas) tienen distinto largo.")))
+  }
+  ok <- !is.na(y) & !is.na(s)
+  NDescartados <- sum(!ok)
+  y <- y[ok]
+  s <- s[ok]
+  if (length(y) == 0) return(Err("no hay observaciones validas."))
+  if (any(!is.finite(s))) return(Err("las probabilidades contienen valores no finitos."))
+  if (any(!(y %in% c(0, 1)))) return(Err("Y debe contener solo valores 0 y 1."))
+  n1 <- sum(y == 1)
+  n0 <- sum(y == 0)
+  if (n1 == 0) return(Err("no hay casos positivos (Y=1)."))
+  if (n0 == 0) return(Err("no hay casos negativos (Y=0)."))
+  auc <- (sum(rank(s)[y == 1]) - n1 * (n1 + 1) / 2) / (n1 * n0)
+  Umbrales <- sort(unique(s), decreasing = TRUE)
+  TP <- vapply(Umbrales, function(u) sum(s >= u & y == 1), numeric(1))
+  FP <- vapply(Umbrales, function(u) sum(s >= u & y == 0), numeric(1))
+  Curva <- data.frame(
+    R4XCL_Umbral = c(Inf, Umbrales),
+    R4XCL_FPR    = c(0, FP / n0),
+    R4XCL_TPR    = c(0, TP / n1)
+  )
+  if (TipoOutput == 1) {
+    return(Curva)
+  } else if (TipoOutput == 2) {
+    return(data.frame(R4XCL_AUC = auc))
+  } else if (TipoOutput == 3) {
+    return(data.frame(
+      R4XCL_Metrica = c("AUC", "Gini", "N", "Positivos", "Negativos"),
+      R4XCL_Valor   = c(auc, 2 * auc - 1, length(y), n1, n0)
+    ))
+  } else if (TipoOutput == 4) {
+    j <- which.max(Curva$R4XCL_TPR - Curva$R4XCL_FPR)
+    return(data.frame(
+      R4XCL_Umbral = Curva$R4XCL_Umbral[j],
+      R4XCL_TPR    = Curva$R4XCL_TPR[j],
+      R4XCL_FPR    = Curva$R4XCL_FPR[j],
+      R4XCL_Youden = Curva$R4XCL_TPR[j] - Curva$R4XCL_FPR[j]
+    ))
+  }
+  Err(paste0("TipoOutput=", TipoOutput, " no disponible."))
+}
 RegresionBinaria <- function(
     SetDatosY, 
     SetDatosX,
@@ -137,16 +190,13 @@ RegresionBinaria <- function(
     
     OutPut <- Extraer_outputs(Modelo, "MR_Binario")
     
-  }else if(TipoOutput == 10 || TipoOutput == 11){
-    # ROC y AUC del modelo: reutiliza el nucleo de MR_ROC (R4XCL-RG-ROC.R).
-    # 10 = curva ROC (umbral, FPR, TPR); 11 = resumen (AUC, Gini, N, positivos, negativos).
+  }else if(TipoOutput == 10 || TipoOutput == 11 || TipoOutput == 12){
+    # ROC del modelo (nucleo interno .neven_roc_core): 10 = curva ROC (umbral, FPR, TPR);
+    # 11 = resumen (AUC, Gini, N, positivos, negativos); 12 = umbral optimo de Youden.
     DatosY <- as.numeric(as.character(DT[,1]))
-    OutPut <- MR_ROC(
-                     data.frame(V1 = c("Y", as.character(DatosY)), stringsAsFactors = FALSE),
-                     data.frame(V1 = c("p", as.character(Y_Pred)), stringsAsFactors = FALSE),
-                     TipoOutput = ifelse(TipoOutput == 10, 1, 3)
-                    )
-  }else if(TipoOutput > 11){
+    OutPut <- .neven_roc_core(DatosY, Y_Pred,
+                              TipoOutput = c(`10` = 1, `11` = 3, `12` = 4)[[as.character(TipoOutput)]])
+  }else if(TipoOutput > 12){
     
     OutPut <- "Revisar parametros disponibles"
     

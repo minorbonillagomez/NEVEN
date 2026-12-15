@@ -2,7 +2,7 @@
 # MAPA ISO3
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-MP_MapaISO03 <- function(NombrePaises, Valores, Titulo )
+MapaISO <- function(NombrePaises, Valores, Titulo )
   {
 
   #-------------------------->>>
@@ -51,4 +51,6 @@ MP_MapaISO03 <- function(NombrePaises, Valores, Titulo )
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # FIN DE PROCEDIMIENTO
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
-attr(MP_MapaISO03, "category") <- "Gr\u00e1ficos y mapas"
+attr(MapaISO, "category") <- "Gr\u00e1ficos y mapas"
+# Nombre anterior (D6): =R.MP_MapaISO03() sigue funcionando como alias de =R.MapaISO().
+MP_MapaISO03 <- MapaISO

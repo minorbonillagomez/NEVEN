@@ -8,9 +8,9 @@ import pytest
 
 SRC = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FUNCS = os.path.join(SRC, "Install", "functions")
-NEW = ["RG_ROC.json", "MT_Cholesky_R.json", "MT_Cholesky_Julia.json", "MT_Cholesky_Python.json"]
+NEW = ["MT_Cholesky_R.json", "MT_Cholesky_Julia.json", "MT_Cholesky_Python.json"]
 LIBS = {"r": "R", "julia": "JULIA", "python": "PYTHON"}
-R_FILES = ["R4XCL-RG-ROC.R", "R4XCL-MT-Cholesky.R", "R4XCL-0-NevenX.R"]
+R_FILES = ["R4XCL-MT-Cholesky.R", "R4XCL-0-NevenX.R"]
 
 
 def _load(name):
@@ -67,21 +67,23 @@ def test_aliases_json():
         a = json.load(f)
     a2f = a["alias_to_function"]
     xll = {j.get("function_name_xll") for j in _all_sidecars().values()}
+    # MR_ROC se elimino: ROC es TipoOutput 10, 11 y 12 de RegresionBinaria
     for alias in ["ROC", "AUC", "CurvaROC"]:
-        assert a2f[alias] == "MR_ROC"
+        assert alias not in a2f
     # D6: MM_Cholesky pasa a llamarse Cholesky; el nombre viejo queda como alias
     for alias in ["Choleski", "MM_Cholesky"]:
         assert a2f[alias] == "Cholesky"
     assert "Cholesky" not in a2f
-    assert {"MR_ROC", "Cholesky"} <= xll
-    assert a["function_to_aliases"]["MR_ROC"] == ["ROC", "AUC", "CurvaROC"]
+    assert "Cholesky" in xll
+    assert "MR_ROC" not in xll
+    assert "MR_ROC" not in a["function_to_aliases"]
     assert a["function_to_aliases"]["Cholesky"] == ["Choleski", "MM_Cholesky"]
 
 
 def test_neven_aliases_table_in_dispatcher():
     text = open(os.path.join(SRC, "libreria", "R", "R4XCL-0-NevenX.R"), encoding="ascii").read()
-    for alias, fn in [("ROC", "MR_ROC"), ("AUC", "MR_ROC"), ("CurvaROC", "MR_ROC"),
-                      ("MM_Cholesky", "Cholesky"), ("Choleski", "Cholesky")]:
+    assert "MR_ROC" not in text
+    for alias, fn in [("MM_Cholesky", "Cholesky"), ("Choleski", "Cholesky")]:
         assert re.search(r'"' + alias + r'"\s*=\s*"' + fn + r'"', text), alias
 
 

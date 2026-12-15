@@ -2,7 +2,7 @@
 #  Crea conjunto de variables DUMMIES
 #------------------------------------>>> 
 
-UT_Computo_Vars <- function(SetDatosX)
+Dummies <- function(SetDatosX)
 {
   
   #-------------------------->>>   
@@ -71,9 +71,11 @@ UT_Computo_Vars <- function(SetDatosX)
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Detalle = "Realiza diversos cálculos de transformación de variables"
-attr(UT_Computo_Vars, "description" ) = 
+attr(Dummies, "description" ) = 
                                   list( 
                                        Detalle,
                                        SetDatosX = "Datos a procesar"
                                       )
-attr(UT_Computo_Vars, "category") <- "Manejo de datos"
+attr(Dummies, "category") <- "Manejo de datos"
+# Nombre anterior (D6): =R.UT_Computo_Vars() sigue funcionando como alias de =R.Dummies().
+UT_Computo_Vars <- Dummies

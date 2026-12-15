@@ -248,7 +248,7 @@
     # --- Series de Tiempo ---
     "AR"                   = "ARIMA",
     "AutoRegresivo"        = "ARIMA",
-    "SeriesTiempo"         = "ARIMA",
+    "SeriesTiempo"         = "SeriesTemporales",
     "ST_Autoregresivos"    = "ARIMA",
     "ST_SeriesTemporales"  = "SeriesTemporales",
     "ST_Filtro"            = "Suavizado",
@@ -261,9 +261,8 @@
     "Texto"                = "AnalizarTexto",
     "TM_TextMining"        = "AnalizarTexto",
     # --- Otros ---
-    "ROC"                  = "MR_ROC",
-    "AUC"                  = "MR_ROC",
-    "CurvaROC"             = "MR_ROC",
+    "MP_MapaISO03"         = "MapaISO",
+    "UT_Computo_Vars"      = "Dummies",
     "Choleski"             = "Cholesky",
     "MM_Cholesky"          = "Cholesky",
     "Algebra"              = "MM_Algebra.C"

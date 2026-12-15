@@ -21,7 +21,7 @@ CATEGORIAS = {"An\u00e1lisis de datos", "Regresi\u00f3n", "Series de tiempo", "\
 PARES = [("KMeans", "KMedias", True), ("LogisticRegression", "RegresionBinaria", True),
          ("DecisionTree", "ArbolDecision", True), ("NeuralNetwork", "RedNeuronal", True),
          ("distancia", "Distancias", True), ("DataSQL", "SQL", True), ("Timeline", "LineaTiempo", True),
-         ("Geodata", "Geodatos", True), ("PM_Cholesky", "Cholesky", True),
+         ("Geodata", "Mapa", True), ("Geodatos", "Mapa", True), ("PM_Cholesky", "Cholesky", True),
          ("instalar", "Instalar", False), ("verificar", "Verificar", False), ("paquetes", "Paquetes", False)]
 SIN_CAMBIO = ["ACP", "KNN", "RandomForest", "GradientBoosting", "SVM", "Metricas", "RegresionLineal", "Normalizar",
               "Correlacion", "Descriptiva", "DataStudio", "Dashboard", "Red", "Descomposicion", "PropiedadesMatriz",

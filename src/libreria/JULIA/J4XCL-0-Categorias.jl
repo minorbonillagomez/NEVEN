@@ -18,8 +18,6 @@ const _neven_categorias = Dict{String,String}(
     # Aprendizaje automatico
     "KNN" => "Aprendizaje autom\u00e1tico",
     "JML_KNN" => "Aprendizaje autom\u00e1tico",
-    "JML_Clasificacion" => "Aprendizaje autom\u00e1tico",
-    "Clasificacion" => "Aprendizaje autom\u00e1tico",
     "ArbolDecision" => "Aprendizaje autom\u00e1tico",
     "RandomForest" => "Aprendizaje autom\u00e1tico",
     "GradientBoosting" => "Aprendizaje autom\u00e1tico",
@@ -33,6 +31,11 @@ const _neven_categorias = Dict{String,String}(
     "JM_Algebra" => "\u00c1lgebra lineal",
     "Algebra" => "\u00c1lgebra lineal",
     # Calculo numerico
+    "Derivada" => "C\u00e1lculo num\u00e9rico",
+    "Integral" => "C\u00e1lculo num\u00e9rico",
+    "Raices" => "C\u00e1lculo num\u00e9rico",
+    "Interpolacion" => "C\u00e1lculo num\u00e9rico",
+    "Taylor" => "C\u00e1lculo num\u00e9rico",
     "JM_Calculo" => "C\u00e1lculo num\u00e9rico",
     "Calculo" => "C\u00e1lculo num\u00e9rico",
     # Ecuaciones diferenciales

@@ -10,8 +10,9 @@ SRC = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(SRC, "scripts"))
 import neven_lint  # noqa: E402
 
-# D6: ST_Autoregresivos pasa a llamarse ARIMA; "ARIMA" deja de ser alias y los demas apuntan a la funcion nueva
-ALIAS_ROTOS = ["AR", "AutoRegresivo", "SeriesTiempo", "ST_Autoregresivos"]
+# D6: ST_Autoregresivos pasa a llamarse ARIMA; "ARIMA" deja de ser alias y los demas apuntan a la funcion nueva.
+# depuracion-2 (decision 4 del autor): SeriesTiempo apunta a SeriesTemporales, no a ARIMA.
+ALIAS_ROTOS = ["AR", "AutoRegresivo", "ST_Autoregresivos"]
 DESTINO = "ARIMA"
 
 
@@ -23,6 +24,8 @@ def test_alias_json_y_tabla_r_apuntan_al_destino_correcto():
         assert data["alias_to_function"][a] == DESTINO
         assert tabla[a] == DESTINO
     assert data["function_to_aliases"][DESTINO] == ALIAS_ROTOS
+    assert data["alias_to_function"]["SeriesTiempo"] == "SeriesTemporales"
+    assert tabla["SeriesTiempo"] == "SeriesTemporales"
 
 
 def test_sidecar_series_tiempo_usa_el_nombre_exacto():
