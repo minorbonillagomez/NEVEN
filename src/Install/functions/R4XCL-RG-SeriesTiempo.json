@@ -66,7 +66,7 @@
                            "tier":  2
                        }
                    ],
-    "function_name_xll":  "ST_AutoRegresivos",
+    "function_name_xll":  "ST_Autoregresivos",
     "nevenx_positions":  {
                              "a0":  {
                                         "name":  "SetDatosX",

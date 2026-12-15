@@ -1,7 +1,7 @@
 """Lint obligatorio (Fase 1, C5): neven_lint.py --enforce falla solo para violaciones nuevas.
 
 La linea base se congela en scripts/neven_lint_allowlist.json. Una funcion, sidecar, alias o
-fichero nuevo que incumpla CF-01..CF-10 o CF-12 y no este en la lista blanca hace fallar el test.
+fichero nuevo que incumpla CF-01..CF-10, CF-12 o CF-16 y no este en la lista blanca hace fallar el test.
 Las plantillas de libreria/PLANTILLAS cumplen las reglas sin lista blanca.
 """
 import json
@@ -169,3 +169,47 @@ def test_cf15_using_de_paquete_ausente_falla_sin_lista_blanca(tmp_path):
 def test_cf15_el_repo_real_cumple_sin_lista_blanca():
     res = neven_lint.analyze("repo", None, neven_lint.REPO, with_docs=False)
     assert res["reglas"]["CF-15"]["lista_no_cumplen"] == [], res["reglas"]["CF-15"].get("detalle")
+
+
+def _fn_nombre(nombre):
+    return (nombre + " <- function(SetDatosX, SetDatosY = NULL, Escala = 0, Categorica = 0, Filtro = NULL,\n"
+            "                    TipoOutput = 0, SetDatosPredecir = NULL) {\n  SetDatosX\n}\n"
+            'attr(' + nombre + ', "description") <- list(Detalle = "Funcion de prueba")\n'
+            'attr(' + nombre + ', "category") <- "Pruebas"\n'
+            'attr(' + nombre + ', "tipo_outputs") <- c("Ayuda")\n')
+
+
+def test_cf16_nombre_con_prefijo_de_familia_o_snake_case_falla(tmp_path):
+    for i, nombre in enumerate(("Foo_Bar", "MR_Nueva", "ST_Nueva", "foo", "Foo.C", "Foo.D")):
+        res = _analyze(_repo_con(tmp_path / str(i), _fn_nombre(nombre)))
+        nuevas, _ = neven_lint.enforce(res, {"reglas": {}})
+        assert "R:" + nombre in nuevas.get("CF-16", []), nombre
+
+
+def test_cf16_nombre_pascal_case_pasa(tmp_path):
+    res = _analyze(_repo_con(tmp_path, _fn_nombre("RegresionNueva2")))
+    assert "R:RegresionNueva2" not in res["reglas"]["CF-16"]["lista_no_cumplen"]
+
+
+def test_cf16_ocultas_y_alias_no_se_miden(tmp_path):
+    root = _repo_con(tmp_path, _fn_nombre("Visible") + "AD_viejo <- Visible\n")
+    with open(os.path.join(root, "src", "libreria", "R", "R4XCL-ZZ-Oculta.R"), "w", encoding="ascii", newline="\n") as f:
+        f.write(_fn_nombre("UC_EjemploX"))
+    res = _analyze(root)
+    ko = res["reglas"]["CF-16"]["lista_no_cumplen"]
+    assert "R:AD_viejo" not in ko and "R:UC_EjemploX" not in ko
+
+
+def test_cf16_lista_blanca_no_cubre_nombres_nuevos_y_solo_encoge():
+    allow = _allowlist()["reglas"]["CF-16"]
+    res = neven_lint.analyze("repo", None, neven_lint.REPO, with_docs=False)
+    actual = set(res["reglas"]["CF-16"]["lista_no_cumplen"])
+    assert actual <= set(allow)
+    assert "CF-16" in neven_lint.ENFORCED and "CF-16" not in neven_lint.SIN_LISTA_BLANCA
+
+
+def test_cf16_lista_de_ocultas_basica():
+    h = neven_lint.is_hidden_from_excel
+    assert h("R", "Dashboard.Studio") and h("J", "ACP_Studio") and h("R", "r_object_to_slots")
+    assert h("P", "quarto_render") and h("P", "ai_chat") and h("P", "check_package")
+    assert not h("R", "quarto_render") and not h("R", "ACP")

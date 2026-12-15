@@ -33,10 +33,10 @@
     "Davidson": "DavidsonMacKinnon",
     "MacKinnon": "DavidsonMacKinnon",
     
-    "AR": "ST_AutoRegresivos",
-    "AutoRegresivo": "ST_AutoRegresivos",
-    "ARIMA": "ST_AutoRegresivos",
-    "SeriesTiempo": "ST_AutoRegresivos",
+    "AR": "ST_Autoregresivos",
+    "AutoRegresivo": "ST_Autoregresivos",
+    "ARIMA": "ST_Autoregresivos",
+    "SeriesTiempo": "ST_Autoregresivos",
     "Cointegracion": "ECM",
     "ErrorCorrection": "ECM",
     "VectorAR": "VAR",
@@ -71,7 +71,7 @@
     "MR_SVM": ["SVM", "SupportVector"],
     "DavidsonMacKinnon": ["Davidson", "MacKinnon"],
     
-    "ST_AutoRegresivos": ["AR", "AutoRegresivo", "ARIMA", "SeriesTiempo"],
+    "ST_Autoregresivos": ["AR", "AutoRegresivo", "ARIMA", "SeriesTiempo"],
     "ECM": ["Cointegracion", "ErrorCorrection"],
     "VAR": ["VectorAR"],
     

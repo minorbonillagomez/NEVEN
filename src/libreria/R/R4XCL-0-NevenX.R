@@ -236,10 +236,10 @@
     "MacKinnon"     = "DavidsonMacKinnon",
     
     # --- Series de Tiempo (ST_) ---
-    "AR"            = "ST_AutoRegresivos",
-    "AutoRegresivo" = "ST_AutoRegresivos",
-    "ARIMA"         = "ST_AutoRegresivos",
-    "SeriesTiempo"  = "ST_AutoRegresivos",
+    "AR"            = "ST_Autoregresivos",
+    "AutoRegresivo" = "ST_Autoregresivos",
+    "ARIMA"         = "ST_Autoregresivos",
+    "SeriesTiempo"  = "ST_Autoregresivos",
     "Cointegracion" = "ECM",
     "ErrorCorrection" = "ECM",
     "VectorAR"      = "VAR",

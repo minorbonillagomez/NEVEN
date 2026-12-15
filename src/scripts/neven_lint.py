@@ -8,11 +8,11 @@ Uso (desde la raiz del repositorio):
         --out-md   .agents/tasks/contrato-unico/linea-base.md
 
 Analisis estatico sobre ficheros: no arranca R, Julia, Python embebido ni Excel.
-Mide las reglas CF-01..CF-15 (report.md, seccion 5.9) ajustadas a las decisiones
+Mide las reglas CF-01..CF-16 (report.md, seccion 5.9) ajustadas a las decisiones
 D1-D6 de decisiones.md. En modo informe el codigo de salida es siempre 0, salvo
 que el propio script no pueda ejecutarse (2).
 
-Modo --enforce (Fase 1, C5): compara las violaciones actuales de CF-01..CF-10 y CF-12
+Modo --enforce (Fase 1, C5): compara las violaciones actuales de CF-01..CF-10, CF-12 y CF-16
 con la lista blanca (CF-13, CF-14 y CF-15 se exigen sin lista blanca) src/scripts/neven_lint_allowlist.json (generada desde la linea base
 con --write-allowlist). Sale con 1 si hay una violacion que no esta en la lista blanca,
 es decir, una funcion, sidecar, alias o fichero nuevo que incumple el contrato. CF-11
@@ -45,6 +45,30 @@ SYNONYMS = {
 }
 SYN_TO_STD = {s: k for k, v in SYNONYMS.items() for s in v}
 MAX_ARITY = 16
+# CF-16: patron <MOTOR>.<PROCEDIMIENTO>. El nombre publico (sin el prefijo del motor) es
+# PascalCase alfanumerico, sin prefijo de familia ni sufijo.
+NAME_PATTERN = re.compile(r"^[A-Z][A-Za-z0-9]*$")
+FAMILY_PREFIXES = ("AD_", "MR_", "ST_", "MM_", "JM_", "JML_", "JO_", "JC_", "DB_", "DS_", "FX_", "GR_", "MP_",
+                   "TM_", "UT_", "UC_", "RG_", "PM_")
+# Funciones que el XLL no muestra en Excel (Core/include/excel_visibility.h, FEAT-005): no se miden en CF-16.
+HIDDEN_SUFFIXES = (".Studio", "_Studio")
+HIDDEN_PREFIXES = ("NEVEN.pluto_", "UT_INSTALACION_", "UC_Ejemplo")
+HIDDEN_NAMES = {"r_object_to_slots", "AD_prueba"}
+HIDDEN_NAMES_P = {"render_plot", "check_package", "get_available_packages"}
+HIDDEN_PREFIXES_P = ("quarto_", "ai_")
+
+
+def is_hidden_from_excel(motor, name):
+    """True si la funcion no se muestra en Excel (misma lista que excel_visibility.h)."""
+    if name.endswith(HIDDEN_SUFFIXES) or name.startswith(HIDDEN_PREFIXES) or name in HIDDEN_NAMES:
+        return True
+    return motor == "P" and (name in HIDDEN_NAMES_P or name.startswith(HIDDEN_PREFIXES_P))
+
+
+def cf16_ok(name):
+    return bool(NAME_PATTERN.match(name)) and not name.startswith(FAMILY_PREFIXES)
+
+
 RULES = {
     "CF-01": "Nombre publico unico por motor; sin colision entre alias y funcion real",
     "CF-02": "Firma estandar: las 7 posiciones fijas en orden (D1-D3); extras solo desde la 8",
@@ -61,6 +85,7 @@ RULES = {
     "CF-13": "Ayuda de la funcion y de cada argumento <= 255 caracteres (limite de xlfRegister; sin lista blanca)",
     "CF-14": "Graficos: sin BERT.graphics.device ni dispositivos graficos (png, pdf, ggsave, savefig...) fuera del helper del visor; sin lista blanca",
     "CF-15": "Julia: todo using/import de los .jl de la libreria es stdlib o paquete del entorno/sysimage de NEVEN; sin lista blanca",
+    "CF-16": "Nombre publico <MOTOR>.<PROCEDIMIENTO>: PascalCase alfanumerico, sin prefijo de familia ni sufijo (.C/.D/_Studio); excluye alias y ocultos",
 }
 HELP_MAX = 255
 R_INTERNAL_NAMES = {"Extraer_outputs", "AD_plot_rolcor_estim_heatmap"}
@@ -683,7 +708,7 @@ def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, 
     r_names = {x.lower() for x in names_by_lang["R"]}
     ok6, ko6, det6 = set(), set(), {}
     for a, t in sorted(aliases.items()):
-        if t.lower() in r_names:
+        if t in names_by_lang["R"]:  # sensible a mayusculas: el dispatcher usa exists()
             ok6.add(a)
         else:
             ko6.add(a)
@@ -779,6 +804,12 @@ def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, 
     rules["CF-15"] = result([i["file"] for i in f15], {i["file"] for i in f15} - ko15, ko15,
                             dict(paquetes={i["file"]: i["paquetes_no_disponibles"] for i in f15 if i.get("paquetes_no_disponibles")}),
                             "un using/import de un paquete ausente del entorno hace fallar la carga del fichero completo")
+    # CF-16: nombre publico <MOTOR>.<PROCEDIMIENTO>
+    vis = [f for f in exc if not is_hidden_from_excel(f["motor"], f["name"])]
+    ko16 = {fid(f) for f in vis if not cf16_ok(f["name"])}
+    ids16 = {fid(f) for f in vis}
+    rules["CF-16"] = result(ids16, ids16 - ko16, ko16, None,
+                            "los alias (nombre viejo) y las funciones ocultas no se miden; la lista blanca solo encoge")
     # info de decisiones
     info = dict(
         D1_funciones_con_CentrarDatos=sorted({fid(f) for f in exc if any(p["name"] == "CentrarDatos" for p in f["params"])}),
@@ -887,7 +918,7 @@ def analyze(source="repo", prod_dir=None, repo_root=REPO, with_docs=True):
 
 
 def render_md(res, prod=None):
-    L = ["# Linea base del lint de conformidad (CF-01..CF-15), modo informe", ""]
+    L = ["# Linea base del lint de conformidad (CF-01..CF-16), modo informe", ""]
     L.append(f"Fuente: {res['fuente']}. Generado por `src/scripts/neven_lint.py`. No falla: solo informa.")
     L.append("")
     L.append("Firma estandar (D1-D3): " + ", ".join(f"{i + 1} {s}" for i, s in enumerate(STD)) + "; extras desde la posicion 8.")
@@ -980,7 +1011,7 @@ def render_md(res, prod=None):
     return "\n".join(L)
 
 
-ENFORCED = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-06", "CF-07", "CF-08", "CF-09", "CF-10", "CF-12", "CF-13", "CF-14", "CF-15"]
+ENFORCED = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-06", "CF-07", "CF-08", "CF-09", "CF-10", "CF-12", "CF-13", "CF-14", "CF-15", "CF-16"]
 SIN_LISTA_BLANCA = {"CF-13", "CF-14", "CF-15"}  # romper el registro hace que la funcion no exista: no admite excepciones
 DEFAULT_ALLOWLIST = os.path.join(SRC, "scripts", "neven_lint_allowlist.json")
 
