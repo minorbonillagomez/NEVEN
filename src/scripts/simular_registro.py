@@ -174,6 +174,8 @@ def evaluar(motor, nombre, descripcion, args):
 R_RUNNER = r'''
 options(warn = -1)
 args <- commandArgs(TRUE); dir <- args[1]; startup <- args[2]; out <- args[3]
+# args[4] == "1": ControlR anterior a depuracion-2, que ignora una description de una sola cadena
+legacy <- length(args) >= 4L && identical(args[4], "1")
 Sys.setenv(NEVEN_HOME = dirname(dir))
 jstr <- function(s) {
   s <- enc2utf8(as.character(s)); if (length(s) == 0L || is.na(s[1L])) s <- ""
@@ -187,7 +189,7 @@ jstr <- function(s) {
   paste0('"', paste(p, collapse = ""), '"')
 }
 errores <- character()
-for (f in list.files(dir, pattern = "\\.R$", full.names = TRUE)) {
+for (f in list.files(dir, pattern = "\\.[Rr]$", full.names = TRUE)) {
   tryCatch(suppressMessages(suppressWarnings(capture.output(source(f, local = FALSE, encoding = "UTF-8")))),
            error = function(e) errores <<- c(errores, paste0(basename(f), ": ", substr(conditionMessage(e), 1, 200))))
 }
@@ -201,7 +203,9 @@ for (e in ex) {
 fl <- NEVEN$list.functions()
 items <- vapply(fl, function(e) {
   an <- vapply(e$arguments, function(a) jstr(a$name), "")
-  ds <- vapply(e$attributes$description, function(d) jstr(d), "")
+  dd <- e$attributes$description
+  if (legacy && !is.list(dd) && length(dd) == 1L) dd <- NULL
+  ds <- vapply(dd, function(d) jstr(d), "")
   paste0('{"name":', jstr(e$name), ',"args":[', paste(an, collapse = ","), '],"description":[', paste(ds, collapse = ","),
          '],"category":', jstr(e$attributes$category), '}')
 }, "")
@@ -284,7 +288,7 @@ def _buscar_julia():
     return shutil.which("julia") or (JULIA_FALLBACK if os.path.isfile(JULIA_FALLBACK) else None)
 
 
-def ejecutar_motor(motor, repo_root, trabajo, exe=None, sysimage=SYSIMAGE, timeout=900):
+def ejecutar_motor(motor, repo_root, trabajo, exe=None, sysimage=SYSIMAGE, timeout=900, startup_r=None, controlr_base=False):
     """Corre el motor sobre la copia de la libreria y devuelve el dict del runner."""
     src = os.path.join(repo_root, "src")
     sub = dict(R="R", J="JULIA", P="PYTHON")[motor]
@@ -297,7 +301,8 @@ def ejecutar_motor(motor, repo_root, trabajo, exe=None, sysimage=SYSIMAGE, timeo
         exe = exe or _buscar_rscript()
         runner = os.path.join(trabajo, "runner.R")
         open(runner, "w", encoding="ascii", newline="\n").write(R_RUNNER)
-        cmd = [exe, "--vanilla", runner, copia, os.path.join(src, "startup", "startup.r"), salida]
+        cmd = [exe, "--vanilla", runner, copia, startup_r or os.path.join(src, "startup", "startup.r"), salida,
+               "1" if controlr_base else "0"]
     elif motor == "J":
         exe = exe or _buscar_julia()
         runner = os.path.join(trabajo, "runner.jl")
@@ -330,14 +335,15 @@ def visibles(repo_root):
     return out
 
 
-def simular(repo_root, motores=("R", "J", "P"), exes=None, sysimage=SYSIMAGE):
+def simular(repo_root, motores=("R", "J", "P"), exes=None, sysimage=SYSIMAGE, startup_r=None, controlr_base=False):
     """Devuelve dict(motor -> dict(funciones=[...], errores_carga=[...], faltan=[...]))."""
     exes = exes or {}
     vis = visibles(repo_root)
     res = {}
     with tempfile.TemporaryDirectory(prefix="neven_simreg_") as trabajo:
         for m in motores:
-            crudo = ejecutar_motor(m, repo_root, trabajo, exes.get(m), sysimage)
+            crudo = ejecutar_motor(m, repo_root, trabajo, exes.get(m), sysimage,
+                                   startup_r=startup_r, controlr_base=controlr_base)
             presentes = set()
             filas = []
             for f in sorted(crudo["funciones"], key=lambda x: (x["name"].lower(), x["name"])):
@@ -404,6 +410,9 @@ def main(argv=None):
     ap.add_argument("--python")
     ap.add_argument("--sysimage", default=SYSIMAGE)
     ap.add_argument("--estricto", action="store_true", help="sale con 1 si hay hallazgos")
+    ap.add_argument("--startup-r", help="startup.r a usar en el motor R (por defecto el del repo), p. ej. el de produccion")
+    ap.add_argument("--controlr-base", action="store_true",
+                    help="emula el ControlR anterior a esta rama: ignora una description de una sola cadena")
     a = ap.parse_args(argv)
     mal = verificar_casos_dorados()
     if mal:
@@ -412,7 +421,8 @@ def main(argv=None):
     motores = tuple(m for m in a.solo.upper().split(",") if m in ("R", "J", "P"))
     exes = {k: v for k, v in (("R", a.rscript), ("J", a.julia), ("P", a.python)) if v}
     try:
-        res = simular(os.path.abspath(a.repo_root), motores, exes, a.sysimage)
+        res = simular(os.path.abspath(a.repo_root), motores, exes, a.sysimage,
+                      startup_r=a.startup_r, controlr_base=a.controlr_base)
     except (RuntimeError, OSError, subprocess.SubprocessError, ValueError) as e:
         print(f"simular_registro: error de ejecucion: {e}", file=sys.stderr)
         return 2

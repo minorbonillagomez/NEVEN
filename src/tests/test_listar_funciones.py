@@ -26,7 +26,8 @@ def test_reglas_del_header_coinciden_con_el_lint():
                 ("R", "NEVEN.pluto_x"), ("R", "UT_INSTALACION_Julia"), ("R", "UC_Ejemplo1"),
                 ("P", "render_plot"), ("P", "check_package"), ("P", "get_available_packages"),
                 ("P", "quarto_render"), ("P", "ai_chat"), ("R", "quarto_render"), ("R", "ai_chat"),
-                ("R", "render_plot"), ("R", "RegresionLineal"), ("P", "KMedias"), ("J", "Cholesky")]
+                ("R", "render_plot"), ("R", "RegresionLineal"), ("P", "KMedias"), ("J", "Cholesky"),
+                ("R", "GraficoInteractivo"), ("R", "GR_GraficoInteractivo"), ("J", "JML_Clasificacion"), ("J", "Clasificacion")]
     for motor, name in muestras:
         assert lf.is_hidden(rules, motor, name) == neven_lint.is_hidden_from_excel(motor, name), (motor, name)
 

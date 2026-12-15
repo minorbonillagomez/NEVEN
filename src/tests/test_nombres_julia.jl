@@ -128,13 +128,13 @@ end
     @test isequal(JM_Calculo(xs, ys, 0, 9), "TipoOutput no v\u00e1lido. Use 0 para ver procedimientos disponibles.")
     @test JM_Calculo(xs, nothing, 0, 1) == "Error: VectorY (valores f(x)) es requerido"
 end
-@testset "ListFunctions incluye las funciones de calculo y no Clasificacion" begin
+@testset "ListFunctions incluye las funciones de calculo y Clasificacion (el XLL la oculta)" begin
     nombres = Set(e[1] for e in NEVEN.ListFunctions())
     for n in ("Derivada", "Integral", "Raices", "Interpolacion", "Taylor", "JM_Calculo", "Calculo", "Transformar", "JC_Transformar")
         @test n in nombres
     end
-    @test !("Clasificacion" in nombres)
-    @test !("JML_Clasificacion" in nombres)
+    @test "Clasificacion" in nombres
+    @test "JML_Clasificacion" in nombres
     cat(n) = only(filter(e -> e[1] == n, NEVEN.ListFunctions()))[3]
     for n in ("Derivada", "Integral", "Raices", "Interpolacion", "Taylor")
         @test cat(n) == cat("JM_Calculo")

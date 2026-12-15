@@ -53,7 +53,8 @@ FAMILY_PREFIXES = ("AD_", "MR_", "ST_", "MM_", "JM_", "JML_", "JO_", "JC_", "DB_
 # Funciones que el XLL no muestra en Excel (Core/include/excel_visibility.h, FEAT-005): no se miden en CF-16.
 HIDDEN_SUFFIXES = (".Studio", "_Studio")
 HIDDEN_PREFIXES = ("NEVEN.pluto_", "UT_INSTALACION_", "UC_Ejemplo")
-HIDDEN_NAMES = {"r_object_to_slots", "AD_prueba"}
+HIDDEN_NAMES = {"r_object_to_slots", "AD_prueba",
+                "GraficoInteractivo", "GR_GraficoInteractivo", "JML_Clasificacion", "Clasificacion"}
 HIDDEN_NAMES_P = {"render_plot", "check_package", "get_available_packages"}
 HIDDEN_PREFIXES_P = ("quarto_", "ai_")
 

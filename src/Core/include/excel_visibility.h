@@ -54,6 +54,11 @@ inline bool IsHiddenFromExcel(const std::string& prefix, const std::string& name
   // Studio wrappers and helpers of the other layers.
   if (EndsWith(name, ".Studio") || EndsWith(name, "_Studio")) return true;
   if (name == "r_object_to_slots" || name == "AD_prueba") return true;
+  // Hidden by the author (depuracion-2): still callable by name. GraficoInteractivo is covered by Studio.
+  if (name == "GraficoInteractivo" || name == "GR_GraficoInteractivo" ||
+      name == "JML_Clasificacion" || name == "Clasificacion") {
+    return true;
+  }
   if (StartsWith(name, "NEVEN.pluto_") || StartsWith(name, "UT_INSTALACION_") ||
       StartsWith(name, "UC_Ejemplo")) {
     return true;

@@ -18,6 +18,8 @@ const _neven_categorias = Dict{String,String}(
     # Aprendizaje automatico
     "KNN" => "Aprendizaje autom\u00e1tico",
     "JML_KNN" => "Aprendizaje autom\u00e1tico",
+    "JML_Clasificacion" => "Aprendizaje autom\u00e1tico",
+    "Clasificacion" => "Aprendizaje autom\u00e1tico",
     "ArbolDecision" => "Aprendizaje autom\u00e1tico",
     "RandomForest" => "Aprendizaje autom\u00e1tico",
     "GradientBoosting" => "Aprendizaje autom\u00e1tico",

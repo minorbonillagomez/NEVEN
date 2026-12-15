@@ -35,7 +35,7 @@ const _B = [1.0, 2.0]
 function casos()
     c = Tuple{String,Function}[]
     for t in 0:9
-        # JML_Clasificacion se elimino (depuracion-2): sus casos de julia_antes.json ya no se capturan
+        push!(c, ("JML_Clasificacion:X,Y,3,$t", () -> JML_Clasificacion(_X, _Y, 3, t)))
         push!(c, ("JML_Clustering:X,2,12345,$t", () -> JML_Clustering(_X, 2, 12345, t)))
         push!(c, ("JML_Estadistica:X,Y,$t", () -> JML_Estadistica(_X, _Y, t)))
         push!(c, ("JM_Calculo:V,W,0.5,$t", () -> JM_Calculo(_V, _W, 0.5, t)))

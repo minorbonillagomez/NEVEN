@@ -273,6 +273,7 @@ end
 @neven_alias Algebra JM_Algebra
 @neven_alias Calculo JM_Calculo
 @neven_alias Estadistica Descriptiva
+@neven_alias Clasificacion JML_Clasificacion
 @neven_alias Clustering KMedias
 @neven_alias JC_Transformar Transformar
 @neven_alias Utilidades JC_Utilidades

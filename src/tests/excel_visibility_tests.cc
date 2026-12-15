@@ -20,6 +20,14 @@ TEST(ExcelVisibility, HidesStudioWrappersAndHelpers) {
   }
 }
 
+TEST(ExcelVisibility, HidesFunctionsHiddenByTheAuthor) {
+  EXPECT_TRUE(IsHiddenFromExcel("R", "GraficoInteractivo"));
+  EXPECT_TRUE(IsHiddenFromExcel("R", "GR_GraficoInteractivo"));
+  EXPECT_TRUE(IsHiddenFromExcel("J", "JML_Clasificacion"));
+  EXPECT_TRUE(IsHiddenFromExcel("J", "Clasificacion"));
+  EXPECT_FALSE(IsHiddenFromExcel("J", "KNN"));
+  EXPECT_FALSE(IsHiddenFromExcel("R", "Grafico"));
+}
 TEST(ExcelVisibility, HidesPythonOnlyHelpers) {
   for (const char* n : {"render_plot", "check_package", "get_available_packages",
                         "quarto_render", "ai_chat"}) {

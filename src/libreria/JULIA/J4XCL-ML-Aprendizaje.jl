@@ -11,6 +11,17 @@ using Random
 # PROCEDIMIENTOS DISPONIBLES
 # =====================================================
 
+const PROC_CLASIFICACION = [
+    "[01] K-Nearest Neighbors (KNN) — Clasificación",
+    "[02] KNN — Predicción fuera de muestra",
+    "[03] Regresión Lineal (mínimos cuadrados)",
+    "[04] Predicción Regresión Lineal",
+    "[05] Coeficientes y R²",
+    "[06] Residuos del modelo",
+    "[07] Matriz de Confusión",
+    "[08] Métricas de Clasificación (Accuracy, Precision, Recall)"
+]
+
 const PROC_CLUSTERING = [
     "[01] K-Medias (Lloyd)",
     "[02] Centros de los Clusters",
@@ -31,7 +42,193 @@ const PROC_ESTADISTICA = [
     "[08] Detección de Outliers (IQR)"
 ]
 
-# JML_Clasificacion (KNN, regresion lineal, confusion y metricas) se elimino: sus metodos estan en KNN y RegresionLineal.
+# JML_Clasificacion no se muestra en Excel (excel_visibility.h): sigue invocable por nombre. Sus metodos estan en KNN y RegresionLineal.
+# =====================================================
+# CLASIFICACIÓN Y REGRESIÓN
+# =====================================================
+
+"""
+Clasificación y regresión: KNN, regresión lineal, métricas.
+TipoOutput=0: lista procedimientos, 1:KNN, 2:KNN predict, 3:RegLineal,
+4:Predicción, 5:Coefs+R², 6:Residuos, 7:Confusión, 8:Métricas
+"""
+function JML_Clasificacion(SetDatosX, SetDatosY=nothing, K=3, TipoOutput=0)
+
+    TipoOutput = Int(TipoOutput)
+
+    if TipoOutput == 0
+        return PROC_CLASIFICACION
+    end
+
+    X = Float64.(SetDatosX)
+    if !isnothing(SetDatosY)
+        Y = vec(SetDatosY)
+    end
+
+    if TipoOutput == 1
+        # KNN Clasificación — entrenamiento + clasificación in-sample
+        if isnothing(SetDatosY)
+            return "Error: SetDatosY (etiquetas) es requerido"
+        end
+        k = Int(K)
+        n = size(X, 1)
+        predicciones = similar(Y)
+
+        for i in 1:n
+            distancias = [sqrt(sum((X[i,:] .- X[j,:]).^2)) for j in 1:n if j != i]
+            indices = sortperm(distancias)[1:min(k, length(distancias))]
+            # Ajustar índices (saltamos i)
+            adj_indices = Int[]
+            count = 0
+            for j in 1:n
+                if j != i
+                    count += 1
+                    if count in indices
+                        push!(adj_indices, j)
+                    end
+                end
+            end
+            # Voto mayoritario
+            votos = Y[adj_indices]
+            predicciones[i] = _modo(votos)
+        end
+
+        accuracy = sum(predicciones .== Y) / n
+        resultado = vcat(
+            ["=== KNN Clasificación (K=$k) ==="],
+            ["Accuracy in-sample: " * string(round(accuracy * 100, digits=2)) * "%"],
+            ["Obs\tReal\tPredicho"],
+            [string(i, "\t", Y[i], "\t", predicciones[i]) for i in 1:min(n, 50)]
+        )
+        return resultado
+
+    elseif TipoOutput == 2
+        # KNN Predicción fuera de muestra
+        # X = datos de entrenamiento, Y = etiquetas, K = k
+        # SetDatosX debe tener los datos nuevos como últimas filas
+        return "Use JML_Clasificacion con datos de entrenamiento. Predicción OOS requiere datos separados."
+
+    elseif TipoOutput == 3
+        # Regresión Lineal por mínimos cuadrados: Y = Xβ + ε
+        if isnothing(SetDatosY)
+            return "Error: SetDatosY es requerido"
+        end
+        y = Float64.(vec(Y))
+        n = size(X, 1)
+        # Agregar columna de unos (intercepto)
+        X_aug = hcat(ones(n), X)
+        # β = (X'X)⁻¹X'y
+        beta = X_aug \ y
+        y_hat = X_aug * beta
+        residuos = y .- y_hat
+        ss_res = sum(residuos.^2)
+        ss_tot = sum((y .- mean(y)).^2)
+        r2 = 1.0 - ss_res / ss_tot
+
+        resultado = vcat(
+            ["=== REGRESIÓN LINEAL ==="],
+            ["R² = " * string(round(r2, digits=6))],
+            ["R² ajustado = " * string(round(1.0 - (1.0 - r2) * (n - 1) / (n - size(X_aug, 2)), digits=6))],
+            ["Error estándar = " * string(round(sqrt(ss_res / (n - size(X_aug, 2))), digits=6))],
+            [""],
+            ["Coeficiente\tValor"],
+            ["Intercepto\t" * string(round(beta[1], digits=6))],
+            [string("β", i, "\t", round(beta[i+1], digits=6)) for i in 1:length(beta)-1]
+        )
+        return resultado
+
+    elseif TipoOutput == 4
+        # Predicción con regresión lineal
+        if isnothing(SetDatosY)
+            return "Error: SetDatosY es requerido para estimar coeficientes"
+        end
+        y = Float64.(vec(Y))
+        n = size(X, 1)
+        X_aug = hcat(ones(n), X)
+        beta = X_aug \ y
+        y_hat = X_aug * beta
+        return y_hat
+
+    elseif TipoOutput == 5
+        # Coeficientes y R²
+        if isnothing(SetDatosY)
+            return "Error: SetDatosY es requerido"
+        end
+        y = Float64.(vec(Y))
+        n = size(X, 1)
+        X_aug = hcat(ones(n), X)
+        beta = X_aug \ y
+        y_hat = X_aug * beta
+        ss_res = sum((y .- y_hat).^2)
+        ss_tot = sum((y .- mean(y)).^2)
+        r2 = 1.0 - ss_res / ss_tot
+        return vcat([r2], beta)
+
+    elseif TipoOutput == 6
+        # Residuos
+        if isnothing(SetDatosY)
+            return "Error: SetDatosY es requerido"
+        end
+        y = Float64.(vec(Y))
+        n = size(X, 1)
+        X_aug = hcat(ones(n), X)
+        beta = X_aug \ y
+        return y .- X_aug * beta
+
+    elseif TipoOutput == 7
+        # Matriz de confusión
+        if isnothing(SetDatosY)
+            return "Error: SetDatosY es requerido (formato: [real, predicho])"
+        end
+        real = Y
+        # Usar K como columna de predicciones si es vector
+        if isa(K, AbstractArray)
+            pred = vec(K)
+        else
+            return "Error: Pase las predicciones en el parámetro K"
+        end
+        clases = sort(unique(vcat(real, pred)))
+        nc = length(clases)
+        cm = zeros(Int, nc, nc)
+        for i in 1:length(real)
+            ri = findfirst(==(real[i]), clases)
+            pi = findfirst(==(pred[i]), clases)
+            if !isnothing(ri) && !isnothing(pi)
+                cm[ri, pi] += 1
+            end
+        end
+        resultado = vcat(
+            ["=== MATRIZ DE CONFUSIÓN ==="],
+            ["Real\\Pred\t" * join(string.(clases), "\t")],
+            [string(clases[i], "\t", join(cm[i,:], "\t")) for i in 1:nc]
+        )
+        return resultado
+
+    elseif TipoOutput == 8
+        # Métricas de clasificación
+        if isnothing(SetDatosY)
+            return "Error: SetDatosY es requerido"
+        end
+        real = Y
+        if isa(K, AbstractArray)
+            pred = vec(K)
+        else
+            return "Error: Pase las predicciones en el parámetro K"
+        end
+        n = length(real)
+        accuracy = sum(real .== pred) / n
+        resultado = [
+            "Accuracy = " * string(round(accuracy * 100, digits=2)) * "%",
+            "N = " * string(n),
+            "Correctos = " * string(sum(real .== pred)),
+            "Incorrectos = " * string(sum(real .!= pred))
+        ]
+        return resultado
+
+    else
+        return "TipoOutput no válido. Use 0 para ver procedimientos disponibles."
+    end
+end
 
 # Helper: moda de un vector
 function _modo(v)
