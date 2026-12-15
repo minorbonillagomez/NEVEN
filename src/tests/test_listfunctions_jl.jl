@@ -1,4 +1,4 @@
-﻿# ListFunctions de Julia (asistente de funciones de Excel): nombres de parametros y descripcion limpia.
+# ListFunctions de Julia (asistente de funciones de Excel): nombres de parametros y descripcion limpia.
 # Ejecutar desde src, con la sysimage de NEVEN:
 #   julia -J C:\NEVEN\neven_julia.dll tests/test_listfunctions_jl.jl
 # Sale con 1 si algo falla.
@@ -35,18 +35,19 @@ ConArgs(datos, k=2) = datos
 OtroAlias(a...) = ConArgs(a...)
 const LISTA = NEVEN.ListFunctions()
 entrada(n) = only(filter(e -> e[1] == n, LISTA))
+nombres_arg(e) = [first(split(a, '\x1f')) for a in e[4:end]]
 @testset "ListFunctions" begin
     @test all(e -> e isa Vector{String} && length(e) >= 3 && e[3] == "Julia", LISTA)
     @test !any(e -> startswith(e[1], "_"), LISTA)
     acp = entrada("ACP")
-    @test acp[4:end] == ["SetDatosX", "SetDatosY", "Escala", "Categorica", "Filtro", "TipoOutput", "SetDatosPredecir"]
+    @test nombres_arg(acp) == ["SetDatosX", "SetDatosY", "Escala", "Categorica", "Filtro", "TipoOutput", "SetDatosPredecir"]
     @test startswith(acp[2], "Analisis de Componentes Principales")
     @test !occursin("```", acp[2]) && !occursin('\n', acp[2])
     knn = entrada("KNN")
-    @test knn[4:end] == ["SetDatosX", "SetDatosY", "K", "TipoOutput"]
+    @test nombres_arg(knn) == ["SetDatosX", "SetDatosY", "K", "TipoOutput"]
     @test !occursin("```", knn[2])
     opt = entrada("Optimizar")      # funcion real (el alias es JO_Optimizar)
-    @test opt[4:end] == ["Matriz", "Vector", "Parametro", "MaxIter", "TipoOutput"]
+    @test nombres_arg(opt) == ["Matriz", "Vector", "Tasa", "MaxIter", "TipoOutput"]
     @test startswith(opt[2], "Optimizaci")
     @test entrada("Dummy0")[4:end] == String[]
     @test entrada("Dummy0")[2] == "Sin argumentos."
@@ -72,5 +73,6 @@ end
     @test entrada("Regresion")[4:end] == entrada("RegresionLineal")[4:end]
     # compatibilidad: una funcion sin bloque Arguments entrega solo nombres, sin \x1f
     @test !any(occursin('\x1f', s) for s in entrada("SinDoc"))
-    @test !any(occursin('\x1f', s) for s in entrada("ACP")[4:end])
+    # una funcion visible con bloque Arguments (FEAT-005) entrega ayuda para cada argumento
+    @test all(occursin('\x1f', s) for s in entrada("ACP")[4:end])
 end

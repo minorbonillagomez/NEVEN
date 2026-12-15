@@ -25,11 +25,16 @@ const PROC_OPTIMIZACION = [
 # =====================================================
 
 """
-Optimización matemática: gradiente, Newton, simplex, programación lineal.
-TipoOutput=0: lista procedimientos, 1:Gradiente, 2:Momentum, 3:Newton,
-4:Sección Áurea, 5:Simplex, 6:NNLS, 7:QP
+Optimizacion matematica: descenso de gradiente, Newton, seccion aurea, simplex, minimos cuadrados no negativos y programacion cuadratica.
+
+# Arguments
+- `Matriz`: Matriz numerica sin encabezado; segun TipoOutput es A, el intervalo [a, b] o las restricciones.
+- `Vector`: Vector numerico sin encabezado; segun TipoOutput es b, las evaluaciones [f(a), f(b)] o los costos c.
+- `Tasa`: Tasa de aprendizaje (TipoOutput 1, 2, 6 y 7) o tolerancia (4). Default 0.01.
+- `MaxIter`: Maximo de iteraciones (Default 1000).
+- `TipoOutput`: 0 lista los procedimientos. 1 gradiente, 2 momentum, 3 Newton, 4 seccion aurea, 5 simplex, 6 minimos cuadrados no negativos, 7 programacion cuadratica.
 """
-function Optimizar(Matriz, Vector=nothing, Parametro=0.01, MaxIter=1000, TipoOutput=0)
+function Optimizar(Matriz, Vector=nothing, Tasa=0.01, MaxIter=1000, TipoOutput=0)
 
     TipoOutput = Int(TipoOutput)
 
@@ -45,7 +50,7 @@ function Optimizar(Matriz, Vector=nothing, Parametro=0.01, MaxIter=1000, TipoOut
             return "Error: Vector (b) es requerido"
         end
         b = Float64.(vec(Vector))
-        lr = Float64(Parametro)
+        lr = Float64(Tasa)
         n = size(A, 1)
         x = zeros(n)
         max_iter = Int(MaxIter)
@@ -79,7 +84,7 @@ function Optimizar(Matriz, Vector=nothing, Parametro=0.01, MaxIter=1000, TipoOut
             return "Error: Vector (b) es requerido"
         end
         b = Float64.(vec(Vector))
-        lr = Float64(Parametro)
+        lr = Float64(Tasa)
         beta = 0.9  # momentum coefficient
         n = size(A, 1)
         x = zeros(n)
@@ -142,7 +147,7 @@ function Optimizar(Matriz, Vector=nothing, Parametro=0.01, MaxIter=1000, TipoOut
             return "Error: Matriz debe contener [a, b] (intervalo de búsqueda)"
         end
         a, b_val = M[1], M[2]
-        tol = Float64(Parametro) > 0 ? Float64(Parametro) : 1e-6
+        tol = Float64(Tasa) > 0 ? Float64(Tasa) : 1e-6
         max_iter = Int(MaxIter)
         phi = (sqrt(5.0) - 1.0) / 2.0
 
@@ -260,7 +265,7 @@ function Optimizar(Matriz, Vector=nothing, Parametro=0.01, MaxIter=1000, TipoOut
         max_iter = Int(MaxIter)
 
         # Algoritmo de proyección de gradiente
-        lr = Float64(Parametro) > 0 ? Float64(Parametro) : 0.001
+        lr = Float64(Tasa) > 0 ? Float64(Tasa) : 0.001
         for iter in 1:max_iter
             grad = A' * (A * x - b)
             x_new = max.(0.0, x - lr * grad)
@@ -289,7 +294,7 @@ function Optimizar(Matriz, Vector=nothing, Parametro=0.01, MaxIter=1000, TipoOut
         c = Float64.(vec(Vector))
         n = size(Q, 1)
         x = zeros(n)
-        lr = Float64(Parametro) > 0 ? Float64(Parametro) : 0.01
+        lr = Float64(Tasa) > 0 ? Float64(Tasa) : 0.01
         max_iter = Int(MaxIter)
 
         for iter in 1:max_iter

@@ -1,12 +1,10 @@
 """
-    InteresCompuesto(capital, tasa, periodos)
+Calcula el monto final con interes compuesto, redondeado a 2 decimales.
 
-Calcula el interes compuesto.
-- capital: Monto inicial en la moneda local (ej: 1000)
-- tasa: Tasa de interes por periodo como decimal (ej: 0.05 = 5%)
-- periodos: Numero de periodos de capitalizacion (ej: 12 meses)
-
-Uso en Excel: =J.InteresCompuesto(1000, 0.05, 12)
+# Arguments
+- `capital`: Monto inicial en la moneda local, por ejemplo 1000.
+- `tasa`: Tasa de interes por periodo como decimal, por ejemplo 0.05 para 5%.
+- `periodos`: Numero de periodos de capitalizacion, por ejemplo 12 meses.
 """
 function InteresCompuesto(capital, tasa, periodos)
     return round(capital * (1 + tasa) ^ periodos, digits=2)

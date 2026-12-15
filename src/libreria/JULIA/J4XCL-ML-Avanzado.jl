@@ -110,8 +110,13 @@ end
 # === KNN ======================================================================
 
 """
-    KNN(X, Y, K=5, TipoOutput=1)
-K-Nearest Neighbors. K=vecinos, TipoOutput: 0=info 1=metricas 2=distancias 3=pred 4=confusion 5=resumen
+K vecinos mas cercanos (KNN) para clasificacion: metricas, distancias, predicciones y matriz de confusion.
+
+# Arguments
+- `SetDatosX`: Matriz numerica de variables explicativas, sin encabezado.
+- `SetDatosY`: Vector con la clase de cada fila de SetDatosX.
+- `K`: Numero de vecinos (Default 5).
+- `TipoOutput`: 0 lista las salidas. 1 metricas (Default), 2 distancias promedio, 3 predicciones, 4 matriz de confusion, 5 resumen.
 """
 function KNN(SetDatosX, SetDatosY, K=5, TipoOutput=1)
     X = Float64.(SetDatosX)
@@ -211,8 +216,13 @@ function _rf_pred(node::_RFNode, x)
 end
 
 """
-    RandomForest(X, Y, n_arboles=100, TipoOutput=1)
-Random Forest. n_arboles=cantidad de arboles. TipoOutput: 0=info 1=metricas 2=importancia 3=pred 4=confusion 5=resumen
+Random Forest para clasificacion: metricas, importancia de variables, predicciones y matriz de confusion.
+
+# Arguments
+- `SetDatosX`: Matriz numerica de variables explicativas, sin encabezado.
+- `SetDatosY`: Vector con la clase de cada fila de SetDatosX.
+- `n_arboles`: Cantidad de arboles (Default 100).
+- `TipoOutput`: 0 lista las salidas. 1 metricas (Default), 2 importancia, 3 predicciones, 4 matriz de confusion, 5 resumen.
 """
 function RandomForest(SetDatosX, SetDatosY, n_arboles=100, TipoOutput=1)
     X = Float64.(SetDatosX); y = vec(SetDatosY)
@@ -309,8 +319,13 @@ end
 # === ARBOL DE DECISION ========================================================
 
 """
-    ArbolDecision(X, Y, max_depth=5, TipoOutput=1)
-Arbol de Decision CART. max_depth=profundidad. TipoOutput: 0=info 1=metricas 2=importancia 3=pred 4=confusion 5=resumen
+Arbol de decision CART para clasificacion: metricas, importancia de variables, predicciones y matriz de confusion.
+
+# Arguments
+- `SetDatosX`: Matriz numerica de variables explicativas, sin encabezado.
+- `SetDatosY`: Vector con la clase de cada fila de SetDatosX.
+- `max_depth`: Profundidad maxima del arbol (Default 5).
+- `TipoOutput`: 0 lista las salidas. 1 metricas (Default), 2 importancia, 3 predicciones, 4 matriz de confusion, 5 resumen.
 """
 function ArbolDecision(SetDatosX, SetDatosY, max_depth=5, TipoOutput=1)
     X = Float64.(SetDatosX); y = vec(SetDatosY); n = size(X,1)
@@ -379,8 +394,13 @@ function _gb_pred_stump(s::_GBStump, X)
 end
 
 """
-    GradientBoosting(X, Y, n_estimadores=100, TipoOutput=1)
-NEVEN-Boost: Gradient Boosting propio. n_estimadores=stumps. TipoOutput: 0=info 1=metricas 2=importancia 3=pred 4=confusion 5=html
+Gradient Boosting propio de NEVEN (stumps) para clasificacion: metricas, importancia, predicciones, matriz de confusion e informe HTML.
+
+# Arguments
+- `SetDatosX`: Matriz numerica de variables explicativas, sin encabezado.
+- `SetDatosY`: Vector con la clase de cada fila de SetDatosX.
+- `n_estimadores`: Cantidad de stumps (Default 100).
+- `TipoOutput`: 0 lista las salidas. 1 metricas (Default), 2 importancia, 3 predicciones, 4 matriz de confusion, 5 informe HTML.
 """
 function GradientBoosting(SetDatosX, SetDatosY, n_estimadores=100, TipoOutput=1)
     X = Float64.(SetDatosX); y_raw = vec(SetDatosY); n, p = size(X)
@@ -477,8 +497,13 @@ end
 # === RED NEURONAL =============================================================
 
 """
-    RedNeuronal(X, Y, n_ocultas=50, TipoOutput=1)
-Red neuronal 1 capa oculta (sigmoid). n_ocultas=neuronas. TipoOutput: 0=info 1=metricas 2=arquitectura 3=pred 4=confusion 5=html
+Red neuronal de una capa oculta (sigmoide) para clasificacion: metricas, arquitectura, predicciones, matriz de confusion e informe HTML.
+
+# Arguments
+- `SetDatosX`: Matriz numerica de variables explicativas, sin encabezado.
+- `SetDatosY`: Vector con la clase de cada fila de SetDatosX.
+- `n_ocultas`: Neuronas de la capa oculta (Default 50).
+- `TipoOutput`: 0 lista las salidas. 1 metricas (Default), 2 arquitectura, 3 predicciones, 4 matriz de confusion, 5 informe HTML.
 """
 function RedNeuronal(SetDatosX, SetDatosY, n_ocultas=50, TipoOutput=1)
     X = Float64.(SetDatosX); y_raw = vec(SetDatosY); n, p = size(X)

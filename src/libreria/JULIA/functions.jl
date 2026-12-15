@@ -15,6 +15,8 @@ using Random
 function _neven_doc_limpia(doc::AbstractString)
     startswith(doc, "No documentation found") && return ""
     s = replace(String(doc), r"```.*?```"s => " ")
+    # la ayuda de la funcion es el resumen: se corta en el primer encabezado (# Arguments)
+    s = replace(s, r"(^|\n)\s*#+\s.*"s => "")
     s = strip(replace(s, r"\s+" => " "))
     length(s) > 253 && (s = first(s, 250) * "...")
     return String(s)
@@ -194,7 +196,16 @@ end
 # JML_KNN es alias de KNN (J4XCL-ML-Avanzado.jl): una sola implementacion de KNN.
 @neven_alias JML_KNN KNN
 
-function RegresionLineal(SetDatosX, SetDatosY, Parametro=0, TipoOutput=0)
+"""
+Regresion lineal multiple por minimos cuadrados: coeficientes, ajustados, residuos, resumen e intervalos de confianza.
+
+# Arguments
+- `SetDatosX`: Matriz numerica de variables explicativas, sin encabezado.
+- `SetDatosY`: Vector de la variable dependiente: una sola columna.
+- `Reservado`: No se usa; dejar vacio (Default 0).
+- `TipoOutput`: 0 lista las salidas. 1 coeficientes y R2, 2 valores ajustados, 3 residuos, 4 resumen completo, 5 intervalos de confianza al 95%.
+"""
+function RegresionLineal(SetDatosX, SetDatosY, Reservado=0, TipoOutput=0)
     TipoOutput = Int(TipoOutput)
     if TipoOutput == 0
         return ["[01] Regresion lineal (coeficientes + R2)",

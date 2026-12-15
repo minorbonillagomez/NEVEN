@@ -193,7 +193,6 @@
    "J:Paquetes",
    "J:RandomForest",
    "J:RedNeuronal",
-   "J:RegresionLineal",
    "J:Transformar",
    "J:Verificar",
    "P:BuscarEnTexto",
@@ -353,37 +352,7 @@
    "J:JM_Calculo",
    "R:MM_Algebra.C"
   ],
-  "CF-17": [
-   "J:ACP",
-   "J:ArbolDecision",
-   "J:Cholesky",
-   "J:Derivada",
-   "J:Descomposicion",
-   "J:Descriptiva",
-   "J:EDO",
-   "J:GradientBoosting",
-   "J:Instalar",
-   "J:Integral",
-   "J:InteresCompuesto",
-   "J:Interpolacion",
-   "J:JC_Archivos",
-   "J:JC_Utilidades",
-   "J:JM_Algebra",
-   "J:JM_Calculo",
-   "J:KMedias",
-   "J:KNN",
-   "J:Optimizar",
-   "J:PropiedadesMatriz",
-   "J:Raices",
-   "J:RandomForest",
-   "J:RedNeuronal",
-   "J:RegresionLineal",
-   "J:ResolverSistema",
-   "J:Taylor",
-   "J:Transformar",
-   "J:Verificar",
-   "P:Distancias"
-  ]
+  "CF-17": []
  },
  "version": 1
 }

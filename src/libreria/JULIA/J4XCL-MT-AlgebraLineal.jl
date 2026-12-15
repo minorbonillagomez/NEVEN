@@ -215,8 +215,16 @@ function _alg_entrada(SetDatosX, SetDatosY, TipoOutput, ayuda, usa_b)
     return to, A, b
 end
 """
-    Descomposicion(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir)
-Factorizaciones de una matriz: LU, QR, SVD, valores y vectores propios, pseudoinversa. TipoOutput 0 lista las salidas (1 a 11). Los demas argumentos se ignoran.
+Factorizaciones de una matriz: LU, QR, SVD, valores y vectores propios, y pseudoinversa.
+
+# Arguments
+- `SetDatosX`: Matriz numerica con encabezado en la primera fila.
+- `SetDatosY`: No se usa.
+- `Escala`: No se usa.
+- `Categorica`: No se usa.
+- `Filtro`: No se usa.
+- `TipoOutput`: 0 lista las salidas. 1 L, 2 U, 3 P (LU); 4 Q, 5 R (QR); 6 U, 7 valores singulares, 8 Vt (SVD); 9 valores propios, 10 vectores propios; 11 pseudoinversa.
+- `SetDatosPredecir`: No se usa.
 """
 function Descomposicion(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing)
     return _ejecutar("J", "Descomposicion", function ()
@@ -225,8 +233,16 @@ function Descomposicion(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categori
     end)
 end
 """
-    PropiedadesMatriz(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir)
-Propiedades de una matriz: determinante, rango, traza, condicion y normas. TipoOutput 0 lista las salidas (1 a 8). Los demas argumentos se ignoran.
+Propiedades de una matriz: determinante, rango, traza, numero de condicion y normas.
+
+# Arguments
+- `SetDatosX`: Matriz numerica con encabezado en la primera fila.
+- `SetDatosY`: No se usa.
+- `Escala`: No se usa.
+- `Categorica`: No se usa.
+- `Filtro`: No se usa.
+- `TipoOutput`: 0 lista las salidas. 1 determinante, 2 rango, 3 traza, 4 numero de condicion, 5 norma de Frobenius, 6 norma 1, 7 norma 2, 8 norma infinito.
+- `SetDatosPredecir`: No se usa.
 """
 function PropiedadesMatriz(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing)
     return _ejecutar("J", "PropiedadesMatriz", function ()
@@ -235,8 +251,16 @@ function PropiedadesMatriz(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categ
     end)
 end
 """
-    ResolverSistema(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir)
-Resuelve A*x = b (SetDatosY = b) o calcula la inversa de A. TipoOutput 0 lista las salidas (1 y 2). Los demas argumentos se ignoran.
+Resuelve el sistema lineal A x = b o calcula la inversa de A.
+
+# Arguments
+- `SetDatosX`: Matriz cuadrada A con encabezado en la primera fila.
+- `SetDatosY`: Vector b: una sola columna con encabezado. Solo se usa con TipoOutput 1.
+- `Escala`: No se usa.
+- `Categorica`: No se usa.
+- `Filtro`: No se usa.
+- `TipoOutput`: 0 lista las salidas. 1 solucion x de A x = b, 2 inversa de A.
+- `SetDatosPredecir`: No se usa.
 """
 function ResolverSistema(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing)
     return _ejecutar("J", "ResolverSistema", function ()
@@ -301,8 +325,12 @@ function _alg_vieja(Matriz, VectorB, TipoOutput)
     return _alg_resolver(A, b, 1)
 end
 """
-    JM_Algebra(Matriz, VectorB, TipoOutput)
-Alias antiguo de Descomposicion, PropiedadesMatriz y ResolverSistema. Matriz sin encabezado. TipoOutput 0 lista las 12 salidas; devuelve numeros de precision completa.
+Algebra lineal con matriz sin encabezado: factorizaciones, propiedades y sistemas lineales. Se conserva por compatibilidad; prefiera Descomposicion, PropiedadesMatriz o ResolverSistema.
+
+# Arguments
+- `Matriz`: Matriz numerica sin encabezado.
+- `VectorB`: Vector b del sistema A x = b; solo se usa con TipoOutput 12.
+- `TipoOutput`: 0 lista las 12 salidas. 1 LU, 2 QR, 3 SVD, 4 valores propios, 5 vectores propios, 6 determinante, 7 rango, 8 norma, 9 condicion, 10 pseudoinversa, 11 traza, 12 resolver A x = b.
 """
 function JM_Algebra(Matriz, VectorB=nothing, TipoOutput=0)
     try

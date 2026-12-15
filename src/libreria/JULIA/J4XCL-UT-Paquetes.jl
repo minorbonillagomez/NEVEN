@@ -3,9 +3,10 @@
 import Pkg
 
 """
-    Instalar(paquetes)
+Instala uno o varios paquetes de Julia indicados por nombre y separados por espacios.
 
-Instala paquetes Julia. Uso: =J.Instalar("MultivariateStats Clustering")
+# Arguments
+- `paquetes`: Nombres de los paquetes separados por espacios, por ejemplo MultivariateStats Clustering.
 """
 function Instalar(paquetes)
     nombre = strip(String(paquetes))
@@ -25,9 +26,10 @@ function Instalar(paquetes)
 end
 
 """
-    Verificar(paquete)
+Verifica si un paquete de Julia esta instalado y muestra su version.
 
-Verifica si un paquete esta instalado. Uso: =J.Verificar("LinearAlgebra")
+# Arguments
+- `paquete`: Nombre del paquete, por ejemplo LinearAlgebra.
 """
 function Verificar(paquete)
     nombre = strip(String(paquete))
@@ -44,9 +46,7 @@ function Verificar(paquete)
 end
 
 """
-    Paquetes()
-
-Lista paquetes Julia instalados. Uso: =J.Paquetes()
+Lista los paquetes de Julia instalados con su version.
 """
 function Paquetes()
     try

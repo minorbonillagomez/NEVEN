@@ -47,9 +47,13 @@ const PROC_UTILIDADES = [
 # =====================================================
 
 """
-Lectura y escritura de archivos CSV y texto.
-TipoOutput=0: lista procedimientos, 1:LeerCSV, 2:EscribirCSV,
-3:LeerDelimitado, 4:InfoArchivo, 5:ListarArchivos
+Lectura y escritura de archivos CSV y de texto, informacion de archivos y listado de carpetas.
+
+# Arguments
+- `Ruta`: Ruta del archivo; con TipoOutput 5, ruta de la carpeta.
+- `Datos`: Rango de celdas a escribir. Solo se usa con TipoOutput 2.
+- `Delimitador`: Caracter separador de columnas para TipoOutput 3 (Default coma).
+- `TipoOutput`: 0 lista los procedimientos. 1 leer CSV, 2 escribir CSV, 3 leer con delimitador, 4 informacion del archivo, 5 listar carpeta.
 """
 function JC_Archivos(Ruta="", Datos=nothing, Delimitador=",", TipoOutput=0)
 
@@ -136,9 +140,13 @@ end
 # =====================================================
 
 """
-Transformación y manipulación de datos tabulares.
-TipoOutput=0: lista procedimientos, 1:Transponer, 2:Ordenar, 3:Filtrar,
-4:Seleccionar, 5:Columna calculada, 6:Únicos, 7:Frecuencias, 8:Unir, 9:Pivotar
+Transformacion de datos tabulares: transponer, ordenar, filtrar, seleccionar columnas, unicos, frecuencias, unir y pivotar.
+
+# Arguments
+- `Datos`: Rango de datos a transformar.
+- `Columna`: Numero de columna (Default 1). En seleccionar admite un vector de columnas.
+- `Valor`: Valor de filtro (filtrar) o segunda tabla (unir). Opcional.
+- `TipoOutput`: 0 lista los procedimientos. 1 transponer, 2 ordenar, 3 filtrar, 4 seleccionar, 5 columna calculada, 6 unicos, 7 frecuencias, 8 unir, 9 pivotar.
 """
 function Transformar(Datos, Columna=1, Valor=nothing, TipoOutput=0)
 
@@ -272,11 +280,15 @@ end
 # =====================================================
 
 """
-Utilidades generales: fechas, secuencias, aleatorios, búsqueda.
-TipoOutput=0: lista procedimientos, 1:Fecha, 2:Secuencia, 3:Normal,
-4:Uniforme, 5:Cruzada, 6:Reemplazar, 7:Redondear, 8:Convertir
+Utilidades generales: fecha y hora, secuencias, numeros aleatorios, cruce de vectores, buscar y reemplazar, redondeo y conversion de tipos.
+
+# Arguments
+- `Dato1`: Primer dato: inicio (TipoOutput 2), cantidad n (3 y 4), primer vector (5) o datos (6 a 8). No se usa en 1.
+- `Dato2`: Segundo dato: fin (2), media (3), minimo (4), segundo vector (5), texto a buscar (6) o decimales (7).
+- `Dato3`: Tercer dato: paso (2), desviacion estandar (3), maximo (4) o texto de reemplazo (6).
+- `TipoOutput`: 0 lista los procedimientos. 1 fecha y hora, 2 secuencia, 3 normal, 4 uniforme, 5 cruzada, 6 reemplazar, 7 redondear, 8 convertir tipos.
 """
-function JC_Utilidades(Parametro1=0, Parametro2=0, Parametro3=0, TipoOutput=0)
+function JC_Utilidades(Dato1=0, Dato2=0, Dato3=0, TipoOutput=0)
 
     TipoOutput = Int(TipoOutput)
 
@@ -299,34 +311,34 @@ function JC_Utilidades(Parametro1=0, Parametro2=0, Parametro3=0, TipoOutput=0)
 
     elseif TipoOutput == 2
         # Generar secuencia numérica
-        inicio = Float64(Parametro1)
-        fin_val = Float64(Parametro2)
-        paso = Float64(Parametro3)
+        inicio = Float64(Dato1)
+        fin_val = Float64(Dato2)
+        paso = Float64(Dato3)
         if paso == 0; paso = 1.0; end
         return collect(inicio:paso:fin_val)
 
     elseif TipoOutput == 3
         # Datos aleatorios Normal(μ, σ)
-        n = Int(Parametro1) > 0 ? Int(Parametro1) : 100
-        mu = Float64(Parametro2)
-        sigma = Float64(Parametro3) > 0 ? Float64(Parametro3) : 1.0
+        n = Int(Dato1) > 0 ? Int(Dato1) : 100
+        mu = Float64(Dato2)
+        sigma = Float64(Dato3) > 0 ? Float64(Dato3) : 1.0
         return mu .+ sigma .* randn(n)
 
     elseif TipoOutput == 4
         # Datos aleatorios Uniforme(a, b)
-        n = Int(Parametro1) > 0 ? Int(Parametro1) : 100
-        a = Float64(Parametro2)
-        b = Float64(Parametro3) > a ? Float64(Parametro3) : a + 1.0
+        n = Int(Dato1) > 0 ? Int(Dato1) : 100
+        a = Float64(Dato2)
+        b = Float64(Dato3) > a ? Float64(Dato3) : a + 1.0
         return a .+ (b - a) .* rand(n)
 
     elseif TipoOutput == 5
         # Tabla de frecuencias cruzadas
-        # Parametro1 y Parametro2 son vectores
-        if !isa(Parametro1, AbstractArray) || !isa(Parametro2, AbstractArray)
-            return "Error: Parametro1 y Parametro2 deben ser vectores"
+        # Dato1 y Dato2 son vectores
+        if !isa(Dato1, AbstractArray) || !isa(Dato2, AbstractArray)
+            return "Error: Dato1 y Dato2 deben ser vectores"
         end
-        v1 = vec(Parametro1)
-        v2 = vec(Parametro2)
+        v1 = vec(Dato1)
+        v2 = vec(Dato2)
         u1 = sort(unique(v1))
         u2 = sort(unique(v2))
         resultado = ["\t" * join(string.(u2), "\t")]
@@ -338,31 +350,31 @@ function JC_Utilidades(Parametro1=0, Parametro2=0, Parametro3=0, TipoOutput=0)
 
     elseif TipoOutput == 6
         # Buscar y reemplazar
-        if !isa(Parametro1, AbstractArray)
-            return "Error: Parametro1 debe ser los datos"
+        if !isa(Dato1, AbstractArray)
+            return "Error: Dato1 debe ser los datos"
         end
-        D = Parametro1
-        buscar = Parametro2
-        reemplazar = Parametro3
+        D = Dato1
+        buscar = Dato2
+        reemplazar = Dato3
         return replace(D, buscar => reemplazar)
 
     elseif TipoOutput == 7
         # Redondear datos
-        if !isa(Parametro1, AbstractArray)
-            return round(Float64(Parametro1), digits=Int(Parametro2))
+        if !isa(Dato1, AbstractArray)
+            return round(Float64(Dato1), digits=Int(Dato2))
         end
-        decimales = Int(Parametro2) >= 0 ? Int(Parametro2) : 2
-        return round.(Float64.(Parametro1), digits=decimales)
+        decimales = Int(Dato2) >= 0 ? Int(Dato2) : 2
+        return round.(Float64.(Dato1), digits=decimales)
 
     elseif TipoOutput == 8
         # Convertir tipos
-        if !isa(Parametro1, AbstractArray)
-            return "Error: Parametro1 debe ser los datos"
+        if !isa(Dato1, AbstractArray)
+            return "Error: Dato1 debe ser los datos"
         end
         try
-            return Float64.(Parametro1)
+            return Float64.(Dato1)
         catch
-            return string.(Parametro1)
+            return string.(Dato1)
         end
 
     else

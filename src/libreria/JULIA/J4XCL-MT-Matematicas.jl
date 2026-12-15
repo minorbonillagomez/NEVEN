@@ -54,9 +54,11 @@ const PROC_EDO = [
 # Main ya recibe LinearAlgebra.Cholesky (tipo) por using; se declara la funcion propia de NEVEN.
 function Cholesky end
 """
-Factorizacion de Cholesky A = L*L' (matriz simetrica definida positiva).
-TipoOutput=0: lista salidas, 1:L (triangular inferior), 2:U=L', 3:L*L',
-4:Error maximo |A - L*L'|
+Factorizacion de Cholesky de una matriz simetrica definida positiva: A = L por L transpuesta.
+
+# Arguments
+- `Matriz`: Matriz simetrica definida positiva, sin encabezado.
+- `TipoOutput`: 0 lista las salidas. 1 L (triangular inferior, Default), 2 U = L transpuesta, 3 producto de L por U, 4 error maximo de la reconstruccion.
 """
 function Cholesky(Matriz, TipoOutput=1)
     TipoOutput = Int(TipoOutput)
@@ -314,8 +316,16 @@ function _calc_ejecutar(proc, ayuda, TipoOutput, f)
 end
 
 """
-    Derivada(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir)
-Derivada numerica por diferencias finitas centrales de SetDatosY = f(SetDatosX). TipoOutput 0 lista las salidas (1). Escala, Categorica, Filtro y SetDatosPredecir se ignoran.
+Derivada numerica por diferencias finitas centrales de la funcion dada por los puntos (SetDatosX, SetDatosY).
+
+# Arguments
+- `SetDatosX`: Valores de x: una columna con encabezado en la primera fila.
+- `SetDatosY`: Valores de f(x): una columna con encabezado y la misma cantidad de filas que SetDatosX.
+- `Escala`: No se usa.
+- `Categorica`: No se usa.
+- `Filtro`: No se usa.
+- `TipoOutput`: 0 lista las salidas. 1 derivada por diferencias finitas centrales.
+- `SetDatosPredecir`: No se usa.
 """
 function Derivada(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing)
     return _calc_ejecutar("Derivada", _CALC_AYUDA_DERIVADA, TipoOutput, to ->
@@ -323,8 +333,16 @@ function Derivada(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, 
 end
 
 """
-    Integral(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir)
-Integral numerica de SetDatosY = f(SetDatosX) por trapecio o Simpson 1/3. TipoOutput 0 lista las salidas (1 y 2). Escala, Categorica, Filtro y SetDatosPredecir se ignoran.
+Integral numerica de la funcion dada por los puntos (SetDatosX, SetDatosY) por trapecio o Simpson 1/3.
+
+# Arguments
+- `SetDatosX`: Valores de x: una columna con encabezado en la primera fila.
+- `SetDatosY`: Valores de f(x): una columna con encabezado y la misma cantidad de filas que SetDatosX.
+- `Escala`: No se usa.
+- `Categorica`: No se usa.
+- `Filtro`: No se usa.
+- `TipoOutput`: 0 lista las salidas. 1 regla del trapecio, 2 regla de Simpson 1/3.
+- `SetDatosPredecir`: No se usa.
 """
 function Integral(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing)
     return _calc_ejecutar("Integral", _CALC_AYUDA_INTEGRAL, TipoOutput, function (to)
@@ -334,8 +352,17 @@ function Integral(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, 
 end
 
 """
-    Raices(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, Tolerancia)
-Raiz de una funcion por biseccion o Newton-Raphson; Tolerancia 0 usa 1e-8. TipoOutput 0 lista las salidas (1 y 2). Escala, Categorica, Filtro y SetDatosPredecir se ignoran.
+Raiz de una funcion por biseccion o Newton-Raphson a partir de valores de la funcion en SetDatosY.
+
+# Arguments
+- `SetDatosX`: Biseccion: extremos [a, b] del intervalo. Newton: punto inicial x0. Una columna con encabezado.
+- `SetDatosY`: Biseccion: [f(a), f(b)]. Newton: [f(x0), f'(x0)]. Una columna con encabezado.
+- `Escala`: No se usa.
+- `Categorica`: No se usa.
+- `Filtro`: No se usa.
+- `TipoOutput`: 0 lista las salidas. 1 biseccion, 2 Newton-Raphson.
+- `SetDatosPredecir`: No se usa.
+- `Tolerancia`: Tolerancia de convergencia. 0 usa 1e-8 (Default 0).
 """
 function Raices(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing, Tolerancia=0.0)
     return _calc_ejecutar("Raices", _CALC_AYUDA_RAICES, TipoOutput, function (to)
@@ -346,8 +373,17 @@ function Raices(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Fi
 end
 
 """
-    Interpolacion(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, Punto)
-Interpolacion lineal o de Lagrange de SetDatosY = f(SetDatosX) en el valor Punto. TipoOutput 0 lista las salidas (1 y 2). Escala, Categorica, Filtro y SetDatosPredecir se ignoran.
+Interpolacion lineal o de Lagrange de la funcion dada por los puntos (SetDatosX, SetDatosY) en el valor Punto.
+
+# Arguments
+- `SetDatosX`: Nodos x: una columna con encabezado en la primera fila.
+- `SetDatosY`: Valores y en los nodos: una columna con encabezado y la misma cantidad de filas que SetDatosX.
+- `Escala`: No se usa.
+- `Categorica`: No se usa.
+- `Filtro`: No se usa.
+- `TipoOutput`: 0 lista las salidas. 1 interpolacion lineal, 2 interpolacion de Lagrange.
+- `SetDatosPredecir`: No se usa.
+- `Punto`: Valor de x donde se interpola (Default 0).
 """
 function Interpolacion(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing, Punto=0.0)
     return _calc_ejecutar("Interpolacion", _CALC_AYUDA_INTERPOLACION, TipoOutput, function (to)
@@ -358,8 +394,17 @@ function Interpolacion(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categoric
 end
 
 """
-    Taylor(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, Punto)
-Evalua en Punto el polinomio de Taylor alrededor de a = SetDatosX con coeficientes SetDatosY = [f(a), f'(a), f''(a)/2!, ...]. TipoOutput 0 lista las salidas (1). Escala, Categorica, Filtro y SetDatosPredecir se ignoran.
+Evalua en Punto el polinomio de Taylor alrededor de a = SetDatosX con coeficientes SetDatosY.
+
+# Arguments
+- `SetDatosX`: Punto de expansion a: una celda de datos con encabezado.
+- `SetDatosY`: Coeficientes [f(a), f'(a), f''(a)/2, ...]: una columna con encabezado.
+- `Escala`: No se usa.
+- `Categorica`: No se usa.
+- `Filtro`: No se usa.
+- `TipoOutput`: 0 lista las salidas. 1 polinomio de Taylor evaluado en Punto.
+- `SetDatosPredecir`: No se usa.
+- `Punto`: Valor de x donde se evalua el polinomio (Default 0).
 """
 function Taylor(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing, TipoOutput=0, SetDatosPredecir=nothing, Punto=0.0)
     return _calc_ejecutar("Taylor", _CALC_AYUDA_TAYLOR, TipoOutput, to ->
@@ -367,11 +412,15 @@ function Taylor(SetDatosX=nothing, SetDatosY=nothing, Escala=0, Categorica=0, Fi
 end
 
 """
-Cálculo numérico: derivadas, integrales, raíces, interpolación.
-TipoOutput=0: lista procedimientos, 1:Derivada, 2:Trapecio, 3:Simpson,
-4:Bisección, 5:Newton, 6:Interp.Lineal, 7:Lagrange, 8:Taylor
+Calculo numerico con vectores sin encabezado: derivada, integral, raices, interpolacion y Taylor. Se conserva por compatibilidad; prefiera Derivada, Integral, Raices, Interpolacion o Taylor.
+
+# Arguments
+- `VectorX`: Vector de valores x, sin encabezado.
+- `VectorY`: Vector de valores f(x) o de coeficientes, sin encabezado.
+- `Valor`: Tolerancia (TipoOutput 4 y 5) o punto de evaluacion (6 a 8); no se usa en 1 a 3. Default 0.
+- `TipoOutput`: 0 lista los procedimientos. 1 derivada, 2 trapecio, 3 Simpson, 4 biseccion, 5 Newton, 6 interpolacion lineal, 7 Lagrange, 8 Taylor.
 """
-function JM_Calculo(VectorX, VectorY=nothing, Parametro=0.0, TipoOutput=0)
+function JM_Calculo(VectorX, VectorY=nothing, Valor=0.0, TipoOutput=0)
 
     TipoOutput = Int(TipoOutput)
 
@@ -381,14 +430,14 @@ function JM_Calculo(VectorX, VectorY=nothing, Parametro=0.0, TipoOutput=0)
 
     x = Float64.(vec(VectorX))
 
-    TipoOutput == 1 && return _calc_derivada(x, VectorY, Parametro)
-    TipoOutput == 2 && return _calc_trapecio(x, VectorY, Parametro)
-    TipoOutput == 3 && return _calc_simpson(x, VectorY, Parametro)
-    TipoOutput == 4 && return _calc_biseccion(x, VectorY, Parametro)
-    TipoOutput == 5 && return _calc_newton(x, VectorY, Parametro)
-    TipoOutput == 6 && return _calc_interp_lineal(x, VectorY, Parametro)
-    TipoOutput == 7 && return _calc_lagrange(x, VectorY, Parametro)
-    TipoOutput == 8 && return _calc_taylor(x, VectorY, Parametro)
+    TipoOutput == 1 && return _calc_derivada(x, VectorY, Valor)
+    TipoOutput == 2 && return _calc_trapecio(x, VectorY, Valor)
+    TipoOutput == 3 && return _calc_simpson(x, VectorY, Valor)
+    TipoOutput == 4 && return _calc_biseccion(x, VectorY, Valor)
+    TipoOutput == 5 && return _calc_newton(x, VectorY, Valor)
+    TipoOutput == 6 && return _calc_interp_lineal(x, VectorY, Valor)
+    TipoOutput == 7 && return _calc_lagrange(x, VectorY, Valor)
+    TipoOutput == 8 && return _calc_taylor(x, VectorY, Valor)
     return "TipoOutput no válido. Use 0 para ver procedimientos disponibles."
 end
 
@@ -397,11 +446,15 @@ end
 # =====================================================
 
 """
-Resolución numérica de EDOs: dy/dt = f(t,y).
-VectorX=tiempos, VectorY=condición inicial, Parametro=paso h.
-TipoOutput=0: lista procedimientos, 1:Euler, 2:RK4, 3:Sistema RK4, 4:2do Orden
+Resuelve ecuaciones diferenciales de demostracion con Euler o Runge-Kutta 4: dy/dt = -y, oscilador armonico y y'' = -y.
+
+# Arguments
+- `VectorX`: Intervalo de tiempo [t0, tf], sin encabezado.
+- `VectorY`: Condicion inicial [y0]; para el sistema y el segundo orden, [y(0), y'(0)].
+- `Paso`: Paso de integracion h. Si es 0 o negativo se usa 0.01 (Default 0.01).
+- `TipoOutput`: 0 lista los procedimientos. 1 Euler explicito, 2 Runge-Kutta 4, 3 sistema de EDOs (RK4), 4 EDO de segundo orden (RK4).
 """
-function EDO(VectorX, VectorY, Parametro=0.01, TipoOutput=0)
+function EDO(VectorX, VectorY, Paso=0.01, TipoOutput=0)
 
     TipoOutput = Int(TipoOutput)
 
@@ -411,10 +464,10 @@ function EDO(VectorX, VectorY, Parametro=0.01, TipoOutput=0)
 
     if TipoOutput == 1
         # Euler explícito para dy/dt = f(t,y)
-        # VectorX = [t0, tf], VectorY = [y0], Parametro = h
+        # VectorX = [t0, tf], VectorY = [y0], Paso = h
         t0, tf = Float64(VectorX[1]), Float64(VectorX[2])
         y0 = Float64(VectorY[1])
-        h = Float64(Parametro)
+        h = Float64(Paso)
         if h <= 0; h = 0.01; end
 
         n = Int(ceil((tf - t0) / h))
@@ -438,7 +491,7 @@ function EDO(VectorX, VectorY, Parametro=0.01, TipoOutput=0)
         # Runge-Kutta 4 para dy/dt = -y (demo)
         t0, tf = Float64(VectorX[1]), Float64(VectorX[2])
         y0 = Float64(VectorY[1])
-        h = Float64(Parametro)
+        h = Float64(Paso)
         if h <= 0; h = 0.01; end
 
         n = Int(ceil((tf - t0) / h))
@@ -465,7 +518,7 @@ function EDO(VectorX, VectorY, Parametro=0.01, TipoOutput=0)
         # Sistema de EDOs con RK4: dy1/dt = -y2, dy2/dt = y1 (oscilador)
         t0, tf = Float64(VectorX[1]), Float64(VectorX[2])
         y0 = Float64.(vec(VectorY))
-        h = Float64(Parametro)
+        h = Float64(Paso)
         if h <= 0; h = 0.01; end
 
         dim = length(y0)
@@ -499,7 +552,7 @@ function EDO(VectorX, VectorY, Parametro=0.01, TipoOutput=0)
         # EDO de segundo orden: y'' + y = 0 → sistema [y, y']
         t0, tf = Float64(VectorX[1]), Float64(VectorX[2])
         y0 = Float64.(vec(VectorY))  # [y(0), y'(0)]
-        h = Float64(Parametro)
+        h = Float64(Paso)
         if h <= 0; h = 0.01; end
 
         n = Int(ceil((tf - t0) / h))

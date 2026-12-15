@@ -47,9 +47,13 @@ end
 # =====================================================
 
 """
-Análisis de Clustering: K-Medias.
-TipoOutput=0: lista procedimientos, 1:KMedias, 2:Centros, 3:Asignación,
-4:WCSS, 5:Codo, 6:Descriptivas por cluster
+Clustering K-Medias: centros, asignacion de cada fila, WCSS y metodo del codo.
+
+# Arguments
+- `SetDatosX`: Matriz numerica de datos sin encabezado; una variable por columna.
+- `K`: Numero de clusters (Default 3).
+- `Semilla`: Semilla del generador aleatorio (Default 12345).
+- `TipoOutput`: 0 lista los procedimientos. 1 resultado, 2 centros, 3 asignacion, 4 WCSS, 5 codo, 6 descriptivas por cluster.
 """
 function KMedias(SetDatosX, K=3, Semilla=12345, TipoOutput=0)
 
@@ -180,9 +184,12 @@ end
 # =====================================================
 
 """
-Estadística descriptiva y tests.
-TipoOutput=0: lista procedimientos, 1:Descriptiva, 2:Correlación, 3:Covarianza,
-4:Test t, 5:MinMax, 6:ZScore, 7:Percentiles, 8:Outliers
+Estadistica descriptiva: resumen, correlacion, covarianza, test t, normalizacion, percentiles y valores atipicos.
+
+# Arguments
+- `SetDatosX`: Matriz numerica de datos sin encabezado; una variable por columna.
+- `SetDatosY`: Segunda muestra (vector). Solo se usa en el test t (TipoOutput 4).
+- `TipoOutput`: 0 lista los procedimientos. 1 descriptiva, 2 correlacion, 3 covarianza, 4 test t, 5 min-max, 6 z-score, 7 percentiles, 8 atipicos.
 """
 function Descriptiva(SetDatosX, SetDatosY=nothing, TipoOutput=0)
 
