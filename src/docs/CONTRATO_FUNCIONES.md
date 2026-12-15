@@ -1,4 +1,4 @@
-# Contrato único de funciones de NEVEN
+﻿# Contrato único de funciones de NEVEN
 
 Este documento es la única referencia para escribir, nombrar y registrar una función de Excel en NEVEN. Sustituye a `COMO_AGREGAR_FUNCIONES.md` y a la parte de `NevenX` de `SIDECAR_FORMAT.md`. Las decisiones del autor que lo sustentan están en `.agents/tasks/contrato-unico/decisiones.md` (D1 a D7, F1-1 a F1-4, B1 a B4).
 
@@ -262,6 +262,7 @@ El XLL registra cada función con su propia categoría (`entry->category_` en `e
 | CF-14 | Gráficos: en `src/libreria` no aparecen `BERT.graphics.device`, `png(`, `jpeg(`, `svg(`, `bmp(`, `tiff(`, `pdf(`, `dev.new(`, `ggsave(`, `savefig(` ni `plt.show(`, salvo en los helpers del visor (`R4XCL-0-Visor.R`, `J4XCL-Visor.jl`, `neven_visor.py`) y en las funciones `.Studio`. Se exige con `--enforce` sin lista blanca |
 | CF-15 | Julia: todo `using` o `import` de los `.jl` de `src/libreria/JULIA` nombra una stdlib de Julia o un paquete del entorno de ControlJulia y de la sysimage (CairoMakie, ColorSchemes, Colors, DataFrames, Distributions, PackageCompiler, Pluto) o el módulo `NEVEN`. Un paquete ausente (JSON3, por ejemplo) hace fallar la carga del fichero completo y sus funciones no existen. Se exige con `--enforce` sin lista blanca |
 | CF-16 | El nombre público de una función de Excel (R, Julia, Python, sin contar alias ni funciones ocultas) cumple `^[A-Z][A-Za-z0-9]*$` y no empieza por un prefijo de familia (`AD_`, `MR_`, `ST_`, `MM_`, `JM_`, `JML_`, `JO_`, `JC_`, `DB_`, `DS_`, `FX_`, `GR_`, `MP_`, `TM_`, `UT_`, `UC_`, `RG_`, `PM_`). La lista de ocultas que usa el lint (`is_hidden_from_excel`) es la de `Core/include/excel_visibility.h` y un test comprueba que coinciden. Las excepciones anteriores están en la lista blanca, que solo puede encogerse |
+| CF-17 | Ayuda de las funciones visibles en el cuadro de argumentos de Excel (sección 13). Ningún parámetro se llama `a`, `x`, `x1..xn`, `args`, `kwargs`, `...` ni `Parametro`/`ParametroN`; la descripción de la función tiene de 3 a 30 palabras y no es genérica (`Exported Function`, `Funcion`); cada parámetro tiene ayuda no vacía de 255 caracteres como máximo; en R las etiquetas de la lista de ayuda coinciden con `formals` en nombre y orden; los alias heredan la ayuda de su destino. La lista blanca de CF-17 está vacía y solo puede encogerse. Una función nueva la cumple desde el primer commit |
 
 En esta fase el lint es informativo: las funciones anteriores al contrato incumplen CF-02, CF-03 y CF-04 y se adaptarán en la Fase 2. Una función nueva debe cumplir todas las reglas.
 
@@ -336,4 +337,45 @@ Cambios de comportamiento: `RegresionBinaria` agrega los `TipoOutput` 10 (curva 
 
 **Funciones ocultas.** No se registran en Excel, pero siguen invocables por nombre desde `NevenX`, Studio y Data Lab: los envoltorios `*.Studio` y `*_Studio`, `r_object_to_slots`, `NEVEN.pluto_*`, `UT_INSTALACION_*`, `UC_Ejemplo*`, `AD_prueba`, y en Python `render_plot`, `check_package`, `get_available_packages`, `quarto_*` y `ai_*`. Las reglas están en `src/Core/include/excel_visibility.h` (`IsHiddenFromExcel`) y se conservan los filtros previos (`R4XCL_INT`, `.neven_`, nombres que empiezan con `_` y cuatro nombres fijos).
 
-**Sin cambio de nombre y pendientes de decisión.** Se mantienen con su nombre `MP_MapaISO03`, `UT_Computo_Vars`, `MM_Algebra.C`, `MR_ROC`, `AD_KmediasClasificar`, `JC_Archivos`, `JC_Transformar`, `JC_Utilidades`, `JM_Calculo`, `JM_Algebra`, `JML_Clasificacion` y las funciones de Python `Send`, `Receive`, `GeoLive`, `LeerPDF`, `LeerDOCX`, `FrecuenciaPalabras`, `Sentimiento`, `ResumirTexto`, `BuscarEnTexto` y `bridge_*` (estas últimas no se registran). Las que se registran y no cumplen CF-16 están en la lista blanca hasta que el autor decida su nombre.
+**Segunda pasada (depuración 2).** `MP_MapaISO03` pasa a `MapaISO`, `UT_Computo_Vars` a `Dummies`, `JC_Transformar` a `Transformar` (Julia), `Geodatos` a `Mapa` (Python) y `SeriesTiempo` pasa a ser alias de `SeriesTemporales`. Cada nombre anterior queda como alias. En Julia, `JM_Calculo` se divide en `Derivada`, `Integral`, `Raices`, `Interpolacion` y `Taylor`; `JM_Calculo` y `Calculo` conservan su firma y delegan en ellas. Se eliminan `R.MR_ROC` (sus salidas están en `RegresionBinaria`, `TipoOutput` 10, 11 y 12), `R.AD_KmediasClasificar` (es `KMedias` con `TipoOutput` 11) y `J.JML_Clasificacion` con su alias `J.Clasificacion` (equivale a `J.KNN` y `J.RegresionLineal`, salvo las salidas con predicciones externas, que no tienen reemplazo en Julia).
+
+**Sin cambio de nombre y pendientes de decisión.** Se mantienen con su nombre `MM_Algebra.C`, `JC_Archivos`, `JC_Utilidades`, `JM_Calculo`, `JM_Algebra` y las funciones de Python `Send`, `Receive`, `GeoLive`, `LeerPDF`, `LeerDOCX`, `FrecuenciaPalabras`, `Sentimiento`, `ResumirTexto`, `BuscarEnTexto` y `bridge_*` (estas últimas no se registran). Las que se registran y no cumplen CF-16 están en la lista blanca hasta que el autor decida su nombre.
+
+## 13. Ayuda en el cuadro de argumentos de Excel (CF-17)
+
+Al escribir `=J.Algebra(` y pulsar el botón fx, Excel muestra la descripción de la función, el nombre de cada argumento y una ayuda por argumento. El XLL toma esos textos de la función registrada en el motor, así que se declaran en el código de cada función. Reglas del registro (`Core/include/excel_registration_text.h`, casos dorados en `tests/data/registro_reglas.json`):
+
+- La ayuda de la función se recorta a 253 caracteres, sin saltos de línea. Sin descripción se muestra el nombre `Motor.Procedimiento`.
+- La ayuda de cada argumento se recorta a 253 caracteres. Sin texto se muestra el nombre del argumento.
+- Los nombres de los argumentos van unidos con `, ` y caben en 255 caracteres. Se registran 16 argumentos como máximo.
+- El último argumento lleva dos espacios al final de su ayuda: sin ellos Excel corta la última letra (se veía "Argumen").
+- El largo se mide en caracteres UTF-16, de modo que los acentos no cuentan doble.
+
+**R.** `attr(f, "description")` es una lista con una etiqueta `Detalle` (la descripción de la función, de 3 a 30 palabras) y una etiqueta por cada parámetro, con el nombre exacto y en el orden de `formals`. Los textos repetidos se toman de `DialogosXCL` (`R4XCL-0-Interno-2.R`: `SetDatosX`, `SetDatosY`, `Categorica`, `Filtro`, `Escala`, `SetDatosPredecir`, `Detalle.<proc>`, `TipoOutput.<proc>`). Los acentos se escriben con `\uXXXX` para mantener el archivo en ASCII. El alias `Viejo <- Nuevo` va después del último `attr()` para heredar la ayuda. Una cadena única como `description` se toma como descripción de la función.
+
+```r
+MiFuncion <- function(SetDatosX, Escala = 0, TipoOutput = 0) { ... }
+attr(MiFuncion, "description") <- list(
+  Detalle = "Calcula la media de cada columna.",
+  SetDatosX = DialogosXCL$SetDatosX,
+  Escala = DialogosXCL$Escala,
+  TipoOutput = "Tipo de salida (0:Lista de salidas, 1:Medias)")
+```
+
+**Julia.** El docstring de la función lleva primero la descripción (una frase) y luego un bloque `# Arguments` con una viñeta por parámetro: ``- `Nombre`: texto``. `NEVEN.ListFunctions` entrega cada argumento como `nombre\x1ftexto`. Los alias se declaran con `@neven_alias Viejo Nuevo`, que hereda nombres, descripción y ayuda del destino.
+
+```julia
+"""
+Calcula la media de cada columna.
+
+# Arguments
+- `DatosX`: Rango con encabezado.
+- `TipoOutput`: Tipo de salida (0:Lista de salidas, 1:Medias).
+"""
+function Medias(DatosX, TipoOutput = 0) ... end
+@neven_alias JM_Medias Medias
+```
+
+**Python.** `register_function(nombre, descripcion, categoria, argumentos)` recibe la descripción de la función, su categoría y una lista de diccionarios `{"name": ..., "description": ...}`, uno por cada parámetro del `def`. Los alias se registran con `register_alias(alias, destino)`, que copia descripción, categoría y argumentos.
+
+`python src/scripts/simular_registro.py` ejecuta los tres motores y escribe, por función visible, el texto que recibiría Excel (`pxArgumentText`, `pxFunctionHelp`, `pxArgumentHelp1..n`). Con `--estricto` sale con error si hay nombre genérico, ayuda vacía o genérica, texto de más de 255 caracteres, falta del relleno del último argumento o un acento corrupto.
