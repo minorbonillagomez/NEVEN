@@ -2,10 +2,10 @@
 # Permite instalar, verificar y listar paquetes Python desde Excel.
 #
 # Uso en Excel:
-#   =P.instalar("scikit-learn")           → Instala el paquete
-#   =P.instalar("numpy pandas matplotlib") → Instala varios (separados por espacio)
-#   =P.paquetes()                         → Lista paquetes instalados
-#   =P.verificar("scikit-learn")          → Verifica si esta instalado
+#   =P.Instalar("scikit-learn")           → Instala el paquete
+#   =P.Instalar("numpy pandas matplotlib") → Instala varios (separados por espacio)
+#   =P.Paquetes()                         → Lista paquetes instalados
+#   =P.Verificar("scikit-learn")          → Verifica si esta instalado
 
 import subprocess
 import sys
@@ -62,7 +62,7 @@ def _ensure_pip():
 _ensure_pip()
 
 
-def instalar(paquetes):
+def Instalar(paquetes):
     """Instala uno o mas paquetes Python usando pip.
     
     Puede recibir un solo nombre o varios separados por espacios.
@@ -93,7 +93,7 @@ def instalar(paquetes):
     return resultados
 
 
-def verificar(paquete):
+def Verificar(paquete):
     """Verifica si un paquete Python esta instalado y retorna su version."""
     python_exe = _get_python_exe()
     try:
@@ -112,7 +112,7 @@ def verificar(paquete):
         return f"Error verificando {paquete}: {str(e)}"
 
 
-def paquetes():
+def Paquetes():
     """Lista todos los paquetes Python instalados con sus versiones."""
     python_exe = _get_python_exe()
     try:
@@ -138,17 +138,20 @@ def paquetes():
 
 # ─── Registro ─────────────────────────────────────────────────────────────────
 
-register_function("instalar",
+instalar = Instalar
+verificar = Verificar
+paquetes = Paquetes
+register_function("Instalar",
     "Instala paquetes Python (pip install). Varios separados por espacio.",
-    "Utilidades",
+    "Sistema y utilidades",
     [{"name": "paquetes", "description": "Nombre(s) del paquete a instalar (ej: 'scikit-learn numpy')"}])
 
-register_function("verificar",
+register_function("Verificar",
     "Verifica si un paquete Python esta instalado y su version.",
-    "Utilidades",
+    "Sistema y utilidades",
     [{"name": "paquete", "description": "Nombre del paquete a verificar"}])
 
-register_function("paquetes",
+register_function("Paquetes",
     "Lista todos los paquetes Python instalados con sus versiones.",
-    "Utilidades",
+    "Sistema y utilidades",
     [])

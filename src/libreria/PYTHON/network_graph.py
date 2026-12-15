@@ -194,7 +194,7 @@ def Red(origen, destino, pesos="", TipoOutput=1):
 
 register_function("Red",
     "Grafo de relaciones interactivo (D3.js). TipoOutput: 0=info, 1=force, 2=circular, 3=resumen",
-    "Visualizacion",
+    "Gr\u00e1ficos y mapas",
     [{"name": "origen", "description": "Columna nodos origen (texto)"},
      {"name": "destino", "description": "Columna nodos destino (texto)"},
      {"name": "pesos", "description": "Columna peso/valor (numérico, opcional)"},

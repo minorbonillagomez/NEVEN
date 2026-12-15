@@ -1,8 +1,8 @@
 """
 NEVEN Python linear algebra functions.
-Provides: PM_Cholesky
+Provides: Cholesky (PM_Cholesky queda como alias)
 Pure Python (no third-party dependencies). Loaded by ControlPython through
-read_script_file, so nevenx_dispatch finds PM_Cholesky by name.
+read_script_file, so nevenx_dispatch finds Cholesky and PM_Cholesky by name.
 """
 
 _CHOLESKY_OUTPUTS = [
@@ -13,7 +13,7 @@ _CHOLESKY_OUTPUTS = [
 ]
 
 
-def PM_Cholesky(matriz, tipo_output=1):
+def Cholesky(matriz, tipo_output=1):
     """Cholesky factorization A = L*L' of a symmetric positive definite matrix.
 
     tipo_output: 0 list outputs, 1 L, 2 U=L', 3 L*L', 4 max |A - L*L'|.
@@ -68,3 +68,14 @@ def PM_Cholesky(matriz, tipo_output=1):
     if tipo_output == 3:
         return prod
     return max(abs(a[i][j] - prod[i][j]) for i in range(n) for j in range(n))
+PM_Cholesky = Cholesky
+register_function("Cholesky",
+    "Factorizacion de Cholesky A = L*L' de una matriz simetrica definida positiva, sin encabezado. tipo_output 0 lista las salidas (1 a 4).",
+    "\u00c1lgebra lineal",
+    [{"name": "matriz", "description": "Matriz cuadrada simetrica definida positiva, sin encabezado"},
+     {"name": "tipo_output", "description": "0:Ayuda, 1:L (triangular inferior), 2:U = L', 3:L*L', 4:Error maximo |A - L*L'| (def: 1)"}])
+register_function("PM_Cholesky",
+    "Factorizacion de Cholesky A = L*L' de una matriz simetrica definida positiva, sin encabezado. tipo_output 0 lista las salidas (1 a 4).",
+    "\u00c1lgebra lineal",
+    [{"name": "matriz", "description": "Matriz cuadrada simetrica definida positiva, sin encabezado"},
+     {"name": "tipo_output", "description": "0:Ayuda, 1:L (triangular inferior), 2:U = L', 3:L*L', 4:Error maximo |A - L*L'| (def: 1)"}])

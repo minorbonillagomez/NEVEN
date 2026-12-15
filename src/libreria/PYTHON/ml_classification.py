@@ -10,6 +10,7 @@
 #   5 → Reporte visual en Viewer
 #
 # Uso: =P.RandomForest(X, Y, 100, TipoOutput)
+# Nombres: RegresionBinaria (LogisticRegression), ArbolDecision (DecisionTree), RedNeuronal (NeuralNetwork)
 
 import numpy as np
 import os
@@ -198,7 +199,7 @@ def KNN(datos_X, datos_Y, K=5, TipoOutput=1):
     return _train_and_report(modelo, X, y, f"KNN (K={k})", {"K": k}, TipoOutput)
 
 
-def RandomForest(datos_X, datos_Y, n_arboles=100, TipoOutput=1):
+def _random_forest_clasificacion(datos_X, datos_Y, n_arboles=100, TipoOutput=1):
     """Random Forest. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer"""
     from sklearn.ensemble import RandomForestClassifier
     X = _to_array(datos_X)
@@ -208,7 +209,7 @@ def RandomForest(datos_X, datos_Y, n_arboles=100, TipoOutput=1):
     return _train_and_report(modelo, X, y, f"Random Forest (n={n})", {"Árboles": n}, TipoOutput)
 
 
-def GradientBoosting(datos_X, datos_Y, n_estimadores=100, TipoOutput=1):
+def _gradient_boosting_clasificacion(datos_X, datos_Y, n_estimadores=100, TipoOutput=1):
     """Gradient Boosting. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer"""
     from sklearn.ensemble import GradientBoostingClassifier
     X = _to_array(datos_X)
@@ -218,7 +219,32 @@ def GradientBoosting(datos_X, datos_Y, n_estimadores=100, TipoOutput=1):
     return _train_and_report(modelo, X, y, f"Gradient Boosting (n={n})", {"Estimadores": n}, TipoOutput)
 
 
-def LogisticRegression(datos_X, datos_Y, max_iter=1000, TipoOutput=1):
+def _y_es_continua(datos_Y):
+    """True si Y es numerica con algun valor no entero (variable continua): se ajusta un modelo de regresion.
+    Texto o numeros enteros (etiquetas de clase) siguen el camino de clasificacion."""
+    try:
+        y = np.array(datos_Y, dtype=float).flatten()
+    except (TypeError, ValueError):
+        return False
+    y = y[~np.isnan(y)]
+    return y.size > 0 and bool(np.any(y != np.round(y)))
+def _modelo_de_regresion(nombre):
+    """Variante de regresion (RandomForestReg, GradientBoostingReg) definida en ml_regression.py (mismo espacio de nombres)."""
+    f = globals().get(nombre)
+    if f is None:
+        raise RuntimeError("falta " + nombre + " (ml_regression.py no esta cargado)")
+    return f
+def RandomForest(datos_X, datos_Y, n_arboles=100, TipoOutput=1, nuevos_datos=None):
+    """Random Forest. Y con valores no enteros: regresion (usa nuevos_datos); si no, clasificacion (usa TipoOutput 0-5)."""
+    if _y_es_continua(datos_Y):
+        return _modelo_de_regresion("RandomForestReg")(datos_X, datos_Y, n_arboles, nuevos_datos)
+    return _random_forest_clasificacion(datos_X, datos_Y, n_arboles, TipoOutput)
+def GradientBoosting(datos_X, datos_Y, n_estimadores=100, TipoOutput=1, nuevos_datos=None):
+    """Gradient Boosting. Y con valores no enteros: regresion (usa nuevos_datos); si no, clasificacion (usa TipoOutput 0-5)."""
+    if _y_es_continua(datos_Y):
+        return _modelo_de_regresion("GradientBoostingReg")(datos_X, datos_Y, n_estimadores, nuevos_datos)
+    return _gradient_boosting_clasificacion(datos_X, datos_Y, n_estimadores, TipoOutput)
+def RegresionBinaria(datos_X, datos_Y, max_iter=1000, TipoOutput=1):
     """Regresión Logística. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer"""
     from sklearn.linear_model import LogisticRegression as LR
     X = _to_array(datos_X)
@@ -244,7 +270,7 @@ def SVM(datos_X, datos_Y, kernel="rbf", TipoOutput=1):
     return _train_and_report(modelo, X, y, f"SVM (kernel={k})", {"Kernel": k}, TipoOutput)
 
 
-def DecisionTree(datos_X, datos_Y, max_depth=5, TipoOutput=1):
+def ArbolDecision(datos_X, datos_Y, max_depth=5, TipoOutput=1):
     """Árbol de Decisión. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer"""
     from sklearn.tree import DecisionTreeClassifier
     X = _to_array(datos_X)
@@ -254,7 +280,7 @@ def DecisionTree(datos_X, datos_Y, max_depth=5, TipoOutput=1):
     return _train_and_report(modelo, X, y, f"Árbol de Decisión (depth={d})", {"Profundidad": d}, TipoOutput)
 
 
-def NeuralNetwork(datos_X, datos_Y, capas="100,50", TipoOutput=1):
+def RedNeuronal(datos_X, datos_Y, capas="100,50", TipoOutput=1):
     """Red Neuronal (MLP). TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer"""
     from sklearn.neural_network import MLPClassifier
     from sklearn.preprocessing import StandardScaler
@@ -296,33 +322,45 @@ def Metricas(reales, predichos):
 
 # ─── Registro ─────────────────────────────────────────────────────────────────
 
+LogisticRegression = RegresionBinaria
+DecisionTree = ArbolDecision
+NeuralNetwork = RedNeuronal
 register_function("KNN",
     "K-Nearest Neighbors. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer",
-    "Machine Learning",
+    "Aprendizaje autom\u00e1tico",
     [{"name": "datos_X", "description": "Features (rango)"},
      {"name": "datos_Y", "description": "Etiquetas (rango)"},
      {"name": "K", "description": "Vecinos (def: 5)"},
      {"name": "TipoOutput", "description": "0-5 (def: 1=métricas)"}])
 
 register_function("RandomForest",
-    "Random Forest. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer",
-    "Machine Learning",
+    "Random Forest. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer Y continua: regresion (usa nuevos_datos).",
+    "Aprendizaje autom\u00e1tico",
     [{"name": "datos_X", "description": "Features (rango)"},
      {"name": "datos_Y", "description": "Etiquetas (rango)"},
      {"name": "n_arboles", "description": "Árboles (def: 100)"},
-     {"name": "TipoOutput", "description": "0-5 (def: 1=métricas)"}])
+     {"name": "TipoOutput", "description": "0-5 (def: 1=métricas)"},
+     {"name": "nuevos_datos", "description": "Datos a predecir, solo si Y es continua (opcional)"}])
 
 register_function("GradientBoosting",
-    "Gradient Boosting. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer",
-    "Machine Learning",
+    "Gradient Boosting. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer Y continua: regresion (usa nuevos_datos).",
+    "Aprendizaje autom\u00e1tico",
     [{"name": "datos_X", "description": "Features (rango)"},
      {"name": "datos_Y", "description": "Etiquetas (rango)"},
      {"name": "n_estimadores", "description": "Estimadores (def: 100)"},
-     {"name": "TipoOutput", "description": "0-5 (def: 1=métricas)"}])
+     {"name": "TipoOutput", "description": "0-5 (def: 1=métricas)"},
+     {"name": "nuevos_datos", "description": "Datos a predecir, solo si Y es continua (opcional)"}])
 
+register_function("RegresionBinaria",
+    "Regresión Logística. TipoOutput: 0=info, 1=métricas, 2=coefs, 3=predicciones, 4=confusión, 5=viewer",
+    "Regresi\u00f3n",
+    [{"name": "datos_X", "description": "Features (rango)"},
+     {"name": "datos_Y", "description": "Etiquetas (rango)"},
+     {"name": "max_iter", "description": "Iteraciones (def: 1000)"},
+     {"name": "TipoOutput", "description": "0-5 (def: 1=métricas)"}])
 register_function("LogisticRegression",
     "Regresión Logística. TipoOutput: 0=info, 1=métricas, 2=coefs, 3=predicciones, 4=confusión, 5=viewer",
-    "Machine Learning",
+    "Regresi\u00f3n",
     [{"name": "datos_X", "description": "Features (rango)"},
      {"name": "datos_Y", "description": "Etiquetas (rango)"},
      {"name": "max_iter", "description": "Iteraciones (def: 1000)"},
@@ -330,23 +368,37 @@ register_function("LogisticRegression",
 
 register_function("SVM",
     "Support Vector Machine. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer",
-    "Machine Learning",
+    "Aprendizaje autom\u00e1tico",
     [{"name": "datos_X", "description": "Features (rango)"},
      {"name": "datos_Y", "description": "Etiquetas (rango)"},
      {"name": "kernel", "description": "rbf, linear, poly (def: rbf)"},
      {"name": "TipoOutput", "description": "0-5 (def: 1=métricas)"}])
 
+register_function("ArbolDecision",
+    "Árbol de Decisión. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer",
+    "Aprendizaje autom\u00e1tico",
+    [{"name": "datos_X", "description": "Features (rango)"},
+     {"name": "datos_Y", "description": "Etiquetas (rango)"},
+     {"name": "max_depth", "description": "Profundidad (def: 5)"},
+     {"name": "TipoOutput", "description": "0-5 (def: 1=métricas)"}])
 register_function("DecisionTree",
     "Árbol de Decisión. TipoOutput: 0=info, 1=métricas, 2=importancia, 3=predicciones, 4=confusión, 5=viewer",
-    "Machine Learning",
+    "Aprendizaje autom\u00e1tico",
     [{"name": "datos_X", "description": "Features (rango)"},
      {"name": "datos_Y", "description": "Etiquetas (rango)"},
      {"name": "max_depth", "description": "Profundidad (def: 5)"},
      {"name": "TipoOutput", "description": "0-5 (def: 1=métricas)"}])
 
+register_function("RedNeuronal",
+    "Red Neuronal (MLP). TipoOutput: 0=info, 1=métricas, 2=pesos, 3=predicciones, 4=confusión, 5=viewer",
+    "Aprendizaje autom\u00e1tico",
+    [{"name": "datos_X", "description": "Features (rango)"},
+     {"name": "datos_Y", "description": "Etiquetas (rango)"},
+     {"name": "capas", "description": "Capas ocultas: '100,50' (def)"},
+     {"name": "TipoOutput", "description": "0-5 (def: 1=métricas)"}])
 register_function("NeuralNetwork",
     "Red Neuronal (MLP). TipoOutput: 0=info, 1=métricas, 2=pesos, 3=predicciones, 4=confusión, 5=viewer",
-    "Machine Learning",
+    "Aprendizaje autom\u00e1tico",
     [{"name": "datos_X", "description": "Features (rango)"},
      {"name": "datos_Y", "description": "Etiquetas (rango)"},
      {"name": "capas", "description": "Capas ocultas: '100,50' (def)"},
@@ -354,6 +406,6 @@ register_function("NeuralNetwork",
 
 register_function("Metricas",
     "Métricas de clasificación: Accuracy, Precision, Recall, F1.",
-    "Machine Learning",
+    "Aprendizaje autom\u00e1tico",
     [{"name": "reales", "description": "Valores reales (rango)"},
      {"name": "predichos", "description": "Valores predichos (rango)"}])

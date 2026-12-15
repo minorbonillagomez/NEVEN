@@ -42,50 +42,32 @@
             "tier": 2
         }
     ],
-    "function_name_xll": "TM_TextMining",
+    "function_name_xll": "AnalizarTexto",
     "nevenx_positions": {
-        "a9": {
-            "name": "MAXWORDS",
-            "label": "Numero maximo de palabras en Word Cloud",
-            "type": "scalar",
-            "required": false,
-            "default": 200
+        "a0": {
+            "name": "input_data",
+            "label": "Texto o ruta de un PDF, DOCX o TXT",
+            "type": "text",
+            "required": true,
+            "default": null
         },
-        "a10": {
-            "name": "QPALABRASRESUMEN",
-            "label": "Cantidad de palabras para resumen",
+        "a1": {
+            "name": "reporte",
+            "label": "1: abre la nube de palabras en el visor; 0: solo estadisticas",
             "type": "scalar",
             "required": false,
-            "default": 100
-        },
-        "a11": {
-            "name": "IDIOMA",
-            "label": "Idioma stopwords (1=espanol, 2=ingles)",
-            "type": "scalar",
-            "required": false,
-            "default": 1
+            "default": 0
         }
     },
     "tipo_outputs": [
         {
             "id": 0,
-            "label": "Ayuda -- parametros y outputs disponibles"
+            "label": "Estadisticas lexicas y 15 palabras mas frecuentes (argumento reporte = 0)"
         },
         {
             "id": 1,
-            "label": "Word Cloud (nube de palabras)"
-        },
-        {
-            "id": 2,
-            "label": "Tabla de frecuencias de palabras (top N)"
-        },
-        {
-            "id": 3,
-            "label": "Grafico de barras top 10 palabras"
-        },
-        {
-            "id": 4,
-            "label": "Terminos frecuentes (lowfreq >= 4)"
+            "label": "Estadisticas y nube de palabras en el visor (argumento reporte = 1)"
         }
-    ]
+    ],
+    "categoria": "Minería de texto"
 }

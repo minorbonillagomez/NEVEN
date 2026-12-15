@@ -120,7 +120,7 @@ legendData.forEach(function(l){{
     return html
 
 
-def Timeline(tareas, inicio, fin, categorias="", TipoOutput=1):
+def LineaTiempo(tareas, inicio, fin, categorias="", TipoOutput=1):
     """Timeline / Gantt interactivo.
     TipoOutput: 0=info, 1=Gantt horizontal, 2=Timeline vertical, 3=Resumen
     """
@@ -185,9 +185,18 @@ def Timeline(tareas, inicio, fin, categorias="", TipoOutput=1):
 
 # ─── Registro ─────────────────────────────────────────────────────────────────
 
+Timeline = LineaTiempo
+register_function("LineaTiempo",
+    "Gantt / Timeline interactivo. TipoOutput: 0=info, 1=Gantt, 2=Timeline, 3=Resumen",
+    "Gr\u00e1ficos y mapas",
+    [{"name": "tareas", "description": "Columna con nombres de tareas"},
+     {"name": "inicio", "description": "Columna con fechas de inicio"},
+     {"name": "fin", "description": "Columna con fechas de fin"},
+     {"name": "categorias", "description": "Columna con categoría (opcional)"},
+     {"name": "TipoOutput", "description": "0-3 (def: 1=Gantt)"}])
 register_function("Timeline",
     "Gantt / Timeline interactivo. TipoOutput: 0=info, 1=Gantt, 2=Timeline, 3=Resumen",
-    "Visualizacion",
+    "Gr\u00e1ficos y mapas",
     [{"name": "tareas", "description": "Columna con nombres de tareas"},
      {"name": "inicio", "description": "Columna con fechas de inicio"},
      {"name": "fin", "description": "Columna con fechas de fin"},

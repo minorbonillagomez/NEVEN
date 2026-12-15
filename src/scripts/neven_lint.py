@@ -395,12 +395,18 @@ def py_functions(path):
     for node in tree.body:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             defs[node.name] = node
+    # Alias de una linea (`Viejo = Nuevo`, D6): el nombre viejo sigue disponible; se registra o no segun la decision del plan
+    alias_py = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name) \
+                and isinstance(node.value, ast.Name) and node.value.id in defs and node.targets[0].id != node.value.id:
+            alias_py[node.targets[0].id] = node.value.id
     names = list(defs)
-    for r in regs:
-        if r not in defs:
+    for r in list(regs) + list(alias_py):
+        if r not in defs and r not in names:
             names.append(r)
     for name in names:
-        node = defs.get(name)
+        node = defs.get(name) or defs.get(alias_py.get(name))
         params = []
         if node is not None:
             a = node.args
@@ -413,6 +419,12 @@ def py_functions(path):
             if a.vararg:
                 params.append({"name": "*" + a.vararg.arg, "default": None})
         registered = name in regs
+        if name in alias_py:
+            desc, cat = regs.get(name, (False, False))
+            out.append(dict(motor="P", name=name, file=fname, kind="alias", target=alias_py[name], params=params,
+                            has_desc=desc, has_cat=cat, has_to=False, registered=registered,
+                            helps=helps_py.get(name, [])))
+            continue
         if fname in CF14_HELPERS and not registered:
             continue  # helper interno del visor: no es una funcion de Excel
         if name.startswith("_"):

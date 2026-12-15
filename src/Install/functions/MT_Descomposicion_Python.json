@@ -1,0 +1,74 @@
+{
+  "id": "MT_Descomposicion_Python",
+  "family": "MT",
+  "family_label": "Matematicas",
+  "name": "Descomposiciones de matrices (Python)",
+  "description": "Factorizaciones de una matriz con encabezado en la primera fila: LU con pivoteo parcial, QR, SVD, valores y vectores propios y pseudoinversa. Salida numerica a doble precision. Llamada: =P.Descomposicion(A1:C4,,,,,1).",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/Descomposici%C3%B3n_de_matrices",
+  "languages": [
+    "python"
+  ],
+  "function_name": "Descomposicion",
+  "function_name_xll": "Descomposicion",
+  "file": "neven_algebra.py",
+  "categoria": "Álgebra lineal",
+  "nevenx_positions": {
+    "a0": {
+      "name": "SetDatosX",
+      "label": "Matriz A (rango con encabezado en la primera fila)",
+      "type": "range",
+      "required": true,
+      "default": null
+    }
+  },
+  "tipo_outputs": [
+    {
+      "id": 0,
+      "label": "Ayuda -- salidas disponibles"
+    },
+    {
+      "id": 1,
+      "label": "L (triangular inferior, LU con pivoteo parcial)"
+    },
+    {
+      "id": 2,
+      "label": "U (triangular superior, LU)"
+    },
+    {
+      "id": 3,
+      "label": "P (matriz de permutacion, P*A = L*U)"
+    },
+    {
+      "id": 4,
+      "label": "Q (QR, con diagonal de R no negativa)"
+    },
+    {
+      "id": 5,
+      "label": "R (triangular superior, QR)"
+    },
+    {
+      "id": 6,
+      "label": "U de la SVD"
+    },
+    {
+      "id": 7,
+      "label": "Valores singulares (columna)"
+    },
+    {
+      "id": 8,
+      "label": "Vt de la SVD"
+    },
+    {
+      "id": 9,
+      "label": "Valores propios (descendentes; [Re Im] si hay complejos)"
+    },
+    {
+      "id": 10,
+      "label": "Vectores propios (columnas; bloques [Re Im] si hay complejos)"
+    },
+    {
+      "id": 11,
+      "label": "Pseudoinversa de Moore-Penrose"
+    }
+  ]
+}

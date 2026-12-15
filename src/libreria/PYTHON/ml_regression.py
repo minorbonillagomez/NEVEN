@@ -5,7 +5,7 @@
 #   =P.RegresionLineal(datos_X, datos_Y, nuevos_datos)
 #   =P.RandomForestReg(datos_X, datos_Y, n_arboles, nuevos_datos)
 #   =P.GradientBoostingReg(datos_X, datos_Y, n_estimadores, nuevos_datos)
-#   =P.KMeans(datos, K)
+#   =P.KMedias(datos, K)   (KMeans queda como alias)
 #   =P.Normalizar(datos, metodo)
 #   =P.Correlacion(datos)
 #   =P.Descriptiva(datos)
@@ -139,7 +139,7 @@ def GradientBoostingReg(datos_X, datos_Y, n_estimadores=100, nuevos_datos=None):
     return resultado
 
 
-def KMeans(datos, K=3):
+def KMedias(datos, K=3):
     """K-Means Clustering. Retorna: asignaciones, centros, WCSS."""
     from sklearn.cluster import KMeans as KM
     from sklearn.preprocessing import StandardScaler
@@ -231,16 +231,17 @@ def Descriptiva(datos):
 
 # ─── Registro ─────────────────────────────────────────────────────────────────
 
+KMeans = KMedias
 register_function("RegresionLineal",
     "Regresión Lineal Múltiple con R², coeficientes y predicción.",
-    "Machine Learning",
+    "Regresi\u00f3n",
     [{"name": "datos_X", "description": "Variables independientes (rango)"},
      {"name": "datos_Y", "description": "Variable dependiente (rango)"},
      {"name": "nuevos_datos", "description": "Datos a predecir (opcional)"}])
 
 register_function("RandomForestReg",
     "Random Forest para Regresión.",
-    "Machine Learning",
+    "Aprendizaje autom\u00e1tico",
     [{"name": "datos_X", "description": "Features (rango)"},
      {"name": "datos_Y", "description": "Variable dependiente (rango)"},
      {"name": "n_arboles", "description": "Número de árboles (def: 100)"},
@@ -248,30 +249,35 @@ register_function("RandomForestReg",
 
 register_function("GradientBoostingReg",
     "Gradient Boosting para Regresión.",
-    "Machine Learning",
+    "Aprendizaje autom\u00e1tico",
     [{"name": "datos_X", "description": "Features (rango)"},
      {"name": "datos_Y", "description": "Variable dependiente (rango)"},
      {"name": "n_estimadores", "description": "Estimadores (def: 100)"},
      {"name": "nuevos_datos", "description": "Datos a predecir (opcional)"}])
 
+register_function("KMedias",
+    "K-Means Clustering. Agrupa datos en K clusters.",
+    "An\u00e1lisis de datos",
+    [{"name": "datos", "description": "Datos numéricos (rango)"},
+     {"name": "K", "description": "Número de clusters (def: 3)"}])
 register_function("KMeans",
     "K-Means Clustering. Agrupa datos en K clusters.",
-    "Machine Learning",
+    "An\u00e1lisis de datos",
     [{"name": "datos", "description": "Datos numéricos (rango)"},
      {"name": "K", "description": "Número de clusters (def: 3)"}])
 
 register_function("Normalizar",
     "Normaliza datos: zscore, minmax, robust.",
-    "Machine Learning",
+    "An\u00e1lisis de datos",
     [{"name": "datos", "description": "Datos a normalizar (rango)"},
      {"name": "metodo", "description": "Método: zscore, minmax, robust (def: zscore)"}])
 
 register_function("Correlacion",
     "Matriz de correlación de Pearson.",
-    "Machine Learning",
+    "An\u00e1lisis de datos",
     [{"name": "datos", "description": "Datos numéricos (rango multivariable)"}])
 
 register_function("Descriptiva",
     "Estadística descriptiva completa por variable.",
-    "Machine Learning",
+    "An\u00e1lisis de datos",
     [{"name": "datos", "description": "Datos numéricos (rango)"}])

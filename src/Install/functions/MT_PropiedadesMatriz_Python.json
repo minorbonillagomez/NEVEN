@@ -1,0 +1,62 @@
+{
+  "id": "MT_PropiedadesMatriz_Python",
+  "family": "MT",
+  "family_label": "Matematicas",
+  "name": "Propiedades de una matriz (Python)",
+  "description": "Determinante, rango, traza, numero de condicion y normas (Frobenius, 1, 2, infinito) de una matriz con encabezado en la primera fila. Salida numerica a doble precision. Llamada: =P.PropiedadesMatriz(A1:C4,,,,,1).",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/Norma_matricial",
+  "languages": [
+    "python"
+  ],
+  "function_name": "PropiedadesMatriz",
+  "function_name_xll": "PropiedadesMatriz",
+  "file": "neven_algebra.py",
+  "categoria": "Álgebra lineal",
+  "nevenx_positions": {
+    "a0": {
+      "name": "SetDatosX",
+      "label": "Matriz A (rango con encabezado en la primera fila)",
+      "type": "range",
+      "required": true,
+      "default": null
+    }
+  },
+  "tipo_outputs": [
+    {
+      "id": 0,
+      "label": "Ayuda -- salidas disponibles"
+    },
+    {
+      "id": 1,
+      "label": "Determinante"
+    },
+    {
+      "id": 2,
+      "label": "Rango"
+    },
+    {
+      "id": 3,
+      "label": "Traza"
+    },
+    {
+      "id": 4,
+      "label": "Numero de condicion (sigma max / sigma min)"
+    },
+    {
+      "id": 5,
+      "label": "Norma de Frobenius"
+    },
+    {
+      "id": 6,
+      "label": "Norma 1"
+    },
+    {
+      "id": 7,
+      "label": "Norma 2"
+    },
+    {
+      "id": 8,
+      "label": "Norma infinito"
+    }
+  ]
+}

@@ -272,7 +272,7 @@ def DataStudio(ruta_archivo, TipoOutput=1):
     global _ds_last_file
     TipoOutput = int(TipoOutput)
     if TipoOutput == 0:
-        return ["=== NEVEN Data Studio (DuckDB) ===","[0] Info","[1] Viewer completo (5 tabs)","[2] Resumen celda","[3] Outliers celda","[4] Calidad","[5] Top 10","[6] Percentiles","[7] Frecuencias","[8] Shape+tipos","[9] Top correlaciones","[10] Duplicados","","SQL: =P.DataSQL(\"SELECT ... FROM dataset\")"]
+        return ["=== NEVEN Data Studio (DuckDB) ===","[0] Info","[1] Viewer completo (5 tabs)","[2] Resumen celda","[3] Outliers celda","[4] Calidad","[5] Top 10","[6] Percentiles","[7] Frecuencias","[8] Shape+tipos","[9] Top correlaciones","[10] Duplicados","","SQL: =P.SQL(\"SELECT ... FROM dataset\")"]
     import os
     path = str(ruta_archivo).strip().strip('"').strip("'")
     if not path: return "Error: Ruta requerida"
@@ -367,7 +367,7 @@ def DataStudio(ruta_archivo, TipoOutput=1):
     return out_path
 
 
-def DataSQL(consulta_sql):
+def SQL(consulta_sql):
     """SQL sobre ultimo dataset cargado."""
     global _ds_last_file
     if _ds_last_file is None: return "Error: Use =P.DataStudio(ruta,1) primero"
@@ -393,13 +393,18 @@ def DataSQL(consulta_sql):
         return f"Error SQL: {e}"
 
 
+DataSQL = SQL
 register_function("DataStudio",
     "Data Studio: analisis de archivos grandes (DuckDB). TipoOutput 0-10.",
-    "Data Studio",
+    "Gr\u00e1ficos y mapas",
     [{"name": "ruta_archivo", "description": "Ruta CSV/TSV/Parquet/JSON"},
      {"name": "TipoOutput", "description": "0=info,1=viewer,2=resumen,3=outliers,4=calidad,5=top10,6=percentiles,7=freq,8=shape,9=corr,10=dups"}])
 
+register_function("SQL",
+    "SQL sobre ultimo dataset. Tabla: dataset.",
+    "Manejo de datos",
+    [{"name": "consulta_sql", "description": "SELECT ... FROM dataset ..."}])
 register_function("DataSQL",
     "SQL sobre ultimo dataset. Tabla: dataset.",
-    "Data Studio",
+    "Manejo de datos",
     [{"name": "consulta_sql", "description": "SELECT ... FROM dataset ..."}])

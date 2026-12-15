@@ -1,9 +1,8 @@
 """Sidecars JSON: function_name_xll existe como funcion registrada en el motor del sidecar, `file` es un
 basename y `id` es unico (INV-SJ-01..03). Excel no distingue mayusculas, asi que la comparacion tampoco.
 
-PENDIENTES se completa en FEAT-004 (Python): TM_TextAnalysis apunta a la funcion R TM_TextMining y
-MT_Cholesky_Python a PM_Cholesky, que no esta registrada en Python. Cuando FEAT-004 los arregle, el test
-test_pendientes_siguen_pendientes falla y obliga a vaciar el diccionario.
+PENDIENTES quedo vacio en FEAT-004 (TM_TextAnalysis apunta a P.AnalizarTexto y MT_Cholesky_Python a P.Cholesky, ya registradas).
+Si aparece una entrada, es un sidecar que todavia no apunta a una funcion registrada de su motor.
 """
 import json
 import os
@@ -15,10 +14,7 @@ import neven_lint  # noqa: E402
 
 SIDECAR_DIRS = [os.path.join(SRC, "Install", "functions"), os.path.join(SRC, "functions")]
 MOTOR = {"r": "R", "julia": "J", "python": "P"}
-PENDIENTES = {
-    "TM_TextAnalysis.json": "function_name_xll apunta a la funcion R TM_TextMining; el sidecar es Python",
-    "MT_Cholesky_Python.json": "PM_Cholesky no esta registrada en Python (sin register_function)",
-}
+PENDIENTES = {}
 
 
 def _sidecars():
