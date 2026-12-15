@@ -10,7 +10,7 @@ Alcance de esta versión (Fase 1): solo documentación, código R/Julia/Python y
 =Motor.Procedimiento(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir, [extras desde la posición 8])
 ```
 
-`Motor` es `R`, `J` o `P`. `Procedimiento` es el nombre corto de la función (`R.Lineal`, `R.ACP`, `J.Cholesky`).
+`Motor` es `R`, `J` o `P`. `Procedimiento` es el nombre corto de la función (`R.RegresionLineal`, `R.ACP`, `J.Cholesky`). El nombre del procedimiento cumple `^[A-Z][A-Za-z0-9]*$`: inicial mayúscula, sin guion bajo, sin punto, sin prefijo de familia y sin sufijo (CF-16). Las funciones con nombre anterior siguen funcionando como alias (sección 12).
 
 | Pos. | Argumento | Contenido | Valor por defecto |
 |---|---|---|---|
@@ -238,11 +238,11 @@ La categoría es metadato. Se declara en el sidecar (`categoria`), en `register_
 | Sistema y utilidades | `UT_`, `NEVEN.`, `instalar`, `quarto_*`, `ai_*` |
 | Ejemplos | `IMC`, `InteresCompuesto` |
 
-El asistente de Excel todavía muestra la categoría fija `NEVEN`. Usar la categoría de cada función en `xlfRegister` es trabajo de la Fase 3 (C++).
+El XLL registra cada función con su propia categoría (`entry->category_` en `excel_api_functions.cc`) y solo usa `Exported <motor> Functions` cuando la función no declara ninguna. La categoría fija `NEVEN` ya no se aplica a las funciones de los motores. En R la categoría es `attr(f, "category")` (con escapes `\uXXXX` para las tildes, porque los `.R` son ASCII). En Julia viene del `Dict` de `J4XCL-0-Categorias.jl`, que consulta `NEVEN.ListFunctions` como tercer elemento; lo que no figura ahí queda en `Julia`. En Python es el tercer argumento de `register_function`. El alias lleva la misma categoría que el nombre nuevo. No se ha comprobado en un Excel real cómo muestra el asistente las tildes.
 
 ## 9. Lint
 
-`python src/scripts/neven_lint.py --repo-root .` mide la conformidad con este contrato y escribe un informe. No ejecuta R, Julia, Python ni Excel. Opciones: `--prod-dir C:\NEVEN\functions` (agrega CF-10), `--out-json`, `--out-md`.
+`python src/scripts/neven_lint.py --repo-root .` mide la conformidad con este contrato y escribe un informe. No ejecuta R, Julia, Python ni Excel. Opciones: `--prod-dir C:\NEVEN\functions` (agrega CF-10), `--out-json`, `--out-md`. Para listar lo que se registra en Excel, por motor y con su estado, `python src/scripts/listar_funciones_excel.py --repo-root . --out <directorio>` escribe `registro_final.md` y `registro_final.json`.
 
 | Regla | Qué comprueba |
 |---|---|
@@ -261,6 +261,7 @@ El asistente de Excel todavía muestra la categoría fija `NEVEN`. Usar la categ
 | CF-13 | La ayuda de la función y la de cada argumento (`attr(f, "description")`) miden 255 caracteres o menos. Es el límite de `xlfRegister`: con más, Excel rechaza el registro, la función no existe y la celda da `#NOMBRE!`. Se exige con `--enforce` sin lista blanca, también a las funciones existentes. Para detallar las salidas de `TipoOutput`, basta una lista corta y remitir a `TipoOutput=0` |
 | CF-14 | Gráficos: en `src/libreria` no aparecen `BERT.graphics.device`, `png(`, `jpeg(`, `svg(`, `bmp(`, `tiff(`, `pdf(`, `dev.new(`, `ggsave(`, `savefig(` ni `plt.show(`, salvo en los helpers del visor (`R4XCL-0-Visor.R`, `J4XCL-Visor.jl`, `neven_visor.py`) y en las funciones `.Studio`. Se exige con `--enforce` sin lista blanca |
 | CF-15 | Julia: todo `using` o `import` de los `.jl` de `src/libreria/JULIA` nombra una stdlib de Julia o un paquete del entorno de ControlJulia y de la sysimage (CairoMakie, ColorSchemes, Colors, DataFrames, Distributions, PackageCompiler, Pluto) o el módulo `NEVEN`. Un paquete ausente (JSON3, por ejemplo) hace fallar la carga del fichero completo y sus funciones no existen. Se exige con `--enforce` sin lista blanca |
+| CF-16 | El nombre público de una función de Excel (R, Julia, Python, sin contar alias ni funciones ocultas) cumple `^[A-Z][A-Za-z0-9]*$` y no empieza por un prefijo de familia (`AD_`, `MR_`, `ST_`, `MM_`, `JM_`, `JML_`, `JO_`, `JC_`, `DB_`, `DS_`, `FX_`, `GR_`, `MP_`, `TM_`, `UT_`, `UC_`, `RG_`, `PM_`). La lista de ocultas que usa el lint (`is_hidden_from_excel`) es la de `Core/include/excel_visibility.h` y un test comprueba que coinciden. Las excepciones anteriores están en la lista blanca, que solo puede encogerse |
 
 En esta fase el lint es informativo: las funciones anteriores al contrato incumplen CF-02, CF-03 y CF-04 y se adaptarán en la Fase 2. Una función nueva debe cumplir todas las reglas.
 
@@ -303,3 +304,36 @@ Esquema `v:1` (UTF-8 sin BOM, escritura atómica `.tmp` + renombrado):
 ```
 
 `tipo` es `plotly` (el JSON va en base64 y solo con caracteres ASCII), `html`, `image` (URI `data:image/...;base64`), `pdf` o `latex`. El `hash` cubre `tipo`, `titulo` y `valor`: si es igual al publicado, el helper no escribe. Los tipos `pdf` y `latex` los usará `NEVEN.View` (Etapa 2); los helpers de los motores publican `plotly`, `html` e `image`.
+
+## 12. Nombres oficiales y nombres anteriores
+
+El nombre visible de una función de Excel es `<MOTOR>.<PROCEDIMIENTO>`. El nombre nuevo es la función y el nombre anterior queda como alias de una línea (`MR_Lineal <- RegresionLineal` en R, `JML_Clustering(a...) = KMedias(a...)` en Julia, `KMeans = KMedias` en Python). Ambos siguen registrados y devuelven lo mismo, así que ningún libro existente deja de calcular. Procedimientos con el mismo nombre en dos motores hacen lo mismo (`R.KMedias`, `J.KMedias`, `P.KMedias`).
+
+**Espacio del sistema.** `NEVEN.*` y `NevenX.*` no siguen el patrón. `NEVEN.R`, `NEVEN.J` y `NEVEN.P` (y su variante `.Call`) ejecutan un fragmento de código directamente en el motor; `NEVEN.View`, `NEVEN.Quarto`, `NEVEN.Pluto.*`, `NEVEN.Notebook.*`, `NEVEN.Slide.*`, `NEVEN.About`, `NEVEN.Status` y `NEVEN.Help` son de la aplicación. No existen `NEVEN.V` ni `NEVEN.Q`. `NevenX.R`, `NevenX.J` y `NevenX.P` son el despachador por nombre de procedimiento.
+
+**Nombres anteriores y nuevos.** Todos conservan su categoría salvo los indicados.
+
+| Motor | Nombre anterior | Nombre nuevo |
+|---|---|---|
+| R | `AD_KMedias.C`, `AD_NonParRolCor`, `FX_Distancias` | `KMedias`, `CorrelacionMovil`, `Distancias` |
+| R | `MR_Lineal`, `MR_Binario.C`, `MR_2SLS`, `MR_PanelData.C`, `MR_Poisson.C`, `MR_Tobit.C` | `RegresionLineal`, `RegresionBinaria`, `Regresion2SLS`, `RegresionPanel`, `RegresionPoisson`, `RegresionTobit` |
+| R | `Heckit`, `FGLS`, `NeweyWest`, `RESET`, `DavidsonMacKinnon` | `RegresionHeckit`, `RegresionFGLS`, `RegresionNeweyWest`, `PruebaRESET`, `PruebaDavidsonMacKinnon` |
+| R | `ST_SeriesTemporales`, `ST_Autoregresivos`, `ST_Filtro` | `SeriesTemporales`, `ARIMA`, `Suavizado` |
+| R | `MM_Cholesky`, `AD_ArbolDeDecision.C`, `MR_SVM` | `Cholesky`, `ArbolDecision`, `SVM` |
+| R | `DB_Pivote`, `DB_Recodificar`, `DB_Unicos`, `DB_Union`, `DS_ObtenerDatos`, `DS_Wooldridge`, `Pivot` | `Pivote`, `Recodificar`, `Unicos`, `Combinar`, `ObtenerDatos`, `Wooldridge`, `TablaDinamica` |
+| R | `GR_Graficos.D`, `GR_GraficoInteractivo`, `GR_PlotlyView`, `GR_QuickPlot`, `Map` | `Grafico`, `GraficoInteractivo`, `Plotly`, `GraficoRapido`, `Mapa` |
+| R | `FX_AleatorioNormal`, `FX_AleatorioUniforme`, `FX_Muestreo`, `TM_TextMining` | `AleatorioNormal`, `AleatorioUniforme`, `Muestreo`, `AnalizarTexto` |
+| R | `instalar`, `paquetes`, `verificar` | `Instalar`, `Paquetes`, `Verificar` |
+| Julia | `JML_Clustering`, `Clustering`; `JML_Estadistica`, `Estadistica` | `KMedias`; `Descriptiva` |
+| Julia | `JML_Regresion`, `Regresion`; `JML_KNN`; `JM_Cholesky`; `JM_EDO`; `JO_Optimizar` | `RegresionLineal`; `KNN`; `Cholesky`; `EDO`; `Optimizar` |
+| Python | `KMeans`, `DecisionTree`, `NeuralNetwork`, `LogisticRegression` | `KMedias`, `ArbolDecision`, `RedNeuronal`, `RegresionBinaria` |
+| Python | `distancia`, `DataSQL`, `Timeline`, `Geodata`, `PM_Cholesky` | `Distancias`, `SQL`, `LineaTiempo`, `Geodatos`, `Cholesky` |
+| Python | `instalar`, `paquetes`, `verificar` | `Instalar`, `Paquetes`, `Verificar` |
+
+Cambios de comportamiento: `RegresionBinaria` agrega los `TipoOutput` 10 (curva ROC) y 11 (AUC, Gini y N), que dan lo mismo que `MR_ROC`. `KMedias` en R agrega `SetDatosPredecir` al final de su lista y `TipoOutput` 11 para clasificar datos nuevos. `J.JML_KNN` pasa a ser alias de `J.KNN` y usa sus valores por defecto (`K=5`, `TipoOutput=1`). `P.Descomposicion`, `P.PropiedadesMatriz`, `P.ResolverSistema`, `P.Cholesky` y `P.AnalizarTexto` son nuevas en Python.
+
+**Choque de mayúsculas.** Excel no distingue mayúsculas en los nombres de función, de modo que `R.instalar` y `R.Instalar` serían el mismo nombre. En R y Python se define `Instalar` y `instalar` queda como alias. El XLL registra por motor una sola función entre las que difieren solo en mayúsculas: la que empieza con mayúscula. `=R.instalar()` se resuelve a `R.Instalar` porque Excel no distingue. En Python `instalar` está definida pero no se registra. `NevenX.R("instalar")` sigue funcionando porque el despachador sí distingue mayúsculas.
+
+**Funciones ocultas.** No se registran en Excel, pero siguen invocables por nombre desde `NevenX`, Studio y Data Lab: los envoltorios `*.Studio` y `*_Studio`, `r_object_to_slots`, `NEVEN.pluto_*`, `UT_INSTALACION_*`, `UC_Ejemplo*`, `AD_prueba`, y en Python `render_plot`, `check_package`, `get_available_packages`, `quarto_*` y `ai_*`. Las reglas están en `src/Core/include/excel_visibility.h` (`IsHiddenFromExcel`) y se conservan los filtros previos (`R4XCL_INT`, `.neven_`, nombres que empiezan con `_` y cuatro nombres fijos).
+
+**Sin cambio de nombre y pendientes de decisión.** Se mantienen con su nombre `MP_MapaISO03`, `UT_Computo_Vars`, `MM_Algebra.C`, `MR_ROC`, `AD_KmediasClasificar`, `JC_Archivos`, `JC_Transformar`, `JC_Utilidades`, `JM_Calculo`, `JM_Algebra`, `JML_Clasificacion` y las funciones de Python `Send`, `Receive`, `GeoLive`, `LeerPDF`, `LeerDOCX`, `FrecuenciaPalabras`, `Sentimiento`, `ResumirTexto`, `BuscarEnTexto` y `bridge_*` (estas últimas no se registran). Las que se registran y no cumplen CF-16 están en la lista blanca hasta que el autor decida su nombre.

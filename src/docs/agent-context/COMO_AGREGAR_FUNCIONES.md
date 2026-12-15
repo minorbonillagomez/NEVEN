@@ -2,6 +2,8 @@
 
 > **Documento sustituido.** La referencia vigente para agregar funciones, aliases y sidecars es `src/docs/CONTRATO_FUNCIONES.md` (forma `Motor.Procedimiento`). Esta copia solo conserva la parte de Data Lab (`.Studio.R`); no se mantiene su sección de aliases.
 
+> **Nombres.** Las funciones de Excel se llaman `<MOTOR>.<PROCEDIMIENTO>` sin prefijo de familia (`R.RegresionLineal`, `J.KMedias`, `P.Cholesky`). El nombre anterior sigue como alias de una línea (`MR_Lineal <- RegresionLineal`). Los envoltorios `.Studio` no se registran en Excel. Detalle y tabla de nombres en `src/docs/CONTRATO_FUNCIONES.md`, sección 12.
+
 ## Concepto
 
 Cualquier función analítica que quieras exponer en Data Lab necesita solo **dos archivos**:

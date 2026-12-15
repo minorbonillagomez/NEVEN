@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Lista las funciones que NEVEN registra en Excel, por motor, con su estado.
+
+Reusa los parsers de neven_lint.py (R, Julia, Python) y las reglas de ocultacion
+de src/Core/include/excel_visibility.h (se leen del header; si el arbol no lo
+tiene, p. ej. e14844f, se aplican solo los filtros que ya existian en
+excel_api_functions.cc).
+
+Estados: nuevo (nombre vigente), viejo (alias de un nombre nuevo),
+viejo-no-registrado (alias Python que no se registra), oculto (no aparece en
+Excel pero sigue invocable por nombre), no-registrado (Python sin register_function).
+
+Uso: python listar_funciones_excel.py --repo-root . [--out DIR]
+Escribe DIR/registro_final.md y DIR/registro_final.json si se da --out.
+"""
+import argparse
+import ast
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import neven_lint  # noqa: E402
+
+HEADER_REL = os.path.join("src", "Core", "include", "excel_visibility.h")
+# Filtros que excel_api_functions.cc ya aplicaba antes de excel_visibility.h (e14844f).
+LEGACY_RULES = dict(
+    contains=["R4XCL_INT"],
+    names=["BERT.graphics.device", "NEVEN.last.plot", "Extraer_outputs", "AD_plot_rolcor_estim_heatmap"],
+    prefixes=[".neven_", "_neven_"],
+    suffixes=[],
+    underscore=True,
+    names_p=[],
+    prefixes_p=[],
+)
+
+
+def parse_header_rules(header_path):
+    """Extrae las reglas de IsHiddenFromExcel del header C++. None si no existe."""
+    if not os.path.isfile(header_path):
+        return None
+    text = open(header_path, encoding="utf-8", errors="replace").read()
+    m = re.search(r"inline bool IsHiddenFromExcel\([^)]*\)\s*\{", text)
+    if not m:
+        raise ValueError("IsHiddenFromExcel no encontrada en " + header_path)
+    depth, i = 1, m.end()
+    while depth and i < len(text):
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        i += 1
+    body = text[m.end():i - 1]
+    k = body.find('if (prefix == "P")')
+    general, pblock = (body, "") if k < 0 else (body[:k], body[k:])
+
+    def grab(src):
+        return dict(
+            contains=re.findall(r'name\.find\("([^"]+)"\)', src),
+            names=re.findall(r'name == "([^"]+)"', src),
+            prefixes=re.findall(r'StartsWith\(name, "([^"]+)"\)', src),
+            suffixes=re.findall(r'EndsWith\(name, "([^"]+)"\)', src),
+            underscore="name[0] == '_'" in src,
+        )
+
+    g, p = grab(general), grab(pblock)
+    return dict(contains=g["contains"], names=g["names"], prefixes=g["prefixes"], suffixes=g["suffixes"],
+                underscore=g["underscore"], names_p=p["names"], prefixes_p=p["prefixes"])
+
+
+def is_hidden(rules, motor, name):
+    if not name:
+        return True
+    if any(c in name for c in rules["contains"]) or name in rules["names"]:
+        return True
+    if any(name.startswith(x) for x in rules["prefixes"]) or any(name.endswith(x) for x in rules["suffixes"]):
+        return True
+    if rules["underscore"] and name[0] == "_":
+        return True
+    if motor == "P" and (name in rules["names_p"] or any(name.startswith(x) for x in rules["prefixes_p"])):
+        return True
+    return False
+
+
+def case_collisions(names):
+    """Nombres (misma grafia por motor) que Excel no puede registrar por chocar solo en mayusculas.
+    Igual que ComputeHiddenFlags: se registra el de inicial mayuscula, o el primero si ninguno la tiene."""
+    groups = {}
+    for n in names:
+        groups.setdefault(n.lower(), []).append(n)
+    hidden = set()
+    for grp in groups.values():
+        uniq = list(dict.fromkeys(grp))
+        if len(uniq) < 2:
+            continue
+        keep = next((n for n in uniq if n[:1].isupper()), uniq[0])
+        hidden.update(n for n in uniq if n != keep)
+    return hidden
+
+
+def _decode_u(s):
+    return re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), s)
+
+
+def r_categories(lib):
+    cats = {}
+    for fn in sorted(os.listdir(lib)):
+        if not fn.lower().endswith(".r"):
+            continue
+        text = neven_lint.read_text(os.path.join(lib, fn))
+        for m in re.finditer(r'attr\(\s*`?([A-Za-z.][A-Za-z0-9._]*)`?\s*,\s*"category"\s*\)\s*<-\s*"([^"]*)"', text):
+            cats[m.group(1)] = _decode_u(m.group(2))
+    return cats
+
+
+def jl_categories(lib):
+    cats = {}
+    path = os.path.join(lib, "J4XCL-0-Categorias.jl")
+    if os.path.isfile(path):
+        for m in re.finditer(r'"([^"]+)"\s*=>\s*"([^"]*)"', neven_lint.read_text(path)):
+            cats[m.group(1)] = _decode_u(m.group(2))
+    return cats
+
+
+def jl_alias_targets(lib):
+    """Destino de los alias Julia de una linea: `Viejo(a...) = Nuevo(a...)`."""
+    out = {}
+    for fn in sorted(os.listdir(lib)):
+        if fn.lower().endswith(".jl"):
+            for m in re.finditer(r"^([A-Za-z_][A-Za-z0-9_!]*)\([^()]*\.\.\.\)\s*=\s*([A-Za-z_][A-Za-z0-9_!]*)\(",
+                                 neven_lint.read_text(os.path.join(lib, fn)), re.M):
+                out[m.group(1)] = m.group(2)
+    return out
+
+
+def py_categories(lib):
+    cats = {}
+    for fn in sorted(os.listdir(lib)):
+        if not fn.lower().endswith(".py"):
+            continue
+        try:
+            tree = ast.parse(neven_lint.read_text(os.path.join(lib, fn)))
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call):
+                f = node.func
+                name = f.id if isinstance(f, ast.Name) else (f.attr if isinstance(f, ast.Attribute) else None)
+                a = node.args
+                if name == "register_function" and len(a) > 2 and isinstance(a[0], ast.Constant) \
+                        and isinstance(a[2], ast.Constant) and isinstance(a[2].value, str):
+                    cats[a[0].value] = a[2].value
+    return cats
+
+
+def build_registry(repo_root):
+    lib = os.path.join(repo_root, "src", "libreria")
+    rules = parse_header_rules(os.path.join(repo_root, HEADER_REL))
+    fuente_reglas = "excel_visibility.h" if rules else "filtros previos de excel_api_functions.cc (sin header)"
+    rules = rules or LEGACY_RULES
+    code_dirs = [os.path.join(lib, "R"), os.path.join(lib, "JULIA"), os.path.join(lib, "PYTHON")]
+    funcs = []
+    for p in neven_lint.list_code_files(code_dirs):
+        motor, fn = neven_lint.EXTRACT[os.path.splitext(p)[1].lower()]
+        funcs.extend(fn(p))
+    jl_targets = jl_alias_targets(code_dirs[1])
+    cats = {"R": r_categories(code_dirs[0]), "J": jl_categories(code_dirs[1]), "P": py_categories(code_dirs[2])}
+    rows, internas = [], {"R": 0, "J": 0, "P": 0}
+    seen = set()
+    for f in funcs:
+        motor, name, kind = f["motor"], f["name"], f["kind"]
+        if kind == "interna" or name == "<error de sintaxis>":
+            internas[motor] += 1
+            continue
+        if (motor, name) in seen:  # misma funcion definida en varios ficheros: una sola entrada
+            continue
+        seen.add((motor, name))
+        target = f.get("target") or (jl_targets.get(name) if motor == "J" and kind == "alias" else None)
+        cat = cats[motor].get(name) or (cats[motor].get(target) if target else None) or ""
+        if motor == "J" and not cat:
+            cat = "Julia"  # defecto de NEVEN.ListFunctions
+        rows.append(dict(motor=motor, nombre=name, excel=f"{motor}.{name}", archivo=f["file"], tipo=kind,
+                         alias_de=target, categoria=cat, estado=None))
+    for motor in ("R", "J", "P"):
+        mrows = [r for r in rows if r["motor"] == motor]
+        vis = []
+        for r in mrows:
+            if r["tipo"] == "sin_registro" or (r["tipo"] == "alias" and motor == "P" and not _py_registered(funcs, r)):
+                r["estado"] = "viejo-no-registrado" if r["tipo"] == "alias" else "no-registrado"
+            elif is_hidden(rules, motor, r["nombre"]):
+                r["estado"] = "oculto"
+            else:
+                vis.append(r)
+        hidden_case = case_collisions([r["nombre"] for r in vis]) if fuente_reglas == "excel_visibility.h" else set()
+        for r in vis:
+            if r["nombre"] in hidden_case:
+                r["estado"] = "oculto"
+            else:
+                r["estado"] = "viejo" if r["tipo"] == "alias" else "nuevo"
+    rows.sort(key=lambda r: (r["motor"], r["nombre"].lower(), r["nombre"]))
+    conteo = {}
+    for motor in ("R", "J", "P"):
+        c = {}
+        for r in rows:
+            if r["motor"] == motor:
+                c[r["estado"]] = c.get(r["estado"], 0) + 1
+        c["registradas_en_excel"] = c.get("nuevo", 0) + c.get("viejo", 0)
+        c["internas_no_listadas"] = internas[motor]
+        conteo[motor] = c
+    conteo["total_registradas_en_excel"] = sum(conteo[m]["registradas_en_excel"] for m in ("R", "J", "P"))
+    return dict(reglas_ocultacion=fuente_reglas, conteo=conteo, funciones=rows)
+
+
+def _py_registered(funcs, row):
+    return any(f["motor"] == "P" and f["name"] == row["nombre"] and f.get("registered") for f in funcs)
+
+
+def render_md(reg):
+    out = ["# Registro final de funciones en Excel", "",
+           f"Reglas de ocultacion: {reg['reglas_ocultacion']}.", "",
+           "| Motor | nuevo | viejo (alias) | oculto | no registrado | internas no listadas | Registradas en Excel |",
+           "|---|---|---|---|---|---|---|"]
+    for m in ("R", "J", "P"):
+        c = reg["conteo"][m]
+        nr = c.get("no-registrado", 0) + c.get("viejo-no-registrado", 0)
+        out.append(f"| {m} | {c.get('nuevo', 0)} | {c.get('viejo', 0)} | {c.get('oculto', 0)} | {nr} | "
+                   f"{c['internas_no_listadas']} | {c['registradas_en_excel']} |")
+    out += ["", f"Total registradas en Excel: {reg['conteo']['total_registradas_en_excel']}", ""]
+    for m in ("R", "J", "P"):
+        out += [f"## Motor {m} ({reg['conteo'][m]['registradas_en_excel']} registradas)", "",
+                "| Funcion en Excel | Estado | Alias de | Categoria | Archivo |", "|---|---|---|---|---|"]
+        for r in reg["funciones"]:
+            if r["motor"] == m:
+                out.append(f"| {r['excel']} | {r['estado']} | {r['alias_de'] or ''} | {r['categoria']} | {r['archivo']} |")
+        out.append("")
+    return "\n".join(out)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Lista de funciones registradas en Excel por motor")
+    ap.add_argument("--repo-root", default=neven_lint.REPO)
+    ap.add_argument("--out", help="directorio donde escribir registro_final.md y registro_final.json")
+    a = ap.parse_args(argv)
+    reg = build_registry(os.path.abspath(a.repo_root))
+    if a.out:
+        os.makedirs(a.out, exist_ok=True)
+        with open(os.path.join(a.out, "registro_final.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(reg, f, ensure_ascii=False, indent=1, sort_keys=True)
+        with open(os.path.join(a.out, "registro_final.md"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(render_md(reg))
+    c = reg["conteo"]
+    print("reglas:", reg["reglas_ocultacion"])
+    for m in ("R", "J", "P"):
+        print(m, json.dumps(c[m], sort_keys=True))
+    print("total registradas en Excel:", c["total_registradas_en_excel"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
