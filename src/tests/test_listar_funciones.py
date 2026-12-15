@@ -95,3 +95,16 @@ def test_main_escribe_md_y_json(tmp_path):
     md = (tmp_path / "registro_final.md").read_text(encoding="utf-8")
     assert "Total registradas en Excel" in md and "R.RegresionLineal" in md
     assert (tmp_path / "registro_final.json").is_file()
+def test_alias_julia_de_una_linea_apuntan_a_su_nombre_nuevo():
+    reg = _registry()
+    destino = {r["excel"]: r["alias_de"] for r in reg["funciones"] if r["motor"] == "J" and r["tipo"] == "alias"}
+    assert destino["J.JML_KNN"] == "KNN"
+    assert destino["J.Clustering"] == "KMedias"
+    assert destino["J.JM_Cholesky"] == "Cholesky"
+    assert destino["J.JML_Regresion"] == "RegresionLineal"
+    assert destino and all(destino.values()), [k for k, v in destino.items() if not v]
+
+
+def test_jl_alias_targets_lee_alias_de_una_linea(tmp_path):
+    (tmp_path / "a.jl").write_text("Viejo(a...) = Nuevo(a...)\nOtro(x, y) = Nuevo(x)\n", encoding="utf-8")
+    assert lf.jl_alias_targets(str(tmp_path)) == {"Viejo": "Nuevo"}
