@@ -1043,21 +1043,22 @@ extern "C" __declspec(dllexport) LPXLOPER12 WINAPI RJ_About() {
 extern "C" __declspec(dllexport) LPXLOPER12 WINAPI RJ_Help() {
     thread_local XLOPER12 rslt;
     std::string help =
-        "=NEVEN.r(\"code\") � Ejecutar codigo R\n"
-        "=NEVEN.j(\"code\") � Ejecutar codigo Julia\n"
-        "=R.func(args) � Llamar funcion R registrada\n"
-        "=J.func(args) � Llamar funcion Julia registrada\n"
-        "=NEVEN.v(html_or_path) � Abrir visor WebView2\n"
-        "=NEVEN.v.list() � Listar visores activos\n"
-        "=NEVEN.v.close(id) � Cerrar visor\n"
-        "=NEVEN.v.send(id, json) � Enviar datos al visor\n"
-        "=NEVEN.editor() � Abrir editor de presentaciones\n"
-        "=NEVEN.pluto.start/stop/status() � Servidor Pluto.jl\n"
-        "=NEVEN.notebook.list/open/export() � Notebooks Pluto\n"
-        "=NEVEN.presentation.new/add.slide/build() � Presentaciones\n"
-        "=NEVEN.about() � Informacion del proyecto\n"
-        "=NEVEN.status() � Estado de motores de lenguaje\n"
-        "=NEVEN.help() � Esta lista de funciones";
+        "=NEVEN.R(\"code\") - Ejecutar codigo R; =NEVEN.R.Call(func, args...) llama una funcion R\n"
+        "=NEVEN.J(\"code\") - Ejecutar codigo Julia; =NEVEN.J.Call(func, args...)\n"
+        "=NEVEN.P(\"code\") - Ejecutar codigo Python; =NEVEN.P.Call(func, args...)\n"
+        "=R.Procedimiento(args), =J.Procedimiento(args), =P.Procedimiento(args) - Funciones de cada motor\n"
+        "=NEVEN.View(html_or_path) - Abrir visor WebView2\n"
+        "=NEVEN.View.List() - Listar visores activos\n"
+        "=NEVEN.View.Close(id) - Cerrar visor\n"
+        "=NEVEN.View.Send(id, json) - Enviar datos al visor\n"
+        "=NEVEN.Quarto(path_qmd) - Renderizar un documento Quarto\n"
+        "=NEVEN.Editor() - Abrir editor de presentaciones\n"
+        "=NEVEN.Pluto.Start/Stop/Status/Data - Servidor Pluto.jl\n"
+        "=NEVEN.Notebook.List/Open/Export - Notebooks Pluto\n"
+        "=NEVEN.Slide.New/Add/Build - Presentaciones\n"
+        "=NEVEN.About() - Informacion del proyecto\n"
+        "=NEVEN.Status() - Estado de motores de lenguaje\n"
+        "=NEVEN.Help() - Esta lista de funciones";
     Convert::StringToXLOPER(&rslt, help, false);
     rslt.xltype |= xlbitDLLFree;
     return &rslt;

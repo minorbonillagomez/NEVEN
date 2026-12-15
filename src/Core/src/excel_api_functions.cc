@@ -25,6 +25,7 @@
 #include "XLCALL.h"
 #include "excel_api_functions.h"
 #include "basic_functions.h"
+#include "excel_visibility.h"
 #include "type_conversions.h"
 #include "rj2xcl.h"
 #include "rj2xcl_graphics.h"
@@ -226,24 +227,26 @@ void RegisterFunctions() {
   xlParmPtrs[0] = &xlDllNameForReg;
   int index = 1000;
 
+  // Hidden functions and case collisions are decided by pure rules (excel_visibility.h).
+  std::vector<rj2xcl::ExcelFunctionRef> visibility_refs;
+  visibility_refs.reserve(engine->function_list_.size());
+  for (auto entry : engine->function_list_) {
+    auto svc = rj2xcl::LanguageManager::Instance().GetLanguageService(entry->language_key_);
+    visibility_refs.push_back({svc ? svc->prefix() : std::string(), entry->name_, entry->alias_});
+  }
+  const std::vector<bool> hidden_flags = rj2xcl::ComputeHiddenFlags(visibility_refs);
+  size_t entry_pos = 0;
+
   for (auto entry : engine->function_list_) {
 
     auto language_service = rj2xcl::LanguageManager::Instance().GetLanguageService(entry->language_key_);
 
-    // Skip internal/system functions that should not be visible to users
-    const std::string& fname = entry->name_;
-    if (fname.find("R4XCL_INT") != std::string::npos ||   // Internal R helper functions
-        fname == "BERT.graphics.device" ||                 // Legacy graphics device setup
-        fname == "NEVEN.last.plot" ||                      // Internal plot path accessor
-        fname == "Extraer_outputs" ||                      // Internal output extraction engine
-        fname == "AD_plot_rolcor_estim_heatmap" ||         // Internal helper for NonParRolCor
-        fname.find(".neven_") == 0 ||                      // Internal helpers prefixed with .neven_
-        fname.find("_neven_") == 0 ||                      // Internal helpers prefixed with _neven_
-        fname[0] == '_') {                                 // Any function starting with _ is internal
+    // Skip internal/system functions and case-collision losers (see excel_visibility.h).
+    // index++ keeps the RJ_FunctionCall<N> numbering of the remaining functions.
+    if (hidden_flags[entry_pos++]) {
       index++;
       continue;
     }
-
     std::stringstream ss;
 
     ss.clear();
