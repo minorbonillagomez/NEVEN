@@ -51,12 +51,14 @@ const PROC_EDO = [
 # =====================================================
 # FACTORIZACION DE CHOLESKY
 # =====================================================
+# Main ya recibe LinearAlgebra.Cholesky (tipo) por using; se declara la funcion propia de NEVEN.
+function Cholesky end
 """
 Factorizacion de Cholesky A = L*L' (matriz simetrica definida positiva).
 TipoOutput=0: lista salidas, 1:L (triangular inferior), 2:U=L', 3:L*L',
 4:Error maximo |A - L*L'|
 """
-function JM_Cholesky(Matriz, TipoOutput=1)
+function Cholesky(Matriz, TipoOutput=1)
     TipoOutput = Int(TipoOutput)
     if TipoOutput == 0
         return [
@@ -303,7 +305,7 @@ Resolución numérica de EDOs: dy/dt = f(t,y).
 VectorX=tiempos, VectorY=condición inicial, Parametro=paso h.
 TipoOutput=0: lista procedimientos, 1:Euler, 2:RK4, 3:Sistema RK4, 4:2do Orden
 """
-function JM_EDO(VectorX, VectorY, Parametro=0.01, TipoOutput=0)
+function EDO(VectorX, VectorY, Parametro=0.01, TipoOutput=0)
 
     TipoOutput = Int(TipoOutput)
 
@@ -437,3 +439,7 @@ end
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # FIN DE J4XCL-MT-Matematicas.jl                       +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+# Nombres anteriores (alias)
+JM_Cholesky(a...) = Cholesky(a...)
+JM_EDO(a...) = EDO(a...)

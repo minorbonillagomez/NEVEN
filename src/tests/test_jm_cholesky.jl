@@ -3,9 +3,10 @@ using Test
 using LinearAlgebra
 # Se extrae solo JM_Cholesky del archivo (el resto del archivo no se carga).
 src = read(joinpath(@__DIR__, "..", "libreria", "JULIA", "J4XCL-MT-Matematicas.jl"), String)
-m = match(r"function JM_Cholesky\(.*?\r?\n\s*end\r?\nend\r?\n"s, src)
-@assert m !== nothing "JM_Cholesky no encontrada"
-Base.include_string(Main, m.match)
+m = match(r"function Cholesky\(.*?\r?\n\s*end\r?\nend\r?\n"s, src)
+@assert m !== nothing "Cholesky no encontrada"
+Base.include_string(Main, "function Cholesky end\n" * m.match)
+JM_Cholesky(a...) = Cholesky(a...)   # alias, igual que en J4XCL-MT-Matematicas.jl
 
 A = [4.0 12 -16; 12 37 -43; -16 -43 98]
 L0 = [2.0 0 0; 6 1 0; -8 5 3]

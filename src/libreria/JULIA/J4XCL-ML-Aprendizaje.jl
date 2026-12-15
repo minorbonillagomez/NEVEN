@@ -247,7 +247,7 @@ Análisis de Clustering: K-Medias.
 TipoOutput=0: lista procedimientos, 1:KMedias, 2:Centros, 3:Asignación,
 4:WCSS, 5:Codo, 6:Descriptivas por cluster
 """
-function JML_Clustering(SetDatosX, K=3, Semilla=12345, TipoOutput=0)
+function KMedias(SetDatosX, K=3, Semilla=12345, TipoOutput=0)
 
     TipoOutput = Int(TipoOutput)
 
@@ -380,7 +380,7 @@ Estadística descriptiva y tests.
 TipoOutput=0: lista procedimientos, 1:Descriptiva, 2:Correlación, 3:Covarianza,
 4:Test t, 5:MinMax, 6:ZScore, 7:Percentiles, 8:Outliers
 """
-function JML_Estadistica(SetDatosX, SetDatosY=nothing, TipoOutput=0)
+function Descriptiva(SetDatosX, SetDatosY=nothing, TipoOutput=0)
 
     TipoOutput = Int(TipoOutput)
 
@@ -543,3 +543,7 @@ end
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # FIN DE J4XCL-ML-Aprendizaje.jl                       +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+# Nombres anteriores (alias)
+JML_Clustering(a...) = KMedias(a...)
+JML_Estadistica(a...) = Descriptiva(a...)

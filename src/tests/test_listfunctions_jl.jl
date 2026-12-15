@@ -34,8 +34,9 @@ entrada(n) = only(filter(e -> e[1] == n, LISTA))
     knn = entrada("KNN")
     @test knn[4:end] == ["SetDatosX", "SetDatosY", "K", "TipoOutput"]
     @test !occursin("```", knn[2])
-    opt = entrada("Optimizar")      # envoltorio Optimizar(a...) sin docstring
-    @test length(opt) >= 4 && opt[2] == ""
+    opt = entrada("Optimizar")      # funcion real (el alias es JO_Optimizar)
+    @test opt[4:end] == ["Matriz", "Vector", "Parametro", "MaxIter", "TipoOutput"]
+    @test startswith(opt[2], "Optimizaci")
     @test entrada("Dummy0")[4:end] == String[]
     @test entrada("Dummy0")[2] == "Sin argumentos."
     @test entrada("SinDoc")[4:end] == ["x", "y", "z"]

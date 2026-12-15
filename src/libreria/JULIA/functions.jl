@@ -44,7 +44,7 @@ function NEVEN.ListFunctions()
                 push!(entry, string(name))
                 doc_str = try; _neven_doc_limpia(string(Base.Docs.doc(obj))); catch; ""; end
                 push!(entry, doc_str)
-                push!(entry, "Julia")
+                push!(entry, isdefined(Main, :_neven_categorias) ? get(Main._neven_categorias, string(name), "Julia") : "Julia")
                 arg_names = _neven_argnames(m)
                 for a in arg_names; push!(entry, string(a)); end
                 push!(functions, entry)
@@ -125,65 +125,10 @@ end
 # FUNCIONES SEPARADAS: KNN y Regresion
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
-function JML_KNN(SetDatosX, SetDatosY, K=3, TipoOutput=0)
-    TipoOutput = Int(TipoOutput)
-    if TipoOutput == 0
-        return ["[01] Clasificacion KNN","[02] Precision por clase",
-                "[03] Matriz de confusion","[04] Prediccion leave-one-out",
-                "[05] Distancias al vecino mas cercano"]
-    end
-    X = Float64.(SetDatosX)
-    if SetDatosY === nothing || SetDatosY == 0; return "Error: SetDatosY requerido"; end
-    Y = vec(SetDatosY)
-    k = Int(K); n = size(X,1)
+# JML_KNN es alias de KNN (J4XCL-ML-Avanzado.jl): una sola implementacion de KNN.
+JML_KNN(a...) = KNN(a...)
 
-    # Calcular predicciones leave-one-out
-    pred = similar(Y)
-    dists_nearest = zeros(n)
-    for i in 1:n
-        d = [(sqrt(sum((X[i,:].-X[j,:]).^2)), j) for j in 1:n if j!=i]
-        sort!(d, by=x->x[1])
-        vecinos = [Y[d[v][2]] for v in 1:min(k,length(d))]
-        pred[i] = _modo(vecinos)
-        dists_nearest[i] = d[1][1]
-    end
-
-    if TipoOutput == 1  # Clasificacion con accuracy
-        acc = sum(pred.==Y)/n
-        return vcat(["Accuracy: $(round(acc*100,digits=2))%"],
-                    [string("Obs ",i,": real=",Y[i]," pred=",pred[i],
-                            pred[i]==Y[i] ? " OK" : " MISS") for i in 1:min(n,30)])
-    elseif TipoOutput == 2  # Precision por clase
-        clases = sort(unique(Y))
-        result = String[]
-        for c in clases
-            tp = sum((pred.==c) .& (Y.==c))
-            fp = sum((pred.==c) .& (Y.!=c))
-            fn = sum((pred.!=c) .& (Y.==c))
-            prec = tp+fp>0 ? tp/(tp+fp) : 0.0
-            rec = tp+fn>0 ? tp/(tp+fn) : 0.0
-            f1 = prec+rec>0 ? 2*prec*rec/(prec+rec) : 0.0
-            push!(result, "Clase $c: Precision=$(round(prec,digits=3)) Recall=$(round(rec,digits=3)) F1=$(round(f1,digits=3))")
-        end
-        return result
-    elseif TipoOutput == 3  # Matriz de confusion
-        clases = sort(unique(vcat(Y, pred))); nc = length(clases)
-        cm = zeros(Int, nc, nc)
-        for i in 1:n
-            ri = findfirst(==(Y[i]), clases)
-            pi = findfirst(==(pred[i]), clases)
-            if ri !== nothing && pi !== nothing; cm[ri,pi] += 1; end
-        end
-        return Float64.(cm)
-    elseif TipoOutput == 4  # Predicciones
-        return hcat(Y, pred)
-    elseif TipoOutput == 5  # Distancias
-        return dists_nearest
-    end
-    return "TipoOutput no valido."
-end
-
-function JML_Regresion(SetDatosX, SetDatosY, Parametro=0, TipoOutput=0)
+function RegresionLineal(SetDatosX, SetDatosY, Parametro=0, TipoOutput=0)
     TipoOutput = Int(TipoOutput)
     if TipoOutput == 0
         return ["[01] Regresion lineal (coeficientes + R2)",
@@ -250,12 +195,11 @@ end
 
 Algebra(a...) = JM_Algebra(a...)
 Calculo(a...) = JM_Calculo(a...)
-EDO(a...) = JM_EDO(a...)
-Estadistica(a...) = JML_Estadistica(a...)
+Estadistica(a...) = Descriptiva(a...)
 Clasificacion(a...) = JML_Clasificacion(a...)
-Clustering(a...) = JML_Clustering(a...)
-Optimizar(a...) = JO_Optimizar(a...)
+Clustering(a...) = KMedias(a...)
 Transformar(a...) = JC_Transformar(a...)
 Utilidades(a...) = JC_Utilidades(a...)
-# Regresion llama a su propia implementacion (JML_Regresion, definida en este archivo)
-Regresion(a...) = JML_Regresion(a...)
+# RegresionLineal esta definida en este archivo; Regresion y JML_Regresion son alias.
+JML_Regresion(a...) = RegresionLineal(a...)
+Regresion(a...) = RegresionLineal(a...)

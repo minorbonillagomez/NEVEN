@@ -29,7 +29,7 @@ Optimización matemática: gradiente, Newton, simplex, programación lineal.
 TipoOutput=0: lista procedimientos, 1:Gradiente, 2:Momentum, 3:Newton,
 4:Sección Áurea, 5:Simplex, 6:NNLS, 7:QP
 """
-function JO_Optimizar(Matriz, Vector=nothing, Parametro=0.01, MaxIter=1000, TipoOutput=0)
+function Optimizar(Matriz, Vector=nothing, Parametro=0.01, MaxIter=1000, TipoOutput=0)
 
     TipoOutput = Int(TipoOutput)
 
@@ -318,3 +318,6 @@ end
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # FIN DE J4XCL-OP-Optimizacion.jl                      +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+# Nombre anterior (alias)
+JO_Optimizar(a...) = Optimizar(a...)
