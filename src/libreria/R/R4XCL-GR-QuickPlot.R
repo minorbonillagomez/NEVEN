@@ -4,7 +4,7 @@
 
 # .neven_webview_dir() is defined in R4XCL-0-Shared-WebView.R
 
-GR_QuickPlot <- function(SetDatosX, SetDatosY=NULL, TipoGrafico=0, Titulo="RJ2XCL Chart", TipoOutput=0)
+GraficoRapido <- function(SetDatosX, SetDatosY=NULL, TipoGrafico=0, Titulo="RJ2XCL Chart", TipoOutput=0)
 {
   if (TipoOutput <= 0){
     return(c(
@@ -99,7 +99,7 @@ GR_QuickPlot <- function(SetDatosX, SetDatosY=NULL, TipoGrafico=0, Titulo="RJ2XC
   }
 }
 
-attr(GR_QuickPlot, "description") = list(
+attr(GraficoRapido, "description") = list(
   "Genera graficos rapidos para WebView2 (R base + ggplot2)",
   SetDatosX="Rango con encabezados",
   SetDatosY="No utilizado",
@@ -107,3 +107,6 @@ attr(GR_QuickPlot, "description") = list(
   Titulo="Titulo del grafico",
   TipoOutput="0:Procedimientos, 1-6:R base (Barras/Lineas/Scatter/Hist/Box/Pie), 7-9:ggplot2"
 )
+attr(GraficoRapido, "category") <- "Gr\u00e1ficos y mapas"
+# Nombre anterior (D6): =R.GR_QuickPlot() sigue funcionando como alias de =R.GraficoRapido().
+GR_QuickPlot <- GraficoRapido

@@ -299,6 +299,13 @@ def r_functions(path):
             kind = "excel"
         out.append(dict(motor="R", name=name, file=fname, kind=kind, params=params,
                         has_desc=has_desc, has_cat=has_cat, has_to=has_to, registered=True, helps=helps))
+    # Alias R de una linea (`Viejo <- Nuevo`, D6): el nombre viejo sigue registrado en Excel como alias.
+    defs = {f["name"]: f for f in out if f["kind"] in ("excel", "studio")}
+    for m in re.finditer(r"^(`?)([A-Za-z.][A-Za-z0-9._]*)\1\s*<-\s*(`?)([A-Za-z.][A-Za-z0-9._]*)\3\s*(?:#.*)?$", text, re.M):
+        alias, tgt = m.group(2), m.group(4)
+        if tgt in defs and alias != tgt:
+            out.append(dict(motor="R", name=alias, file=fname, kind="alias", target=tgt, params=defs[tgt]["params"],
+                            has_desc=False, has_cat=False, has_to=False, registered=True, helps=[]))
     return out
 
 
@@ -603,6 +610,11 @@ def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, 
     pub = [f for f in funcs if f["kind"] in ("excel", "studio", "alias", "sin_registro")]
     bad, det = set(), {"duplicados": {}, "alias_que_son_funcion": {}}
     for (motor, low), lst in by_motor_name.items():
+        # `instalar <- Instalar`: el alias que solo difiere del destino en mayusculas no es un duplicado (Excel no distingue
+        # mayusculas; el XLL registra una sola, ver Core/include/excel_visibility.h)
+        reales = [f for f in lst if f["kind"] != "alias"]
+        if len(reales) == 1 and all(f["kind"] == "alias" and f.get("target", "").lower() == low for f in lst if f is not reales[0]):
+            continue
         if len(lst) > 1:
             for f in lst:
                 bad.add(fid(f))

@@ -2,7 +2,7 @@
 # MODELO BINARIO                                       +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-MR_Binario.C <- function(
+RegresionBinaria <- function(
     SetDatosY, 
     SetDatosX,
     Categorica=0,
@@ -137,7 +137,16 @@ MR_Binario.C <- function(
     
     OutPut <- Extraer_outputs(Modelo, "MR_Binario")
     
-  }else if(TipoOutput > 9){
+  }else if(TipoOutput == 10 || TipoOutput == 11){
+    # ROC y AUC del modelo: reutiliza el nucleo de MR_ROC (R4XCL-RG-ROC.R).
+    # 10 = curva ROC (umbral, FPR, TPR); 11 = resumen (AUC, Gini, N, positivos, negativos).
+    DatosY <- as.numeric(as.character(DT[,1]))
+    OutPut <- MR_ROC(
+                     data.frame(V1 = c("Y", as.character(DatosY)), stringsAsFactors = FALSE),
+                     data.frame(V1 = c("p", as.character(Y_Pred)), stringsAsFactors = FALSE),
+                     TipoOutput = ifelse(TipoOutput == 10, 1, 3)
+                    )
+  }else if(TipoOutput > 11){
     
     OutPut <- "Revisar parametros disponibles"
     
@@ -155,7 +164,7 @@ MR_Binario.C <- function(
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 DialogosXCL=R4XCL_INT_DIALOGOS()
-attr(MR_Binario.C, DialogosXCL$Descripcion) = 
+attr(RegresionBinaria, DialogosXCL$Descripcion) = 
   list(
     Detalle         = DialogosXCL$Detalle.Binario,
     SetDatosY       = DialogosXCL$SetDatosY,
@@ -167,3 +176,6 @@ attr(MR_Binario.C, DialogosXCL$Descripcion) =
     TipoModelo      = DialogosXCL$TipoModelo.Binario,
     TipoOutput      = DialogosXCL$TipoOutput
   )
+attr(RegresionBinaria, "category") <- "Regresi\u00f3n"
+# Nombre anterior (D6): =R.MR_Binario.C() sigue funcionando como alias de =R.RegresionBinaria().
+MR_Binario.C <- RegresionBinaria

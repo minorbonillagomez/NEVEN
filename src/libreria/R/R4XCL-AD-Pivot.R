@@ -4,7 +4,7 @@
 
 # .neven_webview_dir() is defined in R4XCL-0-Shared-WebView.R
 
-Pivot <- function(SetDatosX, TipoOutput=0)
+TablaDinamica <- function(SetDatosX, TipoOutput=0)
 {
   if (TipoOutput <= 0){
     return(c(
@@ -55,9 +55,11 @@ Pivot <- function(SetDatosX, TipoOutput=0)
                       huella = nombres))
 }
 
-attr(Pivot, "description") = list(
+attr(TablaDinamica, "description") = list(
   "Tabla pivote interactiva con drag-and-drop en WebView2",
   SetDatosX="Rango con encabezados en la primera fila",
   TipoOutput="0:Procedimientos, 1:Libre, 2:Heatmap, 3:Barras"
 )
-attr(Pivot, "category") <- "Analisis de Datos"
+attr(TablaDinamica, "category") <- "Manejo de datos"
+# Nombre anterior (D6): =R.Pivot() sigue funcionando como alias de =R.TablaDinamica().
+Pivot <- TablaDinamica

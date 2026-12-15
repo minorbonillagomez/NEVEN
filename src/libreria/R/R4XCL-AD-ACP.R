@@ -265,5 +265,6 @@ attr(ACP, "description") =
         TipoOutput       = "0:Ayuda, 1:Correlacion, 2:Covarianza, 3:Graf. correlaciones, 4:Cargas, 5:Coord. individuos, 6:COS2 indiv., 7:Contrib. indiv., 8:Varianza, 9:COS2 var., 10:Contrib. var., 11:Prediccion, 12:Biplot, 13:Tabla, 14:Informe visual", 
         SetDatosPredecir = "Computar datos fuera de muestra"
       )
+attr(ACP, "category") <- "An\u00e1lisis de datos"
 # Nombre largo anterior (D6, F1-2): =R.AD_ACP.C() sigue funcionando como alias de =R.ACP().
 AD_ACP.C <- ACP

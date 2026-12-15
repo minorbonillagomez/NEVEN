@@ -1,4 +1,4 @@
-MR_SVM <- function(
+SVM <- function(
     SetDatosY, 
     SetDatosX,
     Filtro = NULL,
@@ -90,7 +90,7 @@ MR_SVM <- function(
 
 DialogosXCL <- R4XCL_INT_DIALOGOS()
 
-attr(MR_SVM, DialogosXCL$Descripcion) = 
+attr(SVM, DialogosXCL$Descripcion) = 
   
   list(
     Detalle.Lineal  = DialogosXCL$Detalle,
@@ -107,3 +107,6 @@ attr(MR_SVM, DialogosXCL$Descripcion) =
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+attr(SVM, "category") <- "Aprendizaje autom\u00e1tico"
+# Nombre anterior (D6): =R.MR_SVM() sigue funcionando como alias de =R.SVM().
+MR_SVM <- SVM

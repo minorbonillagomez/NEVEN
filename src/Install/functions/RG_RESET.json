@@ -73,7 +73,7 @@
                        }
                    ],
     "categoria":  "Regresión",
-    "function_name_xll":  "RESET",
+    "function_name_xll":  "PruebaRESET",
     "nevenx_positions":  {
         "a0":  {
             "name":  "SetDatosY",

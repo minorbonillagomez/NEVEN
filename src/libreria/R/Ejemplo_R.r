@@ -11,4 +11,4 @@ attr(IMC, "description") <- list(
   peso_kg  = "Peso de la persona en kilogramos (ej: 70)",
   altura_m = "Altura de la persona en metros (ej: 1.75)"
 )
-attr(IMC, "category") <- "Salud"
+attr(IMC, "category") <- "Ejemplos"

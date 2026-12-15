@@ -51,7 +51,8 @@
                            "tier":  2
                        }
                    ],
-    "function_name_xll":  "MR_Tobit.C",
+    "function_name_xll":  "RegresionTobit",
+    "categoria":  "Regresión",
     "nevenx_positions":  {
                              "a0":  {
                                         "name":  "SetDatosY",

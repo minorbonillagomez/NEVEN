@@ -101,9 +101,11 @@ test_that("los aliases de aliases.json y de la tabla R coinciden y ya no hay ali
                     "Scatter", "Dispersion", "Correlaciones", "CorrPlot", "Barras", "BarChart"))
     expect_false(borrado %in% names(a), info = borrado)
   for (destino in unique(unlist(a))) {
-    if (destino %in% c("MR_Lineal", "MR_Binario.C", "MR_Poisson.C", "MR_Tobit.C", "MR_2SLS", "MR_PanelData.C",
-                       "MR_SVM", "MR_ROC", "MM_Cholesky", "AD_KMedias.C", "AD_ArbolDeDecision.C",
-                       "ST_AutoRegresivos", "TM_TextMining")) next
+    # destinos que viven en archivos que esta prueba no carga (nombres nuevos de la depuracion D6 y MR_ROC)
+    if (destino %in% c("RegresionLineal", "RegresionBinaria", "RegresionPoisson", "RegresionTobit", "Regresion2SLS",
+                       "RegresionPanel", "SVM", "MR_ROC", "Cholesky", "KMedias", "ArbolDecision",
+                       "ARIMA", "AnalizarTexto", "RegresionNeweyWest", "RegresionFGLS", "RegresionHeckit",
+                       "PruebaDavidsonMacKinnon", "PruebaRESET", "SeriesTemporales", "Suavizado", "MM_Algebra.C")) next
     expect_true(exists(destino, mode = "function"), info = destino)
   }
 })

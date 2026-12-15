@@ -2,7 +2,7 @@
 # FACTORIZACION DE CHOLESKY
 # A = L %*% t(L), con L triangular inferior
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
-MM_Cholesky <- function(
+Cholesky <- function(
     SetDatosX,
     TipoOutput = 1
 )
@@ -54,7 +54,7 @@ MM_Cholesky <- function(
 }
 if (exists("R4XCL_INT_DIALOGOS", mode = "function")) {
   DialogosXCL <- R4XCL_INT_DIALOGOS()
-  attr(MM_Cholesky, DialogosXCL$Descripcion) =
+  attr(Cholesky, DialogosXCL$Descripcion) =
     list(
       Detalle.Cholesky = "Factorizacion de Cholesky de una matriz simetrica definida positiva",
       SetDatosX        = "Matriz cuadrada (rango con header)",
@@ -64,3 +64,6 @@ if (exists("R4XCL_INT_DIALOGOS", mode = "function")) {
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # FIN DE PROCEDIMIENTO
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+attr(Cholesky, "category") <- "\u00c1lgebra lineal"
+# Nombre anterior (D6): =R.MM_Cholesky() sigue funcionando como alias de =R.Cholesky().
+MM_Cholesky <- Cholesky

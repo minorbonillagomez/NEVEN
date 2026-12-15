@@ -68,7 +68,7 @@
                        }
                    ],
     "categoria":  "Regresión",
-    "function_name_xll":  "Heckit",
+    "function_name_xll":  "RegresionHeckit",
     "nevenx_positions":  {
         "a0":  {
             "name":  "SetDatosY",

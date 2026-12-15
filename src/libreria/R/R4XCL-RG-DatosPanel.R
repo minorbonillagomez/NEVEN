@@ -1,4 +1,4 @@
-MR_PanelData.C <- function(
+RegresionPanel <- function(
     SetDatosY, 
     SetDatosX,
     Variable_i,
@@ -211,7 +211,7 @@ MR_PanelData.C <- function(
 
 DialogosXCL=R4XCL_INT_DIALOGOS()
 
-attr(MR_PanelData.C, DialogosXCL$Descripcion) = 
+attr(RegresionPanel, DialogosXCL$Descripcion) = 
   list(
     Detalle    = DialogosXCL$Detalle.Panel,
     SetDatosY  = DialogosXCL$SetDatosY,
@@ -225,3 +225,6 @@ attr(MR_PanelData.C, DialogosXCL$Descripcion) =
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+attr(RegresionPanel, "category") <- "Regresi\u00f3n"
+# Nombre anterior (D6): =R.MR_PanelData.C() sigue funcionando como alias de =R.RegresionPanel().
+MR_PanelData.C <- RegresionPanel

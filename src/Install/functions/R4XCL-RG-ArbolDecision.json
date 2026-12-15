@@ -61,7 +61,8 @@
                            "tier":  2
                        }
                    ],
-    "function_name_xll":  "AD_ArbolDeDecision.C",
+    "function_name_xll":  "ArbolDecision",
+    "categoria":  "Aprendizaje automático",
     "nevenx_positions":  {
                              "a0":  {
                                         "name":  "SetDatosY",

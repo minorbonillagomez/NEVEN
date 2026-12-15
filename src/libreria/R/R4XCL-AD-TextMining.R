@@ -2,7 +2,7 @@
 # TEXT MINING                                          +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-TM_TextMining <- function(
+AnalizarTexto <- function(
                           RUTA_FL=NULL,
                           RUTA_SW=NULL,
                           MAXWORDS=200, 
@@ -133,7 +133,7 @@ TM_TextMining <- function(
 
 Detalle = "Realiza proceso de Text Mining"
 
-attr(TM_TextMining, "description") = 
+attr(AnalizarTexto, "description") = 
   list(
         Detalle,
         RUTA = "Ruta: Archivo de texto a procesar",
@@ -143,3 +143,6 @@ attr(TM_TextMining, "description") =
         IDIOMA="1: Español, 2:Inglés",
         TipoOutput="0:WordClud, 1:Frecuencia (tab.), 2:Frecuencia (gr?f.), 3: Términos Frecuentes"
        )
+attr(AnalizarTexto, "category") <- "Miner\u00eda de texto"
+# Nombre anterior (D6): =R.TM_TextMining() sigue funcionando como alias de =R.AnalizarTexto().
+TM_TextMining <- AnalizarTexto

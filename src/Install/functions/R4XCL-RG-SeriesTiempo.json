@@ -66,7 +66,8 @@
                            "tier":  2
                        }
                    ],
-    "function_name_xll":  "ST_Autoregresivos",
+    "function_name_xll":  "ARIMA",
+    "categoria":  "Series de tiempo",
     "nevenx_positions":  {
                              "a0":  {
                                         "name":  "SetDatosX",

@@ -167,4 +167,4 @@ attr(Esquisse, "description") = list(
   SetDatosX="Rango con encabezados en la primera fila",
   TipoOutput="0:Procedimientos, 1:Explorador interactivo"
 )
-attr(Esquisse, "category") <- "Analisis de Datos"
+attr(Esquisse, "category") <- "Gr\u00e1ficos y mapas"

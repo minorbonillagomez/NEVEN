@@ -2,7 +2,7 @@
 # MODELO LINEAL
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-MR_Lineal <- function(
+RegresionLineal <- function(
     SetDatosY, 
     SetDatosX,
     Categorica=0,
@@ -178,7 +178,7 @@ MR_Lineal <- function(
 
 DialogosXCL <- R4XCL_INT_DIALOGOS()
 
-attr(MR_Lineal, DialogosXCL$Descripcion) = 
+attr(RegresionLineal, DialogosXCL$Descripcion) = 
   
   list(
     Detalle.Lineal  = DialogosXCL$Detalle,
@@ -201,3 +201,6 @@ attr(MR_Lineal, DialogosXCL$Descripcion) =
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # MODELO LINEAL
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+attr(RegresionLineal, "category") <- "Regresi\u00f3n"
+# Nombre anterior (D6): =R.MR_Lineal() sigue funcionando como alias de =R.RegresionLineal().
+MR_Lineal <- RegresionLineal

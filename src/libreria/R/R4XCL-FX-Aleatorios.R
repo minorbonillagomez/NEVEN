@@ -3,7 +3,7 @@
 # DISTANCIA                                            +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-FX_Distancias <- function(SetDatosX,
+Distancias <- function(SetDatosX,
                           pEscalaDatos=1,
                           pTipoDistancia=1,
                           pPotenciaMinkowski=2)
@@ -78,7 +78,7 @@ FX_Distancias <- function(SetDatosX,
 
 Detalle = "Calcula distancias entre individuos"
 
-attr(FX_Distancias, "description") = 
+attr(Distancias, "description") = 
   list(Detalle,
        SetDatosX = "Datos por Analizar",
        pEscalaDatos = "Normalizar Datos: 0-NO, 1-SI",
@@ -90,7 +90,7 @@ attr(FX_Distancias, "description") =
 # GENERACION ALEATORIO: UNIFORME                       +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-FX_AleatorioUniforme <- function(
+AleatorioUniforme <- function(
                                  N,
                                  Min=0,
                                  Max=1,
@@ -151,7 +151,7 @@ FX_AleatorioUniforme <- function(
 
 Detalle = "Genera N datos aleatorios a partir de la Función de Distribución elegida"
 
-attr(FX_AleatorioUniforme, "description") = 
+attr(AleatorioUniforme, "description") = 
   list(Detalle,
        N = "Cantidad de Datos a Generar",
        Min = "Valor Mínimo",
@@ -164,7 +164,7 @@ attr(FX_AleatorioUniforme, "description") =
 # GENERACION ALEATORIO: UNIFORME                       +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-FX_AleatorioNormal <- function(
+AleatorioNormal <- function(
                                 N=100,
                                 Mu=0,
                                 Sigma=1,
@@ -226,7 +226,7 @@ FX_AleatorioNormal <- function(
 
 Detalle = "Genera N datos aleatorios a partir de la Función de Distribución elegida"
 
-attr(FX_AleatorioUniforme, "description") = 
+attr(AleatorioUniforme, "description") = 
   list(Detalle,
        N = "Cantidad de Datos a Generar",
        Min = "Valor Mínimo",
@@ -234,7 +234,7 @@ attr(FX_AleatorioUniforme, "description") =
        Semilla = "Semilla de generación aleatoria (útil para re generar los mismos resultados)",
        Histograma= "0:NO, 1:SI, ")
 
-FX_Muestreo = function(SetDatos, Semilla, Porc_Muestral, TipoOutput=0)
+Muestreo = function(SetDatos, Semilla, Porc_Muestral, TipoOutput=0)
 {
   
   #--------------------------   
@@ -311,7 +311,7 @@ FX_Muestreo = function(SetDatos, Semilla, Porc_Muestral, TipoOutput=0)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Detalle = "Construye dos muestras del set de datos Original"
-attr(FX_Muestreo, "description" ) = 
+attr(Muestreo, "description" ) = 
   list( 
     Detalle,
     SetDatosX = "Datos a procesar",
@@ -320,3 +320,15 @@ attr(FX_Muestreo, "description" ) =
     TipoOutput= "0:Datos de Entrenamiento, 
                  1:Datos de Prueba"
   )
+attr(Distancias, "category") <- "An\u00e1lisis de datos"
+attr(AleatorioUniforme, "category") <- "Probabilidad y simulaci\u00f3n"
+attr(AleatorioNormal, "category") <- "Probabilidad y simulaci\u00f3n"
+attr(Muestreo, "category") <- "Probabilidad y simulaci\u00f3n"
+# Nombre anterior (D6): =R.FX_Distancias() sigue funcionando como alias de =R.Distancias().
+FX_Distancias <- Distancias
+# Nombre anterior (D6): =R.FX_AleatorioUniforme() sigue funcionando como alias de =R.AleatorioUniforme().
+FX_AleatorioUniforme <- AleatorioUniforme
+# Nombre anterior (D6): =R.FX_AleatorioNormal() sigue funcionando como alias de =R.AleatorioNormal().
+FX_AleatorioNormal <- AleatorioNormal
+# Nombre anterior (D6): =R.FX_Muestreo() sigue funcionando como alias de =R.Muestreo().
+FX_Muestreo <- Muestreo

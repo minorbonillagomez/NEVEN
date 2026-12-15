@@ -3,7 +3,7 @@
 # ( COINTEGRACION,RAIZ UNITARIA, AUTOCORRELACIÓN, ADITIVO, MULTIPLICATIVO )
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-ST_SeriesTemporales<- function(SetDatosX,Periodicidad=1, TipoOutPut=0)
+SeriesTemporales<- function(SetDatosX,Periodicidad=1, TipoOutPut=0)
 {
   
     if (!requireNamespace("tseries", quietly=TRUE)) {
@@ -98,7 +98,7 @@ ST_SeriesTemporales<- function(SetDatosX,Periodicidad=1, TipoOutPut=0)
 
 Detalle = "Calcula diversos tests de series temporales, a la (s) Serie (s) facilitada (s) por el usuario"
 
-attr(ST_SeriesTemporales, "description" ) = 
+attr(SeriesTemporales, "description" ) = 
   list( 
       Detalle,
       SetDatosX    = "Series de tiempo por analizar",
@@ -106,7 +106,7 @@ attr(ST_SeriesTemporales, "description" ) =
       TipoOutput   = "0:Lista de funciones, 1:ARMA, 2:ARIMA, 3: SARIMA,4: GARCH, 5:E-GARCH"
       )
 
-ST_Autoregresivos<- function(SetDatosX,Periodicidad=1, TipoOutPut=0, OrdenP, OrdenD, OrdenQ)
+ARIMA<- function(SetDatosX,Periodicidad=1, TipoOutPut=0, OrdenP, OrdenD, OrdenQ)
 {
   
   if (!requireNamespace("tseries", quietly=TRUE)) {
@@ -194,7 +194,7 @@ ST_Autoregresivos<- function(SetDatosX,Periodicidad=1, TipoOutPut=0, OrdenP, Ord
 
 Detalle = "Calcula diversos tests de series temporales, a la (s) Serie (s) facilitada (s) por el usuario"
 
-attr(ST_Autoregresivos, "description" ) = 
+attr(ARIMA, "description" ) = 
   list( 
     Detalle,
     SetDatosX    = "Series de tiempo por analizar",
@@ -212,7 +212,7 @@ attr(ST_Autoregresivos, "description" ) =
 #           5:Trigonometric regression                 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-ST_Filtro <- function(
+Suavizado <- function(
                      SetDatosX, 
                      Periodicidad=1,
                      TipoModelo=1,
@@ -314,7 +314,7 @@ ST_Filtro <- function(
 
 Detalle = "Aplica diversos filtros a una Serie de Tiempo"
 
-attr(ST_Filtro, "description" ) = 
+attr(Suavizado, "description" ) = 
   list( 
        Detalle,
        SetDatosX       = "Serie de tiempo observada",
@@ -324,3 +324,12 @@ attr(ST_Filtro, "description" ) =
        RaizUnitaria    = "Hay presencia de Raiz Unitaria T|F (0:NO, 1:SI)",
        TipoOutput      = "0:Modelo, 1:Prob Estimada, 2:Prediccion, 3:Test HL, 4:Efectos Marginales"
       )
+attr(SeriesTemporales, "category") <- "Series de tiempo"
+attr(ARIMA, "category") <- "Series de tiempo"
+attr(Suavizado, "category") <- "Series de tiempo"
+# Nombre anterior (D6): =R.ST_SeriesTemporales() sigue funcionando como alias de =R.SeriesTemporales().
+ST_SeriesTemporales <- SeriesTemporales
+# Nombre anterior (D6): =R.ST_Autoregresivos() sigue funcionando como alias de =R.ARIMA().
+ST_Autoregresivos <- ARIMA
+# Nombre anterior (D6): =R.ST_Filtro() sigue funcionando como alias de =R.Suavizado().
+ST_Filtro <- Suavizado

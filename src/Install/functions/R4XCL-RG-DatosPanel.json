@@ -7,7 +7,8 @@
   "wikipedia_url": "https://es.wikipedia.org/wiki/Datos_de_panel",
   "languages": ["r"],
   "function_name": "RG_DatosPanel.Studio",
-  "function_name_xll": "MR_PanelData.C",
+  "function_name_xll": "RegresionPanel",
+  "categoria": "Regresión",
   "file": "R4XCL-RG-DatosPanel.Studio.R",
   "variable_roles": {
     "Y": {

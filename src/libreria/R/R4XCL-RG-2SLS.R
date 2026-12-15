@@ -3,7 +3,7 @@
 # Wooldridge, Cap. 15
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-MR_2SLS <- function(
+Regresion2SLS <- function(
     SetDatosY,
     SetDatosX,
     Escala         = 0,
@@ -228,7 +228,7 @@ MR_2SLS <- function(
 
 DialogosXCL <- R4XCL_INT_DIALOGOS()
 
-attr(MR_2SLS, DialogosXCL$Descripcion) =
+attr(Regresion2SLS, DialogosXCL$Descripcion) =
 
   list(
     Detalle.2SLS     = "Estimacion 2SLS para correccion de endogeneidad",
@@ -246,3 +246,6 @@ attr(MR_2SLS, DialogosXCL$Descripcion) =
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # FIN DE PROCEDIMIENTO
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+attr(Regresion2SLS, "category") <- "Regresi\u00f3n"
+# Nombre anterior (D6): =R.MR_2SLS() sigue funcionando como alias de =R.Regresion2SLS().
+MR_2SLS <- Regresion2SLS

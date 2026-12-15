@@ -21,7 +21,7 @@
        layout = list(title = list(text = titulo), showlegend = FALSE,
                      yaxis = list(title = list(text = vars[1]))))
 }
-GR_Graficos.D <- function(
+Grafico <- function(
                           SetDatosY,
                           SetDatosX, 
                           Categorica=1
@@ -126,7 +126,7 @@ GR_Graficos.D <- function(
 }
 
 DialogosXCL <- R4XCL_INT_DIALOGOS()
-attr(GR_Graficos.D, DialogosXCL$Descripcion) = 
+attr(Grafico, DialogosXCL$Descripcion) = 
   list(
         Detalle     = DialogosXCL$Detalle.KM,
         SetDatosX   = DialogosXCL$SetDatosX.NS,
@@ -137,3 +137,6 @@ attr(GR_Graficos.D, DialogosXCL$Descripcion) =
         Semilla     = DialogosXCL$Semilla,
         TipoModelo  = DialogosXCL$TipoModelo.KM
       )
+attr(Grafico, "category") <- "Gr\u00e1ficos y mapas"
+# Nombre anterior (D6): =R.GR_Graficos.D() sigue funcionando como alias de =R.Grafico().
+GR_Graficos.D <- Grafico

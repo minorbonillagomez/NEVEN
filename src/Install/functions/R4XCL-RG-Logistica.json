@@ -54,7 +54,8 @@
                            "tier":  1
                        }
                    ],
-    "function_name_xll":  "MR_Binario.C",
+    "function_name_xll":  "RegresionBinaria",
+    "categoria":  "Regresión",
     "nevenx_positions":  {
                              "a0":  {
                                         "name":  "SetDatosY",
@@ -128,6 +129,14 @@
                          {
                              "id":  9,
                              "label":  "Metricas estructuradas (Seccion, Parametro, Metrica, Valor)"
+                         },
+                         {
+                             "id":  10,
+                             "label":  "Curva ROC del modelo (umbral, FPR, TPR)"
+                         },
+                         {
+                             "id":  11,
+                             "label":  "Resumen ROC (AUC, Gini, N, positivos, negativos)"
                          }
                      ]
 }

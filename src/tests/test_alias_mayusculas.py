@@ -10,8 +10,9 @@ SRC = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(SRC, "scripts"))
 import neven_lint  # noqa: E402
 
-ALIAS_ROTOS = ["AR", "AutoRegresivo", "ARIMA", "SeriesTiempo"]
-DESTINO = "ST_Autoregresivos"
+# D6: ST_Autoregresivos pasa a llamarse ARIMA; "ARIMA" deja de ser alias y los demas apuntan a la funcion nueva
+ALIAS_ROTOS = ["AR", "AutoRegresivo", "SeriesTiempo", "ST_Autoregresivos"]
+DESTINO = "ARIMA"
 
 
 def test_alias_json_y_tabla_r_apuntan_al_destino_correcto():
@@ -30,6 +31,7 @@ def test_sidecar_series_tiempo_usa_el_nombre_exacto():
     nombres = [x.get("function_name_xll") for x in (j if isinstance(j, list) else [j])]
     assert DESTINO in nombres or DESTINO in json.dumps(j)
     assert "ST_AutoRegresivos" not in json.dumps(j)
+    assert j.get("function_name_xll") == DESTINO
 
 
 def test_cf06_sensible_a_mayusculas_en_el_repo():

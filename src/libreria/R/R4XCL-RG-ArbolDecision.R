@@ -2,7 +2,7 @@
 # ARBOLES DE DECISION POR CELDA                        +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-AD_ArbolDeDecision.C <- function(
+ArbolDecision <- function(
                                  SetDatosY, 
                                  SetDatosX,
                                  Categorica=0,
@@ -167,7 +167,7 @@ AD_ArbolDeDecision.C <- function(
 
 DialogosXCL=R4XCL_INT_DIALOGOS()
 
-attr(AD_ArbolDeDecision.C, DialogosXCL$Descripcion) = 
+attr(ArbolDecision, DialogosXCL$Descripcion) = 
   list(
        Detalle          = DialogosXCL$Detalle,
        SetDatosY        = DialogosXCL$SetDatosY, 
@@ -177,3 +177,6 @@ attr(AD_ArbolDeDecision.C, DialogosXCL$Descripcion) =
        TipoOutput       = DialogosXCL$TipoOutput,
        SetDatosPredecir = DialogosXCL$SetDatosPredecir
        )
+attr(ArbolDecision, "category") <- "Aprendizaje autom\u00e1tico"
+# Nombre anterior (D6): =R.AD_ArbolDeDecision.C() sigue funcionando como alias de =R.ArbolDecision().
+AD_ArbolDeDecision.C <- ArbolDecision

@@ -52,7 +52,7 @@
                        }
                    ],
     "categoria":  "Regresión",
-    "function_name_xll":  "FGLS",
+    "function_name_xll":  "RegresionFGLS",
     "nevenx_positions":  {
         "a0":  {
             "name":  "SetDatosY",

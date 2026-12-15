@@ -7,7 +7,8 @@
   "wikipedia_url": "https://es.wikipedia.org/wiki/Metodo_de_variables_instrumentales",
   "languages": ["r"],
   "function_name": "RG_2SLS.Studio",
-  "function_name_xll": "MR_2SLS",
+  "function_name_xll": "Regresion2SLS",
+  "categoria": "Regresión",
   "file": "RG_2SLS.Studio.R",
   "variable_roles": {
     "Y": {

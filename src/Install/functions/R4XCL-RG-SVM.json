@@ -86,7 +86,8 @@
                            "tier":  2
                        }
                    ],
-    "function_name_xll":  "MR_SVM",
+    "function_name_xll":  "SVM",
+    "categoria":  "Aprendizaje automático",
     "nevenx_positions":  {
                              "a0":  {
                                         "name":  "SetDatosY",

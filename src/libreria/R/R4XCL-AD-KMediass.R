@@ -1,4 +1,4 @@
-AD_KMedias.C <- function(
+KMedias <- function(
     SetDatosX,
     Escala=0,
     Filtro=0,
@@ -6,7 +6,8 @@ AD_KMedias.C <- function(
     Koptimo=10,
     Semilla=123456,
     TipoModelo=1,
-    TipoOutput=0
+    TipoOutput=0,
+    SetDatosPredecir=NULL
 )
   
 {
@@ -169,7 +170,26 @@ AD_KMedias.C <- function(
     
     OutPut <- Extraer_outputs(res.kmns, "AD_KMedias")
     
-  } else if (TipoOutput > 10){   
+  } else if (TipoOutput == 11){
+    # Clasificar datos nuevos con los centros del modelo ajustado: reutiliza AD_KmediasClasificar.
+    # SetDatosPredecir: rango con encabezado en la fila 1 y las mismas variables que SetDatosX.
+    if (is.null(SetDatosPredecir)) {
+      OutPut <- data.frame(R4XCL_Error = "KMedias: TipoOutput=11 requiere SetDatosPredecir.")
+    } else {
+      Cent <- as.data.frame(rbind(rep(0, P), res.kmns$centers))
+      if (Escala == 1) {
+        # R4XCL_INT_DATOS descarta los atributos de scale(): se recalculan con los datos de entrenamiento
+        DT0   <- R4XCL_INT_DATOS(SetDatosX=SetDatosX, Escala=0, Filtro=Filtro)
+        mu    <- colMeans(DT0)
+        sigma <- apply(DT0, 2, sd)
+      } else {
+        mu    <- 0
+        sigma <- 1
+      }
+      OutPut <- AD_KmediasClasificar(SetDatosPredecir, Escala = Escala, Centroides = Cent,
+                                     FactorMu = mu, FactorSigma = sigma)
+    }
+  } else if (TipoOutput > 11){   
     
     OutPut = "Revisar parámetros disponibles"    
     
@@ -184,7 +204,7 @@ AD_KMedias.C <- function(
 }
 
 DialogosXCL=R4XCL_INT_DIALOGOS()
-attr(AD_KMedias.C, "description") = 
+attr(KMedias, "description") = 
   list(
     Detalle     = DialogosXCL$Detalle.KM,
     SetDatosX   = DialogosXCL$SetDatosX.NS,
@@ -194,7 +214,8 @@ attr(AD_KMedias.C, "description") =
     Koptimo     = DialogosXCL$Koptimo,
     Semilla     = DialogosXCL$Semilla,
     TipoModelo  = DialogosXCL$TipoModelo.KM,
-    TipoOutput  = DialogosXCL$TipoOutput.KM
+    TipoOutput  = DialogosXCL$TipoOutput.KM,
+    SetDatosPredecir = "Datos nuevos a clasificar con TipoOutput=11 (encabezado en la fila 1, mismas variables que SetDatosX)"
   )
 
 
@@ -297,3 +318,7 @@ attr(AD_KmediasClasificar, "description") =
     Escala             = "Escalar datos? 1:SI, 0:NO (0:Default)",
     FactorEscalamiento = "Criterio de Escalamiento Original"
   )
+attr(KMedias, "category") <- "An\u00e1lisis de datos"
+attr(AD_KmediasClasificar, "category") <- "An\u00e1lisis de datos"
+# Nombre anterior (D6): =R.AD_KMedias.C() sigue funcionando como alias de =R.KMedias().
+AD_KMedias.C <- KMedias

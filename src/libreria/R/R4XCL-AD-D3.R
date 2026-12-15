@@ -276,4 +276,4 @@ attr(D3, "description") = list(
   SetDatosX="Rango con encabezados. Columnas categoricas = jerarquia, numerica = valor",
   TipoOutput="0:Procedimientos, 1:Treemap, 2:Sankey, 3:Sunburst, 4:Force Graph"
 )
-attr(D3, "category") <- "Analisis de Datos"
+attr(D3, "category") <- "Gr\u00e1ficos y mapas"

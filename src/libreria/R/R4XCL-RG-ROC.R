@@ -121,3 +121,4 @@ if (exists("R4XCL_INT_DIALOGOS", mode = "function")) {
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # FIN DE PROCEDIMIENTO
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+attr(MR_ROC, "category") <- "Regresi\u00f3n"

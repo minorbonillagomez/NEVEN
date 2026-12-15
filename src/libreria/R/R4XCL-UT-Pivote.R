@@ -1,4 +1,4 @@
-DB_Unicos <- function(SetDatosX)
+Unicos <- function(SetDatosX)
 {
   pX          <- ncol(SetDatosX)
   nombresX    <- as.character(SetDatosX[1, 1:pX])
@@ -15,7 +15,7 @@ DB_Unicos <- function(SetDatosX)
 # INNER OUTER LEFT RIGHT
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-DB_Union <- function(
+Combinar <- function(
                      SetDatosX,
                      SetDatosY, 
                      TipoOutput=0
@@ -109,7 +109,7 @@ DB_Union <- function(
 # DEBO CORREGIR QUE LOS DATOS DEBAN ENTRAR EN ORDEN
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-DB_Pivote <- function(
+Pivote <- function(
                       SetDatosX,
                       SetDatosY, 
                       Filtro=0,
@@ -295,7 +295,7 @@ DB_Pivote <- function(
 
 DialogosXCL <- R4XCL_INT_DIALOGOS()
 
-attr(DB_Pivote, DialogosXCL$Descripcion) = 
+attr(Pivote, DialogosXCL$Descripcion) = 
   
   list(
         SetDatosY       = DialogosXCL$SetDatosY,
@@ -309,7 +309,7 @@ attr(DB_Pivote, DialogosXCL$Descripcion) =
 # Sustituye valores originales por nuevos valores
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-DB_Recodificar <- function(SetDatosX, ValoresOriginales, ValoresNuevos)
+Recodificar <- function(SetDatosX, ValoresOriginales, ValoresNuevos)
 {
   # SetDatosX:         Rango a modificar (con o sin encabezado)
   # ValoresOriginales: Rango con los valores a buscar
@@ -333,9 +333,20 @@ DB_Recodificar <- function(SetDatosX, ValoresOriginales, ValoresNuevos)
   return(resultado)
 }
 
-attr(DB_Recodificar, "description") <- "Recodifica valores en un rango sustituyendo valores originales por nuevos"
-attr(DB_Recodificar, "category")    <- "Data Management"
+attr(Recodificar, "description") <- "Recodifica valores en un rango sustituyendo valores originales por nuevos"
+attr(Recodificar, "category") <- "Manejo de datos"
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+attr(Unicos, "category") <- "Manejo de datos"
+attr(Combinar, "category") <- "Manejo de datos"
+attr(Pivote, "category") <- "Manejo de datos"
+# Nombre anterior (D6): =R.DB_Unicos() sigue funcionando como alias de =R.Unicos().
+DB_Unicos <- Unicos
+# Nombre anterior (D6): =R.DB_Union() sigue funcionando como alias de =R.Combinar().
+DB_Union <- Combinar
+# Nombre anterior (D6): =R.DB_Pivote() sigue funcionando como alias de =R.Pivote().
+DB_Pivote <- Pivote
+# Nombre anterior (D6): =R.DB_Recodificar() sigue funcionando como alias de =R.Recodificar().
+DB_Recodificar <- Recodificar

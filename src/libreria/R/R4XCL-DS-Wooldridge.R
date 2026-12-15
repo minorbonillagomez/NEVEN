@@ -8,7 +8,7 @@
 #' @return El set de datos seleccionado se carga en el entorno de R del usuario
 #'   en una variable llamada 'datos_cargados'.
 #'
-DS_Wooldridge  <- function() {
+Wooldridge  <- function() {
   
   # 1. Verificar si el paquete svDialogs esta instalado
   if (!requireNamespace("svDialogs", quietly = TRUE)) {
@@ -102,3 +102,6 @@ DS_Wooldridge  <- function() {
     })
   }
 }
+attr(Wooldridge, "category") <- "Manejo de datos"
+# Nombre anterior (D6): =R.DS_Wooldridge() sigue funcionando como alias de =R.Wooldridge().
+DS_Wooldridge <- Wooldridge

@@ -28,5 +28,5 @@ Jerarquico <- function(
   return(R4XCL_INT_SLOTS(Slots, TipoOutput))
 }
 attr(Jerarquico, "description") <- "Clustering jerarquico aglomerativo. TipoOutput: 0=ayuda"
-attr(Jerarquico, "category") <- "Analisis de Datos"
+attr(Jerarquico, "category") <- "An\u00e1lisis de datos"
 attr(Jerarquico, "tipo_outputs") <- c("Ayuda", "asignaciones", "resumen_clusters", "centroides", "alturas_fusion")

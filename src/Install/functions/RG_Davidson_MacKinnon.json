@@ -60,7 +60,7 @@
                        }
                    ],
     "categoria":  "Regresión",
-    "function_name_xll":  "DavidsonMacKinnon",
+    "function_name_xll":  "PruebaDavidsonMacKinnon",
     "nevenx_positions":  {
         "a0":  {
             "name":  "SetDatosY",

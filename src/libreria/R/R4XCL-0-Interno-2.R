@@ -47,7 +47,9 @@ R4XCL_INT_PROCEDIMIENTOS <- function()
         "[6] ANOVA",
         "[7] Especificación empleada",
         "[8] Guardar Modelo Estimado en R",
-        "[9] Tabla_Completa_Outputs"
+        "[9] Tabla_Completa_Outputs",
+        "[10] Curva ROC del modelo (umbral, FPR, TPR)",
+        "[11] Resumen ROC (AUC, Gini, N)"
      )
   
   Reg_Tobit <-  
@@ -140,7 +142,8 @@ R4XCL_INT_PROCEDIMIENTOS <- function()
         "[7] K-Optimo",
         "[8] Guardar Modelo en RDS",
         "[9] Info de Ejecución",
-        "[10] Tabla_Completa_Outputs"
+        "[10] Tabla_Completa_Outputs",
+        "[11] Clasificar datos nuevos con los centros (SetDatosPredecir)"
     )
   
   AD_ACP <- 
@@ -267,9 +270,9 @@ R4XCL_INT_DIALOGOS <- function()
     Detalle.ACP        = "Análisis de Componentes Principales [ACP]",
     TipoModelo.KM      = "1:Hartigan-Wong, 2:Lloyd, 3:Forgy, 4:MacQueen",
     TipoModelo.Binario = "0:Logit, 1:Probit",
-    TipoOutput.Binario = "1:Modelo, 2:Probabilidad Estimada, 3:Predicción, 4:Test HL, 5:Efectos Marginales",
+    TipoOutput.Binario = "1:Modelo, 2:Probabilidad Estimada, 3:Predicción, 4:Test HL, 5:Efectos Marginales, 10:Curva ROC, 11:Resumen ROC (AUC, Gini)",
     TipoOutput.Lineal  = "1:Modelo, 2:Y Estimado, 3:Predicción, 4:Efectos Marginales, 5: Multicolinealidad, 6: Heterocedasticidad, 7:Estimación Robusta, 8: Outliers, 9:Especificación, 10: Salvar Modelo",
-    TipoOutput.KM      = "1:Clasificación, 2:Centros, 3:Variabilidad INTRA clase, 4:Variabilidad Total, 5:Parámetros de Proceso, 6:GAP, 7:K-?ptimo",
+    TipoOutput.KM      = "1:Clasificación, 2:Centros, 3:Variabilidad INTRA clase, 4:Variabilidad Total, 5:Parámetros de Proceso, 6:GAP, 7:K-Optimo, 11:Clasificar datos nuevos (SetDatosPredecir)",
     TipoOutput.ACP     = "1:Matriz de Correlaci?n, 2:Matriz de Covarianza, 3:Gr?fico de Correlaciones, 4:Cargas y Valores Propios, 5:Coordenadas de Individuos, 6:COS^2 de Individuos, 7:Contribuci?n de Individuos, 8:Valores Propios y Varianza, 9:COS^2 de Variables, 10:Contribuci?n de Variables, 11:Predicci?n fuera de muestra, 12:Biplot, 13:Tabla completa, 14:Informe visual en el Viewer",
     TipoOutput.MT      = "1:Factorización Choleski, 2:Valores Propios, 3:Vectores Propios, 4:QR Decomposition, 5:Matriz Inversa, 6:Singular Value Decomposition, 7: Diagonal, 8:Transpuesta",
     Variable_i         = "Variable que identifica a los individuos",

@@ -76,3 +76,4 @@ attr(UT_Computo_Vars, "description" ) =
                                        Detalle,
                                        SetDatosX = "Datos a procesar"
                                       )
+attr(UT_Computo_Vars, "category") <- "Manejo de datos"

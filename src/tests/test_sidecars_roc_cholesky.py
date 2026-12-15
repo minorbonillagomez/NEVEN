@@ -69,17 +69,19 @@ def test_aliases_json():
     xll = {j.get("function_name_xll") for j in _all_sidecars().values()}
     for alias in ["ROC", "AUC", "CurvaROC"]:
         assert a2f[alias] == "MR_ROC"
-    for alias in ["Cholesky", "Choleski"]:
-        assert a2f[alias] == "MM_Cholesky"
-    assert {"MR_ROC", "MM_Cholesky"} <= xll
+    # D6: MM_Cholesky pasa a llamarse Cholesky; el nombre viejo queda como alias
+    for alias in ["Choleski", "MM_Cholesky"]:
+        assert a2f[alias] == "Cholesky"
+    assert "Cholesky" not in a2f
+    assert {"MR_ROC", "Cholesky"} <= xll
     assert a["function_to_aliases"]["MR_ROC"] == ["ROC", "AUC", "CurvaROC"]
-    assert a["function_to_aliases"]["MM_Cholesky"] == ["Cholesky", "Choleski"]
+    assert a["function_to_aliases"]["Cholesky"] == ["Choleski", "MM_Cholesky"]
 
 
 def test_neven_aliases_table_in_dispatcher():
     text = open(os.path.join(SRC, "libreria", "R", "R4XCL-0-NevenX.R"), encoding="ascii").read()
     for alias, fn in [("ROC", "MR_ROC"), ("AUC", "MR_ROC"), ("CurvaROC", "MR_ROC"),
-                      ("Cholesky", "MM_Cholesky"), ("Choleski", "MM_Cholesky")]:
+                      ("MM_Cholesky", "Cholesky"), ("Choleski", "Cholesky")]:
         assert re.search(r'"' + alias + r'"\s*=\s*"' + fn + r'"', text), alias
 
 

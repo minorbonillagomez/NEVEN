@@ -51,3 +51,4 @@ MP_MapaISO03 <- function(NombrePaises, Valores, Titulo )
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # FIN DE PROCEDIMIENTO
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+attr(MP_MapaISO03, "category") <- "Gr\u00e1ficos y mapas"

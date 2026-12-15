@@ -362,3 +362,7 @@ attr(MM_Algebra.C, DialogosXCL$Descripcion) =
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # FIN DE PROCEDIMIENTO
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+attr(Descomposicion, "category") <- "\u00c1lgebra lineal"
+attr(PropiedadesMatriz, "category") <- "\u00c1lgebra lineal"
+attr(ResolverSistema, "category") <- "\u00c1lgebra lineal"
+attr(MM_Algebra.C, "category") <- "\u00c1lgebra lineal"

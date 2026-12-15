@@ -44,7 +44,8 @@
                            "tier":  1
                        }
                    ],
-    "function_name_xll":  "MR_Poisson.C",
+    "function_name_xll":  "RegresionPoisson",
+    "categoria":  "Regresión",
     "nevenx_positions":  {
                              "a0":  {
                                         "name":  "SetDatosY",

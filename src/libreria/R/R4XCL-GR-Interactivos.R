@@ -2,7 +2,7 @@
 #  Crea grafico Interavtivo
 #------------------------------------>>> 
 
-GR_GraficoInteractivo = function(TipoOutput=1)
+GraficoInteractivo = function(TipoOutput=1)
 {
 
   #-------------------------->>>   
@@ -92,9 +92,12 @@ GR_GraficoInteractivo = function(TipoOutput=1)
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Detalle = "Crea un gráfico de mapa de árbol interactivo."
-attr(GR_GraficoInteractivo, "description" ) = 
+attr(GraficoInteractivo, "description" ) = 
   list( 
       Detalle,
       SetDatosIndice = "Conjunto de datos que contiene las etiquetas para el mapa de árbol.",
       SetDatosValor  = "Conjunto de datos que contiene los valores para el mapa de árbol."
       )
+attr(GraficoInteractivo, "category") <- "Gr\u00e1ficos y mapas"
+# Nombre anterior (D6): =R.GR_GraficoInteractivo() sigue funcionando como alias de =R.GraficoInteractivo().
+GR_GraficoInteractivo <- GraficoInteractivo

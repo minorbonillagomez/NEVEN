@@ -10,7 +10,7 @@
 #   =R.verificar("ggplot2")                   -> Verifica si esta instalado
 #   =R.paquetes()                             -> Lista paquetes instalados
 
-instalar <- function(paquetes) {
+Instalar <- function(paquetes) {
   lista <- unlist(strsplit(trimws(paquetes), "\\s+"))
   resultados <- character(length(lista))
   
@@ -32,7 +32,7 @@ instalar <- function(paquetes) {
   return(data.frame(Resultado = resultados))
 }
 
-verificar <- function(paquete) {
+Verificar <- function(paquete) {
   paquete <- trimws(paquete)
   if (requireNamespace(paquete, quietly = TRUE)) {
     version <- as.character(packageVersion(paquete))
@@ -41,25 +41,31 @@ verificar <- function(paquete) {
   return(paste0(paquete, " [NO instalado]"))
 }
 
-paquetes <- function() {
+Paquetes <- function() {
   pkgs <- installed.packages()[, c("Package", "Version")]
   return(data.frame(Paquete = pkgs[, "Package"], Version = pkgs[, "Version"], 
                     stringsAsFactors = FALSE))
 }
 
-attr(instalar, "description") <- list(
+attr(Instalar, "description") <- list(
   "Instala paquetes R desde CRAN. Varios separados por espacio.",
   paquetes = "Nombre(s) del paquete a instalar (ej: 'ggplot2 dplyr tidyr')"
 )
-attr(instalar, "category") <- "Utilidades"
+attr(Instalar, "category") <- "Sistema y utilidades"
 
-attr(verificar, "description") <- list(
+attr(Verificar, "description") <- list(
   "Verifica si un paquete R esta instalado y su version.",
   paquete = "Nombre del paquete a verificar"
 )
-attr(verificar, "category") <- "Utilidades"
+attr(Verificar, "category") <- "Sistema y utilidades"
 
-attr(paquetes, "description") <- list(
+attr(Paquetes, "description") <- list(
   "Lista todos los paquetes R instalados con sus versiones."
 )
-attr(paquetes, "category") <- "Utilidades"
+attr(Paquetes, "category") <- "Sistema y utilidades"
+# Nombre anterior (D6): =R.instalar() sigue funcionando como alias de =R.Instalar().
+instalar <- Instalar
+# Nombre anterior (D6): =R.verificar() sigue funcionando como alias de =R.Verificar().
+verificar <- Verificar
+# Nombre anterior (D6): =R.paquetes() sigue funcionando como alias de =R.Paquetes().
+paquetes <- Paquetes

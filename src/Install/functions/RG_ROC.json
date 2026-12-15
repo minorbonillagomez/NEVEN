@@ -8,6 +8,7 @@
   "languages": ["r"],
   "function_name": "MR_ROC",
   "function_name_xll": "MR_ROC",
+  "categoria": "Regresión",
   "file": "R4XCL-RG-ROC.R",
   "nevenx_positions": {
     "a0": { "name": "SetDatosY", "label": "Y real (0/1), una columna con header",            "type": "range", "required": true,  "default": null },

@@ -1,4 +1,4 @@
-DS_ObtenerDatos <- function(pTotalPaquetes)
+ObtenerDatos <- function(pTotalPaquetes)
     
   {
   
@@ -49,3 +49,6 @@ DS_ObtenerDatos <- function(pTotalPaquetes)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
+attr(ObtenerDatos, "category") <- "Manejo de datos"
+# Nombre anterior (D6): =R.DS_ObtenerDatos() sigue funcionando como alias de =R.ObtenerDatos().
+DS_ObtenerDatos <- ObtenerDatos

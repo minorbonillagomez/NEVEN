@@ -1,4 +1,4 @@
-MR_Tobit.C <- function(
+RegresionTobit <- function(
     SetDatosY, 
     SetDatosX,
     Categorica=0,
@@ -141,7 +141,7 @@ MR_Tobit.C <- function(
 
 DialogosXCL <- R4XCL_INT_DIALOGOS()
 
-attr(MR_Tobit.C, DialogosXCL$Descripcion) <- 
+attr(RegresionTobit, DialogosXCL$Descripcion) <- 
   list (
     Detalle           = DialogosXCL$Detalle.Tobit,
     SetDatosY         = DialogosXCL$SetDatosY,
@@ -158,3 +158,6 @@ attr(MR_Tobit.C, DialogosXCL$Descripcion) <-
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+attr(RegresionTobit, "category") <- "Regresi\u00f3n"
+# Nombre anterior (D6): =R.MR_Tobit.C() sigue funcionando como alias de =R.RegresionTobit().
+MR_Tobit.C <- RegresionTobit

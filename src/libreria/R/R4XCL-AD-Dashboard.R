@@ -309,4 +309,4 @@ attr(Dashboard, "description") = list(
   SetDatosX="Rango con encabezados en la primera fila",
   TipoOutput="0:Procedimientos, 1:Dashboard completo"
 )
-attr(Dashboard, "category") <- "Analisis de Datos"
+attr(Dashboard, "category") <- "Gr\u00e1ficos y mapas"

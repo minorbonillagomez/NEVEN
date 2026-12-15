@@ -59,7 +59,7 @@
                        }
                    ],
     "categoria":  "Regresión",
-    "function_name_xll":  "NeweyWest",
+    "function_name_xll":  "RegresionNeweyWest",
     "nevenx_positions":  {
         "a0":  {
             "name":  "SetDatosY",

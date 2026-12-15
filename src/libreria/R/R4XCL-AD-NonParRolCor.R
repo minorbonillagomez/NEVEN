@@ -40,7 +40,7 @@
                       yaxis = list(title = list(text = "Correlacion")),
                       shapes = lineas))
 }
-AD_NonParRolCor <- function(
+CorrelacionMovil <- function(
       SetDatosX,
       MCSim,
       Np,
@@ -153,3 +153,6 @@ AD_prueba = function()
                              Rwidthwin=X_Y$Windows, typewidthwin=TYPEWIDTHWIN,
                              widthwin_1=29, widthwin_N=51)
 }
+attr(CorrelacionMovil, "category") <- "An\u00e1lisis de datos"
+# Nombre anterior (D6): =R.AD_NonParRolCor() sigue funcionando como alias de =R.CorrelacionMovil().
+AD_NonParRolCor <- CorrelacionMovil

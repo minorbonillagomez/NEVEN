@@ -68,7 +68,8 @@
                            "tier":  2
                        }
                    ],
-    "function_name_xll":  "AD_KMedias.C",
+    "function_name_xll":  "KMedias",
+    "categoria":  "Análisis de datos",
     "nevenx_positions":  {
                              "a0":  {
                                         "name":  "SetDatosX",
@@ -87,6 +88,13 @@
                              "a4":  {
                                         "name":  "Filtro",
                                         "label":  "Excluir observaciones (0=incluir)",
+                                        "type":  "range",
+                                        "required":  false,
+                                        "default":  null
+                                    },
+                             "a6":  {
+                                        "name":  "SetDatosPredecir",
+                                        "label":  "Datos nuevos a clasificar (TipoOutput=11, rango con header)",
                                         "type":  "range",
                                         "required":  false,
                                         "default":  null
@@ -153,6 +161,10 @@
                          {
                              "id":  10,
                              "label":  "Metricas estructuradas (Seccion, Parametro, Metrica, Valor)"
+                         },
+                         {
+                             "id":  11,
+                             "label":  "Clasificar datos nuevos (SetDatosPredecir) con los centroides del modelo"
                          }
                      ]
 }

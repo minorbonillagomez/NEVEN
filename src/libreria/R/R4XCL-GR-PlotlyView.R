@@ -4,7 +4,7 @@
 
 # .neven_webview_dir() is defined in R4XCL-0-Shared-WebView.R
 
-GR_PlotlyView <- function(SetDatosX, SetDatosY=NULL, TipoGrafico=0, Titulo="RJ2XCL Chart", TipoOutput=0)
+Plotly <- function(SetDatosX, SetDatosY=NULL, TipoGrafico=0, Titulo="RJ2XCL Chart", TipoOutput=0)
 {
   if (TipoOutput <= 0){
     return(c("[01] Lineas","[02] Barras","[03] Scatter","[04] Area","[05] Combinado"))
@@ -47,7 +47,7 @@ GR_PlotlyView <- function(SetDatosX, SetDatosY=NULL, TipoGrafico=0, Titulo="RJ2X
   return(.neven_visor(p, nombre = paste0("GR_PlotlyView.", TipoOutput), titulo = Titulo, huella = nombres))
 }
 
-attr(GR_PlotlyView, "description") = list(
+attr(Plotly, "description") = list(
   "Genera graficos Plotly interactivos para WebView2",
   SetDatosX="Rango con encabezados",
   SetDatosY="No utilizado",
@@ -55,3 +55,6 @@ attr(GR_PlotlyView, "description") = list(
   Titulo="Titulo del grafico",
   TipoOutput="0:Procedimientos, 1:Lineas, 2:Barras, 3:Scatter, 4:Area, 5:Combinado"
 )
+attr(Plotly, "category") <- "Gr\u00e1ficos y mapas"
+# Nombre anterior (D6): =R.GR_PlotlyView() sigue funcionando como alias de =R.Plotly().
+GR_PlotlyView <- Plotly

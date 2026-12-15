@@ -384,3 +384,7 @@ RedNeuronal <- function(SetDatosX, SetDatosY, size = 10, TipoOutput = 0) {
     }
     return("TipoOutput no valido")
 }
+attr(RandomForest, "category") <- "Aprendizaje autom\u00e1tico"
+attr(KNN, "category") <- "Aprendizaje autom\u00e1tico"
+attr(GradientBoosting, "category") <- "Aprendizaje autom\u00e1tico"
+attr(RedNeuronal, "category") <- "Aprendizaje autom\u00e1tico"

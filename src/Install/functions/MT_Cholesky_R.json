@@ -7,7 +7,7 @@
   "wikipedia_url": "https://es.wikipedia.org/wiki/Factorizaci%C3%B3n_de_Cholesky",
   "languages": ["r"],
   "function_name": "MM_Cholesky",
-  "function_name_xll": "MM_Cholesky",
+  "function_name_xll": "Cholesky",
   "file": "R4XCL-MT-Cholesky.R",
   "categoria": "Álgebra lineal",
   "nevenx_positions": {
