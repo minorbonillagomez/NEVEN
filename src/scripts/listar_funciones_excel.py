@@ -121,11 +121,14 @@ def jl_categories(lib):
 
 
 def jl_alias_targets(lib):
-    """Destino de los alias Julia de una linea: `Viejo(a...) = Nuevo(a...)`."""
+    """Destino de los alias Julia de una linea: `Viejo(a...) = Nuevo(a...)` o `@neven_alias Viejo Nuevo`."""
     out = {}
     for fn in sorted(os.listdir(lib)):
         if fn.lower().endswith(".jl"):
             for m in re.finditer(r"^([A-Za-z_][A-Za-z0-9_!]*)\([^()]*\.\.\.\)\s*=\s*([A-Za-z_][A-Za-z0-9_!]*)\(",
+                                 neven_lint.read_text(os.path.join(lib, fn)), re.M):
+                out[m.group(1)] = m.group(2)
+            for m in re.finditer(r"^@neven_alias\s+([A-Za-z_][A-Za-z0-9_!]*)\s+([A-Za-z_][A-Za-z0-9_!]*)",
                                  neven_lint.read_text(os.path.join(lib, fn)), re.M):
                 out[m.group(1)] = m.group(2)
     return out

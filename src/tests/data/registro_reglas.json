@@ -1,0 +1,207 @@
+{
+ "version": 1,
+ "nota": "Casos dorados de las reglas de texto de xlfRegister (excel_registration_text.h). Largos en unidades UTF-16.",
+ "casos": [
+  {
+   "id": "ayuda_normal",
+   "tipo": "ayuda_funcion",
+   "entrada": "Estima un modelo lineal",
+   "nombre": "R.RegresionLineal",
+   "esperado": "Estima un modelo lineal"
+  },
+  {
+   "id": "ayuda_con_saltos",
+   "tipo": "ayuda_funcion",
+   "entrada": "Linea uno\r\nlinea dos\nlinea tres",
+   "nombre": "J.X",
+   "esperado": "Linea uno  linea dos linea tres"
+  },
+  {
+   "id": "ayuda_vacia_usa_nombre",
+   "tipo": "ayuda_funcion",
+   "entrada": "",
+   "nombre": "P.Mapa",
+   "esperado": "P.Mapa"
+  },
+  {
+   "id": "ayuda_acentos",
+   "tipo": "ayuda_funcion",
+   "entrada": "An\u00e1lisis de regresi\u00f3n con transformaci\u00f3n logar\u00edtmica",
+   "nombre": "R.X",
+   "esperado": "An\u00e1lisis de regresi\u00f3n con transformaci\u00f3n logar\u00edtmica"
+  },
+  {
+   "id": "ayuda_larga_acentos",
+   "tipo": "ayuda_funcion",
+   "entrada": "Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. ",
+   "nombre": "R.X",
+   "esperado": "Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa y e\u00f1e. Descripci\u00f3n larga con acentos \u00e1\u00e9\u00ed\u00f3\u00fa..."
+  },
+  {
+   "id": "ayuda_pares_sustitutos",
+   "tipo": "ayuda_funcion",
+   "entrada": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   "nombre": "R.X",
+   "esperado": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00..."
+  },
+  {
+   "id": "arg_normal",
+   "tipo": "ayuda_argumento",
+   "entrada": "Variables numericas",
+   "nombre": "SetDatosX",
+   "esperado": "Variables numericas"
+  },
+  {
+   "id": "arg_vacio_usa_nombre",
+   "tipo": "ayuda_argumento",
+   "entrada": "",
+   "nombre": "TipoOutput",
+   "esperado": "TipoOutput"
+  },
+  {
+   "id": "arg_solo_espacios",
+   "tipo": "ayuda_argumento",
+   "entrada": "  \n ",
+   "nombre": "Escala",
+   "esperado": "Escala"
+  },
+  {
+   "id": "arg_larga_acentos",
+   "tipo": "ayuda_argumento",
+   "entrada": "0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Gr\u00e1f. correlaciones, 0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Gr\u00e1f. correlaciones, 0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Gr\u00e1f. correlaciones, 0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Gr\u00e1f. correlaciones, 0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Gr\u00e1f. correlaciones, 0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Gr\u00e1f. correlaciones, 0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Gr\u00e1f. correlaciones, 0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Gr\u00e1f. correlaciones, ",
+   "nombre": "TipoOutput",
+   "esperado": "0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Gr\u00e1f. correlaciones, 0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Gr\u00e1f. correlaciones, 0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Gr\u00e1f. correlaciones, 0:Ayuda, 1:Correlaci\u00f3n, 2:Covarianza, 3:Gr\u00e1f. correlaciones, 0:Ayud..."
+  },
+  {
+   "id": "args_texto_simple",
+   "tipo": "texto_argumentos",
+   "nombres": [
+    "SetDatosX",
+    "SetDatosY",
+    "TipoOutput"
+   ],
+   "esperado": "SetDatosX, SetDatosY, TipoOutput"
+  },
+  {
+   "id": "args_texto_vacio",
+   "tipo": "texto_argumentos",
+   "nombres": [],
+   "esperado": ""
+  },
+  {
+   "id": "args_texto_corta_en_255",
+   "tipo": "texto_argumentos",
+   "nombres": [
+    "Argumento00_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento01_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento02_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento03_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento04_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento05_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento06_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento07_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento08_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento09_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento10_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento11_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento12_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento13_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento14_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx",
+    "Argumento15_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx"
+   ],
+   "esperado": "Argumento00_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx, Argumento01_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx, Argumento02_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx, Argumento03_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx, Argumento04_con_nombre_largo_xxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "id": "completo_relleno_ultimo",
+   "tipo": "completo",
+   "nombre": "R.ACP",
+   "descripcion": "An\u00e1lisis de Componentes Principales",
+   "nombres": [
+    "SetDatosX",
+    "Escala",
+    "TipoOutput"
+   ],
+   "descripciones": [
+    "Variables num\u00e9ricas",
+    "Escalar datos? 1:SI, 0:NO",
+    ""
+   ],
+   "esperado": {
+    "argumentos": "SetDatosX, Escala, TipoOutput",
+    "ayuda_funcion": "An\u00e1lisis de Componentes Principales",
+    "ayuda_argumentos": [
+     "Variables num\u00e9ricas",
+     "Escalar datos? 1:SI, 0:NO",
+     "TipoOutput  "
+    ],
+    "omitidos": 0
+   }
+  },
+  {
+   "id": "completo_mas_de_16_argumentos",
+   "tipo": "completo",
+   "nombre": "R.Muchos",
+   "descripcion": "Muchos",
+   "nombres": [
+    "a0",
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11",
+    "a12",
+    "a13",
+    "a14",
+    "a15",
+    "a16",
+    "a17",
+    "a18",
+    "a19"
+   ],
+   "descripciones": [],
+   "esperado": {
+    "argumentos": "a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15",
+    "ayuda_funcion": "Muchos",
+    "ayuda_argumentos": [
+     "a0",
+     "a1",
+     "a2",
+     "a3",
+     "a4",
+     "a5",
+     "a6",
+     "a7",
+     "a8",
+     "a9",
+     "a10",
+     "a11",
+     "a12",
+     "a13",
+     "a14",
+     "a15  "
+    ],
+    "omitidos": 4
+   }
+  },
+  {
+   "id": "completo_sin_argumentos",
+   "tipo": "completo",
+   "nombre": "J.Hora",
+   "descripcion": "",
+   "nombres": [],
+   "descripciones": [],
+   "esperado": {
+    "argumentos": "",
+    "ayuda_funcion": "J.Hora",
+    "ayuda_argumentos": [],
+    "omitidos": 0
+   }
+  }
+ ]
+}

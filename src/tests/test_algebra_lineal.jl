@@ -162,9 +162,9 @@ end
     @test [m.captures[1] for m in eachmatch(r"(?m)^using\s+(\S+)", nuevo)] == ["LinearAlgebra"]
     @test !occursin(r"\bround\s*\(", nuevo)
     @test isascii(nuevo)
-    # Algebra(a...) = JM_Algebra(a...) sigue en functions.jl
+    # @neven_alias Algebra JM_Algebra (antes Algebra(a...) = JM_Algebra(a...)) sigue en functions.jl
     fj = read(joinpath(_LIB, "functions.jl"), String)
-    @test occursin("Algebra(a...) = JM_Algebra(a...)", fj)
+    @test occursin("@neven_alias Algebra JM_Algebra", fj)
 end
 # Lee un CSV de tests/data/algebra (todas las celdas entre comillas) como Matrix{String}
 function _csv_alg(f)

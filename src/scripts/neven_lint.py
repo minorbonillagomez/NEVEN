@@ -320,6 +320,10 @@ def jl_functions(path):
         starts.append(pos)
         pos += len(ln) + 1
     for idx, ln in enumerate(lines):
+        # @neven_alias Viejo Nuevo equivale a la linea Viejo(a...) = Nuevo(a...)
+        ma = re.match(r"^@neven_alias\s+([A-Za-z_][A-Za-z0-9_!]*)\s+([A-Za-z_][A-Za-z0-9_!]*)", ln)
+        if ma:
+            ln = "%s(a...) = %s(a...)" % (ma.group(1), ma.group(2))
         m = re.match(r"^function\s+([A-Za-z_][A-Za-z0-9_!]*)\s*\(", ln)
         short = False
         if not m:

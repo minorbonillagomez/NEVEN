@@ -31,6 +31,66 @@ function _neven_argnames(m)
     best === nothing && return String[]
     return String[string(a) for a in Base.method_argnames(best)[2:end]]
 end
+# Alias declarados con @neven_alias Viejo Nuevo: Viejo(a...) = Nuevo(a...) y, para el asistente de
+# funciones de Excel, Viejo hereda nombres de argumentos, descripcion y ayuda de Nuevo.
+const _neven_alias_de = Dict{Symbol,Symbol}()
+macro neven_alias(viejo, nuevo)
+    return quote
+        $(esc(viejo))(a...) = $(esc(nuevo))(a...)
+        _neven_alias_de[$(QuoteNode(viejo))] = $(QuoteNode(nuevo))
+        nothing
+    end
+end
+# Destino de un alias: el declarado con @neven_alias o, para los alias de una linea
+# Viejo(a...) = Nuevo(a...) de otros archivos, el unico metodo (a...) que solo llama a otra funcion.
+function _neven_alias_destino(name::Symbol, obj)
+    if haskey(_neven_alias_de, name)
+        d = _neven_alias_de[name]
+        return (isdefined(Main, d) && getfield(Main, d) isa Function) ? d : nothing
+    end
+    ms = collect(methods(obj))
+    (length(ms) == 1 && ms[1].isva && ms[1].nargs == 2) || return nothing
+    try
+        ci = Base.code_lowered(obj)[1]
+        length(ci.code) <= 3 || return nothing
+        for st in ci.code
+            for x in (st isa Expr ? st.args : Any[st])
+                if x isa GlobalRef && x.mod === Main && x.name !== name &&
+                   isdefined(Main, x.name) && getfield(Main, x.name) isa Function
+                    return x.name
+                end
+            end
+        end
+    catch
+    end
+    return nothing
+end
+# Ayuda por argumento: lineas "- `nombre`: texto" bajo el encabezado "# Arguments" del docstring.
+function _neven_arg_docs(doc)::Dict{String,String}
+    out = Dict{String,String}()
+    try
+        M = parentmodule(typeof(doc))
+        hay = false
+        function recorrer(blocks)
+            for x in blocks
+                if x isa M.MD
+                    recorrer(x.content)
+                elseif x isa M.Header
+                    hay = occursin(r"^#+\s*(Arguments|Argumentos)\s*$"i, strip(sprint(M.plain, x)))
+                elseif hay && x isa M.List
+                    for item in x.items
+                        s = strip(replace(sprint(M.plain, M.MD(Any[item...])), r"\s+" => " "))
+                        mt = match(r"^`?([^\s`:]+)`?\s*[:\-]\s*(.+)$", s)
+                        mt === nothing || (out[String(mt.captures[1])] = String(mt.captures[2]))
+                    end
+                end
+            end
+        end
+        recorrer(doc isa M.MD ? doc.content : Any[])
+    catch
+    end
+    return out
+end
 # Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Patch ListFunctions: fix Base.Docs.doc() crash in Julia 1.12 Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 function NEVEN.ListFunctions()
     functions = Any[]
@@ -42,11 +102,17 @@ function NEVEN.ListFunctions()
             if length(m) > 0
                 entry = String[]
                 push!(entry, string(name))
-                doc_str = try; _neven_doc_limpia(string(Base.Docs.doc(obj))); catch; ""; end
+                # un alias hereda descripcion, nombres y ayuda de los argumentos de su destino
+                dest = _neven_alias_destino(name, obj)
+                src = dest === nothing ? obj : getfield(Main, dest)
+                doc = try; Base.Docs.doc(src); catch; nothing; end
+                doc_str = try; _neven_doc_limpia(string(doc)); catch; ""; end
                 push!(entry, doc_str)
                 push!(entry, isdefined(Main, :_neven_categorias) ? get(Main._neven_categorias, string(name), "Julia") : "Julia")
-                arg_names = _neven_argnames(m)
-                for a in arg_names; push!(entry, string(a)); end
+                arg_names = _neven_argnames(methods(src))
+                arg_docs = doc === nothing ? Dict{String,String}() : _neven_arg_docs(doc)
+                # "nombre\x1ftexto" cuando el docstring describe el argumento; solo "nombre" si no
+                for a in arg_names; push!(entry, haskey(arg_docs, string(a)) ? string(a, '\x1f', arg_docs[string(a)]) : string(a)); end
                 push!(functions, entry)
             end
         end
@@ -126,7 +192,7 @@ end
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 # JML_KNN es alias de KNN (J4XCL-ML-Avanzado.jl): una sola implementacion de KNN.
-JML_KNN(a...) = KNN(a...)
+@neven_alias JML_KNN KNN
 
 function RegresionLineal(SetDatosX, SetDatosY, Parametro=0, TipoOutput=0)
     TipoOutput = Int(TipoOutput)
@@ -193,12 +259,12 @@ end
 # ALIASES â€” Nombres cortos para el usuario
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
-Algebra(a...) = JM_Algebra(a...)
-Calculo(a...) = JM_Calculo(a...)
-Estadistica(a...) = Descriptiva(a...)
-Clustering(a...) = KMedias(a...)
-JC_Transformar(a...) = Transformar(a...)
-Utilidades(a...) = JC_Utilidades(a...)
+@neven_alias Algebra JM_Algebra
+@neven_alias Calculo JM_Calculo
+@neven_alias Estadistica Descriptiva
+@neven_alias Clustering KMedias
+@neven_alias JC_Transformar Transformar
+@neven_alias Utilidades JC_Utilidades
 # RegresionLineal esta definida en este archivo; Regresion y JML_Regresion son alias.
-JML_Regresion(a...) = RegresionLineal(a...)
-Regresion(a...) = RegresionLineal(a...)
+@neven_alias JML_Regresion RegresionLineal
+@neven_alias Regresion RegresionLineal

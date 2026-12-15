@@ -22,6 +22,17 @@ $(repeat("texto largo ", 40))
 """
 DummyLargo(a, b=2) = a + b
 SinDoc(x, y=1, z=2) = x
+"""
+    ConArgs(datos, k=2)
+Funcion con ayuda por argumento.
+
+# Arguments
+- `datos`: Rango con encabezado en la fila 1
+- `k`: Numero de grupos (2:Default)
+"""
+ConArgs(datos, k=2) = datos
+@neven_alias AliasConArgs ConArgs
+OtroAlias(a...) = ConArgs(a...)
 const LISTA = NEVEN.ListFunctions()
 entrada(n) = only(filter(e -> e[1] == n, LISTA))
 @testset "ListFunctions" begin
@@ -45,4 +56,21 @@ entrada(n) = only(filter(e -> e[1] == n, LISTA))
     @test largo[4:end] == ["a", "b"]
     @test length(largo[2]) <= 253 && endswith(largo[2], "...")
     @test all(e -> length(e[2]) <= 253 && !occursin("```", e[2]) && !occursin('\n', e[2]), LISTA)
+end
+@testset "ListFunctions: ayuda por argumento y alias" begin
+    c = entrada("ConArgs")
+    @test c[4:end] == ["datos\x1fRango con encabezado en la fila 1", "k\x1fNumero de grupos (2:Default)"]
+    @test startswith(c[2], "Funcion con ayuda por argumento")
+    # un alias hereda nombres, descripcion y ayuda del destino y no muestra 'a'
+    al = entrada("AliasConArgs")
+    @test al[2:end] == [c[2]; c[3:end]] || (al[2] == c[2] && al[4:end] == c[4:end])
+    @test !("a" in al[4:end])
+    # alias de una linea sin macro (otros archivos J4XCL): se detecta por su cuerpo
+    ot = entrada("OtroAlias")
+    @test ot[4:end] == c[4:end] && ot[2] == c[2]
+    @test entrada("JML_KNN")[4:end] == entrada("KNN")[4:end]
+    @test entrada("Regresion")[4:end] == entrada("RegresionLineal")[4:end]
+    # compatibilidad: una funcion sin bloque Arguments entrega solo nombres, sin \x1f
+    @test !any(occursin('\x1f', s) for s in entrada("SinDoc"))
+    @test !any(occursin('\x1f', s) for s in entrada("ACP")[4:end])
 end

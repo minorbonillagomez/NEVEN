@@ -816,6 +816,10 @@ RJ2XCLBuffers::CallResponse& ListScriptFunctions(RJ2XCLBuffers::CallResponse &re
                       descriptions.push_back(description.str());
                     }
                   }
+                  else if (attribute.value_case() == RJ2XCLBuffers::Variable::ValueCase::kStr) {
+                    // A single string is the description of the function itself.
+                    descriptions.push_back(attribute.str());
+                  }
                 }
                 else if (attribute.name() == "category") {
                   descriptor->set_category(attribute.str());

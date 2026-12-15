@@ -30,6 +30,41 @@ NEVEN <- new.env(parent = globalenv())
 
 NEVEN$install.application.pointer <- function(p) { assign("application.pointer", p, envir = NEVEN); invisible(NULL) }
 
+# Alinea el atributo "description" con la firma: devuelve un vector de caracteres de largo
+# 1 + numero de formales (posicion 1 = descripcion de la funcion, k+1 = ayuda del k-esimo formal).
+# Acepta una cadena unica (solo descripcion de la funcion), una lista/vector sin nombres
+# (posicional) o con nombres (se asigna por nombre de formal; el primer elemento cuyo nombre no
+# es un formal, p. ej. Detalle, es la descripcion de la funcion). Nunca devuelve NULL ni NA.
+NEVEN$align.description <- function(desc, formal_names) {
+  n_formals <- length(formal_names)
+  out <- rep("", 1L + n_formals)
+  if (is.null(desc) || length(desc) == 0L) return(out)
+  d <- lapply(as.list(desc), function(x) {
+    if (is.null(x) || length(x) == 0L || is.na(x[1L])) "" else paste(as.character(x), collapse = " ")
+  })
+  nm <- names(d)
+  if (is.null(nm)) nm <- rep("", length(d))
+  nm[is.na(nm)] <- ""
+  if (length(d) == 1L && !(nm[1L] %in% formal_names)) {
+    out[1L] <- d[[1L]]
+    return(out)
+  }
+  first_is_function <- !(nm[1L] %in% formal_names)
+  rest <- if (first_is_function) seq_along(d)[-1L] else seq_along(d)
+  by_name <- n_formals > 0L && any(nm[rest] %in% formal_names)
+  if (!by_name) {
+    # sin nombres que coincidan con los formales: se conserva el orden posicional
+    k <- min(length(d), length(out))
+    out[seq_len(k)] <- unlist(d[seq_len(k)], use.names = FALSE)
+    return(out)
+  }
+  if (first_is_function) out[1L] <- d[[1L]]
+  for (i in rest) {
+    pos <- match(nm[i], formal_names)
+    if (!is.na(pos)) out[1L + pos] <- d[[i]]
+  }
+  out
+}
 NEVEN$list.functions <- function() {
   funcs <- list()
   for (name in ls(globalenv())) {
@@ -49,11 +84,9 @@ NEVEN$list.functions <- function() {
         }
       }
       entry$arguments <- args_info
-      desc_attr <- attr(obj, "description")
       cat_attr <- attr(obj, "category")
-      if (!is.null(desc_attr) || !is.null(cat_attr)) {
-        entry$attributes <- list(description = desc_attr, category = if (!is.null(cat_attr)) cat_attr else "Exported R Functions")
-      }
+      entry$attributes <- list(description = as.list(NEVEN$align.description(attr(obj, "description"), names(fargs))),
+                               category = if (!is.null(cat_attr)) cat_attr else "Exported R Functions")
       funcs[[length(funcs) + 1]] <- entry
     }
   }

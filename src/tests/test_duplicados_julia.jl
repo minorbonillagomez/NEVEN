@@ -16,7 +16,8 @@ const DUPLICADAS = ["JC_Transformar", "Transformar", "JC_Utilidades", "JML_Clust
             endswith(f, ".jl") || continue
             for l in eachline(joinpath(lib, f); keep = false)
                 if match(Regex("^function\\s+" * n * "\\("), l) !== nothing ||
-                   match(Regex("^" * n * "\\(a\\.\\.\\.\\)\\s*="), l) !== nothing
+                   match(Regex("^" * n * "\\(a\\.\\.\\.\\)\\s*="), l) !== nothing ||
+                   match(Regex("^@neven_alias\\s+" * n * "\\s"), l) !== nothing
                     push!(defs, f)
                 end
             end

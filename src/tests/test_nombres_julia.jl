@@ -88,7 +88,7 @@ end
 @testset "Transformar es la funcion real y JC_Transformar su alias" begin
     @test isequal(Transformar(_D, 1, 1.0, 2), JC_Transformar(_D, 1, 1.0, 2))
     @test any(l -> occursin(r"^function\s+Transformar\(", l), eachline(joinpath(lib, "J4XCL-CN-Conectividad.jl")))
-    @test any(l -> occursin(r"^JC_Transformar\(a\.\.\.\)\s*=\s*Transformar\(a\.\.\.\)", l), eachline(joinpath(lib, "functions.jl")))
+    @test any(l -> occursin(r"^@neven_alias\s+JC_Transformar\s+Transformar\b", l), eachline(joinpath(lib, "functions.jl")))
 end
 @testset "JM_Calculo y Calculo delegan en Derivada, Integral, Raices, Interpolacion y Taylor (8 TipoOutput)" begin
     col(n, v) = vcat(Any[n], Any[x for x in v])   # rango de Excel: encabezado en la fila 1

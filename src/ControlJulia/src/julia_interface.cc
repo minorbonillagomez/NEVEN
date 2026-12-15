@@ -1153,8 +1153,17 @@ void ListScriptFunctions(RJ2XCLBuffers::CallResponse &response, const RJ2XCLBuff
             function_descriptor->mutable_function()->set_description(jl_string(data[1]));
             function_descriptor->set_category(jl_string(data[2]));
             
+            // Each argument is "name" or "name\x1ftext" (text comes from the docstring "# Arguments" block).
             for (int i = 3; i < array_length; i++) {
-              function_descriptor->add_arguments()->set_name(jl_string(data[i]));
+              std::string entry = jl_string(data[i]);
+              auto argument = function_descriptor->add_arguments();
+              const size_t sep = entry.find('\x1f');
+              if (sep == std::string::npos) {
+                argument->set_name(entry);
+              } else {
+                argument->set_name(entry.substr(0, sep));
+                argument->set_description(entry.substr(sep + 1));
+              }
             }
 
           }

@@ -182,3 +182,30 @@ def test_kmedias_igual_que_kmeans_y_regresion_binaria_que_logistic():
 def test_distancias_igual_que_distancia(host):
     ns, _ = host
     assert ns["Distancias"](3, 4) == 5.0 == ns["distancia"](3, 4)
+
+def _startup_registro():
+    """Carga solo el registro de startup.py (el resto ejecuta _startup() y toca el entorno)."""
+    ruta = os.path.join(_SRC, "startup", "startup.py")
+    with open(ruta, "r", encoding="utf-8") as fh:
+        fuente = fh.read()
+    ini = fuente.index("_registered_functions = []")
+    fin = fuente.index("def read_script_file")
+    ns = {}
+    exec(compile(fuente[ini:fin], ruta, "exec"), ns)
+    return ns
+def test_register_alias_hereda_descripcion_categoria_y_argumentos():
+    ns = _startup_registro()
+    args = [{"name": "latitudes", "description": "Columna de latitudes"}, {"name": "TipoOutput", "description": "0:Ayuda"}]
+    ns["register_function"]("Mapa", "Mapa interactivo", "Gr\u00e1ficos y mapas", args)
+    assert ns["register_alias"]("Geodatos", "Mapa") is True
+    nuevo, viejo = ns["list_functions"]()
+    assert viejo["name"] == "Geodatos"
+    assert (viejo["description"], viejo["category"], viejo["arguments"]) == (nuevo["description"], nuevo["category"], nuevo["arguments"])
+    assert viejo["arguments"] is not nuevo["arguments"]
+def test_register_alias_destino_desconocido_o_repetido_no_registra():
+    ns = _startup_registro()
+    ns["register_function"]("Mapa", "Mapa", "Gr\u00e1ficos y mapas", [])
+    assert ns["register_alias"]("Viejo", "NoExiste") is False
+    assert ns["register_alias"]("Geodata", "Mapa") is True
+    assert ns["register_alias"]("Geodata", "Mapa") is False
+    assert [e["name"] for e in ns["list_functions"]()] == ["Mapa", "Geodata"]

@@ -93,7 +93,7 @@ DialogosXCL <- R4XCL_INT_DIALOGOS()
 attr(SVM, DialogosXCL$Descripcion) = 
   
   list(
-    Detalle.Lineal  = DialogosXCL$Detalle,
+    Detalle.SVM     = "Estima un modelo de M\u00e1quinas de Vectores de Soporte (SVM)",
     SetDatosY       = DialogosXCL$SetDatosY,
     SetDatosX       = DialogosXCL$SetDatosX,
     Filtro          = DialogosXCL$Filtro,

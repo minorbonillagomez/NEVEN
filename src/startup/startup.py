@@ -41,6 +41,27 @@ def register_function(name, description="", category="Python", arguments=None):
     _registered_functions.append(entry)
 
 
+def register_alias(alias, target):
+    """Register an alias that inherits description, category and arguments of a registered function.
+
+    Args:
+        alias: Old or alternative function name.
+        target: Name of an already registered function (its entry is copied).
+
+    Returns:
+        True if the alias was registered, False if the target is unknown or the alias already exists.
+    """
+    if any(e["name"] == alias for e in _registered_functions):
+        return False
+    for entry in _registered_functions:
+        if entry["name"] == target:
+            copia = dict(entry)
+            copia["name"] = alias
+            copia["arguments"] = [dict(a) for a in entry["arguments"]]
+            _registered_functions.append(copia)
+            return True
+    return False
+
 def list_functions():
     """Return the list of registered Python functions.
 

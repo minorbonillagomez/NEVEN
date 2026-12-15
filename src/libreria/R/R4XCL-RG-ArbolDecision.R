@@ -169,7 +169,7 @@ DialogosXCL=R4XCL_INT_DIALOGOS()
 
 attr(ArbolDecision, DialogosXCL$Descripcion) = 
   list(
-       Detalle          = DialogosXCL$Detalle,
+       Detalle.Arbol    = DialogosXCL$Detalle.Arbol,
        SetDatosY        = DialogosXCL$SetDatosY, 
        SetDatosX        = DialogosXCL$SetDatosX,
        Categorica       = DialogosXCL$Categorica,

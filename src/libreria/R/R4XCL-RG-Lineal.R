@@ -181,7 +181,7 @@ DialogosXCL <- R4XCL_INT_DIALOGOS()
 attr(RegresionLineal, DialogosXCL$Descripcion) = 
   
   list(
-    Detalle.Lineal  = DialogosXCL$Detalle,
+    Detalle.Lineal  = DialogosXCL$Detalle.Lineal,
     SetDatosY       = DialogosXCL$SetDatosY,
     SetDatosX       = DialogosXCL$SetDatosX,
     Categorica      = DialogosXCL$Categorica,

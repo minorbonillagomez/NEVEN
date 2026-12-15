@@ -26,6 +26,7 @@
 #include "excel_api_functions.h"
 #include "basic_functions.h"
 #include "excel_visibility.h"
+#include "excel_registration_text.h"
 #include "type_conversions.h"
 #include "rj2xcl.h"
 #include "rj2xcl_graphics.h"
@@ -266,10 +267,21 @@ void RegisterFunctions() {
     else ss << entry->name_;
     Convert::StringToXLOPER(xlParmPtrs[3], ss.str(), false);
 
-    ss.clear();
-    ss.str("");
-    for (auto arg : entry->arguments_) ss << ", " << arg->name_;
-    Convert::StringToXLOPER(xlParmPtrs[4], ss.str().c_str() + 2, false);
+    // Registration texts follow the pure rules of excel_registration_text.h (255 wide chars, 16 args).
+    std::vector<std::string> arg_names;
+    std::vector<std::string> arg_descriptions;
+    for (auto arg : entry->arguments_) {
+      arg_names.push_back(arg->name_);
+      arg_descriptions.push_back(arg->description_);
+    }
+    const std::string display_name = language_service->prefix() + "." + (entry->alias_.length() ? entry->alias_ : entry->name_);
+    const rj2xcl::registration_text::RegistrationTexts texts =
+        rj2xcl::registration_text::BuildRegistrationTexts(display_name, entry->description_, arg_names, arg_descriptions);
+    if (texts.dropped_arguments > 0) {
+      RJ2XCL_LOG_WARN("Function %s has %d arguments; only the first %d are registered in Excel",
+          display_name.c_str(), (int)arg_names.size(), (int)rj2xcl::registration_text::kMaxArguments);
+    }
+    Convert::StringToXLOPER(xlParmPtrs[4], texts.argument_text, false);
 
     Convert::StringToXLOPER(xlParmPtrs[5], "1", false);
 
@@ -284,22 +296,13 @@ void RegisterFunctions() {
     ss << index;
     Convert::StringToXLOPER(xlParmPtrs[8], ss.str(), false);
 
-    if(entry->description_.length()) {
-      // Excel xlfRegister limits description to 255 chars
-      std::string desc = entry->description_;
-      if (desc.length() > 253) desc = desc.substr(0, 250) + "...";
-      // Remove newlines (Excel doesn't support them in function descriptions)
-      for (auto& c : desc) { if (c == '\n' || c == '\r') c = ' '; }
-      Convert::StringToXLOPER(xlParmPtrs[9], desc, false);
-    }
-    else Convert::StringToXLOPER(xlParmPtrs[9], "Exported Function", false);
+    Convert::StringToXLOPER(xlParmPtrs[9], texts.function_help, false);
 
-    for (uint32_t i = 0; i < entry->arguments_.size(); i++) {
-      if (entry->arguments_[i]->description_.length()) Convert::StringToXLOPER(xlParmPtrs[10 + i], entry->arguments_[i]->description_, false);
-      else Convert::StringToXLOPER(xlParmPtrs[10 + i], "Argument", false);
+    for (uint32_t i = 0; i < texts.argument_help.size(); i++) {
+      Convert::StringToXLOPER(xlParmPtrs[10 + i], texts.argument_help[i], false);
     }
 
-    err = engine->Excel()->Excel12v(xlfRegister, &xlRegisterID, 10 + (int32_t)entry->arguments_.size(), xlParmPtrs);
+    err = engine->Excel()->Excel12v(xlfRegister, &xlRegisterID, 10 + (int32_t)texts.argument_help.size(), xlParmPtrs);
     if (!err && xlRegisterID->xltype == xltypeNum) {
       entry->register_id_ = xlRegisterID->val.num;
       RJ2XCL_LOG_DEBUG("Registered function %d: %s.%s (%d args)", index,
