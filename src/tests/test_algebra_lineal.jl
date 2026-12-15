@@ -159,7 +159,7 @@ end
     @test cuenta == 1
     nuevo = read(joinpath(_LIB, "J4XCL-MT-AlgebraLineal.jl"), String)
     @test count(r"function\s+JM_Algebra\s*\(", nuevo) == 1
-    @test [m.captures[1] for m in eachmatch(r"(?m)^using\s+(.+)$", nuevo)] == ["LinearAlgebra"]
+    @test [m.captures[1] for m in eachmatch(r"(?m)^using\s+(\S+)", nuevo)] == ["LinearAlgebra"]
     @test !occursin(r"\bround\s*\(", nuevo)
     @test isascii(nuevo)
     # Algebra(a...) = JM_Algebra(a...) sigue en functions.jl
