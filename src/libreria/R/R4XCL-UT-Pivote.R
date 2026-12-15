@@ -294,15 +294,13 @@ Pivote <- function(
 
 
 DialogosXCL <- R4XCL_INT_DIALOGOS()
-
-attr(Pivote, DialogosXCL$Descripcion) = 
-  
-  list(
-        SetDatosY       = DialogosXCL$SetDatosY,
-        SetDatosX       = DialogosXCL$SetDatosX,
-        Filtro          = DialogosXCL$Filtro,
-        TipoOutput      = "{1:Suma, 2:Media, 3:Mediana, 4:Conteo, 5:Percentil} "
-      )
+attr(Pivote, "description") <- list(
+  Detalle = "Crea una tabla agrupada que resume una variable seg\u00fan los grupos de otras variables",
+  SetDatosX = "Variables de agrupaci\u00f3n, encabezado en la fila 1",
+  SetDatosY = "Variable a resumir, encabezado en la fila 1",
+  Filtro = DialogosXCL$Filtro,
+  TipoOutput = "1:Suma, 2:Media, 3:Mediana, 4:Conteo, 5:Percentil"
+)
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # RECODIFICA VALORES EN UN RANGO
@@ -333,13 +331,28 @@ Recodificar <- function(SetDatosX, ValoresOriginales, ValoresNuevos)
   return(resultado)
 }
 
-attr(Recodificar, "description") <- "Recodifica valores en un rango sustituyendo valores originales por nuevos"
+attr(Recodificar, "description") <- list(
+  Detalle = "Recodifica valores de un rango sustituyendo los originales por nuevos",
+  SetDatosX = "Rango a modificar",
+  ValoresOriginales = "Rango con los valores a buscar",
+  ValoresNuevos = "Rango con los valores de reemplazo, en el mismo orden"
+)
 attr(Recodificar, "category") <- "Manejo de datos"
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+attr(Unicos, "description") <- list(
+  Detalle = "Devuelve las filas \u00fanicas de una tabla, sin duplicados",
+  SetDatosX = "Tabla de datos, encabezado en la fila 1"
+)
 attr(Unicos, "category") <- "Manejo de datos"
+attr(Combinar, "description") <- list(
+  Detalle = "Une dos tablas mediante inner, outer, cross, left o right join",
+  SetDatosX = "Primera tabla, encabezado en la fila 1",
+  SetDatosY = "Segunda tabla, encabezado en la fila 1",
+  TipoOutput = "0:Lista de uniones, 1:Inner join, 2:Outer join, 3:Cross join, 4:Left outer, 5:Right outer"
+)
 attr(Combinar, "category") <- "Manejo de datos"
 attr(Pivote, "category") <- "Manejo de datos"
 # Nombre anterior (D6): =R.DB_Unicos() sigue funcionando como alias de =R.Unicos().

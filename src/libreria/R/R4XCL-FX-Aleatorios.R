@@ -306,16 +306,14 @@ Muestreo = function(SetDatos, Semilla, Porc_Muestral, TipoOutput=0)
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Detalle = "Construye dos muestras del set de datos Original"
-attr(Muestreo, "description" ) = 
-  list( 
-    Detalle,
-    SetDatosX = "Datos a procesar",
-    Semilla = "Semilla de generación aleatoria",
-    Porc_Muestral = "% de la Muestra que será empleada para Entrenar el modelo",
-    TipoOutput= "0:Datos de Entrenamiento, 
-                 1:Datos de Prueba"
-  )
+DialogosXCL <- R4XCL_INT_DIALOGOS()
+attr(Muestreo, "description") <- list(
+  Detalle = "Divide un conjunto de datos en una muestra de entrenamiento y otra de prueba",
+  SetDatos = "Datos a dividir, encabezado en la fila 1",
+  Semilla = DialogosXCL$Semilla,
+  Porc_Muestral = "Fracci\u00f3n de la muestra para entrenar, entre 0 y 1 (ej: 0.7)",
+  TipoOutput = "0:Datos de entrenamiento, 1:Datos de prueba"
+)
 attr(Distancias, "category") <- "An\u00e1lisis de datos"
 attr(AleatorioUniforme, "category") <- "Probabilidad y simulaci\u00f3n"
 attr(AleatorioNormal, "category") <- "Probabilidad y simulaci\u00f3n"

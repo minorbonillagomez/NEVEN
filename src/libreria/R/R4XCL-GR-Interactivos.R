@@ -91,13 +91,10 @@ GraficoInteractivo = function(TipoOutput=1)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
-Detalle = "Crea un gráfico de mapa de árbol interactivo."
-attr(GraficoInteractivo, "description" ) = 
-  list( 
-      Detalle,
-      SetDatosIndice = "Conjunto de datos que contiene las etiquetas para el mapa de árbol.",
-      SetDatosValor  = "Conjunto de datos que contiene los valores para el mapa de árbol."
-      )
+attr(GraficoInteractivo, "description") <- list(
+  Detalle = "Crea un gr\u00e1fico de mapa de \u00e1rbol interactivo",
+  TipoOutput = "Tipo de salida (1:Default)"
+)
 attr(GraficoInteractivo, "category") <- "Gr\u00e1ficos y mapas"
 # Nombre anterior (D6): =R.GR_GraficoInteractivo() sigue funcionando como alias de =R.GraficoInteractivo().
 GR_GraficoInteractivo <- GraficoInteractivo

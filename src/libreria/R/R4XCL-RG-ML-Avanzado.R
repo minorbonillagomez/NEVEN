@@ -384,7 +384,35 @@ RedNeuronal <- function(SetDatosX, SetDatosY, size = 10, TipoOutput = 0) {
     }
     return("TipoOutput no valido")
 }
+attr(RandomForest, "description") <- list(
+  Detalle = "Ajusta un bosque aleatorio (Random Forest) de clasificaci\u00f3n o regresi\u00f3n",
+  SetDatosX = "Variables explicativas, encabezado en la fila 1",
+  SetDatosY = "Variable a predecir, encabezado en la fila 1",
+  ntree = "Cantidad de \u00e1rboles del bosque (500:Default)",
+  TipoOutput = "0:Lista de salidas, 1:M\u00e9tricas, 2:Importancia de variables, 3:Predicciones, 4:Confusi\u00f3n/OOB, 5:Reporte"
+)
 attr(RandomForest, "category") <- "Aprendizaje autom\u00e1tico"
+attr(KNN, "description") <- list(
+  Detalle = "Clasifica con K vecinos m\u00e1s cercanos (KNN) y valida por exclusi\u00f3n de una observaci\u00f3n",
+  SetDatosX = "Variables explicativas, encabezado en la fila 1",
+  SetDatosY = "Variable a predecir, encabezado en la fila 1",
+  K = "Cantidad de vecinos (5:Default)",
+  TipoOutput = "0:Lista de salidas, 1:M\u00e9tricas (exactitud), 3:Predicciones, 4:Matriz de confusi\u00f3n, 5:Reporte"
+)
 attr(KNN, "category") <- "Aprendizaje autom\u00e1tico"
+attr(GradientBoosting, "description") <- list(
+  Detalle = "Ajusta un modelo de Gradient Boosting (gbm) de clasificaci\u00f3n o regresi\u00f3n",
+  SetDatosX = "Variables explicativas, encabezado en la fila 1",
+  SetDatosY = "Variable a predecir, encabezado en la fila 1",
+  n_trees = "Cantidad de \u00e1rboles del modelo (100:Default)",
+  TipoOutput = "0:Lista de salidas, 1:M\u00e9tricas, 2:Importancia de variables, 3:Predicciones, 5:Reporte"
+)
 attr(GradientBoosting, "category") <- "Aprendizaje autom\u00e1tico"
+attr(RedNeuronal, "description") <- list(
+  Detalle = "Ajusta una red neuronal de una capa oculta (nnet) de clasificaci\u00f3n o regresi\u00f3n",
+  SetDatosX = "Variables explicativas, encabezado en la fila 1",
+  SetDatosY = "Variable a predecir, encabezado en la fila 1",
+  size = "Neuronas de la capa oculta (10:Default)",
+  TipoOutput = "0:Lista de salidas, 1:M\u00e9tricas, 3:Predicciones, 4:Matriz de confusi\u00f3n, 5:Reporte"
+)
 attr(RedNeuronal, "category") <- "Aprendizaje autom\u00e1tico"

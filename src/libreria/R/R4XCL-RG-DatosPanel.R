@@ -209,18 +209,16 @@ RegresionPanel <- function(
   
 }
 
-DialogosXCL=R4XCL_INT_DIALOGOS()
-
-attr(RegresionPanel, DialogosXCL$Descripcion) = 
-  list(
-    Detalle    = DialogosXCL$Detalle.Panel,
-    SetDatosY  = DialogosXCL$SetDatosY,
-    SetDatosX  = DialogosXCL$SetDatosX,
-    Variable_i = DialogosXCL$Variable_i,
-    Variable_t = DialogosXCL$Variable_t,
-    Filtro     = DialogosXCL$Filtro,
-    TipoOutput = DialogosXCL$TipoOutput
-  )
+DialogosXCL <- R4XCL_INT_DIALOGOS()
+attr(RegresionPanel, "description") <- list(
+  Detalle = "Estima modelos de datos de panel con efectos fijos y aleatorios, y sus pruebas",
+  SetDatosY = DialogosXCL$SetDatosY,
+  SetDatosX = DialogosXCL$SetDatosX,
+  Variable_i = DialogosXCL$Variable_i,
+  Variable_t = DialogosXCL$Variable_t,
+  Filtro = DialogosXCL$Filtro,
+  TipoOutput = "1:Estimaci\u00f3n, 2:Efectos fijos individuos, 3:Test efectos fijos, 4:Test Hausman, 5:Efectos fijos tiempo, 6-10:Tests Breusch-Pagan, 11:Pesaran, 12:Autocorrelaci\u00f3n, 13:Ra\u00edz unitaria, 14:Especificaci\u00f3n, 16:Tabla"
+)
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +

@@ -153,6 +153,14 @@ AD_prueba = function()
                              Rwidthwin=X_Y$Windows, typewidthwin=TYPEWIDTHWIN,
                              widthwin_1=29, widthwin_N=51)
 }
+attr(CorrelacionMovil, "description") <- list(
+  Detalle = "Calcula la correlaci\u00f3n m\u00f3vil no param\u00e9trica entre dos series y grafica sus valores cr\u00edticos",
+  SetDatosX = "Dos series num\u00e9ricas en columnas, encabezado en la fila 1",
+  MCSim = "Cantidad de simulaciones Monte Carlo (usar al menos 1000)",
+  Np = "Cantidad de procesadores para el c\u00e1lculo en paralelo",
+  Widthwin = "Ancho de la ventana m\u00f3vil, en observaciones",
+  prob = "Probabilidad del valor cr\u00edtico, entre 0 y 1 (ej: 0.95)"
+)
 attr(CorrelacionMovil, "category") <- "An\u00e1lisis de datos"
 # Nombre anterior (D6): =R.AD_NonParRolCor() sigue funcionando como alias de =R.CorrelacionMovil().
 AD_NonParRolCor <- CorrelacionMovil

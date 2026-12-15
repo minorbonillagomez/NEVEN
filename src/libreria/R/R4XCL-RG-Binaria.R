@@ -213,19 +213,18 @@ RegresionBinaria <- function(
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-DialogosXCL=R4XCL_INT_DIALOGOS()
-attr(RegresionBinaria, DialogosXCL$Descripcion) = 
-  list(
-    Detalle         = DialogosXCL$Detalle.Binario,
-    SetDatosY       = DialogosXCL$SetDatosY,
-    SetDatosX       = DialogosXCL$SetDatosX,
-    Categorica      = DialogosXCL$Categorica,
-    Filtro          = DialogosXCL$Filtro,
-    Escala          = DialogosXCL$Escala,
-    SetDatosPredecir= DialogosXCL$SetDatosPredecir,
-    TipoModelo      = DialogosXCL$TipoModelo.Binario,
-    TipoOutput      = DialogosXCL$TipoOutput
-  )
+DialogosXCL <- R4XCL_INT_DIALOGOS()
+attr(RegresionBinaria, "description") <- list(
+  Detalle = "Estima un modelo de regresi\u00f3n para variable binaria Y={0,1}, con curva ROC, AUC y umbral de Youden",
+  SetDatosY = DialogosXCL$SetDatosY,
+  SetDatosX = DialogosXCL$SetDatosX,
+  Categorica = DialogosXCL$Categorica,
+  Filtro = DialogosXCL$Filtro,
+  Escala = DialogosXCL$Escala,
+  SetDatosPredecir = DialogosXCL$SetDatosPredecir,
+  TipoModelo = DialogosXCL$TipoModelo.Binario,
+  TipoOutput = "1:Modelo, 2:P(Y=1) estimada, 3:Predicci\u00f3n, 4:Test HL, 5:Efectos marginales, 6:ANOVA, 7:Especificaci\u00f3n, 8:Guardar, 9:Tabla, 10:Curva ROC, 11:Resumen ROC (AUC, Gini), 12:Umbral de Youden"
+)
 attr(RegresionBinaria, "category") <- "Regresi\u00f3n"
 # Nombre anterior (D6): =R.MR_Binario.C() sigue funcionando como alias de =R.RegresionBinaria().
 MR_Binario.C <- RegresionBinaria

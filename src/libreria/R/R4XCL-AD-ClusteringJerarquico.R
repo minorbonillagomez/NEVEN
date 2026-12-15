@@ -27,6 +27,19 @@ Jerarquico <- function(
   Slots <- AD_ClusteringJerarquico.Studio(DT, K, isTRUE(as.numeric(Escala) == 1), Metodo, Distancia)
   return(R4XCL_INT_SLOTS(Slots, TipoOutput))
 }
-attr(Jerarquico, "description") <- "Clustering jerarquico aglomerativo. TipoOutput: 0=ayuda"
+DialogosXCL <- R4XCL_INT_DIALOGOS()
+attr(Jerarquico, "description") <- list(
+  Detalle = "Agrupa observaciones con clustering jer\u00e1rquico aglomerativo",
+  SetDatosX = "Datos num\u00e9ricos a agrupar, encabezado en la fila 1",
+  SetDatosY = "Reservado, este procedimiento no lo usa",
+  Escala = DialogosXCL$Escala,
+  Categorica = DialogosXCL$Categorica,
+  Filtro = DialogosXCL$Filtro,
+  TipoOutput = "0:Lista de salidas, 1:Asignaciones, 2:Resumen de clusters, 3:Centroides, 4:Alturas de fusi\u00f3n",
+  SetDatosPredecir = "Reservado, este procedimiento no lo usa",
+  K = "Cantidad de clusters requeridos (3:Default)",
+  Metodo = "M\u00e9todo de enlace. 1:Ward.D2, 2:Completo, 3:Promedio, 4:Simple (1:Default)",
+  Distancia = "Medida de distancia. 1:Euclidiana, 2:Manhattan (1:Default)"
+)
 attr(Jerarquico, "category") <- "An\u00e1lisis de datos"
 attr(Jerarquico, "tipo_outputs") <- c("Ayuda", "asignaciones", "resumen_clusters", "centroides", "alturas_fusion")

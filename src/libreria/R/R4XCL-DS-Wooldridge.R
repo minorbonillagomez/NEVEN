@@ -102,6 +102,9 @@ Wooldridge  <- function() {
     })
   }
 }
+attr(Wooldridge, "description") <- list(
+  Detalle = "Explora los conjuntos de datos del paquete wooldridge y carga el elegido en el entorno de R"
+)
 attr(Wooldridge, "category") <- "Manejo de datos"
 # Nombre anterior (D6): =R.DS_Wooldridge() sigue funcionando como alias de =R.Wooldridge().
 DS_Wooldridge <- Wooldridge

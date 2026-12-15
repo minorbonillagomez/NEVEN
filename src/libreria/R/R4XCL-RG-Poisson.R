@@ -142,18 +142,17 @@ RegresionPoisson <- function(
   return(OutPut)
   
 }
-DialogosXCL=R4XCL_INT_DIALOGOS()
-attr(RegresionPoisson, DialogosXCL$Descripcion) = 
-  list (
-    Detalle           = DialogosXCL$Detalle.Poisson,
-    SetDatosY         = DialogosXCL$SetDatosY,
-    SetDatosX         = DialogosXCL$SetDatosX,
-    Categorica        = DialogosXCL$Categorica,
-    Filtro            = DialogosXCL$Filtro,
-    TipoOutput        = DialogosXCL$TipoOutput.Poisson,
-    SetDatosPredecir  = DialogosXCL$SetDatosPredecir,
-    Constante         = DialogosXCL$Constante
-  )
+DialogosXCL <- R4XCL_INT_DIALOGOS()
+attr(RegresionPoisson, "description") <- list(
+  Detalle = "Estima un modelo de regresi\u00f3n de Poisson para variables de conteo",
+  SetDatosY = DialogosXCL$SetDatosY,
+  SetDatosX = DialogosXCL$SetDatosX,
+  Categorica = DialogosXCL$Categorica,
+  Filtro = DialogosXCL$Filtro,
+  TipoOutput = "1:Modelo, 2:Y estimado, 3:Predicci\u00f3n, 4:Especificaci\u00f3n, 5:Guardar en R, 6:Info de ejecuci\u00f3n, 7:Guardar en RDS, 8:Tabla completa",
+  SetDatosPredecir = DialogosXCL$SetDatosPredecir,
+  Constante = DialogosXCL$Constante
+)
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +

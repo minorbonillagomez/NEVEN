@@ -51,6 +51,12 @@ MapaISO <- function(NombrePaises, Valores, Titulo )
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # FIN DE PROCEDIMIENTO
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+attr(MapaISO, "description") <- list(
+  Detalle = "Dibuja un mapa mundial coloreado seg\u00fan un valor num\u00e9rico por pa\u00eds",
+  NombrePaises = "C\u00f3digos ISO3 de los pa\u00edses (ej: CRI, USA)",
+  Valores = "Valor num\u00e9rico de cada pa\u00eds, en el mismo orden",
+  Titulo = "T\u00edtulo del mapa"
+)
 attr(MapaISO, "category") <- "Gr\u00e1ficos y mapas"
 # Nombre anterior (D6): =R.MP_MapaISO03() sigue funcionando como alias de =R.MapaISO().
 MP_MapaISO03 <- MapaISO

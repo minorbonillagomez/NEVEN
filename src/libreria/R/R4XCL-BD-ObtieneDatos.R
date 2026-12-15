@@ -49,6 +49,10 @@ ObtenerDatos <- function(pTotalPaquetes)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
+attr(ObtenerDatos, "description") <- list(
+  Detalle = "Carga un conjunto de datos del paquete wooldridge elegido en una lista de selecci\u00f3n",
+  pTotalPaquetes = "Reservado, la funci\u00f3n no lo usa"
+)
 attr(ObtenerDatos, "category") <- "Manejo de datos"
 # Nombre anterior (D6): =R.DS_ObtenerDatos() sigue funcionando como alias de =R.ObtenerDatos().
 DS_ObtenerDatos <- ObtenerDatos

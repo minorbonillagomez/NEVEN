@@ -165,18 +165,17 @@ ArbolDecision <- function(
   
 }
 
-DialogosXCL=R4XCL_INT_DIALOGOS()
-
-attr(ArbolDecision, DialogosXCL$Descripcion) = 
-  list(
-       Detalle.Arbol    = DialogosXCL$Detalle.Arbol,
-       SetDatosY        = DialogosXCL$SetDatosY, 
-       SetDatosX        = DialogosXCL$SetDatosX,
-       Categorica       = DialogosXCL$Categorica,
-       Filtro           = DialogosXCL$Filtro,
-       TipoOutput       = DialogosXCL$TipoOutput,
-       SetDatosPredecir = DialogosXCL$SetDatosPredecir
-       )
+DialogosXCL <- R4XCL_INT_DIALOGOS()
+attr(ArbolDecision, "description") <- list(
+  Detalle = "Estima un modelo de \u00e1rbol de decisi\u00f3n (rpart)",
+  SetDatosY = DialogosXCL$SetDatosY,
+  SetDatosX = DialogosXCL$SetDatosX,
+  Categorica = DialogosXCL$Categorica,
+  Escala = DialogosXCL$Escala,
+  Filtro = DialogosXCL$Filtro,
+  TipoOutput = "0:Lista, 1:Modelo, 2:Y estimado, 3:Predicci\u00f3n, 4:Especificaci\u00f3n, 5:Guardar en R, 6:Nodos, 7:Categor\u00edas, 8:Tabla CP, 9:Tabla completa",
+  SetDatosPredecir = DialogosXCL$SetDatosPredecir
+)
 attr(ArbolDecision, "category") <- "Aprendizaje autom\u00e1tico"
 # Nombre anterior (D6): =R.AD_ArbolDeDecision.C() sigue funcionando como alias de =R.ArbolDecision().
 AD_ArbolDeDecision.C <- ArbolDecision

@@ -2,7 +2,6 @@ RegresionTobit <- function(
     SetDatosY, 
     SetDatosX,
     Categorica=0,
-    #Escala=0,
     Filtro=0,
     DirTruncamiento=1,
     ValorTruncamiento=1,
@@ -140,20 +139,17 @@ RegresionTobit <- function(
 }
 
 DialogosXCL <- R4XCL_INT_DIALOGOS()
-
-attr(RegresionTobit, DialogosXCL$Descripcion) <- 
-  list (
-    Detalle           = DialogosXCL$Detalle.Tobit,
-    SetDatosY         = DialogosXCL$SetDatosY,
-    SetDatosX         = DialogosXCL$SetDatosX,
-    Categorica        = DialogosXCL$Categorica,
-    #Escala            = DialogosXCL$Escala,
-    Filtro            = DialogosXCL$Filtro,
-    DirTruncamiento   = DialogosXCL$DirTruncamiento,
-    ValorTruncamiento = DialogosXCL$ValorTruncamiento,
-    TipoOutput        = DialogosXCL$TipoOutput.Tobit,
-    SetDatosPredecir  = DialogosXCL$SetDatosPredecir
-  )
+attr(RegresionTobit, "description") <- list(
+  Detalle = "Estima un modelo de regresi\u00f3n Tobit para una variable dependiente truncada",
+  SetDatosY = DialogosXCL$SetDatosY,
+  SetDatosX = DialogosXCL$SetDatosX,
+  Categorica = DialogosXCL$Categorica,
+  Filtro = DialogosXCL$Filtro,
+  DirTruncamiento = DialogosXCL$DirTruncamiento,
+  ValorTruncamiento = DialogosXCL$ValorTruncamiento,
+  TipoOutput = "1:Modelo, 2:Y estimado, 3:Predicci\u00f3n, 4:Especificaci\u00f3n, 5:Guardar en R, 6:Info de ejecuci\u00f3n, 7:Tabla completa",
+  SetDatosPredecir = DialogosXCL$SetDatosPredecir
+)
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +

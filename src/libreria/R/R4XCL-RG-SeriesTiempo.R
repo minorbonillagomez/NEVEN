@@ -96,15 +96,12 @@ SeriesTemporales<- function(SetDatosX,Periodicidad=1, TipoOutPut=0)
 
 }
 
-Detalle = "Calcula diversos tests de series temporales, a la (s) Serie (s) facilitada (s) por el usuario"
-
-attr(SeriesTemporales, "description" ) = 
-  list( 
-      Detalle,
-      SetDatosX    = "Series de tiempo por analizar",
-      Periodicidad = "Periodicidad de los datos 1: Anual, 2: Semestral, 3: Trimestral 4:Mensual",
-      TipoOutput   = "0:Lista de funciones, 1:ARMA, 2:ARIMA, 3: SARIMA,4: GARCH, 5:E-GARCH"
-      )
+attr(SeriesTemporales, "description") <- list(
+  Detalle = "Aplica pruebas de cointegraci\u00f3n, ra\u00edz unitaria, autocorrelaci\u00f3n y descomposici\u00f3n a series de tiempo",
+  SetDatosX = "Series de tiempo por analizar, encabezado en la fila 1",
+  Periodicidad = "Periodicidad. 1:Anual, 2:Semestral, 3:Trimestral, 4:Mensual (1:Default)",
+  TipoOutPut = "0:Lista, 1:Phillips-Ouliaris, 2:ADF, 3:Phillips-Perron, 4:Jarque-Bera, 5:Autocorrelaci\u00f3n, 6:Descomp. aditiva, 7:Descomp. multiplicativa, 8:Tabla completa"
+)
 
 ARIMA<- function(SetDatosX,Periodicidad=1, TipoOutPut=0, OrdenP, OrdenD, OrdenQ)
 {
@@ -192,17 +189,15 @@ ARIMA<- function(SetDatosX,Periodicidad=1, TipoOutPut=0, OrdenP, OrdenD, OrdenQ)
   
 }
 
-Detalle = "Calcula diversos tests de series temporales, a la (s) Serie (s) facilitada (s) por el usuario"
-
-attr(ARIMA, "description" ) = 
-  list( 
-    Detalle,
-    SetDatosX    = "Series de tiempo por analizar",
-    Periodicidad = "Periodicidad de los datos 1: Anual, 2: Semestral, 3: Trimestral 4:Mensual",
-    TipoOutput   = "0:Lista de funciones, 1:ARMA, 1.1: PREDICCIÓN ARMA, 2: ARiMA, 
-                    2.1: PREDICCIÓN ARiMA, 3: GARCH, 3.1:PREDICCIÓN GARCH, 4:DESCOMPOSICIÓN ST ADITIVO, 
-                    4:DESCOMPOSICIÓN ST MULTIPLICATIVO"
-  )
+attr(ARIMA, "description") <- list(
+  Detalle = "Estima modelos ARMA, ARIMA y GARCH para una serie de tiempo, con pron\u00f3stico",
+  SetDatosX = "Serie de tiempo por analizar, encabezado en la fila 1",
+  Periodicidad = "Periodicidad. 1:Anual, 2:Semestral, 3:Trimestral, 4:Mensual (1:Default)",
+  TipoOutPut = "0:Lista, 1:ARMA, 1.1:Predicci\u00f3n ARMA, 2:ARIMA, 2.1:Predicci\u00f3n ARIMA, 4:GARCH, 4.1:Predicci\u00f3n GARCH (3 y 5 en proceso)",
+  OrdenP = "Orden autorregresivo p",
+  OrdenD = "Orden de diferenciaci\u00f3n d (solo ARIMA)",
+  OrdenQ = "Orden de media m\u00f3vil q"
+)
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FILTROS:  1:Hodrick-Prescott, 
@@ -312,18 +307,15 @@ Suavizado <- function(
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Detalle = "Aplica diversos filtros a una Serie de Tiempo"
-
-attr(Suavizado, "description" ) = 
-  list( 
-       Detalle,
-       SetDatosX       = "Serie de tiempo observada",
-       Periodicidad    = "Periodicidad de los datos 1: Anual, 2: Semestral, 3: Trimestral 4:Mensual",
-       TipoModelo      = "1: Hodrick-Prescott, 2:Baxter-King, 3: Christiano-Fitzgerald, 4: Butterworth, 5:Trigonometric regression",
-       Drift           = "Hay presencia de Drift T|F (0:NO, 1:SI)",
-       RaizUnitaria    = "Hay presencia de Raiz Unitaria T|F (0:NO, 1:SI)",
-       TipoOutput      = "0:Modelo, 1:Prob Estimada, 2:Prediccion, 3:Test HL, 4:Efectos Marginales"
-      )
+attr(Suavizado, "description") <- list(
+  Detalle = "Aplica filtros de tendencia y ciclo a una serie de tiempo",
+  SetDatosX = "Serie de tiempo observada",
+  Periodicidad = "Periodicidad. 1:Anual, 2:Semestral, 3:Trimestral, 4:Mensual (1:Default)",
+  TipoModelo = "1:Hodrick-Prescott, 2:Baxter-King, 3:Christiano-Fitzgerald, 4:Butterworth, 5:Regresi\u00f3n trigonom\u00e9trica",
+  Drift = "Hay presencia de Drift T|F (0:NO, 1:SI)",
+  RaizUnitaria = "Hay presencia de ra\u00edz unitaria T|F (0:NO, 1:SI)",
+  TipoOutput = "0:Lista, 1:Tendencia y ciclo, 2:Tabla completa"
+)
 attr(SeriesTemporales, "category") <- "Series de tiempo"
 attr(ARIMA, "category") <- "Series de tiempo"
 attr(Suavizado, "category") <- "Series de tiempo"

@@ -126,17 +126,12 @@ Grafico <- function(
 }
 
 DialogosXCL <- R4XCL_INT_DIALOGOS()
-attr(Grafico, DialogosXCL$Descripcion) = 
-  list(
-        Detalle     = DialogosXCL$Detalle.KM,
-        SetDatosX   = DialogosXCL$SetDatosX.NS,
-        Escala      = DialogosXCL$Escala,
-        Filtro      = DialogosXCL$Filtro,
-        K           = DialogosXCL$K,
-        Koptimo     = DialogosXCL$Koptimo,
-        Semilla     = DialogosXCL$Semilla,
-        TipoModelo  = DialogosXCL$TipoModelo.KM
-      )
+attr(Grafico, "description") <- list(
+  Detalle = "Genera un diagrama de caja (BoxPlot) de una variable seg\u00fan los grupos de otras variables",
+  SetDatosY = "Variable num\u00e9rica a graficar, encabezado en la fila 1",
+  SetDatosX = "Variables de agrupaci\u00f3n, encabezado en la fila 1",
+  Categorica = DialogosXCL$Categorica
+)
 attr(Grafico, "category") <- "Gr\u00e1ficos y mapas"
 # Nombre anterior (D6): =R.GR_Graficos.D() sigue funcionando como alias de =R.Grafico().
 GR_Graficos.D <- Grafico

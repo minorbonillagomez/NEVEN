@@ -131,18 +131,15 @@ AnalizarTexto <- function(
 # FIN DE PROCEDIMIENTO                                 +
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Detalle = "Realiza proceso de Text Mining"
-
-attr(AnalizarTexto, "description") = 
-  list(
-        Detalle,
-        RUTA = "Ruta: Archivo de texto a procesar",
-        RUTA_SW= "Ruta: Palabras por despreciar",
-        MAXWORDS="Cantidad máxima de palabras a procesar", 
-        QPALABRASRESUMEN="Cantidad de palabras a mostrar como resultado",
-        IDIOMA="1: Español, 2:Inglés",
-        TipoOutput="0:WordClud, 1:Frecuencia (tab.), 2:Frecuencia (gr?f.), 3: Términos Frecuentes"
-       )
+attr(AnalizarTexto, "description") <- list(
+  Detalle = "Analiza un archivo de texto y calcula frecuencias de palabras o genera una nube de palabras",
+  RUTA_FL = "Ruta del archivo de texto a procesar",
+  RUTA_SW = "Ruta del archivo con las palabras por excluir",
+  MAXWORDS = "Cantidad m\u00e1xima de palabras a procesar (200:Default)",
+  QPALABRASRESUMEN = "Cantidad de palabras a mostrar en el resultado (100:Default)",
+  IDIOMA = "1:Espa\u00f1ol, 2:Ingl\u00e9s (1:Default)",
+  TipoOutput = "0:Nube de palabras, 1:Frecuencia (tabla), 2:Frecuencia (gr\u00e1fico), 3:T\u00e9rminos frecuentes"
+)
 attr(AnalizarTexto, "category") <- "Miner\u00eda de texto"
 # Nombre anterior (D6): =R.TM_TextMining() sigue funcionando como alias de =R.AnalizarTexto().
 TM_TextMining <- AnalizarTexto
