@@ -39,6 +39,9 @@ nombres_arg(e) = [first(split(a, '\x1f')) for a in e[4:end]]
 @testset "ListFunctions" begin
     @test all(e -> e isa Vector{String} && length(e) >= 3 && e[3] == "Julia", LISTA)
     @test !any(e -> startswith(e[1], "_"), LISTA)
+    # las macros (p. ej. @neven_alias) no son funciones de Excel
+    @test !any(e -> startswith(e[1], "@"), LISTA)
+    @test isempty(filter(e -> e[1] == "@neven_alias", LISTA))
     acp = entrada("ACP")
     @test nombres_arg(acp) == ["SetDatosX", "SetDatosY", "Escala", "Categorica", "Filtro", "TipoOutput", "SetDatosPredecir"]
     @test startswith(acp[2], "An\u00e1lisis de Componentes Principales")

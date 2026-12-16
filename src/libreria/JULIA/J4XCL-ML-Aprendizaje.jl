@@ -42,7 +42,8 @@ const PROC_ESTADISTICA = [
     "[08] Detección de Outliers (IQR)"
 ]
 
-# JML_Clasificacion no se muestra en Excel (excel_visibility.h): sigue invocable por nombre. Sus metodos estan en KNN y RegresionLineal.
+# JML_Clasificacion se registra con macro type 0 (IsLegacyAlias, excel_visibility.h): no figura en el Asistente
+# de funciones y sigue invocable desde la celda y por nombre. Sus metodos estan en KNN y RegresionLineal.
 # =====================================================
 # CLASIFICACIÓN Y REGRESIÓN
 # =====================================================
@@ -51,6 +52,12 @@ const PROC_ESTADISTICA = [
 Clasificación y regresión: KNN, regresión lineal, métricas.
 TipoOutput=0: lista procedimientos, 1:KNN, 2:KNN predict, 3:RegLineal,
 4:Predicción, 5:Coefs+R², 6:Residuos, 7:Confusión, 8:Métricas
+
+# Arguments
+- `SetDatosX`: Rango de variables explicativas con encabezado en la fila 1
+- `SetDatosY`: Rango de la variable dependiente o de la clase, con encabezado
+- `K`: Número de vecinos de KNN (3 por defecto)
+- `TipoOutput`: Salida a devolver; 0 muestra la lista de salidas
 """
 function JML_Clasificacion(SetDatosX, SetDatosY=nothing, K=3, TipoOutput=0)
 

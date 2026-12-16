@@ -99,7 +99,7 @@ function NEVEN.ListFunctions()
     for name in names(Main)
         if !isdefined(Main, name) continue end
         obj = getfield(Main, name)
-        if obj isa Function && name != :NEVEN && name != :RJ && name != :include && name != :eval && !startswith(string(name), "_")
+        if obj isa Function && name != :NEVEN && name != :RJ && name != :include && name != :eval && !startswith(string(name), "_") && !startswith(string(name), "@")
             m = methods(obj)
             if length(m) > 0
                 entry = String[]

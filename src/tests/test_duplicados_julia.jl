@@ -26,7 +26,7 @@ const DUPLICADAS = ["JC_Transformar", "Transformar", "JC_Utilidades", "JML_Clasi
     end
 end
 
-@testset "JML_Clasificacion y Clasificacion siguen invocables por nombre (ocultas en Excel)" begin
+@testset "JML_Clasificacion y Clasificacion siguen invocables por nombre (registradas con macro type 0, fuera del Asistente)" begin
     cargar_carpeta(lib)
     @test isdefined(Main, :JML_Clasificacion)
     @test Clasificacion(_X, _Y, 3, 0) == JML_Clasificacion(_X, _Y, 3, 0)

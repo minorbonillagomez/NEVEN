@@ -128,7 +128,7 @@ end
     @test isequal(JM_Calculo(xs, ys, 0, 9), "TipoOutput no v\u00e1lido. Use 0 para ver procedimientos disponibles.")
     @test JM_Calculo(xs, nothing, 0, 1) == "Error: VectorY (valores f(x)) es requerido"
 end
-@testset "ListFunctions incluye las funciones de calculo y Clasificacion (el XLL la oculta)" begin
+@testset "ListFunctions incluye las funciones de calculo y Clasificacion (el XLL la registra con macro type 0)" begin
     nombres = Set(e[1] for e in NEVEN.ListFunctions())
     for n in ("Derivada", "Integral", "Raices", "Interpolacion", "Taylor", "JM_Calculo", "Calculo", "Transformar", "JC_Transformar")
         @test n in nombres

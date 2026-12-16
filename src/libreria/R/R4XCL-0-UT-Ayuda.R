@@ -84,6 +84,7 @@ UT_Referencias <- function()
   return(OutPut)
 
 }
+attr(UT_Referencias, "category") <- "Sistema y utilidades"
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +
