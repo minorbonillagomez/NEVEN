@@ -1,12 +1,15 @@
 // Tests de las reglas de visibilidad de funciones en Excel (excel_visibility.h, FEAT-005).
 #include <gtest/gtest.h>
 #include <string>
+#include <utility>
 #include <vector>
 #include "excel_visibility.h"
 
 using rj2xcl::ComputeHiddenFlags;
 using rj2xcl::ExcelFunctionRef;
+using rj2xcl::ExcelMacroType;
 using rj2xcl::IsHiddenFromExcel;
+using rj2xcl::IsLegacyAlias;
 
 TEST(ExcelVisibility, HidesStudioWrappersAndHelpers) {
   for (const char* p : {"R", "J", "P"}) {
@@ -23,10 +26,52 @@ TEST(ExcelVisibility, HidesStudioWrappersAndHelpers) {
 TEST(ExcelVisibility, HidesFunctionsHiddenByTheAuthor) {
   EXPECT_TRUE(IsHiddenFromExcel("R", "GraficoInteractivo"));
   EXPECT_TRUE(IsHiddenFromExcel("R", "GR_GraficoInteractivo"));
-  EXPECT_TRUE(IsHiddenFromExcel("J", "JML_Clasificacion"));
-  EXPECT_TRUE(IsHiddenFromExcel("J", "Clasificacion"));
+  // J.Clasificacion y J.JML_Clasificacion se registran (macro type 0), ya no se omiten.
+  EXPECT_FALSE(IsHiddenFromExcel("J", "JML_Clasificacion"));
+  EXPECT_FALSE(IsHiddenFromExcel("J", "Clasificacion"));
   EXPECT_FALSE(IsHiddenFromExcel("J", "KNN"));
   EXPECT_FALSE(IsHiddenFromExcel("R", "Grafico"));
+}
+
+TEST(ExcelVisibility, LegacyAliasesAreRegisteredWithMacroTypeZero) {
+  const std::vector<std::pair<const char*, const char*>> legacy = {
+      {"R", "MR_Lineal"},         {"R", "ST_SeriesTemporales"}, {"R", "AD_KMedias.C"},
+      {"R", "MM_Cholesky"},       {"J", "JML_Regresion"},       {"J", "Clasificacion"},
+      {"J", "JML_Clasificacion"}, {"J", "Calculo"},             {"P", "LogisticRegression"},
+      {"P", "PM_Cholesky"},       {"P", "distancia"}};
+  for (const auto& e : legacy) {
+    EXPECT_TRUE(IsLegacyAlias(e.first, e.second)) << e.first << "." << e.second;
+    EXPECT_EQ(ExcelMacroType(e.first, e.second), 0) << e.first << "." << e.second;
+    EXPECT_FALSE(IsHiddenFromExcel(e.first, e.second)) << e.first << "." << e.second;
+  }
+}
+
+TEST(ExcelVisibility, FinalNamesAreVisibleInTheWizard) {
+  for (const char* p : {"R", "J", "P"}) {
+    for (const char* n : {"RegresionLineal", "SeriesTemporales", "KMedias", "Cholesky", "Instalar",
+                          "ACP", "RegresionBinaria", "KNN", "Distancias", "EDO"}) {
+      EXPECT_FALSE(IsLegacyAlias(p, n)) << p << "." << n;
+      EXPECT_EQ(ExcelMacroType(p, n), 1) << p << "." << n;
+    }
+  }
+}
+
+TEST(ExcelVisibility, LegacyAliasListIsPerEngine) {
+  EXPECT_TRUE(IsLegacyAlias("P", "PM_Cholesky"));
+  EXPECT_FALSE(IsLegacyAlias("R", "PM_Cholesky"));
+  EXPECT_TRUE(IsLegacyAlias("P", "KMeans"));
+  EXPECT_FALSE(IsLegacyAlias("R", "KMeans"));
+  EXPECT_FALSE(IsLegacyAlias("J", "MR_Lineal"));
+  EXPECT_FALSE(IsLegacyAlias("X", "MR_Lineal"));
+  EXPECT_EQ(ExcelMacroType("P", "Cholesky"), 1);
+}
+
+TEST(ExcelVisibility, HiddenNamesAreNotLegacyAliases) {
+  for (const char* p : {"R", "J", "P"}) {
+    for (const char* n : {"GraficoInteractivo", "GR_GraficoInteractivo", "Regresion.Studio", "AD_prueba"}) {
+      EXPECT_FALSE(IsLegacyAlias(p, n)) << p << "." << n;
+    }
+  }
 }
 TEST(ExcelVisibility, HidesPythonOnlyHelpers) {
   for (const char* n : {"render_plot", "check_package", "get_available_packages",

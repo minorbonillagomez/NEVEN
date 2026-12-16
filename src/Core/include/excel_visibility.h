@@ -6,10 +6,17 @@
  * Hidden functions stay callable by name (NevenX, Studio, DataLab). Only the
  * xlfRegister call is skipped. The list is mirrored in src/scripts/neven_lint.py
  * (is_hidden_from_excel); keep both in sync.
+ *
+ * Legacy aliases (old names kept so that formulas already written keep calculating)
+ * ARE registered, but with macro type 0 so that the Function Wizard does not list them.
+ * IsLegacyAlias is the single source of truth: neven_lint.py, listar_funciones_excel.py
+ * and simular_registro.py read the sets from this file. To add an alias, add its name
+ * to the set of its engine (one string per line); never a name of the final catalogue.
  */
 #include <algorithm>
 #include <cctype>
 #include <map>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -55,8 +62,8 @@ inline bool IsHiddenFromExcel(const std::string& prefix, const std::string& name
   if (EndsWith(name, ".Studio") || EndsWith(name, "_Studio")) return true;
   if (name == "r_object_to_slots" || name == "AD_prueba") return true;
   // Hidden by the author (depuracion-2): still callable by name. GraficoInteractivo is covered by Studio.
-  if (name == "GraficoInteractivo" || name == "GR_GraficoInteractivo" ||
-      name == "JML_Clasificacion" || name == "Clasificacion") {
+  // J.Clasificacion / J.JML_Clasificacion moved to IsLegacyAlias (registered, macro type 0).
+  if (name == "GraficoInteractivo" || name == "GR_GraficoInteractivo") {
     return true;
   }
   if (StartsWith(name, "NEVEN.pluto_") || StartsWith(name, "UT_INSTALACION_") ||
@@ -68,6 +75,95 @@ inline bool IsHiddenFromExcel(const std::string& prefix, const std::string& name
     if (StartsWith(name, "quarto_") || StartsWith(name, "ai_")) return true;
   }
   return false;
+}
+
+/**
+ * True when the name is an old name (alias) that stays registered in Excel but hidden
+ * from the Function Wizard (macro type 0). The sets are per engine: "P.Cholesky" is a
+ * final name while "R.MM_Cholesky" and "P.PM_Cholesky" are old ones. J.JML_Clasificacion
+ * is a documented extra: it is the real function behind the alias J.Clasificacion and,
+ * like it, stays callable from cells without being offered in the wizard.
+ */
+inline bool IsLegacyAlias(const std::string& prefix, const std::string& name) {
+  static const std::set<std::string> kLegacyR = {
+      "AD_ACP.C",
+      "AD_ArbolDeDecision.C",
+      "AD_KMedias.C",
+      "AD_NonParRolCor",
+      "DB_Pivote",
+      "DB_Recodificar",
+      "DB_Unicos",
+      "DB_Union",
+      "DS_ObtenerDatos",
+      "DS_Wooldridge",
+      "DavidsonMacKinnon",
+      "FGLS",
+      "FX_AleatorioNormal",
+      "FX_AleatorioUniforme",
+      "FX_Distancias",
+      "FX_Muestreo",
+      "GR_Graficos.D",
+      "GR_PlotlyView",
+      "GR_QuickPlot",
+      "Heckit",
+      "MM_Cholesky",
+      "MP_MapaISO03",
+      "MR_2SLS",
+      "MR_Binario.C",
+      "MR_Lineal",
+      "MR_PanelData.C",
+      "MR_Poisson.C",
+      "MR_SVM",
+      "MR_Tobit.C",
+      "Map",
+      "NeweyWest",
+      "Pivot",
+      "RESET",
+      "ST_Autoregresivos",
+      "ST_Filtro",
+      "ST_SeriesTemporales",
+      "TM_TextMining",
+      "UT_Computo_Vars",
+  };
+  static const std::set<std::string> kLegacyJ = {
+      "Algebra",
+      "Calculo",
+      "Clasificacion",
+      "Clustering",
+      "Estadistica",
+      "JC_Transformar",
+      "JML_Clasificacion",
+      "JML_Clustering",
+      "JML_Estadistica",
+      "JML_KNN",
+      "JML_Regresion",
+      "JM_Cholesky",
+      "JM_EDO",
+      "JO_Optimizar",
+      "Regresion",
+      "Utilidades",
+  };
+  static const std::set<std::string> kLegacyP = {
+      "DataSQL",
+      "DecisionTree",
+      "Geodata",
+      "Geodatos",
+      "KMeans",
+      "LogisticRegression",
+      "NeuralNetwork",
+      "PM_Cholesky",
+      "Timeline",
+      "distancia",
+  };
+  if (prefix == "R") return kLegacyR.count(name) != 0;
+  if (prefix == "J") return kLegacyJ.count(name) != 0;
+  if (prefix == "P") return kLegacyP.count(name) != 0;
+  return false;
+}
+
+/// Macro type passed to xlfRegister: 0 = hidden from the Function Wizard (legacy alias), 1 = visible.
+inline int ExcelMacroType(const std::string& prefix, const std::string& name) {
+  return IsLegacyAlias(prefix, name) ? 0 : 1;
 }
 
 /**

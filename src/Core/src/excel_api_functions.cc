@@ -283,7 +283,10 @@ void RegisterFunctions() {
     }
     Convert::StringToXLOPER(xlParmPtrs[4], texts.argument_text, false);
 
-    Convert::StringToXLOPER(xlParmPtrs[5], "1", false);
+    // Legacy aliases are registered with macro type 0: callable from cells, not listed in
+    // the Function Wizard (excel_visibility.h, IsLegacyAlias).
+    const int macro_type = rj2xcl::ExcelMacroType(language_service->prefix(), entry->name_);
+    Convert::StringToXLOPER(xlParmPtrs[5], macro_type == 0 ? "0" : "1", false);
 
     ss.clear();
     ss.str("");
@@ -305,8 +308,8 @@ void RegisterFunctions() {
     err = engine->Excel()->Excel12v(xlfRegister, &xlRegisterID, 10 + (int32_t)texts.argument_help.size(), xlParmPtrs);
     if (!err && xlRegisterID->xltype == xltypeNum) {
       entry->register_id_ = xlRegisterID->val.num;
-      RJ2XCL_LOG_DEBUG("Registered function %d: %s.%s (%d args)", index,
-          language_service->prefix().c_str(), entry->name_.c_str(), (int)entry->arguments_.size());
+      RJ2XCL_LOG_DEBUG("Registered function %d: %s.%s (%d args) macro type %d", index,
+          language_service->prefix().c_str(), entry->name_.c_str(), (int)entry->arguments_.size(), macro_type);
     }
     else {
       RJ2XCL_LOG_ERR("ERR register function %d: %d (name: %s.%s, args: %d)", index, err,
