@@ -1,0 +1,18 @@
+{
+  "id": "UC_RegresionBoxCoxMV_R",
+  "family": "UC",
+  "family_label": "Mis Funciones",
+  "name": "Regresión Box-Cox por máxima verosimilitud (R)",
+  "description": "Regresión con transformación Box-Cox de la variable dependiente: lambda de máxima verosimilitud con su intervalo de confianza, coeficientes y errores estándar. Llamada: =R.RegresionBoxCoxMV(A1:C101,D1:D101,,,,1).",
+  "languages": ["r"],
+  "function_name": "RegresionBoxCoxMV",
+  "function_name_xll": "RegresionBoxCoxMV",
+  "file": "usr_RegresionBoxCoxMV.R",
+  "categoria": "Regresión",
+  "tipo_outputs": [
+    {"id": 0, "label": "Ayuda: salidas disponibles"},
+    {"id": 1, "label": "Lambda e intervalo de confianza"},
+    {"id": 2, "label": "Coeficientes y errores estándar"},
+    {"id": 3, "label": "Perfil de verosimilitud de lambda"}
+  ]
+}

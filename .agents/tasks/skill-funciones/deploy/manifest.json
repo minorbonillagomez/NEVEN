@@ -1,0 +1,326 @@
+{
+    "commit":  "ab8474f",
+    "branch":  "skill-funciones",
+    "generated":  "2026-12-16 09:04:15",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_skill_20261216-0904",
+    "neverenConfigModified":  false,
+    "startupRDeployed":  false,
+    "files":  [
+                  {
+                      "name":  "usr_RegresionBoxCoxMV.R",
+                      "kind":  "functions",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\functions__usr_RegresionBoxCoxMV.R",
+                      "destination":  "C:\\NEVEN\\functions\\usr_RegresionBoxCoxMV.R",
+                      "sourceSha256":  "93EE117D427385278E6347EAD18365A572607B32CD419CAC69B13AFACFCD8C34",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "UC_RegresionBoxCoxMV_R.json",
+                      "kind":  "functions",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\functions__UC_RegresionBoxCoxMV_R.json",
+                      "destination":  "C:\\NEVEN\\functions\\UC_RegresionBoxCoxMV_R.json",
+                      "sourceSha256":  "B00A22782D48347AE987012CCBCA12F8163833B6CF1167326B2F3A5E0E9B59CA",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "usr_TrayectoriaEDO.jl",
+                      "kind":  "functions",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\functions__usr_TrayectoriaEDO.jl",
+                      "destination":  "C:\\NEVEN\\functions\\usr_TrayectoriaEDO.jl",
+                      "sourceSha256":  "0DF8C421AC9DD414C068EB406A6E9D8A5C7E29476A63969917FE1723299687B4",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "UC_TrayectoriaEDO_Julia.json",
+                      "kind":  "functions",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\functions__UC_TrayectoriaEDO_Julia.json",
+                      "destination":  "C:\\NEVEN\\functions\\UC_TrayectoriaEDO_Julia.json",
+                      "sourceSha256":  "74743765CC2865CB45FF4F1F88B9390ED4A12C6A7D13097FF03A406D8A6345C7",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "README.md",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__ejemplos__README.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\ejemplos\\README.md",
+                      "sourceSha256":  "4CAA617419775D5F9680CAD35B05E4148BFA4EE2F73A0A0AA1A12BE746485CE1",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "probar_RegresionBoxCox.R",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__ejemplos__regresion-boxcox__probar_RegresionBoxCox.R",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\ejemplos\\regresion-boxcox\\probar_RegresionBoxCox.R",
+                      "sourceSha256":  "D28F3D3A13A105DD1201B063AD55D8B9B7B693594A46BFCE49833CBE79087131",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "referencia.md",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__ejemplos__regresion-boxcox__referencia.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\ejemplos\\regresion-boxcox\\referencia.md",
+                      "sourceSha256":  "4CCF20BB45D4583E9DE040E96E5E34443615C7231396407B2E2BFBBEB81D5EF3",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "UC_RegresionBoxCox_R.json",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__ejemplos__regresion-boxcox__UC_RegresionBoxCox_R.json",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\ejemplos\\regresion-boxcox\\UC_RegresionBoxCox_R.json",
+                      "sourceSha256":  "E3BC9E50241776E5F3B3FD8E0F130C6D73CB291F943F0617C6300F5F72AA9BFC",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "usr_RegresionBoxCox.R",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__ejemplos__regresion-boxcox__usr_RegresionBoxCox.R",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\ejemplos\\regresion-boxcox\\usr_RegresionBoxCox.R",
+                      "sourceSha256":  "ADE9878E98846C8BE488F4F0720A0CA7C5883E812F7CD8470F9B585FC78E1AEA",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "probar_ResolverEDO.jl",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__ejemplos__resolver-edo__probar_ResolverEDO.jl",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\ejemplos\\resolver-edo\\probar_ResolverEDO.jl",
+                      "sourceSha256":  "CBCFD4165EE06E55AF0533C03134753B4A14EB199AC32A1AB8F903BA84A93F91",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "referencia.md",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__ejemplos__resolver-edo__referencia.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\ejemplos\\resolver-edo\\referencia.md",
+                      "sourceSha256":  "13A5079B5060DE2B5E89BB9A7CF7A6F2CA53FD3EDA9236831CADF23E4D5B54A1",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "UC_ResolverEDO_Julia.json",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__ejemplos__resolver-edo__UC_ResolverEDO_Julia.json",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\ejemplos\\resolver-edo\\UC_ResolverEDO_Julia.json",
+                      "sourceSha256":  "1D6F0F5D65A00B91E3C7ACD573EA2F58695DAF4D68ED7FD1717DF4467E4D528A",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "usr_ResolverEDO.jl",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__ejemplos__resolver-edo__usr_ResolverEDO.jl",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\ejemplos\\resolver-edo\\usr_ResolverEDO.jl",
+                      "sourceSha256":  "9CF1D2453F2B145A5A9EB219438808C1E462478E636DD9DD1D0FEDB5AEAC7DAA",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "Plantilla.jl",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__plantillas__Plantilla.jl",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\plantillas\\Plantilla.jl",
+                      "sourceSha256":  "0EFD866B634401D3B0DC8F52E06403622565C10A9E0585B1DC3F77565834BCBF",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "Plantilla.py",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__plantillas__Plantilla.py",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\plantillas\\Plantilla.py",
+                      "sourceSha256":  "3C68AFD747AA275FB65943FAAAEFC73E0944C68E95E88E4F5A88FEE4C295EED5",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "Plantilla.R",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__plantillas__Plantilla.R",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\plantillas\\Plantilla.R",
+                      "sourceSha256":  "5429C2341E7D457E6D73295A9B8D5FB32796935CB23A2710B4D0C0A76A4721AE",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "UC_Plantilla_Julia.json",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__plantillas__UC_Plantilla_Julia.json",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\plantillas\\UC_Plantilla_Julia.json",
+                      "sourceSha256":  "9A1364A3C9BB36871C65BCDA2CD233DF071085C75ADB50205DE979198FFAC8D6",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "UC_Plantilla_Python.json",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__plantillas__UC_Plantilla_Python.json",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\plantillas\\UC_Plantilla_Python.json",
+                      "sourceSha256":  "EFF25B65C647502C1FABE5D1F850D79B4C181876922C6EF51687D4686A308E9F",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "UC_Plantilla_R.json",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__assets__plantillas__UC_Plantilla_R.json",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\assets\\plantillas\\UC_Plantilla_R.json",
+                      "sourceSha256":  "20660A066F302145975BF2EBD5E1A5757F40A76883155546EE345CBE99741C05",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "contrato.md",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__references__contrato.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\references\\contrato.md",
+                      "sourceSha256":  "B2F91DD21A42E58F5C90963252DFE731F6EA5ABE29E9BDDF817B5013C55E7450",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "excel.md",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__references__excel.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\references\\excel.md",
+                      "sourceSha256":  "027D3D8E9E37707F43925BF9C0F249C705D58882C8FAF966F59C3FA7748B9D2F",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "librerias.md",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__references__librerias.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\references\\librerias.md",
+                      "sourceSha256":  "7E5315A590B1FDE6792B5BC2D8ABD3943DF00B16B50006E16DD1E3707E399030",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "motores.md",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__references__motores.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\references\\motores.md",
+                      "sourceSha256":  "958A2FDB8CF39D85C1C6B385225E4AC40D10548234501BCC0072E2CD8C292E08",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "sidecar.md",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__references__sidecar.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\references\\sidecar.md",
+                      "sourceSha256":  "F6141E508601A859C68378E9D8499492491E3986C4593D84A272D6386F6F6458",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "evaluar_entorno.py",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__scripts__evaluar_entorno.py",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\evaluar_entorno.py",
+                      "sourceSha256":  "77E76829E45EBDC34BBA074C4F6FC293018192C32C79086AB6264DBDC6BCCC20",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "excel_visibility.h",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__scripts__vendor__excel_visibility.h",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\excel_visibility.h",
+                      "sourceSha256":  "6C9FC05FAD222333C33EAD3F38C4A462F006080A57E1AE2CFB9B0848074E8B42",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "LEEME.md",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__scripts__vendor__LEEME.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\LEEME.md",
+                      "sourceSha256":  "23CE3A431B4B4C010B5298018DDC011CC735ECC72BDE402879BD99834E1DA9A8",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "listar_funciones_excel.py",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__scripts__vendor__listar_funciones_excel.py",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\listar_funciones_excel.py",
+                      "sourceSha256":  "36402FDEB1E9DBBEFC7FF8461B93633C27CBC39DAA50A1AEDA251E7654C838BE",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "neven_lint.py",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__scripts__vendor__neven_lint.py",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\neven_lint.py",
+                      "sourceSha256":  "4BE3F16AB3DAA82B55485D0E531ECE82340D78699A259682167B1FD22695CDC0",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "neven_lint_allowlist.json",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__scripts__vendor__neven_lint_allowlist.json",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\neven_lint_allowlist.json",
+                      "sourceSha256":  "D7EBE38A908438F5EAB20AA29AA985EB16D16B53271C6569B2C8AC4F94651EAB",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "ortografia_ayuda.py",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__scripts__vendor__ortografia_ayuda.py",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\ortografia_ayuda.py",
+                      "sourceSha256":  "C9C5E95C8E089DFDFA7F536F1F6BFF2175AE3DBF489007F413998975DC5F41CE",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "registro_reglas.json",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__scripts__vendor__registro_reglas.json",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\registro_reglas.json",
+                      "sourceSha256":  "48135ED41BE8F4B935CECB010FF261074D51DEC5680D8A4F5ADCC4A8AD8042D3",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "simular_registro.py",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__scripts__vendor__simular_registro.py",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\simular_registro.py",
+                      "sourceSha256":  "531AC5F0B3D88D9BB930726AD21C4478042D3EB54CC1F943A4D5B962E92E8E75",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "verificar_funcion.py",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__scripts__verificar_funcion.py",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\verificar_funcion.py",
+                      "sourceSha256":  "D8122E8DEF3447DAF7685BC787F57F5111170CD2B882BAD6CF7A5415A0700DF1",
+                      "destSha256Current":  null
+                  },
+                  {
+                      "name":  "SKILL.md",
+                      "kind":  "skill",
+                      "action":  "copy",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\skill-funciones\\deploy\\files\\skill__SKILL.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\SKILL.md",
+                      "sourceSha256":  "E1A109DDC1E7BF584DB8DCE17818380EB81322187EC8D3CCD81A4E5E762755F5",
+                      "destSha256Current":  null
+                  }
+              ]
+}
