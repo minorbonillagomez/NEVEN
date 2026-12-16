@@ -9,8 +9,12 @@
 # - TipoOutput = 0 devuelve la ayuda con las salidas, sin leer datos.
 # - El rango llega con encabezado en la primera fila; la funcion lo descarta internamente.
 # - Error: la funcion captura la excepcion y devuelve el texto "#NEVEN! J.Plantilla: mensaje".
-# - Solo `using` de la libreria estandar de Julia o de paquetes del entorno/sysimage de NEVEN
-#   (regla CF-15). Un `using` de otro paquete hace fallar la carga de todo el archivo.
+# - `using` en el nivel superior solo de la libreria estandar de Julia o de paquetes de la sysimage
+#   (evaluar_entorno.py informa el estado de cada paquete: imagen, stdlib, instalado o ausente).
+#   Cualquier otro paquete se carga dentro de la funcion con _plantilla_paquete (mas abajo) y se llama con
+#   Base.invokelatest: un `using` de un paquete ausente hace fallar la carga de todo el archivo, y uno de un
+#   paquete pesado suma segundos a cada arranque de Excel. NEVEN y el SKILL no instalan paquetes de Julia:
+#   si falta, la funcion devuelve un mensaje que pide al usuario instalarlo en su Julia.
 # - Todos los .jl comparten el espacio Main: los auxiliares llevan el prefijo "_plantilla_"
 #   (el "_" inicial los oculta de Excel y el resto evita chocar con otros archivos).
 # - La ayuda del cuadro fx sale del docstring: primero una frase y luego un bloque
@@ -22,6 +26,19 @@ using Statistics
 # sesion; no modifica ningun archivo de NEVEN. Si la tabla aun no existe, la funcion queda en "Julia".
 isdefined(Main, :_neven_categorias) && (Main._neven_categorias["Plantilla"] = "Análisis de datos")
 
+# Carga perezosa de un paquete que NO esta en la sysimage (esta plantilla no usa ninguno; es el patron para
+# cuando la funcion lo necesite). Se llama dentro de la funcion, y las llamadas al paquete van con invokelatest
+# porque el modulo se carga despues de compilar la funcion:
+#   OD = _plantilla_paquete("OrdinaryDiffEq")
+#   prob = Base.invokelatest(OD.ODEProblem, (u, p, t) -> -p * u, 1.0, (0.0, 2.0), 1.5)
+#   sol = Base.invokelatest(OD.solve, prob, Base.invokelatest(OD.Tsit5); reltol=1e-10)
+# Si el paquete no esta instalado, error() deja el mensaje de una linea que el catch de la funcion devuelve como
+# "#NEVEN! J.Plantilla: Falta el paquete ...". Instalarlo es responsabilidad del usuario.
+function _plantilla_paquete(nombre)
+    id = Base.identify_package(nombre)
+    id === nothing && error("Falta el paquete $nombre. Instálelo en su Julia (consola con Excel cerrado: julia -J <ruta>\\neven_julia.dll -e \"using Pkg; Pkg.add(\\\"$nombre\\\")\") y reinicie Excel.")
+    return Base.require(id)
+end
 function _plantilla_datos(SetDatosX)
     M = SetDatosX
     if M === nothing || ndims(M) != 2 || size(M, 1) < 2

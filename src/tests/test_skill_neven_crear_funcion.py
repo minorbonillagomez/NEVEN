@@ -411,5 +411,209 @@ class TestVerificarFuncion(unittest.TestCase):
             self.assertIn("CF-17", codigos)
 
 
+def julia_del_motor(base=r"C:\NEVEN"):
+    """(julia.exe, sysimage) como los usa NEVEN, o (None, None) si no se puede resolver."""
+    import evaluar_entorno as ee
+    if not os.path.isdir(base):
+        return None, None
+    cfg, _ = ee.leer_config(base)
+    exe = ee.buscar_julia(base, cfg)[0]
+    imagen = os.path.join(base, "neven_julia.dll")
+    return exe, (imagen if os.path.isfile(imagen) else None)
+
+
+PAQUETE_FICTICIO = "PaqueteFicticioNEVENXYZ"
+
+
+class TestPaquetesJulia(unittest.TestCase):
+    """Los paquetes de Julia los instala el usuario: el SKILL evalúa, usa carga perezosa y avisa. Sin instalar nada."""
+
+    @classmethod
+    def setUpClass(cls):
+        import verificar_funcion as vf
+        cls.vf = vf
+
+    def revisar(self, texto, estados):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "usr_X.jl"), "w", encoding="utf-8") as f:
+                f.write(texto)
+            errores, avisos = [], []
+            self.vf.revisar_paquetes_julia(d, ["usr_X.jl"], errores, avisos, estados=estados)
+            return errores, avisos
+
+    def test_cf15_no_se_exige_a_funciones_de_usuario(self):
+        self.assertNotIn("CF-15", self.vf.REGLAS)
+        self.assertIn("CF-15", self.vf.EXCLUIDAS)
+        self.assertIn("PAQUETES", self.vf.EXCLUIDAS["CF-15"])
+
+    def test_using_de_paquete_ausente_en_el_nivel_superior_es_error(self):
+        errores, avisos = self.revisar("using %s\nf(x) = x\n" % PAQUETE_FICTICIO, {PAQUETE_FICTICIO: {"estado": "ausente"}})
+        self.assertEqual([c for c, _ in errores], ["PAQUETE"])
+        self.assertIn(PAQUETE_FICTICIO, errores[0][1])
+        self.assertEqual(avisos, [])
+
+    def test_using_de_paquete_instalado_fuera_de_la_imagen_es_aviso(self):
+        errores, avisos = self.revisar("using Pluto\nf(x) = x\n", {"Pluto": {"estado": "instalado", "version": "0.20.24"}})
+        self.assertEqual(errores, [])
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("carga perezosa", avisos[0])
+        self.assertIn("v0.20.24", avisos[0])
+
+    def test_using_de_imagen_y_stdlib_no_dice_nada(self):
+        errores, avisos = self.revisar("using Statistics\nusing Distributions\nimport LinearAlgebra\nf(x) = x\n",
+                                       {"Distributions": {"estado": "imagen"}})
+        self.assertEqual((errores, avisos), ([], []))
+
+    def test_carga_perezosa_de_paquete_ausente_es_aviso_y_no_error(self):
+        texto = ('function _p()\n    id = Base.identify_package("%s")\n    id === nothing && error("Falta")\n'
+                 '    return Base.require(id)\nend\nf(x) = x\n' % PAQUETE_FICTICIO)
+        errores, avisos = self.revisar(texto, {PAQUETE_FICTICIO: {"estado": "ausente"}})
+        self.assertEqual(errores, [])
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("mensaje de paquete faltante", avisos[0])
+        self.assertIn("la instalacion es suya", avisos[0])
+
+    def test_carga_perezosa_de_paquete_instalado_no_dice_nada(self):
+        texto = 'function _p()\n    return Base.require(Main, :Pluto)\nend\nf(x) = x\n'
+        self.assertEqual(self.revisar(texto, {"Pluto": {"estado": "instalado"}}), ([], []))
+
+    def test_comentarios_no_cuentan_como_paquetes(self):
+        texto = '# using %s\n#= using Pluto =#\nf(x) = x\n' % PAQUETE_FICTICIO
+        self.assertEqual(self.revisar(texto, {}), ([], []))
+
+    def test_pkg_sigue_prohibido_en_la_funcion_de_usuario(self):
+        errores = []
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "a.jl"), "w", encoding="utf-8") as f:
+                f.write('f(x) = Pkg.add("%s")\n' % PAQUETE_FICTICIO)
+            self.vf.revisar_seguridad(d, ["a.jl"], errores)
+        self.assertTrue(errores)
+
+    def test_el_mensaje_de_paquete_faltante_no_dispara_seguridad(self):
+        errores = []
+        self.vf.revisar_seguridad(PLANTILLAS, ["Plantilla.jl"], errores)
+        self.assertEqual(errores, [])
+
+    def test_plantilla_tiene_carga_perezosa_y_mensaje(self):
+        texto = leer(os.path.join(PLANTILLAS, "Plantilla.jl"))
+        for frase in ("Base.identify_package(nombre)", "Base.require(id)", "Base.invokelatest",
+                      "Falta el paquete $nombre. Instálelo en su Julia (consola con Excel cerrado: julia -J <ruta>",
+                      "neven_julia.dll -e", "reinicie Excel"):
+            self.assertIn(frase, texto, frase)
+        self.assertEqual(self.revisar(texto, {}), ([], []))  # ningún using de paquetes fuera de la imagen
+
+    def test_evaluar_entorno_informa_estado_y_version(self):
+        import evaluar_entorno as ee
+        salida = ("V\t1.12.6\nP\tDistributions\timagen\t0.25.1\nP\tLinearAlgebra\tstdlib\t1.12.0\nP\tPluto\tinstalado\t0.20.0\n"
+                  "P\t%s\tausente\t\nP\tStatistics\tinstalado\t1.11.1\nP\tNEVEN\tausente\t\n" % PAQUETE_FICTICIO)
+        comandos = []
+        original = ee.ejecutar
+        ee.ejecutar = lambda cmd, timeout=120: (comandos.append(cmd), (0, salida, ""))[1]
+        try:
+            info = ee.evaluar_julia(r"julia.exe", tempfile.gettempdir(), ["x"])
+        finally:
+            ee.ejecutar = original
+        p = info["paquetes"]
+        self.assertEqual(p["Distributions"]["estado"], "imagen")
+        self.assertEqual(p["Distributions"]["version"], "0.25.1")
+        self.assertTrue(p["Distributions"]["permitido_nivel_superior"])
+        self.assertEqual(p["LinearAlgebra"]["estado"], "stdlib")
+        self.assertEqual(p["Statistics"]["estado"], "stdlib")  # stdlib por nombre aunque viva en el depot
+        self.assertEqual(p["Pluto"]["estado"], "instalado")
+        self.assertFalse(p["Pluto"]["permitido_nivel_superior"])
+        self.assertEqual(p[PAQUETE_FICTICIO]["estado"], "ausente")
+        self.assertIsNone(p[PAQUETE_FICTICIO]["version"])
+        self.assertFalse(p[PAQUETE_FICTICIO]["instalado"])
+        self.assertEqual(p["NEVEN"]["estado"], "imagen")
+        self.assertIn("no instalan paquetes de Julia", p[PAQUETE_FICTICIO]["regla"])
+        self.assertEqual(len(comandos), 1)  # una sola llamada a Julia para todos los paquetes
+        texto = leer(os.path.join(SCRIPTS, "evaluar_entorno.py"))
+        self.assertNotRegex(texto, r"JULIA_PROJECT[\"']\s*\]\s*=")  # no fija el proyecto: mismo entorno que ControlJulia
+
+    def test_documentos_no_atribuyen_la_prohibicion_a_cf15(self):
+        for raiz, _, nombres in os.walk(SKILL):
+            if "vendor" in raiz or "__pycache__" in raiz:
+                continue
+            for n in nombres:
+                if n.endswith((".md", ".py", ".jl")):
+                    texto = leer(os.path.join(raiz, n)).lower()
+                    for mal in ("prohibido por cf-15", "no permitido por cf-15", "no se instala nada en julia desde el skill"):
+                        self.assertNotIn(mal, texto, "%s: %s" % (n, mal))
+        self.assertIn("Nunca instala paquetes de Julia", leer(os.path.join(SKILL, "SKILL.md")))
+        libs = leer(os.path.join(SKILL, "references", "librerias.md"))
+        for frase in ("responsabilidad", "10 a 14 minutos", "1 GB", "35 a 44 s", "R.Instalar", "P.Instalar"):
+            self.assertIn(frase, libs, frase)
+
+    def test_contrato_cf15_y_nota_de_librerias(self):
+        contrato = leer(os.path.join(SRC, "docs", "CONTRATO_FUNCIONES.md"))
+        fila = next(ln for ln in contrato.splitlines() if ln.startswith("| CF-15 |"))
+        for frase in ("biblioteca de NEVEN", "No limita al usuario", "Base.require", "el usuario instala; NEVEN no"):
+            self.assertIn(frase, fila, frase)
+        self.assertIn("`R.Instalar`, `P.Instalar`", contrato)
+        self.assertIn("En Julia la resuelve el usuario", contrato)
+
+    def test_comentario_del_lint_explica_el_motivo_sin_cambiar_el_comportamiento(self):
+        import neven_lint
+        texto = leer(os.path.join(SRC, "scripts", "neven_lint.py"))
+        self.assertIn("El motivo es la portabilidad", texto)
+        self.assertIn("No es un limite de ControlJulia", texto)
+        self.assertEqual(neven_lint.JL_PAQUETES_PERMITIDOS, neven_lint.JL_STDLIB | neven_lint.JL_ENTORNO | {"Base", "Core", "Main"})
+
+    JULIA, IMAGEN = julia_del_motor()
+
+    @unittest.skipUnless(JULIA, "requiere Julia y C:\\NEVEN")
+    def test_integracion_estado_real_de_un_paquete_de_la_imagen_y_uno_ficticio(self):
+        import evaluar_entorno as ee
+        info = ee.evaluar_julia(self.JULIA, r"C:\NEVEN", ["Distributions", "Statistics", PAQUETE_FICTICIO])
+        self.assertNotIn("error", info)
+        p = info["paquetes"]
+        self.assertEqual(p["Distributions"]["estado"], "imagen" if self.IMAGEN else "instalado")
+        self.assertRegex(p["Distributions"]["version"], r"^\d+\.\d+")
+        self.assertEqual(p["Statistics"]["estado"], "stdlib")
+        self.assertEqual(p[PAQUETE_FICTICIO]["estado"], "ausente")
+
+    @unittest.skipUnless(JULIA, "requiere Julia y C:\\NEVEN")
+    def test_integracion_la_funcion_devuelve_el_mensaje_de_paquete_faltante(self):
+        """Corre el patrón de la plantilla en Julia con un paquete que no existe (no instala nada)."""
+        plantilla = leer(os.path.join(PLANTILLAS, "Plantilla.jl"))
+        ayuda = plantilla[plantilla.index("function _plantilla_paquete"):plantilla.index("function _plantilla_datos")]
+        codigo = ayuda + (
+            'function Ficticia(x)\n    try\n        P = _plantilla_paquete("%s")\n        return Base.invokelatest(P.f, x)\n'
+            '    catch e\n        return "#NEVEN! J.Ficticia: " * first(split(sprint(showerror, e), \'\\n\'))\n    end\nend\n'
+            'print(Ficticia(1))\n' % PAQUETE_FICTICIO)
+        with tempfile.TemporaryDirectory() as d:
+            ruta = os.path.join(d, "ficticia.jl")
+            with open(ruta, "w", encoding="utf-8", newline="\n") as f:
+                f.write(codigo)
+            cmd = [self.JULIA] + (["-J", self.IMAGEN] if self.IMAGEN else []) + [ruta]
+            p = subprocess.run(cmd, capture_output=True, timeout=300, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+        salida = p.stdout.decode("utf-8", errors="replace")
+        self.assertEqual(p.returncode, 0, p.stderr.decode("utf-8", errors="replace")[-400:])
+        esperado = ("#NEVEN! J.Ficticia: Falta el paquete %s. Instálelo en su Julia (consola con Excel cerrado: julia -J "
+                    "<ruta>\\neven_julia.dll -e \"using Pkg; Pkg.add(\\\"%s\\\")\") y reinicie Excel." % (PAQUETE_FICTICIO, PAQUETE_FICTICIO))
+        self.assertEqual(salida, esperado)
+        self.assertNotIn("\n", salida)
+        self.assertLessEqual(len(salida), 300)
+
+    @unittest.skipUnless(JULIA and os.path.isdir(r"C:\NEVEN\functions"), "requiere Julia y C:\\NEVEN")
+    def test_integracion_verificador_con_paquete_ausente_y_con_paquete_de_la_imagen(self):
+        for cabecera, hay_error in (("using %s\n" % PAQUETE_FICTICIO, True), ("using Distributions\n", False)):
+            with tempfile.TemporaryDirectory() as d:
+                with open(os.path.join(d, "usr_X.jl"), "w", encoding="utf-8") as f:
+                    f.write(cabecera + "X(a) = a\n")
+                errores, avisos = [], []
+                self.vf.revisar_paquetes_julia(d, ["usr_X.jl"], errores, avisos, self.JULIA, r"C:\NEVEN")
+                self.assertEqual([c for c, _ in errores], ["PAQUETE"] if hay_error else [], cabecera)
+                self.assertEqual(avisos, [], cabecera)
+
+    @unittest.skipUnless(JULIA and os.path.isdir(r"C:\NEVEN\functions"), "requiere Julia y C:\\NEVEN")
+    def test_integracion_plantilla_julia_cumple(self):
+        with tempfile.TemporaryDirectory() as d:
+            shutil.copyfile(os.path.join(PLANTILLAS, "Plantilla.jl"), os.path.join(d, "usr_Plantilla.jl"))
+            shutil.copyfile(os.path.join(PLANTILLAS, "UC_Plantilla_Julia.json"), os.path.join(d, "UC_Plantilla_Julia.json"))
+            res = self.vf.verificar(d, r"C:\NEVEN", ["J"])
+        self.assertEqual(res["errores"], [])
+        self.assertNotIn("CF-15", res["lint"])
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,8 +1,9 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Evalua el entorno de NEVEN antes de escribir una funcion nueva (solo lectura).
 
 Responde: que motores usa NEVEN en esta maquina (R, Julia, Python), que version tienen,
-y, para cada paquete pedido, si esta instalado y si la regla del motor permite usarlo.
+y, para cada paquete pedido, si esta instalado y como se puede usar. En Julia informa el estado
+(imagen, stdlib, instalado o ausente) y la version, con el mismo entorno que ControlJulia.
 
 Uso:
     python evaluar_entorno.py --paquetes R:MASS,car J:DataFrames P:numpy
@@ -28,13 +29,15 @@ import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "vendor"))
-try:  # misma lista que usa la regla CF-15 del lint
+try:  # lista de CF-15 del lint (biblioteca de NEVEN); para funciones de usuario manda el estado de cada paquete
     import neven_lint
     JL_PERMITIDOS = sorted(neven_lint.JL_PAQUETES_PERMITIDOS)
+    JL_STDLIB = set(neven_lint.JL_STDLIB)
 except Exception:  # pragma: no cover - respaldo si falta el vendor
     JL_PERMITIDOS = sorted({"Statistics", "LinearAlgebra", "Random", "Dates", "Printf", "DataFrames",
                             "Distributions", "CairoMakie", "ColorSchemes", "Colors", "PackageCompiler",
                             "Pluto", "NEVEN", "Base", "Core", "Main"})
+    JL_STDLIB = {"Statistics", "LinearAlgebra", "Random", "Dates", "Printf"}
 
 NOMBRE_R = re.compile(r"^[A-Za-z][A-Za-z0-9.]*$")
 NOMBRE_JL = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
@@ -132,33 +135,77 @@ def buscar_julia(base, cfg):
     return (r, "julia del PATH (respaldo)") if r else (None, "no se encontro julia")
 
 
+ESTADOS_JULIA = ("imagen", "stdlib", "instalado", "ausente")
+# Modulos que siempre estan: no son paquetes que se instalen ni se carguen con Base.require.
+JL_INTEGRADOS = {"Base": "stdlib", "Core": "stdlib", "Main": "stdlib", "NEVEN": "imagen"}
+
+# Mismo entorno que ControlJulia: julia -J neven_julia.dll sin fijar JULIA_PROJECT, JULIA_LOAD_PATH ni
+# JULIA_DEPOT_PATH (se hereda el del proceso). Estado de cada paquete: stdlib (carpeta Sys.STDLIB), imagen
+# (modulo ya cargado al arrancar con la sysimage), instalado (el entorno lo encuentra) o ausente.
+# La version sale del modulo cargado o del Project.toml del paquete; no se carga ningun paquete.
+CODIGO_JULIA = r'''
+println("V\t", VERSION)
+for p in ARGS
+    id = Base.identify_package(p)
+    ruta = id === nothing ? nothing : Base.locate_package(id)
+    std = ruta !== nothing && startswith(normpath(ruta), normpath(Sys.STDLIB))
+    mods = [m for (k, m) in Base.loaded_modules if k.name == p]
+    ver = ""
+    if std
+        ver = string(VERSION)
+    elseif !isempty(mods)
+        v = pkgversion(mods[1])
+        v === nothing || (ver = string(v))
+    elseif ruta !== nothing
+        f = joinpath(dirname(dirname(ruta)), "Project.toml")
+        if isfile(f)
+            m = match(r"^version\s*=\s*\"([^\"]+)\""m, read(f, String))
+            m === nothing || (ver = String(m.captures[1]))
+        end
+    end
+    estado = std ? "stdlib" : !isempty(mods) ? "imagen" : id !== nothing ? "instalado" : "ausente"
+    println("P\t", p, "\t", estado, "\t", ver)
+end
+'''
+
+
 def evaluar_julia(exe, base, paquetes):
     sysimage = os.path.join(base, "neven_julia.dll")
     info = {"ejecutable": exe, "sysimage": sysimage if os.path.isfile(sysimage) else None, "version": None,
-            "paquetes": {}, "permitidos_CF15": JL_PERMITIDOS}
+            "paquetes": {}, "permitidos_nivel_superior": JL_PERMITIDOS}
     if not exe:
         return info
-    # Sin comillas dobles: el codigo viaja como argumento de linea de comandos.
-    codigo = ("println('V', '\\t', VERSION); for p in ARGS println('P', '\\t', p, '\\t', "
-              "string(Base.find_package(p) !== nothing)) end")
-    cmd = [exe] + (["-J", info["sysimage"]] if info["sysimage"] else []) + ["-e", codigo] + paquetes
+    cmd = [exe] + (["-J", info["sysimage"]] if info["sysimage"] else []) + ["-e", CODIGO_JULIA] + paquetes
     rc, out, err = ejecutar(cmd, timeout=300)
     if rc != 0:
         info["error"] = (err or out)[-400:]
         return info
     for ln in out.splitlines():
-        t = ln.split("\t")
+        t = ln.rstrip("\r").split("\t")
         if t[0] == "V" and len(t) > 1:
             info["version"] = t[1].strip()
         elif t[0] == "P" and len(t) > 2:
-            permitido = t[1] in JL_PERMITIDOS
-            info["paquetes"][t[1]] = {
-                "instalado": t[2].strip() == "true", "permitido": permitido,
-                "regla": ("Julia: solo stdlib y paquetes del entorno/sysimage de ControlJulia (CF-15)"
-                          if permitido else
-                          "NO permitido por CF-15: un using/import fuera de esa lista hace fallar la carga del archivo; "
-                          "no se instala nada en Julia desde el SKILL (J.Instalar queda fuera de alcance)")}
+            nombre = t[1]
+            estado = JL_INTEGRADOS.get(nombre, t[2].strip())
+            if nombre in JL_STDLIB and estado in ("imagen", "instalado"):
+                estado = "stdlib"  # p. ej. Statistics, que en Julia 1.12 vive en el depot y no en Sys.STDLIB
+            ver = (t[3].strip() if len(t) > 3 else "") or None
+            info["paquetes"][nombre] = {"estado": estado, "version": ver, "instalado": estado != "ausente",
+                                        "permitido_nivel_superior": estado in ("imagen", "stdlib"),
+                                        "regla": REGLA_JULIA[estado]}
     return info
+
+
+REGLA_JULIA = {
+    "stdlib": "Julia: biblioteca estandar; using en el nivel superior sin problema",
+    "imagen": "Julia: paquete de la sysimage; using en el nivel superior sin problema (carga en milisegundos)",
+    "instalado": ("Julia: instalado en el entorno del usuario pero fuera de la sysimage; usarlo con carga perezosa "
+                  "dentro de la funcion (Base.identify_package, Base.require, Base.invokelatest). Un using en el nivel "
+                  "superior suma segundos a cada arranque de Excel"),
+    "ausente": ("Julia: no esta instalado. El SKILL y NEVEN no instalan paquetes de Julia: la funcion usa carga perezosa y "
+                "devuelve un mensaje que pide al usuario instalarlo; decirle el comando, cuanto tarda y ocupa, y que la "
+                "instalacion es suya (references/librerias.md)"),
+}
 
 
 # ---------------------------------------------------------------- Python
@@ -246,7 +293,7 @@ def main(argv=None):
         },
         "restricciones": {
             "R": "ASCII sin BOM (tildes con \\uXXXX), sin library()/require() en el nivel superior (CF-07, CF-08); requireNamespace dentro de la funcion",
-            "J": "using/import solo de stdlib, entorno y sysimage (CF-15); nada de Pkg.add desde el SKILL; auxiliares con prefijo _",
+            "J": "using/import en el nivel superior solo de stdlib y de la sysimage; otro paquete, con carga perezosa dentro de la funcion (Base.identify_package, Base.require, Base.invokelatest); el SKILL y NEVEN no instalan paquetes de Julia (los instala el usuario); auxiliares con prefijo _",
             "P": "register_function al final; None explicito en opcionales; importar paquetes opcionales dentro de la funcion",
         },
     }
