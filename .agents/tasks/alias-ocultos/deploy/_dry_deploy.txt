@@ -1,0 +1,27 @@
+== DRY RUN: no se modifica nada ==
+AVISO: EXCEL.EXE esta en ejecucion (PID 282768). Cierrelo. (en real se negaria).
+AVISO: Motores de Studio vivos: ControlR (PID 23412); ControlJulia (PID 285036); ControlPython (PID 283716). Este script no los detiene: el orquestador debe pedir autorizacion al autor para pararlos. (en real se negaria).
+[backup] C:\NEVEN\functions\J4XCL-ML-Aprendizaje.jl -> C:\NEVEN_backup_alias_20261216-1714\functions\J4XCL-ML-Aprendizaje.jl
+[backup] C:\NEVEN\functions\functions.jl -> C:\NEVEN_backup_alias_20261216-1714\functions\functions.jl
+[backup] C:\NEVEN\functions\R4XCL-0-UT-Ayuda.R -> C:\NEVEN_backup_alias_20261216-1714\functions\R4XCL-0-UT-Ayuda.R
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\LEEME.md -> C:\NEVEN_backup_alias_20261216-1714\skills\neven-crear-funcion\scripts\vendor\LEEME.md
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\excel_visibility.h -> C:\NEVEN_backup_alias_20261216-1714\skills\neven-crear-funcion\scripts\vendor\excel_visibility.h
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py -> C:\NEVEN_backup_alias_20261216-1714\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint.py -> C:\NEVEN_backup_alias_20261216-1714\skills\neven-crear-funcion\scripts\vendor\neven_lint.py
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\simular_registro.py -> C:\NEVEN_backup_alias_20261216-1714\skills\neven-crear-funcion\scripts\vendor\simular_registro.py
+[backup] C:\NEVEN\NEVEN64.xll -> C:\NEVEN_backup_alias_20261216-1714\NEVEN64.xll
+[copy:J] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\alias-ocultos\deploy\files\functions__J4XCL-ML-Aprendizaje.jl -> C:\NEVEN\functions\J4XCL-ML-Aprendizaje.jl  hash previo AD528D8FEB2F  hash nuevo 234F08CE916B
+[copy:J] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\alias-ocultos\deploy\files\functions__functions.jl -> C:\NEVEN\functions\functions.jl  hash previo 01DD1D48F007  hash nuevo C06C682A85BE
+[copy:R] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\alias-ocultos\deploy\files\functions__R4XCL-0-UT-Ayuda.R -> C:\NEVEN\functions\R4XCL-0-UT-Ayuda.R  hash previo 9B52CF5D9694  hash nuevo 4EDFE561BB01
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\alias-ocultos\deploy\files\skills__neven-crear-funcion__scripts__vendor__LEEME.md -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\LEEME.md  hash previo 6B5B27F78B91  hash nuevo F59B4C77C618
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\alias-ocultos\deploy\files\skills__neven-crear-funcion__scripts__vendor__excel_visibility.h -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\excel_visibility.h  hash previo 6C9FC05FAD22  hash nuevo 6E4F6565C6BF
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\alias-ocultos\deploy\files\skills__neven-crear-funcion__scripts__vendor__listar_funciones_excel.py -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py  hash previo 36402FDEB1E9  hash nuevo B306BF8AAC50
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\alias-ocultos\deploy\files\skills__neven-crear-funcion__scripts__vendor__neven_lint.py -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint.py  hash previo DA751CED6B42  hash nuevo A7F61DD2AFEF
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\alias-ocultos\deploy\files\skills__neven-crear-funcion__scripts__vendor__simular_registro.py -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\simular_registro.py  hash previo 531AC5F0B3D8  hash nuevo CC984831276F
+[copy:COPY] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\alias-ocultos\deploy\files\NEVEN64.xll -> C:\NEVEN\NEVEN64.xll  hash previo 653580455FB3  hash nuevo 78E9A72211A2
+[limpiar] C:\NEVEN\functions\__pycache__
+[limpiar] C:\NEVEN\startup\__pycache__
+[limpiar] C:\NEVEN\TaskPane\__pycache__
+[limpiar] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\__pycache__
+[limpiar] C:\NEVEN\skills\neven-crear-funcion\scripts\__pycache__
+DRY RUN completado: sin errores.

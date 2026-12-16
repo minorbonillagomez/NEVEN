@@ -1,0 +1,10 @@
+alias en el informe de nombres (estado viejo): 61; alias ocultos hoy (macro 0): 64
+Estan hoy y no en el informe de nombres:
+  + J.JC_Transformar -> J.Transformar
+  + J.JML_Clasificacion -> (sin alias_de; funcion propia oculta)
+  + P.Geodatos -> P.Mapa
+  + R.MP_MapaISO03 -> R.MapaISO
+  + R.UT_Computo_Vars -> R.Dummies
+Estaban en el informe de nombres y no estan hoy:
+  - J.Transformar -> JC_Transformar
+  - R.GR_GraficoInteractivo -> GraficoInteractivo
