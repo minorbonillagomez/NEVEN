@@ -360,7 +360,9 @@ def verificar(nuevos, base, solo=None):
             res["lint"][regla] = {"descripcion": neven_lint.RULES[regla], "no_cumplen": malas}
             for e in malas:
                 errores.append((regla, "%s: %s" % (neven_lint.RULES[regla], e)))
-        if motores:
+        if motores and any(c == "SEGURIDAD" for c, _ in errores):
+            avisos.append("el simulador no se ejecuto: SEGURIDAD informo errores y el simulador carga el archivo en el motor")
+        elif motores:
             exes = {}
             cfg, _ = evaluar_entorno.leer_config(base)
             exes["R"] = evaluar_entorno.buscar_r(base, cfg)[0]
@@ -440,6 +442,11 @@ def comprobar_nombre(nombre, base):
             problemas.append("ya existe %s.%s (Excel no distingue mayusculas)" % (m, nombre))
     if nombre.lower() in alias:
         problemas.append("coincide con un alias existente de NEVEN")
+    ej_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "ejemplos")
+    for raiz, _d, archivos in (os.walk(ej_dir) if os.path.isdir(ej_dir) else []):
+        for n in archivos:
+            if n.lower() in ("usr_%s.r" % nombre.lower(), "usr_%s.jl" % nombre.lower(), "usr_%s.py" % nombre.lower()):
+                problemas.append("es el nombre de un ejemplo del SKILL (%s)" % n)
     for n in os.listdir(funciones_dir):
         if n.lower() in ("usr_%s.r" % nombre.lower(), "usr_%s.jl" % nombre.lower(), "usr_%s.py" % nombre.lower()):
             problemas.append("ya existe el archivo %s" % n)

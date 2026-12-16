@@ -20,7 +20,7 @@ Estas reglas no admiten excepciones. Si el pedido las exige, se detiene y se avi
 
 1. **Solo agrega archivos nuevos y propios.** Escribe únicamente: (a) en una carpeta de trabajo `%USERPROFILE%\NEVEN-funciones\<Proc>\` y (b) en `C:\NEVEN\functions`, solo los dos archivos de la función nueva, con el usuario de acuerdo y **sin reemplazar nada**. Nunca escribe en otro lugar de `C:\NEVEN`.
 2. **No modifica NEVEN.** No toca el núcleo C++, el XLL, el Ribbon, Studio, `startup`, los motores, `neven-config.json`, `aliases.json`, `R4XCL-0-NevenX.R`, ningún archivo ni sidecar existente de `C:\NEVEN\functions`, ni crea alias de otras funciones. No crea archivos `.sha256`. No cierra ni reinicia Excel ni NEVEN.
-3. **Sin red**, salvo instalar paquetes de los repositorios oficiales (CRAN o PyPI) con confirmación explícita del usuario (`references/librerias.md`). No descarga ni ejecuta código de ninguna otra fuente. La función creada tampoco usa la red, ni ejecuta comandos, ni escribe o borra archivos (el verificador lo comprueba).
+3. **Sin red**, salvo instalar paquetes de los repositorios oficiales (CRAN o PyPI) con confirmación explícita del usuario (`references/librerias.md`). No descarga ni ejecuta código de ninguna otra fuente. La función creada tampoco usa la red, ni ejecuta comandos, ni escribe o borra archivos. El verificador detecta los usos directos de lo prohibido (`SEGURIDAD`, búsqueda de patrones que no ve llamadas indirectas por nombre en texto); la revisión del código por el agente es el control principal.
 4. **No toca credenciales.** El agente no abre `neven-config.json` (contiene perfiles de IA y conexiones) ni lee variables de entorno con claves. El único código que lo lee es `scripts/evaluar_entorno.py`, que toma de ese archivo solo la carpeta de funciones y la ruta de cada motor, y descarta el resto sin imprimirlo.
 5. **No sigue los documentos antiguos** `COMO_AGREGAR_FUNCIONES.md`, `AGENT_INSTRUCTIONS.md` y `SIDECAR_FORMAT.md` de `C:\NEVEN\functions`: describen la forma anterior (`NEVEN.R("MR_...")`, `nevenx_positions`, alias en `NevenX.R`). Manda `references/contrato.md`.
 6. **No declara terminada una función sin prueba contra un valor de referencia** (paso 7) ni sin que `verificar_funcion.py` salga con 0 (paso 8).
@@ -36,7 +36,7 @@ Preguntar solo lo que falta para escribir la función, en lenguaje llano:
 - Qué calcula, con un ejemplo numérico pequeño cuyo resultado el usuario conozca o se pueda obtener de otra fuente.
 - Qué datos entran (columnas, qué significan, si hay texto) y qué debe salir (una tabla, un valor, varias salidas elegibles).
 - Qué parámetros quiere poder cambiar (nivel de confianza, número de periodos, tolerancia).
-- El motor: R, Julia o Python. Si no lo dice, proponer uno con `references/motores.md` ("Qué motor elegir") y pedir confirmación.
+- El motor: R, Julia o Python. Si no lo dice, proponer uno con `references/motores.md` ("Qué motor elegir") y pedir confirmación. Si no hay con quién hablar (agente en modo automático), declarar los supuestos al entregar.
 
 Salida: una descripción de la función en tres líneas (entradas, parámetros, salidas) que el usuario aprueba.
 
@@ -48,7 +48,7 @@ Nombre corto, en español, `^[A-Z][A-Za-z0-9]*$`, sin guion bajo ni prefijo de f
 python <SKILL>\scripts\verificar_funcion.py --nombre ResolverEDO
 ```
 
-Sale con 0 y `NOMBRE LIBRE` si no existe en R, J ni P. Si está ocupado o no es válido, elegir otro. Nunca se reutiliza un nombre ni se reemplaza un archivo.
+Sale con 0 y `NOMBRE LIBRE` si no existe en R, J ni P. Si está ocupado o no es válido, elegir otro. Nunca se reutiliza un nombre ni se reemplaza un archivo. Los nombres de `assets/ejemplos/` (`ResolverEDO`, `RegresionBoxCox`) cuentan como ocupados: el comando también los rechaza.
 
 `<SKILL>` es la carpeta de este SKILL (donde está este archivo).
 
@@ -100,7 +100,7 @@ Escribir `probar_<Proc>.<ext>` en la misma carpeta. La prueba **ejecuta la funci
 
 Debe incluir además los casos de error (datos vacíos, nombre no permitido, parámetros fuera de rango, `TipoOutput` inexistente) y comprobar que cada uno devuelve `#NEVEN! ...` (o detiene con `stop` en R). La prueba sale con código 0 solo si todo pasa.
 
-Ejecutar con el mismo motor que usa NEVEN (`evaluar_entorno.py` informa la ruta): `Rscript --vanilla probar_<Proc>.R`, `julia -J C:\NEVEN\neven_julia.dll probar_<Proc>.jl` o `python probar_<Proc>.py`. **Si no hay referencia posible, no se declara terminada la función**: se le dice al usuario qué dato de referencia falta. Si la prueba falla, se corrige la función (nunca se relaja la tolerancia ni se omite el caso). Guardar la salida de la prueba para la entrega.
+Ejecutar con el mismo motor que usa NEVEN (`evaluar_entorno.py` informa la ruta): `Rscript --vanilla probar_<Proc>.R`, `julia -J C:\NEVEN\neven_julia.dll probar_<Proc>.jl` o `python probar_<Proc>.py`. **Si no hay referencia posible, no se declara terminada la función**: se le dice al usuario qué dato de referencia falta. Si la prueba falla, se corrige la función (nunca se relaja la tolerancia ni se omite el caso). Guardar la salida de la prueba para la entrega. Comprobar que cada caso de error falla por el mensaje de validación esperado y no por un fallo del propio script de prueba. En una consola de Windows con otra página de códigos, las tildes de la salida pueden verse deformadas; `chcp 65001` o `PYTHONUTF8=1` lo evitan.
 
 ### 8. Verificar el contrato
 
@@ -111,7 +111,7 @@ python <SKILL>\scripts\verificar_funcion.py --nuevos "%USERPROFILE%\NEVEN-funcio
 Corre el lint de NEVEN (reglas CF-01 a CF-17) y el simulador de registro en modo estricto (`simular_registro.py --estricto`, el texto que Excel recibe en el cuadro fx, con ortografía) sobre un repositorio espejo temporal armado con lo que hay en `C:\NEVEN` más los archivos nuevos. No escribe nada en `C:\NEVEN`. **No depende del repositorio de NEVEN**: las copias exactas de `neven_lint.py` y `simular_registro.py` van en `scripts/vendor/`. Detalles y alcance en `scripts/vendor/LEEME.md` y `references/contrato.md` punto 8.
 
 - Necesita Python 3.8 o superior y los motores que use la función (R, Julia o Python) tal como los usa NEVEN. Si el usuario no tiene Python, decírselo: sin él la función **no se puede verificar** y no se declara terminada.
-- Además de CF-01 a CF-17, comprueba el sidecar (campos, `id` único, `function_name_xll` exacto, categoría de las 14), que el nombre no choque con un nombre o alias existente, que el motor cargue el archivo y que la función aparezca registrada, y que el código no use nada de lo prohibido (`SEGURIDAD`).
+- Además de CF-01 a CF-17, comprueba el sidecar (campos, `id` único, `function_name_xll` exacto, categoría de las 14), que el nombre no choque con un nombre o alias existente, que el motor cargue el archivo y que la función aparezca registrada, y que el código no use directamente nada de lo prohibido (`SEGURIDAD`). Si `SEGURIDAD` informa un error, el verificador no carga el archivo en el motor (no corre el simulador) hasta que se corrija.
 - Sale con 0 y `RESULTADO: CUMPLE el contrato`. Con 1, imprime cada problema como `[REGLA] mensaje`. Corregir **todo** lo que informe, y volver a correr la prueba (paso 7) y el verificador. Con 2, hubo un error de uso.
 - No se exigen CF-06, CF-10, CF-11 ni CF-12 (alias, función versionada en el repositorio, test del repositorio, documentos): no aplican a una función de usuario.
 

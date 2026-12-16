@@ -101,6 +101,9 @@ Al pulsar el botón fx, Excel muestra la descripción de la función, el nombre 
 
 Además el simulador de registro (`simular_registro.py --estricto`) reproduce el texto que Excel recibe (`pxFunctionHelp`, `pxArgumentText`) y marca nombre genérico, ayuda vacía o genérica, más de 255 caracteres, falta del relleno del último argumento y ortografía.
 
+## Falsos positivos de seguridad
+La revisión `SEGURIDAD` busca patrones prohibidos fuera de comentarios. Los patrones de credenciales (`password`, `secret`, `api_key`, `credential`) se buscan también dentro de cadenas, por lo que una función legítima que use esas palabras (por ejemplo una columna llamada "secret") se rechaza. Es una decisión de prudencia: se renombra el texto. La revisión no detecta llamadas indirectas (`do.call("system", ...)`, `getattr`); por eso el control principal es la revisión del código por el agente.
+
 ## 9. Gráficos
 
 Este SKILL no crea funciones que dibujen. CF-14 prohíbe abrir dispositivos gráficos o escribir archivos de imagen, y publicar en el visor de NEVEN exige ayudantes de NEVEN (sección 11 del contrato) que quedan fuera del alcance. Si el usuario pide un gráfico, la función devuelve los datos para construirlo (por ejemplo `TipoOutput 3` con el perfil de verosimilitud) y Excel dibuja la curva.
