@@ -1,0 +1,1 @@
+Quiero una función en Excel que resuelva un sistema de ecuaciones diferenciales que yo defina: le doy las condiciones iniciales, los parámetros y el intervalo de tiempo, y me devuelve la trayectoria (tiempo y valores de cada variable) para graficarla.

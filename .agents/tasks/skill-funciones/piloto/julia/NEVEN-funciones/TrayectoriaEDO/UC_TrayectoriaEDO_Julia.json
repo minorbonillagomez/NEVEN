@@ -1,0 +1,16 @@
+{
+  "id": "UC_TrayectoriaEDO_Julia",
+  "family": "UC",
+  "family_label": "Mis Funciones",
+  "name": "Trayectoria de un sistema de EDO (Julia)",
+  "description": "Resuelve un sistema de ecuaciones diferenciales escrito por el usuario a partir de las condiciones iniciales, los parámetros y el intervalo de tiempo, y devuelve el tiempo y el valor de cada variable para graficar. Llamada: =J.TrayectoriaEDO(A1:C3,E1:F2,,,,1,,0,10,201).",
+  "languages": ["julia"],
+  "function_name": "TrayectoriaEDO",
+  "function_name_xll": "TrayectoriaEDO",
+  "file": "usr_TrayectoriaEDO.jl",
+  "categoria": "Ecuaciones diferenciales",
+  "tipo_outputs": [
+    {"id": 0, "label": "Ayuda: salidas disponibles"},
+    {"id": 1, "label": "Trayectoria: tiempo y valor de cada variable"}
+  ]
+}

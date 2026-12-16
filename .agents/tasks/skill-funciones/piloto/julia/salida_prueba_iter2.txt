@@ -1,0 +1,30 @@
+OK    decaimiento: devuelve matriz Matrix{Any}
+OK    decaimiento: encabezado 
+OK    decaimiento: 201 filas y t de 0 a 10 
+OK    decaimiento: dif max < 1e-6 dif max = 1.0164091790443308e-12
+DIF_DECAIMIENTO = 1.0164091790443308e-12
+OK    oscilador: devuelve matriz Matrix{Any}
+OK    oscilador: dif max x < 1e-6 dif max = 6.760342996514623e-8
+OK    oscilador: dif max v < 1e-6 dif max = 1.4099701073355675e-7
+DIF_OSCILADOR_X = 6.760342996514623e-8
+DIF_OSCILADOR_V = 1.4099701073355675e-7
+OK    forzado en t: dif max < 1e-6 dif max = 3.934717135445354e-12
+DIF_FORZADO = 3.934717135445354e-12
+OK    omitidos: 101 puntos por defecto 
+OK    TipoOutput 0 sin datos 
+OK    error: datos vacios #NEVEN! J.TrayectoriaEDO: SetDatosX (posición 1) debe tener encabezado y una fila por variable con tres columnas: Variable, Ecuación, Inicial
+OK    error: solo encabezado #NEVEN! J.TrayectoriaEDO: SetDatosX (posición 1) debe tener encabezado y una fila por variable con tres columnas: Variable, Ecuación, Inicial
+OK    error: nombre no permitido #NEVEN! J.TrayectoriaEDO: la función 'run' no está permitida o recibe un número incorrecto de argumentos en '-run(x)'
+OK    error: comando del sistema #NEVEN! J.TrayectoriaEDO: la función 'read' no está permitida o recibe un número incorrecto de argumentos en 'read(x)'
+OK    error: simbolo extraño #NEVEN! J.TrayectoriaEDO: carácter no permitido ';' en la ecuación 'x; 1'
+OK    error: nombre sin definir #NEVEN! J.TrayectoriaEDO: el nombre 'k' de la ecuación '-k*x' no es una variable, un parámetro ni t
+OK    error: parentesis #NEVEN! J.TrayectoriaEDO: falta cerrar un paréntesis en la ecuación '-(x'
+OK    error: condicion inicial texto #NEVEN! J.TrayectoriaEDO: La condición inicial de 'x' debe ser un número
+OK    error: falta TFinal #NEVEN! J.TrayectoriaEDO: TFinal (posición 9) es obligatorio: escriba el tiempo final
+OK    error: TFinal <= TInicial #NEVEN! J.TrayectoriaEDO: TFinal (posición 9) debe ser mayor que TInicial (posición 8)
+OK    error: Puntos fuera de rango #NEVEN! J.TrayectoriaEDO: Puntos (posición 10) debe estar entre 2 y 100000
+OK    error: Tolerancia fuera de rango #NEVEN! J.TrayectoriaEDO: Tolerancia (posición 11) debe estar entre 1e-14 y 1e-2
+OK    error: TipoOutput inexistente #NEVEN! J.TrayectoriaEDO: TipoOutput 9 no existe; use 0 para ver las salidas
+OK    error: variable repetida #NEVEN! J.TrayectoriaEDO: hay nombres de variable repetidos en SetDatosX
+OK    error: explosion en tiempo finito #NEVEN! J.TrayectoriaEDO: el paso se hizo demasiado pequeño cerca de t = 1.0; el sistema es singular o muy rígido
+RESULTADO: todas las pruebas pasan
