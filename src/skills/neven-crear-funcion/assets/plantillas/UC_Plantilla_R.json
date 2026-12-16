@@ -1,0 +1,17 @@
+{
+  "id": "UC_Plantilla_R",
+  "family": "UC",
+  "family_label": "Mis Funciones",
+  "name": "Plantilla (R)",
+  "description": "Medias o desviaciones estándar de cada columna de un rango. Llamada: =R.Plantilla(A1:C10,,,,,1).",
+  "languages": ["r"],
+  "function_name": "Plantilla",
+  "function_name_xll": "Plantilla",
+  "file": "usr_Plantilla.R",
+  "categoria": "Análisis de datos",
+  "tipo_outputs": [
+    {"id": 0, "label": "Ayuda: salidas disponibles"},
+    {"id": 1, "label": "Medias por columna"},
+    {"id": 2, "label": "Desviaciones estándar por columna"}
+  ]
+}

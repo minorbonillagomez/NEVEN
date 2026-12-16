@@ -1,0 +1,17 @@
+{
+  "id": "UC_Plantilla_Julia",
+  "family": "UC",
+  "family_label": "Mis Funciones",
+  "name": "Plantilla (Julia)",
+  "description": "Medias o desviaciones estándar de cada columna de un rango. Llamada: =J.Plantilla(A1:C10,,,,,1).",
+  "languages": ["julia"],
+  "function_name": "Plantilla",
+  "function_name_xll": "Plantilla",
+  "file": "usr_Plantilla.jl",
+  "categoria": "Análisis de datos",
+  "tipo_outputs": [
+    {"id": 0, "label": "Ayuda: salidas disponibles"},
+    {"id": 1, "label": "Medias por columna"},
+    {"id": 2, "label": "Desviaciones estándar por columna"}
+  ]
+}

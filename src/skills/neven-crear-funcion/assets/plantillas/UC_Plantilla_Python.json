@@ -1,0 +1,17 @@
+{
+  "id": "UC_Plantilla_Python",
+  "family": "UC",
+  "family_label": "Mis Funciones",
+  "name": "Plantilla (Python)",
+  "description": "Medias o desviaciones estándar de cada columna de un rango. Llamada: =P.Plantilla(A1:C10,,,,,1).",
+  "languages": ["python"],
+  "function_name": "Plantilla",
+  "function_name_xll": "Plantilla",
+  "file": "usr_Plantilla.py",
+  "categoria": "Análisis de datos",
+  "tipo_outputs": [
+    {"id": 0, "label": "Ayuda: salidas disponibles"},
+    {"id": 1, "label": "Medias por columna"},
+    {"id": 2, "label": "Desviaciones estándar por columna"}
+  ]
+}
