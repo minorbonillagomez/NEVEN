@@ -1,6 +1,6 @@
 # Restricciones y patrones por motor
 
-Fuente: contrato (`src/docs/CONTRATO_FUNCIONES.md`, secciones 3, 4, 5.1 a 5.3, 8 y 13), reglas CF-07, CF-08 y CF-15 del lint, y el código de NEVEN citado en cada punto. Las plantillas están en `assets/plantillas/`.
+Fuente: contrato (`src/docs/CONTRATO_FUNCIONES.md`, secciones 3, 4, 5.1 a 5.3, 8 y 13), reglas CF-07 y CF-08 del lint y las reglas de paquetes de Julia de `librerias.md`, y el código de NEVEN citado en cada punto. Las plantillas están en `assets/plantillas/`.
 
 ## Qué motor elegir
 
@@ -49,8 +49,17 @@ Plantilla: `assets/plantillas/Plantilla.R`. Ejemplo completo: `assets/ejemplos/r
 
 Plantilla: `assets/plantillas/Plantilla.jl`. Ejemplo completo: `assets/ejemplos/resolver-edo/usr_ResolverEDO.jl`.
 
-- **CF-15: `using` e `import` solo de la biblioteca estándar de Julia y de los paquetes del entorno y la sysimage de ControlJulia**: `CairoMakie`, `ColorSchemes`, `Colors`, `DataFrames`, `Distributions`, `PackageCompiler`, `Pluto` y el módulo `NEVEN`. La lista completa de la stdlib está en `scripts/evaluar_entorno.py` (campo `permitidos_CF15`). Un paquete ausente hace fallar la carga **del archivo completo** y la función no existe. **El SKILL no instala paquetes de Julia** (`J.Instalar` queda fuera: instalar un paquete nuevo no lo vuelve cargable por CF-15 sin reconstruir la sysimage). Medido en la máquina de desarrollo: `DifferentialEquations`, `OrdinaryDiffEq`, `Optim`, `GLM`, `Roots` y `StaticArrays` no están.
-- Cuando el paquete no está, la salida es una **implementación propia** con la biblioteca base (por ejemplo, el integrador Dormand-Prince de `J.ResolverEDO`) o detenerse y avisar.
+- **Paquetes: `using` en el nivel superior solo para la biblioteca estándar y los paquetes de la sysimage** (`evaluar_entorno.py` informa el estado de cada paquete: `imagen`, `stdlib`, `instalado` o `ausente`). La sysimage solo acelera la carga: ControlJulia usa el entorno y el depot de Julia del usuario, así que cualquier paquete instalado en su Julia se puede usar. **CF-15 es una regla del repositorio de NEVEN** (su biblioteca `src/libreria/JULIA`, que debe cargar en cualquier máquina), no un límite del motor ni de este SKILL. Un paquete fuera de la imagen se carga **dentro de la función**, con `Base.identify_package` y `Base.require`, y se llama con `Base.invokelatest` (el módulo se carga después de compilar la función). Un `using` de nivel superior de un paquete ausente hace fallar el archivo entero, y uno de un paquete pesado suma segundos a cada arranque de Excel (`OrdinaryDiffEq`: 35 a 44 s la primera vez, 5 a 6 s después, frente a los 30 s de `fileTimeoutMs`). `using` dentro de una función es un error de sintaxis. Medido en la máquina de desarrollo: `DifferentialEquations`, `OrdinaryDiffEq`, `Optim` y `GLM` no están instalados; `Roots` y `StaticArrays` están en la imagen.
+- **Paquete ausente: el SKILL no instala nada en Julia.** La función devuelve en una línea `#NEVEN! J.Proc: Falta el paquete X. Instálelo en su Julia (consola con Excel cerrado: julia -J <ruta>\neven_julia.dll -e "using Pkg; Pkg.add(\"X\")") y reinicie Excel.` y el agente le dice al usuario, en la conversación, qué ejecutar, cuánto suele tardar y ocupar y que la instalación es suya (`librerias.md`). Patrón completo, con el mensaje, en `assets/plantillas/Plantilla.jl` (`_plantilla_paquete`):
+  ```julia
+  function _edo_paquete()
+      id = Base.identify_package("OrdinaryDiffEq")
+      id === nothing && error("Falta el paquete OrdinaryDiffEq. Instálelo en su Julia (consola con Excel cerrado: julia -J <ruta>\\neven_julia.dll -e \"using Pkg; Pkg.add(\\\"OrdinaryDiffEq\\\")\") y reinicie Excel.")
+      return Base.require(id)
+  end
+  # dentro de la función:  OD = _edo_paquete();  prob = Base.invokelatest(OD.ODEProblem, f, u0, tspan, p)
+  ```
+- Cuando el usuario no quiere instalar el paquete, la salida es una **implementación propia** con la biblioteca base (por ejemplo, el integrador Dormand-Prince de `J.ResolverEDO`) o detenerse y avisar.
 - Opcionales: `nothing` explícito en cada parámetro (`K = isnothing(K) ? 5 : Int(K)`).
 - Error: capturar la excepción y devolver el texto `"#NEVEN! J.Proc: " * mensaje` (una línea, 300 caracteres como máximo). Con `error("...")` dentro de un `try` y `e.msg` se obtiene el mensaje sin la traza.
 - Todo `function Nombre(...)` cuyo nombre no empiece por `_` se publica como `J.Nombre`: los auxiliares llevan `_` inicial.

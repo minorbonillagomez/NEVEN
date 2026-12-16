@@ -16,12 +16,12 @@ Función creada siguiendo `SKILL.md` paso a paso. Todo lo que sigue es salida re
 
 | Librería | Motor | Estado | Decisión |
 |---|---|---|---|
-| DifferentialEquations | Julia 1.12.6 | ausente; **no permitido por CF-15** | No se usa ni se instala |
-| OrdinaryDiffEq | Julia | ausente; no permitido por CF-15 | No se usa ni se instala |
-| Optim | Julia | ausente; no permitido por CF-15 | No hace falta |
-| LinearAlgebra, Statistics | Julia (biblioteca estándar) | instaladas, permitidas | No hacen falta: el integrador usa solo la base |
+| DifferentialEquations | Julia 1.12.6 | `ausente` | No se usa: el SKILL no instala paquetes de Julia, y instalarlo cuesta 10 a 14 min y unos 1 GB |
+| OrdinaryDiffEq | Julia | `ausente` | Igual: 10 a 14 min, unos 1 GB, primera carga de 35 a 44 s |
+| Optim | Julia | `ausente` | No hace falta |
+| LinearAlgebra, Statistics | Julia (biblioteca estándar) | `stdlib` | No hacen falta: el integrador usa solo la base |
 
-Decisión: **integrador propio** Dormand-Prince 5(4) con paso adaptativo, sin `using` de ningún paquete. Un `using DifferentialEquations` haría fallar la carga de todo el archivo (CF-15). `J.Instalar` no se usa: instalar el paquete no lo haría cargable sin reconstruir la sysimage de ControlJulia.
+Decisión: **integrador propio** Dormand-Prince 5(4) con paso adaptativo, sin `using` de ningún paquete. No es una prohibición: CF-15 es una regla del repositorio de NEVEN y no limita las funciones del usuario, que puede instalar `OrdinaryDiffEq` en su Julia. El integrador propio se elige para que cualquier lector reproduzca la función sin instalar nada. Si el usuario prefiere `OrdinaryDiffEq`, el flujo es: evaluar (`ausente`), avisarle del comando, el tiempo y el espacio, y que la instalación es suya; la función carga el paquete de forma perezosa (`Base.identify_package`, `Base.require`, `Base.invokelatest`) y, si falta, devuelve el mensaje de paquete faltante. El SKILL no instala ni ejecuta `J.Instalar`.
 
 ## Paso 4. Firma
 

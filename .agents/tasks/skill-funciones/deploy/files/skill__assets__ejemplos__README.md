@@ -19,7 +19,7 @@ python scripts\verificar_funcion.py --nuevos assets\ejemplos\regresion-boxcox --
 
 ### Qué hizo el SKILL
 
-- Evaluó las librerías: `DifferentialEquations` y `OrdinaryDiffEq` no están en el motor de Julia de NEVEN y la regla CF-15 impide cargarlas. Decisión: integrador propio Dormand-Prince 5(4) con la biblioteca base. Sin instalar nada.
+- Evaluó las librerías: `DifferentialEquations` y `OrdinaryDiffEq` están `ausentes` del Julia de la máquina de desarrollo. El SKILL no instala paquetes de Julia (instalarlos cuesta 10 a 14 minutos y unos 1 GB, y es decisión y responsabilidad del usuario). Decisión: integrador propio Dormand-Prince 5(4) con la biblioteca base. Sin instalar nada.
 - El texto de las ecuaciones **no se ejecuta**: se analiza y se valida contra una lista blanca (números, `t`, `pi`, variables, parámetros, `+ - * / ^`, `sin cos tan exp log sqrt abs tanh`).
 - Probó contra soluciones analíticas (error máximo 3E-11 con tolerancia exigida de 1E-6) y 19 casos de error.
 

@@ -5,9 +5,9 @@
 # C:\NEVEN\functions\usr_ResolverEDO.jl (junto con UC_ResolverEDO_Julia.json) y reiniciar Excel.
 #   =J.ResolverEDO(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir,
 #                  Ecuaciones, TInicial, TFinal, NPuntos, Tolerancia)
-# Librerías: ninguna. DifferentialEquations.jl no está en el entorno ni en la sysimage de ControlJulia
-# (regla CF-15), así que el integrador es propio: Dormand-Prince 5(4) con paso adaptativo, escrito
-# solo con la biblioteca base de Julia.
+# Librerías: ninguna. DifferentialEquations.jl no está instalado en el Julia de la máquina de desarrollo y
+# el SKILL no instala paquetes de Julia, así que el integrador es propio: Dormand-Prince 5(4) con paso
+# adaptativo, escrito solo con la biblioteca base de Julia.
 # Seguridad: el texto de las ecuaciones NO se ejecuta. Se analiza con Meta.parse, se valida contra una
 # lista blanca (números, t, pi, variables, parámetros, + - * / ^ y sin cos tan exp log sqrt abs tanh)
 # y se evalúa con un intérprete propio sobre el árbol validado. No hay eval.

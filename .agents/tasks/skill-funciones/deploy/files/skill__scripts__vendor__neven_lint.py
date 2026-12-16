@@ -765,8 +765,11 @@ def cf14_hits(path, raw):
     return hits
 
 
-# CF-15: paquetes que ControlJulia puede cargar sin instalar nada: stdlib de Julia 1.12 + entorno por defecto
-# (~/.julia/environments/v1.12) + sysimage (build-julia-sysimage.jl) + el modulo NEVEN de startup.jl.
+# CF-15 (biblioteca distribuida de NEVEN, src/libreria/JULIA): paquetes que se pueden suponer en cualquier maquina:
+# stdlib de Julia 1.12 + entorno por defecto (~/.julia/environments/v1.12) + sysimage (build-julia-sysimage.jl)
+# + el modulo NEVEN de startup.jl. El motivo es la portabilidad: un using de un paquete que el usuario no tiene deja
+# sin funciones a todo el fichero. No es un limite de ControlJulia, que usa el entorno y el depot del usuario, ni
+# alcanza a las funciones de usuario (neven-crear-funcion las revisa con otra regla).
 JL_STDLIB = {
     "ArgTools", "Artifacts", "Base64", "CRC32c", "Dates", "DelimitedFiles", "Distributed", "Downloads", "FileWatching",
     "Future", "InteractiveUtils", "LazyArtifacts", "LibCURL", "LibGit2", "Libdl", "LinearAlgebra", "Logging", "Markdown",

@@ -49,14 +49,17 @@ CATEGORIAS = [
 ]
 # Reglas del lint que se exigen a una funcion nueva. Se excluyen:
 #  CF-06 (alias: el SKILL no crea alias), CF-10 (versionada en src/libreria: no aplica a una funcion de usuario),
-#  CF-11 (nombre citado en un test del repositorio: no aplica), CF-12 (documentos del repositorio).
-REGLAS = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-07", "CF-08", "CF-09", "CF-13", "CF-14", "CF-15",
+#  CF-11 (nombre citado en un test del repositorio: no aplica), CF-12 (documentos del repositorio),
+#  CF-15 (lista cerrada de paquetes de Julia: es una regla de la biblioteca distribuida de NEVEN; para una funcion
+#  de usuario la sustituye la revision PAQUETES, que mira el estado real de cada paquete en el Julia del usuario).
+REGLAS = ["CF-01", "CF-02", "CF-03", "CF-04", "CF-05", "CF-07", "CF-08", "CF-09", "CF-13", "CF-14",
           "CF-16", "CF-17"]
 EXCLUIDAS = {
     "CF-06": "el SKILL no crea alias",
     "CF-10": "exige la funcion versionada en src/libreria; una funcion de usuario no esta en el repositorio",
     "CF-11": "exige que un test del repositorio cite la funcion; no aplica a una funcion de usuario",
     "CF-12": "revisa documentos del repositorio de NEVEN",
+    "CF-15": "regla de la biblioteca de NEVEN; para funciones de usuario se sustituye por la revision PAQUETES (estado de cada paquete de Julia)",
 }
 EXT_MOTOR = {".r": "R", ".jl": "J", ".py": "P"}
 IDIOMA = {"R": "r", "J": "julia", "P": "python"}
@@ -221,6 +224,67 @@ def revisar_seguridad(nuevos, codigo, errores):
                 linea = texto.count("\n", 0, m.start()) + 1
                 errores.append(("SEGURIDAD", "%s linea %d: '%s' (%s). Una funcion de usuario no puede hacerlo"
                                 % (n, linea, m.group(0).strip(), motivo)))
+# Revision PAQUETES (Julia). El usuario puede usar cualquier paquete que tenga instalado en su Julia: ControlJulia usa
+# su entorno y su depot. Lo que importa es como se carga. Un using de nivel superior de un paquete ausente hace fallar
+# el archivo entero; uno de un paquete instalado pero fuera de la imagen suma segundos a cada arranque de Excel.
+# La carga perezosa (Base.identify_package + Base.require dentro de la funcion) evita ambos problemas.
+_JL_SIEMPRE = {"Base", "Core", "Main", "NEVEN"}
+_RE_PEREZOSA = (re.compile(r'\bidentify_package\(\s*"([A-Za-z_]\w*)"'),
+                re.compile(r'\bBase\.require\(\s*(?:Main\s*,\s*)?:([A-Za-z_]\w*)\s*\)'))
+
+
+def paquetes_julia_de(raw):
+    """(usados en el nivel superior, cargados de forma perezosa) en el texto de un .jl, sin stdlib ni modulos integrados."""
+    texto = raw if isinstance(raw, str) else raw.decode("utf-8", errors="replace")
+    texto = re.sub(r"#=.*?=#", " ", texto, flags=re.S)
+    sin_comentarios = "\n".join(ln for ln in texto.splitlines() if not ln.lstrip().startswith("#"))
+    arriba = set(neven_lint.jl_paquetes(sin_comentarios.encode("utf-8")))
+    perezosos = set()
+    for rx in _RE_PEREZOSA:
+        perezosos.update(rx.findall(sin_comentarios))
+    omitir = set(neven_lint.JL_STDLIB) | _JL_SIEMPRE
+    return arriba - omitir, perezosos - omitir
+
+
+def revisar_paquetes_julia(nuevos, codigo, errores, avisos, exe=None, base=r"C:\NEVEN", estados=None, informe_paquetes=None):
+    """Revision PAQUETES. `estados` ({paquete: {"estado", "version"}}) evita llamar a Julia (pruebas)."""
+    por_archivo = {}
+    for n in codigo:
+        if os.path.splitext(n)[1].lower() != ".jl":
+            continue
+        with open(os.path.join(nuevos, n), "rb") as f:
+            por_archivo[n] = paquetes_julia_de(f.read())
+    todos = sorted(set().union(*[a | p for a, p in por_archivo.values()])) if por_archivo else []
+    if not todos:
+        return
+    if estados is None:
+        info = evaluar_entorno.evaluar_julia(exe, base, todos) if exe else {}
+        estados = info.get("paquetes", {})
+        if not estados:
+            avisos.append("PAQUETES: no se pudo determinar el estado de %s en el Julia del usuario (%s); "
+                          "el simulador comprueba la carga del archivo" % (", ".join(todos), info.get("error", "no se encontro Julia")))
+            return
+    if informe_paquetes is not None:
+        informe_paquetes.update({p: estados[p] for p in todos if p in estados})
+    for n, (arriba, perezosos) in sorted(por_archivo.items()):
+        for p in sorted(arriba):
+            est = estados.get(p, {}).get("estado")
+            ver = estados.get(p, {}).get("version")
+            if est == "ausente":
+                errores.append(("PAQUETE", "%s: using de %s en el nivel superior y %s no esta instalado: el archivo entero no "
+                                "cargaria y ninguna de sus funciones existiria. Cargue %s dentro de la funcion con "
+                                "Base.identify_package y Base.require, y devuelva el mensaje de paquete faltante" % (n, p, p, p)))
+            elif est == "instalado":
+                avisos.append("PAQUETES: %s usa %s en el nivel superior; %s no esta en la imagen (instalado%s). La carga en el nivel "
+                              "superior suma unos 5 s a cada arranque de Excel y, la primera vez tras instalar, puede pasar los 30 s "
+                              "de fileTimeoutMs; use carga perezosa (Base.identify_package, Base.require, Base.invokelatest)"
+                              % (n, p, p, " v" + ver if ver else ""))
+        for p in sorted(perezosos):
+            if estados.get(p, {}).get("estado") == "ausente":
+                avisos.append("PAQUETES: %s carga %s de forma perezosa y %s no esta instalado: la funcion devolvera el mensaje de "
+                              "paquete faltante hasta que el usuario lo instale en su Julia. Digale el comando, cuanto tarda y "
+                              "ocupa, y que la instalacion es suya (references/librerias.md)" % (n, p, p))
+
 
 def entrada_es_nueva(entrada, ids_func, archivos, sidecars_n):
     if entrada in archivos or entrada in sidecars_n:
@@ -334,6 +398,11 @@ def verificar(nuevos, base, solo=None):
     res["funciones"] = ["%s.%s" % (f["motor"], f["name"]) for f in publicas]
 
     revisar_seguridad(nuevos, codigo, errores)
+    if any(n.lower().endswith(".jl") for n in codigo):
+        cfg_j, _ = evaluar_entorno.leer_config(base)
+        res["paquetes_julia"] = {}
+        revisar_paquetes_julia(nuevos, codigo, errores, avisos, evaluar_entorno.buscar_julia(base, cfg_j)[0], base,
+                               informe_paquetes=res["paquetes_julia"])
 
     # 3. Colision de nombre (Excel no distingue mayusculas) e ids de sidecar
     previos, alias = nombres_existentes(funciones_dir)
@@ -407,6 +476,8 @@ def informe(res):
     for k, v in res["excluidas"].items():
         L.append("  %s no se exige: %s" % (k, v))
     L.append("")
+    for p, d in sorted(res.get("paquetes_julia", {}).items()):
+        L.append("  paquete Julia %s: %s%s" % (p, d.get("estado"), " v" + d["version"] if d.get("version") else ""))
     for f, c in sorted(res.get("categorias", {}).items()):
         L.append("  categoria de %s en Excel: %s" % (f, c))
     for f, d in sorted((k, v) for k, v in res["simulador"].items() if isinstance(v, dict)):
