@@ -53,8 +53,7 @@ FAMILY_PREFIXES = ("AD_", "MR_", "ST_", "MM_", "JM_", "JML_", "JO_", "JC_", "DB_
 # Funciones que el XLL no muestra en Excel (Core/include/excel_visibility.h, FEAT-005): no se miden en CF-16.
 HIDDEN_SUFFIXES = (".Studio", "_Studio")
 HIDDEN_PREFIXES = ("NEVEN.pluto_", "UT_INSTALACION_", "UC_Ejemplo")
-HIDDEN_NAMES = {"r_object_to_slots", "AD_prueba",
-                "GraficoInteractivo", "GR_GraficoInteractivo", "JML_Clasificacion", "Clasificacion"}
+HIDDEN_NAMES = {"r_object_to_slots", "AD_prueba", "GraficoInteractivo", "GR_GraficoInteractivo"}
 HIDDEN_NAMES_P = {"render_plot", "check_package", "get_available_packages"}
 HIDDEN_PREFIXES_P = ("quarto_", "ai_")
 
@@ -64,6 +63,38 @@ def is_hidden_from_excel(motor, name):
     if name.endswith(HIDDEN_SUFFIXES) or name.startswith(HIDDEN_PREFIXES) or name in HIDDEN_NAMES:
         return True
     return motor == "P" and (name in HIDDEN_NAMES_P or name.startswith(HIDDEN_PREFIXES_P))
+
+
+# Nombres viejos (alias) que el XLL registra con macro type 0: invocables desde celdas, fuera del
+# Asistente de funciones. La lista vive solo en IsLegacyAlias (excel_visibility.h); aqui se lee del header.
+VISIBILITY_HEADER_REL = os.path.join("src", "Core", "include", "excel_visibility.h")
+# Nombres de la lista que no son alias de codigo: JML_Clasificacion es la funcion real detras de J.Clasificacion.
+LEGACY_EXTRAS = {("J", "JML_Clasificacion")}
+_LEGACY_CACHE = {}
+
+
+def legacy_aliases_from_header(header_path):
+    """{motor: set(nombres)} de IsLegacyAlias en excel_visibility.h; None si el header o la funcion no existen."""
+    header_path = os.path.abspath(header_path)
+    if header_path in _LEGACY_CACHE:
+        return _LEGACY_CACHE[header_path]
+    out = None
+    if os.path.isfile(header_path):
+        text = read_text(header_path)
+        m = re.search(r"inline bool IsLegacyAlias\([^)]*\)\s*\{", text)
+        if m:
+            out = {"R": set(), "J": set(), "P": set()}
+            for sm in re.finditer(r"static const std::set<std::string> kLegacy([RJP])\s*=\s*\{(.*?)\};", text[m.end():], re.S):
+                out[sm.group(1)] = set(re.findall(r'"([^"]+)"', sm.group(2)))
+    _LEGACY_CACHE[header_path] = out
+    return out
+
+
+def is_legacy_alias(motor, name, legacy=None):
+    """True si el nombre esta en IsLegacyAlias (registrado con macro type 0)."""
+    if legacy is None:
+        legacy = legacy_aliases_from_header(os.path.join(REPO, VISIBILITY_HEADER_REL)) or {}
+    return name in legacy.get(motor, ())
 
 
 def cf16_ok(name):
@@ -834,7 +865,24 @@ def result(aplicables, cumplen, no_cumplen, detalle=None, nota=None):
     return r
 
 
-def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, versioned_dirs, test_text, docs):
+def add_legacy_alias_check(r01, repo_root):
+    """CF-01 (sin colision entre alias y funcion real) tambien exige que IsLegacyAlias liste exactamente
+    los alias registrados: ningun nombre del catalogo final con macro type 0 y ningun alias con macro type 1.
+    La comprobacion vive en listar_funciones_excel.verificar_alias (importacion diferida: ese modulo importa este)."""
+    import listar_funciones_excel as lfe
+    errores = lfe.verificar_alias(lfe.build_registry(repo_root))
+    if not errores:
+        return
+    ids = sorted({e["id"] for e in errores})
+    r01["lista_no_cumplen"] = sorted(set(r01["lista_no_cumplen"]) | set(ids))
+    r01["lista_cumplen"] = sorted(set(r01["lista_cumplen"]) - set(ids))
+    r01["no_cumplen"], r01["cumplen"] = len(r01["lista_no_cumplen"]), len(r01["lista_cumplen"])
+    r01["aplicables"] = len(set(r01["lista_cumplen"]) | set(r01["lista_no_cumplen"]))
+    r01.setdefault("detalle", {})["alias_macro_type"] = {e["id"]: e["motivo"] for e in errores}
+
+
+def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, versioned_dirs, test_text, docs,
+              legacy=None):
     rules = {}
     by_motor_name = defaultdict(list)
     for f in funcs:
@@ -1056,7 +1104,8 @@ def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, 
                             dict(paquetes={i["file"]: i["paquetes_no_disponibles"] for i in f15 if i.get("paquetes_no_disponibles")}),
                             "un using/import de un paquete ausente del entorno hace fallar la carga del fichero completo")
     # CF-16: nombre publico <MOTOR>.<PROCEDIMIENTO>
-    vis = [f for f in exc if not is_hidden_from_excel(f["motor"], f["name"])]
+    # los alias viejos (IsLegacyAlias, macro type 0) no figuran en el Asistente: no se miden
+    vis = [f for f in exc if not is_hidden_from_excel(f["motor"], f["name"]) and not is_legacy_alias(f["motor"], f["name"], legacy)]
     ko16 = {fid(f) for f in vis if not cf16_ok(f["name"])}
     ids16 = {fid(f) for f in vis}
     rules["CF-16"] = result(ids16, ids16 - ko16, ko16, None,
@@ -1162,8 +1211,11 @@ def analyze(source="repo", prod_dir=None, repo_root=REPO, with_docs=True):
     docs = scan_docs(repo_root) if with_docs else {}
     tests = read_tests(repo_root)
     vdirs = [os.path.join(lib, "R"), os.path.join(lib, "JULIA"), os.path.join(lib, "PYTHON")]
+    legacy = legacy_aliases_from_header(os.path.join(repo_root, VISIBILITY_HEADER_REL))
     rules, info, sigs = run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table,
-                                  prod_dir if source == "repo" else None, vdirs, tests, docs)
+                                  prod_dir if source == "repo" else None, vdirs, tests, docs, legacy=legacy)
+    if source == "repo" and legacy is not None:
+        add_legacy_alias_check(rules["CF-01"], repo_root)
     info.update(r5_info(code_dirs))
     conteo = defaultdict(lambda: defaultdict(int))
     for f in funcs:

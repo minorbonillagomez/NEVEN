@@ -95,6 +95,20 @@ def test_resumen_cuenta_funciones_con_y_sin_hallazgos():
     assert (r["visibles"], r["con_hallazgos"], r["sin_hallazgos"], r["motivos"]) == (2, 1, 1, {"nombre_generico": 1})
 
 
+def test_resumen_no_cuenta_alias_ocultos_como_visibles():
+    res = {"R": dict(funciones=[dict(macro_type=1, hallazgos={}), dict(macro_type=0, hallazgos={}),
+                                dict(macro_type=0, hallazgos={})], errores_carga=[], faltan_en_el_motor=[])}
+    r = sr.resumen(res)["R"]
+    assert (r["visibles"], r["alias_ocultos"], r["registradas"]) == (1, 2, 3)
+
+
+def test_visibles_da_el_tipo_de_macro_por_funcion():
+    vis = sr.visibles(REPO)
+    assert vis["R"]["RegresionLineal"] == 1 and vis["R"]["MR_Lineal"] == 0
+    assert vis["J"]["Clasificacion"] == 0 and vis["J"]["JML_Clasificacion"] == 0 and vis["J"]["KNN"] == 1
+    assert vis["P"]["LogisticRegression"] == 0 and vis["P"]["RegresionBinaria"] == 1
+
+
 PALABRAS_SIN_TILDE = ["asignacion", "metodo", "numerica", "simetrica", "regresion", "funcion", "parametro", "numero",
                       "analisis", "simulacion", "descripcion", "informacion", "codigo", "prediccion", "clasificacion",
                       "estadistica", "Factorizacion", "algebra", "grafico", "titulo", "maximo", "minimo", "version"]
@@ -175,6 +189,8 @@ def test_main_escribe_listado_y_estricto_falla_con_hallazgos(tmp_path):
     assert sr.main(["--repo-root", REPO, "--solo", "P", "--out", str(tmp_path)]) == 0
     datos = json.loads((tmp_path / "simulacion_registro.json").read_text(encoding="utf-8"))
     assert datos["resumen"]["P"]["visibles"] > 10
+    assert datos["resumen"]["P"]["alias_ocultos"] > 0
+    assert all(f["macro_type"] in (0, 1) for f in datos["motores"]["P"]["funciones"])
     assert (tmp_path / "simulacion_registro.md").read_text(encoding="utf-8").startswith("# Simulacion del registro")
     hay = datos["resumen"]["P"]["con_hallazgos"] > 0
     assert sr.main(["--repo-root", REPO, "--solo", "P", "--estricto"]) == (1 if hay else 0)

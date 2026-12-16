@@ -333,12 +333,13 @@ def ejecutar_motor(motor, repo_root, trabajo, exe=None, sysimage=SYSIMAGE, timeo
 
 
 def visibles(repo_root):
-    """{motor: {nombre}} de las funciones que el XLL muestra en Excel (nuevo o viejo)."""
+    """{motor: {nombre: macro_type}} de las funciones que el XLL registra en Excel (nuevo o viejo).
+    macro_type 1: en el Asistente de funciones; 0: alias viejo de IsLegacyAlias, invocable pero oculto."""
     reg = listar_funciones_excel.build_registry(repo_root)
-    out = {"R": set(), "J": set(), "P": set()}
+    out = {"R": {}, "J": {}, "P": {}}
     for r in reg["funciones"]:
         if r["estado"] in ("nuevo", "viejo"):
-            out[r["motor"]].add(r["nombre"])
+            out[r["motor"]][r["nombre"]] = r["macro_type"]
     return out
 
 
@@ -360,11 +361,12 @@ def simular(repo_root, motores=("R", "J", "P"), exes=None, sysimage=SYSIMAGE, st
                 desc = f["description"]
                 args = [(n, desc[1 + i] if 1 + i < len(desc) else "") for i, n in enumerate(f["args"])]
                 textos, hall = evaluar(m, f["name"], desc[0] if desc else "", args)
-                filas.append(dict(excel=f"{m}.{f['name']}", categoria=f.get("category", ""), n_argumentos=len(args),
+                filas.append(dict(excel=f"{m}.{f['name']}", macro_type=vis[m][f["name"]],
+                                  categoria=f.get("category", ""), n_argumentos=len(args),
                                   pxArgumentText=textos["argumentos"], pxFunctionHelp=textos["ayuda_funcion"],
                                   pxArgumentHelp=textos["ayuda_argumentos"], hallazgos=hall))
             res[m] = dict(funciones=filas, errores_carga=crudo.get("errores_carga", []),
-                          faltan_en_el_motor=sorted(vis[m] - presentes))
+                          faltan_en_el_motor=sorted(set(vis[m]) - presentes))
     return res
 
 
@@ -379,7 +381,10 @@ def resumen(res):
         for f in con:
             for k in f["hallazgos"]:
                 motivos[k] = motivos.get(k, 0) + 1
-        out[m] = dict(visibles=len(d["funciones"]), con_hallazgos=len(con), sin_hallazgos=len(d["funciones"]) - len(con),
+        # los alias viejos (macro type 0) se registran pero no figuran en el Asistente: no cuentan como visibles
+        ocultos = sum(1 for f in d["funciones"] if f.get("macro_type", 1) == 0)
+        out[m] = dict(visibles=len(d["funciones"]) - ocultos, alias_ocultos=ocultos, registradas=len(d["funciones"]),
+                      con_hallazgos=len(con), sin_hallazgos=len(d["funciones"]) - len(con),
                       motivos=dict(sorted(motivos.items())), errores_carga=len(d["errores_carga"]),
                       faltan_en_el_motor=len(d["faltan_en_el_motor"]))
     return out
@@ -387,22 +392,24 @@ def resumen(res):
 
 def render_md(res):
     L = ["# Simulacion del registro en Excel (xlfRegister)", "",
-         "| Motor | Visibles | Con hallazgos | Sin hallazgos | Errores de carga |", "|---|---|---|---|---|"]
+         "| Motor | Visibles (macro 1) | Alias ocultos (macro 0) | Registradas | Con hallazgos | Sin hallazgos "
+         "| Errores de carga |", "|---|---|---|---|---|---|---|"]
     rs = resumen(res)
     for m, r in rs.items():
-        L.append(f"| {m} | {r['visibles']} | {r['con_hallazgos']} | {r['sin_hallazgos']} | {r['errores_carga']} |")
+        L.append(f"| {m} | {r['visibles']} | {r['alias_ocultos']} | {r['registradas']} | {r['con_hallazgos']} | "
+                 f"{r['sin_hallazgos']} | {r['errores_carga']} |")
     L.append("")
     for m, d in res.items():
         L += [f"## Motor {m}", ""]
         if d["errores_carga"]:
             L += ["Archivos con error de carga: " + ", ".join(d["errores_carga"]), ""]
         if d["faltan_en_el_motor"]:
-            L += ["Visibles que el motor no lista: " + ", ".join(d["faltan_en_el_motor"]), ""]
-        L += ["| Funcion | Args | pxArgumentText | pxFunctionHelp | Hallazgos |", "|---|---|---|---|---|"]
+            L += ["Registradas que el motor no lista: " + ", ".join(d["faltan_en_el_motor"]), ""]
+        L += ["| Funcion | Macro | Args | pxArgumentText | pxFunctionHelp | Hallazgos |", "|---|---|---|---|---|---|"]
         for f in d["funciones"]:
             h = "; ".join(f"{k}={json.dumps(v, ensure_ascii=False)[:80]}" for k, v in f["hallazgos"].items())
             L.append("| " + " | ".join(x.replace("|", "\\|") for x in
-                                       (f["excel"], str(f["n_argumentos"]), f["pxArgumentText"], f["pxFunctionHelp"], h)) + " |")
+                                       (f["excel"], str(f.get("macro_type", 1)), str(f["n_argumentos"]), f["pxArgumentText"], f["pxFunctionHelp"], h)) + " |")
         L.append("")
     return "\n".join(L)
 

@@ -4,12 +4,12 @@ Estos archivos son copias sin cambios de los originales del repositorio. `script
 
 | Archivo | Original en el repositorio | SHA-256 |
 |---|---|---|
-| `excel_visibility.h` | `src/Core/include/excel_visibility.h` | `6c9fc05fad222333c33ead3f38c4a462f006080a57e1ae2cfb9b0848074e8b42` |
-| `listar_funciones_excel.py` | `src/scripts/listar_funciones_excel.py` | `36402fdeb1e9dbbefc7ff8461b93633c27cbc39daa50a1aeda251e7654c838be` |
-| `neven_lint.py` | `src/scripts/neven_lint.py` | `da751ced6b423a2d08a7081b8028e794c3e3666121b2c4f85aa9d2b2105def7a` |
+| `excel_visibility.h` | `src/Core/include/excel_visibility.h` | `6e4f6565c6bf0619f2f5c45022da74e432658686156629ed7902bc7aaf6b38b2` |
+| `listar_funciones_excel.py` | `src/scripts/listar_funciones_excel.py` | `b306bf8aac50c4ab6f16620ff45f1dbd96e564a22f4a54e97fff8195fe2ff54f` |
+| `neven_lint.py` | `src/scripts/neven_lint.py` | `a7f61dd2afefdac619a218fc521df1f2ef1cd74cf401523482d687d93a5c8c72` |
 | `neven_lint_allowlist.json` | `src/scripts/neven_lint_allowlist.json` | `d7ebe38a908438f5eab20aa29aa985eb16d16b53271c6569b2c8ac4f94651eab` |
 | `ortografia_ayuda.py` | `src/scripts/ortografia_ayuda.py` | `c9c5e95c8e089dfdfa7f536f1f6bff2175ae3dbf489007f413998975dc5f41ce` |
 | `registro_reglas.json` | `src/tests/data/registro_reglas.json` | `48135ed41be8f4b935cecb010ff261074d51dec5680d8a4f5adcc4a8ad8042d3` |
-| `simular_registro.py` | `src/scripts/simular_registro.py` | `531ac5f0b3d88d9bb930726ad21c4478042d3eb54cc1f943a4d5b962e92e8e75` |
+| `simular_registro.py` | `src/scripts/simular_registro.py` | `cc984831276f9b0cced0654f756dd7157dbdfd5a7ec3a41cb0e40ef2642fbe75` |
 
-Origen: rama `master` del repositorio de NEVEN, commit `1e6d606`.
+Origen: rama `alias-ocultos` del repositorio de NEVEN (base `6be8ad6`), lista `IsLegacyAlias` de alias ocultos.

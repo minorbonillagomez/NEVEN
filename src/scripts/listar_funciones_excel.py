@@ -6,9 +6,14 @@ de src/Core/include/excel_visibility.h (se leen del header; si el arbol no lo
 tiene, p. ej. e14844f, se aplican solo los filtros que ya existian en
 excel_api_functions.cc).
 
-Estados: nuevo (nombre vigente), viejo (alias de un nombre nuevo),
-viejo-no-registrado (alias Python que no se registra), oculto (no aparece en
-Excel pero sigue invocable por nombre), no-registrado (Python sin register_function).
+Estados: nuevo (nombre vigente), viejo (alias de un nombre nuevo, o nombre de
+IsLegacyAlias), viejo-no-registrado (alias Python que no se registra), oculto (no
+aparece en Excel pero sigue invocable por nombre), no-registrado (Python sin
+register_function).
+
+macro_type: tipo que el XLL pasa a xlfRegister para las registradas: 1 (en el
+Asistente de funciones) o 0 (nombre viejo de IsLegacyAlias: invocable desde la
+celda, fuera del Asistente). None si no se registra.
 
 Uso: python listar_funciones_excel.py --repo-root . [--out DIR]
 Escribe DIR/registro_final.md y DIR/registro_final.json si se da --out.
@@ -64,6 +69,11 @@ def parse_header_rules(header_path):
     g, p = grab(general), grab(pblock)
     return dict(contains=g["contains"], names=g["names"], prefixes=g["prefixes"], suffixes=g["suffixes"],
                 underscore=g["underscore"], names_p=p["names"], prefixes_p=p["prefixes"])
+
+
+def parse_legacy_aliases(header_path):
+    """{motor: set} de IsLegacyAlias del header; None si el arbol no la tiene (base anterior)."""
+    return neven_lint.legacy_aliases_from_header(header_path)
 
 
 def is_hidden(rules, motor, name):
@@ -159,6 +169,7 @@ def build_registry(repo_root):
     rules = parse_header_rules(os.path.join(repo_root, HEADER_REL))
     fuente_reglas = "excel_visibility.h" if rules else "filtros previos de excel_api_functions.cc (sin header)"
     rules = rules or LEGACY_RULES
+    legacy = parse_legacy_aliases(os.path.join(repo_root, HEADER_REL))
     code_dirs = [os.path.join(lib, "R"), os.path.join(lib, "JULIA"), os.path.join(lib, "PYTHON")]
     funcs = []
     for p in neven_lint.list_code_files(code_dirs):
@@ -197,7 +208,12 @@ def build_registry(repo_root):
             if r["nombre"] in hidden_case:
                 r["estado"] = "oculto"
             else:
-                r["estado"] = "viejo" if r["tipo"] == "alias" else "nuevo"
+                old = r["tipo"] == "alias" or (legacy is not None and r["nombre"] in legacy[motor])
+                r["estado"] = "viejo" if old else "nuevo"
+        for r in mrows:
+            r["macro_type"] = None
+            if r["estado"] in ("nuevo", "viejo"):
+                r["macro_type"] = 0 if legacy is not None and r["nombre"] in legacy[motor] else 1
     rows.sort(key=lambda r: (r["motor"], r["nombre"].lower(), r["nombre"]))
     conteo = {}
     for motor in ("R", "J", "P"):
@@ -206,10 +222,48 @@ def build_registry(repo_root):
             if r["motor"] == motor:
                 c[r["estado"]] = c.get(r["estado"], 0) + 1
         c["registradas_en_excel"] = c.get("nuevo", 0) + c.get("viejo", 0)
+        c["visibles_en_asistente"] = sum(1 for r in rows if r["motor"] == motor and r["macro_type"] == 1)
+        c["alias_ocultos_macro0"] = sum(1 for r in rows if r["motor"] == motor and r["macro_type"] == 0)
         c["internas_no_listadas"] = internas[motor]
         conteo[motor] = c
     conteo["total_registradas_en_excel"] = sum(conteo[m]["registradas_en_excel"] for m in ("R", "J", "P"))
-    return dict(reglas_ocultacion=fuente_reglas, conteo=conteo, funciones=rows)
+    conteo["total_visibles_en_asistente"] = sum(conteo[m]["visibles_en_asistente"] for m in ("R", "J", "P"))
+    conteo["total_alias_ocultos_macro0"] = sum(conteo[m]["alias_ocultos_macro0"] for m in ("R", "J", "P"))
+    return dict(reglas_ocultacion=fuente_reglas, alias_ocultos=legacy is not None, conteo=conteo, funciones=rows,
+                lista_alias={m: sorted(v) for m, v in legacy.items()} if legacy is not None else None)
+
+
+def verificar_alias(reg):
+    """Errores de la lista IsLegacyAlias frente al registro. Cada error: {id, motivo}.
+
+    - nombre_final_en_lista: un nombre del catalogo final (estado nuevo de codigo, o destino de un alias)
+      esta en la lista y quedaria fuera del Asistente;
+    - alias_con_macro_1: un alias registrado no esta en la lista (se veria en el Asistente);
+    - en_lista_sin_alias: un nombre de la lista no es un alias registrado ni un extra documentado
+      (neven_lint.LEGACY_EXTRAS).
+    Sin lista (arbol sin IsLegacyAlias) devuelve [].
+    """
+    lista = reg.get("lista_alias")
+    if lista is None:
+        return []
+    errores = []
+    filas = {(r["motor"], r["nombre"]): r for r in reg["funciones"]}
+    destinos = {(r["motor"], r["alias_de"]) for r in reg["funciones"] if r["tipo"] == "alias" and r["alias_de"]}
+    for motor in ("R", "J", "P"):
+        for name in lista.get(motor, []):
+            key = (motor, name)
+            r = filas.get(key)
+            extra = key in neven_lint.LEGACY_EXTRAS
+            if key in destinos and not extra:
+                errores.append(dict(id=f"{motor}:{name}", motivo="nombre_final_en_lista (destino de un alias)"))
+            elif r is not None and r["tipo"] != "alias" and not extra:
+                errores.append(dict(id=f"{motor}:{name}", motivo="nombre_final_en_lista"))
+            elif r is None or r["estado"] not in ("nuevo", "viejo"):
+                errores.append(dict(id=f"{motor}:{name}", motivo="en_lista_sin_alias (no se registra en Excel)"))
+    for r in reg["funciones"]:
+        if r["tipo"] == "alias" and r["estado"] == "viejo" and r["macro_type"] != 0:
+            errores.append(dict(id=f"{r['motor']}:{r['nombre']}", motivo="alias_con_macro_1"))
+    return errores
 
 
 def _py_registered(funcs, row):
@@ -219,20 +273,26 @@ def _py_registered(funcs, row):
 def render_md(reg):
     out = ["# Registro final de funciones en Excel", "",
            f"Reglas de ocultacion: {reg['reglas_ocultacion']}.", "",
-           "| Motor | nuevo | viejo (alias) | oculto | no registrado | internas no listadas | Registradas en Excel |",
-           "|---|---|---|---|---|---|---|"]
+           "| Motor | nuevo | viejo (alias) | oculto | no registrado | internas no listadas | Registradas en Excel "
+           "| Visibles en el Asistente (macro 1) | Alias ocultos (macro 0) |",
+           "|---|---|---|---|---|---|---|---|---|"]
     for m in ("R", "J", "P"):
         c = reg["conteo"][m]
         nr = c.get("no-registrado", 0) + c.get("viejo-no-registrado", 0)
         out.append(f"| {m} | {c.get('nuevo', 0)} | {c.get('viejo', 0)} | {c.get('oculto', 0)} | {nr} | "
-                   f"{c['internas_no_listadas']} | {c['registradas_en_excel']} |")
-    out += ["", f"Total registradas en Excel: {reg['conteo']['total_registradas_en_excel']}", ""]
+                   f"{c['internas_no_listadas']} | {c['registradas_en_excel']} | {c['visibles_en_asistente']} | "
+                   f"{c['alias_ocultos_macro0']} |")
+    out += ["", f"Total registradas en Excel: {reg['conteo']['total_registradas_en_excel']} "
+                f"(visibles en el Asistente: {reg['conteo']['total_visibles_en_asistente']}; "
+                f"alias ocultos con macro type 0: {reg['conteo']['total_alias_ocultos_macro0']})", ""]
     for m in ("R", "J", "P"):
         out += [f"## Motor {m} ({reg['conteo'][m]['registradas_en_excel']} registradas)", "",
-                "| Funcion en Excel | Estado | Alias de | Categoria | Archivo |", "|---|---|---|---|---|"]
+                "| Funcion en Excel | Estado | Macro | Alias de | Categoria | Archivo |", "|---|---|---|---|---|---|"]
         for r in reg["funciones"]:
             if r["motor"] == m:
-                out.append(f"| {r['excel']} | {r['estado']} | {r['alias_de'] or ''} | {r['categoria']} | {r['archivo']} |")
+                mt = "" if r["macro_type"] is None else r["macro_type"]
+                out.append(f"| {r['excel']} | {r['estado']} | {mt} | {r['alias_de'] or ''} | {r['categoria']} | "
+                           f"{r['archivo']} |")
         out.append("")
     return "\n".join(out)
 
@@ -253,8 +313,13 @@ def main(argv=None):
     print("reglas:", reg["reglas_ocultacion"])
     for m in ("R", "J", "P"):
         print(m, json.dumps(c[m], sort_keys=True))
-    print("total registradas en Excel:", c["total_registradas_en_excel"])
-    return 0
+    print("total registradas en Excel:", c["total_registradas_en_excel"],
+          "| visibles en el Asistente:", c["total_visibles_en_asistente"],
+          "| alias ocultos (macro type 0):", c["total_alias_ocultos_macro0"])
+    errores = verificar_alias(reg)
+    for e in errores:
+        print("ERROR lista IsLegacyAlias:", e["id"], e["motivo"], file=sys.stderr)
+    return 1 if errores else 0
 
 
 if __name__ == "__main__":

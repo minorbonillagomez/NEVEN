@@ -106,6 +106,85 @@ def test_alias_julia_de_una_linea_apuntan_a_su_nombre_nuevo():
     assert destino and all(destino.values()), [k for k, v in destino.items() if not v]
 
 
+def _macro(reg, excel):
+    return next(r["macro_type"] for r in reg["funciones"] if r["excel"] == excel)
+
+
+def test_lista_de_alias_ocultos_se_lee_del_header_y_coincide_con_el_lint():
+    legacy = lf.parse_legacy_aliases(HEADER)
+    assert legacy is not None and all(legacy[m] for m in ("R", "J", "P"))
+    assert "MR_Lineal" in legacy["R"] and "JML_Regresion" in legacy["J"] and "LogisticRegression" in legacy["P"]
+    reg = _registry()
+    for r in reg["funciones"]:
+        assert neven_lint.is_legacy_alias(r["motor"], r["nombre"]) == (r["nombre"] in legacy[r["motor"]]), r["excel"]
+    assert lf.parse_legacy_aliases(str(HEADER) + ".no_existe") is None
+
+
+def test_alias_registrados_tienen_macro_0_y_los_nombres_finales_macro_1():
+    reg = _registry()
+    assert lf.verificar_alias(reg) == []
+    for r in reg["funciones"]:
+        if r["tipo"] == "alias" and r["estado"] == "viejo":
+            assert r["macro_type"] == 0, r["excel"]
+        if r["estado"] == "nuevo":
+            assert r["macro_type"] == 1, r["excel"]
+        if r["estado"] not in ("nuevo", "viejo"):
+            assert r["macro_type"] is None, r["excel"]
+    assert _macro(reg, "R.MR_Lineal") == 0 and _macro(reg, "R.RegresionLineal") == 1
+    assert _macro(reg, "P.PM_Cholesky") == 0 and _macro(reg, "P.Cholesky") == 1
+    c = reg["conteo"]
+    for m in ("R", "J", "P"):
+        assert c[m]["visibles_en_asistente"] + c[m]["alias_ocultos_macro0"] == c[m]["registradas_en_excel"]
+        assert c[m]["visibles_en_asistente"] == c[m].get("nuevo", 0)
+
+
+def test_clasificacion_se_registra_oculta_y_ya_no_es_oculta_por_regla():
+    reg = _registry()
+    for excel in ("J.Clasificacion", "J.JML_Clasificacion"):
+        assert _estado(reg, excel) == "viejo" and _macro(reg, excel) == 0, excel
+    assert not neven_lint.is_hidden_from_excel("J", "Clasificacion")
+    assert not neven_lint.is_hidden_from_excel("J", "JML_Clasificacion")
+
+
+def test_ut_referencias_tiene_categoria():
+    # el analisis estatico la cuenta como interna; ControlR la registra y usaba "Exported R Functions"
+    assert lf.r_categories(os.path.join(SRC, "libreria", "R"))["UT_Referencias"] == "Sistema y utilidades"
+
+
+def _header_con(tmp_path, quitar=(), agregar=()):
+    texto = open(HEADER, encoding="utf-8").read()
+    for motor, name in quitar:
+        texto = texto.replace(f'      "{name}",\n', "").replace(f'      "{name}",\r\n', "")
+    for motor, name in agregar:
+        texto = texto.replace(f"kLegacy{motor} = {{", f'kLegacy{motor} = {{\n      "{name}",', 1)
+    p = tmp_path / "excel_visibility.h"
+    p.write_text(texto, encoding="utf-8")
+    return str(p)
+
+
+def test_verificar_alias_falla_si_un_nombre_final_queda_en_la_lista(tmp_path, monkeypatch):
+    monkeypatch.setattr(lf, "HEADER_REL", _header_con(tmp_path, agregar=[("R", "RegresionLineal"), ("P", "KMedias")]))
+    reg = lf.build_registry(REPO)
+    ids = {e["id"]: e["motivo"] for e in lf.verificar_alias(reg)}
+    assert ids.get("R:RegresionLineal", "").startswith("nombre_final_en_lista")
+    assert ids.get("P:KMedias", "").startswith("nombre_final_en_lista")
+    assert _macro(reg, "R.RegresionLineal") == 0  # quedaria fuera del Asistente
+
+
+def test_verificar_alias_falla_si_un_alias_queda_con_macro_1(tmp_path, monkeypatch):
+    monkeypatch.setattr(lf, "HEADER_REL", _header_con(tmp_path, quitar=[("R", "MR_Lineal"), ("J", "JML_KNN")]))
+    reg = lf.build_registry(REPO)
+    ids = {e["id"]: e["motivo"] for e in lf.verificar_alias(reg)}
+    assert ids.get("R:MR_Lineal") == "alias_con_macro_1" and ids.get("J:JML_KNN") == "alias_con_macro_1"
+    assert lf.main(["--repo-root", REPO]) == 1
+
+
+def test_verificar_alias_falla_si_la_lista_tiene_un_nombre_que_no_existe(tmp_path, monkeypatch):
+    monkeypatch.setattr(lf, "HEADER_REL", _header_con(tmp_path, agregar=[("J", "NoExisteZZ")]))
+    ids = {e["id"]: e["motivo"] for e in lf.verificar_alias(lf.build_registry(REPO))}
+    assert ids.get("J:NoExisteZZ", "").startswith("en_lista_sin_alias")
+
+
 def test_jl_alias_targets_lee_alias_de_una_linea(tmp_path):
     (tmp_path / "a.jl").write_text("Viejo(a...) = Nuevo(a...)\nOtro(x, y) = Nuevo(x)\n", encoding="utf-8")
     assert lf.jl_alias_targets(str(tmp_path)) == {"Viejo": "Nuevo"}

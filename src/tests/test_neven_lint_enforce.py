@@ -213,6 +213,31 @@ def test_cf16_lista_de_ocultas_basica():
     assert h("R", "Dashboard.Studio") and h("J", "ACP_Studio") and h("R", "r_object_to_slots")
     assert h("P", "quarto_render") and h("P", "ai_chat") and h("P", "check_package")
     assert not h("R", "quarto_render") and not h("R", "ACP")
+    # J.Clasificacion y J.JML_Clasificacion se registran con macro type 0 (IsLegacyAlias), no se omiten
+    assert not h("J", "Clasificacion") and not h("J", "JML_Clasificacion")
+    assert neven_lint.is_legacy_alias("J", "JML_Clasificacion") and neven_lint.is_legacy_alias("R", "MR_Lineal")
+    assert not neven_lint.is_legacy_alias("R", "RegresionLineal") and not neven_lint.is_legacy_alias("R", "PM_Cholesky")
+
+
+def test_cf16_no_mide_alias_ocultos():
+    res = neven_lint.analyze("repo", None, neven_lint.REPO, with_docs=False)
+    medidas = set(res["reglas"]["CF-16"]["lista_cumplen"]) | set(res["reglas"]["CF-16"]["lista_no_cumplen"])
+    assert "J:JML_Clasificacion" not in medidas
+
+
+def test_cf01_enforce_falla_si_un_nombre_final_queda_en_la_lista_de_alias(tmp_path, monkeypatch):
+    import listar_funciones_excel as lfe
+    texto = open(os.path.join(neven_lint.REPO, neven_lint.VISIBILITY_HEADER_REL), encoding="utf-8").read()
+    texto = texto.replace("kLegacyR = {", 'kLegacyR = {\n      "RegresionLineal",', 1)
+    hdr = tmp_path / "excel_visibility.h"
+    hdr.write_text(texto, encoding="utf-8")
+    monkeypatch.setattr(neven_lint, "VISIBILITY_HEADER_REL", str(hdr))
+    monkeypatch.setattr(lfe, "HEADER_REL", str(hdr))
+    res = neven_lint.analyze("repo", None, neven_lint.REPO, with_docs=False)
+    assert "R:RegresionLineal" in res["reglas"]["CF-01"]["lista_no_cumplen"]
+    assert "R:RegresionLineal" in res["reglas"]["CF-01"]["detalle"]["alias_macro_type"]
+    nuevas, _ = neven_lint.enforce(res, _allowlist())
+    assert "R:RegresionLineal" in nuevas.get("CF-01", [])
 
 # ---------------------------------------------------------------------------
 # CF-17: ayuda de las funciones visibles
