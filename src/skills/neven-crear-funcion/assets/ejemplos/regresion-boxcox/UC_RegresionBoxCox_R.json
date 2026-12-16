@@ -1,0 +1,21 @@
+{
+  "id": "UC_RegresionBoxCox_R",
+  "family": "UC",
+  "family_label": "Mis Funciones",
+  "name": "Regresión con transformación de Box-Cox (R)",
+  "description": "Estima por máxima verosimilitud el parámetro lambda de Box-Cox de la variable dependiente, su intervalo de confianza y el modelo lineal con Y transformada. Llamada: =R.RegresionBoxCox(B1:C31,A1:A31,,,,1).",
+  "wikipedia_url": "https://es.wikipedia.org/wiki/Transformaci%C3%B3n_de_Box-Cox",
+  "languages": ["r"],
+  "function_name": "RegresionBoxCox",
+  "function_name_xll": "RegresionBoxCox",
+  "file": "usr_RegresionBoxCox.R",
+  "categoria": "Regresión",
+  "tipo_outputs": [
+    {"id": 0, "label": "Ayuda: salidas disponibles"},
+    {"id": 1, "label": "Lambda e intervalo de confianza"},
+    {"id": 2, "label": "Coeficientes del modelo con Y transformada"},
+    {"id": 3, "label": "Perfil de verosimilitud de lambda"},
+    {"id": 4, "label": "Valores ajustados y residuos (escala transformada)"},
+    {"id": 5, "label": "Predicciones en la escala original"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "UC_ResolverEDO_Julia",
+  "family": "UC",
+  "family_label": "Mis Funciones",
+  "name": "Resolver EDO (Julia)",
+  "description": "Resuelve un sistema de ecuaciones diferenciales ordinarias con valores iniciales (Dormand-Prince 5(4) adaptativo, sin paquetes externos). Llamada: =J.ResolverEDO(A1:B2,D1:D2,,,,1,,\"v; -w^2*x\",0,10,101).",
+  "languages": ["julia"],
+  "function_name": "ResolverEDO",
+  "function_name_xll": "ResolverEDO",
+  "file": "usr_ResolverEDO.jl",
+  "categoria": "Ecuaciones diferenciales",
+  "tipo_outputs": [
+    {"id": 0, "label": "Ayuda: salidas disponibles"},
+    {"id": 1, "label": "Trayectoria (t y una columna por variable)"},
+    {"id": 2, "label": "Estado final"},
+    {"id": 3, "label": "Diagnóstico del integrador"}
+  ]
+}

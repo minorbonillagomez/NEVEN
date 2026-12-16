@@ -20,6 +20,7 @@ temporal (se borra al terminar). No usa la red.
 
 Uso:
     python verificar_funcion.py --nuevos <directorio> [--base C:\\NEVEN] [--solo R,J,P] [--json]
+    python verificar_funcion.py --nombre <Procedimiento>     # solo comprueba que el nombre este libre
 
 Codigo de salida: 0 todo bien; 1 la funcion incumple; 2 error de uso o de ejecucion.
 Python 3.8+ y solo biblioteca estandar.
@@ -155,6 +156,72 @@ def armar_espejo(tmp, base, funciones_dir, nuevos, codigo, sidecars):
     return src
 
 
+# Patrones que una funcion de usuario no puede contener (regla de seguridad del SKILL): ejecutar
+# comandos o codigo dinamico, red, escribir o borrar archivos, instalar paquetes, leer credenciales.
+# Se buscan fuera de comentarios y de cadenas de texto. Si una funcion legitima los necesita, no es
+# una funcion para este SKILL.
+_COMUN = [(r"neven-config|api[_-]?key|credential|password|secret", "lectura de configuracion o credenciales")]
+PROHIBIDO = {
+    "R": _COMUN + [
+        (r"\bsystem2?\s*\(|\bshell(\.exec)?\s*\(", "ejecucion de comandos del sistema"),
+        (r"\bdownload\.file\s*\(|\burl\s*\(|\bcurl|\bhttr|\bsocketConnection", "acceso a la red"),
+        (r"\binstall\.packages\s*\(|\bremotes::|\bdevtools::", "instalacion de paquetes desde la funcion"),
+        (r"\beval\s*\(|\bparse\s*\(\s*text|\bsource\s*\(|\bsys\.source|\bevalq\s*\(", "ejecucion de codigo dinamico"),
+        (r"\bwriteLines\s*\(|\bwrite\.(csv|table)|\bsaveRDS|\bsave\s*\(|\bsink\s*\(|\bunlink\s*\(|\bfile\.(remove|copy|rename|create|append)\s*\(|\bdir\.create\s*\(", "escritura o borrado de archivos"),
+        (r"\bSys\.setenv|\bSys\.chmod|\bsetwd\s*\(", "cambio del entorno del proceso"),
+    ],
+    "J": _COMUN + [
+        (r"\bPkg\.|\bdownload\s*\(|\bDownloads\.|\bHTTP\.|\bSockets\.|\busing\s+(HTTP|Sockets|Downloads|Pkg)\b", "red o instalacion de paquetes"),
+        (r"\beval\s*\(|@eval\b|\bevalfile\s*\(|\binclude\s*\(|\binclude_string\s*\(|\bMeta\.eval|\bccall\s*\(", "ejecucion de codigo dinamico"),
+        (r"\brun\s*\(|\bread\s*\(\s*`|\bpipeline\s*\(|\bspawn\s*\(", "ejecucion de comandos del sistema"),
+        (r"\bopen\s*\(|\bwrite\s*\(|\bwrite(line|csv)\s*\(|\brm\s*\(|\bcp\s*\(|\bmv\s*\(|\bmkpath\s*\(|\bmkdir\s*\(|\btouch\s*\(", "escritura, lectura o borrado de archivos"),
+        (r"\bENV\s*\[", "cambio o lectura del entorno del proceso"),
+    ],
+    "P": _COMUN + [
+        (r"\bos\.system|\bos\.popen|\bsubprocess|\bos\.exec|\bos\.spawn", "ejecucion de comandos del sistema"),
+        (r"\burllib|\brequests\b|\bsocket\b|\bhttp\.client|\bftplib|\bsmtplib|\bwebbrowser", "acceso a la red"),
+        (r"\bexec\s*\(|\beval\s*\(|\bcompile\s*\(|\b__import__|\bimportlib|\brunpy|\bpickle\.loads?", "ejecucion de codigo dinamico"),
+        (r"\bopen\s*\(|\bshutil\.|\bos\.(remove|unlink|rmdir|makedirs|mkdir|rename|replace|chmod|environ)|\bpathlib|\bpip\b", "escritura, lectura o borrado de archivos, o instalacion"),
+    ],
+}
+
+
+def _sin_comentarios_ni_cadenas(texto, motor):
+    """Texto sin comentarios y con las cadenas vaciadas, para buscar patrones solo en codigo."""
+    if motor == "J":
+        texto = re.sub(r"#=.*?=#", " ", texto, flags=re.S)
+    if motor in ("J", "P"):
+        texto = re.sub(r'"""(?:\\.|[^\\])*?"""', '""', texto, flags=re.S)
+    if motor == "P":
+        texto = re.sub(r"'''(?:\\.|[^\\])*?'''", "''", texto, flags=re.S)
+    salida = []
+    for ln in texto.splitlines():
+        ln = re.sub(r'"(?:\\.|[^"\\])*"', '""', ln)
+        ln = re.sub(r"'(?:\\.|[^'\\])*'", "''", ln) if motor != "J" else ln
+        ln = ln.split("#", 1)[0]
+        salida.append(ln)
+    return "\n".join(salida)
+
+
+def revisar_seguridad(nuevos, codigo, errores):
+    for n in codigo:
+        motor = EXT_MOTOR[os.path.splitext(n)[1].lower()]
+        with open(os.path.join(nuevos, n), encoding="utf-8-sig", errors="replace") as f:
+            crudo = f.read()
+        limpio = _sin_comentarios_ni_cadenas(crudo, motor)
+        # Credenciales y configuracion: se buscan tambien dentro de las cadenas (la ruta del archivo es una cadena),
+        # solo se ignoran las lineas que son comentarios completos.
+        con_cadenas = "\n".join(ln for ln in crudo.splitlines() if not ln.lstrip().startswith("#"))
+        for patron, motivo in PROHIBIDO[motor]:
+            if motivo.startswith("lectura de config"):
+                texto, flags = con_cadenas, re.I
+            else:
+                texto, flags = limpio, 0
+            for m in re.finditer(patron, texto, flags=flags):
+                linea = texto.count("\n", 0, m.start()) + 1
+                errores.append(("SEGURIDAD", "%s linea %d: '%s' (%s). Una funcion de usuario no puede hacerlo"
+                                % (n, linea, m.group(0).strip(), motivo)))
+
 def entrada_es_nueva(entrada, ids_func, archivos, sidecars_n):
     if entrada in archivos or entrada in sidecars_n:
         return True
@@ -266,6 +333,8 @@ def verificar(nuevos, base, solo=None):
         errores.append(("CODIGO", "los archivos nuevos no definen ninguna funcion publica de Excel"))
     res["funciones"] = ["%s.%s" % (f["motor"], f["name"]) for f in publicas]
 
+    revisar_seguridad(nuevos, codigo, errores)
+
     # 3. Colision de nombre (Excel no distingue mayusculas) e ids de sidecar
     previos, alias = nombres_existentes(funciones_dir)
     for f in publicas:
@@ -353,13 +422,47 @@ def informe(res):
     return "\n".join(L)
 
 
+def comprobar_nombre(nombre, base):
+    """Comprueba un nombre de procedimiento antes de escribir codigo. Salida 0 si esta libre en R, J y P."""
+    funciones_dir = os.path.join(base, "functions")
+    if not os.path.isdir(funciones_dir):
+        print("verificar_funcion: no existe %s" % funciones_dir, file=sys.stderr)
+        return 2
+    problemas = []
+    if not re.match(r"^[A-Z][A-Za-z0-9]*$", nombre):
+        problemas.append("el nombre debe cumplir ^[A-Z][A-Za-z0-9]*$ (CF-16): inicial mayuscula, solo letras y digitos")
+    for pref in ("AD_", "MR_", "ST_", "MM_", "JM_", "JML_", "JO_", "JC_", "DB_", "DS_", "FX_", "GR_", "MP_", "TM_", "UT_", "UC_", "RG_", "PM_"):
+        if nombre.startswith(pref):
+            problemas.append("el nombre no puede empezar por el prefijo de familia %s" % pref)
+    previos, alias = nombres_existentes(funciones_dir)
+    for m in "RJP":
+        if nombre.lower() in previos[m]:
+            problemas.append("ya existe %s.%s (Excel no distingue mayusculas)" % (m, nombre))
+    if nombre.lower() in alias:
+        problemas.append("coincide con un alias existente de NEVEN")
+    for n in os.listdir(funciones_dir):
+        if n.lower() in ("usr_%s.r" % nombre.lower(), "usr_%s.jl" % nombre.lower(), "usr_%s.py" % nombre.lower()):
+            problemas.append("ya existe el archivo %s" % n)
+    if problemas:
+        print("NOMBRE OCUPADO O NO VALIDO: " + nombre)
+        for p in problemas:
+            print("  - " + p)
+        return 1
+    print("NOMBRE LIBRE: %s (no existe en R, J ni P)" % nombre)
+    return 0
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Verifica una funcion nueva de NEVEN (lint + simulador de registro)")
-    ap.add_argument("--nuevos", required=True, help="directorio con el codigo y el sidecar nuevos")
+    ap.add_argument("--nuevos", help="directorio con el codigo y el sidecar nuevos")
     ap.add_argument("--base", default=r"C:\NEVEN", help="carpeta de instalacion de NEVEN (solo lectura)")
     ap.add_argument("--solo", help="motores a simular, p. ej. R,J (por defecto los de las funciones nuevas)")
     ap.add_argument("--json", action="store_true", help="resultado en JSON")
+    ap.add_argument("--nombre", help="solo comprueba si el nombre de procedimiento esta libre (R, J y P) y sale")
     a = ap.parse_args(argv)
+    if a.nombre:
+        return comprobar_nombre(a.nombre, os.path.abspath(a.base))
+    if not a.nuevos:
+        ap.error("falta --nuevos (o --nombre)")
     solo = [m for m in (a.solo or "").upper().split(",") if m in ("R", "J", "P")] or None
     try:
         res = verificar(os.path.abspath(a.nuevos), os.path.abspath(a.base), solo)
