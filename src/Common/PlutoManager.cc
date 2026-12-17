@@ -176,8 +176,16 @@ std::string PlutoManager::StartPluto() {
     char cmd_buf[2048];
     strncpy_s(cmd_buf, command.c_str(), sizeof(cmd_buf) - 1);
 
-    if (!CreateProcessA(nullptr, cmd_buf, nullptr, nullptr, FALSE,
-                         CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi)) {
+    // Same rule as ControlJulia (D5): JULIA_BINDIR (read by julia.exe for Sys.BINDIR)
+    // points to the bin of the Julia being launched, not to a user-level value.
+    BOOL created = FALSE;
+    {
+        julia_env::ScopedEnvVar scoped_bindir("JULIA_BINDIR",
+            julia_path_.substr(0, julia_path_.find_last_of("\\/")));
+        created = CreateProcessA(nullptr, cmd_buf, nullptr, nullptr, FALSE,
+                                 CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi);
+    }
+    if (!created) {
         DWORD err = GetLastError();
         state_ = State::STOPPED;
         RJ2XCL_LOG_ERR("Failed to launch Pluto process: error %d", err);

@@ -9,6 +9,7 @@
 #include <vector>
 #include "julia_env.h"
 #include "DiscoveryService.h"
+#include "PlutoManager.h"
 
 using namespace rj2xcl::julia_env;
 
@@ -178,4 +179,34 @@ TEST(PlutoEnvTests, MissingMessageHasExactCommandAndUserResponsibility) {
   EXPECT_NE(m.find("Cierre Excel"), std::string::npos);
   EXPECT_NE(m.find("150 segundos"), std::string::npos);
   for (unsigned char c : m) EXPECT_LT(c, 128);  // ASCII: se muestra en una celda
+}
+
+TEST(PlutoEnvTests, PlutoManagerReportsMissingPlutoFromProcessDepots) {
+  // Contrato que usara la etapa 1: vacio si Pluto esta en @pluto; si no, el mensaje con el comando.
+  std::string depot = TempDir("neven_pluto_mgr_test");
+  std::string envdir = depot + "\\environments";
+  CreateDirectoryA(envdir.c_str(), nullptr);
+  envdir += "\\pluto";
+  std::string previous = GetEnvDynamic("JULIA_DEPOT_PATH");
+  bool had_previous = ::GetEnvironmentVariableA("JULIA_DEPOT_PATH", nullptr, 0) > 0;
+  SetEnvironmentVariableA("JULIA_DEPOT_PATH", depot.c_str());
+
+  std::string missing = rj2xcl::PlutoManager::Instance().PlutoMissingMessage();
+  EXPECT_EQ(missing, PlutoMissingMessage());
+
+  CreateDirectoryA(envdir.c_str(), nullptr);
+  std::string toml = envdir + "\\Project.toml";
+  HANDLE h = CreateFileA(toml.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+  ASSERT_NE(h, INVALID_HANDLE_VALUE);
+  const char* body = "[deps]\nPluto = \"c3e4\"\n";
+  DWORD w = 0;
+  WriteFile(h, body, static_cast<DWORD>(strlen(body)), &w, nullptr);
+  CloseHandle(h);
+  EXPECT_EQ(rj2xcl::PlutoManager::Instance().PlutoMissingMessage(), "");
+
+  SetEnvironmentVariableA("JULIA_DEPOT_PATH", had_previous ? previous.c_str() : nullptr);
+  DeleteFileA(toml.c_str());
+  RemoveDirectoryA(envdir.c_str());
+  RemoveDirectoryA((depot + "\\environments").c_str());
+  RemoveDirectoryA(depot.c_str());
 }
