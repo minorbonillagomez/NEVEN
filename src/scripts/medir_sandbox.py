@@ -116,6 +116,39 @@ def corpus_anyplot(base):
     return out
 
 
+PROPUESTA = """
+## Lectura y propuesta (pendiente de aprobacion del autor)
+
+Lo que hoy funciona y NO se bloquea: los snippets de Run Script (6), los codigos de las pruebas existentes (90 por
+3 lenguajes), los valores de parametros de texto de Data Lab (117) y los ejemplos de Run Script de la interfaz.
+
+Lo que se bloquearia (casos legitimos de hoy):
+- Los 7 ejemplos de `libreria/EJEMPLOS` que usan `subprocess`, backticks, `exec`, `paste`+`sys` o `source` fuera de NEVEN
+  (benchmark_latencia.py y .R, excel-scripting.jl y .r, excel_dashboard.jl, excel_data.jl, quarto_functions.py). Son
+  justo el tipo de codigo para el que existe la sandbox; no se propone ninguna excepcion.
+- La galeria de graficos (boton Run de `chart-gallery.js`, que manda el codigo del catalogo anyplot a
+  `/api/r|python|julia`): R 325 de 325 (todos empiezan con `library(ggplot2)` y `Sys.getenv("ANYPLOT_THEME")`),
+  Julia 325 de 325 (`get(ENV, "ANYPLOT_THEME", ...)`) y Python 117 de 2596 (`importlib.import_module`, `os.chdir`,
+  `shutil`, `urllib`, `os.environ`, ...). No se verifico si la galeria ejecuta hoy con exito esos scripts (requiere los
+  motores y la galeria en uso); la medicion solo dice que la sandbox los rechazaria.
+
+Excepciones necesarias para que la galeria siga igual: mas de 5 y varias amplias (por ejemplo permitir `library()` de
+una lista de paquetes, `do.call(`, `importlib.import_module(`, `os.chdir(`, `shutil.rmtree(`). El plan manda detenerse y
+pedir decision; ninguna esta aplicada (`EXCEPCIONES` vacia).
+
+Opciones para el autor:
+- A. Dejar la sandbox sin excepciones. Run Script, Data Lab y Data IA siguen igual; los scripts R y Julia de la galeria y
+  117 de Python dan error 403 «sandbox_bloqueado» con el motivo visible.
+- B. Lista de excepciones acotadas solo para lo que usa la galeria (R: `library()` de los paquetes del catalogo y
+  `Sys.getenv("ANYPLOT_THEME")`; Julia: `ENV["ANYPLOT_THEME"]`; Python: `importlib.import_module` de librerias de
+  graficos): unas 6 a 10 entradas, con el riesgo de que cualquier codigo con esas llamadas pase.
+- C. (la que recomiendo) La galeria deja de mandar el codigo desde el navegador: un endpoint nuevo
+  `/api/charts/run` recibe `chart_id`, lenguaje y libreria, lee el codigo del catalogo en el servidor y lo ejecuta sin
+  sandbox (es codigo propio del catalogo). El codigo editado a mano en la galeria sigue yendo a `/api/{lang}` y por la
+  sandbox. Cambia lo que ve el usuario solo si edita el codigo en la galeria (se bloquea si usa llamadas peligrosas).
+"""
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=OUT_DEFECTO)
@@ -168,6 +201,7 @@ def main(argv=None):
                 continue
             vistos[(l, w[0])] += 1
             L.append("- `%s` (%s, %s): %s" % (i, f, l, " | ".join(dict.fromkeys(w))))
+    L.append(PROPUESTA)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L) + "\n")
