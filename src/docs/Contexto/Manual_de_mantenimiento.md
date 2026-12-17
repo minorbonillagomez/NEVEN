@@ -596,7 +596,7 @@ En `neven-config.json`, cambiar `"sandboxEnabled": false`. **No recomendado en p
 | 15-abr-2026 | S-07: R network/env manipulation | url(), socketConnection(), Sys.setenv(), setwd() bloqueados |
 | 15-abr-2026 | P-01: Doble xlAutoOpen | Guard `static bool already_initialized` en xlAutoOpen |
 | 15-abr-2026 | P-02: Excel congelado al abrir | Timeout 30s para carga de archivos .R durante Init |
-| 15-abr-2026 | PERF: Julia sysimage | PackageCompiler.jl genera neven_julia.dll, cold start eliminado |
+| 15-abr-2026 | PERF: Julia sysimage | PackageCompiler.jl genera neven_julia.dll, cold start eliminado (nota 12-2026: la imagen pasó a ser opcional; ver mediciones de pluto-etapa0) |
 
 ---
 

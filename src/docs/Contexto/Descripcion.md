@@ -39,7 +39,7 @@
 | ControlR.exe | Ejecutable | Proceso hijo R 4.4.1 |
 | ControlJulia.exe | Ejecutable | Proceso hijo Julia 1.12.6 |
 | ControlPython.exe | Ejecutable | Proceso hijo Python 3.13 (Stable ABI) |
-| neven_julia.dll | Sysimage | Julia precompilada (~415 MB) |
+| neven_julia.dll | Imagen opcional | Imagen de Julia (~1 GiB), no requerida ni distribuida |
 | neven_http_server.py | Servidor | HTTP server para NEVEN Studio (puerto 5555) |
 | rag_engine.py | Módulo | RAG Engine con DuckDB + FastEmbed |
 | NEVEN-SIM.xll | DLL (XLL) | Módulo de Simulación Monte Carlo |

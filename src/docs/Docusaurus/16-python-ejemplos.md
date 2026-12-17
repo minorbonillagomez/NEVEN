@@ -275,5 +275,5 @@ Python se configura en `neven-config.json`:
 | Graficos desde Excel | Si (Plotly/ggplot) | No | Si (matplotlib) |
 | Integracion IA | No | No | Si (ai_functions) |
 | Quarto nativo | Si | Si | Si |
-| Startup rapido | Si | Si (sysimage) | Si |
+| Startup rapido | Si | Si | Si |
 | Data Lab wrappers | 18 funciones | 2 funciones | 3 funciones |

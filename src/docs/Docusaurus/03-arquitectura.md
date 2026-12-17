@@ -70,15 +70,11 @@ NEVEN integra tres motores de calculo como procesos hijo independientes:
 | **Julia 1.12.6** | `ControlJulia.exe` | `libjulia` embebida | Matematica, simulacion |
 | **Python 3.12** | `ControlPython.exe` | Stable ABI (`python3.dll`) | Data Science, IA, HTTP server |
 
-### Sysimage de Julia
+### Imagen de Julia (opcional)
 
-Julia tiene un cold-start de varios minutos la primera vez. Para eliminarlo, NEVEN precompila una sysimage personalizada:
+NEVEN no requiere la imagen de Julia (`neven_julia.dll`): el instalador no la genera ni la distribuye por defecto y no se le da mantenimiento. Cuesta ~1 GiB en disco, ~770 MB más de memoria en reposo y ~0,7-0,9 s más de arranque; deja `using CairoMakie` en ~0,002 s y el primer gráfico en ~0,8 s. No ayuda a las funciones `J.*` de NEVEN. Si falta o no coincide con la versión de Julia, ControlJulia arranca con `jl_init()` sin errores.
 
-```
-neven_julia.dll  (~415 MB)
-```
-
-La sysimage incluye todas las librerias J4XCL precompiladas. El tiempo de arranque se reduce de minutos a segundos.
+Sin imagen, el costo está en los paquetes de usuario: ver el aviso de la primera vez en [Funciones Julia](04-funciones-julia.md).
 
 ---
 
@@ -134,7 +130,7 @@ xlAutoOpen()
 | WebView2 en STA thread | COM apartment threading requerido |
 | TSV para Excel↔Pluto | Procesos separados, no comparten memoria |
 | Quarto como CreateProcess | No bloquea el pipe, timeout 60s |
-| Sysimage Julia (~415 MB) | Elimina cold-start de minutos a segundos |
+| Sin imagen de Julia (opcional) | La imagen no ayuda a las `J.*` y cuesta ~1 GiB y ~770 MB de memoria en reposo; el respaldo es `jl_init()` |
 | DuckDB para RAG y DataLab | SQL + vectores en un solo engine local, sin servidor |
 
 ---

@@ -13,7 +13,7 @@ NEVEN integra tres motores de lenguaje (R, Julia, Python). Cada uno puede actual
 | Motor | Gestor recomendado | Comando de actualización | Requiere acción post-actualización |
 |:---|:---|:---|:---|
 | R | winget | `winget upgrade --id RProject.R` | Ninguna — automático |
-| Julia | juliaup | `juliaup update` | Reconstruir sysimage (opcional) |
+| Julia | juliaup | `juliaup update` | Nada (la imagen opcional, si la usa, se reconstruye) |
 | Python | winget | `winget upgrade --id Python.Python.3.13` | Ninguna — automático |
 
 ---
@@ -76,26 +76,26 @@ Retorna algo como: `"1.12.6"`
 
 ### Notas técnicas
 
-- Después de actualizar Julia, NEVEN detecta automáticamente que la sysimage (`neven_julia.dll`) fue compilada con una versión anterior y usa **init estándar** (JIT). No ocurre ningún crash.
-- El **primer cálculo Julia** por sesión tardará 1-5 minutos mientras el JIT compila las funciones. Los cálculos siguientes son instantáneos.
-- Para eliminar ese retraso, reconstruir la sysimage (ver sección 2.1).
+- Si usa la imagen opcional (`neven_julia.dll`) y actualiza Julia, NEVEN detecta que fue compilada con otra versión y usa **init estándar** (`jl_init()`). No ocurre ningún crash. Sin imagen siempre arranca así.
+- La primera llamada a una función `J.*` tarda 5-6 s en cada sesión (compila el código de NEVEN), con o sin imagen. Las siguientes tardan milisegundos.
+- Los paquetes de usuario (DataFrames, Distributions, CairoMakie) se compilan la primera vez que se usan en un depot nuevo: hasta ~10 minutos, una sola vez.
 
-### 2.1 Reconstruir la sysimage después de actualizar Julia
+### 2.1 Reconstruir la imagen opcional después de actualizar Julia
 
-La sysimage precalcula el JIT y elimina el retraso del primer uso. Es **opcional** pero recomendada.
+La imagen es **opcional, avanzada y sin mantenimiento**. Ahorra compilar los paquetes de usuario en cada sesión (`using CairoMakie` ~0,002 s frente a ~3,5 s; primer gráfico ~0,8 s frente a ~11-14 s) y cuesta ~1 GiB, ~770 MB de memoria en reposo y ~0,7-0,9 s de arranque. No ayuda a las funciones `J.*` de NEVEN.
 
 **Opción A — Botón del Ribbon (más fácil):**
-1. Ribbon NEVEN → grupo **Notebooks** → botón **Sysimage**
+1. Ribbon NEVEN → grupo **Notebooks** → botón **Sysimage** (genera la imagen opcional)
 2. Confirmar el diálogo → esperar 5-10 minutos → reiniciar Excel
 
 **Opción B — Línea de comandos:**
 ```powershell
 $env:NEVEN_HOME = "C:\NEVEN\"
-julia "C:\NEVEN\startup\build-julia-sysimage.jl"
+julia "C:\NEVEN\scripts\build-julia-sysimage.jl"
 # Al terminar, reiniciar Excel
 ```
 
-La sysimage nueva quedará en `C:\NEVEN\neven_julia.dll` y se activará automáticamente la próxima vez que abra Excel.
+La imagen nueva quedará en `C:\NEVEN\neven_julia.dll` y se activará automáticamente la próxima vez que abra Excel.
 
 ---
 
@@ -153,7 +153,7 @@ Los paquetes que NEVEN usa internamente (plm, AER, sandwich, vars, etc.) están 
 
 O en la consola Julia del Ribbon.
 
-**Nota:** Si instala paquetes nuevos, la sysimage quedará desactualizada. Reconstruirla con el botón **Sysimage** del Ribbon para que los nuevos paquetes tengan startup rápido.
+**Nota:** Si instala paquetes nuevos y usa la imagen opcional, esta no los incluye: se compilan la primera vez que se usan (una vez por depot).
 
 ---
 
@@ -200,18 +200,18 @@ Retorna un resumen de conexión, versión y funciones registradas de los 3 motor
 
 ### Julia muy lenta en el primer cálculo
 
-Normal — es el JIT compilando. Solución: reconstruir sysimage con el botón **Sysimage** del Ribbon.
+Normal si es la primera vez que usa un paquete de Julia en un depot nuevo: se compila (hasta ~10 minutos, una sola vez). La primera llamada a una función `J.*` tarda 5-6 s en cada sesión.
 
 ### Julia crashea al cargar
 
-La sysimage es incompatible con la versión de Julia instalada. NEVEN lo detecta y usa init estándar automáticamente. Si el crash persiste:
+La imagen opcional es incompatible con la versión de Julia instalada. NEVEN lo detecta y usa init estándar automáticamente. Si el crash persiste:
 
 ```powershell
-# Desactivar la sysimage manualmente:
+# Desactivar la imagen manualmente:
 Rename-Item "C:\NEVEN\neven_julia.dll" "C:\NEVEN\neven_julia.dll.bak"
 ```
 
-Luego reconstruirla con el botón del Ribbon.
+Luego, si la quiere, reconstruirla con el botón del Ribbon.
 
 ### Error "motor no disponible" en Excel
 

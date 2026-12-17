@@ -73,8 +73,8 @@ regsvr32 "C:\NEVEN\NEVENRibbon.dll"
 **Causa:** Julia no termino de procesar el startup script antes de recibir la llamada.
 
 **Solucion:** Esperar 15 segundos despues de abrir Excel (el timer de recarga diferida necesita tiempo). Si persiste:
-- Verificar que `C:\NEVEN\neven_julia.dll` (sysimage) existe
-- Sin sysimage, Julia tarda minutos en arrancar via JIT
+- Julia no necesita imagen: sin `C:\NEVEN\neven_julia.dll` arranca con `jl_init()` (~0,3 s hasta responder, ~3 s hasta poder usar las funciones)
+- Si el primer uso de un paquete de Julia esta compilando (hasta ~10 min en un depot nuevo, una sola vez), esperar a que termine
 
 ------------------------------------------------------------------------
 
@@ -91,20 +91,20 @@ regsvr32 "C:\NEVEN\NEVENRibbon.dll"
 
 ------------------------------------------------------------------------
 
-## 6. Regenerar la sysimage de Julia
+## 6. Regenerar la imagen opcional de Julia
 
-**Cuando:** Despues de actualizar Julia, modificar startup.jl, o si la sysimage se corrompe.
+**Cuando:** solo si decidio usar la imagen opcional (no es requisito, no se distribuye y no tiene mantenimiento): despues de actualizar Julia, modificar startup.jl, o si se corrompe. Alternativa: borrarla; ControlJulia arranca con `jl_init()`.
 
 ```powershell
 # Cerrar Excel primero
 Stop-Process -Name "EXCEL","ControlR","ControlJulia","julia" -Force -ErrorAction SilentlyContinue
 
-# Generar sysimage (tarda 5-10 minutos)
+# Generar la imagen (tarda 5-10 minutos)
 $env:NEVEN_HOME = "C:\NEVEN\"
 julia "scripts\build-julia-sysimage.jl"
 ```
 
-**Resultado:** `C:\NEVEN\neven_julia.dll` (~415 MB). Julia arrancara en 1-2 segundos.
+**Resultado:** `C:\NEVEN\neven_julia.dll` (la imagen medida pesa ~1 GiB). Julia arranca ~0,7-0,9 s mas lento que sin imagen, con `using` de paquetes y primer grafico mas rapidos.
 
 ------------------------------------------------------------------------
 

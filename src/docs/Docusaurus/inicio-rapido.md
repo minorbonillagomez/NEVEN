@@ -208,7 +208,7 @@ Si tienes Julia instalada:
 | `J.Optimizar` | Gradiente, Newton, simplex |
 
 :::note
-Julia tarda ~5 segundos en cargar gracias a la sysimage precompilada (`neven_julia.dll`).
+Julia queda lista unos 3 s después de abrir Excel, sin necesidad de la imagen opcional (`neven_julia.dll`). La primera llamada a una función `J.*` tarda 5-6 s; el primer uso de paquetes de Julia en un depot nuevo puede tardar hasta ~10 minutos, una sola vez.
 :::
 
 ---

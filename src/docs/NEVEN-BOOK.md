@@ -548,16 +548,18 @@ Julia 1.12.6 cambió \~50 funciones de API respecto a Julia 0.6 (la versión que
 // jl_current_exception() → nueva firma
 ```
 
-### 8.2 Sysimage precompilada
+### 8.2 Imagen de Julia (opcional)
 
-Para eliminar el cold start de Julia (JIT compilation tarda 1-5 minutos), NEVEN genera una sysimage precompilada:
+NEVEN no requiere la imagen de Julia (`neven_julia.dll`): el instalador no la genera ni la distribuye por defecto y no se le da mantenimiento. Cuesta ~1 GiB en disco, ~770 MB más de memoria en reposo y ~0,7-0,9 s más de arranque; deja `using CairoMakie` en ~0,002 s y el primer gráfico en ~0,8 s. No ayuda a las funciones `J.*` de NEVEN. Si falta o no coincide con la versión de Julia, ControlJulia arranca con `jl_init()` sin errores.
 
 ``` bash
 julia scripts/build-julia-sysimage.jl
-# Genera: C:\NEVEN\neven_julia.dll (~415 MB)
+# Genera: C:\NEVEN\neven_julia.dll (~1 GiB)
 ```
 
-`ControlJulia.exe` detecta si existe `neven_julia.dll` en su directorio: - Si existe: `jl_init_with_image("C:/NEVEN", "neven_julia.dll")` → Julia arranca en \~1-2 segundos - Si no existe: `jl_init()` estándar → Julia arranca en \~1-5 minutos
+`ControlJulia.exe` detecta si existe `neven_julia.dll` en su directorio: - Si existe y su versión coincide: `jl_init_with_image("C:/NEVEN", "neven_julia.dll")` → Julia responde en ~1 s y queda lista a los ~4,5 s - Si no existe o no coincide: `jl_init()` estándar → responde en ~0,3 s y queda lista a los ~3 s
+
+**Costo de la primera vez (Julia).** Las funciones `J.*` de NEVEN tardan 5-6 s en su primera llamada de cada sesión de Julia (compilan el código propio de NEVEN), con o sin imagen. Los paquetes de usuario (DataFrames, Distributions, CairoMakie) se compilan la primera vez que se usan en un depot de Julia nuevo: hasta ~10 minutos, una sola vez (cota medida con depot vacío: DataFrames 96-114 s, Distributions 20-31 s, CairoMakie 370-389 s, más ~80 s en la primera carga de los `.jl` por compilar dependencias de la stdlib). Después, en cada sesión de Julia, `using CairoMakie` tarda ~3,3-3,6 s y el primer gráfico ~10,8-13,9 s. Es el costo normal. Medido en una sola máquina (`.agents/tasks/pluto-etapa0/mediciones.md`).
 
 ### 8.3 Librería J4XCL
 
@@ -1527,11 +1529,11 @@ scripts/rebuild-r-libs.ps1
 
 Usa `dumpbin` + `lib` para generar las librerías de importación desde las DLLs de R 4.4.1.
 
-### 20.6 Julia sysimage
+### 20.6 Imagen de Julia (opcional, avanzada)
 
 ``` bash
 julia scripts/build-julia-sysimage.jl
-# Genera C:\NEVEN\neven_julia.dll (~415 MB)
+# Genera C:\NEVEN\neven_julia.dll (~1 GiB)
 # Tarda 5-10 minutos
 ```
 

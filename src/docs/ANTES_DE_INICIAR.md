@@ -46,22 +46,16 @@ NEVEN necesita al menos un motor de lenguaje instalado en su máquina:
 ### Tiempo de arranque
 
 - **Con R:** Excel abre en 5-10 segundos (R conecta rápidamente)
-- **Con Julia (sin sysimage):** La primera llamada a Julia puede tardar 1-5 minutos mientras compila (JIT). Esto es normal y solo ocurre una vez por sesión.
-- **Con Julia (con sysimage):** Arranque instantáneo (~1 segundo).
+- **Con Julia (sin imagen, el caso normal):** ControlJulia responde en ~0,3 s y las funciones `J.*` están listas a los ~3 s. La primera llamada a una función `J.*` tarda 5-6 s en cada sesión de Julia.
+- **Con Julia (con la imagen opcional):** responde en ~1 s y queda listo a los ~4,5 s.
 
-### Generar la sysimage de Julia (recomendado)
+### Costo de la primera vez con paquetes de Julia
+**Costo de la primera vez (Julia).** Las funciones `J.*` de NEVEN tardan 5-6 s en su primera llamada de cada sesión de Julia (compilan el código propio de NEVEN), con o sin imagen. Los paquetes de usuario (DataFrames, Distributions, CairoMakie) se compilan la primera vez que se usan en un depot de Julia nuevo: hasta ~10 minutos, una sola vez (cota medida con depot vacío: DataFrames 96-114 s, Distributions 20-31 s, CairoMakie 370-389 s, más ~80 s en la primera carga de los `.jl` por compilar dependencias de la stdlib). Después, en cada sesión de Julia, `using CairoMakie` tarda ~3,3-3,6 s y el primer gráfico ~10,8-13,9 s. Es el costo normal. Medido en una sola máquina (`.agents/tasks/pluto-etapa0/mediciones.md`).
 
-**Durante la instalación**, NEVEN le preguntará si desea generar la sysimage de Julia. Esto tarda 5-10 minutos pero elimina el tiempo de espera en la primera llamada de cada sesión. **Se recomienda aceptar.**
+### Imagen de Julia (opcional, avanzada)
+NEVEN no requiere la imagen de Julia (`neven_julia.dll`): el instalador no la genera ni la distribuye por defecto y no se le da mantenimiento. Cuesta ~1 GiB en disco, ~770 MB más de memoria en reposo y ~0,7-0,9 s más de arranque; deja `using CairoMakie` en ~0,002 s y el primer gráfico en ~0,8 s. No ayuda a las funciones `J.*` de NEVEN. Si falta o no coincide con la versión de Julia, ControlJulia arranca con `jl_init()` sin errores.
 
-Si declinó durante la instalación, puede generarla después ejecutando:
-
-```powershell
-julia C:\NEVEN\scripts\build-julia-sysimage.jl
-```
-
-Este proceso genera `C:\NEVEN\neven_julia.dll` (~415 MB). Solo necesita hacerlo una vez (o cuando actualice Julia).
-
-**Nota:** Puede usar NEVEN con Julia sin la sysimage — simplemente la primera llamada de cada sesión tardará más. La sysimage es una optimización de rendimiento, no un requisito.
+Si la quiere: `Install-NEVEN.ps1 -GenerarSysimage` o `julia C:\NEVEN\scripts\build-julia-sysimage.jl` (5-10 minutos, con Excel cerrado).
 
 ### Verificación rápida
 
@@ -136,7 +130,7 @@ Si recibe un archivo Excel de una fuente no confiable que contiene fórmulas NEV
 |:---|:---|:---|
 | `#NOMBRE?` en todas las fórmulas | XLL no cargó | Cerrar Excel completamente, esperar 5 segundos, reabrir |
 | Excel se congela al abrir | Proceso zombie en puerto 1234 | Abrir Task Manager → matar `julia.exe` → reabrir Excel |
-| Julia tarda minutos | Primera compilación JIT (sin sysimage) | Esperar — solo ocurre una vez por sesión |
+| Julia tarda minutos | Primer uso de un paquete de Julia (DataFrames, Distributions, CairoMakie) en un depot nuevo | Esperar: hasta ~10 min, una sola vez por depot |
 | "R service unavailable" | R no está instalado o no fue detectado | Verificar instalación de R. Reiniciar Excel |
 | Sandbox bloquea código legítimo | El sandbox es conservador por diseño | Para desarrollo: editar `neven-config.json` → `"sandboxEnabled": false` |
 | Gráficos no se abren | WebView2 no disponible | Verificar Windows 10+. Instalar Edge si fue removido |
@@ -170,7 +164,8 @@ Documents\NEVEN\
 | Operación | Tiempo esperado | Notas |
 |:---|:---|:---|
 | Abrir Excel (con R) | 5-10 segundos | Normal |
-| Primera llamada Julia (sin sysimage) | 1-5 minutos | Solo la primera vez por sesión |
+| Primera llamada a una función `J.*` | 5-6 segundos | En cada sesión de Julia (compila el código de NEVEN) |
+| Primer uso de un paquete de Julia en un depot nuevo | hasta ~10 minutos | Una sola vez por depot (cota medida) |
 | Llamada típica R (regresión, ACP) | < 1 segundo | Depende del tamaño de datos |
 | Llamada típica Julia (álgebra, EDO) | < 1 segundo | Después del JIT |
 | Dashboard interactivo | 2-5 segundos | Genera HTML + abre visor |

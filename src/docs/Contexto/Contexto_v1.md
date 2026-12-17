@@ -302,7 +302,7 @@ C:\NEVEN\
 ├── NEVENRibbon.dll           # COM Add-in (Ribbon)
 ├── ControlR.exe              # Proceso hijo R
 ├── ControlJulia.exe          # Proceso hijo Julia
-├── neven_julia.dll           # Sysimage Julia (~415 MB, arranque en 1-2s)
+├── neven_julia.dll           # Imagen de Julia opcional (~1 GiB; no se distribuye)
 ├── neven-config.json         # Configuración global
 ├── neven-languages.json      # Definición de lenguajes
 ├── startup/
@@ -419,7 +419,7 @@ Estos cambios son esenciales para el funcionamiento. Revertir cualquiera rompe e
 | Junction C:\Quarto | Workaround para bug de Sass con espacios en ruta |
 | CommandBar + Ribbon COM separado | XLL puro no puede registrar Ribbon sin COM Add-in |
 | Python deprecado (OFF por defecto) | Causaba hangs. R+Julia cubren todos los casos de uso |
-| Julia sysimage precompilada | PackageCompiler.jl genera neven_julia.dll (~415MB), cold start eliminado |
+| Imagen de Julia opcional | PackageCompiler.jl puede generar neven_julia.dll (~1 GiB); no es requisito ni se distribuye. No ayuda a las `J.*` de NEVEN; ahorra compilar paquetes de usuario en cada sesión |
 
 ---
 
@@ -471,7 +471,7 @@ Estos cambios son esenciales para el funcionamiento. Revertir cualquiera rompe e
 | Excel se congela al abrir | Matar procesos zombie: `Stop-Process -Name "EXCEL","ControlR","ControlJulia" -Force` |
 | Ribbon no aparece | Limpiar `HKCU:\...\Resiliency\DisabledItems`, re-registrar `regsvr32 NEVENRibbon.dll` |
 | `#NOMBRE?` en funciones | Verificar XLL cargado en Archivo→Opciones→Complementos |
-| Julia "read error" | Esperar 15s (timer de recarga diferida) o verificar sysimage |
+| Julia "read error" | Esperar 15s (timer de recarga diferida) o verificar que Julia arrancó (la imagen no es necesaria) |
 | Paquetes R faltantes | `=NEVEN.r("install.packages('paquete', repos='https://cran.r-project.org')")` |
 | WebView2 no disponible | Verificar Edge WebView2 Runtime instalado |
 | `R.Pivot` no abre viewer | Envolver: `=NEVEN.v(R.Pivot(rango, tipo))` |

@@ -178,7 +178,7 @@ Módulo XLL separado con 114 tests para simulación estocástica.
 | Aspecto | BERT | NEVEN v3.2 |
 |:---|:---|:---|
 | Arranque R | ~2s | ~2s (paridad) |
-| Arranque Julia | ~5 min (JIT) | **<5s** (sysimage) |
+| Arranque Julia | ~5 min (JIT) | **~3 s** hasta poder usar, sin imagen |
 | Arranque Python | N/A | **<1s** |
 | HTTP Server | N/A | Persistente (puerto 5555) |
 | Timeout configurable | No | Sí (per-language) |

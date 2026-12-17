@@ -471,7 +471,7 @@ Divide un dataset en muestras de entrenamiento y prueba.
 Todas las funciones Julia se invocan con el prefijo `=J.` seguido del nombre corto (alias).
 
 :::info Rendimiento
-NEVEN incluye una sysimage precompilada de Julia (`neven_julia.dll`, 415MB) que reduce el tiempo de inicio de minutos a segundos.
+NEVEN no requiere la imagen de Julia (`neven_julia.dll`, opcional). La primera llamada a una función `J.*` tarda 5-6 s en cada sesión de Julia; el primer uso de paquetes de usuario en un depot nuevo puede tardar hasta ~10 minutos, una sola vez.
 :::
 
 ### Álgebra Lineal — J.Algebra

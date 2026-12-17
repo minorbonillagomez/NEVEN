@@ -124,7 +124,7 @@ Panel lateral con 7 tabs:
 
 | Aspecto | BERT | NEVEN v3.2 |
 |:---|:---|:---|
-| Arranque Julia | ~5 min | **<5s** (sysimage) |
+| Arranque Julia | ~5 min | **~3 s** hasta poder usar, sin imagen |
 | Arranque Python | N/A | **<1s** |
 | Recálculo paralelo | Unsafe | **Safe** |
 

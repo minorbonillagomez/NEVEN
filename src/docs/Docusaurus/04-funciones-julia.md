@@ -15,9 +15,11 @@ $
 
 ## 4.0 Activacion de Julia
 
-Gracias a la sysimage precompilada (`neven_julia.dll`, ~415 MB), Julia arranca en segundos en lugar de minutos. Las funciones `=J.*` quedan disponibles automaticamente al abrir Excel.
+Julia arranca sin necesidad de imagen precompilada: ControlJulia responde en ~0,3 s y las funciones `=J.*` quedan listas a los ~3 s de abrir Excel. La primera llamada a una función `J.*` tarda 5-6 s en cada sesión de Julia (compila el código propio de NEVEN); las siguientes tardan milisegundos.
 
-> Si es la primera instalacion o la sysimage no esta presente, Julia compilara sus funciones la primera vez (puede tomar 1-2 minutos). Las ejecuciones siguientes son inmediatas.
+> **Costo de la primera vez (Julia).** Las funciones `J.*` de NEVEN tardan 5-6 s en su primera llamada de cada sesión de Julia (compilan el código propio de NEVEN), con o sin imagen. Los paquetes de usuario (DataFrames, Distributions, CairoMakie) se compilan la primera vez que se usan en un depot de Julia nuevo: hasta ~10 minutos, una sola vez (cota medida con depot vacío: DataFrames 96-114 s, Distributions 20-31 s, CairoMakie 370-389 s, más ~80 s en la primera carga de los `.jl` por compilar dependencias de la stdlib). Después, en cada sesión de Julia, `using CairoMakie` tarda ~3,3-3,6 s y el primer gráfico ~10,8-13,9 s. Es el costo normal. Medido en una sola máquina (`.agents/tasks/pluto-etapa0/mediciones.md`).
+
+> La imagen es una optimización opcional y avanzada. NEVEN no requiere la imagen de Julia (`neven_julia.dll`): el instalador no la genera ni la distribuye por defecto y no se le da mantenimiento. Cuesta ~1 GiB en disco, ~770 MB más de memoria en reposo y ~0,7-0,9 s más de arranque; deja `using CairoMakie` en ~0,002 s y el primer gráfico en ~0,8 s. No ayuda a las funciones `J.*` de NEVEN. Si falta o no coincide con la versión de Julia, ControlJulia arranca con `jl_init()` sin errores.
 
 > **Ejecucion directa:** Use `=NEVEN.j("codigo")` para ejecutar Julia sin necesidad de funciones registradas. Ejemplo: `=NEVEN.j("sqrt(144)")` retorna 12.
 
