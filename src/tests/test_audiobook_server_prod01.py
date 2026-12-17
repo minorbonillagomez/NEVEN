@@ -92,7 +92,9 @@ def _kill_tree(pid):
 
 def _listeners(pid, port):
     """Direcciones locales en LISTENING del proceso pid en el puerto dado."""
-    out = subprocess.run(["netstat", "-ano", "-p", "tcp"], capture_output=True, text=True).stdout
+    # netstat escribe en la pagina de codigos de la consola (no UTF-8): se leen bytes.
+    raw = subprocess.run(["netstat", "-ano", "-p", "tcp"], capture_output=True).stdout
+    out = raw.decode("utf-8", errors="replace")
     found = []
     for line in out.splitlines():
         parts = line.split()
