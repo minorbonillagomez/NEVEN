@@ -1,0 +1,101 @@
+{
+    "commit":  "dfb2fa9",
+    "branch":  "integracion-previo-pluto",
+    "base":  "0bf6f6f",
+    "generated":  "2026-12-17 12:49:35",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_integracion_20261217-1249",
+    "nevenConfigModified":  false,
+    "files":  [
+                  {
+                      "name":  "NEVEN64.xll",
+                      "mode":  "COPY",
+                      "repoPath":  "(compilado) F:\\ANTIGRAVITY\\2026\\NEVEN_build_integracion\\Dist\\NEVEN64.xll",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\integracion-previo-pluto\\deploy\\files\\NEVEN64.xll",
+                      "destination":  "C:\\NEVEN\\NEVEN64.xll",
+                      "sourceSha256":  "2198CCB2D4CA1F74E8FD877E168026B3121789EFD40CB7E53DF1DC99789E8817",
+                      "destSha256Current":  "1BB74C6CF068CAB103C312BD69A656D9D44064959A674E093C06893CDBC16486",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "ControlJulia.exe",
+                      "mode":  "COPY",
+                      "repoPath":  "(compilado) F:\\ANTIGRAVITY\\2026\\NEVEN_build_integracion\\Dist\\ControlJulia.exe",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\integracion-previo-pluto\\deploy\\files\\ControlJulia.exe",
+                      "destination":  "C:\\NEVEN\\ControlJulia.exe",
+                      "sourceSha256":  "73B0A2397C0014988D3AAD8B23BC400933B6B343F35CABE8CA1332E1AFE4BA87",
+                      "destSha256Current":  "E1D37EF7BFA2DB7F9EC8597A24A916944517E1DFE4A7F37EEBDAF51B9A96F125",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "R4XCL-0-UT-Ayuda.R",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-0-UT-Ayuda.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\integracion-previo-pluto\\deploy\\files\\functions__R4XCL-0-UT-Ayuda.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-0-UT-Ayuda.R",
+                      "sourceSha256":  "BAC8DB97DF41D15D735D9570D5DDAB8B646AE61B1D551C751B33779C160262D0",
+                      "destSha256Current":  "4EDFE561BB01ECD0C33222F3B4FB9E909D887197A12799BF9E15AB48650474D8",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "LEEME.md",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\skills\\neven-crear-funcion\\scripts\\vendor\\LEEME.md",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\integracion-previo-pluto\\deploy\\files\\skills__neven-crear-funcion__scripts__vendor__LEEME.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\LEEME.md",
+                      "sourceSha256":  "6B8896EFE7140BC3E83947188FEBE439E12D64D86455B1D65422C4E35BCA0A4D",
+                      "destSha256Current":  "4665404F2182A00FE852A01117FC8F832084957CFEF9FC4BA23FD13B9305BF13",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "listar_funciones_excel.py",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\skills\\neven-crear-funcion\\scripts\\vendor\\listar_funciones_excel.py",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\integracion-previo-pluto\\deploy\\files\\skills__neven-crear-funcion__scripts__vendor__listar_funciones_excel.py",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\listar_funciones_excel.py",
+                      "sourceSha256":  "60234B41838DA0318AE06B73A549F9B7C033C1FD3DF7E8F2DA243BC3DABA622C",
+                      "destSha256Current":  "A7A66CBAED549B5E9864F041D25D8F7FB35C470A2B63F8ADDB3AD620F0D53CCF",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "neven_lint_allowlist.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\skills\\neven-crear-funcion\\scripts\\vendor\\neven_lint_allowlist.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\integracion-previo-pluto\\deploy\\files\\skills__neven-crear-funcion__scripts__vendor__neven_lint_allowlist.json",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\neven_lint_allowlist.json",
+                      "sourceSha256":  "E1342323B2CD9453A05813BC1826D95C21A9B5DD70C9283A29003CB36BE3D2AE",
+                      "destSha256Current":  "D5EA6DF3996DEC5922C1523D753467849BBE2F18847A9D9EB5C5011BDDC305CE",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "neven_lint.py",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\skills\\neven-crear-funcion\\scripts\\vendor\\neven_lint.py",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\integracion-previo-pluto\\deploy\\files\\skills__neven-crear-funcion__scripts__vendor__neven_lint.py",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\neven_lint.py",
+                      "sourceSha256":  "5F83AD75EF9FAB9EBCD6CC13246D1BF72E3B19C9F6F09AECB9B7AA1218D78395",
+                      "destSha256Current":  "C2676E46C74ECB0A08524957319C2227D87CA34261CDB02FD2C6F940D8B86923",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "librerias.md",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\skills\\neven-crear-funcion\\references\\librerias.md",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\integracion-previo-pluto\\deploy\\files\\skills__neven-crear-funcion__references__librerias.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\references\\librerias.md",
+                      "sourceSha256":  "4559800BD906CAC269AF997788B26677AD81056E00EC21A146265BB8103FA424",
+                      "destSha256Current":  "764E6EE6CCEDC40667481FDEB16D18CB5064A146DBD8AED1835ECEA60A9E7A6A",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "evaluar_entorno.py",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\skills\\neven-crear-funcion\\scripts\\evaluar_entorno.py",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\integracion-previo-pluto\\deploy\\files\\skills__neven-crear-funcion__scripts__evaluar_entorno.py",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\evaluar_entorno.py",
+                      "sourceSha256":  "69316533B912712B8FFFF5075E947354667C28C93184B68488A63F47773EBCD5",
+                      "destSha256Current":  "9852E309C7A405763D1F15D549890014B5B1AC8B13FDAA881BC8EBF5CE632E6D",
+                      "destinoExistiaHoy":  true
+                  }
+              ]
+}

@@ -1,0 +1,49 @@
+### Deploy-NEVEN.ps1 -DryRun
+== DRY RUN: no se modifica nada ==
+[backup] C:\NEVEN\NEVEN64.xll -> C:\NEVEN_backup_integracion_20261217-1249\NEVEN64.xll
+[backup] C:\NEVEN\ControlJulia.exe -> C:\NEVEN_backup_integracion_20261217-1249\ControlJulia.exe
+[backup] C:\NEVEN\functions\R4XCL-0-UT-Ayuda.R -> C:\NEVEN_backup_integracion_20261217-1249\functions\R4XCL-0-UT-Ayuda.R
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\LEEME.md -> C:\NEVEN_backup_integracion_20261217-1249\skills\neven-crear-funcion\scripts\vendor\LEEME.md
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py -> C:\NEVEN_backup_integracion_20261217-1249\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint_allowlist.json -> C:\NEVEN_backup_integracion_20261217-1249\skills\neven-crear-funcion\scripts\vendor\neven_lint_allowlist.json
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint.py -> C:\NEVEN_backup_integracion_20261217-1249\skills\neven-crear-funcion\scripts\vendor\neven_lint.py
+[backup] C:\NEVEN\skills\neven-crear-funcion\references\librerias.md -> C:\NEVEN_backup_integracion_20261217-1249\skills\neven-crear-funcion\references\librerias.md
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\evaluar_entorno.py -> C:\NEVEN_backup_integracion_20261217-1249\skills\neven-crear-funcion\scripts\evaluar_entorno.py
+[copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\integracion-previo-pluto\deploy\files\NEVEN64.xll -> C:\NEVEN\NEVEN64.xll  hash previo 1BB74C6CF068  hash nuevo 2198CCB2D4CA
+[copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\integracion-previo-pluto\deploy\files\ControlJulia.exe -> C:\NEVEN\ControlJulia.exe  hash previo E1D37EF7BFA2  hash nuevo 73B0A2397C00
+[copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\integracion-previo-pluto\deploy\files\functions__R4XCL-0-UT-Ayuda.R -> C:\NEVEN\functions\R4XCL-0-UT-Ayuda.R  hash previo 4EDFE561BB01  hash nuevo BAC8DB97DF41
+[copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\integracion-previo-pluto\deploy\files\skills__neven-crear-funcion__scripts__vendor__LEEME.md -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\LEEME.md  hash previo 4665404F2182  hash nuevo 6B8896EFE714
+[copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\integracion-previo-pluto\deploy\files\skills__neven-crear-funcion__scripts__vendor__listar_funciones_excel.py -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py  hash previo A7A66CBAED54  hash nuevo 60234B41838D
+[copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\integracion-previo-pluto\deploy\files\skills__neven-crear-funcion__scripts__vendor__neven_lint_allowlist.json -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint_allowlist.json  hash previo D5EA6DF3996D  hash nuevo E1342323B2CD
+[copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\integracion-previo-pluto\deploy\files\skills__neven-crear-funcion__scripts__vendor__neven_lint.py -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint.py  hash previo C2676E46C74E  hash nuevo 5F83AD75EF9F
+[copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\integracion-previo-pluto\deploy\files\skills__neven-crear-funcion__references__librerias.md -> C:\NEVEN\skills\neven-crear-funcion\references\librerias.md  hash previo 764E6EE6CCED  hash nuevo 4559800BD906
+[copy] F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\integracion-previo-pluto\deploy\files\skills__neven-crear-funcion__scripts__evaluar_entorno.py -> C:\NEVEN\skills\neven-crear-funcion\scripts\evaluar_entorno.py  hash previo 9852E309C7A4  hash nuevo 69316533B912
+[limpiar] C:\NEVEN\startup\__pycache__
+[limpiar] C:\NEVEN\TaskPane\__pycache__
+[limpiar] C:\NEVEN\skills\neven-crear-funcion\scripts\__pycache__
+[limpiar] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\__pycache__
+DRY RUN completado: sin errores.
+rc=0
+
+### Deploy-NEVEN.ps1 -Rollback -DryRun
+== DRY RUN: no se modifica nada ==
+AVISO: el backup aun no existe (se crea en el despliegue real): C:\NEVEN_backup_integracion_20261217-1249
+[restore] C:\NEVEN_backup_integracion_20261217-1249\NEVEN64.xll -> C:\NEVEN\NEVEN64.xll  hash 1BB74C6CF068
+[restore] C:\NEVEN_backup_integracion_20261217-1249\ControlJulia.exe -> C:\NEVEN\ControlJulia.exe  hash E1D37EF7BFA2
+[restore] C:\NEVEN_backup_integracion_20261217-1249\functions\R4XCL-0-UT-Ayuda.R -> C:\NEVEN\functions\R4XCL-0-UT-Ayuda.R  hash 4EDFE561BB01
+[restore] C:\NEVEN_backup_integracion_20261217-1249\skills\neven-crear-funcion\scripts\vendor\LEEME.md -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\LEEME.md  hash 4665404F2182
+[restore] C:\NEVEN_backup_integracion_20261217-1249\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py  hash A7A66CBAED54
+[restore] C:\NEVEN_backup_integracion_20261217-1249\skills\neven-crear-funcion\scripts\vendor\neven_lint_allowlist.json -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint_allowlist.json  hash D5EA6DF3996D
+[restore] C:\NEVEN_backup_integracion_20261217-1249\skills\neven-crear-funcion\scripts\vendor\neven_lint.py -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint.py  hash C2676E46C74E
+[restore] C:\NEVEN_backup_integracion_20261217-1249\skills\neven-crear-funcion\references\librerias.md -> C:\NEVEN\skills\neven-crear-funcion\references\librerias.md  hash 764E6EE6CCED
+[restore] C:\NEVEN_backup_integracion_20261217-1249\skills\neven-crear-funcion\scripts\evaluar_entorno.py -> C:\NEVEN\skills\neven-crear-funcion\scripts\evaluar_entorno.py  hash 9852E309C7A4
+[limpiar] C:\NEVEN\startup\__pycache__
+[limpiar] C:\NEVEN\TaskPane\__pycache__
+[limpiar] C:\NEVEN\skills\neven-crear-funcion\scripts\__pycache__
+[limpiar] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\__pycache__
+DRY RUN completado: sin errores.
+rc=0
+
+### Sin -DryRun ni -Aprobado (debe rechazar)
+ERROR: Indique -DryRun (no modifica nada) o -Aprobado (real, solo con la aprobacion del autor).
+rc=1
