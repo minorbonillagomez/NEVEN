@@ -2,7 +2,7 @@
 # Carga los .jl de una carpeta en el orden de AutoLoader/LoadFunctionFiles (FindFirstFile en NTFS:
 # nombre sin distinguir mayusculas) y evalua cada funcion con entradas fijas.
 # Uso para regenerar julia_antes.json desde el arbol base:
-#   julia -J C:\NEVEN\neven_julia.dll julia_harness.jl <carpeta JULIA> <salida.json>
+#   julia julia_harness.jl   (anteponer -J C:\NEVEN\neven_julia.dll solo si esa imagen opcional existe) <carpeta JULIA> <salida.json>
 
 const OMITIR_CARGA = ("NEVEN-export-data.jl",)
 

@@ -1,6 +1,6 @@
 # Nombres nuevos de las funciones Julia (FEAT-003): el nombre nuevo es la funcion y el anterior es un alias que
 # devuelve lo mismo. Ejecutar con la sysimage de NEVEN:
-#   julia -J C:\NEVEN\neven_julia.dll src\tests\test_nombres_julia.jl
+#   julia src\tests\test_nombres_julia.jl   (anteponer -J C:\NEVEN\neven_julia.dll solo si esa imagen opcional existe)
 using Test
 include(joinpath(@__DIR__, "data", "nombres", "julia_harness.jl"))
 lib = joinpath(@__DIR__, "..", "libreria", "JULIA")

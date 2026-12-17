@@ -1,7 +1,7 @@
 # Las 9 funciones Julia que estaban definidas dos veces (functions.jl y un J4XCL-*.jl) tienen ahora una sola
 # definicion y devuelven lo mismo que antes (salidas capturadas del arbol e14844f en data/nombres/julia_antes.json).
 # Ejecutar con la sysimage de NEVEN:
-#   julia -J C:\NEVEN\neven_julia.dll src\tests\test_duplicados_julia.jl
+#   julia src\tests\test_duplicados_julia.jl   (anteponer -J C:\NEVEN\neven_julia.dll solo si esa imagen opcional existe)
 using Test
 include(joinpath(@__DIR__, "data", "nombres", "julia_harness.jl"))
 

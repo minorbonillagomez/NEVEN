@@ -1,5 +1,5 @@
 # Visor de graficos (D11): helper Julia _neven_visor. Ejecutar desde src, con la sysimage de NEVEN:
-#   julia -J C:\NEVEN\neven_julia.dll tests/test_visor_jl.jl
+#   julia tests/test_visor_jl.jl   (anteponer -J C:\NEVEN\neven_julia.dll solo si esa imagen opcional existe)
 # Solo usa stdlib (el entorno de ControlJulia no trae JSON3). Los .json se validan con Python (json).
 # Ademas comprueba que J4XCL-AD-ACP.jl carga junto al visor y que un fichero con un paquete ausente
 # falla solo (NEVEN.ReadScriptFile devuelve false) sin impedir cargar el resto. Sale con 1 si algo falla.

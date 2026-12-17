@@ -1,6 +1,6 @@
 # ListFunctions de Julia (asistente de funciones de Excel): nombres de parametros y descripcion limpia.
 # Ejecutar desde src, con la sysimage de NEVEN:
-#   julia -J C:\NEVEN\neven_julia.dll tests/test_listfunctions_jl.jl
+#   julia tests/test_listfunctions_jl.jl   (anteponer -J C:\NEVEN\neven_julia.dll solo si esa imagen opcional existe)
 # Sale con 1 si algo falla.
 using Test
 home = mktempdir()

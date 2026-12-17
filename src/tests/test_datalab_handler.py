@@ -458,8 +458,7 @@ def test_handle_run_julia_devuelve_slots_desde_json(handler, tmp_path):
     assert capturadas[-1] == "_nv_json_write(_neven_result)"
 
 
-@pytest.mark.skipif(not (os.path.isfile(JULIA_EXE) and os.path.isfile(JULIA_SYSIMAGE)),
-                    reason="Julia con la sysimage de NEVEN no disponible")
+@pytest.mark.skipif(not os.path.isfile(JULIA_EXE), reason="Julia no disponible")
 def test_julia_lineas_se_ejecutan_en_julia(tmp_path):
     """Ejecuta de verdad el codigo generado: datos con comillas y $, kwargs y resultado JSON."""
     estudio = os.path.join(JL_DIR, "J4XCL-AD-Descriptiva.Studio.jl").replace("\\", "/")
@@ -468,7 +467,9 @@ def test_julia_lineas_se_ejecutan_en_julia(tmp_path):
     lines = _julia_studio_lines(estudio, visor, "AD_Descriptiva", datos, {"Decimales": 2})
     script = tmp_path / "run.jl"
     script.write_text("\n".join(lines[:-1]) + "\nprint(" + lines[-1] + ")\n", encoding="utf-8")
-    proc = subprocess.run([JULIA_EXE, "-J", JULIA_SYSIMAGE, str(script)],
+    # -J solo si existe la imagen opcional de Julia; NEVEN no la requiere
+    imagen = ["-J", JULIA_SYSIMAGE] if os.path.isfile(JULIA_SYSIMAGE) else []
+    proc = subprocess.run([JULIA_EXE] + imagen + [str(script)],
                           capture_output=True, timeout=300)
     assert proc.returncode == 0, proc.stderr.decode("utf-8", "replace")[-800:]
     slots = json.loads(proc.stdout.decode("utf-8"))

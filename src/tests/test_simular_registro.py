@@ -1,7 +1,7 @@
 """simular_registro.py: reglas de texto de xlfRegister, hallazgos por funcion y corrida real por motor.
 Las reglas se comprueban contra los casos dorados de tests/data/registro_reglas.json (los mismos que lee
 excel_registration_tests.cc). Las corridas reales de R y Python usan el motor instalado; Julia solo si
-NEVEN_TEST_JULIA=1 (arranca la sysimage de NEVEN, tarda).
+NEVEN_TEST_JULIA=1 (arranca Julia, con -J neven_julia.dll solo si esa imagen opcional existe; tarda).
 Ejecutar: python -m pytest src/tests/test_simular_registro.py"""
 import json
 import os
