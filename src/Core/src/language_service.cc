@@ -24,6 +24,7 @@
 #include "language_service.h"
 #include "string_utilities.h"
 #include "DiscoveryService.h"
+#include "julia_env.h"
 #include "SecurityService.h"
 #include "ConfigService.h"
 #include "LogService.h"
@@ -820,6 +821,16 @@ int LanguageService::StartChildProcess(HANDLE job_handle) {
 
   APIFunctions::PrependPath(prepend);
   RJ2XCL_LOG_INFO("PrependPath: %s", prepend.c_str());
+
+  // D5: for Julia, NEVEN.Julia.home decides. JULIA_BINDIR is set to <home>\bin for
+  // the child only and the previous value is restored (like PATH). A user-level
+  // JULIA_BINDIR pointing to another install no longer applies.
+  std::string julia_bindir;
+  if (language_descriptor_.name_ == "Julia") {
+    julia_bindir = rj2xcl::julia_env::JuliaBinDirFromHome(language_descriptor_.home_);
+    RJ2XCL_LOG_INFO("JULIA_BINDIR for child: %s", julia_bindir.c_str());
+  }
+  rj2xcl::julia_env::ScopedEnvVar scoped_julia_bindir("JULIA_BINDIR", julia_bindir);
 
   std::string arguments = language_descriptor_.command_arguments_; 
   InterpolateString(arguments);
