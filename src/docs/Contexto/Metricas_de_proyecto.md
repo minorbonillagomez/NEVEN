@@ -152,7 +152,7 @@ Archivos de test: 28+ (.cc)
 | HTTP Server | Python (puerto 5555, DuckDB, RAG) |
 | Deploy | C:\NEVEN\ |
 | Log | neven.log (structured logging) |
-| Instalador | Install-NEVEN.ps1 + NEVEN-v3.2-Setup.zip |
+| Instalador | Install-NEVEN.ps1 + NEVEN-v2.0-Setup.zip |
 
 ---
 

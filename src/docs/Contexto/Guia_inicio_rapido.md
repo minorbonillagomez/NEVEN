@@ -20,7 +20,7 @@
 
 ### Instalación automatizada (recomendado)
 
-1. Descarga y extrae `NEVEN-v3.2-Setup.zip`
+1. Descarga y extrae `NEVEN-v2.0-Setup.zip`
 2. Ejecuta PowerShell como Administrador
 3. Navega a la carpeta extraída y ejecuta:
 

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Sincroniza archivos del repositorio a Dist/ y genera NEVEN-v3.2-Setup.zip.
+    Sincroniza archivos del repositorio a Dist/ y genera NEVEN-v2.0-Setup.zip.
 
 .DESCRIPTION
     Este script es la fuente de verdad para construir el ZIP del instalador.
@@ -23,7 +23,7 @@
 #>
 
 param(
-    [string]$ZipName  = 'NEVEN-v3.2-Setup.zip',
+    [string]$ZipName  = 'NEVEN-v2.0-Setup.zip',
     [switch]$SkipSync = $false
 )
 
