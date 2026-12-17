@@ -1418,7 +1418,7 @@ function Install-RPackages {
 
 function Write-JuliaFirstUseNotice {
     Write-Host '   AVISO sobre Julia: costo de la PRIMERA vez' -ForegroundColor Cyan
-    Write-Host '   - Las funciones J.* de NEVEN no dependen de ello: su primera llamada tarda 5-6 s' -ForegroundColor Cyan
+    Write-Host '   - Funciones J.* de NEVEN: la primera llamada tarda 5-6 s, con o sin imagen' -ForegroundColor Cyan
     Write-Host '     (compila el codigo propio de NEVEN) en cada sesion de Julia.' -ForegroundColor Cyan
     Write-Host '   - Los paquetes de usuario (DataFrames, Distributions, CairoMakie) se compilan la' -ForegroundColor Cyan
     Write-Host '     primera vez que se usan en un depot de Julia nuevo: hasta ~10 minutos, una sola vez' -ForegroundColor Cyan
