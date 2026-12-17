@@ -1,0 +1,383 @@
+/**
+ * creador-funciones.js - Panel "Crear funcion NEVEN" de la pestana Data IA y tarjeta de
+ * los bloques ```neven-funcion-paquete del chat (INV-TF-07).
+ *
+ * Principio: el agente nunca decide ni instala. Cada paso lo aprueba el usuario con un
+ * clic; el servidor lleva el estado y ejecuta solo lo que el usuario aprueba.
+ *
+ * Seguridad de interfaz: TODO texto que viene del modelo, de los archivos, del verificador o
+ * de la prueba se pinta con textContent / createElement. Este modulo no usa ninguna API que
+ * interprete HTML (la prueba node tests/js/creador_funciones_check.js lo comprueba).
+ * Los bloques del chat solo informan: la tarjeta envia algo al servidor unicamente cuando el
+ * usuario pulsa su boton.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) { module.exports = factory(root); }
+  else { root.NEVENCreador = factory(root); }
+})(typeof window !== 'undefined' ? window : this, function (root) {
+  'use strict';
+
+  var CLASE_BLOQUE = 'language-neven-funcion-paquete';
+  var MAX_JSON = 800000;
+  var MAX_ARCHIVO = 200000;
+  var PROC_RE = /^[A-Z][A-Za-z0-9]{0,39}$/;
+  var MOTORES = ['R', 'Julia', 'Python'];
+  var ETIQUETAS = {
+    pedido: '1. Pedido', nombre: '2. Nombre', librerias: '3. Librerías', firma: '4. Firma y motor',
+    archivos: '5. Archivos', prueba: '6. Prueba de referencia', verificacion: '7. Verificación',
+    instalacion: '8. Instalación'
+  };
+  var panelActivo = null;
+
+  function doc(opts) { return (opts && opts.document) || root.document; }
+
+  function h(d, tag, props, hijos) {
+    var el = d.createElement(tag);
+    props = props || {};
+    if (props.cls) { el.className = props.cls; }
+    if (props.texto !== undefined) { el.textContent = String(props.texto); }
+    if (props.type) { el.setAttribute('type', props.type); }
+    if (props.placeholder) { el.setAttribute('placeholder', props.placeholder); }
+    if (props.value !== undefined) { el.value = props.value; }
+    if (props.disabled) { el.disabled = true; }
+    if (props.rows) { el.setAttribute('rows', String(props.rows)); }
+    if (props.id) { el.setAttribute('id', props.id); }
+    if (props.click) { el.addEventListener('click', props.click); }
+    (hijos || []).forEach(function (c) { if (c) { el.appendChild(c); } });
+    return el;
+  }
+
+  function vaciar(el) { while (el.children && el.children.length) { el.removeChild(el.children[0]); } el.textContent = ''; }
+
+  // ---------------------------------------------------------------- bloques del chat
+
+  /** Valida y normaliza el paquete propuesto por el modelo. Devuelve null si no es utilizable. */
+  function leerPaquete(texto) {
+    if (typeof texto !== 'string' || texto.length > MAX_JSON) { return null; }
+    var p;
+    try { p = JSON.parse(texto); } catch (e) { return null; }
+    if (!p || typeof p !== 'object' || Array.isArray(p)) { return null; }
+    if (typeof p.proc !== 'string' || !PROC_RE.test(p.proc)) { return null; }
+    if (MOTORES.indexOf(p.motor) < 0) { return null; }
+    if (!Array.isArray(p.archivos) || p.archivos.length !== 3) { return null; }
+    var archivos = [];
+    for (var i = 0; i < p.archivos.length; i++) {
+      var a = p.archivos[i];
+      if (!a || typeof a.nombre !== 'string' || a.nombre.length > 100 || typeof a.contenido !== 'string' ||
+          a.contenido.length > MAX_ARCHIVO) { return null; }
+      archivos.push({ nombre: a.nombre, contenido: a.contenido });
+    }
+    var desc = typeof p.descripcion === 'string' ? p.descripcion.slice(0, 500) : '';
+    return { proc: p.proc, motor: p.motor, descripcion: desc, archivos: archivos };
+  }
+
+  function tarjeta(d, paquete, opts) {
+    var estado = h(d, 'div', { cls: 'neven-creador-estado' });
+    var boton = h(d, 'button', { texto: 'Preparar archivos', cls: 'btn btn-secondary' });
+    boton.addEventListener('click', function () {
+      var alPreparar = (opts && opts.onPreparar) ||
+        (panelActivo && function (p) { return panelActivo.cargarPaquete(p); });
+      if (!alPreparar) {
+        estado.textContent = 'Abra primero el panel «Crear función NEVEN» y apruebe los pasos anteriores.';
+        return;
+      }
+      boton.disabled = true;
+      Promise.resolve(alPreparar(paquete)).then(function (r) {
+        estado.textContent = (r && r.mensaje) || 'Listo.';
+        boton.disabled = false;
+      }, function (e) {
+        estado.textContent = (e && e.message) || 'No se pudo preparar.';
+        boton.disabled = false;
+      });
+    });
+    return h(d, 'div', { cls: 'neven-creador-tarjeta' }, [
+      h(d, 'div', { cls: 'neven-creador-titulo', texto: 'Función propuesta por el agente: ' + paquete.proc }),
+      h(d, 'div', { texto: 'Motor: ' + paquete.motor }),
+      paquete.descripcion ? h(d, 'div', { texto: paquete.descripcion }) : null,
+      h(d, 'ul', {}, paquete.archivos.map(function (a) {
+        return h(d, 'li', { texto: a.nombre + ' (' + a.contenido.length + ' caracteres)' });
+      })),
+      h(d, 'div', { cls: 'neven-creador-aviso',
+        texto: 'El agente solo propone. No se guarda ni se ejecuta nada hasta que usted pulse el botón.' }),
+      boton, estado
+    ]);
+  }
+
+  /** Convierte los bloques neven-funcion-paquete ya pintados en <code> en tarjetas. */
+  function hidratarBloques(raiz, opts) {
+    if (!raiz || typeof raiz.querySelectorAll !== 'function') { return 0; }
+    var d = doc(opts);
+    var n = 0;
+    var codigos = raiz.querySelectorAll('code.' + CLASE_BLOQUE);
+    for (var i = 0; i < codigos.length; i++) {
+      var code = codigos[i];
+      var paquete = leerPaquete(code.textContent);
+      if (!paquete) { continue; }              // bloque inerte: se queda como codigo
+      var pre = code.parentNode;
+      if (!pre || !pre.parentNode) { continue; }
+      pre.parentNode.replaceChild(tarjeta(d, paquete, opts), pre);
+      n++;
+    }
+    return n;
+  }
+
+  // ---------------------------------------------------------------- panel
+
+  function crearPanel(contenedor, api, opts) {
+    opts = opts || {};
+    var d = doc(opts);
+    var S = { fase: 'inicio', info: null, estado: null, error: '', salida: {}, vistos: null, paquete: null,
+              ocupado: false, modal: null, aviso: '' };
+    var self = {};
+
+    function maxIter() { return (S.estado && S.estado.max_iteraciones) || (S.info && S.info.max_iteraciones) || 3; }
+
+    function llamar(accion, cuerpo) {
+      S.error = ''; S.ocupado = true; render();
+      cuerpo = cuerpo || {};
+      if (S.estado) { cuerpo.sesion = S.estado.sesion; }
+      return Promise.resolve(api.post(accion, cuerpo)).then(function (r) {
+        S.ocupado = false;
+        if (r && r.estado) { S.estado = r.estado; if (opts.alCambiar) { opts.alCambiar(S.estado); } }
+        render();
+        return r;
+      }, function (e) {
+        S.ocupado = false;
+        S.error = (e && e.message) || 'Error.';
+        render();
+        throw e;
+      });
+    }
+    function seguro(p) { return p.then(null, function () { return null; }); }
+
+    function agregar(c, x) { if (x) { c.appendChild(x); } }
+    function aviso(t) { return h(d, 'div', { cls: 'neven-creador-aviso', texto: t }); }
+    function salida(titulo, o) {
+      if (!o) { return null; }
+      return h(d, 'div', { cls: 'neven-creador-salida' }, [
+        h(d, 'div', { texto: titulo + ' (código de salida ' + o.rc + (o.agotado ? ', tiempo agotado' : '') + ')' }),
+        h(d, 'pre', { texto: o.salida || '' })
+      ]);
+    }
+    function verCodigo(r) {
+      return h(d, 'div', { cls: 'neven-creador-archivos' }, (r.archivos || []).map(function (a) {
+        return h(d, 'div', {}, [
+          h(d, 'div', { texto: a.nombre + ' · ' + a.bytes + ' bytes · sha256 ' + a.sha256 }),
+          h(d, 'pre', { texto: a.contenido })
+        ]);
+      }));
+    }
+    function boton(texto, fn, deshabilitado) {
+      return h(d, 'button', { texto: texto, cls: 'btn btn-secondary', disabled: !!deshabilitado || S.ocupado, click: fn });
+    }
+    function aprobar(paso, extra) {
+      return boton('Aprobar este paso', function () { seguro(llamar('aprobar', Object.assign({ paso: paso }, extra || {}))); });
+    }
+
+    // ---- acciones por paso
+    function accionesPaso(paso) {
+      var e = S.estado;
+      var cont = h(d, 'div', { cls: 'neven-creador-acciones' });
+      var ap = function (p, extra) { return aprobar(p, extra); };
+      if (paso === 'pedido') {
+        var ta = h(d, 'textarea', { rows: 3, placeholder: 'Describa en español qué quiere calcular', value: S.borradorPedido || '' });
+        ta.addEventListener('input', function () { S.borradorPedido = ta.value; });
+        cont.appendChild(ta);
+        cont.appendChild(boton('Aprobar el pedido', function () {
+          seguro(llamar('aprobar', { paso: 'pedido', texto: ta.value }));
+        }));
+        cont.appendChild(aviso('Converse con el agente en el chat de Data IA; él le propondrá los pasos.'));
+      } else if (paso === 'nombre') {
+        var inp = h(d, 'input', { type: 'text', placeholder: 'NombreFuncion', value: S.borradorProc || '' });
+        inp.addEventListener('input', function () { S.borradorProc = inp.value; });
+        cont.appendChild(inp);
+        cont.appendChild(boton('Comprobar nombre', function () { seguro(llamar('nombre', { proc: inp.value }).then(function (r) { S.salida.nombre = r && r.resultado; S.libre = r && r.libre; render(); })); }));
+        agregar(cont, salida('Comprobación del nombre', S.salida.nombre));
+        cont.appendChild(boton('Aprobar este paso', function () { seguro(llamar('aprobar', { paso: 'nombre' })); }, !S.libre));
+      } else if (paso === 'librerias') {
+        var pq = h(d, 'input', { type: 'text', placeholder: 'R:MASS,car J:DataFrames P:numpy', value: S.borradorPaq || '' });
+        pq.addEventListener('input', function () { S.borradorPaq = pq.value; });
+        cont.appendChild(pq);
+        cont.appendChild(boton('Evaluar librerías', function () {
+          var lista = pq.value.split(/\s+/).filter(function (x) { return x; });
+          seguro(llamar('entorno', { paquetes: lista }).then(function (r) { S.salida.entorno = r && r.resultado; S.evaluado = true; render(); }));
+        }));
+        agregar(cont, salida('Entorno', S.salida.entorno));
+        cont.appendChild(boton('Aprobar este paso', function () { seguro(llamar('aprobar', { paso: 'librerias' })); }, !S.evaluado));
+        cont.appendChild(aviso('NEVEN no instala paquetes: si falta alguno, el agente le dirá cómo instalarlo usted mismo.'));
+      } else if (paso === 'firma') {
+        var sel = h(d, 'select', {});
+        MOTORES.forEach(function (m) { var o = h(d, 'option', { texto: m, value: m }); sel.appendChild(o); });
+        sel.value = S.borradorMotor || 'R';
+        var fi = h(d, 'textarea', { rows: 2, placeholder: 'Entradas, parámetros y salidas', value: S.borradorFirma || '' });
+        fi.addEventListener('input', function () { S.borradorFirma = fi.value; });
+        sel.addEventListener('change', function () { S.borradorMotor = sel.value; });
+        cont.appendChild(sel); cont.appendChild(fi);
+        cont.appendChild(boton('Aprobar firma y motor', function () {
+          seguro(llamar('aprobar', { paso: 'firma', motor: sel.value, firma: fi.value }));
+        }));
+      } else if (paso === 'archivos') {
+        cont.appendChild(h(d, 'div', { cls: 'neven-creador-contador', texto: 'Correcciones: ' + e.iteracion + ' de ' + maxIter() }));
+        cont.appendChild(aviso('Cuando el agente proponga los archivos, pulse «Preparar archivos» en su tarjeta del chat.'));
+        cont.appendChild(boton('Ver el código completo', function () {
+          seguro(llamar('archivos', {}).then(function (r) { S.vistos = r; render(); }));
+        }, !e.archivos || !Object.keys(e.archivos).length));
+        if (S.vistos) { cont.appendChild(verCodigo(S.vistos)); }
+        cont.appendChild(boton('Aprobar los archivos', function () { seguro(llamar('aprobar', { paso: 'archivos' })); }, !S.vistos));
+        cont.appendChild(correccion());
+      } else if (paso === 'prueba') {
+        cont.appendChild(boton('Ejecutar prueba…', function () { abrirModalPrueba(); }));
+        agregar(cont, salida('Prueba de referencia', e.salidas && e.salidas.prueba));
+        cont.appendChild(ap('prueba'));
+        cont.appendChild(correccion());
+      } else if (paso === 'verificacion') {
+        cont.appendChild(boton('Ejecutar verificador', function () {
+          seguro(llamar('verify', {}).then(function (r) { S.informe = r && r.informe; render(); }));
+        }));
+        agregar(cont, salida('Verificador', e.salidas && e.salidas.verificacion));
+        cont.appendChild(ap('verificacion'));
+        cont.appendChild(correccion());
+      } else if (paso === 'instalacion') {
+        if (opts.pasoInstalacion) { cont.appendChild(opts.pasoInstalacion(d, S, api, self)); }
+        else { cont.appendChild(aviso('Los archivos verificados quedan en: ' + (e.carpeta || '') + '. La instalación se hace con su confirmación en el último paso.')); }
+      }
+      return cont;
+    }
+
+    function correccion() {
+      var e = S.estado;
+      var tope = e.iteracion >= maxIter();
+      var nota = h(d, 'textarea', { rows: 2, placeholder: 'Qué quiere corregir (opcional)', value: '' });
+      return h(d, 'div', { cls: 'neven-creador-correccion' }, [
+        tope ? aviso('Se alcanzó el tope de ' + maxIter() + ' correcciones. Cancele y empiece de nuevo.') : null,
+        nota,
+        boton('Pedir corrección al agente', function () {
+          if (opts.enviarAlChat) {
+            opts.enviarAlChat('Necesito una corrección de la función. ' + (nota.value || '') +
+              ' Revisa las salidas del servidor y propón los tres archivos corregidos en un bloque neven-funcion-paquete.');
+          }
+        }, tope)
+      ]);
+    }
+
+    function abrirModalPrueba() {
+      seguro(llamar('archivos', {}).then(function (r) {
+        S.vistos = r;
+        S.modal = { archivos: r.archivos };
+        render();
+      }));
+    }
+
+    function modal() {
+      var mapa = {};
+      S.modal.archivos.forEach(function (a) { mapa[a.nombre] = a.sha256; });
+      return h(d, 'div', { cls: 'neven-creador-modal' }, [
+        h(d, 'div', { cls: 'neven-creador-titulo', texto: 'Confirmar la prueba' }),
+        aviso('Se ejecutará este código completo en su equipo, con tiempo límite, en una carpeta temporal. Revíselo antes de continuar.'),
+        verCodigo({ archivos: S.modal.archivos }),
+        boton('Ejecutar prueba', function () {
+          S.modal = null;
+          seguro(llamar('test', { confirmo_codigo: true, sha256: mapa }));
+        }),
+        boton('Cancelar', function () { S.modal = null; render(); })
+      ]);
+    }
+
+    // ---- render
+    function render() {
+      vaciar(contenedor);
+      var raiz = h(d, 'div', { cls: 'neven-creador' });
+      raiz.appendChild(h(d, 'div', { cls: 'neven-creador-titulo', texto: 'Crear función NEVEN' }));
+      if (S.error) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-error', texto: S.error })); }
+      if (S.fase === 'inicio') {
+        raiz.appendChild(aviso('El agente nunca decide ni instala por su cuenta: usted aprueba cada paso con un clic.'));
+        raiz.appendChild(boton('Crear función NEVEN', function () { self.comenzar(); }));
+      } else if (S.fase === 'aviso_nube') {
+        raiz.appendChild(h(d, 'div', { cls: 'neven-creador-aviso', texto: S.aviso }));
+        raiz.appendChild(boton('Acepto', function () { self.iniciar(true); }));
+        raiz.appendChild(boton('Cancelar', function () { S.fase = 'inicio'; render(); }));
+      } else if (S.fase === 'activo' && S.estado) {
+        var lista = h(d, 'ol', { cls: 'neven-creador-pasos' });
+        (S.estado.pasos || []).forEach(function (p) {
+          var aprobado = S.estado.aprobados.indexOf(p) >= 0;
+          var actual = S.estado.paso === p;
+          var li = h(d, 'li', { cls: actual ? 'actual' : (aprobado ? 'aprobado' : 'pendiente'),
+            texto: (ETIQUETAS[p] || p) + (aprobado ? ' ✓' : (actual ? ' ← paso actual' : '')) });
+          if (actual) { li.appendChild(accionesPaso(p)); }
+          lista.appendChild(li);
+        });
+        raiz.appendChild(lista);
+        if (S.modal) { raiz.appendChild(modal()); }
+        raiz.appendChild(boton('Cancelar y borrar la sesión', function () { seguro(self.cancelar()); }));
+      }
+      contenedor.appendChild(raiz);
+    }
+
+    // ---- API publica del panel
+    self.comenzar = function () {
+      return Promise.resolve(api.info()).then(function (info) {
+        S.info = info;
+        if (info && info.nube) { S.fase = 'aviso_nube'; S.aviso = info.aviso_nube || ''; render(); return null; }
+        return self.iniciar(false);
+      }, function (e) { S.error = (e && e.message) || 'Error.'; render(); });
+    };
+    self.iniciar = function (acepta) {
+      var cuerpo = acepta ? { acepta_nube: true } : {};
+      return Promise.resolve(api.post('iniciar', cuerpo)).then(function (r) {
+        S.estado = r.estado; S.fase = 'activo';
+        if (opts.alCambiar) { opts.alCambiar(S.estado); }
+        render();
+      }, function (e) { S.error = (e && e.message) || 'Error.'; S.fase = 'inicio'; render(); });
+    };
+    self.cancelar = function () {
+      var sid = S.estado && S.estado.sesion;
+      return Promise.resolve(sid ? api.post('cancelar', { sesion: sid }) : null).then(function () {
+        S.estado = null; S.fase = 'inicio'; S.vistos = null; S.salida = {}; S.modal = null;
+        if (opts.alCambiar) { opts.alCambiar(null); }
+        render();
+      });
+    };
+    self.sesion = function () { return S.estado ? S.estado.sesion : null; };
+    self.estado = function () { return S.estado; };
+    self.cargarPaquete = function (p) {
+      if (!S.estado) { return Promise.reject(new Error('Inicie primero la sesión de «Crear función NEVEN».')); }
+      if (['archivos', 'prueba', 'verificacion', 'instalacion'].indexOf(S.estado.paso) < 0) {
+        return Promise.reject(new Error('Apruebe primero el pedido, el nombre, las librerías y la firma.'));
+      }
+      if (S.estado.proc && p.proc !== S.estado.proc) { return Promise.reject(new Error('El nombre de la propuesta no coincide con el aprobado (' + S.estado.proc + ').')); }
+      if (S.estado.motor && p.motor !== S.estado.motor) { return Promise.reject(new Error('El motor de la propuesta no coincide con el aprobado (' + S.estado.motor + ').')); }
+      S.vistos = null;
+      return llamar('stage', { archivos: p.archivos }).then(function () {
+        return { mensaje: 'Archivos preparados en la carpeta de preparación. Revíselos en el panel.' };
+      });
+    };
+    render();
+    panelActivo = self;
+    return self;
+  }
+
+  /** API HTTP del panel. fetchFn lleva el X-NEVEN-Token (neven-auth.js parchea fetch de la pagina). */
+  function crearApi(fetchFn, base) {
+    function leer(r) {
+      return r.json().then(function (js) {
+        if (!r.ok || !js || js.status !== 'ok') {
+          var e = new Error((js && js.message) || ('Error HTTP ' + r.status));
+          e.code = js && js.code; e.status = r.status;
+          throw e;
+        }
+        return js;
+      });
+    }
+    return {
+      info: function () { return fetchFn(base + '/api/creador/info').then(leer); },
+      post: function (accion, cuerpo) {
+        return fetchFn(base + '/api/creador/' + accion, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo || {})
+        }).then(leer);
+      }
+    };
+  }
+
+  return { leerPaquete: leerPaquete, hidratarBloques: hidratarBloques, crearPanel: crearPanel, crearApi: crearApi,
+           panelActivo: function () { return panelActivo; }, ETIQUETAS: ETIQUETAS };
+});

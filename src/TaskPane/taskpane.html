@@ -6,6 +6,7 @@
   <title>NEVEN Studio</title>
   <script src="neven-auth.js"></script>
   <script src="html-sandbox.js?v=20260926"></script>
+<script src="creador-funciones.js?v=20261216a"></script>
   <link rel="stylesheet" href="taskpane.css?v=20260925113746">
   <!-- Office.js para integracion con Excel -->
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
@@ -815,6 +816,10 @@
       <div id="ai-excel-chips" style="display:flex;flex-wrap:wrap;gap:4px"></div>
     </div>
 
+    <!-- Crear funcion NEVEN (SKILL neven-crear-funcion): cada paso lo aprueba el usuario -->
+    <div class="card" id="ai-creador-card">
+      <div id="ai-creador-panel"></div>
+    </div>
     <!-- Historial de chat -->
     <div id="ai-chat-history"
          style="min-height:80px;max-height:calc(100vh - 400px);overflow-y:auto;
@@ -5804,6 +5809,12 @@ function initAITab() {
   document.getElementById('ai-analyze-sheet-btn').addEventListener('click', _aiAnalyzeSheet);
   document.getElementById('ai-analyze-workbook-btn').addEventListener('click', _aiAnalyzeWorkbook);
   document.getElementById('ai-clear-btn').addEventListener('click', _aiClear);
+  if (window.NEVENCreador && !window._aiCreadorPanel) {
+    window._aiCreadorPanel = NEVENCreador.crearPanel(
+      document.getElementById('ai-creador-panel'),
+      NEVENCreador.crearApi(function (u, o) { return fetch(u, o); }, API),
+      { enviarAlChat: function (texto) { _aiAddMessage('user', texto); _aiCallLLM({}); } });
+  }
   document.getElementById('ai-export-chat-btn').addEventListener('click', _aiExportChat);
   document.getElementById('btn-ai-expand')?.addEventListener('click', _aiOpenInNewWindow);
   document.getElementById('ai-clear-context').addEventListener('click', function() {
@@ -6257,6 +6268,10 @@ function _aiCallLLM(extra) {
   };
   if (extra.prompt_id) { payload.prompt_id = extra.prompt_id; }
   if (extra.agent_id) { payload.agent_id = extra.agent_id; }
+  // Modo creacion: solo con una sesion del servidor ya iniciada (y aceptada, si el perfil es de nube)
+  if (window._aiCreadorPanel && window._aiCreadorPanel.sesion()) {
+    payload.creador_sesion = window._aiCreadorPanel.sesion();
+  }
 
   // DEBUG: Log del payload antes de enviar
   console.log('[NEVEN] _aiCallLLM payload:', {
@@ -6333,6 +6348,9 @@ function _aiAddMessage(role, content, ragSources) {
       ? _markdownToHtml(content)
       : content.replace(/\n/g, '<br>');
     
+    // Bloques neven-funcion-paquete -> tarjeta con textContent (el modelo solo propone)
+    if (window.NEVENCreador) { NEVENCreador.hidratarBloques(bubble); }
+
     // Renderizar diagramas Mermaid pendientes (async)
     if (typeof renderPendingMermaidDiagrams === 'function') {
       renderPendingMermaidDiagrams(bubble);
@@ -6904,65 +6922,7 @@ function _aiOpenInNewWindow() {
 })();
 </script>
 <script src="sketch-charts.js?v=20260819"></script>
-<script src="datalab.js?v=20261203palette">
-//  -  -  Handler: crear funcion nueva en C:\NEVEN\functions\  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  - 
-window._nevenCreateFunctions = window._nevenCreateFunctions || {};
-
-window._onCreateFunction = function(dataId) {
-  var spec = (window._nevenCreateFunctions || {})[dataId];
-  if (!spec) { showToast('Especificacion no disponible'); return; }
-  var btn = document.querySelector('[data-create-id="' + dataId + '"]');
-  if (btn) { btn.disabled = true; btn.textContent = 'Creando...'; }
-  fetch(API + '/api/functions/create', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      filename:    spec.filename,
-      code:        spec.code,
-      language:    spec.language || 'r',
-      description: spec.description || ''
-    })
-  })
-  .then(function(r){ return r.json(); })
-  .then(function(data) {
-    if (data.status === 'ok') {
-      showToast('Funcion creada: ' + data.filename);
-      _aiAddMessage('assistant',
-        '**Funcion creada:** ' + data.filename + '\n\n' +
-        data.message + '\n\n' +
-        (spec.excel_usage ? '**Usala en Excel:**\n`\n' + spec.excel_usage + '\n`' : '')
-      );
-      if (btn) { btn.textContent = 'Creada'; btn.style.background = '#2a6a2a'; }
-    } else {
-      showToast('Error: ' + (data.message || 'No se pudo crear'));
-      if (btn) { btn.disabled = false; btn.textContent = 'Reintentar'; }
-    }
-  })
-  .catch(function(err) {
-    showToast('Error: ' + err.message);
-    if (btn) { btn.disabled = false; btn.textContent = 'Reintentar'; }
-  });
-};
-
-//  -  -  Renderer de bloque neven-create-function en el chat  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  - 
-// Se llama desde _markdownToHtml cuando el agente genera este tipo de bloque
-window._renderCreateFunctionBlock = function(jsonStr) {
-  try {
-    function decodeHtml(s) { return s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').trim(); }
-    var spec = JSON.parse(decodeHtml(jsonStr));
-    var dataId = 'ncf-' + Date.now() + '-' + Math.floor(Math.random() * 9999);
-    window._nevenCreateFunctions[dataId] = spec;
-    return '<div style="border:1px solid rgba(100,200,100,0.4);border-radius:6px;background:rgba(100,200,100,0.05);padding:10px 12px;margin:8px 0">' +
-      '<div style="font-size:9px;font-weight:700;color:#7dc97d;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:4px">Nueva funcion NEVEN</div>' +
-      '<div style="font-size:12px;color:var(--text-primary);font-weight:600;margin-bottom:2px">' + (spec.filename || '?') + '</div>' +
-      (spec.description ? '<div style="font-size:10px;color:var(--text-secondary);margin-bottom:4px">' + spec.description + '</div>' : '') +
-      (spec.excel_usage ? '<div style="font-size:10px;color:var(--text-secondary);font-family:monospace;margin-bottom:6px">' + spec.excel_usage + '</div>' : '') +
-      '<button data-create-id="' + dataId + '" onclick="window._onCreateFunction(\'' + dataId + '\')" ' +
-        'style="background:#4a8c4a;color:#fff;border:none;border-radius:4px;padding:5px 14px;font-size:10px;font-weight:700;cursor:pointer">' +
-        'Guardar en C:\\NEVEN\\functions\\' +
-      '</button></div>';
-  } catch(e) { return '<pre><code>' + jsonStr + '</code></pre>'; }
-};
+<script src="datalab.js?v=20261216crear">
 // (Código del Tab Ayuda movido a ayuda.js)
 </script>
 

@@ -2326,7 +2326,7 @@ function _markdownToHtml(md) {
 
   // ── Paso 1.5: extraer bloques de código fenced (```lang ... ```) ─────────
   var codeBlocks = [];
-  md = md.replace(/```(\w*)\n([\s\S]*?)```/g, function(_, lang, code) {
+  md = md.replace(/```([\w-]*)\n([\s\S]*?)```/g, function(_, lang, code) {
     var idx = codeBlocks.length;
     codeBlocks.push({ lang: lang || '', code: code });
     return '\x00CODE' + idx + '\x00';
@@ -2449,15 +2449,8 @@ function _markdownToHtml(md) {
     }
   );
 
-  // neven-create-function: el agente propone crear una función nueva
-  html = html.replace(
-    /<pre[^>]*><code[^>]*class="language-neven-create-function"[^>]*>([\s\S]+?)<\/code><\/pre>/g,
-    function(_, enc) {
-      return typeof window !== 'undefined' && typeof window._renderCreateFunctionBlock === 'function'
-        ? window._renderCreateFunctionBlock(enc)
-        : '<pre><code>' + enc + '</code></pre>';
-    }
-  );
+  // El bloque neven-funcion-paquete (crear funcion) NO se interpreta aqui: se pinta como codigo
+  // y creador-funciones.js lo convierte en una tarjeta con textContent despues (INV-TF-07).
 
   // ── Paso 3: reinyectar LaTeX renderizado con KaTeX ───────────────────────
   mathBlocks.forEach(function(tex, idx) {
@@ -2519,7 +2512,7 @@ function _renderKatex(tex, displayMode) {
     ? 'display:block;text-align:center;padding:6px 2px;' +
       'font-family:\'Cascadia Code\',Consolas,monospace;font-size:12px;color:var(--accent)'
     : 'font-family:\'Cascadia Code\',Consolas,monospace;font-size:11px;color:var(--accent)';
-  return '<' + tag + ' style="' + style + '">' + delim + tex + delim + '</' + tag + '>';
+  return '<' + tag + ' style="' + style + '">' + delim + _escMd(tex) + delim + '</' + tag + '>';
 }
 
 function _inlineMd(text) {
