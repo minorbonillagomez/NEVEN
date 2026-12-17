@@ -267,6 +267,101 @@ async function caso(nombre, fn) {
     assert.strictEqual((await api2.info()).nube, false);
   });
 
+  // ---- instalacion y rollback ----------------------------------------------------------------
+  const previewBase = (extra) => Object.assign({
+    status: 'ok', proc: 'MiFuncion', puede_instalar: true, excel_abierto: false, ya_existe: [], nonce: 'n'.repeat(32),
+    archivos: [{ nombre: 'usr_MiFuncion.py', destino: 'C:\\NEVEN\\functions\\usr_MiFuncion.py', bytes: 10, sha256: 'a'.repeat(64) },
+      { nombre: 'UC_MiFuncion_Python.json', destino: 'C:\\NEVEN\\functions\\UC_MiFuncion_Python.json', bytes: 20, sha256: 'b'.repeat(64) }],
+    verificador: { rc: 0, salida: 'VERIFICADO', agotado: false }, prueba: { rc: 0, salida: 'PRUEBA OK', agotado: false },
+    aviso_reinicio: 'Cierre Excel y vuelva a abrirlo: NEVEN registra las funciones solo al abrirlo.',
+    aviso_no_reemplaza: 'No se reemplaza nada.', carpeta_respaldo: 'C:\\NEVEN\\backup'
+  }, extra || {});
+  const panelInstalacion = async (previewResp) => {
+    const api = apiFalsa({
+      estado: { paso: 'instalacion', proc: 'MiFuncion', motor: 'Python', carpeta: 'C:\\x',
+        aprobados: ['pedido', 'nombre', 'librerias', 'firma', 'archivos', 'prueba', 'verificacion'] },
+      respuestas: {
+        'install/preview': () => previewResp,
+        install: () => ({ id_instalacion: 'creador-20261217-100000-MiFuncion', proc: 'MiFuncion', respaldo: 'C:\\NEVEN\\backup\\creador-20261217-100000-MiFuncion',
+          archivos: previewResp.archivos, aviso_reinicio: previewResp.aviso_reinicio, formulas_de_prueba: ['=P.MiFuncion(,,,,,0)'] }),
+        rollback: () => ({ borrados: [] })
+      }
+    });
+    const cont = new Nodo('div');
+    M.crearPanel(cont, api, { document: documento });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    return { api, cont };
+  };
+
+  await caso('instalacion: el modal muestra todos los archivos y el aviso de reinicio; Instalar exige el nombre exacto', async () => {
+    const { api, cont } = await panelInstalacion(previewBase());
+    assert.ok(!api.calls.some((c) => c[0] === 'install/preview'), 'no se pide la vista previa sin clic');
+    cont.boton('Preparar instalación').click(); await vaciarCola();
+    const txt = cont.textContent;
+    assert.ok(txt.indexOf('usr_MiFuncion.py') >= 0 && txt.indexOf('UC_MiFuncion_Python.json') >= 0);
+    assert.ok(txt.indexOf('a'.repeat(64)) >= 0 && txt.indexOf('VERIFICADO') >= 0 && txt.indexOf('PRUEBA OK') >= 0);
+    assert.ok(txt.indexOf('vuelva a abrirlo') >= 0 && txt.indexOf('No se reemplaza nada') >= 0);
+    const inst = cont.boton('Instalar');
+    const campo = cont.todos().filter((n) => n.tag === 'input').pop();
+    assert.strictEqual(inst.disabled, true, 'deshabilitado sin nombre');
+    campo.value = 'mifuncion'; (campo.listeners.input || []).forEach((f) => f());
+    assert.strictEqual(inst.disabled, true, 'nombre incorrecto');
+    inst.click(); await vaciarCola();
+    assert.ok(!api.calls.some((c) => c[0] === 'install'), 'no se instala con el nombre mal');
+    campo.value = 'MiFuncion'; (campo.listeners.input || []).forEach((f) => f());
+    assert.strictEqual(inst.disabled, false);
+    assert.ok(!api.calls.some((c) => c[0] === 'install'), 'aun no hay clic');
+    inst.click(); await vaciarCola();
+    const ins = api.calls.filter((c) => c[0] === 'install');
+    assert.strictEqual(ins.length, 1);
+    assert.strictEqual(ins[0][1].proc_escrito, 'MiFuncion'); assert.strictEqual(ins[0][1].nonce, 'n'.repeat(32));
+    assert.ok(cont.textContent.indexOf('Función instalada: MiFuncion') >= 0 && cont.textContent.indexOf('vuelva a abrirlo') >= 0);
+  });
+
+  await caso('instalacion: con Excel abierto, sin nonce o con choque, Instalar sigue deshabilitado', async () => {
+    for (const extra of [{ excel_abierto: true }, { nonce: '' }, { puede_instalar: false, ya_existe: ['usr_MiFuncion.R'] }]) {
+      const { api, cont } = await panelInstalacion(previewBase(extra));
+      cont.boton('Preparar instalación').click(); await vaciarCola();
+      const inst = cont.boton('Instalar');
+      const campo = cont.todos().filter((n) => n.tag === 'input').pop();
+      campo.value = 'MiFuncion'; (campo.listeners.input || []).forEach((f) => f());
+      assert.strictEqual(inst.disabled, true, JSON.stringify(extra));
+      inst.click(); await vaciarCola();
+      assert.ok(!api.calls.some((c) => c[0] === 'install'));
+    }
+    const { cont } = await panelInstalacion(previewBase({ excel_abierto: true }));
+    cont.boton('Preparar instalación').click(); await vaciarCola();
+    assert.ok(cont.textContent.indexOf('Excel está abierto') >= 0);
+  });
+
+  await caso('rollback: exige su propio clic de confirmacion', async () => {
+    const { api, cont } = await panelInstalacion(previewBase());
+    cont.boton('Preparar instalación').click(); await vaciarCola();
+    const campo = cont.todos().filter((n) => n.tag === 'input').pop();
+    campo.value = 'MiFuncion'; (campo.listeners.input || []).forEach((f) => f());
+    cont.boton('Instalar').click(); await vaciarCola();
+    cont.boton('Deshacer (rollback)').click(); await vaciarCola();
+    assert.ok(!api.calls.some((c) => c[0] === 'rollback'), 'el primer clic solo pide confirmar');
+    assert.ok(cont.textContent.indexOf('Se borrarán solo estos dos archivos') >= 0);
+    cont.boton('Cancelar').click(); await vaciarCola();
+    assert.ok(!api.calls.some((c) => c[0] === 'rollback'));
+    cont.boton('Deshacer (rollback)').click(); await vaciarCola();
+    cont.boton('Confirmar deshacer').click(); await vaciarCola();
+    const rb = api.calls.filter((c) => c[0] === 'rollback');
+    assert.strictEqual(rb.length, 1);
+    assert.strictEqual(rb[0][1].confirmo_rollback, true);
+    assert.strictEqual(rb[0][1].id_instalacion, 'creador-20261217-100000-MiFuncion');
+    assert.ok(cont.textContent.indexOf('Instalación revertida') >= 0);
+  });
+
+  await caso('instalacion: rutas y hashes del servidor se pintan como texto', async () => {
+    const mala = '<img src=x onerror=alert(1)>';
+    const { cont } = await panelInstalacion(previewBase({ archivos: [{ nombre: 'a', destino: mala, bytes: 1, sha256: mala }], verificador: { rc: 0, salida: mala } }));
+    cont.boton('Preparar instalación').click(); await vaciarCola();
+    assert.ok(cont.textContent.indexOf(mala) >= 0);
+    assert.ok(cont.todos().every((n) => n.tag !== 'img' && n.tag !== 'script'));
+  });
+
   // ---- _markdownToHtml de datalab.js: no deja pasar HTML del modelo --------------------------
   await caso('_markdownToHtml escapa el HTML del asistente', async () => {
     const dl = fs.readFileSync(path.join(TP, 'datalab.js'), 'utf8');

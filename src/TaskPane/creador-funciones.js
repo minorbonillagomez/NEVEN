@@ -238,8 +238,15 @@
         cont.appendChild(ap('verificacion'));
         cont.appendChild(correccion());
       } else if (paso === 'instalacion') {
-        if (opts.pasoInstalacion) { cont.appendChild(opts.pasoInstalacion(d, S, api, self)); }
-        else { cont.appendChild(aviso('Los archivos verificados quedan en: ' + (e.carpeta || '') + '. La instalación se hace con su confirmación en el último paso.')); }
+        cont.appendChild(aviso('Los archivos verificados están en: ' + (e.carpeta || '') + '. Instalar copia solo dos archivos a la carpeta functions de NEVEN, con su confirmación, un respaldo y Excel cerrado.'));
+        if (S.instalado) {
+          cont.appendChild(resultadoInstalacion());
+        } else {
+          cont.appendChild(boton('Preparar instalación', function () {
+            seguro(llamar('install/preview', {}).then(function (r) { S.preview = r; S.nombreTecleado = ''; render(); }));
+          }));
+          if (S.preview) { cont.appendChild(modalInstalacion()); }
+        }
       }
       return cont;
     }
@@ -258,6 +265,80 @@
           }
         }, tope)
       ]);
+    }
+
+    function modalInstalacion() {
+      var p = S.preview;
+      var abierto = !!p.excel_abierto;
+      var lista = h(d, 'ul', {}, p.archivos.map(function (a) {
+        return h(d, 'li', {}, [
+          h(d, 'div', { texto: a.destino }),
+          h(d, 'div', { texto: a.bytes + ' bytes · sha256 ' + a.sha256 })
+        ]);
+      }));
+      var campo = h(d, 'input', { type: 'text', placeholder: 'Escriba el nombre: ' + p.proc, value: '' });
+      var instalar = h(d, 'button', { texto: 'Instalar', cls: 'btn btn-primary', disabled: true });
+      function evaluar() {
+        var ok = !abierto && p.puede_instalar === true && !!p.nonce && campo.value === p.proc && !S.ocupado;
+        instalar.disabled = !ok;
+      }
+      campo.addEventListener('input', evaluar);
+      instalar.addEventListener('click', function () {
+        if (instalar.disabled) { return; }
+        var nonce = p.nonce;
+        S.preview = null;
+        seguro(llamar('install', { nonce: nonce, proc_escrito: campo.value }).then(function (r) {
+          if (r) { S.instalado = r; }
+          render();
+        }));
+      });
+      evaluar();
+      return h(d, 'div', { cls: 'neven-creador-modal' }, [
+        h(d, 'div', { cls: 'neven-creador-titulo', texto: 'Confirmar la instalación de ' + p.proc }),
+        h(d, 'div', { texto: 'Se copiarán exactamente estos archivos a la carpeta functions (en este orden):' }),
+        lista,
+        salida('Verificador', p.verificador),
+        salida('Prueba de referencia', p.prueba),
+        p.ya_existe && p.ya_existe.length ? h(d, 'div', { cls: 'neven-creador-error', texto: 'Ya existe en functions: ' + p.ya_existe.join(', ') + '. No se reemplaza nada: elija otro nombre.' }) : null,
+        abierto ? h(d, 'div', { cls: 'neven-creador-error', texto: 'Excel está abierto: ciérrelo y pulse «Volver a comprobar».' }) : null,
+        aviso(p.aviso_no_reemplaza || 'No se reemplaza nada.'),
+        aviso(p.aviso_reinicio),
+        h(d, 'div', { texto: 'Se guarda un respaldo en: ' + (p.carpeta_respaldo || '') }),
+        campo,
+        instalar,
+        boton('Volver a comprobar', function () {
+          seguro(llamar('install/preview', {}).then(function (r) { S.preview = r; render(); }));
+        }),
+        boton('Cancelar', function () { S.preview = null; render(); })
+      ]);
+    }
+
+    function resultadoInstalacion() {
+      var r = S.instalado;
+      var hijos = [
+        h(d, 'div', { cls: 'neven-creador-titulo', texto: 'Función instalada: ' + r.proc }),
+        h(d, 'div', { texto: 'Identificador de la instalación: ' + r.id_instalacion }),
+        h(d, 'div', { texto: 'Respaldo: ' + r.respaldo }),
+        h(d, 'ul', {}, (r.archivos || []).map(function (a) { return h(d, 'li', { texto: a.destino }); })),
+        h(d, 'div', { cls: 'neven-creador-aviso', texto: r.aviso_reinicio || '' }),
+        h(d, 'div', { texto: 'Fórmula de prueba: ' + ((r.formulas_de_prueba || [])[0] || '') })
+      ];
+      if (S.revertido) {
+        hijos.push(h(d, 'div', { cls: 'neven-creador-aviso', texto: 'Instalación revertida. Cierre Excel y vuelva a abrirlo.' }));
+      } else if (S.confirmaRollback) {
+        hijos.push(aviso('Se borrarán solo estos dos archivos de functions, si no cambiaron desde que se instalaron. Excel debe estar cerrado.'));
+        hijos.push(boton('Confirmar deshacer', function () {
+          S.confirmaRollback = false;
+          seguro(llamar('rollback', { id_instalacion: r.id_instalacion, confirmo_rollback: true }).then(function (x) {
+            if (x) { S.revertido = true; }
+            render();
+          }));
+        }));
+        hijos.push(boton('Cancelar', function () { S.confirmaRollback = false; render(); }));
+      } else {
+        hijos.push(boton('Deshacer (rollback)', function () { S.confirmaRollback = true; render(); }));
+      }
+      return h(d, 'div', { cls: 'neven-creador-modal' }, hijos);
     }
 
     function abrirModalPrueba() {
@@ -333,6 +414,7 @@
       var sid = S.estado && S.estado.sesion;
       return Promise.resolve(sid ? api.post('cancelar', { sesion: sid }) : null).then(function () {
         S.estado = null; S.fase = 'inicio'; S.vistos = null; S.salida = {}; S.modal = null;
+        S.preview = null; S.instalado = null; S.revertido = false; S.confirmaRollback = false;
         if (opts.alCambiar) { opts.alCambiar(null); }
         render();
       });

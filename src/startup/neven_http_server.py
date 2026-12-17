@@ -2934,8 +2934,20 @@ class NEVENHandler(BaseHTTPRequestHandler):
             s = C.iniciar(nube, body.get("acepta_nube"))
             self._send_json({"status": "ok", "estado": C.vista(s)})
             return
+        if accion == "rollback":
+            # no necesita sesion: el respaldo en disco es la fuente (la sesion puede haber vencido)
+            r = C.revertir(_config, body.get("id_instalacion"), body.get("confirmo_rollback"))
+            _log.info("[Creador] rollback %s", r.get("id_instalacion"))
+            self._send_json(dict({"status": "ok"}, **r))
+            return
         s = C.obtener(body.get("sesion"))
-        if accion == "aprobar":
+        if accion == "install/preview":
+            self._send_json(dict({"status": "ok"}, **C.preparar_instalacion(s, _config)))
+        elif accion == "install":
+            r = C.instalar(s, _config, body.get("nonce"), body.get("proc_escrito"))
+            _log.info("[Creador] instalada %s (%s)", r.get("proc"), r.get("id_instalacion"))
+            self._send_json(dict({"status": "ok", "estado": C.vista(s)}, **r))
+        elif accion == "aprobar":
             estado = C.aprobar(s, body.get("paso"), body, _config)
             self._send_json({"status": "ok", "estado": estado})
         elif accion == "nombre":

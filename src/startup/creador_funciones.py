@@ -10,11 +10,15 @@ Este modulo no importa neven_http_server: los handlers del servidor son
 delgados y llaman aqui. Todo error de uso se señala con CreadorError
 (status HTTP, codigo, mensaje).
 
-Fase 1 (este archivo): sesion, pasos, carpeta de preparacion, comprobar nombre,
-evaluar entorno, preparar archivos, verificar y probar. La instalacion en
-C:\\NEVEN\\functions no existe aqui (fase 2).
+Sesion, pasos, carpeta de preparacion, comprobar nombre, evaluar entorno, preparar
+archivos, verificar y probar. La unica via por la que este servidor escribe en la
+carpeta functions\\ de NEVEN es instalar(): con confirmacion del usuario (lista exacta
+de archivos, nonce de un solo uso y nombre tecleado), respaldo con manifiesto SHA-256,
+Excel cerrado y sin sobrescribir nada (INV-SB-10). revertir() solo borra lo instalado
+si su hash no cambio.
 """
 
+import datetime
 import hashlib
 import json
 import os
@@ -352,7 +356,7 @@ def vista(s):
         "sesion": s.id, "paso": s.paso, "pasos": list(PASOS), "aprobados": list(s.aprobados),
         "proc": s.proc, "motor": s.motor, "iteracion": s.iteraciones,
         "max_iteraciones": MAX_ITERACIONES, "nube": s.nube, "carpeta": s.carpeta,
-        "archivos": dict(s.hashes),
+        "archivos": dict(s.hashes), "instalada": getattr(s, "instalada", None),
         "salidas": {k: _resumen_salida(v) for k, v in s.salidas.items()},
     }
 
@@ -657,6 +661,284 @@ def probar(s, confirmo_codigo, sha256, home, cfg):
         s.salidas["prueba"] = out
         return out
 
+
+
+# ---------------------------------------------------------------------------
+# Instalacion y reversion (unica escritura en functions\, INV-SB-10)
+# ---------------------------------------------------------------------------
+
+NONCE_TTL_S = 300
+ID_INSTALACION_RE = re.compile(r"^creador-\d{8}-\d{6}-[A-Z][A-Za-z0-9]{0,39}$")
+TEXTO_REINICIO = "Cierre Excel y vuelva a abrirlo: NEVEN registra las funciones solo al abrirlo."
+VERSION_MANIFIESTO = 1
+INSTALL_LOCK = threading.Lock()
+
+
+def _excel_en_ejecucion_real():
+    """True si EXCEL.EXE corre. Si no se puede saber, se asume que corre (falla cerrado)."""
+    try:
+        p = subprocess.run(["tasklist", "/FI", "IMAGENAME eq EXCEL.EXE", "/FO", "CSV", "/NH"],
+                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           timeout=20, shell=False)
+        txt = p.stdout.decode("utf-8", errors="replace").lower()
+        if p.returncode != 0:
+            return True
+        return "excel.exe" in txt
+    except (OSError, subprocess.SubprocessError):
+        return True
+
+
+EXCEL_EN_EJECUCION = _excel_en_ejecucion_real
+
+
+def _copiar(origen, destino):
+    """Copia por bytes (sin conversion de fin de linea) y NUNCA sobrescribe: 'xb' falla si existe."""
+    with open(origen, "rb") as f:
+        datos = f.read()
+    with open(destino, "xb") as g:
+        g.write(datos)
+
+
+def backup_dir(cfg):
+    return str((cfg or {}).get("backupDir") or os.path.join(base_neven(cfg), "backup"))
+
+
+def _hash_archivo(p):
+    return sha256_archivo(p)
+
+
+def _destinos(s, cfg):
+    esp = nombres_esperados(s.proc, s.motor)
+    fdir = functions_dir(cfg)
+    # orden fijo: el .R/.jl/.py primero y el sidecar despues (INV-SB-10)
+    return [(esp["codigo"], os.path.join(fdir, esp["codigo"])),
+            (esp["sidecar"], os.path.join(fdir, esp["sidecar"]))]
+
+
+def _existentes(s, cfg):
+    """Nombres de functions\\ que chocan con la funcion (sin importar mayusculas)."""
+    fdir = functions_dir(cfg)
+    if not os.path.isdir(fdir):
+        raise CreadorError(409, "functions_no_existe", "No se encontró la carpeta functions de NEVEN.")
+    p = s.proc.lower()
+    choques = []
+    for n in os.listdir(fdir):
+        nl = n.lower()
+        if nl.startswith("usr_" + p + ".") or nl.startswith("uc_" + p + "_"):
+            choques.append(n)
+    return choques
+
+
+def _exigir_excel_cerrado():
+    if EXCEL_EN_EJECUCION():
+        raise CreadorError(409, "excel_abierto",
+                           "Excel está abierto. Ciérrelo antes de instalar o revertir una función.")
+
+
+def _validar_instalable(s, cfg):
+    """Comprobaciones comunes a preview e install. Devuelve (datos por nombre, resultado del verificador)."""
+    if s.paso != "instalacion" or "verificacion" not in s.aprobados:
+        raise CreadorError(409, "paso_fuera_de_orden", "Primero apruebe todos los pasos hasta la verificación.")
+    if getattr(s, "instalada", None):
+        raise CreadorError(409, "ya_instalada", "Esta sesión ya instaló su función.")
+    datos = _exigir_disco_igual(s, cfg)
+    esp = nombres_esperados(s.proc, s.motor)
+    ver = s.salidas.get("verificacion")
+    if not ver or ver.get("rc") != 0 or ver.get("hashes") != s.hashes:
+        raise CreadorError(409, "verificacion_no_ok", "La verificación no corresponde a estos archivos.")
+    cod = datos[esp["codigo"]]
+    if cod.startswith(b"\xef\xbb\xbf"):
+        raise CreadorError(422, "bom_no_permitido", "El código lleva BOM (INV-NX-01).")
+    if esp["codigo"].lower().endswith(".r"):
+        try:
+            cod.decode("ascii")
+        except UnicodeDecodeError:
+            raise CreadorError(422, "r_no_ascii", "El .R debe ser ASCII puro (INV-NX-01).")
+    return datos
+
+
+def preparar_instalacion(s, cfg):
+    """Resumen exacto de lo que se instalaria + nonce de un solo uso. No escribe nada en functions\\."""
+    with s.lock:
+        datos = _validar_instalable(s, cfg)
+        choques = _existentes(s, cfg)
+        # repetir el verificador en este momento: lo instalado debe pasar hoy, no solo hace un rato
+        args = [sys.executable, os.path.join(skill_scripts_dir(), "verificar_funcion.py"),
+                "--nuevos", _carpeta_sesion(s, cfg, False), "--base", base_neven(cfg), "--json"]
+        ver = _correr(args, tempfile.gettempdir(), TIMEOUT_VERIFICADOR_S)
+        ver["hashes"] = dict(s.hashes)
+        s.salidas["verificacion"] = ver
+        archivos = []
+        for nombre, destino in _destinos(s, cfg):
+            archivos.append({"nombre": nombre, "destino": destino, "bytes": len(datos[nombre]),
+                             "sha256": sha256_bytes(datos[nombre])})
+        nonce = secrets.token_hex(16)
+        s.nonce = {"valor": nonce, "expira": time.time() + NONCE_TTL_S,
+                   "hashes": dict(s.hashes), "usado": False}
+        puede = (ver.get("rc") == 0) and not choques
+        return {
+            "proc": s.proc, "archivos": archivos, "ya_existe": choques,
+            "excel_abierto": bool(EXCEL_EN_EJECUCION()),
+            "verificador": _resumen_salida(ver), "prueba": _resumen_salida(s.salidas.get("prueba")),
+            "aviso_reinicio": TEXTO_REINICIO,
+            "aviso_no_reemplaza": "No se reemplaza nada: si ya existe una función con ese nombre, la instalación se niega.",
+            "nonce": nonce, "nonce_expira_s": NONCE_TTL_S, "puede_instalar": bool(puede),
+            "carpeta_respaldo": backup_dir(cfg),
+        }
+
+
+def _listado_functions(fdir):
+    out = []
+    for n in sorted(os.listdir(fdir)):
+        p = os.path.join(fdir, n)
+        if os.path.isfile(p):
+            try:
+                out.append({"nombre": n, "sha256": _hash_archivo(p)})
+            except OSError:
+                out.append({"nombre": n, "sha256": None})
+    return out
+
+
+def instalar(s, cfg, nonce, proc_escrito):
+    """Copia los dos archivos a functions\\. Exige nonce, nombre tecleado, Excel cerrado y que no exista nada."""
+    if not INSTALL_LOCK.acquire(blocking=False):
+        raise CreadorError(409, "instalacion_en_curso", "Hay otra instalación en curso.")
+    try:
+        with s.lock:
+            datos = _validar_instalable(s, cfg)
+            n = getattr(s, "nonce", None)
+            if not n or not isinstance(nonce, str) or not secrets.compare_digest(n["valor"], nonce):
+                raise CreadorError(400, "nonce_invalido", "Falta la confirmación: pida de nuevo la vista previa.")
+            if n["usado"]:
+                raise CreadorError(409, "nonce_usado", "Esa confirmación ya se usó.")
+            if time.time() > n["expira"]:
+                raise CreadorError(409, "nonce_vencido", "La confirmación venció; pida de nuevo la vista previa.")
+            if n["hashes"] != s.hashes:
+                raise CreadorError(409, "codigo_cambiado", "Los archivos cambiaron después de la vista previa.")
+            if proc_escrito != s.proc:
+                raise CreadorError(400, "nombre_no_coincide", "El nombre tecleado no coincide con la función.")
+            n["usado"] = True                      # un solo uso, aunque falle lo que sigue
+            _exigir_excel_cerrado()
+            choques = _existentes(s, cfg)
+            if choques:
+                raise CreadorError(409, "ya_existe",
+                                   "Ya existe en functions: %s. No se reemplaza nada." % ", ".join(choques))
+            dests = _destinos(s, cfg)
+            for _n, d in dests:
+                if os.path.lexists(d):
+                    raise CreadorError(409, "ya_existe", "Ya existe %s. No se reemplaza nada." % d)
+            carpeta = _carpeta_sesion(s, cfg, False)
+            fdir = functions_dir(cfg)
+
+            # respaldo y manifiesto ANTES de copiar
+            ahora = datetime.datetime.now()
+            id_inst = "creador-%s-%s" % (ahora.strftime("%Y%m%d-%H%M%S"), s.proc)
+            bdir = os.path.join(backup_dir(cfg), id_inst)
+            os.makedirs(os.path.dirname(bdir), exist_ok=True)
+            os.makedirs(bdir)                      # falla si existe: nunca se reutiliza un respaldo
+            fuentes = {}
+            for nombre, _d in dests:
+                _copiar(os.path.join(carpeta, nombre), os.path.join(bdir, nombre))
+                fuentes[nombre] = sha256_bytes(datos[nombre])
+            manifiesto = {
+                "id": id_inst, "version": VERSION_MANIFIESTO, "proc": s.proc, "motor": s.motor,
+                "fecha": ahora.isoformat(timespec="seconds"), "sesion": s.id,
+                "archivos": [{"nombre": nombre, "origen_sha256": fuentes[nombre], "destino": d}
+                             for nombre, d in dests],
+                "functions_previo": _listado_functions(fdir),
+            }
+            with open(os.path.join(bdir, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
+                json.dump(manifiesto, f, ensure_ascii=False, indent=1)
+
+            # copia: codigo primero, sidecar despues; se verifica el hash de cada destino
+            copiados = []
+            try:
+                for nombre, destino in dests:
+                    _exigir_excel_cerrado()        # de nuevo justo antes de cada copia
+                    _copiar(os.path.join(carpeta, nombre), destino)
+                    copiados.append(destino)
+                    if _hash_archivo(destino) != fuentes[nombre]:
+                        raise OSError("el hash de %s no coincide tras copiar" % nombre)
+            except CreadorError:
+                for d in copiados:
+                    _borrar_si_existe(d)
+                raise
+            except OSError as e:
+                for d in copiados:
+                    _borrar_si_existe(d)
+                raise CreadorError(500, "copia_fallida",
+                                   "No se pudo copiar la función (se deshizo lo copiado): %s" % e)
+            s.instalada = id_inst
+            s.aprobados.append("instalacion")
+            return {
+                "id_instalacion": id_inst, "proc": s.proc, "reiniciar_excel": True, "aviso_reinicio": TEXTO_REINICIO,
+                "archivos": [{"nombre": nombre, "destino": d, "sha256": fuentes[nombre]} for nombre, d in dests],
+                "respaldo": bdir,
+                "formulas_de_prueba": ["=%s.%s(,,,,,0)" % ({"R": "R", "Julia": "J", "Python": "P"}[s.motor], s.proc)],
+            }
+    finally:
+        INSTALL_LOCK.release()
+
+
+def _borrar_si_existe(p):
+    try:
+        os.remove(p)
+    except FileNotFoundError:
+        pass
+
+
+def revertir(cfg, id_instalacion, confirmo):
+    """Borra solo los dos archivos instalados, si su hash no cambio. Nunca toca otros archivos."""
+    if not isinstance(id_instalacion, str) or not ID_INSTALACION_RE.match(id_instalacion):
+        raise CreadorError(400, "id_invalido", "Identificador de instalación inválido.")
+    if confirmo is not True:
+        raise CreadorError(400, "falta_confirmacion", "Falta la confirmación explícita del usuario.")
+    if not INSTALL_LOCK.acquire(blocking=False):
+        raise CreadorError(409, "instalacion_en_curso", "Hay otra operación en curso.")
+    try:
+        raiz = os.path.realpath(backup_dir(cfg))
+        bdir = os.path.realpath(os.path.join(raiz, id_instalacion))
+        if os.path.commonpath([raiz, bdir]) != raiz or bdir == raiz or not os.path.isdir(bdir):
+            raise CreadorError(404, "instalacion_desconocida", "No existe esa instalación.")
+        if os.path.exists(os.path.join(bdir, "rollback.json")):
+            raise CreadorError(409, "ya_revertido", "Esa instalación ya se revirtió.")
+        try:
+            with open(os.path.join(bdir, "manifest.json"), "r", encoding="utf-8") as f:
+                m = json.load(f)
+        except (OSError, ValueError):
+            raise CreadorError(409, "manifiesto_ilegible", "El manifiesto del respaldo no se pudo leer.")
+        if m.get("id") != id_instalacion or not isinstance(m.get("archivos"), list):
+            raise CreadorError(409, "manifiesto_ilegible", "El manifiesto no corresponde a esta instalación.")
+        _exigir_excel_cerrado()
+        fdir = os.path.realpath(functions_dir(cfg))
+        objetivos = []
+        for a in m["archivos"]:
+            destino = os.path.realpath(str(a.get("destino", "")))
+            # solo dentro de functions\ y solo los nombres de la funcion de ese manifiesto
+            if os.path.commonpath([fdir, destino]) != fdir or os.path.dirname(destino) != fdir:
+                raise CreadorError(409, "manifiesto_invalido", "El manifiesto apunta fuera de functions.")
+            nombre = os.path.basename(destino).lower()
+            p = str(m.get("proc", "")).lower()
+            if not (nombre.startswith("usr_" + p + ".") or nombre.startswith("uc_" + p + "_")):
+                raise CreadorError(409, "manifiesto_invalido", "El manifiesto incluye un archivo ajeno a la función.")
+            objetivos.append((destino, a.get("origen_sha256")))
+        for destino, h in objetivos:                 # primero se comprueba todo; despues se borra
+            if os.path.isfile(destino) and _hash_archivo(destino) != h:
+                raise CreadorError(409, "modificado_despues",
+                                   "%s cambió después de instalarse; no se borra nada." % os.path.basename(destino))
+        borrados = []
+        for destino, _h in objetivos:
+            if os.path.isfile(destino):
+                os.remove(destino)
+                borrados.append(destino)
+        info = {"id": id_instalacion, "fecha": datetime.datetime.now().isoformat(timespec="seconds"),
+                "borrados": borrados}
+        with open(os.path.join(bdir, "rollback.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(info, f, ensure_ascii=False, indent=1)
+        return {"id_instalacion": id_instalacion, "borrados": borrados, "reiniciar_excel": True,
+                "aviso_reinicio": TEXTO_REINICIO}
+    finally:
+        INSTALL_LOCK.release()
 
 # ---------------------------------------------------------------------------
 # Aprobacion por paso (solo el usuario, por clic)
