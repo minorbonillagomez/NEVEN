@@ -127,6 +127,14 @@ Dist/
 5. **User setup**: Crea directorios de usuario, accesos directos opcionales
 6. **Verification**: Genera desinstalador personalizado, muestra resumen
 
+### Julia: costo de la primera vez e imagen opcional
+NEVEN no requiere la imagen de Julia (`neven_julia.dll`): el instalador no la genera (tampoco con `-Silent`) ni la distribuye. Sin ella, `ControlJulia.exe` arranca con `jl_init()`.
+
+- Las funciones `J.*` de NEVEN tardan 5-6 s en su primera llamada de cada sesion (compilacion del codigo propio), con o sin imagen.
+- Los paquetes de usuario (DataFrames, Distributions, CairoMakie) se compilan la primera vez que se usan en un depot de Julia nuevo: hasta ~10 minutos, una sola vez (cota medida con depot vacio). Despues, en cada sesion de Julia, `using CairoMakie` tarda ~3,5 s y el primer grafico ~11-14 s.
+- La imagen, si se quiere (`Install-NEVEN.ps1 -GenerarSysimage`, avanzado y sin mantenimiento): ~1 GiB en disco, ~770 MB mas de memoria en reposo y ~0,7-0,9 s mas de arranque. Deja `using` y el primer grafico en 0,002 s y 0,8 s.
+- Fuente de las cifras: `.agents/tasks/pluto-etapa0/mediciones.md`.
+
 ---
 *NEVEN v3.2 — Universidad de Costa Rica — Minor Bonilla Gómez*
 *Setiembre 2026*

@@ -1,7 +1,13 @@
 #!/usr/bin/env julia
 """
 NEVEN Julia Sysimage Builder
-Generates a pre-compiled sysimage that eliminates JIT delay on first call.
+OPTIONAL AND ADVANCED. NEVEN does not require this image, does not ship it and
+does not maintain it (see .agents/tasks/pluto-etapa0/mediciones.md): without it
+ControlJulia starts with jl_init(). The image does not speed up the J.* functions
+of NEVEN (first call 5-6 s with or without it); it only avoids compiling user
+packages (CairoMakie, DataFrames, Distributions) in each Julia session. It costs
+about 1 GiB on disk, ~770 MB more idle memory and ~0.7-0.9 s more startup.
+Generates a pre-compiled sysimage with the NEVEN module.
 
 Usage (from Developer Command Prompt or PowerShell):
     julia scripts/build-julia-sysimage.jl
@@ -10,7 +16,7 @@ Output:
     C:\\NEVEN\\neven_julia.dll
 
 This sysimage includes the NEVEN module and common Base functions
-pre-compiled, reducing first-call latency from ~1-5 minutes to ~1-2 seconds.
+pre-compiled.
 """
 
 using Pkg

@@ -32,6 +32,11 @@
     NEVEN never installs an engine: it only reports what it found and links to
     the official download pages.
 
+.PARAMETER GenerarSysimage
+    Opcional y avanzado. Genera la imagen de Julia (neven_julia.dll, ~1 GiB,
+    5-10 minutos con PackageCompiler). NEVEN no la requiere ni la distribuye y no
+    se le da mantenimiento: sin ella ControlJulia arranca con jl_init(). Sin este
+    parametro la instalacion no la construye, tampoco con -Silent.
 .EXAMPLE
     .\Install-NEVEN.ps1
     .\Install-NEVEN.ps1 -InstallDir D:\NEVEN -Silent
@@ -41,7 +46,8 @@ param(
     [string]$InstallDir = 'C:\NEVEN',
     [string]$DistDir    = (Join-Path $PSScriptRoot 'Dist'),
     [switch]$Silent,
-    [switch]$ConfigureOnly
+    [switch]$ConfigureOnly,
+    [switch]$GenerarSysimage
 )
 
 $ErrorActionPreference = 'Continue'
@@ -1410,6 +1416,18 @@ function Install-RPackages {
     return $true
 }
 
+function Write-JuliaFirstUseNotice {
+    Write-Host '   AVISO sobre Julia: costo de la PRIMERA vez' -ForegroundColor Cyan
+    Write-Host '   - Las funciones J.* de NEVEN no dependen de ello: su primera llamada tarda 5-6 s' -ForegroundColor Cyan
+    Write-Host '     (compila el codigo propio de NEVEN) en cada sesion de Julia.' -ForegroundColor Cyan
+    Write-Host '   - Los paquetes de usuario (DataFrames, Distributions, CairoMakie) se compilan la' -ForegroundColor Cyan
+    Write-Host '     primera vez que se usan en un depot de Julia nuevo: hasta ~10 minutos, una sola vez' -ForegroundColor Cyan
+    Write-Host '     (cota medida con depot vacio; CairoMakie ~6 min de esos).' -ForegroundColor Cyan
+    Write-Host '   - Despues, en cada sesion de Julia: "using CairoMakie" ~3,5 s y el primer grafico' -ForegroundColor Cyan
+    Write-Host '     ~11-14 s. Es el costo normal.' -ForegroundColor Cyan
+    Write-Host '   - NEVEN no requiere la imagen de Julia (neven_julia.dll, ~1 GiB en disco y ~770 MB' -ForegroundColor Cyan
+    Write-Host '     mas de memoria en reposo). Es una optimizacion opcional y avanzada.' -ForegroundColor Cyan
+}
 function Install-JuliaPackages {
     [OutputType([bool])]
     param([Parameter(Mandatory)][string]$JuliaExePath)
@@ -1420,6 +1438,7 @@ function Install-JuliaPackages {
     }
 
     Write-Log 'Installing Julia packages...'
+    Write-JuliaFirstUseNotice
     Write-Host '  Installing Julia packages...' -ForegroundColor Cyan
 
     # Julia packages: stdlib (no install) + Distributions for NEVEN-SIM + Chart Gallery
@@ -2765,28 +2784,22 @@ if (Test-Path $nbSource) {
     Write-Host "  Notebooks deployed to $nbTarget" -ForegroundColor White
 }
 
-# --- Phase 6: Julia Sysimage (Optional) ---
+# --- Phase 6: Julia Sysimage (optional, advanced, NOT built by default) ---
 Write-Host ''
 if ($juliaInfo.Found -and $juliaInfo.Adequate) {
     $sysimgPath = Join-Path $choices.InstallDir 'neven_julia.dll'
     $buildScript = Join-Path $choices.InstallDir 'scripts\build-julia-sysimage.jl'
-    
     if (-not (Test-Path $sysimgPath)) {
-        Write-Host '  Phase 6: Julia Sysimage (optional, recommended)' -ForegroundColor White
+        Write-Host '  Phase 6: Julia (imagen opcional, no se genera por defecto)' -ForegroundColor White
         Write-Host ''
-        Write-Host '   La sysimage de Julia elimina el tiempo de espera de 1-5 minutos' -ForegroundColor Cyan
-        Write-Host '   en la primera llamada de cada sesion de Excel.' -ForegroundColor Cyan
-        Write-Host '   Generarla tarda 5-10 minutos pero solo se hace una vez.' -ForegroundColor Cyan
-        Write-Host ''
-        
-        $buildSysimage = $true
-        if (-not $Silent) {
-            $resp = Read-Host '   Desea generar la sysimage de Julia ahora? (S/n, recomendado: S)'
-            if ($resp -match '^[Nn]') { $buildSysimage = $false }
+        $buildSysimage = [bool]$GenerarSysimage
+        if (-not $buildSysimage) {
+            Write-Log 'Julia sysimage not requested (optional, advanced); skipping build'
+            Write-Host '   No se genera la imagen de Julia. Opcional y avanzada, sin mantenimiento;' -ForegroundColor Gray
+            Write-Host '   si la quiere: Install-NEVEN.ps1 -GenerarSysimage' -ForegroundColor Gray
         }
-        
         if ($buildSysimage) {
-            Write-Host '   Generando sysimage (esto tarda 5-10 minutos)...' -ForegroundColor Yellow
+            Write-Host '   Generando imagen de Julia (avanzado; tarda 5-10 minutos)...' -ForegroundColor Yellow
             Write-Log 'Starting Julia sysimage build...'
             
             $juliaExe = Join-Path $juliaInfo.Path 'bin\julia.exe'
@@ -2827,13 +2840,9 @@ if ($juliaInfo.Found -and $juliaInfo.Adequate) {
                 Write-Host '   julia.exe no encontrado' -ForegroundColor Yellow
                 Write-Log 'julia.exe not found for sysimage build' -Level WARN
             }
-        } else {
-            Write-Host '   Sysimage omitida. Puede generarla despues con:' -ForegroundColor Gray
-            Write-Host "   julia $buildScript" -ForegroundColor Gray
-            Write-Log 'User declined sysimage build'
         }
     } else {
-        Write-Host '  Phase 6: Julia sysimage already exists - skipping' -ForegroundColor Gray
+        Write-Host '  Phase 6: la imagen de Julia ya existe (opcional) - se conserva' -ForegroundColor Gray
         Write-Log 'Julia sysimage already exists, skipping build'
     }
 } else {

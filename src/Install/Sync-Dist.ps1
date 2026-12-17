@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     Copia todos los archivos necesarios para el instalador desde la instalacion de
-    desarrollo en C:\NEVEN al directorio Dist\. Excluye la sysimage de Julia y
+    desarrollo en C:\NEVEN al directorio Dist\. Excluye la imagen opcional de Julia (neven_julia.dll, no se distribuye) y
     archivos de log/temporales.
 
 .PARAMETER SourceDir

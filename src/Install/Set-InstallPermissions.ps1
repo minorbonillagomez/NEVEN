@@ -111,7 +111,7 @@ $script:DataFiles = @(
 # politica del producto es que lo que falta se dice con su motivo.
 $script:ResidualExposureFixed = @(
     'certs\localhost.key deja de ser escribible, pero sigue siendo legible por usuarios autenticados: el servidor HTTP lo lee sin elevar.'
-    'studio.pid y neven_julia.version ya no se pueden crear en la raiz desde una sesion sin privilegios, asi que generar la sysimage de Julia despues de instalar necesita una consola elevada.'
+    'studio.pid y neven_julia.version ya no se pueden crear en la raiz desde una sesion sin privilegios, asi que generar despues de instalar la imagen opcional de Julia (Install-NEVEN.ps1 -GenerarSysimage, no se genera por defecto) necesita una consola elevada.'
     'Desinstalar sin elevacion ya no borra los ficheros endurecidos: el desinstalador avisa de que C:\NEVEN puede quedarse.'
 )
 
