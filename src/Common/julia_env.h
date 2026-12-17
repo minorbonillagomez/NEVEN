@@ -128,7 +128,7 @@ inline std::string PlutoMissingMessage() {
   return "Pluto no esta instalado en el entorno @pluto de Julia. NEVEN no instala paquetes de Julia: "
          "la instalacion es responsabilidad del usuario. Cierre Excel y ejecute en una consola: " +
          PlutoInstallCommand() +
-         " (la descarga y la compilacion tardan unos 150 segundos con la cache fria y ocupan unos 150 MB en ~/.julia). "
+         " (con la cache fria la compilacion tarda unos 150 segundos, mas la descarga). "
          "Despues vuelva a iniciar Pluto.";
 }
 

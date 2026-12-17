@@ -97,7 +97,7 @@ NEVEN no instala paquetes de Julia. Pluto lo instala el usuario, en el entorno c
 ```
 julia --project=@pluto -e "import Pkg; Pkg.add(\"Pluto\"); Pkg.precompile()"
 ```
-Con la caché de compilación fría tarda unos 150 s (medido: ~148 s) más la descarga, y ocupa unos 150 MB en `~/.julia`. Si Pluto falta, `=NEVEN.Pluto.Start()` no espera 30 s: devuelve este mismo comando. `scripts\install_pluto.jl` hace lo mismo desde un archivo. Instalarlo en el entorno global (`Pkg.add("Pluto")` sin `--project=@pluto`) no sirve para NEVEN.
+Con la caché de compilación fría tarda unos 150 s (medido: ~148 s) más la descarga; esa compilación generó unos 154 MB en el depot (el tamaño de la descarga no está medido). Si Pluto falta, `=NEVEN.Pluto.Start()` no espera 30 s: devuelve este mismo comando. `scripts\install_pluto.jl` hace lo mismo desde un archivo. Instalarlo en el entorno global (`Pkg.add("Pluto")` sin `--project=@pluto`) no sirve para NEVEN.
 
 | Detalle | Valor |
 |:---|:---|
