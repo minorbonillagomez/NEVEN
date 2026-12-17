@@ -11,6 +11,7 @@
 #include "ConfigService.h"
 #include "DiscoveryService.h"
 #include "engine_availability.h"
+#include "julia_env.h"
 
 #include <sstream>
 #include <winhttp.h>
@@ -56,10 +57,15 @@ void PlutoManager::Initialize() {
     // Fixed secret for Pluto — allows us to construct URLs deterministically
     pluto_secret_ = "rj2xcl";
 
-    // Resolve Julia path via DiscoveryService
-    auto julia_install = DiscoveryService::Instance().GetBestVersion("Julia", "", "");
+    // Resolve Julia path via DiscoveryService. Same Julia as ControlJulia (D5):
+    // NEVEN.Julia.home from neven-config.json takes precedence over the heuristic.
+    std::string julia_home_override;
+    if (cfg["NEVEN"]["Julia"]["home"].is_string()) {
+        julia_home_override = cfg["NEVEN"]["Julia"]["home"].string_value();
+    }
+    auto julia_install = DiscoveryService::Instance().GetBestVersion("Julia", "", julia_home_override);
     if (!julia_install.home_path.empty()) {
-        julia_path_ = julia_install.home_path + "\\bin\\julia.exe";
+        julia_path_ = julia_env::JuliaExeFromHome(julia_install.home_path);
         RJ2XCL_LOG_INFO("PlutoManager: Julia found at %s", julia_path_.c_str());
     } else {
         RJ2XCL_LOG_WARN("PlutoManager: Julia not found — Pluto Advanced Mode will not be available");
@@ -108,6 +114,17 @@ std::string PlutoManager::StartPluto() {
 
     if (julia_path_.empty()) {
         return EngineUnavailableMessage("Julia", LanguageConfigState::NotFound);
+    }
+
+    // NEVEN does not install Julia packages: if Pluto is not in the @pluto
+    // environment, say how to install it instead of failing after a timeout.
+    // An instance already serving the port does not need a local install.
+    if (!ProbePort(port_)) {
+        std::string missing = PlutoMissingMessage();
+        if (!missing.empty()) {
+            RJ2XCL_LOG_WARN("Pluto not found in the @pluto environment");
+            return missing;
+        }
     }
 
     // Kill any zombie julia processes occupying the Pluto port from a previous session.
@@ -159,8 +176,16 @@ std::string PlutoManager::StartPluto() {
     char cmd_buf[2048];
     strncpy_s(cmd_buf, command.c_str(), sizeof(cmd_buf) - 1);
 
-    if (!CreateProcessA(nullptr, cmd_buf, nullptr, nullptr, FALSE,
-                         CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi)) {
+    // Same rule as ControlJulia (D5): JULIA_BINDIR (read by julia.exe for Sys.BINDIR)
+    // points to the bin of the Julia being launched, not to a user-level value.
+    BOOL created = FALSE;
+    {
+        julia_env::ScopedEnvVar scoped_bindir("JULIA_BINDIR",
+            julia_path_.substr(0, julia_path_.find_last_of("\\/")));
+        created = CreateProcessA(nullptr, cmd_buf, nullptr, nullptr, FALSE,
+                                 CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi);
+    }
+    if (!created) {
         DWORD err = GetLastError();
         state_ = State::STOPPED;
         RJ2XCL_LOG_ERR("Failed to launch Pluto process: error %d", err);
@@ -262,6 +287,13 @@ std::string PlutoManager::OpenNotebook(const std::string& notebook_path) {
 }
 
 // ─── Accessors ──────────────────────────────────────────────────────────
+
+std::string PlutoManager::PlutoMissingMessage() const {
+    if (julia_env::CheckPlutoEnvironmentNow() == julia_env::PlutoEnvStatus::Installed) {
+        return std::string();
+    }
+    return julia_env::PlutoMissingMessage();
+}
 
 uint16_t PlutoManager::GetConfiguredPort() const {
     return port_;

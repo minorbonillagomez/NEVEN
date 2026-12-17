@@ -505,7 +505,7 @@ Todos los parámetros operativos se leen de `neven-config.json`:
 | `openConsole` | bool | false | Abrir consola REPL al inicio |
 | `useJobObject` | bool | true | Matar procesos hijo al cerrar Excel |
 | `R.home` | string | "" (auto-detect) | Ruta de R. Vacío = auto-detectar desde registro |
-| `Julia.home` | string | "" (auto-detect) | Ruta de Julia. Vacío = auto-detectar desde LocalAppData |
+| `Julia.home` | string | "" (auto-detect) | Ruta de Julia. Es el único Julia de NEVEN: ControlJulia (con `JULIA_BINDIR=<home>\bin` fijado al lanzarlo; la variable de usuario no interviene) y Pluto lo usan. Vacío = auto-detectar desde LocalAppData |
 | `Julia.enabled` | bool | true | Habilitar/deshabilitar Julia. Si es false, NEVEN arranca solo con R |
 | `Python.home` | string | "" (auto-detect) | Ruta de Python. Vacío = auto-detectar desde PATH/registro |
 | `Python.enabled` | bool | true | Habilitar/deshabilitar Python. Si es false, NEVEN arranca sin Python |
@@ -513,6 +513,8 @@ Todos los parámetros operativos se leen de `neven-config.json`:
 | `WebView2.maxViewers` | int | 8 | Máximo de ventanas WebView2 simultáneas (1-16) |
 | `WebView2.maxMemoryMB` | int | 512 | Límite de memoria para WebView2 (128-2048 MB) |
 | `Pluto.port` | int | 1234 | Puerto del servidor Pluto.jl (1024-65535) |
+
+Pluto no lo instala NEVEN: el usuario lo instala en el entorno `@pluto` (`julia --project=@pluto -e "import Pkg; Pkg.add(\"Pluto\"); Pkg.precompile()"`, con Excel cerrado, ~150 s con caché fría). Si falta, `NEVEN.Pluto.Start` devuelve ese comando.
 
 ---
 

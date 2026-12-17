@@ -34,6 +34,7 @@ add_executable(rj2xcl_tests
     python_reactivation_preservation_pbt.cc
     studio_endpoint_tests.cc
     julia_resolve_tests.cc
+    julia_env_tests.cc
     r_named_args_tests.cc
     r_rownames_tests.cc
     excel_visibility_tests.cc

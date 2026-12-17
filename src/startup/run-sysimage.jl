@@ -1,3 +1,4 @@
+# Solo para quien reconstruya la sysimage: NEVEN no instala PackageCompiler (lo instala el usuario con Pkg.add).
 using PackageCompiler
 
 output_path    = "C:\\NEVEN\\neven_julia.dll"

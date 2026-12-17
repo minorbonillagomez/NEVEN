@@ -71,6 +71,13 @@ public:
     bool IsRunning() const;
     bool WasStartedByThisSession() const;
 
+    /**
+     * @brief Empty if Pluto is installed in the @pluto environment of Julia;
+     *        otherwise the message with the exact command to install it.
+     *        NEVEN does not install Julia packages: that is up to the user.
+     */
+    std::string PlutoMissingMessage() const;
+
 private:
     PlutoManager();
     ~PlutoManager();

@@ -808,7 +808,9 @@ JL_STDLIB = {
     "Mmap", "NetworkOptions", "Pkg", "Printf", "Profile", "REPL", "Random", "SHA", "Serialization", "SharedArrays",
     "Sockets", "SparseArrays", "Statistics", "StyledStrings", "TOML", "Tar", "Test", "UUIDs", "Unicode",
 }
-JL_ENTORNO = {"CairoMakie", "ColorSchemes", "Colors", "DataFrames", "Distributions", "PackageCompiler", "Pluto", "NEVEN"}
+# Pluto y PackageCompiler NO estan en esta lista: NEVEN no los instala (los instala el usuario). Pluto corre en
+# su propio proceso con el entorno @pluto; PackageCompiler solo lo necesita quien reconstruya la sysimage.
+JL_ENTORNO = {"CairoMakie", "ColorSchemes", "Colors", "DataFrames", "Distributions", "NEVEN"}
 JL_PAQUETES_PERMITIDOS = JL_STDLIB | JL_ENTORNO | {"Base", "Core", "Main"}
 RE_JL_USING = re.compile(r"^\s*(?:using|import)\s+([^#\n]+)")
 def jl_paquetes(raw):

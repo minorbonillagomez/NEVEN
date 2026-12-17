@@ -53,4 +53,4 @@ La función **no depende de paquetes solo para la prueba**. Un paquete de refere
 
 ## Caso de la máquina de desarrollo (medido, 15-12-2026)
 
-R 4.6.1 con MASS 7.3.65 y car 3.1.5, sin deSolve ni plotly. Julia 1.12.6: `DataFrames`, `Distributions`, `Roots` y `StaticArrays` en la imagen; `Pluto` instalado fuera de la imagen; `DifferentialEquations`, `OrdinaryDiffEq`, `Optim` y `GLM` ausentes. Python 3.12.10 con numpy 2.5.4, sin statsmodels. Ver `assets/ejemplos/resolver-edo/referencia.md` y `assets/ejemplos/regresion-boxcox/referencia.md` para las salidas reales.
+R 4.6.1 con MASS 7.3.65 y car 3.1.5, sin deSolve ni plotly. Julia 1.12.6: `DataFrames`, `Distributions`, `Roots` y `StaticArrays` en la imagen; `Pluto` instalado por el autor fuera de la imagen (NEVEN no lo instala ni lo garantiza en otras máquinas); `DifferentialEquations`, `OrdinaryDiffEq`, `Optim` y `GLM` ausentes. Python 3.12.10 con numpy 2.5.4, sin statsmodels. Ver `assets/ejemplos/resolver-edo/referencia.md` y `assets/ejemplos/regresion-boxcox/referencia.md` para las salidas reales.

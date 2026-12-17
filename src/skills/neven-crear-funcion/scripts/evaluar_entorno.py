@@ -35,8 +35,8 @@ try:  # lista de CF-15 del lint (biblioteca de NEVEN); para funciones de usuario
     JL_STDLIB = set(neven_lint.JL_STDLIB)
 except Exception:  # pragma: no cover - respaldo si falta el vendor
     JL_PERMITIDOS = sorted({"Statistics", "LinearAlgebra", "Random", "Dates", "Printf", "DataFrames",
-                            "Distributions", "CairoMakie", "ColorSchemes", "Colors", "PackageCompiler",
-                            "Pluto", "NEVEN", "Base", "Core", "Main"})
+                            "Distributions", "CairoMakie", "ColorSchemes", "Colors",
+                            "NEVEN", "Base", "Core", "Main"})
     JL_STDLIB = {"Statistics", "LinearAlgebra", "Random", "Dates", "Printf"}
 
 NOMBRE_R = re.compile(r"^[A-Za-z][A-Za-z0-9.]*$")

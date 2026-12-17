@@ -19,6 +19,7 @@
 
 #include "julia_interface.h"
 #include "julia_resolve.h"
+#include "julia_env.h"
 #include "child_process_log.h"
 
 #define JULIA_ENABLE_THREADING 1
@@ -528,17 +529,13 @@ void JuliaInit() {
 
   if (use_sysimage) {
     // Sysimage exists AND version matches — use jl_init_with_image for fast startup
-    std::string julia_bindir;
-    char julia_home[MAX_PATH];
-    GetEnvironmentVariableA("JULIA_BINDIR", julia_home, MAX_PATH);
-    if (strlen(julia_home) == 0) {
-      // Fallback: derive from PATH (Julia's bin should be prepended by XLL)
-      GetEnvironmentVariableA("PATH", julia_home, MAX_PATH);
-      // Use the first path entry
-      char* semicolon = strchr(julia_home, ';');
-      if (semicolon) *semicolon = '\0';
-    }
-    julia_bindir = julia_home;
+    // bindir = folder of the libjulia already loaded in this process; then
+    // JULIA_BINDIR; then the first PATH entry. Buffers sized by the API (no
+    // MAX_PATH, no uninitialised reads).
+    std::string julia_bindir = rj2xcl::julia_env::ChooseJuliaBindir(
+        rj2xcl::julia_env::LoadedModuleDir("libjulia.dll"),
+        rj2xcl::julia_env::GetEnvDynamic("JULIA_BINDIR"),
+        rj2xcl::julia_env::GetEnvDynamic("PATH"));
 
     CHILD_LOG("Loading Julia sysimage: %s (bindir: %s)", sysimage_path.c_str(), julia_bindir.c_str());
     jl_init_with_image(julia_bindir.c_str(), sysimage_path.c_str());
