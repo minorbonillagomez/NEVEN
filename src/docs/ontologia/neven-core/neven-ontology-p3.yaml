@@ -149,9 +149,9 @@ componentes:
         y se quedan en C:/NEVEN/ automaticamente.
 
     errores:
-      - sintoma: "Funciones Julia lentas en primera llamada (2-5 minutos)"
-        causa: "Sysimage no construida o version no coincide"
-        fix: "Reconstruir sysimage: julia 'C:/NEVEN/startup/run-sysimage.jl'"
+      - sintoma: "Primera llamada de J.* de 5-6 s, o minutos al usar un paquete de usuario por primera vez en un depot nuevo"
+        causa: "Es el costo normal de la primera vez (la imagen no ayuda a J.*; los paquetes se precompilan una sola vez). No indica falla"
+        fix: "Esperar a que termine. Solo si se quiere reducir el costo por sesion de paquetes pesados: Install-NEVEN.ps1 -GenerarSysimage (opcional)"
 
       - sintoma: "Julia crash al iniciar (sin log)"
         causa: "Sysimage de version Julia diferente a la instalada"
