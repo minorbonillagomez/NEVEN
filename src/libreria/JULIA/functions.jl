@@ -9,6 +9,9 @@ using Statistics
 using DelimitedFiles
 using Dates
 using Random
+# Base.Docs.doc(f) necesita REPL cargado. Sin la imagen de Julia (neven_julia.dll, opcional) no lo esta y
+# NEVEN.ListFunctions perderia la ayuda del cuadro fx de todas las J.* (devolveria "nothing").
+import REPL
 
 # Descripcion para el asistente de funciones de Excel: sin bloques de codigo (la firma),
 # sin la nota "No documentation found", en una linea y de 253 caracteres como maximo.
