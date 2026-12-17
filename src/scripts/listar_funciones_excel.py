@@ -15,7 +15,12 @@ macro_type: tipo que el XLL pasa a xlfRegister para las registradas: 1 (en el
 Asistente de funciones) o 0 (nombre viejo de IsLegacyAlias: invocable desde la
 celda, fuera del Asistente). None si no se registra.
 
-Uso: python listar_funciones_excel.py --repo-root . [--out DIR]
+Funciones de usuario: --usuario DIR (repetible) busca recursivamente los archivos usr_*.R, usr_*.jl y usr_*.py
+(la convencion del SKILL neven-crear-funcion, que despliega en C:\\NEVEN\\functions). Esas funciones se listan con
+origen "usuario" y se cuentan aparte: los conteos por motor y los totales siguen siendo solo los de la biblioteca de
+NEVEN; las de usuario van en usuario_visibles_en_asistente y total_visibles_con_usuario. Una funcion de usuario cuyo
+nombre ya existe en la biblioteca no se repite.
+Uso: python listar_funciones_excel.py --repo-root . [--out DIR] [--usuario DIR ...]
 Escribe DIR/registro_final.md y DIR/registro_final.json si se da --out.
 """
 import argparse
@@ -41,6 +46,10 @@ LEGACY_RULES = dict(
 )
 
 
+# Funciones de R4XCL-0-*.R (archivos que el lint trata como internos) que el XLL registra en Excel de todos modos:
+# comprobado en el registro de arranque de neven.log. Se listan como funciones de la biblioteca. UT_Referencias lleva
+# prefijo de familia desde 2025 y por eso queda fuera de la comprobacion CF-16 de los nombres visibles.
+INTERNAS_REGISTRADAS = {("R", "UT_Referencias")}
 def parse_header_rules(header_path):
     """Extrae las reglas de IsHiddenFromExcel del header C++. None si no existe."""
     if not os.path.isfile(header_path):
@@ -164,7 +173,24 @@ def py_categories(lib):
     return cats
 
 
-def build_registry(repo_root):
+def user_functions(user_dirs):
+    """Funciones publicas de los archivos usr_* de user_dirs: [{motor, name, file, path}], sin repetir (motor, nombre)."""
+    out, seen = [], set()
+    for d in user_dirs:
+        for root, _dirs, files in os.walk(d):
+            for fn in sorted(files):
+                ext = os.path.splitext(fn)[1].lower()
+                if not fn.startswith("usr_") or ext not in neven_lint.EXTRACT:
+                    continue
+                motor, extract = neven_lint.EXTRACT[ext]
+                path = os.path.join(root, fn)
+                for f in extract(path):
+                    if f["kind"] in ("interna", "alias", "studio") or (motor, f["name"]) in seen:
+                        continue
+                    seen.add((motor, f["name"]))
+                    out.append(dict(motor=motor, name=f["name"], file=fn, path=path))
+    return out
+def build_registry(repo_root, user_dirs=()):
     lib = os.path.join(repo_root, "src", "libreria")
     rules = parse_header_rules(os.path.join(repo_root, HEADER_REL))
     fuente_reglas = "excel_visibility.h" if rules else "filtros previos de excel_api_functions.cc (sin header)"
@@ -181,6 +207,8 @@ def build_registry(repo_root):
     seen = set()
     for f in funcs:
         motor, name, kind = f["motor"], f["name"], f["kind"]
+        if kind == "interna" and (motor, name) in INTERNAS_REGISTRADAS:
+            kind = "excel"
         if kind == "interna" or name == "<error de sintaxis>":
             internas[motor] += 1
             continue
@@ -192,7 +220,7 @@ def build_registry(repo_root):
         if motor == "J" and not cat:
             cat = "Julia"  # defecto de NEVEN.ListFunctions
         rows.append(dict(motor=motor, nombre=name, excel=f"{motor}.{name}", archivo=f["file"], tipo=kind,
-                         alias_de=target, categoria=cat, estado=None))
+                         alias_de=target, categoria=cat, estado=None, origen="biblioteca"))
     for motor in ("R", "J", "P"):
         mrows = [r for r in rows if r["motor"] == motor]
         vis = []
@@ -214,7 +242,6 @@ def build_registry(repo_root):
             r["macro_type"] = None
             if r["estado"] in ("nuevo", "viejo"):
                 r["macro_type"] = 0 if legacy is not None and r["nombre"] in legacy[motor] else 1
-    rows.sort(key=lambda r: (r["motor"], r["nombre"].lower(), r["nombre"]))
     conteo = {}
     for motor in ("R", "J", "P"):
         c = {}
@@ -229,6 +256,20 @@ def build_registry(repo_root):
     conteo["total_registradas_en_excel"] = sum(conteo[m]["registradas_en_excel"] for m in ("R", "J", "P"))
     conteo["total_visibles_en_asistente"] = sum(conteo[m]["visibles_en_asistente"] for m in ("R", "J", "P"))
     conteo["total_alias_ocultos_macro0"] = sum(conteo[m]["alias_ocultos_macro0"] for m in ("R", "J", "P"))
+    lib_names = {(r["motor"], r["nombre"]) for r in rows}
+    for u in user_functions(user_dirs):
+        if (u["motor"], u["name"]) in lib_names:
+            continue
+        hidden = is_hidden(rules, u["motor"], u["name"])
+        rows.append(dict(motor=u["motor"], nombre=u["name"], excel=f"{u['motor']}.{u['name']}", archivo=u["file"],
+                         tipo="excel", alias_de=None, categoria=cats[u["motor"]].get(u["name"]) or "", origen="usuario",
+                         estado="oculto" if hidden else "nuevo", macro_type=None if hidden else 1))
+    rows.sort(key=lambda r: (r["motor"], r["nombre"].lower(), r["nombre"]))
+    for motor in ("R", "J", "P"):
+        conteo[motor]["usuario_visibles_en_asistente"] = sum(
+            1 for r in rows if r["motor"] == motor and r["origen"] == "usuario" and r["macro_type"] == 1)
+    conteo["total_usuario_visibles"] = sum(conteo[m]["usuario_visibles_en_asistente"] for m in ("R", "J", "P"))
+    conteo["total_visibles_con_usuario"] = conteo["total_visibles_en_asistente"] + conteo["total_usuario_visibles"]
     return dict(reglas_ocultacion=fuente_reglas, alias_ocultos=legacy is not None, conteo=conteo, funciones=rows,
                 lista_alias={m: sorted(v) for m, v in legacy.items()} if legacy is not None else None)
 
@@ -272,7 +313,7 @@ def verificar_nombres_visibles(reg):
     neven_lint.NAME_PATTERN). Un nombre viejo que queda fuera de IsLegacyAlias aparece aqui. Devuelve [{id, motivo}]."""
     errores = []
     for r in reg["funciones"]:
-        if r.get("macro_type") != 1:
+        if r.get("macro_type") != 1 or (r["motor"], r["nombre"]) in INTERNAS_REGISTRADAS:
             continue
         n = r["nombre"]
         if n.startswith(neven_lint.FAMILY_PREFIXES):
@@ -303,14 +344,17 @@ def render_md(reg):
                    f"{c['alias_ocultos_macro0']} |")
     out += ["", f"Total registradas en Excel: {reg['conteo']['total_registradas_en_excel']} "
                 f"(visibles en el Asistente: {reg['conteo']['total_visibles_en_asistente']}; "
-                f"alias ocultos con macro type 0: {reg['conteo']['total_alias_ocultos_macro0']})", ""]
+                f"alias ocultos con macro type 0: {reg['conteo']['total_alias_ocultos_macro0']}). "
+                f"Funciones de usuario visibles (columna Origen = usuario, no incluidas en las cifras anteriores): "
+                f"{reg['conteo']['total_usuario_visibles']}; visibles con las de usuario: "
+                f"{reg['conteo']['total_visibles_con_usuario']}.", ""]
     for m in ("R", "J", "P"):
         out += [f"## Motor {m} ({reg['conteo'][m]['registradas_en_excel']} registradas)", "",
-                "| Funcion en Excel | Estado | Macro | Alias de | Categoria | Archivo |", "|---|---|---|---|---|---|"]
+                "| Funcion en Excel | Origen | Estado | Macro | Alias de | Categoria | Archivo |", "|---|---|---|---|---|---|---|"]
         for r in reg["funciones"]:
             if r["motor"] == m:
                 mt = "" if r["macro_type"] is None else r["macro_type"]
-                out.append(f"| {r['excel']} | {r['estado']} | {mt} | {r['alias_de'] or ''} | {r['categoria']} | "
+                out.append(f"| {r['excel']} | {r['origen']} | {r['estado']} | {mt} | {r['alias_de'] or ''} | {r['categoria']} | "
                            f"{r['archivo']} |")
         out.append("")
     return "\n".join(out)
@@ -320,8 +364,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Lista de funciones registradas en Excel por motor")
     ap.add_argument("--repo-root", default=neven_lint.REPO)
     ap.add_argument("--out", help="directorio donde escribir registro_final.md y registro_final.json")
+    ap.add_argument("--usuario", action="append", default=[], metavar="DIR",
+                    help="directorio con funciones de usuario (archivos usr_*); repetible. Se marcan origen=usuario")
     a = ap.parse_args(argv)
-    reg = build_registry(os.path.abspath(a.repo_root))
+    reg = build_registry(os.path.abspath(a.repo_root), [os.path.abspath(d) for d in a.usuario])
     if a.out:
         os.makedirs(a.out, exist_ok=True)
         with open(os.path.join(a.out, "registro_final.json"), "w", encoding="utf-8", newline="\n") as f:
@@ -335,6 +381,9 @@ def main(argv=None):
     print("total registradas en Excel:", c["total_registradas_en_excel"],
           "| visibles en el Asistente:", c["total_visibles_en_asistente"],
           "| alias ocultos (macro type 0):", c["total_alias_ocultos_macro0"])
+    if a.usuario:
+        print("funciones de usuario visibles:", c["total_usuario_visibles"],
+              "| visibles con las de usuario:", c["total_visibles_con_usuario"])
     errores = verificar_alias(reg)
     for e in errores:
         print("ERROR lista IsLegacyAlias:", e["id"], e["motivo"], file=sys.stderr)

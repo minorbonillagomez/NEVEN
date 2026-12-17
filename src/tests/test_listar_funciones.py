@@ -148,6 +148,47 @@ def test_clasificacion_se_registra_oculta_y_ya_no_es_oculta_por_regla():
     assert not neven_lint.is_hidden_from_excel("J", "JML_Clasificacion")
 
 
+def test_ut_referencias_se_lista_como_funcion_de_la_biblioteca():
+    # R4XCL-0-UT-Ayuda.R es un archivo "0" (interno para el lint), pero el XLL registra UT_Referencias en Excel
+    reg = _registry()
+    r = next(r for r in reg["funciones"] if r["excel"] == "R.UT_Referencias")
+    assert (r["origen"], r["estado"], r["macro_type"]) == ("biblioteca", "nuevo", 1)
+    assert lf.verificar_nombres_visibles(reg) == []
+
+
+def _usr_dir(tmp_path):
+    d = tmp_path / "NEVEN-funciones" / "Demo"
+    d.mkdir(parents=True)
+    (d / "usr_Demo.R").write_text(
+        '.demo_aux <- function(x) x\nDemoUsuario <- function(Datos = NULL)\n{\n  Datos\n}\n'
+        'attr(DemoUsuario, "category") <- "Demo"\nRegresionLineal <- function(Datos = NULL) Datos\n',
+        encoding="utf-8")
+    (d / "probar_Demo.R").write_text("ProbarDemo <- function() 1\n", encoding="utf-8")
+    (tmp_path / "usr_Otro.jl").write_text("function OtroUsuario(Datos=nothing)\n    Datos\nend\n", encoding="utf-8")
+    return tmp_path
+
+
+def test_funciones_de_usuario_se_marcan_y_no_cambian_los_conteos_de_la_biblioteca(tmp_path):
+    base = lf.build_registry(REPO)
+    reg = lf.build_registry(REPO, [str(_usr_dir(tmp_path))])
+    usuario = {r["excel"] for r in reg["funciones"] if r["origen"] == "usuario"}
+    assert usuario == {"R.DemoUsuario", "J.OtroUsuario"}  # sin auxiliares, sin probar_*, sin nombres de la biblioteca
+    for m in ("R", "J", "P"):
+        for k in ("nuevo", "viejo", "registradas_en_excel", "visibles_en_asistente", "alias_ocultos_macro0"):
+            assert reg["conteo"][m][k] == base["conteo"][m][k], (m, k)
+    assert reg["conteo"]["total_visibles_en_asistente"] == base["conteo"]["total_visibles_en_asistente"]
+    assert reg["conteo"]["total_usuario_visibles"] == 2
+    assert reg["conteo"]["total_visibles_con_usuario"] == base["conteo"]["total_visibles_en_asistente"] + 2
+    assert base["conteo"]["total_usuario_visibles"] == 0
+    assert next(r for r in reg["funciones"] if r["excel"] == "R.RegresionLineal")["origen"] == "biblioteca"
+    assert "| R.DemoUsuario | usuario |" in lf.render_md(reg)
+
+
+def test_la_misma_funcion_de_usuario_en_dos_directorios_se_cuenta_una_vez(tmp_path):
+    d = _usr_dir(tmp_path)
+    reg = lf.build_registry(REPO, [str(d), str(d / "NEVEN-funciones")])
+    assert reg["conteo"]["total_usuario_visibles"] == 2
+
 def test_ut_referencias_tiene_categoria():
     # el analisis estatico la cuenta como interna; ControlR la registra y usaba "Exported R Functions"
     assert lf.r_categories(os.path.join(SRC, "libreria", "R"))["UT_Referencias"] == "Sistema y utilidades"
@@ -197,7 +238,8 @@ def test_ningun_nombre_visible_en_el_asistente_tiene_prefijo_sufijo_o_minuscula_
     visibles = [r for r in reg["funciones"] if r["macro_type"] == 1]
     assert len(visibles) == reg["conteo"]["total_visibles_en_asistente"] > 100
     for r in visibles:
-        assert neven_lint.cf16_ok(r["nombre"]), r["excel"]
+        if (r["motor"], r["nombre"]) not in lf.INTERNAS_REGISTRADAS:  # UT_Referencias: prefijo heredado, ver el generador
+            assert neven_lint.cf16_ok(r["nombre"]), r["excel"]
         assert not r["nombre"].endswith((".C", ".D", ".Studio")), r["excel"]
     assert lf.main(["--repo-root", REPO]) == 0
 

@@ -85,6 +85,9 @@ UT_Referencias <- function()
 
 }
 attr(UT_Referencias, "category") <- "Sistema y utilidades"
+attr(UT_Referencias, "description") <- list(
+  Detalle = "Muestra el documento de referencias de NEVEN o una tabla de recursos de consulta (libros, paginas web y revistas)"
+)
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
 # FIN DE PROCEDIMIENTO                                 +
