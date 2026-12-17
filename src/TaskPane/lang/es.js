@@ -566,7 +566,8 @@ const LANG_ES = {
     noResults: "No se encontraron gráficos",
     errorLoading: "Error al cargar galería de gráficos",
     copied: "Código copiado al portapapeles",
-    inserted: "Código insertado en Run Script"
+    inserted: "Código insertado en Run Script",
+    runFromScript: "Ejecute este código desde Run Script (use «Insertar en el editor»)."
   }
 
 };

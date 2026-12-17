@@ -70,3 +70,15 @@ def test_la_prueba_node_del_panel_pasa():
     r = subprocess.run([node, os.path.join(SRC, "tests", "js", "creador_funciones_check.js")],
                        capture_output=True, text=True, timeout=120)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_galeria_ya_no_ejecuta_r_python_julia_ni_tiene_ruta_fija():
+    js = _leer("TaskPane", "chart-gallery.js")
+    assert "const canRunBackend = false;" in js
+    assert "executeBackendChart" not in js
+    assert "/api/r'" not in js and "'/api/python" not in js and "Minor Bonilla" not in js
+    assert "Users/" not in js.replace("C:/Users/ejemplo", "")
+    assert "getElementById('script-input')" in js            # el editor real de Run Script
+    assert "script-code" not in js
+    for idioma in ("es.js", "en.js"):
+        assert "runFromScript" in _leer("TaskPane", "lang", idioma)

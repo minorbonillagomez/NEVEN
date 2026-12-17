@@ -9,7 +9,7 @@ sidebar_position: 18
 
 **Disponible desde:** Agosto 2026
 
-Chart Gallery es una galería interactiva de **325 gráficos profesionales** integrada en NEVEN Studio. Permite explorar, previsualizar y ejecutar visualizaciones en múltiples lenguajes (JavaScript, R, Python, Julia) directamente desde el TaskPane.
+Chart Gallery es una galería interactiva de **325 gráficos profesionales** integrada en NEVEN Studio. Permite explorar el código de cada gráfico, copiarlo, insertarlo en Run Script y ejecutar los gráficos JavaScript directamente en el TaskPane.
 
 ---
 
@@ -20,23 +20,22 @@ Chart Gallery integra la biblioteca **anyplot** — una colección curada de 325
 | Lenguaje | Librerías | Gráficos |
 |:---|:---|:---|
 | **JavaScript** | ECharts, Chart.js, D3.js | 325 |
-| **R** | ggplot2, plotly | 325 |
-| **Python** | matplotlib, plotly, seaborn | 325 |
+| **R** | ggplot2 | 325 |
+| **Python** | matplotlib, plotly, seaborn y otras | 325 |
 | **Julia** | CairoMakie | 325 |
 
-**Total:** 1,300 implementaciones (325 × 4 lenguajes).
+**Total:** más de 4 800 archivos de código (325 gráficos en cuatro lenguajes, con varias librerías por lenguaje).
 
 ---
 
 ## 18.2 Acceso a Chart Gallery
 
 ```
-NEVEN Studio → Tab "Gráficos" → Botón "Chart Gallery"
+NEVEN Studio -> pestaña de datos (Data Studio) -> tarjeta "Gráfico rápido" -> botón "Galería"
 ```
 
-También accesible desde:
-- Ribbon NEVEN → Grupo Análisis → Chart Gallery
-- Atajo: Ctrl+Shift+G (cuando el TaskPane está abierto)
+El botón está junto a «Generar» en la tarjeta del gráfico rápido. No hay entrada en el Ribbon ni atajo de teclado
+para abrir la galería.
 
 ---
 
@@ -92,17 +91,18 @@ Estos gráficos requieren estructuras de datos específicas:
 
 ---
 
-## 18.5 Previsualización y código
+## 18.5 Código y acciones
 
-Al seleccionar un gráfico de la galería:
+Al seleccionar un gráfico de la galería se muestra el código completo en el lenguaje y la librería elegidos. No hay
+vista previa de la imagen antes de ejecutar: el gráfico solo se dibuja al pulsar «Ejecutar», y eso solo existe para
+JavaScript (ECharts, Chart.js y D3).
 
-1. **Preview** — Imagen estática del gráfico
-2. **Código** — Script completo en el lenguaje seleccionado
-3. **Botones de acción:**
-   - **Copiar código** — Copia al portapapeles
-   - **Ejecutar** — Ejecuta el gráfico (JS inmediato, R/Python/Julia via backend)
-   - **Usar mis datos** — Inyecta datos de Excel (solo gráficos estándar)
-   - **Guardar como** — Guarda en biblioteca personal
+Botones de acción:
+- **Copiar código:** copia al portapapeles.
+- **Insertar en el editor:** lleva el código a la pestaña Run Script, con el lenguaje ya elegido.
+- **Ejecutar:** solo para JavaScript (ECharts, Chart.js, D3); se dibuja en el navegador.
+- **Usar mis datos:** inyecta datos de Excel (solo gráficos JavaScript estándar).
+- **Guardar como:** guarda el gráfico JavaScript en la biblioteca personal.
 
 ---
 
@@ -115,28 +115,26 @@ Los gráficos ECharts, Chart.js y D3.js se ejecutan directamente en el navegador
 ```
 1. Seleccionar gráfico JavaScript
 2. Clic "Ejecutar"
-3. El gráfico se renderiza en el panel de preview
+3. El gráfico se dibuja en el panel de resultado
 4. Interactuar: zoom, hover, tooltips
 ```
 
-No requiere motores backend — funciona incluso sin R/Python/Julia instalados.
+Las librerías se descargan de internet (jsDelivr) la primera vez; no requiere los motores R, Python ni Julia.
 
-### Gráficos R/Python/Julia (ejecución backend)
+### Gráficos R, Python y Julia (desde Run Script)
 
-Los gráficos ggplot2, matplotlib y CairoMakie requieren el motor correspondiente:
+La galería ya no ejecuta el código de R, Python y Julia. Se puede ver, copiar e insertar en Run Script:
 
 ```
-1. Seleccionar gráfico R/Python/Julia
-2. Verificar que el motor esté activo (indicador verde)
-3. Clic "Ejecutar"
-4. Esperar procesamiento (2-10 segundos)
-5. El gráfico se muestra como imagen PNG
+1. Seleccionar el gráfico R, Python o Julia
+2. Clic "Insertar en el editor"
+3. En Run Script, revisar el código y ejecutarlo
 ```
 
-**Requisitos:**
-- Motor R activo para gráficos ggplot2
-- Motor Python activo para matplotlib/plotly/seaborn
-- Motor Julia activo para CairoMakie
+El código pasa por la verificación de seguridad de NEVEN como cualquier otro script. Los scripts de la galería usan
+llamadas como `library()`, `Sys.getenv`, `ENV` o `importlib` que esa verificación bloquea, así que pueden dar el error
+«sandbox_bloqueado» al ejecutarlos en Run Script. El motor correspondiente (R, Python o Julia) y sus librerías deben
+estar instalados.
 
 ---
 
@@ -227,7 +225,7 @@ Los gráficos ejecutados pueden enviarse directamente a PowerPoint:
 
 **Requisitos:**
 - PowerPoint debe estar abierto
-- Funciona con gráficos JavaScript y backend
+- Solo para gráficos que se ejecutaron en la galería (JavaScript)
 
 ---
 
@@ -278,13 +276,7 @@ Los gráficos ejecutados pueden enviarse directamente a PowerPoint:
 
 ## 18.11 Atajos de teclado
 
-| Atajo | Acción |
-|:---|:---|
-| `Ctrl+C` | Copiar código seleccionado |
-| `Ctrl+Enter` | Ejecutar gráfico |
-| `Esc` | Cerrar preview expandido |
-| `←` `→` | Navegar entre gráficos |
-| `/` | Enfocar búsqueda |
+La galería no define atajos de teclado propios.
 
 ---
 
@@ -294,10 +286,10 @@ Los gráficos ejecutados pueden enviarse directamente a PowerPoint:
 - Verificar que el código no tenga errores de sintaxis
 - Revisar la consola del navegador (F12 → Console)
 
-**El gráfico R/Python/Julia falla:**
-- Verificar que el motor esté activo (indicador verde)
-- Revisar el mensaje de error en el panel de resultados
-- Verificar que las librerías estén instaladas (ragg, ggplot2, matplotlib, etc.)
+**El código R/Python/Julia no se ejecuta o da «sandbox_bloqueado»:**
+- La galería no lo ejecuta: insértelo en Run Script y ejecútelo allí
+- Si el motor responde 403 «sandbox_bloqueado», el código usa una llamada que la verificación de seguridad no permite
+- Verificar que el motor esté activo y que las librerías estén instaladas (ragg, ggplot2, matplotlib, etc.)
 
 **"Usar mis datos" no funciona:**
 - Solo disponible para gráficos del Tab "Estándar"

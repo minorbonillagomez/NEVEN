@@ -694,7 +694,8 @@ const LANG_EN = {
     noResults: "No charts found",
     errorLoading: "Error loading chart gallery",
     copied: "Code copied to clipboard",
-    inserted: "Code inserted in Run Script"
+    inserted: "Code inserted in Run Script",
+    runFromScript: "Run this code from Run Script (use the Insert in editor button)."
   }
 
 };
