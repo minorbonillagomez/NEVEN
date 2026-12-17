@@ -117,7 +117,7 @@ RULES = {
     "CF-12": "Documentos: sin =NEVEN.x(\"Nombre\", ...) ni cita a _function_aliases",
     "CF-13": "Ayuda de la funcion y de cada argumento <= 255 caracteres (limite de xlfRegister; sin lista blanca)",
     "CF-14": "Graficos: sin BERT.graphics.device ni dispositivos graficos (png, pdf, ggsave, savefig...) fuera del helper del visor; sin lista blanca",
-    "CF-15": "Julia: todo using/import de los .jl de la libreria es stdlib o paquete del entorno/sysimage de NEVEN; sin lista blanca",
+    "CF-15": "Julia: todo using/import de los .jl de la libreria es stdlib o paquete del entorno del usuario de NEVEN; sin lista blanca",
     "CF-16": "Nombre publico <MOTOR>.<PROCEDIMIENTO>: PascalCase alfanumerico, sin prefijo de familia ni sufijo (.C/.D/_Studio); excluye alias y ocultos",
     "CF-17": "Ayuda de funciones visibles: sin parametros genericos (a, x1, args, ParametroN), descripcion de 3 a 30 palabras no generica, ayuda no vacia y <= 255 por parametro, etiquetas R = formals en nombre y orden, alias heredan",
 }
@@ -804,8 +804,9 @@ def cf14_hits(path, raw):
 
 
 # CF-15 (biblioteca distribuida de NEVEN, src/libreria/JULIA): paquetes que se pueden suponer en cualquier maquina:
-# stdlib de Julia 1.12 + entorno por defecto (~/.julia/environments/v1.12) + sysimage (build-julia-sysimage.jl)
-# + el modulo NEVEN de startup.jl. El motivo es la portabilidad: un using de un paquete que el usuario no tiene deja
+# stdlib de Julia 1.12 + entorno del usuario por defecto (~/.julia/environments/v1.12, el que crea el instalador)
+# + el modulo NEVEN de startup.jl. NEVEN no requiere la imagen de Julia (sysimage): no hay paquetes "de la imagen".
+# El motivo es la portabilidad: un using de un paquete que el usuario no tiene deja
 # sin funciones a todo el fichero. No es un limite de ControlJulia, que usa el entorno y el depot del usuario, ni
 # alcanza a las funciones de usuario (neven-crear-funcion las revisa con otra regla).
 JL_STDLIB = {
