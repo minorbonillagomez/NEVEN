@@ -188,6 +188,13 @@ except ImportError:
     _get_skill_system_prompt = None
     _load_skills_for_agent = None
     _build_skill_catalog_line = None
+# Verificacion de sandbox (A-10): puerto de SandboxVerifier.cc. Sin ella los endpoints de
+# ejecucion de codigo responden 503 (falla cerrado).
+try:
+    import sandbox_guard as _sandbox_guard  # type: ignore
+except Exception as _e_sg:  # pragma: no cover
+    _sandbox_guard = None
+    logging.getLogger("neven.http").error("sandbox_guard no disponible: %s", _e_sg)
 # Creador de funciones (SKILL neven-crear-funcion en el agente de Studio)
 try:
     import creador_funciones as _creador  # type: ignore
@@ -5128,6 +5135,16 @@ else:
             )
             return
 
+        # A-10: misma verificacion de sandbox que el XLL (lista de bloqueo por lenguaje).
+        if _sandbox_guard is None:
+            self._send_json({"status": "error", "code": "sandbox_no_disponible",
+                             "message": "La verificacion de seguridad no esta disponible."}, 503)
+            return
+        _ok, _why = _sandbox_guard.check_code(code, lang)
+        if not _ok:
+            _log.warning("[Sandbox] /api/%s bloqueado: %s", lang, _why)
+            self._send_json({"status": "error", "code": "sandbox_bloqueado", "message": _why}, 403)
+            return
         # Req 3.2 — optional timeout_ms
         timeout_ms = body.get("timeout_ms", 60_000)
 

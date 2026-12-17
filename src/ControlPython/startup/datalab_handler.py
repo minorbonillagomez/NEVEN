@@ -6,8 +6,16 @@ import os
 import re
 import json
 import time
+import math
 import threading
 from typing import Any
+
+# A-10: la verificacion de sandbox de NEVEN (puerto de SandboxVerifier.cc / InputSanitizer.cc).
+# Si no se puede importar, Data Lab falla cerrado (handle_run devuelve SANDBOX_UNAVAILABLE).
+try:
+    import sandbox_guard as _sandbox_guard  # type: ignore
+except Exception:  # pragma: no cover
+    _sandbox_guard = None
 
 # Constantes
 FUNCTIONS_DIR_DEFAULT = r"C:\NEVEN\functions"
@@ -46,6 +54,112 @@ def _is_broken_pipe_error(exc: Exception) -> bool:
         return False
     return ("pipe closed" in lowered or "broken pipe" in lowered
             or re.search(r"win32 error (?:6|109|232|233)\b", lowered) is not None)
+
+
+# ---------------------------------------------------------------------------
+# A-10: validacion y escape de las entradas que el cliente manda a Data Lab.
+# Los encabezados de columna salen de Excel y function_id, parameters y
+# filter_clause vienen del navegador: nada de eso puede llegar como codigo.
+# ---------------------------------------------------------------------------
+_FUNCTION_ID_RE = re.compile(r"^[A-Za-z0-9_.-]{1,80}$")
+_ROLE_RE = re.compile(r"^[A-Za-z0-9_]{1,30}$")
+_PARAM_RE = re.compile(r"^[A-Za-z][A-Za-z0-9._]{0,59}$")
+_CONTROL_RE = re.compile(r"[\x00-\x08\x0a-\x1f\x7f]")
+_MAX_COLUMNA = 256
+_MAX_PARAM_TEXTO = 2000
+_MAX_FILTRO = 2000
+_FILTRO_PROHIBIDO = re.compile(
+    r"\b(select|from|union|intersect|except)\b"
+    r"|\b(read_[a-z0-9_]*|glob|sniff_csv|parquet_[a-z0-9_]*|scan_[a-z0-9_]*|getenv|current_setting|"
+    r"getvariable|duckdb_[a-z0-9_]*|pragma_[a-z0-9_]*|query|query_table|load_extension|install_extension)\s*\(",
+    re.IGNORECASE)
+
+
+def _sql_ident(c) -> str:
+    """Identificador SQL entre comillas dobles con las comillas internas duplicadas."""
+    return '"' + str(c).replace('"', '""') + '"'
+
+
+def _r_dq(c) -> str:
+    """Cadena R entre comillas dobles (escapa \\ y ")."""
+    return '"' + str(c).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def _r_sq(v) -> str:
+    """Cadena R entre comillas simples (escapa \\ y ')."""
+    return "'" + str(v).replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def _validar_filtro(filtro: str):
+    """Mensaje de error si el filtro SQL no es una simple expresion WHERE de solo lectura."""
+    if not filtro:
+        return None
+    if len(filtro) > _MAX_FILTRO:
+        return "El filtro es demasiado largo."
+    if _CONTROL_RE.search(filtro) or "\n" in filtro or "\r" in filtro:
+        return "El filtro contiene caracteres de control."
+    sin_literales = re.sub(r"'(?:[^']|'')*'", "0", filtro)
+    sin_literales = re.sub(r'"(?:[^"]|"")*"', "c", sin_literales)
+    if "'" in sin_literales or '"' in sin_literales:
+        return "El filtro tiene comillas sin cerrar."
+    if ";" in sin_literales or "--" in sin_literales or "/*" in sin_literales or "*/" in sin_literales:
+        return "El filtro solo admite una expresion (sin ';' ni comentarios)."
+    if _FILTRO_PROHIBIDO.search(sin_literales):
+        return "El filtro solo admite una condicion sobre las columnas (sin subconsultas ni lectura de archivos)."
+    return None
+
+
+def validar_entradas(function_id, column_roles, parameters, filter_clause):
+    """Valida las entradas de handle_run. Devuelve None si son aceptables o el dict de error."""
+    def _err(msg, code="VALIDATION_ERROR"):
+        return {"status": "error", "message": msg, "code": code}
+
+    if _sandbox_guard is None:
+        return _err("La verificacion de seguridad no esta disponible; Data Lab se detiene.",
+                    "SANDBOX_UNAVAILABLE")
+    if not isinstance(function_id, str) or not _FUNCTION_ID_RE.match(function_id):
+        return _err("function_id invalido: use letras, numeros, '_', '.' o '-'.")
+    ok, why = _sandbox_guard.validar_argumento(function_id)
+    if not ok:
+        return _err("function_id invalido: " + why)
+    if column_roles is not None and not isinstance(column_roles, dict):
+        return _err("column_roles debe ser un objeto.")
+    for rk, cols in (column_roles or {}).items():
+        if not isinstance(rk, str) or not _ROLE_RE.match(rk):
+            return _err("Nombre de rol invalido: %r." % (rk,))
+        if cols is None:
+            continue
+        if not isinstance(cols, list):
+            return _err("Las columnas del rol %s deben ser una lista." % rk)
+        for c in cols:
+            if not isinstance(c, str) or not c or len(c) > _MAX_COLUMNA or _CONTROL_RE.search(c):
+                return _err("Nombre de columna invalido en el rol %s." % rk)
+    if parameters is not None and not isinstance(parameters, dict):
+        return _err("parameters debe ser un objeto.")
+    for k, v in (parameters or {}).items():
+        if not isinstance(k, str) or not _PARAM_RE.match(k):
+            return _err("Nombre de parametro invalido: %r." % (k,))
+        if v is None or isinstance(v, bool):
+            continue
+        if isinstance(v, (int, float)):
+            if isinstance(v, float) and not math.isfinite(v):
+                return _err("Valor no finito en el parametro %s." % k)
+            continue
+        if isinstance(v, str):
+            if len(v) > _MAX_PARAM_TEXTO or _CONTROL_RE.search(v):
+                return _err("Valor invalido en el parametro %s." % k)
+            ok, why = _sandbox_guard.check_code(v, "r")
+            if not ok:
+                return _err("Valor bloqueado por la verificacion de seguridad en %s: %s" % (k, why),
+                            "SANDBOX_BLOCKED")
+            continue
+        return _err("Tipo de valor no admitido en el parametro %s." % k)
+    if not isinstance(filter_clause, str):
+        return _err("filter_clause debe ser texto.")
+    msg = _validar_filtro(filter_clause)
+    if msg:
+        return _err(msg, "FILTER_ERROR")
+    return None
 
 
 def _julia_literal(obj: Any) -> str:
@@ -252,6 +366,14 @@ class DataLabHandler:
         start_ms = time.time() * 1000
 
         # ── Caso especial: DS_Wooldridge — cargar dataset directamente sin Named Pipe ──
+        _fid = body.get("function_id", "")
+        _fid = _fid.strip() if isinstance(_fid, str) else _fid
+        _flt = body.get("filter_clause", "")
+        _flt = _flt.strip() if isinstance(_flt, str) else _flt
+        _err_in = validar_entradas(_fid, body.get("column_roles", {}), body.get("parameters", {}), _flt)
+        if _err_in is not None and not (_fid == "" and _err_in.get("code") == "VALIDATION_ERROR"):
+            # (function_id vacio lo reporta mas abajo con su mensaje de siempre)
+            return _err_in
         function_id_early = body.get("function_id", "").strip()
         if function_id_early == "DS_Wooldridge":
             return self._handle_wooldridge(body, config, db, db_lock)
@@ -343,7 +465,7 @@ class DataLabHandler:
             raw_rows     = []
             json_escaped = "[]"
         else:
-            quoted_cols = ", ".join(f'"{c}"' for c in all_columns)
+            quoted_cols = ", ".join(_sql_ident(c) for c in all_columns)
             sql = f"SELECT {quoted_cols} FROM dataset"
             if filter_clause:
                 sql += f" WHERE {filter_clause}"
@@ -702,7 +824,7 @@ class DataLabHandler:
             for role_key, cols in column_roles.items():
                 if not cols:
                     continue
-                quoted = ", ".join(f'"{c}"' for c in cols)
+                quoted = ", ".join(_sql_ident(c) for c in cols)
                 sql = f"SELECT {quoted} FROM dataset"
                 if filter_clause:
                     sql += f" WHERE {filter_clause}"
@@ -775,7 +897,7 @@ class DataLabHandler:
             for role_key, cols in column_roles.items():
                 if not cols:
                     continue
-                quoted = ", ".join(f'"{c}"' for c in cols)
+                quoted = ", ".join(_sql_ident(c) for c in cols)
                 sql = f"SELECT {quoted} FROM dataset"
                 if filter_clause:
                     sql += f" WHERE {filter_clause}"
@@ -916,7 +1038,7 @@ class DataLabHandler:
                 continue
             var_name = f"data_{role_key}"
             role_var_names[role_key] = var_name
-            quoted = ", ".join(f'"{c}"' for c in cols)
+            quoted = ", ".join(_r_dq(c) for c in cols)
             lines.append(f'{var_name} <- data[, c({quoted}), drop=FALSE]')
 
         # Si el rol X no fue asignado pero el sidecar lo declara (requerido o no),
@@ -984,7 +1106,7 @@ class DataLabHandler:
             if isinstance(v, bool):
                 param_strs.append(f"{k}={'TRUE' if v else 'FALSE'}")
             elif isinstance(v, str):
-                param_strs.append(f"{k}='{v}'")
+                param_strs.append(f"{k}={_r_sq(v)}")
             else:
                 param_strs.append(f"{k}={v}")
 
