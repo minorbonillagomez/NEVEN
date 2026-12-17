@@ -157,7 +157,7 @@ Los prompts son archivos `.txt` editables que el equipo puede personalizar sin m
 
 ### Julia para cómputo de alto rendimiento
 
-Para algoritmos que necesitan velocidad real — optimización, álgebra lineal de gran escala, simulaciones — Julia 1.12.6 con **sysimage precompilada** arranca en ~1 segundo (vs. 1-5 minutos de cold start). El científico accede vía `=J.Algebra()`, `=J.Optimizar()` o cualquiera de los 70 procedimientos del catálogo Julia, con la misma sintaxis de fórmula Excel que conoce.
+Para algoritmos que necesitan velocidad real — optimización, álgebra lineal de gran escala, simulaciones — Julia 1.12.6 responde en ~0,3 s tras lanzar el proceso y queda lista para usar en ~3 s (sin imagen de sistema; la imagen es opcional). La primera vez que se usa un paquete grande en un depot nuevo puede tardar hasta ~10 minutos, una sola vez. El científico accede vía `=J.Algebra()`, `=J.Optimizar()` o cualquiera de los 70 procedimientos del catálogo Julia, con la misma sintaxis de fórmula Excel que conoce.
 
 ### Catálogo extensible — sin tocar el core
 

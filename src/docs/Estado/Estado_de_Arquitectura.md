@@ -149,7 +149,7 @@ NEVEN v3.2 representa el estado de madurez industrial del proyecto. La arquitect
 | ControlR.exe | EXE | Embebe R via C API |
 | ControlJulia.exe | EXE | Embebe Julia |
 | ControlPython.exe | EXE | Embebe Python (Stable ABI) |
-| neven_julia.dll | Sysimage | Julia precompilada (~415 MB) |
+| neven_julia.dll | Imagen opcional | Julia precompilada (~1 GiB reales; no es requisito) |
 | NEVEN-SIM.xll | XLL | Simulación Monte Carlo |
 
 ### Servidor HTTP

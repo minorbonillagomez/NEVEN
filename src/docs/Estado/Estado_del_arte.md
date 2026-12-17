@@ -55,7 +55,7 @@ Excel es universal pero estadisticamente limitado. R y Julia son potentes pero r
 | **NEVEN Studio** | Python + HTML | Servidor HTTP standalone (puerto 5555), taskpane web |
 | **Data Lab** | Python + JS | Catálogo de funciones punto-y-clic con sidecar JSON |
 | **DuckDB** | Python in-memory | Base de datos SQL embebida para dataset activo + RAG |
-| **Julia Sysimage** | neven_julia.dll | Sysimage precompilada (~415 MB), elimina cold start |
+| **Julia Sysimage** | neven_julia.dll | Imagen de sistema opcional (~1 GiB reales); no es requisito, no ayuda a las funciones J.* propias |
 
 ### Comunicacion
 
@@ -222,7 +222,7 @@ Funciones accesibles desde la pestaña Data Lab de NEVEN Studio. Cada función t
 | Calidad de Codigo | 9.5 | 0 std::cout en produccion, Doxygen completo |
 | Seguridad | 9.5 | 36/36 audit findings resolved, InputSanitizer, MessageValidator |
 | Mantenibilidad | 9.5 | Repositorio reorganizado, Common/ con Security/ e IPC/ |
-| Confiabilidad | 9.5 | CI/CD pipeline, Julia sysimage (elimina cold start) |
+| Confiabilidad | 9.5 | CI/CD pipeline, Julia sin imagen obligatoria (la imagen es opcional) |
 | Testing | 10 | 342 tests (GTest + rapidcheck PBT), E2E + sandbox |
 | Documentacion | 10 | 17 capítulos, arquitectura, RAG guide, diccionario 102 funciones |
 
@@ -309,7 +309,7 @@ C:\NEVEN\
 +-- NEVEN64.xll              # Add-in Excel
 +-- NEVENRibbon.dll           # COM Add-in (Ribbon)
 +-- ControlR.exe / ControlJulia.exe / ControlPython.exe
-+-- neven_julia.dll             # Sysimage (~415 MB)
++-- neven_julia.dll             # Imagen opcional (~1 GiB reales; no se distribuye por defecto)
 +-- neven-config.json / neven-languages.json
 +-- startup\                   # Scripts inicio R y Julia
 +-- notebooks\                 # 15 notebooks Pluto
@@ -396,7 +396,7 @@ Secciones eliminadas en la reorganizacion de mayo 2026:
 | Viewer reuse | Completado | Navigate + cache invalidation |
 | CrashHandler (telemetria local) | Media | Implementado, pendiente integracion estable |
 | CI/CD pipeline | Completado | GitHub Actions |
-| Julia sysimage | Completado | `neven_julia.dll` (~415 MB), elimina cold start |
+| Julia sysimage | Completado | `neven_julia.dll` opcional (~1 GiB reales); ya no es requisito del producto |
 | `=NEVEN.status()` diagnostico | Completado | Estado de conexion, salud, prefijo y funciones |
 | Viewer Snap Layout | Completado | Excel (izquierda) + Viewer (derecha) |
 | RAG Engine | Completado | DuckDB + fastembed, 12 formatos offline |
