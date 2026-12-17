@@ -58,7 +58,7 @@ componentes:
         julia_interface.cc verifica:
         1. Si neven_julia.dll existe
         2. Si neven_julia.version coincide con la version Julia actual
-        3. Si ambas OK: jl_init_with_image(bindir, sysimage_path)
+        3. Si ambas OK: jl_init_with_image(bindir, sysimage_path) (bindir: ver INV-CJ-04)
         4. Si no: jl_init() (cold start normal, seguro)
       como_construir: >
         julia 'C:/NEVEN/startup/run-sysimage.jl'
@@ -110,6 +110,26 @@ componentes:
           El pipe se llama: \\.\pipe\RJ2XCL2-PIPE-J-{PID}
           El retry loop es identico: 30 intentos x 100ms = 3 segundos max.
         como_verificar: "Ver LanguageService::Connect() en language_service.cc"
+      - id: INV-CJ-04
+        descripcion: >
+          El Julia de NEVEN es uno solo: manda NEVEN.Julia.home de neven-config.json.
+          Al lanzar ControlJulia el XLL fija JULIA_BINDIR=<home>\bin solo para ese proceso
+          y restaura el valor previo (como PATH). Una JULIA_BINDIR de usuario que apunte a
+          otra instalacion no interviene. julia_interface.cc toma el bindir de la libjulia
+          ya cargada (despues JULIA_BINDIR, despues el primer elemento de PATH) con
+          buffers dimensionados por la API, sin MAX_PATH ni lecturas sin inicializar.
+          PlutoManager resuelve Julia con el mismo NEVEN.Julia.home.
+        como_verificar: >
+          Common/julia_env.h y tests/julia_env_tests.cc (JuliaEnvTests, PlutoEnvTests)
+      - id: INV-CJ-05
+        descripcion: >
+          NEVEN no instala paquetes de Julia. Pluto lo instala el usuario en el entorno
+          @pluto. Si falta, PlutoManager devuelve el comando exacto
+          (julia --project=@pluto -e "import Pkg; Pkg.add(\"Pluto\"); Pkg.precompile()")
+          y no espera el tiempo de espera de arranque. Pluto y PackageCompiler no son
+          entorno garantizado para los .jl de la biblioteca (lint CF-15).
+        como_verificar: >
+          PlutoEnvTests en tests/julia_env_tests.cc
 
     deploy:
       nota: >
