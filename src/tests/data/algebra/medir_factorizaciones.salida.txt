@@ -1,0 +1,11 @@
+Julia 1.12.6
+LU  PA-LU  : 5.307890431932723e-16  (relativo a ||PA||)
+QR  QR-A   : 6.639565355995061e-16
+SVD USV-A  : 2.186681114852107e-15
+eig size vals (100, 2) vecs (100, 200) eltype Float64
+EIG simetrica SV-VL: 1.328722555767595e-15
+EIG general A V - V L: 6.730104510536396e-15
+PINV A*pinv*A-A: 2.83793826979254e-15
+CHOL J.Cholesky(S,1): 1.1772047668006757e-16  max abs err TipoOutput4: 5.684341886080802e-14
+RESOLVER S x=b residuo rel: 5.464275974961531e-16
+errores citados: 6 mediciones; maximo 6.730104510536396e-15; todos < 1e-14: true
