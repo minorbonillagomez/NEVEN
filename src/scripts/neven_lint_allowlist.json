@@ -4,14 +4,13 @@
   "CF-01": [],
   "CF-02": [
    "J:ArbolDecision",
+   "J:Archivos",
    "J:Cholesky",
    "J:Descriptiva",
    "J:EDO",
    "J:GradientBoosting",
    "J:Instalar",
    "J:InteresCompuesto",
-   "J:JC_Archivos",
-   "J:JC_Utilidades",
    "J:JML_Clasificacion",
    "J:JM_Algebra",
    "J:JM_Calculo",
@@ -23,6 +22,7 @@
    "J:RedNeuronal",
    "J:RegresionLineal",
    "J:Transformar",
+   "J:Utilidades",
    "J:Verificar",
    "P:AnalizarTexto",
    "P:ArbolDecision",
@@ -180,13 +180,12 @@
    "R:Wooldridge"
   ],
   "CF-04": [
+   "J:Archivos",
    "J:Descriptiva",
    "J:EDO",
    "J:GradientBoosting",
    "J:Instalar",
    "J:InteresCompuesto",
-   "J:JC_Archivos",
-   "J:JC_Utilidades",
    "J:JML_Clasificacion",
    "J:JM_Algebra",
    "J:JM_Calculo",
@@ -196,6 +195,7 @@
    "J:RandomForest",
    "J:RedNeuronal",
    "J:Transformar",
+   "J:Utilidades",
    "J:Verificar",
    "P:BuscarEnTexto",
    "P:Correlacion",
@@ -347,13 +347,7 @@
   "CF-13": [],
   "CF-14": [],
   "CF-15": [],
-  "CF-16": [
-   "J:JC_Archivos",
-   "J:JC_Utilidades",
-   "J:JM_Algebra",
-   "J:JM_Calculo",
-   "R:MM_Algebra.C"
-  ],
+  "CF-16": [],
   "CF-17": []
  },
  "version": 1

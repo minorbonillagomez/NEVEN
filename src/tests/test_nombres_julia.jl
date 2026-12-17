@@ -141,3 +141,38 @@ end
     end
     @test cat("Transformar") == cat("JC_Transformar")
 end
+@testset "Archivos y Utilidades son las funciones; JC_Archivos y JC_Utilidades son alias con la misma salida" begin
+    @test isdefined(Main, :Archivos) && isdefined(Main, :JC_Archivos) && isdefined(Main, :Utilidades) && isdefined(Main, :JC_Utilidades)
+    tmp = tempname() * ".csv"
+    try
+        Base.invokelatest(Archivos, tmp, [1.0 2.0; 3.0 4.0], ",", 2)
+        for t in (0, 1, 3, 4)
+            a = try llamar("JC_Archivos", (tmp, nothing, ","), t) catch e; "ERROR:" * string(typeof(e)) end
+            b = try llamar("Archivos", (tmp, nothing, ","), t) catch e; "ERROR:" * string(typeof(e)) end
+            @test isequal(a, b)
+        end
+        @test Base.invokelatest(Archivos, tmp, nothing, ",", 1) == [1.0 2.0; 3.0 4.0]
+    finally
+        rm(tmp; force = true)
+    end
+    # TipoOutput 1 (fecha y hora), 3 y 4 (aleatorios) cambian entre llamadas: se comparan los demas
+    for (args, t) in (((0, 0, 0), 0), ((1, 10, 2), 2), (([1.0, 2.0, 1.0], [1.0, 2.0, 2.0], 0), 5), ((1.2345, 2, 0), 7))
+        a = try llamar("JC_Utilidades", args, t) catch e; "ERROR:" * string(typeof(e)) end
+        b = try llamar("Utilidades", args, t) catch e; "ERROR:" * string(typeof(e)) end
+        @test isequal(a, b)
+    end
+    @test Base.invokelatest(Utilidades, 1, 5, 2, 2) == [1.0, 3.0, 5.0]
+end
+@testset "ListFunctions: Archivos y Utilidades una sola vez, JC_* heredan la ayuda y la categoria" begin
+    lf = NEVEN.ListFunctions()
+    ent(n) = only(filter(e -> e[1] == n, lf))
+    @test count(e -> e[1] == "Utilidades", lf) == 1 && count(e -> e[1] == "Archivos", lf) == 1
+    for (viejo, nuevo) in (("JC_Archivos", "Archivos"), ("JC_Utilidades", "Utilidades"))
+        @test ent(viejo)[3] == ent(nuevo)[3] == "Manejo de datos"
+        @test ent(viejo)[2] == ent(nuevo)[2]
+        @test ent(viejo)[4:end] == ent(nuevo)[4:end]
+        @test length(ent(nuevo)[2]) <= 255
+    end
+    @test [split(a, '\x1f')[1] for a in ent("Archivos")[4:end]] == ["Ruta", "Datos", "Delimitador", "TipoOutput"]
+    @test [split(a, '\x1f')[1] for a in ent("Utilidades")[4:end]] == ["Dato1", "Dato2", "Dato3", "TipoOutput"]
+end

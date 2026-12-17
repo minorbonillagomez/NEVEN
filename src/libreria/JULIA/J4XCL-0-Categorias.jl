@@ -47,6 +47,7 @@ const _neven_categorias = Dict{String,String}(
     "Optimizar" => "Optimizaci\u00f3n",
     "JO_Optimizar" => "Optimizaci\u00f3n",
     # Manejo de datos
+    "Archivos" => "Manejo de datos",
     "JC_Archivos" => "Manejo de datos",
     "JC_Transformar" => "Manejo de datos",
     "Transformar" => "Manejo de datos",

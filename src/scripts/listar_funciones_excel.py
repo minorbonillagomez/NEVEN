@@ -266,6 +266,25 @@ def verificar_alias(reg):
     return errores
 
 
+def verificar_nombres_visibles(reg):
+    """CF-16 aplicada al registro: ninguna funcion visible en el Asistente (macro type 1) puede llevar prefijo de
+    familia (neven_lint.FAMILY_PREFIXES), sufijo .C/.D/.Studio/_Studio ni inicial en minuscula (patron
+    neven_lint.NAME_PATTERN). Un nombre viejo que queda fuera de IsLegacyAlias aparece aqui. Devuelve [{id, motivo}]."""
+    errores = []
+    for r in reg["funciones"]:
+        if r.get("macro_type") != 1:
+            continue
+        n = r["nombre"]
+        if n.startswith(neven_lint.FAMILY_PREFIXES):
+            motivo = "prefijo_de_familia"
+        elif n.endswith((".C", ".D", ".Studio", "_Studio")):
+            motivo = "sufijo"
+        elif not neven_lint.cf16_ok(n):
+            motivo = "inicial_en_minuscula" if n[:1].islower() else "patron_motor_procedimiento"
+        else:
+            continue
+        errores.append(dict(id=f"{r['motor']}:{n}", motivo=motivo))
+    return errores
 def _py_registered(funcs, row):
     return any(f["motor"] == "P" and f["name"] == row["nombre"] and f.get("registered") for f in funcs)
 
@@ -319,7 +338,10 @@ def main(argv=None):
     errores = verificar_alias(reg)
     for e in errores:
         print("ERROR lista IsLegacyAlias:", e["id"], e["motivo"], file=sys.stderr)
-    return 1 if errores else 0
+    nombres = verificar_nombres_visibles(reg)
+    for e in nombres:
+        print("ERROR nombre visible en el Asistente (CF-16):", e["id"], e["motivo"], file=sys.stderr)
+    return 1 if (errores or nombres) else 0
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ using Test
 include(joinpath(@__DIR__, "data", "nombres", "julia_harness.jl"))
 
 lib = joinpath(@__DIR__, "..", "libreria", "JULIA")
-const DUPLICADAS = ["JC_Transformar", "Transformar", "JC_Utilidades", "JML_Clasificacion", "Clasificacion", "JML_Clustering", "JML_Estadistica",
+const DUPLICADAS = ["JC_Transformar", "Transformar", "JC_Utilidades", "Utilidades", "JC_Archivos", "Archivos", "JML_Clasificacion", "Clasificacion", "JML_Clustering", "JML_Estadistica",
                     "JM_Calculo", "JM_EDO", "JO_Optimizar", "KNN"]
 
 @testset "una sola definicion por funcion" begin

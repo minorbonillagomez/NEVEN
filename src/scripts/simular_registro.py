@@ -361,6 +361,13 @@ def simular(repo_root, motores=("R", "J", "P"), exes=None, sysimage=SYSIMAGE, st
                 desc = f["description"]
                 args = [(n, desc[1 + i] if 1 + i < len(desc) else "") for i, n in enumerate(f["args"])]
                 textos, hall = evaluar(m, f["name"], desc[0] if desc else "", args)
+                if vis[m][f["name"]] == 1:
+                    # CF-16 sobre lo que el motor registra: un nombre visible en el Asistente no lleva prefijo de familia,
+                    # sufijo ni minuscula inicial (los nombres viejos van como alias con macro type 0)
+                    err = [e for e in listar_funciones_excel.verificar_nombres_visibles(
+                        dict(funciones=[dict(motor=m, nombre=f["name"], macro_type=1)]))]
+                    if err:
+                        hall["nombre_visible_no_cf16"] = err[0]["motivo"]
                 filas.append(dict(excel=f"{m}.{f['name']}", macro_type=vis[m][f["name"]],
                                   categoria=f.get("category", ""), n_argumentos=len(args),
                                   pxArgumentText=textos["argumentos"], pxFunctionHelp=textos["ayuda_funcion"],

@@ -1,6 +1,6 @@
 # Informe: alias viejos ocultos del Asistente de funciones (macro type 0)
 
-Rama `alias-ocultos` (base `6be8ad6`, cabeza `f116bb1`), worktree `F:\ANTIGRAVITY\2026\NEVEN\.worktrees\alias-ocultos`. Este informe parte de `categorias-alias\informe.md` (secciones 3, 4, 5.3 y 5.4) y de `nombres-depuracion\informe.md`. No se desplegó nada: `C:\NEVEN` no se tocó, Excel y Studio siguen como estaban, no se abrió ningún libro y no se escribió en CHAT.md.
+Rama `alias-ocultos` (base `6be8ad6`, cabeza `3639869`; el último commit solo añade `.agents`, el código es el de `f116bb1`), worktree `F:\ANTIGRAVITY\2026\NEVEN\.worktrees\alias-ocultos`. Este informe parte de `categorias-alias\informe.md` (secciones 3, 4, 5.3 y 5.4) y de `nombres-depuracion\informe.md`. No se desplegó nada: `C:\NEVEN` no se tocó, Excel y Studio siguen como estaban, no se abrió ningún libro y no se escribió en CHAT.md.
 
 ## 1. Resumen
 
@@ -110,7 +110,7 @@ Los 3 alias de Python `P.instalar`, `P.paquetes`, `P.verificar` (estado `viejo-n
 
 El informe de nombres (sec. 2) daba 61 nombres viejos (R 37, J 15, P 9). El código da 64. Diferencia nombre por nombre (`alias_vs_nombres_depuracion.txt`, generado por `planB_formulas.ps1`):
 
-- Están hoy y no en aquel informe: `J.JML_Clasificacion` y `J.Clasificacion` ya contaba como viejo pero `JML_Clasificacion` no (antes `oculto` por regla), `J.JC_Transformar`, `P.Geodatos`, `R.MP_MapaISO03`, `R.UT_Computo_Vars`.
+- Están en el código y no en aquel informe: `J.JML_Clasificacion`, `J.JC_Transformar`, `P.Geodatos`, `R.MP_MapaISO03` y `R.UT_Computo_Vars`. Aquel informe sí contaba `J.Clasificacion` como nombre viejo, pero no `J.JML_Clasificacion`: la regla `IsHiddenFromExcel` la ocultaba y no se registraba. Ahora se registra con macro type 0 y entra en la lista.
 - Estaban en aquel informe y no están hoy: `J.Transformar` (la tabla lo marcaba como viejo de `JC_Transformar`, y el código lo trata al revés: `Transformar` es el nombre nuevo y `JC_Transformar` el viejo) y `R.GR_GraficoInteractivo` (sigue oculta por la regla `IsHiddenFromExcel`, no se registra).
 - Neto: +5 −2 = +3, de 61 a 64. No se forzó el 61: se usó lo que sale del código.
 
@@ -189,7 +189,7 @@ XLL (`dumpbin` solo lectura contra `C:\NEVEN\NEVEN64.xll`): `DllCharacteristics`
 
 Carpeta `deploy\`: `Deploy-NEVEN.ps1`, `New-Manifest.ps1`, `manifest.json`, `files\`. Parte de `nombres-depuracion\deploy` y está en ASCII (sin tildes) por la codificación de Windows PowerShell 5.
 
-Archivos que cambia la rama (`git diff 6be8ad6...HEAD`): 21. Se despliegan 9; los otros 12 no se despliegan (header y `.cc` se compilan en el XLL; `src\scripts`, `src\docs` y `src\tests` no van a producción). `New-Manifest.ps1` se detiene si aparece un archivo cambiado sin destino ni exclusión explícita.
+Archivos que cambia la rama (`git diff 6be8ad6...HEAD`): 21. Se despliegan 8 de ellos, más el `NEVEN64.xll` compilado (9 destinos en total); los otros 13 no se despliegan (header y `.cc` se compilan en el XLL; `src\scripts`, `src\docs` y `src\tests` no van a producción). `New-Manifest.ps1` se detiene si aparece un archivo cambiado sin destino ni exclusión explícita.
 
 | Destino en `C:\NEVEN` | Hash previo (desplegado hoy) | Hash nuevo |
 |---|---|---|
@@ -208,7 +208,7 @@ Archivos que cambia la rama (`git diff 6be8ad6...HEAD`): 21. Se despliegan 9; lo
 Comportamiento del script:
 - `-DryRun` no escribe nada. `-Aprobado` despliega. `-Rollback` (con `-DryRun` o `-Aprobado`) restaura desde el backup.
 - Se niega si `EXCEL.EXE` está en ejecución (en `-DryRun` solo avisa). Nombra `ControlR`, `ControlJulia`, `ControlPython` y el servidor HTTP de Studio si están vivos, y **no los detiene**.
-- Backup en `C:\NEVEN_backup_alias_<fecha>` (`C:\NEVEN_backup_alias_20261216-1714` en este manifiesto): copia verificada por hash de cada archivo que se va a sobrescribir. Se niega si la carpeta ya existe.
+- Backup en `C:\NEVEN_backup_alias_<fecha>` (`C:\NEVEN_backup_alias_20261216-1720` en este manifiesto): copia verificada por hash de cada archivo que se va a sobrescribir. Se niega si la carpeta ya existe.
 - El manifiesto lleva el hash previo de cada destino. Si el destino ya no coincide, se niega.
 - Copia con `[System.IO.File]::Copy` (los `.R` y `.jl` por `ReadAllText`/`WriteAllText` UTF-8 sin BOM solo si la ida y vuelta es idéntica byte a byte; si no, copia directa) y verifica el hash de destino.
 - Destinos permitidos: `NEVEN64.xll`, `functions\` y `skills\neven-crear-funcion\scripts\vendor\`. No toca `neven-config.json` ni `startup.r`.

@@ -68,8 +68,9 @@ def is_hidden_from_excel(motor, name):
 # Nombres viejos (alias) que el XLL registra con macro type 0: invocables desde celdas, fuera del
 # Asistente de funciones. La lista vive solo en IsLegacyAlias (excel_visibility.h); aqui se lee del header.
 VISIBILITY_HEADER_REL = os.path.join("src", "Core", "include", "excel_visibility.h")
-# Nombres de la lista que no son alias de codigo: JML_Clasificacion es la funcion real detras de J.Clasificacion.
-LEGACY_EXTRAS = {("J", "JML_Clasificacion")}
+# Nombres de la lista que no son alias de codigo: JML_Clasificacion es la funcion real detras de J.Clasificacion;
+# JM_Algebra, JM_Calculo y MM_Algebra.C son funciones reales de nombre viejo (su nombre nuevo se dividio en varias funciones).
+LEGACY_EXTRAS = {("J", "JML_Clasificacion"), ("J", "JM_Algebra"), ("J", "JM_Calculo"), ("R", "MM_Algebra.C")}
 _LEGACY_CACHE = {}
 
 

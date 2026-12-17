@@ -38,7 +38,9 @@ TEST(ExcelVisibility, LegacyAliasesAreRegisteredWithMacroTypeZero) {
       {"R", "MR_Lineal"},         {"R", "ST_SeriesTemporales"}, {"R", "AD_KMedias.C"},
       {"R", "MM_Cholesky"},       {"J", "JML_Regresion"},       {"J", "Clasificacion"},
       {"J", "JML_Clasificacion"}, {"J", "Calculo"},             {"P", "LogisticRegression"},
-      {"P", "PM_Cholesky"},       {"P", "distancia"}};
+      {"P", "PM_Cholesky"},       {"P", "distancia"},           {"J", "JC_Archivos"},
+      {"J", "JC_Utilidades"},     {"J", "JM_Algebra"},          {"J", "JM_Calculo"},
+      {"R", "MM_Algebra.C"}};
   for (const auto& e : legacy) {
     EXPECT_TRUE(IsLegacyAlias(e.first, e.second)) << e.first << "." << e.second;
     EXPECT_EQ(ExcelMacroType(e.first, e.second), 0) << e.first << "." << e.second;
@@ -49,13 +51,25 @@ TEST(ExcelVisibility, LegacyAliasesAreRegisteredWithMacroTypeZero) {
 TEST(ExcelVisibility, FinalNamesAreVisibleInTheWizard) {
   for (const char* p : {"R", "J", "P"}) {
     for (const char* n : {"RegresionLineal", "SeriesTemporales", "KMedias", "Cholesky", "Instalar",
-                          "ACP", "RegresionBinaria", "KNN", "Distancias", "EDO"}) {
+                          "ACP", "RegresionBinaria", "KNN", "Distancias", "EDO", "Descomposicion",
+                          "PropiedadesMatriz", "ResolverSistema"}) {
       EXPECT_FALSE(IsLegacyAlias(p, n)) << p << "." << n;
       EXPECT_EQ(ExcelMacroType(p, n), 1) << p << "." << n;
     }
   }
 }
 
+TEST(ExcelVisibility, ClosingNamesAreFinalOnlyInTheirEngine) {
+  // J.Archivos y J.Utilidades son las funciones; J.JC_Archivos y J.JC_Utilidades son los alias ocultos.
+  for (const char* n : {"Archivos", "Utilidades", "Derivada", "Integral", "Raices", "Interpolacion", "Taylor"}) {
+    EXPECT_FALSE(IsLegacyAlias("J", n)) << n;
+    EXPECT_EQ(ExcelMacroType("J", n), 1) << n;
+  }
+  EXPECT_FALSE(IsLegacyAlias("R", "JM_Algebra"));
+  EXPECT_FALSE(IsLegacyAlias("J", "MM_Algebra.C"));
+  EXPECT_FALSE(IsLegacyAlias("P", "JC_Archivos"));
+  EXPECT_EQ(ExcelMacroType("J", "JM_Calculo"), 0);
+}
 TEST(ExcelVisibility, LegacyAliasListIsPerEngine) {
   EXPECT_TRUE(IsLegacyAlias("P", "PM_Cholesky"));
   EXPECT_FALSE(IsLegacyAlias("R", "PM_Cholesky"));

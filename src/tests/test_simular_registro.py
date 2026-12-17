@@ -107,6 +107,21 @@ def test_visibles_da_el_tipo_de_macro_por_funcion():
     assert vis["R"]["RegresionLineal"] == 1 and vis["R"]["MR_Lineal"] == 0
     assert vis["J"]["Clasificacion"] == 0 and vis["J"]["JML_Clasificacion"] == 0 and vis["J"]["KNN"] == 1
     assert vis["P"]["LogisticRegression"] == 0 and vis["P"]["RegresionBinaria"] == 1
+    for motor, nombre in (("J", "JC_Archivos"), ("J", "JC_Utilidades"), ("J", "JM_Algebra"), ("J", "JM_Calculo"),
+                          ("R", "MM_Algebra.C")):
+        assert vis[motor][nombre] == 0, (motor, nombre)
+    assert vis["J"]["Archivos"] == 1 and vis["J"]["Utilidades"] == 1
+
+
+def test_los_nombres_visibles_del_registro_cumplen_cf16():
+    # CF-16 aplicada al registro que el simulador usa: prefijo de familia, sufijo o minuscula inicial dejan hallazgo
+    vis = sr.visibles(REPO)
+    for motor, nombres in vis.items():
+        for nombre, macro in nombres.items():
+            if macro == 1:
+                assert sr.neven_lint.cf16_ok(nombre) and not nombre.endswith((".C", ".D", ".Studio")), (motor, nombre)
+    total_visibles = sum(1 for nombres in vis.values() for macro in nombres.values() if macro == 1)
+    assert total_visibles > 100
 
 
 PALABRAS_SIN_TILDE = ["asignacion", "metodo", "numerica", "simetrica", "regresion", "funcion", "parametro", "numero",

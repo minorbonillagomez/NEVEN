@@ -55,7 +55,7 @@ Lectura y escritura de archivos CSV y de texto, información de archivos y lista
 - `Delimitador`: Carácter separador de columnas para TipoOutput 3 (Default coma).
 - `TipoOutput`: 0 lista los procedimientos. 1 leer CSV, 2 escribir CSV, 3 leer con delimitador, 4 información del archivo, 5 listar carpeta.
 """
-function JC_Archivos(Ruta="", Datos=nothing, Delimitador=",", TipoOutput=0)
+function Archivos(Ruta="", Datos=nothing, Delimitador=",", TipoOutput=0)
 
     TipoOutput = Int(TipoOutput)
 
@@ -288,7 +288,7 @@ Utilidades generales: fecha y hora, secuencias, números aleatorios, cruce de ve
 - `Dato3`: Tercer dato: paso (2), desviación estándar (3), máximo (4) o texto de reemplazo (6).
 - `TipoOutput`: 0 lista los procedimientos. 1 fecha y hora, 2 secuencia, 3 normal, 4 uniforme, 5 cruzada, 6 reemplazar, 7 redondear, 8 convertir tipos.
 """
-function JC_Utilidades(Dato1=0, Dato2=0, Dato3=0, TipoOutput=0)
+function Utilidades(Dato1=0, Dato2=0, Dato3=0, TipoOutput=0)
 
     TipoOutput = Int(TipoOutput)
 

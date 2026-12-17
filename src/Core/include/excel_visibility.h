@@ -81,8 +81,11 @@ inline bool IsHiddenFromExcel(const std::string& prefix, const std::string& name
  * True when the name is an old name (alias) that stays registered in Excel but hidden
  * from the Function Wizard (macro type 0). The sets are per engine: "P.Cholesky" is a
  * final name while "R.MM_Cholesky" and "P.PM_Cholesky" are old ones. J.JML_Clasificacion
- * is a documented extra: it is the real function behind the alias J.Clasificacion and,
- * like it, stays callable from cells without being offered in the wizard.
+ * and J.JM_Algebra, J.JM_Calculo and R.MM_Algebra.C are documented extras: each is the real
+ * function behind an alias (J.Clasificacion, J.Algebra, J.Calculo) or an old name that was
+ * split into new functions; like the alias, they stay callable from cells without being
+ * offered in the wizard. J.JC_Archivos and J.JC_Utilidades are plain aliases of J.Archivos
+ * and J.Utilidades.
  */
 inline bool IsLegacyAlias(const std::string& prefix, const std::string& name) {
   static const std::set<std::string> kLegacyR = {
@@ -106,6 +109,7 @@ inline bool IsLegacyAlias(const std::string& prefix, const std::string& name) {
       "GR_PlotlyView",
       "GR_QuickPlot",
       "Heckit",
+      "MM_Algebra.C",
       "MM_Cholesky",
       "MP_MapaISO03",
       "MR_2SLS",
@@ -131,17 +135,20 @@ inline bool IsLegacyAlias(const std::string& prefix, const std::string& name) {
       "Clasificacion",
       "Clustering",
       "Estadistica",
+      "JC_Archivos",
       "JC_Transformar",
+      "JC_Utilidades",
       "JML_Clasificacion",
       "JML_Clustering",
       "JML_Estadistica",
       "JML_KNN",
       "JML_Regresion",
+      "JM_Algebra",
+      "JM_Calculo",
       "JM_Cholesky",
       "JM_EDO",
       "JO_Optimizar",
       "Regresion",
-      "Utilidades",
   };
   static const std::set<std::string> kLegacyP = {
       "DataSQL",

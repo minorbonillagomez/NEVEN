@@ -2,6 +2,8 @@
 import os
 import sys
 
+import pytest
+
 SRC = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REPO = os.path.dirname(SRC)
 sys.path.insert(0, os.path.join(SRC, "scripts"))
@@ -188,3 +190,49 @@ def test_verificar_alias_falla_si_la_lista_tiene_un_nombre_que_no_existe(tmp_pat
 def test_jl_alias_targets_lee_alias_de_una_linea(tmp_path):
     (tmp_path / "a.jl").write_text("Viejo(a...) = Nuevo(a...)\nOtro(x, y) = Nuevo(x)\n", encoding="utf-8")
     assert lf.jl_alias_targets(str(tmp_path)) == {"Viejo": "Nuevo"}
+def test_ningun_nombre_visible_en_el_asistente_tiene_prefijo_sufijo_o_minuscula_inicial():
+    # CF-16 aplicada al registro: lo que figura con macro type 1 es solo <Motor>.<Procedimiento> en PascalCase
+    reg = _registry()
+    assert lf.verificar_nombres_visibles(reg) == []
+    visibles = [r for r in reg["funciones"] if r["macro_type"] == 1]
+    assert len(visibles) == reg["conteo"]["total_visibles_en_asistente"] > 100
+    for r in visibles:
+        assert neven_lint.cf16_ok(r["nombre"]), r["excel"]
+        assert not r["nombre"].endswith((".C", ".D", ".Studio")), r["excel"]
+    assert lf.main(["--repo-root", REPO]) == 0
+
+
+def test_nombres_viejos_cerrados_estan_registrados_ocultos_y_los_nuevos_visibles():
+    reg = _registry()
+    for excel in ("J.JC_Archivos", "J.JC_Utilidades", "J.JM_Algebra", "J.JM_Calculo", "R.MM_Algebra.C"):
+        assert _estado(reg, excel) == "viejo" and _macro(reg, excel) == 0, excel
+    for excel in ("J.Archivos", "J.Utilidades", "J.Descomposicion", "J.Derivada", "R.Descomposicion"):
+        assert _estado(reg, excel) == "nuevo" and _macro(reg, excel) == 1, excel
+    destinos = {r["excel"]: r["alias_de"] for r in reg["funciones"] if r["tipo"] == "alias"}
+    assert destinos["J.JC_Archivos"] == "Archivos" and destinos["J.JC_Utilidades"] == "Utilidades"
+    # J.Utilidades ya no es alias de JC_Utilidades: es la funcion real, una sola con ese nombre
+    assert "J.Utilidades" not in destinos
+    assert sum(1 for r in reg["funciones"] if r["excel"] == "J.Utilidades") == 1
+
+
+@pytest.mark.parametrize("quitar", [("J", "JC_Archivos"), ("J", "JC_Utilidades"), ("J", "JM_Algebra"), ("J", "JM_Calculo"),
+                                    ("R", "MM_Algebra.C"), ("J", "JML_Regresion")])
+def test_un_nombre_viejo_que_sale_de_la_lista_deja_el_registro_fallando(tmp_path, monkeypatch, quitar):
+    monkeypatch.setattr(lf, "HEADER_REL", _header_con(tmp_path, quitar=[quitar]))
+    reg = lf.build_registry(REPO)
+    assert _macro(reg, f"{quitar[0]}.{quitar[1]}") == 1
+    ids = {e["id"]: e["motivo"] for e in lf.verificar_nombres_visibles(reg)}
+    assert f"{quitar[0]}:{quitar[1]}" in ids
+    assert lf.main(["--repo-root", REPO]) == 1
+
+
+def test_verificar_nombres_visibles_detecta_prefijo_sufijo_y_minuscula():
+    reg = dict(funciones=[
+        dict(motor="R", nombre="MR_Lineal", excel="R.MR_Lineal", macro_type=1),
+        dict(motor="R", nombre="Foo.C", excel="R.Foo.C", macro_type=1),
+        dict(motor="R", nombre="Foo.Studio", excel="R.Foo.Studio", macro_type=1),
+        dict(motor="J", nombre="calculo", excel="J.calculo", macro_type=1),
+        dict(motor="J", nombre="JC_Archivos", excel="J.JC_Archivos", macro_type=0),
+        dict(motor="P", nombre="KMedias", excel="P.KMedias", macro_type=1)])
+    assert {e["id"]: e["motivo"] for e in lf.verificar_nombres_visibles(reg)} == {
+        "R:MR_Lineal": "prefijo_de_familia", "R:Foo.C": "sufijo", "R:Foo.Studio": "sufijo", "J:calculo": "inicial_en_minuscula"}

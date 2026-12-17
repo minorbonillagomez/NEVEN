@@ -276,7 +276,8 @@ end
 @neven_alias Clasificacion JML_Clasificacion
 @neven_alias Clustering KMedias
 @neven_alias JC_Transformar Transformar
-@neven_alias Utilidades JC_Utilidades
+@neven_alias JC_Archivos Archivos
+@neven_alias JC_Utilidades Utilidades
 # RegresionLineal esta definida en este archivo; Regresion y JML_Regresion son alias.
 @neven_alias JML_Regresion RegresionLineal
 @neven_alias Regresion RegresionLineal
