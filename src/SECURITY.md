@@ -246,13 +246,37 @@ aprueba el usuario con un clic.
 - Contenido no confiable: las celdas, los fragmentos de libros (RAG), las salidas de programas y el codigo del usuario
   entran al prompt entre delimitadores `<<<DATOS_NO_CONFIABLES:...>>>` y el prompt avisa al modelo que son datos. El
   servidor nunca ejecuta instrucciones que vengan de ese contenido ni del texto del modelo.
-- Escritura: solo en la carpeta de preparacion `%USERPROFILE%\NEVEN-funciones\<Proc>\`. El servidor no escribe
-  en `C:\NEVEN\functions` en esta etapa.
+- Escritura: en la carpeta de preparacion `%USERPROFILE%\NEVEN-funciones\<Proc>\` y, solo con la instalacion
+  (siguiente seccion), en `C:\NEVEN\functions`.
 - Prueba de referencia: solo despues de mostrar el codigo completo y con un clic explicito del usuario; subprocess
   sin shell, carpeta temporal, tiempo limite, entorno minimo (sin variables de claves).
 - Cerrado ademas: `key` del bridge y `prompt_id` se validan (antes permitian `..`), y el HTML del asistente se
   pinta escapado (el fallback de KaTeX de `_markdownToHtml` insertaba el LaTeX sin escapar).
 - Se retiro `/api/functions/create`, que escribia directo en `functions\` con el contrato antiguo.
+
+## Instalacion de funciones por el agente
+
+El ultimo paso del modo creacion copia dos archivos a `C:\NEVEN\functions`: el codigo (`usr_<Proc>.R|.jl|.py`) y su
+sidecar (`UC_<Proc>_<Motor>.json`). Es la unica vez que el servidor de Studio escribe en esa carpeta (INV-SB-10).
+
+- Que hace: muestra al usuario la lista exacta de archivos con su SHA-256, el resultado del verificador y de la
+  prueba y el aviso de reinicio de Excel. El usuario debe teclear el nombre de la funcion y pulsar «Instalar». Cada
+  vista previa genera una confirmacion de un solo uso (5 minutos, ligada a los hashes).
+- Que exige el servidor: Excel cerrado (al inicio y antes de cada copia; si no puede saberlo, asume que esta abierto),
+  que no exista ningun `usr_<Proc>.*` ni `UC_<Proc>_*` en `functions` (sin importar mayusculas) y que los archivos
+  sean los mismos que se verificaron. No hay parametro para sobrescribir.
+- Respaldo: antes de copiar crea `C:\NEVEN\backup\creador-<AAAAMMDD-HHMMSS>-<Proc>\` con los dos archivos y
+  `manifest.json` (SHA-256 de cada archivo, destinos y listado previo de `functions`).
+- Copia: por bytes y con apertura exclusiva (no sobrescribe), el codigo antes que el sidecar; verifica el hash de cada
+  destino y, si algo falla, borra lo que ya copio. Los `.R` se revisan como ASCII sin BOM.
+- Lo que nunca hace: no cierra ni reinicia Excel ni NEVEN; no instala paquetes; no toca otros archivos de `functions`,
+  `aliases.json`, `neven-config.json` ni los motores. La funcion aparece en Excel cuando el usuario cierra y vuelve a
+  abrir Excel.
+- Revertir: boton «Deshacer (rollback)» (otra confirmacion; Excel cerrado). Borra solo esos dos archivos si su hash sigue
+  igual al del manifiesto; si el usuario los edito, se niega y no borra nada. A mano: cerrar Excel y borrar
+  `usr_<Proc>.*` y `UC_<Proc>_*` de `C:\NEVEN\functions` (el respaldo queda en `C:\NEVEN\backup`).
+- Limite: el verificador y la sandbox revisan texto; no prueban la funcion dentro de Excel. Por eso la funcion se prueba
+  en Excel despues del reinicio (`=R.<Proc>(,,,,,0)` muestra la ayuda).
 
 ---
 

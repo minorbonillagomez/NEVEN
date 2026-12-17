@@ -272,7 +272,7 @@ componentes:
         "/api/db_connect":        "Conecta DB externa (postgresql, mysql, sqlite, sqlserver)"
         "/api/ai/chat":           "Proxea mensaje al LLM (LM Studio, Ollama, OpenAI, Azure)"
         "/api/ai/context":        "Recibe contexto de =NEVEN.IA.Contexto() desde Excel"
-        "/api/creador/*":         "Creador de funciones (SKILL neven-crear-funcion): info, iniciar, aprobar, nombre, entorno, stage, archivos, verify, test, cancelar. Solo escribe en %USERPROFILE%/NEVEN-funciones/<Proc>/ (INV-SB-12). /api/functions/create se retiro"
+        "/api/creador/*":         "Creador de funciones (SKILL neven-crear-funcion): info, iniciar, aprobar, nombre, entorno, stage, archivos, verify, test, cancelar, install/preview, install, rollback. Escribe en %USERPROFILE%/NEVEN-funciones/<Proc>/ (INV-SB-12) y, solo con install, en functions\ (INV-SB-10). /api/functions/create se retiro"
         "/api/engines/config":    "Escribe NEVEN.<Lang>.enabled en neven-config.json (lee con utf-8-sig como _detect_engine_installations, escribe UTF-8 sin BOM) y devuelve warnings por motor habilitado sin instalacion"
 
     flujo_datalab_run:
@@ -378,6 +378,25 @@ componentes:
           WaitNamedPipe y nunca abre el pipe: cerrar el cliente de la instancia primaria de un
           ControlR termina el proceso (controlr.cc). El taskkill del XLL (P1) no se toca.
         como_verificar: 'python -m pytest src/tests/test_studio_engine_relaunch.py -q'
+      - id: INV-SB-10
+        descripcion: >
+          El servidor NUNCA escribe en functions\ sin confirmacion del usuario, respaldo y Excel cerrado. El
+          unico camino es POST /api/creador/install (creador_funciones.instalar). Exige: sesion con todos los
+          pasos aprobados hasta la verificacion y archivos con el mismo sha256 que se verifico; vista previa
+          previa (install/preview) con la lista exacta de archivos, que devuelve un nonce de un solo uso (5
+          min, ligado a los hashes); el nombre de la funcion tecleado por el usuario; EXCEL.EXE cerrado
+          (se comprueba al inicio y antes de cada copia; si no se puede saber se asume abierto); que no exista
+          en functions\ ningun usr_<Proc>.* ni UC_<Proc>_* (sin importar mayusculas; no hay parametro para
+          forzar ni sobrescribir). Antes de copiar crea <NEVEN>\backup\creador-<fecha>-<Proc>\ con
+          manifest.json (SHA-256 de origen, destinos y listado previo de functions\) y copia de los archivos.
+          Copia por bytes con apertura exclusiva ('xb', nunca sobrescribe): el .R/.jl/.py primero y el sidecar
+          despues; verifica el hash de cada destino y, si algo falla, borra lo ya copiado. El .R se revisa
+          como ASCII sin BOM (INV-NX-01). Un candado impide dos instalaciones a la vez. POST
+          /api/creador/rollback (con Excel cerrado y confirmo_rollback) solo borra los dos archivos del
+          manifiesto si su sha256 no cambio y estan dentro de functions\; escribe rollback.json y no toca
+          nada mas. El servidor no reinicia Excel ni NEVEN: avisa que hay que cerrar y abrir Excel.
+        como_verificar: >
+          python -m pytest tests/test_creador_instalacion_f2.py -q
       - id: INV-SB-11
         descripcion: >
           Todo codigo recibido por /api/r, /api/python y /api/julia pasa por
@@ -405,7 +424,8 @@ componentes:
           (sin shell), carpeta temporal y tiempo limite. Celdas (context) y fragmentos RAG se
           delimitan como no confiables y el prompt lo advierte. La key del bridge
           (^[A-Za-z0-9_.-]{1,64}$) y el prompt_id (^[A-Za-z0-9_-]{1,64}$) se validan. Con perfil
-          de nube la sesion exige acepta_nube:true.
+          de nube la sesion exige acepta_nube:true. La instalacion en functions\ solo ocurre por
+          INV-SB-10.
         como_verificar: >
           python -m pytest tests/test_creador_inyeccion_f1.py tests/test_creador_flujo_f1.py tests/test_creador_seguridad_f1.py -q
 
@@ -960,5 +980,6 @@ reglas_validador:
       - "INV-SB-07: una sola copia versionada del servidor (src/startup/)"
       - "INV-SB-08: pipe roto => redescubrir y reintentar una vez (DataLab y /api/{lang})"
       - "INV-SB-11: codigo por HTTP pasa por sandbox_guard (tests/test_sandbox_guard.py, test_sandbox_http_a10.py)"
+      - "INV-SB-10: el servidor no escribe en functions\\ sin confirmacion, respaldo y Excel cerrado (tests/test_creador_instalacion_f2.py)"
       - "INV-SB-12: creador de funciones (tests/test_creador_*_f1.py)"
       - "NEVEN Studio debe estar detenido antes de reemplazar los .py"
