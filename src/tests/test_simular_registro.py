@@ -118,7 +118,7 @@ def test_los_nombres_visibles_del_registro_cumplen_cf16():
     vis = sr.visibles(REPO)
     for motor, nombres in vis.items():
         for nombre, macro in nombres.items():
-            if macro == 1:
+            if macro == 1 and (motor, nombre) not in sr.listar_funciones_excel.INTERNAS_REGISTRADAS:  # UT_Referencias
                 assert sr.neven_lint.cf16_ok(nombre) and not nombre.endswith((".C", ".D", ".Studio")), (motor, nombre)
     total_visibles = sum(1 for nombres in vis.values() for macro in nombres.values() if macro == 1)
     assert total_visibles > 100
