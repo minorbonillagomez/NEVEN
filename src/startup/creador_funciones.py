@@ -11,11 +11,14 @@ delgados y llaman aqui. Todo error de uso se señala con CreadorError
 (status HTTP, codigo, mensaje).
 
 Sesion, pasos, carpeta de preparacion, comprobar nombre, evaluar entorno, preparar
-archivos, verificar y probar. La unica via por la que este servidor escribe en la
-carpeta functions\\ de NEVEN es instalar(): con confirmacion del usuario (lista exacta
-de archivos, nonce de un solo uso y nombre tecleado), respaldo con manifiesto SHA-256,
-Excel cerrado y sin sobrescribir nada (INV-SB-10). revertir() solo borra lo instalado
-si su hash no cambio.
+archivos, verificar y probar. Para una funcion propuesta por el agente, la UNICA via
+por la que este servidor escribe en la carpeta functions\\ de NEVEN es instalar(): con
+confirmacion del usuario (lista exacta de archivos, nonce de un solo uso y nombre
+tecleado), respaldo con manifiesto SHA-256, Excel cerrado y sin sobrescribir nada
+(INV-SB-10). revertir() solo borra lo instalado si su hash no cambio.
+Aparte existe /api/save_script: es la accion manual del usuario en el editor Run
+Script (el modelo no la invoca); puede escribir en functions\\ y, si el archivo ya
+existe, respaldar_antes_de_guardar() guarda antes una copia con SHA-256 en backup\\.
 """
 
 import datetime
@@ -160,6 +163,22 @@ def _recortar(data, limite):
     return b[:limite].decode("utf-8", errors="ignore") + "\n[...salida recortada...]"
 
 
+def matar_arbol(p):
+    """Mata el proceso y todos sus descendientes (Rscript, julia, ...), no solo el padre."""
+    try:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], stdin=subprocess.DEVNULL,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        else:
+            import signal
+            os.killpg(os.getpgid(p.pid), signal.SIGKILL)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    try:
+        p.kill()
+    except OSError:
+        pass
 def _runner_real(args, cwd=None, timeout=60, env=None):
     """Ejecuta *args* (lista, nunca cadena ni shell). Devuelve rc, salida, tiempo_s, agotado."""
     if not isinstance(args, (list, tuple)) or not all(isinstance(a, str) for a in args):
@@ -168,16 +187,25 @@ def _runner_real(args, cwd=None, timeout=60, env=None):
     kw = {}
     if os.name == "nt":
         kw["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    else:
+        kw["start_new_session"] = True
     try:
-        p = subprocess.run(list(args), cwd=cwd, env=env if env is not None else entorno_minimo(),
-                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                           stderr=subprocess.STDOUT, timeout=timeout, shell=False, **kw)
-        return {"rc": p.returncode, "salida": _recortar(p.stdout, MAX_SALIDA_BYTES),
+        p = subprocess.Popen(list(args), cwd=cwd, env=env if env is not None else entorno_minimo(),
+                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, shell=False, **kw)
+        try:
+            salida, _ = p.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            matar_arbol(p)
+            try:
+                salida, _ = p.communicate(timeout=10)
+            except subprocess.TimeoutExpired:
+                salida = b""
+            return {"rc": -1, "salida": _recortar(salida or b"", MAX_SALIDA_BYTES)
+                    + "\n[tiempo límite agotado: %s s]" % timeout,
+                    "tiempo_s": round(time.time() - t0, 2), "agotado": True}
+        return {"rc": p.returncode, "salida": _recortar(salida, MAX_SALIDA_BYTES),
                 "tiempo_s": round(time.time() - t0, 2), "agotado": False}
-    except subprocess.TimeoutExpired as e:
-        return {"rc": -1, "salida": _recortar(e.stdout or b"", MAX_SALIDA_BYTES)
-                + "\n[tiempo límite agotado: %s s]" % timeout,
-                "tiempo_s": round(time.time() - t0, 2), "agotado": True}
     except OSError as e:
         return {"rc": -2, "salida": "No se pudo ejecutar: %s" % e,
                 "tiempo_s": round(time.time() - t0, 2), "agotado": False}
@@ -664,7 +692,8 @@ def probar(s, confirmo_codigo, sha256, home, cfg):
 
 
 # ---------------------------------------------------------------------------
-# Instalacion y reversion (unica escritura en functions\, INV-SB-10)
+# Instalacion y reversion (unica escritura en functions\ para funciones propuestas
+# por el agente, INV-SB-10; /api/save_script es la accion manual del usuario)
 # ---------------------------------------------------------------------------
 
 NONCE_TTL_S = 300
@@ -880,6 +909,52 @@ def instalar(s, cfg, nonce, proc_escrito):
         INSTALL_LOCK.release()
 
 
+def respaldar_antes_de_guardar(cfg, destino):
+    """Copia de respaldo (SHA-256) del archivo de functions\\ que /api/save_script va a sobrescribir.
+
+    Devuelve None si el destino no esta en functions\\ o no existe todavia (nada se pierde).
+    Si no se puede respaldar, lanza OSError y quien llama NO debe guardar.
+    El respaldo va a backup\\guardar-<fecha>-<n>\\ y su id no cumple ID_INSTALACION_RE:
+    el rollback del creador nunca lo toca.
+    """
+    fdir = os.path.realpath(functions_dir(cfg))
+    dest = os.path.realpath(destino)
+    try:
+        dentro = os.path.normcase(os.path.commonpath([fdir, dest])) == os.path.normcase(fdir)
+    except ValueError:
+        dentro = False
+    if not dentro or dest == fdir or not os.path.isfile(dest):
+        return None
+    rel = os.path.relpath(dest, fdir)
+    with open(dest, "rb") as f:
+        datos = f.read()
+    ahora = datetime.datetime.now()
+    raiz = backup_dir(cfg)
+    os.makedirs(raiz, exist_ok=True)
+    bdir = None
+    for n in range(1000):
+        cand = os.path.join(raiz, "guardar-%s-%03d" % (ahora.strftime("%Y%m%d-%H%M%S"), n))
+        try:
+            os.makedirs(cand)                      # falla si existe: nunca se reutiliza
+            bdir = cand
+            break
+        except FileExistsError:
+            continue
+    if bdir is None:
+        raise OSError("no se pudo crear una carpeta de respaldo nueva")
+    copia = os.path.join(bdir, rel)
+    os.makedirs(os.path.dirname(copia), exist_ok=True)
+    with open(copia, "xb") as g:
+        g.write(datos)
+    h = sha256_bytes(datos)
+    if sha256_archivo(copia) != h:
+        raise OSError("el respaldo de %s no coincide con el original" % rel)
+    manifiesto = {"id": os.path.basename(bdir), "version": VERSION_MANIFIESTO, "tipo": "save_script",
+                  "fecha": ahora.isoformat(timespec="seconds"),
+                  "archivos": [{"nombre": rel, "destino": dest, "sha256_previo": h}]}
+    with open(os.path.join(bdir, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(manifiesto, f, ensure_ascii=False, indent=1)
+    return {"respaldo": bdir, "sha256": h}
 def _borrar_si_existe(p):
     try:
         os.remove(p)
@@ -909,6 +984,11 @@ def revertir(cfg, id_instalacion, confirmo):
             raise CreadorError(409, "manifiesto_ilegible", "El manifiesto del respaldo no se pudo leer.")
         if m.get("id") != id_instalacion or not isinstance(m.get("archivos"), list):
             raise CreadorError(409, "manifiesto_ilegible", "El manifiesto no corresponde a esta instalación.")
+        proc = m.get("proc")
+        sufijo = id_instalacion.split("-", 3)[3]        # ID_INSTALACION_RE garantiza el cuarto campo
+        if not isinstance(proc, str) or not PROC_RE.match(proc) or proc != sufijo:
+            raise CreadorError(409, "manifiesto_invalido",
+                               "El manifiesto no indica un nombre de función válido para esta instalación.")
         _exigir_excel_cerrado()
         fdir = os.path.realpath(functions_dir(cfg))
         objetivos = []
@@ -918,7 +998,7 @@ def revertir(cfg, id_instalacion, confirmo):
             if os.path.commonpath([fdir, destino]) != fdir or os.path.dirname(destino) != fdir:
                 raise CreadorError(409, "manifiesto_invalido", "El manifiesto apunta fuera de functions.")
             nombre = os.path.basename(destino).lower()
-            p = str(m.get("proc", "")).lower()
+            p = proc.lower()                         # nombre completo y no vacio: sin comodines
             if not (nombre.startswith("usr_" + p + ".") or nombre.startswith("uc_" + p + "_")):
                 raise CreadorError(409, "manifiesto_invalido", "El manifiesto incluye un archivo ajeno a la función.")
             objetivos.append((destino, a.get("origen_sha256")))

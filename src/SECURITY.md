@@ -257,7 +257,9 @@ aprueba el usuario con un clic.
 ## Instalacion de funciones por el agente
 
 El ultimo paso del modo creacion copia dos archivos a `C:\NEVEN\functions`: el codigo (`usr_<Proc>.R|.jl|.py`) y su
-sidecar (`UC_<Proc>_<Motor>.json`). Es la unica vez que el servidor de Studio escribe en esa carpeta (INV-SB-10).
+sidecar (`UC_<Proc>_<Motor>.json`). Para una funcion propuesta por el agente es el UNICO camino por el que el servidor
+de Studio escribe en esa carpeta (INV-SB-10). Hay otra via, que no es del agente: `/api/save_script`, la accion manual
+del usuario en el editor Run Script (ver «Excepcion: guardar desde el editor»).
 
 - Que hace: muestra al usuario la lista exacta de archivos con su SHA-256, el resultado del verificador y de la
   prueba y el aviso de reinicio de Excel. El usuario debe teclear el nombre de la funcion y pulsar «Instalar». Cada
@@ -277,6 +279,29 @@ sidecar (`UC_<Proc>_<Motor>.json`). Es la unica vez que el servidor de Studio es
   `usr_<Proc>.*` y `UC_<Proc>_*` de `C:\NEVEN\functions` (el respaldo queda en `C:\NEVEN\backup`).
 - Limite: el verificador y la sandbox revisan texto; no prueban la funcion dentro de Excel. Por eso la funcion se prueba
   en Excel despues del reinicio (`=R.<Proc>(,,,,,0)` muestra la ayuda).
+- Limite de la confirmacion por clic (SEC-04): el secreto de sesion se inyecta en el HTML que sirve el origen
+  `127.0.0.1:5555`, y el nonce de instalacion se pide con ese mismo secreto. Cualquier HTML o JavaScript servido desde
+  ese origen (viewers, graficos generados) podria leer el secreto y llamar a `install/preview` e `install`. Por eso el
+  clic del usuario NO es una garantia criptografica de que el usuario lo hizo. Lo que impide que el agente instale por
+  su cuenta es que el modelo no ejecuta JavaScript ni llama a ningun endpoint; no es una barrera frente a codigo
+  HTML hostil servido desde ese origen. Mitigaciones que existen: nonce de un solo uso (5 min, ligado a los hashes,
+  invalidado por un nuevo `stage`), nombre de la funcion tecleado por el usuario, Excel cerrado, ausencia total de
+  sobrescritura, y texto del modelo, de celdas y del RAG mostrado siempre como `textContent` y delimitado como dato
+  no confiable. La instalacion exige ademas los pasos previos aprobados en el servidor. Se cierra con SEC-04.
+- Rollback: el `proc` del `manifest.json` debe ser un nombre valido y exactamente el del identificador de instalacion
+  (sin vacios ni comodines); si no coincide el rollback se niega y no borra nada.
+- Verificador y prueba: ambos ejecutan codigo del usuario con sus permisos (no es un sandbox). Se agotan a los 120 s
+  (el simulador del verificador, a los 100 s) y al agotarse se mata todo el arbol de procesos (`taskkill /F /T`), no solo
+  el proceso lanzado, para no dejar `Rscript` o `julia` huerfanos.
+### Excepcion: guardar desde el editor (`/api/save_script`)
+`POST /api/save_script` ya existia antes del creador de funciones. Es la accion manual del editor Run Script: escribe
+`.r`, `.py` o `.jl` en `functions\`, `workspace\` o `graphics\`, protegido por secreto de sesion, Host/Origin locales y
+resolucion de ruta (sin `..` ni enlaces). Ningun codigo del modelo lo llama. A diferencia de `install`, sobrescribe y no
+comprueba si Excel esta abierto; esa semantica no cambio. Lo unico que se agrego: si el destino esta dentro de
+`functions\` y el archivo ya existe, antes de sobrescribirlo se guarda una copia en
+`C:\NEVEN\backup\guardar-<AAAAMMDD-HHMMSS>-<n>\` con `manifest.json` (SHA-256 del contenido anterior). Si no se puede
+respaldar, no se guarda y responde 500. El rollback del creador rechaza esos respaldos (su identificador no es de
+instalacion). Un archivo nuevo no genera respaldo porque no hay nada que perder.
 
 ---
 

@@ -11,7 +11,7 @@ md"""
 Notebook generico para trabajar con datos enviados desde Excel.
 
 **Uso:**
-1. En Excel: `=RJ2XCL.PLUTO.DATA(A1:Z100, "datos")`
+1. En Excel: '=RJ2XCL.PLUTO.DATA(A1:Z100, "datos")'
 2. Abre este notebook desde Excel o Pluto
 3. Los datos se cargan automaticamente como DataFrame
 4. Agrega tus propias celdas de analisis abajo
@@ -65,9 +65,9 @@ if headers === nothing
 	⏳ **Esperando datos...**
 	
 	Ejecuta en Excel:
-	```
-	=RJ2XCL.PLUTO.DATA(tu_rango, "datos")
-	```
+
+	    =RJ2XCL.PLUTO.DATA(tu_rango, "datos")
+
 	Luego haz clic en ▶ en la celda de arriba para recargar.
 	"""
 else
@@ -128,13 +128,13 @@ md"""
 ## 🔬 Tu analisis
 
 Agrega celdas debajo para tu propio analisis. Los datos estan en:
-- `headers` — vector de nombres de columnas
-- `raw_data` — matriz NxP con los datos (Any: numeros y texto)
+- 'headers' — vector de nombres de columnas
+- 'raw_data' — matriz NxP con los datos (Any: numeros y texto)
 
 **Ejemplo:** extraer una columna numerica:
-```julia
-col2 = Float64[raw_data[i,2] for i in 1:size(raw_data,1) if raw_data[i,2] isa Number]
-```
+
+    col2 = Float64[raw_data[i,2] for i in 1:size(raw_data,1) if raw_data[i,2] isa Number]
+
 """
 
 # ╔═╡ a0000011-0000-0000-0000-000000000001

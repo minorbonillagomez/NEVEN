@@ -3466,7 +3466,16 @@ class NEVENHandler(BaseHTTPRequestHandler):
                 "Ruta no permitida: solo se puede guardar dentro de " + ", ".join(allowed_dirs), 403)
             return
         path = safe_path
-
+        # Accion manual del usuario (editor Run Script). Si sobrescribe un archivo de functions\\,
+        # primero se guarda una copia con SHA-256 en backup\\ (INV-SB-10). No comprueba Excel.
+        respaldo = None
+        try:
+            respaldo = _creador.respaldar_antes_de_guardar(_config, path)
+        except Exception as e:
+            _log.error(f"save_script: no se pudo respaldar {path}: {e}")
+            self._send_error_json(
+                f"No se guardo: no se pudo respaldar el archivo existente ({e}).", 500)
+            return
         try:
             # Crear directorio si no existe
             dirpath = _os.path.dirname(path)
@@ -3474,8 +3483,11 @@ class NEVENHandler(BaseHTTPRequestHandler):
                 _os.makedirs(dirpath, exist_ok=True)
             with open(path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(content)
-            self._send_json({"status": "ok", "path": path,
-                             "bytes": len(content.encode("utf-8"))})
+            resp = {"status": "ok", "path": path, "bytes": len(content.encode("utf-8"))}
+            if respaldo:
+                resp["respaldo"] = respaldo["respaldo"]
+                resp["respaldo_sha256"] = respaldo["sha256"]
+            self._send_json(resp)
         except PermissionError:
             self._send_error_json(f"Sin permiso para escribir en: {path}")
         except Exception as e:

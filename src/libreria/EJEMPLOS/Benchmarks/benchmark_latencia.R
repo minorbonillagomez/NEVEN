@@ -1,6 +1,6 @@
 # NEVEN Benchmark — Latencia de Llamadas
-# Ejecutar desde Excel: =NEVEN.R("source('benchmark_latencia.R')")
-# O copiar y pegar cada bloque en celdas individuales.
+# Ejecutar desde Excel: copiar y pegar cada bloque en celdas individuales
+# (la sandbox no permite cargar archivos de script desde una celda).
 #
 # Este script mide el tiempo de ida y vuelta (round-trip) de llamadas
 # desde Excel a R via Named Pipes + Protobuf.

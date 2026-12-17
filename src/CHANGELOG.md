@@ -22,6 +22,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   se corrigio «Insertar en el editor» (apuntaba a un elemento inexistente) y se quito la ruta fija de un usuario.
 ### Fixed
 - `_markdownToHtml` (datalab.js): el respaldo de KaTeX insertaba el LaTeX del asistente sin escapar.
+- `/api/save_script`: al sobrescribir un archivo de `functions\` guarda antes una copia con SHA-256 en `backup\guardar-*`
+  (accion manual del editor; no cambia nada mas). INV-SB-10 y el docstring de `creador_funciones.py` ahora dicen que
+  `install` es el unico camino para funciones propuestas por el agente.
+- Rollback del creador: el `proc` del manifiesto debe ser valido e igual al del identificador (antes un `proc` vacio
+  hacia coincidir cualquier `UC_*`).
+- Verificador: el simulador tiene su propio limite (100 s) y, al agotarse el tiempo, se mata todo el arbol de procesos
+  (tambien en el runner del creador).
+- Ejemplos de `libreria\EJEMPLOS` (6 de 7 que la sandbox de Run Script bloqueaba por texto en comentarios o docstrings):
+  se reescribio el texto; `Python\quarto_functions.py` (subprocess real) sigue bloqueado y no se toco.
 ### Removed
 - `/api/functions/create` y el bloque `neven-create-function` (escribian directo en `functions` con el contrato antiguo).
 

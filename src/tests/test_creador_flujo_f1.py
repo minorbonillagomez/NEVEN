@@ -404,18 +404,20 @@ def test_runner_real_usa_lista_sin_shell(monkeypatch):
 
     class _P:
         returncode = 0
-        stdout = b"ok"
 
-    def _run(args, **kw):
-        capturado["args"] = args
-        capturado["kw"] = kw
-        return _P()
+        def __init__(self, args, **kw):
+            capturado["args"] = args
+            capturado["kw"] = kw
 
-    monkeypatch.setattr(C.subprocess, "run", _run)
+        def communicate(self, timeout=None):
+            capturado["timeout"] = timeout
+            return b"ok", None
+
+    monkeypatch.setattr(C.subprocess, "Popen", _P)
     out = C._runner_real(["python", "-c", "1"], cwd="x", timeout=5)
     assert out["rc"] == 0 and out["salida"] == "ok"
     assert isinstance(capturado["args"], list) and capturado["kw"]["shell"] is False
-    assert capturado["kw"]["timeout"] == 5
+    assert capturado["timeout"] == 5
     env = capturado["kw"]["env"]
     assert "OPENAI_API_KEY" not in env and env["PYTHONUTF8"] == "1"
     with pytest.raises(TypeError):

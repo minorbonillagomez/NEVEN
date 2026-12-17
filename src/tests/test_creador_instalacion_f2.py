@@ -495,3 +495,127 @@ def test_copiar_no_sobrescribe(tmp_path):
     c = tmp_path / "c.txt"
     C._copiar(str(a), str(c))
     assert c.read_bytes() == b"nuevo\r\n"                            # bytes sin cambio de fin de linea
+
+
+# -- rollback: proc del manifiesto exacto (hallazgo 3 de la revision final) --------------
+@pytest.mark.parametrize("proc_malo", ["", "mifuncion", "Otra", "Mi*", "Mi Funcion", None, 5, "M"])
+def test_rollback_con_proc_vacio_o_distinto_del_id_no_borra_nada(listo, proc_malo):
+    L = listo
+    iid = _instalada(L)
+    # un archivo ajeno UC_* de functions\ que un prefijo vacio habria alcanzado
+    (L["functions"] / "UC_Ajena_R.json").write_text('{"id": "UC_Ajena_R"}', encoding="utf-8")
+    mpath = L["base"] / "backup" / iid / "manifest.json"
+    m = json.loads(mpath.read_text(encoding="utf-8"))
+    m["proc"] = proc_malo
+    m["archivos"][0]["destino"] = str(L["functions"] / "UC_Ajena_R.json")
+    m["archivos"][0]["origen_sha256"] = _sha(L["functions"] / "UC_Ajena_R.json")
+    mpath.write_text(json.dumps(m), encoding="utf-8")
+    antes = _arbol(L["functions"])
+    st, js, _ = _post(L, "rollback", id_instalacion=iid, confirmo_rollback=True)
+    assert st == 409 and js["code"] == "manifiesto_invalido"
+    assert _arbol(L["functions"]) == antes
+    assert not (L["base"] / "backup" / iid / "rollback.json").exists()
+
+
+def test_rollback_sin_proc_en_el_manifiesto_no_borra_nada(listo):
+    L = listo
+    iid = _instalada(L)
+    mpath = L["base"] / "backup" / iid / "manifest.json"
+    m = json.loads(mpath.read_text(encoding="utf-8"))
+    del m["proc"]
+    mpath.write_text(json.dumps(m), encoding="utf-8")
+    antes = _arbol(L["functions"])
+    st, js, _ = _post(L, "rollback", id_instalacion=iid, confirmo_rollback=True)
+    assert st == 409 and js["code"] == "manifiesto_invalido"
+    assert _arbol(L["functions"]) == antes
+
+
+def test_rollback_con_proc_igual_al_del_id_sigue_funcionando(listo):
+    L = listo
+    iid = _instalada(L)
+    st, js, _ = _post(L, "rollback", id_instalacion=iid, confirmo_rollback=True)
+    assert st == 200 and len(js["borrados"]) == 2
+    assert (L["functions"] / "usr_Previa.R").exists()               # el archivo ajeno sigue ahi
+
+
+# -- /api/save_script: respaldo antes de sobrescribir en functions\ (hallazgo 1) ---------
+def _save(L, ruta, contenido):
+    return L["req"]("POST", "/api/save_script", {"path": str(ruta), "content": contenido})
+
+
+def test_save_script_sobrescribe_functions_con_respaldo_sha256(creador_live, excel):
+    L = creador_live
+    destino = L["functions"] / "usr_Mia.R"
+    destino.write_bytes(b"viejo <- 1\n")
+    h_previo = _sha(destino)
+    st, js, _ = _save(L, destino, "nuevo <- 2\n")
+    assert st == 200 and js["status"] == "ok"
+    assert destino.read_text(encoding="utf-8") == "nuevo <- 2\n"
+    bdir = js["respaldo"]
+    assert os.path.dirname(bdir) == str(L["base"] / "backup")
+    assert open(os.path.join(bdir, "usr_Mia.R"), "rb").read() == b"viejo <- 1\n"
+    assert js["respaldo_sha256"] == h_previo
+    m = json.load(open(os.path.join(bdir, "manifest.json"), encoding="utf-8"))
+    assert m["tipo"] == "save_script" and m["archivos"][0]["sha256_previo"] == h_previo
+    assert not C.ID_INSTALACION_RE.match(os.path.basename(bdir))
+
+
+def test_save_script_no_cambia_la_semantica_de_excel_abierto(creador_live, excel):
+    L = creador_live
+    excel["abierto"] = True
+    destino = L["functions"] / "usr_Mia.py"
+    destino.write_bytes(b"a = 1\n")
+    st, js, _ = _save(L, destino, "a = 2\n")
+    assert st == 200 and destino.read_text(encoding="utf-8") == "a = 2\n"
+    assert excel["llamadas"] == 0                                    # no consulta Excel
+
+
+def test_save_script_de_archivo_nuevo_no_crea_respaldo(creador_live, excel):
+    L = creador_live
+    st, js, _ = _save(L, L["functions"] / "usr_Nueva.jl", "x = 1\n")
+    assert st == 200 and "respaldo" not in js
+    assert not (L["base"] / "backup").exists()
+
+
+def test_save_script_fuera_de_functions_no_crea_respaldo(creador_live, excel, tmp_path, monkeypatch):
+    L = creador_live
+    ws = tmp_path / "ws"
+    ws.mkdir()
+    monkeypatch.setitem(L["srv"]._config, "viewersDir", str(ws))
+    (ws / "a.py").write_bytes(b"viejo")
+    st, js, _ = _save(L, ws / "a.py", "nuevo")
+    assert st == 200 and "respaldo" not in js
+    assert not (L["base"] / "backup").exists()
+
+
+def test_save_script_dos_guardados_seguidos_dan_dos_respaldos_distintos(creador_live, excel):
+    L = creador_live
+    destino = L["functions"] / "usr_Mia.R"
+    destino.write_bytes(b"v0")
+    r1 = _save(L, destino, "v1")[1]["respaldo"]
+    r2 = _save(L, destino, "v2")[1]["respaldo"]
+    assert r1 != r2
+    assert open(os.path.join(r1, "usr_Mia.R"), "rb").read() == b"v0"
+    assert open(os.path.join(r2, "usr_Mia.R"), "rb").read() == b"v1"
+
+
+def test_save_script_si_el_respaldo_falla_no_sobrescribe(creador_live, excel, monkeypatch):
+    L = creador_live
+    destino = L["functions"] / "usr_Mia.R"
+    destino.write_bytes(b"viejo")
+    def _falla(cfg, d):
+        raise OSError("disco lleno")
+    monkeypatch.setattr(C, "respaldar_antes_de_guardar", _falla)
+    st, js, _ = _save(L, destino, "nuevo")
+    assert st == 500
+    assert destino.read_bytes() == b"viejo"
+
+
+def test_rollback_del_creador_no_acepta_un_respaldo_de_save_script(creador_live, excel):
+    L = creador_live
+    destino = L["functions"] / "usr_Mia.R"
+    destino.write_bytes(b"viejo")
+    bdir = _save(L, destino, "nuevo")[1]["respaldo"]
+    st, js, _ = _post(L, "rollback", id_instalacion=os.path.basename(bdir), confirmo_rollback=True)
+    assert st == 400 and js["code"] == "id_invalido"
+    assert destino.read_bytes() == b"nuevo"

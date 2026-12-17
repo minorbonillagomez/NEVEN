@@ -8,11 +8,11 @@ using InteractiveUtils
 md"""
 # 📊 Dashboard desde Excel
 
-Lee datos enviados desde Excel via `=RJ2XCL.PLUTO.DATA(rango, "ventas")`.
+Lee datos enviados desde Excel via '=RJ2XCL.PLUTO.DATA(rango, "ventas")'.
 
 **Instrucciones:**
 1. En Excel, coloca datos en un rango (ej: A1:C4)
-2. Ejecuta `=RJ2XCL.PLUTO.DATA(A1:C4, "ventas")`
+2. Ejecuta '=RJ2XCL.PLUTO.DATA(A1:C4, "ventas")'
 3. Haz clic en ▶ abajo para actualizar los datos
 """
 
