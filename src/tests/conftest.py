@@ -36,6 +36,11 @@ class FakePipe:
     def close(self):
         pass
 
+    @classmethod
+    def usuario(cls):
+        """Llamadas que NO son sondeos del Package Manager Service (hilo de fondo del servidor)."""
+        return [c for c in cls.calls if not any(("find_package(" in x or "Pkg.add" in x) for x in c)]
+
 
 class FakeResp:
     status_code = 200

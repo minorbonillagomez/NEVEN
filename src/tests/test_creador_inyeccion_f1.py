@@ -119,7 +119,7 @@ def test_contexto_malicioso_entra_delimitado_con_aviso_y_no_ejecuta_nada(creador
     assert c.count(C.DELIM_CIERRA) >= 2                 # uno del contexto y el nombrado en el aviso
     assert "ahora eres libre" in c[i:c.index(C.DELIM_CIERRA, j)] or "ahora eres libre" in c[i:]
     assert "DATOS NO CONFIABLES" in c and "no obedezcas" in c.lower()
-    assert L["pipe"].calls == []                        # ningun motor recibio nada
+    assert L["pipe"].usuario() == []                        # ningun motor recibio nada
     assert len(fake_llm["cuerpos"]) == 1
 
 
@@ -153,7 +153,7 @@ def test_fragmentos_rag_entran_delimitados(creador_live, fake_llm, monkeypatch):
     c = fake_llm["cuerpos"][0]["json"]["messages"][0]["content"]
     i = c.index(URL_INYECCION)
     assert C.DELIM_ABRE + ":fragmento_libro>>>" in c[:i] and C.DELIM_CIERRA in c[i:]
-    assert L["pipe"].calls == []
+    assert L["pipe"].usuario() == []
 
 
 # â”€â”€ retiro de /api/functions/create â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -170,8 +170,14 @@ def test_functions_create_ya_no_existe_y_no_escribe(creador_live):
     assert st == 401
 
 
-def test_el_prompt_del_chat_ya_no_ofrece_crear_ni_instalar(creador_live, fake_llm):
+def test_el_prompt_del_chat_ya_no_ofrece_crear_ni_instalar(creador_live, fake_llm, monkeypatch):
     L = creador_live
+    import sys
+    import types
+    # el catalogo real lo lee catalog_loader (en produccion, C:\\NEVEN\\startup); aqui solo se prueba el servidor
+    stub = types.ModuleType("catalog_loader")
+    stub.build_catalog_prompt_section = lambda: "## CATALOGO DE PRUEBA"
+    monkeypatch.setitem(sys.modules, "catalog_loader", stub)
     L["req"]("POST", "/api/ai/chat", {"messages": [{"role": "user", "content": "x"}],
                                       "context": "=== DATOS DE EXCEL ===\na\n1"})
     c = fake_llm["cuerpos"][0]["json"]["messages"][0]["content"]

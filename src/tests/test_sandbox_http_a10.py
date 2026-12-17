@@ -26,7 +26,7 @@ def test_codigo_bloqueado_da_403_y_no_llega_al_motor(creador_live, lang, codigo)
     L = creador_live
     st, js, _ = L["req"]("POST", "/api/" + lang, {"code": codigo})
     assert st == 403 and js["code"] == "sandbox_bloqueado" and js["status"] == "error"
-    assert L["pipe"].calls == []
+    assert L["pipe"].usuario() == []
 
 
 @pytest.mark.parametrize("lang,codigo", LEGITIMOS)
@@ -34,7 +34,7 @@ def test_codigo_legitimo_sigue_llegando_al_motor(creador_live, lang, codigo):
     L = creador_live
     st, js, _ = L["req"]("POST", "/api/" + lang, {"code": codigo})
     assert st == 200                                    # el motor falso responde con status error 200
-    assert L["pipe"].calls == [codigo.splitlines()]
+    assert L["pipe"].usuario() == [codigo.splitlines()]
 
 
 def test_sin_token_sigue_dando_401_antes_de_la_sandbox(creador_live):
@@ -47,7 +47,7 @@ def test_sandbox_no_disponible_falla_cerrado(creador_live, monkeypatch):
     monkeypatch.setattr(L["srv"], "_sandbox_guard", None)
     st, js, _ = L["req"]("POST", "/api/python", {"code": "1+1"})
     assert st == 503 and js["code"] == "sandbox_no_disponible"
-    assert L["pipe"].calls == []
+    assert L["pipe"].usuario() == []
 
 
 def test_codigo_vacio_o_no_texto_mantiene_su_error_400(creador_live):
@@ -61,7 +61,7 @@ def test_rpivot_no_acepta_codigo_del_cliente(creador_live):
     L = creador_live
     st, js, _ = L["req"]("POST", "/api/rpivot", {"code": "system('calc')", "max_rows": 5})
     assert st in (200, 400, 503)
-    assert L["pipe"].calls == []
+    assert L["pipe"].usuario() == []
 
 
 # ── Data Lab ──────────────────────────────────────────────────────────────────
