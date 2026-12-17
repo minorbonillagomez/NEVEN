@@ -209,6 +209,53 @@ Tiempo de respuesta esperado: 48-72 horas.
 
 ---
 
+## Sandbox en el servidor de Studio (A-10)
+
+Hasta esta version la verificacion de sandbox de `SandboxVerifier.cc` solo protegia las funciones del XLL.
+Por HTTP, `/api/r`, `/api/python`, `/api/julia` y Data Lab ejecutaban el codigo sin esa capa. Ahora:
+
+- `startup/sandbox_guard.py` porta `SandboxVerifier.cc` e `InputSanitizer.cc` a Python. Cada solicitud a
+  `/api/r|python|julia` pasa por `check_code(codigo, lenguaje)`; si se bloquea, el servidor responde HTTP 403
+  (`sandbox_bloqueado`) y el motor no recibe nada. Si el modulo no se puede importar, esos endpoints responden 503
+  (falla cerrado). No hay interruptor por HTTP para apagarlo.
+- Desviacion deliberada frente al C++: por HTTP el lenguaje se conoce, asi que se aplica solo la lista de ese
+  lenguaje y las heuristicas que lo citan (por ejemplo `eval(` se bloquea en Julia y Python, no en R).
+  `check_code(codigo, None)` aplica todo, como el C++.
+- Data Lab (`validar_entradas` en `datalab_handler.py`): `function_id` (`^[A-Za-z0-9_.-]{1,80}$`), roles, nombres de columna
+  (sin caracteres de control, maximo 256), nombres y valores de parametros (los textos pasan por `check_code`) y
+  `filter_clause` (una sola expresion de condicion: sin `;`, comentarios, subconsultas ni lectura de archivos). Las
+  comillas y barras de los nombres de columna y de los textos se escapan al armar el script R y el SQL. El script R que
+  arma el servidor no se pasa por la sandbox (usa `source`, `assign` y `get` propios).
+- Limite: es una lista de bloqueo sobre texto, no un sandbox completo. Un atacante decidido puede evadirla.
+- Excepciones aplicadas: ninguna. La medicion (`scripts/medir_sandbox.py`) muestra que el codigo de la galeria de
+  graficos (scripts de anyplot que usan `library()`, `Sys.getenv`, `ENV`, `importlib`) y algunos ejemplos de
+  `libreria/EJEMPLOS` se bloquearian; el detalle y las opciones estan en el informe de la tarea. Mientras el autor no
+  apruebe una lista de excepciones acotada, no se relaja ninguna regla.
+
+## Modo creacion de funciones (agente de Studio)
+
+El boton «Crear funcion NEVEN» de la pestana Data IA lleva al usuario por ocho pasos con el SKILL
+`neven-crear-funcion`. El agente (el modelo) nunca decide ni instala: el estado lo lleva el servidor y cada paso lo
+aprueba el usuario con un clic.
+
+- Que sale del equipo: con un perfil de IA en la nube (Azure, OpenRouter, OpenAI o un endpoint no local) viajan al
+  proveedor la descripcion de la funcion, el SKILL y sus referencias, el codigo preparado, las salidas del verificador y
+  de la prueba y las celdas que el usuario comparta. El panel muestra un aviso explicito y no se envia nada hasta
+  que el usuario pulsa «Acepto»; el servidor tambien lo exige (`acepta_nube`). Con un perfil local (LM Studio, Ollama,
+  loopback) no hay aviso y nada sale del equipo.
+- Contenido no confiable: las celdas, los fragmentos de libros (RAG), las salidas de programas y el codigo del usuario
+  entran al prompt entre delimitadores `<<<DATOS_NO_CONFIABLES:...>>>` y el prompt avisa al modelo que son datos. El
+  servidor nunca ejecuta instrucciones que vengan de ese contenido ni del texto del modelo.
+- Escritura: solo en la carpeta de preparacion `%USERPROFILE%\NEVEN-funciones\<Proc>\`. El servidor no escribe
+  en `C:\NEVEN\functions` en esta etapa.
+- Prueba de referencia: solo despues de mostrar el codigo completo y con un clic explicito del usuario; subprocess
+  sin shell, carpeta temporal, tiempo limite, entorno minimo (sin variables de claves).
+- Cerrado ademas: `key` del bridge y `prompt_id` se validan (antes permitian `..`), y el HTML del asistente se
+  pinta escapado (el fallback de KaTeX de `_markdownToHtml` insertaba el LaTeX sin escapar).
+- Se retiro `/api/functions/create`, que escribia directo en `functions\` con el contrato antiguo.
+
+---
+
 ## Auditoria y Tests
 
 NEVEN tiene 357 tests automatizados, incluyendo:
