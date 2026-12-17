@@ -1,5 +1,5 @@
 # Prueba de J.ResolverEDO contra soluciones analíticas. No usa Excel ni escribe archivos.
-# Uso: julia -J C:\NEVEN\neven_julia.dll probar_ResolverEDO.jl
+# Uso: julia probar_ResolverEDO.jl   (con -J C:\NEVEN\neven_julia.dll solo si ese archivo existe)
 # Sale con código 0 solo si todos los errores máximos son <= 1e-6 y todos los casos de error devuelven
 # el texto "#NEVEN! J.ResolverEDO: ...".
 # Los rangos se construyen como los entrega Excel: Matrix{Any} con el encabezado en la fila 1.

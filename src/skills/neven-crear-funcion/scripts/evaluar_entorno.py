@@ -3,7 +3,7 @@
 
 Responde: que motores usa NEVEN en esta maquina (R, Julia, Python), que version tienen,
 y, para cada paquete pedido, si esta instalado y como se puede usar. En Julia informa el estado
-(imagen, stdlib, instalado o ausente) y la version, con el mismo entorno que ControlJulia.
+(stdlib, instalado o ausente; "imagen" solo si existe neven_julia.dll) y la version, con el mismo entorno que ControlJulia.
 
 Uso:
     python evaluar_entorno.py --paquetes R:MASS,car J:DataFrames P:numpy
@@ -135,13 +135,16 @@ def buscar_julia(base, cfg):
     return (r, "julia del PATH (respaldo)") if r else (None, "no se encontro julia")
 
 
-ESTADOS_JULIA = ("imagen", "stdlib", "instalado", "ausente")
+# NEVEN no requiere la imagen de Julia (neven_julia.dll): sin ella no existe el estado "imagen". Se conserva solo si el
+# archivo existe en la instalacion (optimizacion opcional).
+ESTADOS_JULIA = ("stdlib", "instalado", "ausente")
+ESTADO_IMAGEN = "imagen"
 # Modulos que siempre estan: no son paquetes que se instalen ni se carguen con Base.require.
-JL_INTEGRADOS = {"Base": "stdlib", "Core": "stdlib", "Main": "stdlib", "NEVEN": "imagen"}
+JL_INTEGRADOS = {"Base": "stdlib", "Core": "stdlib", "Main": "stdlib", "NEVEN": "stdlib"}  # NEVEN: modulo que carga startup.jl
 
-# Mismo entorno que ControlJulia: julia -J neven_julia.dll sin fijar JULIA_PROJECT, JULIA_LOAD_PATH ni
-# JULIA_DEPOT_PATH (se hereda el del proceso). Estado de cada paquete: stdlib (carpeta Sys.STDLIB), imagen
-# (modulo ya cargado al arrancar con la sysimage), instalado (el entorno lo encuentra) o ausente.
+# Mismo entorno que ControlJulia: julia sin fijar JULIA_PROJECT, JULIA_LOAD_PATH ni JULIA_DEPOT_PATH (se hereda el del
+# proceso), con -J neven_julia.dll solo si ese archivo existe. Estado de cada paquete: stdlib (carpeta Sys.STDLIB),
+# instalado (el entorno lo encuentra) o ausente; "imagen" solo si existe la imagen opcional y el modulo ya esta cargado.
 # La version sale del modulo cargado o del Project.toml del paquete; no se carga ningun paquete.
 CODIGO_JULIA = r'''
 println("V\t", VERSION)
@@ -187,6 +190,8 @@ def evaluar_julia(exe, base, paquetes):
         elif t[0] == "P" and len(t) > 2:
             nombre = t[1]
             estado = JL_INTEGRADOS.get(nombre, t[2].strip())
+            if estado == ESTADO_IMAGEN and not info["sysimage"]:
+                estado = "instalado"  # sin imagen no hay paquetes "de la imagen"
             if nombre in JL_STDLIB and estado in ("imagen", "instalado"):
                 estado = "stdlib"  # p. ej. Statistics, que en Julia 1.12 vive en el depot y no en Sys.STDLIB
             ver = (t[3].strip() if len(t) > 3 else "") or None
@@ -198,8 +203,8 @@ def evaluar_julia(exe, base, paquetes):
 
 REGLA_JULIA = {
     "stdlib": "Julia: biblioteca estandar; using en el nivel superior sin problema",
-    "imagen": "Julia: paquete de la sysimage; using en el nivel superior sin problema (carga en milisegundos)",
-    "instalado": ("Julia: instalado en el entorno del usuario pero fuera de la sysimage; usarlo con carga perezosa "
+    "imagen": "Julia: paquete de la imagen opcional (neven_julia.dll); using en el nivel superior sin problema (carga en milisegundos)",
+    "instalado": ("Julia: instalado en el entorno del usuario (no es de la stdlib); usarlo con carga perezosa "
                   "dentro de la funcion (Base.identify_package, Base.require, Base.invokelatest). Un using en el nivel "
                   "superior suma segundos a cada arranque de Excel"),
     "ausente": ("Julia: no esta instalado. El SKILL y NEVEN no instalan paquetes de Julia: la funcion usa carga perezosa y "
@@ -293,7 +298,7 @@ def main(argv=None):
         },
         "restricciones": {
             "R": "ASCII sin BOM (tildes con \\uXXXX), sin library()/require() en el nivel superior (CF-07, CF-08); requireNamespace dentro de la funcion",
-            "J": "using/import en el nivel superior solo de stdlib y de la sysimage; otro paquete, con carga perezosa dentro de la funcion (Base.identify_package, Base.require, Base.invokelatest); el SKILL y NEVEN no instalan paquetes de Julia (los instala el usuario); auxiliares con prefijo _",
+            "J": "using/import en el nivel superior solo de stdlib; todo otro paquete (no hay paquetes de la imagen), con carga perezosa dentro de la funcion (Base.identify_package, Base.require, Base.invokelatest); el SKILL y NEVEN no instalan paquetes de Julia (los instala el usuario); auxiliares con prefijo _",
             "P": "register_function al final; None explicito en opcionales; importar paquetes opcionales dentro de la funcion",
         },
     }

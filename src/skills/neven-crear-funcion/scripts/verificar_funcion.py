@@ -226,7 +226,7 @@ def revisar_seguridad(nuevos, codigo, errores):
                                 % (n, linea, m.group(0).strip(), motivo)))
 # Revision PAQUETES (Julia). El usuario puede usar cualquier paquete que tenga instalado en su Julia: ControlJulia usa
 # su entorno y su depot. Lo que importa es como se carga. Un using de nivel superior de un paquete ausente hace fallar
-# el archivo entero; uno de un paquete instalado pero fuera de la imagen suma segundos a cada arranque de Excel.
+# el archivo entero; uno de un paquete instalado (no stdlib) suma segundos a cada arranque de Excel.
 # La carga perezosa (Base.identify_package + Base.require dentro de la funcion) evita ambos problemas.
 _JL_SIEMPRE = {"Base", "Core", "Main", "NEVEN"}
 _RE_PEREZOSA = (re.compile(r'\bidentify_package\(\s*"([A-Za-z_]\w*)"'),
@@ -275,7 +275,7 @@ def revisar_paquetes_julia(nuevos, codigo, errores, avisos, exe=None, base=r"C:\
                                 "cargaria y ninguna de sus funciones existiria. Cargue %s dentro de la funcion con "
                                 "Base.identify_package y Base.require, y devuelva el mensaje de paquete faltante" % (n, p, p, p)))
             elif est == "instalado":
-                avisos.append("PAQUETES: %s usa %s en el nivel superior; %s no esta en la imagen (instalado%s). La carga en el nivel "
+                avisos.append("PAQUETES: %s usa %s en el nivel superior; %s no es de la stdlib (instalado%s). La carga en el nivel "
                               "superior suma unos 5 s a cada arranque de Excel y, la primera vez tras instalar, puede pasar los 30 s "
                               "de fileTimeoutMs; use carga perezosa (Base.identify_package, Base.require, Base.invokelatest)"
                               % (n, p, p, " v" + ver if ver else ""))
@@ -345,8 +345,8 @@ def correr_simulador(src, motores, a_exes, sysimage, tmp):
         cmd += ["--julia", a_exes["J"]]
     if a_exes.get("P"):
         cmd += ["--python", a_exes["P"]]
-    if sysimage and os.path.isfile(sysimage):
-        cmd += ["--sysimage", sysimage]
+    # -J solo si la imagen opcional existe en la instalacion; si no, --sysimage "" para que el simulador no use la de C:\NEVEN
+    cmd += ["--sysimage", sysimage if sysimage and os.path.isfile(sysimage) else ""]
     p = subprocess.run(cmd, capture_output=True, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
     rj = os.path.join(salida, "simulacion_registro.json")
     sal = (p.stdout + p.stderr).decode("utf-8", errors="replace")

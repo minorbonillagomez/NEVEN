@@ -497,10 +497,10 @@ class TestPaquetesJulia(unittest.TestCase):
     def test_plantilla_tiene_carga_perezosa_y_mensaje(self):
         texto = leer(os.path.join(PLANTILLAS, "Plantilla.jl"))
         for frase in ("Base.identify_package(nombre)", "Base.require(id)", "Base.invokelatest",
-                      "Falta el paquete $nombre. Instálelo en su Julia (consola con Excel cerrado: julia -J <ruta>",
-                      "neven_julia.dll -e", "reinicie Excel"):
+                      "Falta el paquete $nombre. Instálelo en su Julia (consola con Excel cerrado: julia -e",
+                      "Pkg.add(", "reinicie Excel"):
             self.assertIn(frase, texto, frase)
-        self.assertEqual(self.revisar(texto, {}), ([], []))  # ningún using de paquetes fuera de la imagen
+        self.assertEqual(self.revisar(texto, {}), ([], []))  # ningún using de paquetes fuera de la stdlib
 
     def test_evaluar_entorno_informa_estado_y_version(self):
         import evaluar_entorno as ee
@@ -514,9 +514,10 @@ class TestPaquetesJulia(unittest.TestCase):
         finally:
             ee.ejecutar = original
         p = info["paquetes"]
-        self.assertEqual(p["Distributions"]["estado"], "imagen")
+        self.assertIsNone(info["sysimage"])  # sin neven_julia.dll no existe la categoria "imagen"
+        self.assertEqual(p["Distributions"]["estado"], "instalado")
         self.assertEqual(p["Distributions"]["version"], "0.25.1")
-        self.assertTrue(p["Distributions"]["permitido_nivel_superior"])
+        self.assertFalse(p["Distributions"]["permitido_nivel_superior"])
         self.assertEqual(p["LinearAlgebra"]["estado"], "stdlib")
         self.assertEqual(p["Statistics"]["estado"], "stdlib")  # stdlib por nombre aunque viva en el depot
         self.assertEqual(p["Pluto"]["estado"], "instalado")
@@ -524,9 +525,44 @@ class TestPaquetesJulia(unittest.TestCase):
         self.assertEqual(p[PAQUETE_FICTICIO]["estado"], "ausente")
         self.assertIsNone(p[PAQUETE_FICTICIO]["version"])
         self.assertFalse(p[PAQUETE_FICTICIO]["instalado"])
-        self.assertEqual(p["NEVEN"]["estado"], "imagen")
+        self.assertEqual(p["NEVEN"]["estado"], "stdlib")  # modulo integrado de NEVEN (startup.jl)
         self.assertIn("no instalan paquetes de Julia", p[PAQUETE_FICTICIO]["regla"])
         self.assertEqual(len(comandos), 1)  # una sola llamada a Julia para todos los paquetes
+        self.assertNotIn("-J", comandos[0])  # sin la imagen no se pasa -J
+        self.assertEqual(set(ee.ESTADOS_JULIA), {"stdlib", "instalado", "ausente"})
+    def test_verificador_pasa_la_imagen_al_simulador_solo_si_existe(self):
+        llamadas = []
+        original = self.vf.subprocess.run
+        self.vf.subprocess.run = lambda cmd, **kw: (llamadas.append(cmd), subprocess.CompletedProcess(cmd, 0, b"", b""))[1]
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                imagen = os.path.join(d, "neven_julia.dll")
+                self.vf.correr_simulador(SRC, ["J"], {}, imagen, d)
+                with open(imagen, "wb") as f:
+                    f.write(b"x")
+                self.vf.correr_simulador(SRC, ["J"], {}, imagen, d)
+        finally:
+            self.vf.subprocess.run = original
+        sin, con = llamadas
+        self.assertEqual(sin[sin.index("--sysimage") + 1], "")
+        self.assertEqual(con[con.index("--sysimage") + 1], imagen)
+    def test_evaluar_entorno_conserva_imagen_solo_si_existe_el_archivo(self):
+        import evaluar_entorno as ee
+        salida = "V\t1.12.6\nP\tDistributions\timagen\t0.25.1\nP\tNEVEN\tausente\t\n"
+        comandos = []
+        original = ee.ejecutar
+        ee.ejecutar = lambda cmd, timeout=120: (comandos.append(cmd), (0, salida, ""))[1]
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                imagen = os.path.join(d, "neven_julia.dll")
+                with open(imagen, "wb") as f:
+                    f.write(b"x")
+                info = ee.evaluar_julia(r"julia.exe", d, ["x"])
+        finally:
+            ee.ejecutar = original
+        self.assertEqual(info["paquetes"]["Distributions"]["estado"], "imagen")
+        self.assertTrue(info["paquetes"]["Distributions"]["permitido_nivel_superior"])
+        self.assertEqual(comandos[0][1:3], ["-J", imagen])
         texto = leer(os.path.join(SCRIPTS, "evaluar_entorno.py"))
         self.assertNotRegex(texto, r"JULIA_PROJECT[\"']\s*\]\s*=")  # no fija el proyecto: mismo entorno que ControlJulia
 
@@ -589,15 +625,18 @@ class TestPaquetesJulia(unittest.TestCase):
             p = subprocess.run(cmd, capture_output=True, timeout=300, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
         salida = p.stdout.decode("utf-8", errors="replace")
         self.assertEqual(p.returncode, 0, p.stderr.decode("utf-8", errors="replace")[-400:])
-        esperado = ("#NEVEN! J.Ficticia: Falta el paquete %s. Instálelo en su Julia (consola con Excel cerrado: julia -J "
-                    "<ruta>\\neven_julia.dll -e \"using Pkg; Pkg.add(\\\"%s\\\")\") y reinicie Excel." % (PAQUETE_FICTICIO, PAQUETE_FICTICIO))
+        esperado = ("#NEVEN! J.Ficticia: Falta el paquete %s. Instálelo en su Julia (consola con Excel cerrado: julia -e "
+                    "\"using Pkg; Pkg.add(\\\"%s\\\")\") y reinicie Excel." % (PAQUETE_FICTICIO, PAQUETE_FICTICIO))
         self.assertEqual(salida, esperado)
         self.assertNotIn("\n", salida)
         self.assertLessEqual(len(salida), 300)
 
     @unittest.skipUnless(JULIA and os.path.isdir(r"C:\NEVEN\functions"), "requiere Julia y C:\\NEVEN")
-    def test_integracion_verificador_con_paquete_ausente_y_con_paquete_de_la_imagen(self):
-        for cabecera, hay_error in (("using %s\n" % PAQUETE_FICTICIO, True), ("using Distributions\n", False)):
+    def test_integracion_verificador_con_paquete_ausente_y_con_stdlib(self):
+        casos = [("using %s\n" % PAQUETE_FICTICIO, True), ("using Statistics\n", False)]
+        if self.IMAGEN:  # con la imagen opcional, Distributions es un paquete de la imagen y no da aviso
+            casos.append(("using Distributions\n", False))
+        for cabecera, hay_error in casos:
             with tempfile.TemporaryDirectory() as d:
                 with open(os.path.join(d, "usr_X.jl"), "w", encoding="utf-8") as f:
                     f.write(cabecera + "X(a) = a\n")

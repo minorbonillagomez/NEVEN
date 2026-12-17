@@ -36,7 +36,7 @@ Decisión: **integrador propio** Dormand-Prince 5(4) con paso adaptativo, sin `u
 
 ## Paso 7. Prueba contra referencia
 
-`julia -J C:\NEVEN\neven_julia.dll probar_ResolverEDO.jl` -> código de salida 0, `RESULTADO: todas las comprobaciones pasaron`. Referencias: soluciones analíticas.
+`julia probar_ResolverEDO.jl` (con `-J C:\NEVEN\neven_julia.dll` solo si ese archivo existe) -> código de salida 0, `RESULTADO: todas las comprobaciones pasaron`. Referencias: soluciones analíticas.
 
 | Caso | Referencia | Error máximo medido | Tolerancia |
 |---|---|---|---|

@@ -5,7 +5,7 @@ Dos funciones que Excel no trae, creadas con el flujo de `SKILL.md`. Cada carpet
 Comandos (desde `src/skills/neven-crear-funcion/`):
 
 ```
-julia -J C:\NEVEN\neven_julia.dll assets\ejemplos\resolver-edo\probar_ResolverEDO.jl
+julia assets\ejemplos\resolver-edo\probar_ResolverEDO.jl   # con -J C:\NEVEN\neven_julia.dll solo si ese archivo existe
 Rscript --vanilla assets\ejemplos\regresion-boxcox\probar_RegresionBoxCox.R
 python scripts\verificar_funcion.py --nuevos assets\ejemplos\resolver-edo --solo J
 python scripts\verificar_funcion.py --nuevos assets\ejemplos\regresion-boxcox --solo R

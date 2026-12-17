@@ -95,7 +95,7 @@ Al pulsar el botón fx, Excel muestra la descripción de la función, el nombre 
 | CF-12 | Documentos del repositorio sin `NEVEN.R("Nombre")` | no aplica |
 | CF-13 | Cada texto de ayuda de 255 caracteres como máximo | sí |
 | CF-14 | Sin dispositivos gráficos (`png(`, `pdf(`, `ggsave(`, `savefig(`...) fuera del visor | sí |
-| CF-15 | Julia: lista cerrada de paquetes de la biblioteca de NEVEN (`src/libreria/JULIA`) | no: es una regla del repositorio. Para una función de usuario la sustituye la revisión `PAQUETES` (estado de cada paquete de Julia: `using` de nivel superior de un paquete ausente es un error, de uno instalado fuera de la imagen es un aviso; se recomienda la carga perezosa) |
+| CF-15 | Julia: lista cerrada de paquetes de la biblioteca de NEVEN (`src/libreria/JULIA`) | no: es una regla del repositorio. Para una función de usuario la sustituye la revisión `PAQUETES` (estado de cada paquete de Julia: `using` de nivel superior de un paquete ausente es un error, de uno instalado fuera de la stdlib es un aviso; se recomienda la carga perezosa) |
 | CF-16 | Nombre `^[A-Z][A-Za-z0-9]*$` sin prefijo de familia | sí |
 | CF-17 | Ayuda del cuadro fx completa (punto 7) | sí |
 
