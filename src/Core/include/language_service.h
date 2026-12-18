@@ -36,6 +36,9 @@
 #include "language_desc.h"
 #include "Constants.h"
 #include "engine_availability.h"
+#include "respawn_budget.h"
+#include <atomic>
+#include <chrono>
 
 /** @brief Per-language process health status. */
 enum class HealthStatus {
@@ -74,6 +77,7 @@ protected:
     HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
     auto language_service = reinterpret_cast<LanguageService*>(param);
     language_service->RunCallbackThread();
+    language_service->callback_thread_active_ = false;
     CoUninitialize();
     return 0;
   }
@@ -145,6 +149,48 @@ protected:
 
   /** @brief Cached per-language call timeout in milliseconds (0 = use global). */
   DWORD per_language_timeout_ms_ = 0;
+
+  /** @brief Limits child launches for this language (shared by every path that calls Connect). */
+  rj2xcl::RespawnBudget respawn_budget_;
+
+  /** @brief True while ReconnectChild runs; Calls nested in Initialize() never reconnect again. */
+  bool reconnecting_ = false;
+
+  /** @brief Tick (NowMs) of the last child launch, used by the startup watchdog. */
+  ULONGLONG child_launch_tick_ = 0;
+
+  /** @brief True while this service has a callback thread; Initialize() starts at most one. */
+  std::atomic<bool> callback_thread_active_{false};
+
+  /** @brief Monotonic clock in ms. Virtual so tests control time. */
+  virtual ULONGLONG NowMs() {
+    return static_cast<ULONGLONG>(std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count());
+  }
+
+  /** @brief Waits before a relaunch. Virtual so tests do not sleep. */
+  virtual void BackoffSleep(DWORD ms) { if (ms) Sleep(ms); }
+
+  /** @brief True if the last launched child process is still alive. */
+  virtual bool ChildStillRunning();
+
+  /** @brief Closes the handles of the last child; terminates it first if requested. */
+  void ReleaseChild(bool terminate);
+
+  /** @brief Marks the engine unavailable: the rest of NEVEN keeps working without it. */
+  void MarkUnavailable(const char *reason);
+
+  /**
+   * @brief Replaces a dead child after a broken pipe, within the launch budget.
+   *
+   * Never launches a second child while the first is still inside the startup
+   * watchdog window, never recurses (Calls nested in Initialize() fail instead),
+   * waits the budget backoff before each relaunch, and degrades the engine to
+   * Unavailable once the budget is spent.
+   * @param response Receives the error when no child could be (re)connected.
+   * @return true if connected again and ready to retry the call.
+   */
+  bool ReconnectChild(RJ2XCLBuffers::CallResponse &response);
 
 public:
 
@@ -230,6 +276,16 @@ public:
    * @param ms Timeout in milliseconds (0 = use config default).
    */
   void SetLoadingTimeout(DWORD ms) { loading_timeout_ms_ = ms; }
+
+  /**
+   * @brief Gives the engine a fresh launch budget after an explicit user action.
+   *
+   * Used by NEVEN.iniciar.J (the user asks to try again). Automatic paths never call it.
+   */
+  void ResetRespawnBudget() { respawn_budget_.Reset(); if (!connected_) health_status_ = HealthStatus::Unknown; }
+
+  /** @brief Child launches since the last healthy answer (diagnostics and tests). */
+  int child_launches() const { return respawn_budget_.launches(); }
 
 protected:
 

@@ -122,6 +122,16 @@ namespace Constants {
      */
     inline constexpr int kDefaultMaxRetries = 2;
 
+    /** @brief Child launches allowed per language before it is declared unavailable (first start + 3 respawns). */
+    inline constexpr int kRespawnMaxLaunches = 4;
+
+    /** @brief Backoff before the 2nd, 3rd and 4th launch: 1 s, 2 s, 4 s (doubles, capped). */
+    inline constexpr uint32_t kRespawnBackoffBaseMs = 1000;
+    inline constexpr uint32_t kRespawnBackoffCapMs = 8000;
+
+    /** @brief A child younger than this is still starting: never replaced, never killed (Julia with a cold depot needs ~85 s). */
+    inline constexpr uint32_t kChildStartupWatchdogMs = 180'000;
+
     /** @brief Maximum allowed retries (config validation ceiling).
      *
      *  ConfigService clamps maxRetries to this ceiling.

@@ -13,6 +13,7 @@ add_executable(rj2xcl_tests
     basic_functions_tests.cc
     com_object_map_tests.cc
     language_service_tests.cc
+    respawn_loop_tests.cc
     integration_tests.cc
     reliability_tests.cc
     reliability_pbt.cc

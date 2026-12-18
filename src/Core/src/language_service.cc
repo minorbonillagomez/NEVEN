@@ -152,11 +152,20 @@ void LanguageService::Initialize() {
     // due to a timing issue in ControlPython.exe. Python doesn't use COM callbacks.
     bool skip_callback = (language_descriptor_.name_ == "Python");
     if (!skip_callback) {
-        uintptr_t callback_thread_ptr = _beginthreadex(0, 0, CallbackThreadFunction, this, 0, 0);
-        if (callback_thread_ptr) {
-            RJ2XCL_LOG_INFO("Callback thread started for %s", language_descriptor_.name_.c_str());
+        // One callback client per service. A second thread (one per Initialize) opened the
+        // same "-CB" pipe name again and got ERROR_PIPE_BUSY (231) while the first one was
+        // reconnecting after the child died, so the pair kept breaking each other.
+        bool expected = false;
+        if (!callback_thread_active_.compare_exchange_strong(expected, true)) {
+            RJ2XCL_LOG_INFO("Callback thread already running for %s", language_descriptor_.name_.c_str());
         } else {
-            RJ2XCL_LOG_WARN("Callback thread failed to start for %s", language_descriptor_.name_.c_str());
+            uintptr_t callback_thread_ptr = _beginthreadex(0, 0, CallbackThreadFunction, this, 0, 0);
+            if (callback_thread_ptr) {
+                RJ2XCL_LOG_INFO("Callback thread started for %s", language_descriptor_.name_.c_str());
+            } else {
+                callback_thread_active_ = false;
+                RJ2XCL_LOG_WARN("Callback thread failed to start for %s", language_descriptor_.name_.c_str());
+            }
         }
     } else {
         RJ2XCL_LOG_INFO("Callback thread skipped for %s (not needed)", language_descriptor_.name_.c_str());
@@ -393,13 +402,31 @@ bool LanguageService::ProcessExitCode(DWORD *exit_code) {
 
 void LanguageService::Connect(HANDLE job_handle) {
 
+  // A child that is still inside the startup window is never replaced: a second child would
+  // fight for the same pipe names. Only the pipe wait below is repeated for it.
+  const bool reuse_running_child = ChildStillRunning() &&
+      (NowMs() - child_launch_tick_) < rj2xcl::Constants::kChildStartupWatchdogMs;
+  if (!reuse_running_child && !respawn_budget_.CanLaunch()) {
+    MarkUnavailable("launch budget exhausted");
+    return;
+  }
+
   if (job_handle) {
       HANDLE duplicated_handle = nullptr;
       if (DuplicateHandle(GetCurrentProcess(), job_handle, GetCurrentProcess(), &duplicated_handle, 0, FALSE, DUPLICATE_SAME_ACCESS)) {
           job_handle_.reset(duplicated_handle);
       }
   }
-  int rslt = StartChildProcess(job_handle_.get());
+  int rslt = 0;
+  if (reuse_running_child) {
+    RJ2XCL_LOG_INFO("Connect: %s child (pid %lu) still starting, reusing it", language_descriptor_.name_.c_str(), child_process_id_);
+  } else {
+    ReleaseChild(ChildStillRunning());   // past the watchdog: kill it before replacing it
+    rslt = StartChildProcess(job_handle_.get());
+    respawn_budget_.RecordLaunch();
+    child_launch_tick_ = NowMs();
+    RJ2XCL_LOG_INFO("Connect: %s launch %d of %d", language_descriptor_.name_.c_str(), respawn_budget_.launches(), respawn_budget_.max_launches());
+  }
   int errs = 0;
 
   // H5: buffer_ is a std::vector<char> initialized in the constructor — no manual allocation needed
@@ -586,6 +613,80 @@ void LanguageService::Shutdown() {
   }
 }
 
+bool LanguageService::ChildStillRunning() {
+  DWORD exit_code = 0;
+  return process_info_.hProcess && GetExitCodeProcess(process_info_.hProcess, &exit_code) && exit_code == STILL_ACTIVE;
+}
+
+void LanguageService::ReleaseChild(bool terminate) {
+  if (!process_info_.hProcess) return;
+  if (terminate) {
+    TerminateProcess(process_info_.hProcess, 1);
+    WaitForSingleObject(process_info_.hProcess, 1000);
+    RJ2XCL_LOG_WARN("%s child terminated (startup watchdog)", language_descriptor_.name_.c_str());
+  }
+  CloseHandle(process_info_.hProcess);
+  if (process_info_.hThread) CloseHandle(process_info_.hThread);
+  process_info_.hProcess = NULL;
+  process_info_.hThread = NULL;
+}
+
+void LanguageService::MarkUnavailable(const char *reason) {
+  if (health_status_ != HealthStatus::Unavailable) {
+    RJ2XCL_LOG_ERR("%s engine unavailable: %s (launches: %d)", language_descriptor_.name_.c_str(), reason, respawn_budget_.launches());
+  }
+  health_status_ = HealthStatus::Unavailable;
+  connected_ = false;
+}
+
+bool LanguageService::ReconnectChild(RJ2XCLBuffers::CallResponse &response) {
+  const std::string &name = language_descriptor_.name_;
+
+  if (reconnecting_) {
+    response.set_err(name + " reconnect already in progress");
+    return false;
+  }
+
+  if (ChildStillRunning()) {
+    ULONGLONG age = NowMs() - child_launch_tick_;
+    if (age < rj2xcl::Constants::kChildStartupWatchdogMs) {
+      RJ2XCL_LOG_WARN("%s child still starting (%llu ms of %u ms), not relaunching", name.c_str(), age, rj2xcl::Constants::kChildStartupWatchdogMs);
+      response.set_err(name + " is still starting");
+      return false;
+    }
+    ReleaseChild(true);
+  } else {
+    ReleaseChild(false);
+  }
+
+  if (!respawn_budget_.CanLaunch()) {
+    MarkUnavailable("launch budget exhausted");
+    response.set_err(name + " is currently unavailable: the process failed to start " + std::to_string(respawn_budget_.max_launches()) + " times");
+    return false;
+  }
+
+  DWORD wait_ms = respawn_budget_.BackoffBeforeNextLaunchMs();
+  RJ2XCL_LOG_WARN("%s child lost, relaunch %d of %d after %lu ms", name.c_str(), respawn_budget_.launches() + 1, respawn_budget_.max_launches(), wait_ms);
+  BackoffSleep(wait_ms);
+
+  reconnecting_ = true;
+  connected_ = false;
+  pipe_handle_.reset();
+  Connect(job_handle_.get());
+  if (connected_) {
+    Initialize();
+    if (connected_) LoadConfiguredFunctionFiles();
+  }
+  reconnecting_ = false;
+
+  if (!connected_) {
+    if (!respawn_budget_.CanLaunch()) MarkUnavailable("launch budget exhausted");
+    response.set_err("not connected: " + name + " could not be restarted (launch " + std::to_string(respawn_budget_.launches()) + " of " + std::to_string(respawn_budget_.max_launches()) + ")");
+    return false;
+  }
+  return true;
+}
+
 /**
  * @brief Sends a message to the language service and optionally waits for response.
  * 
@@ -599,7 +700,9 @@ void LanguageService::Shutdown() {
  */
 void LanguageService::Call(RJ2XCLBuffers::CallResponse &response, RJ2XCLBuffers::CallResponse &call) {
 
-  bool reconnected = reloading_;  // a call made while reloading never reconnects again
+  // A call made while reloading or while ReconnectChild is running (Initialize() calls Call())
+  // never reconnects again: that nesting is what made the relaunch unbounded.
+  bool reconnected = reloading_ || reconnecting_;
   int retry_count = 0;
   const int MAX_RETRIES = rj2xcl::ConfigService::Instance().GetMaxRetries();
 
@@ -617,9 +720,7 @@ retry:
 
   if (!connected_) {
       if (!reconnected && job_handle_) {
-          Connect(job_handle_);
-          Initialize();
-          if (connected_) LoadConfiguredFunctionFiles();
+          if (!ReconnectChild(response)) return;
           reconnected = true; goto retry;
       }
       response.set_err("not connected");
@@ -627,15 +728,28 @@ retry:
   }
 
   ResetEvent(io_.hEvent);
+  // The startup script (13.6 KB for Julia) is larger than the 8 KB pipe buffer, so this write
+  // blocks until the child starts reading. If the child never does, do not wait forever.
+  const bool is_startup_call = call.has_code() && call.code().startup();
   if (!WriteFile(pipe_handle_, framed_message.c_str(), (int32_t)framed_message.length(), NULL, &io_)) {
       DWORD err = GetLastError();
+      if (err == ERROR_IO_PENDING && is_startup_call &&
+          WaitForSingleObject(io_.hEvent, rj2xcl::Constants::kChildStartupWatchdogMs) == WAIT_TIMEOUT) {
+          CancelIo(pipe_handle_);
+          GetOverlappedResult(pipe_handle_, &io_, &bytes, TRUE);
+          RJ2XCL_LOG_ERR("%s did not read the startup script within %u ms, giving up on this child",
+              language_descriptor_.name_.c_str(), rj2xcl::Constants::kChildStartupWatchdogMs);
+          connected_ = false;
+          pipe_handle_.reset();
+          ReleaseChild(true);
+          response.set_err("timeout writing startup script to " + language_descriptor_.name_);
+          return;
+      }
       if (err != ERROR_IO_PENDING) {
           if (!reconnected && (err == ERROR_BROKEN_PIPE || err == ERROR_NO_DATA) && job_handle_.is_valid()) {
               connected_ = false;
               pipe_handle_.reset();
-              Connect(job_handle_.get());
-              Initialize();
-              if (connected_) LoadConfiguredFunctionFiles();
+              if (!ReconnectChild(response)) return;
               reconnected = true; goto retry;
           }
           response.set_err("write error");
@@ -648,9 +762,7 @@ retry:
       if (!reconnected && (err == ERROR_BROKEN_PIPE || err == ERROR_NO_DATA) && job_handle_.is_valid()) {
           connected_ = false;
           pipe_handle_.reset();
-          Connect(job_handle_.get());
-          Initialize();
-          if (connected_) LoadConfiguredFunctionFiles();
+          if (!ReconnectChild(response)) return;
           reconnected = true; goto retry;
       }
   }
@@ -710,9 +822,7 @@ retry:
             if (!reconnected && (err == ERROR_BROKEN_PIPE || err == ERROR_NO_DATA) && job_handle_.is_valid()) {
                 connected_ = false;
                 pipe_handle_.reset();
-                Connect(job_handle_.get());
-                Initialize();
-                if (connected_) LoadConfiguredFunctionFiles();
+                if (!ReconnectChild(response)) break;
                 reconnected = true; goto retry;
             }
             response.set_err("read error");
@@ -732,6 +842,11 @@ retry:
         break;
       }
     }
+  }
+  // A real answer (not the startup script) proves the child works: later failures get a fresh budget.
+  if (call.wait() && !is_startup_call && response.operation_case() != RJ2XCLBuffers::CallResponse::OperationCase::kErr
+      && response.operation_case() != RJ2XCLBuffers::CallResponse::OperationCase::OPERATION_NOT_SET) {
+    respawn_budget_.RecordHealthy();
   }
   SetEvent(callback_info_.default_signaled_event_);
 

@@ -1109,7 +1109,8 @@ extern "C" __declspec(dllexport) LPXLOPER12 WINAPI NEVEN_IniciarJulia() {
 
     // (status bar not available in this context)
 
-    // Connect Julia
+    // Connect Julia (explicit user request: the launch budget starts over)
+    julia_svc->ResetRespawnBudget();
     julia_svc->Connect(engine->GetJobHandle());
 
     if (!julia_svc->connected()) {
