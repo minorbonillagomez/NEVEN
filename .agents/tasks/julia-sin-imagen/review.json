@@ -1,0 +1,20 @@
+﻿{
+    "reviewDoc":  "F:\\ANTIGRAVITY\\2026\\NEVEN\\.agents\\tasks\\julia-sin-imagen\\review.md",
+    "verdict":  "CHANGES_REQUESTED",
+    "findings":  [
+                     {
+                         "fix":  "Aplicar los textos propuestos en informe.md seccion 8, o pedir al autor una excepcion explicita y registrarla.",
+                         "lines":  "110,151,252,546",
+                         "consequence":  "Un documento distribuible afirma que NEVEN necesita una imagen de 415 MB, contra la decision del autor y las mediciones.",
+                         "file":  "src/docs/Latex/NEVEN_Paper.tex",
+                         "problem":  "Conserva \"sysimage precompilada de 415MB\", \"eliminar el cold start (minutos)\" y \"reduce el tiempo de inicio a segundos\". El encargo pide reescribir en src\\docs las cifras de la imagen; solo se excluye src\\docs\\Paper."
+                     },
+                     {
+                         "fix":  "Regenerar el HTML desde el YAML de P3 o corregir la descripcion de ese nodo.",
+                         "lines":  "nodo controljulia_exe (~l.256)",
+                         "consequence":  "La visualizacion de la ontologia muestra la afirmacion antigua.",
+                         "file":  "src/docs/ontologia/neven-core/graph_visualization.html",
+                         "problem":  "La descripcion sigue diciendo \"sysimage ... para eliminar el cold start de JIT (~2-5 min -\u003e ~2 seg)\". Se genera desde neven-ontology-p3.yaml, que ya se corrigio."
+                     }
+                 ]
+}

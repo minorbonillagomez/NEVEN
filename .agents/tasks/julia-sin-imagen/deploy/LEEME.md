@@ -1,0 +1,10 @@
+# Paquete de despliegue julia-sin-imagen
+
+**NO se ha ejecutado en real.** Solo desplegar con la aprobacion del autor y con Excel cerrado.
+
+Despliega 13 archivos (manifiesto generado sobre `master` `519ef0d`): los 12 de `C:\NEVEN\skills\neven-crear-funcion\` y `C:\NEVEN\functions\functions.jl` (con `import REPL`, decision del autor). Los docs que cambio la rama no existen en `C:\NEVEN` y no se despliegan. No toca `neven_julia.dll`, `neven-config.json`, `aliases.json`, `startup.r`, `startup\`, `taskpane\` ni sidecars; de `functions\` solo toca `functions.jl`.
+
+- `New-Manifest.ps1`: regenera `files\` y `manifest.json` desde el arbol principal `F:\ANTIGRAVITY\2026\NEVEN` (parametro `-Worktree`). Solo LEE `C:\NEVEN`. Omite los archivos con el mismo contenido que produccion aunque cambie el fin de linea (el worktree es CRLF por autocrlf; produccion es mayormente LF) y conserva en cada archivo el fin de linea que ya tiene en produccion. Rehacer despues de cualquier commit nuevo o si produccion cambia.
+- `Deploy-NEVEN.ps1 -DryRun | -Aprobado | -Rollback -DryRun | -Rollback -Aprobado [-BackupDir ...]`: nunca detiene procesos; se niega con `EXCEL.EXE` en ejecucion (en `-DryRun` solo avisa); backup previo en `C:\NEVEN_backup_<AAAAMMDD-HHMMSS>\` con verificacion por hash; el manifiesto registra el hash previo (`destSha256Current`) de cada archivo y el despliegue se niega si produccion cambio desde entonces; copia con `[System.IO.File]::Copy`; limpia los `__pycache__` de `skills\neven-crear-funcion\`; comprueba que `neven_julia.dll` conserva tamano y fecha.
+- `dryrun.log`, `rollback-dryrun.log`: salidas de `-DryRun` y `-Rollback -DryRun`. `snap-antes.txt` y `snap-despues.txt`: hash de solo lectura de `skills\neven-crear-funcion\` y `neven_julia.dll`; son iguales (el `-DryRun` no cambio nada). `manifest-gen.log`: salida de `New-Manifest.ps1`.
+- Reinicio: `skill_loader.py` abre los archivos del SKILL en cada carga y no tiene cache visible; si el servidor de Studio guardara el texto en memoria, solo un reinicio lo recargaria. No se verifico en una sesion real; la decision de reiniciar Studio es del orquestador y del autor.
