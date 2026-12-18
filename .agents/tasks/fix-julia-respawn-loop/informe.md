@@ -104,3 +104,29 @@ Requiere desplegar la DLL construida; eso lo hace el orquestador, no esta rama.
 - La compilación completa (`ALL_BUILD`) falla en este worktree por falta de `ControlR\lib\R64.lib` y `ControlJulia\lib\libjulia.lib` (librerías de importación no versionadas). Solo se construyeron `rj2xcl_tests`, `controlpython_convert_tests` y `mock_engine_backend`. La DLL (`NEVEN64.dll`) sí compiló.
 - Si la espera de 180 s para el script de arranque de Julia resulta corta en algún equipo, el valor se cambia en una sola constante.
 - Ontología: no se violó ninguna invariante de P1/P3/P4. `INV-CR-02` (30 intentos x 100 ms para el pipe) sigue igual. Conviene que el autor decida si agrega una invariante nueva sobre el presupuesto de lanzamientos (no se editó la ontología).
+
+## Paquete de despliegue
+
+Carpeta: `.agents/tasks/fix-julia-respawn-loop/deploy` (`Deploy-NEVEN.ps1` con `-DryRun`, `-Aprobado`, `-Rollback`; `New-Manifest.ps1`; `manifest.json`). Solo se despliega `NEVEN64.xll`. `ControlJulia.exe` no cambia (ningun archivo de `src/ControlJulia` esta en el commit 930c848) y el script solo comprueba que el de produccion siga con el hash esperado.
+
+| Archivo | Hash SHA-256 (12) en produccion hoy | Hash nuevo (12) |
+|---|---|---|
+| `NEVEN64.xll` | `2198CCB2D4CA` | `AB0CE4AA2D1F` |
+| `ControlJulia.exe` | `73B0A2397C00` | sin cambio |
+
+Origen del XLL nuevo: `src/Build/Core/Release/NEVEN64.dll` (`cmake --build --config Release --target NEVEN_Core`, ya actualizado respecto al commit 930c848), copiado byte a byte a `deploy/files/NEVEN64.xll`. Siguiendo la convencion de `integracion-previo-pluto`, el binario no se versiona (`*.xll` esta en `.gitignore`); `New-Manifest.ps1` lo regenera desde la DLL compilada.
+
+Comprobaciones del script antes de copiar: `EXCEL.EXE` vivo (se niega en real), backup `C:\NEVEN_backup_respawn_<fecha>` verificado por hash, hashes de origen y destino iguales al manifiesto, archivo en uso, `DllCharacteristics` en PE+94 igual a `0x4160` y 2111 exports con nombre.
+
+### Resultado de `Deploy-NEVEN.ps1 -DryRun` (rc=0, sin avisos)
+
+```
+== DRY RUN: no se modifica nada ==
+[pe] NEVEN64.xll: DllCharacteristics 0x4160, 2111 exports: OK
+[ok] ControlJulia.exe sin cambios, no se despliega (hash 73B0A2397C00)
+[backup] C:\NEVEN\NEVEN64.xll -> C:\NEVEN_backup_respawn_20261218-1016\NEVEN64.xll
+[copy] F:\ANTIGRAVITY\2026\NEVEN_wt\fix-julia-respawn-loop\.agents\tasks\fix-julia-respawn-loop\deploy\files\NEVEN64.xll -> C:\NEVEN\NEVEN64.xll  hash previo 2198CCB2D4CA  hash nuevo AB0CE4AA2D1F
+DRY RUN completado: sin errores.
+```
+
+No se ejecuto `-Aprobado` ni se copio nada a `C:\NEVEN`. Falta la aprobacion del autor con Excel cerrado.

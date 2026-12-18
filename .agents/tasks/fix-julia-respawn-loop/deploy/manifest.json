@@ -1,0 +1,27 @@
+{
+    "commit":  "930c848",
+    "branch":  "fix-julia-respawn-loop",
+    "base":  "bcd4ef9",
+    "generated":  "2026-12-18 10:16:59",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_respawn_20261218-1016",
+    "nevenConfigModified":  false,
+    "expectedExports":  2111,
+    "expectedDllCharacteristics":  "0x4160",
+    "controlJuliaUnchanged":  {
+                                  "destination":  "C:\\NEVEN\\ControlJulia.exe",
+                                  "sha256":  "73B0A2397C0014988D3AAD8B23BC400933B6B343F35CABE8CA1332E1AFE4BA87"
+                              },
+    "files":  [
+                  {
+                      "name":  "NEVEN64.xll",
+                      "mode":  "COPY",
+                      "repoPath":  "(compilado) F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-julia-respawn-loop\\src\\Build\\Core\\Release\\NEVEN64.dll",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-julia-respawn-loop\\.agents\\tasks\\fix-julia-respawn-loop\\deploy\\files\\NEVEN64.xll",
+                      "destination":  "C:\\NEVEN\\NEVEN64.xll",
+                      "sourceSha256":  "AB0CE4AA2D1F39BC9E1A6E8FD773B5ADF8D7BA52A77F187A4BD4BC8A44DCAA6E",
+                      "destSha256Current":  "2198CCB2D4CA1F74E8FD877E168026B3121789EFD40CB7E53DF1DC99789E8817",
+                      "destinoExistiaHoy":  true
+                  }
+              ]
+}

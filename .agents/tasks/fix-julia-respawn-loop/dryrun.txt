@@ -1,0 +1,6 @@
+== DRY RUN: no se modifica nada ==
+[pe] NEVEN64.xll: DllCharacteristics 0x4160, 2111 exports: OK
+[ok] ControlJulia.exe sin cambios, no se despliega (hash 73B0A2397C00)
+[backup] C:\NEVEN\NEVEN64.xll -> C:\NEVEN_backup_respawn_20261218-1016\NEVEN64.xll
+[copy] F:\ANTIGRAVITY\2026\NEVEN_wt\fix-julia-respawn-loop\.agents\tasks\fix-julia-respawn-loop\deploy\files\NEVEN64.xll -> C:\NEVEN\NEVEN64.xll  hash previo 2198CCB2D4CA  hash nuevo AB0CE4AA2D1F
+DRY RUN completado: sin errores.
