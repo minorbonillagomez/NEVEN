@@ -107,7 +107,7 @@ NEVEN implementa una topología de cuatro capas:
     
     \item \textbf{Capa de Transporte (IPC):} Named Pipes de Windows con serialización Protocol Buffers v21.12. Comunicación síncrona bidireccional con timeouts configurables por lenguaje. Latencia medida: $<$1ms.
     
-    \item \textbf{Capa de Motores:} Procesos hijo independientes --- ControlR.exe (R 4.4.1), ControlJulia.exe (Julia 1.12.6 con sysimage precompilada de 415MB), y ControlPython.exe (Python 3.12 via Stable ABI) --- que ejecutan código y retornan resultados serializados.
+    \item \textbf{Capa de Motores:} Procesos hijo independientes --- ControlR.exe (R 4.4.1), ControlJulia.exe (Julia 1.12.6), y ControlPython.exe (Python 3.12 via Stable ABI) --- que ejecutan código y retornan resultados serializados.
 \end{enumerate}
 
 \section{Diagrama de Componentes}
@@ -148,7 +148,7 @@ NEVEN implementa una topología de cuatro capas:
 \midrule
 NEVEN64.xll & C++17, MSVC 2022 & Add-in de Excel, registro de UDFs \\
 ControlR.exe & C++ + R 4.4.1 & Motor R con embedding via R API \\
-ControlJulia.exe & C++ + Julia 1.12.6 & Motor Julia + sysimage 415MB \\
+ControlJulia.exe & C++ + Julia 1.12.6 & Motor Julia \\
 ControlPython.exe & C++ + Python 3.12 & Motor Python via Stable ABI \\
 neven\_http\_server.py & Python + FastAPI & Servidor HTTP para Studio \\
 ViewerManager & C++ + WebView2 SDK & Visor HTML embebido \\
@@ -249,7 +249,7 @@ J4XCL\_Utils & Transformación, Utilidades & 8 \\
 \caption{Módulos Julia (J4XCL) implementados}
 \end{table}
 
-\textbf{Nota sobre Julia sysimage:} Para eliminar el cold start de Julia (que originalmente tomaba minutos), NEVEN incluye una sysimage precompilada (\texttt{neven\_julia.dll}, 415MB) que reduce el tiempo de inicio a segundos.
+\textbf{Nota sobre el arranque de Julia:} NEVEN no depende de una imagen precompilada. La primera vez que se usa un paquete de Julia, este se compila y esa espera ocurre una sola vez; en los usos siguientes el paquete se carga desde la caché. Una imagen precompilada sigue siendo opcional: acelera la carga de los paquetes del usuario a cambio de espacio en disco, memoria y unos segundos más de arranque. Con imagen, \texttt{using CairoMakie} tarda 0{,}002\,s y el primer gráfico 0{,}8\,s; sin ella, entre 3{,}3 y 3{,}6\,s y entre 10{,}8 y 13{,}9\,s por sesión. La imagen ocupa unos 1{,}07\,GB en disco y unos 770\,MB de memoria.
 
 \section{Funciones Python}
 
@@ -541,9 +541,7 @@ Misc (Result, Version) & 15 & 100\% \\
 \midrule
 Latencia IPC (Named Pipes) & $<$1ms \\
 Tiempo de inicio R & $\sim$2s \\
-Tiempo de inicio Julia (con sysimage) & $\sim$5s \\
 Tiempo de inicio Python & $\sim$1s \\
-Tamaño sysimage Julia & 415MB \\
 Funciones UDF registradas & 200+ \\
 Entidades ontológicas RAG & 300+ \\
 \bottomrule
@@ -588,7 +586,7 @@ Innovación y Contribución & 5\% & 10.0 \\
 \midrule
 Estado original (RJ2XCL) & 4.3 & 39 & Prototipo con deuda técnica \\
 Post-correcciones & 6.8 & 119 & Seguridad, RAII, mutex \\
-Post-Julia sysimage & 7.2 & 119 & Julia arranca en segundos \\
+Post-Julia sysimage & 7.2 & 119 & Sysimage Julia (luego opcional) \\
 Post-Mantenibilidad & 7.9 & 165 & Constants, logging, Doxygen \\
 Post-Confiabilidad & 8.1 & 200 & Health monitoring, errores \\
 Post-Julia Libraries & 8.4 & 200 & 61 procedimientos Julia \\

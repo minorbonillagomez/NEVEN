@@ -6,8 +6,8 @@ Estos archivos son copias sin cambios de los originales del repositorio. `script
 |---|---|---|
 | `excel_visibility.h` | `src/Core/include/excel_visibility.h` | `46188361603cc788f80cf1a1548ae95117a151398ae6000a4fb09cef20fb110f` |
 | `listar_funciones_excel.py` | `src/scripts/listar_funciones_excel.py` | `46a41ac69b082500cdaba99a1e238adc0a72a208a255957b346b069c3e55e0a9` |
-| `neven_lint.py` | `src/scripts/neven_lint.py` | `ba43ead3f2260c0f755db1509184e3b60dea07a531e3d7717cb74b9af701dc56` |
-| `neven_lint_allowlist.json` | `src/scripts/neven_lint_allowlist.json` | `8f9d1b99899a1a88483271d562153a03d3f4cbf3b3bcf9245d6124c6791f2dcb` |
+| `neven_lint.py` | `src/scripts/neven_lint.py` | `cd5cb29c5dbefc876d09ce05bde5783945172ecd1c648d123b18e83ba4b8870a` |
+| `neven_lint_allowlist.json` | `src/scripts/neven_lint_allowlist.json` | `97cfce5a072bffbc7428abc2c45e0d6fcbbcc511f02473f369722e53b9207395` |
 | `ortografia_ayuda.py` | `src/scripts/ortografia_ayuda.py` | `c9c5e95c8e089dfdfa7f536f1f6bff2175ae3dbf489007f413998975dc5f41ce` |
 | `registro_reglas.json` | `src/tests/data/registro_reglas.json` | `48135ed41be8f4b935cecb010ff261074d51dec5680d8a4f5adcc4a8ad8042d3` |
 | `simular_registro.py` | `src/scripts/simular_registro.py` | `f10ddab2d428b604a4128c3d89a42382e786b0fc9f7a2296ae179a1dd8dd8427` |
