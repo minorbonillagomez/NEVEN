@@ -58,6 +58,7 @@
     "TM_TextMining": "AnalizarTexto",
     "MP_MapaISO03": "MapaISO",
     "UT_Computo_Vars": "Dummies",
+    "UT_Referencias": "Referencias",
     "Choleski": "Cholesky",
     "MM_Cholesky": "Cholesky",
     "Algebra": "MM_Algebra.C"
@@ -87,6 +88,7 @@
     "AnalizarTexto": ["TextMining", "NLP", "Texto", "TM_TextMining"],
     "MapaISO": ["MP_MapaISO03"],
     "Dummies": ["UT_Computo_Vars"],
+    "Referencias": ["UT_Referencias"],
     "Cholesky": ["Choleski", "MM_Cholesky"],
     "MM_Algebra.C": ["Algebra"]
   }

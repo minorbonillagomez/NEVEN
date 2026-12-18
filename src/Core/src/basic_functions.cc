@@ -1253,7 +1253,13 @@ extern "C" __declspec(dllexport) LPXLOPER12 WINAPI RJ_LangToggle() {
  */
 extern "C" __declspec(dllexport) LPXLOPER12 WINAPI RJ_PlutoStartCmd() {
     thread_local XLOPER12 rslt;
-    std::string result = rj2xcl::PlutoManager::Instance().StartPluto();
+    // A command's return value is not shown anywhere: when Pluto is missing, show the message
+    // (with the install command) in a message box, like the other ribbon dialogs.
+    std::string result = rj2xcl::PlutoManager::Instance().StartPlutoNotifying(
+        [](const std::string& title, const std::string& text) {
+            MessageBoxA(FindWindowA("XLMAIN", nullptr), text.c_str(), title.c_str(),
+                        MB_OK | MB_ICONWARNING);
+        });
     Convert::StringToXLOPER(&rslt, result, false);
     rslt.xltype |= xlbitDLLFree;
     return &rslt;

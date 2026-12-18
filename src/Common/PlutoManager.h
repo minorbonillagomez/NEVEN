@@ -13,6 +13,7 @@
 
 #include <string>
 #include <mutex>
+#include <functional>
 #include <cstdint>
 #include <windows.h>
 
@@ -43,6 +44,15 @@ public:
      * @return Status message: "Pluto started on port [port]" or error string.
      */
     std::string StartPluto();
+    /** @brief Receives (title, text) of a message the user must see. */
+    using NoticeFn = std::function<void(const std::string& title, const std::string& text)>;
+    /**
+     * @brief StartPluto() for the ribbon command. A command has no cell to show the returned
+     *        text in, so when Pluto is not installed the message (with the install command)
+     *        is also passed to `notify` once, after the state mutex has been released.
+     * @return Same string as StartPluto().
+     */
+    std::string StartPlutoNotifying(const NoticeFn& notify);
 
     /**
      * @brief Stop the Pluto.jl server.

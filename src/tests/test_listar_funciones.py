@@ -148,12 +148,15 @@ def test_clasificacion_se_registra_oculta_y_ya_no_es_oculta_por_regla():
     assert not neven_lint.is_hidden_from_excel("J", "JML_Clasificacion")
 
 
-def test_ut_referencias_se_lista_como_funcion_de_la_biblioteca():
-    # R4XCL-0-UT-Ayuda.R es un archivo "0" (interno para el lint), pero el XLL registra UT_Referencias en Excel
+def test_referencias_se_lista_como_funcion_y_ut_referencias_como_alias_oculto():
+    # R4XCL-0-UT-Ayuda.R es un archivo "0", pero el XLL registra R.Referencias en Excel (neven_lint.R_REGISTERED_ZERO_FILE)
     reg = _registry()
-    r = next(r for r in reg["funciones"] if r["excel"] == "R.UT_Referencias")
-    assert (r["origen"], r["estado"], r["macro_type"]) == ("biblioteca", "nuevo", 1)
-    assert lf.verificar_nombres_visibles(reg) == []
+    r = next(r for r in reg["funciones"] if r["excel"] == "R.Referencias")
+    assert (r["origen"], r["estado"], r["macro_type"], r["tipo"]) == ("biblioteca", "nuevo", 1, "excel")
+    v = next(r for r in reg["funciones"] if r["excel"] == "R.UT_Referencias")
+    assert (v["estado"], v["macro_type"], v["tipo"], v["alias_de"]) == ("viejo", 0, "alias", "Referencias")
+    assert v["categoria"] == r["categoria"] == "Sistema y utilidades"
+    assert lf.verificar_nombres_visibles(reg) == [] and lf.verificar_alias(reg) == []
 
 
 def _usr_dir(tmp_path):
@@ -189,9 +192,9 @@ def test_la_misma_funcion_de_usuario_en_dos_directorios_se_cuenta_una_vez(tmp_pa
     reg = lf.build_registry(REPO, [str(d), str(d / "NEVEN-funciones")])
     assert reg["conteo"]["total_usuario_visibles"] == 2
 
-def test_ut_referencias_tiene_categoria():
-    # el analisis estatico la cuenta como interna; ControlR la registra y usaba "Exported R Functions"
-    assert lf.r_categories(os.path.join(SRC, "libreria", "R"))["UT_Referencias"] == "Sistema y utilidades"
+def test_referencias_tiene_categoria():
+    # ControlR la registra: sin categoria caeria en "Exported R Functions"
+    assert lf.r_categories(os.path.join(SRC, "libreria", "R"))["Referencias"] == "Sistema y utilidades"
 
 
 def _header_con(tmp_path, quitar=(), agregar=()):
@@ -238,7 +241,7 @@ def test_ningun_nombre_visible_en_el_asistente_tiene_prefijo_sufijo_o_minuscula_
     visibles = [r for r in reg["funciones"] if r["macro_type"] == 1]
     assert len(visibles) == reg["conteo"]["total_visibles_en_asistente"] > 100
     for r in visibles:
-        if (r["motor"], r["nombre"]) not in lf.INTERNAS_REGISTRADAS:  # UT_Referencias: prefijo heredado, ver el generador
+        if (r["motor"], r["nombre"]) not in lf.INTERNAS_REGISTRADAS:  # vacio: ver el generador
             assert neven_lint.cf16_ok(r["nombre"]), r["excel"]
         assert not r["nombre"].endswith((".C", ".D", ".Studio")), r["excel"]
     assert lf.main(["--repo-root", REPO]) == 0

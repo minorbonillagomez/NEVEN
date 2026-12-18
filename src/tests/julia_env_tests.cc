@@ -181,6 +181,37 @@ TEST(PlutoEnvTests, MissingMessageHasExactCommandAndUserResponsibility) {
   for (unsigned char c : m) EXPECT_LT(c, 128);  // ASCII: se muestra en una celda
 }
 
+TEST(PlutoEnvTests, RibbonCommandNotifiesTheMissingMessageOnce) {
+  // Boton "Pluto.jl" de la cinta: el comando no tiene celda donde mostrar el resultado, asi que el
+  // mensaje con el comando de instalacion se entrega a notify (MessageBox en el XLL).
+  int calls = 0;
+  std::string title, text;
+  auto notify = [&](const std::string& t, const std::string& m) { ++calls; title = t; text = m; };
+  EXPECT_TRUE(NotifyIfPlutoMissing(PlutoMissingMessage(), notify));
+  EXPECT_EQ(calls, 1);
+  EXPECT_EQ(text, PlutoMissingMessage());
+  EXPECT_NE(text.find(PlutoInstallCommand()), std::string::npos);
+  EXPECT_FALSE(title.empty());
+}
+TEST(PlutoEnvTests, RibbonCommandDoesNotNotifyOtherResults) {
+  int calls = 0;
+  auto notify = [&](const std::string&, const std::string&) { ++calls; };
+  EXPECT_FALSE(NotifyIfPlutoMissing("Pluto started on port 1234", notify));
+  EXPECT_FALSE(NotifyIfPlutoMissing("Pluto already running on port 1234", notify));
+  EXPECT_FALSE(NotifyIfPlutoMissing("", notify));
+  EXPECT_FALSE(NotifyIfPlutoMissing(PlutoMissingMessage(), nullptr));  // sin callback: no falla
+  EXPECT_EQ(calls, 0);
+}
+TEST(PlutoEnvTests, StartPlutoNotifyingWithoutJuliaDoesNotShowThePlutoMessage) {
+  // En el proceso de tests PlutoManager::Initialize() no se llama: sin Julia el resultado es el mensaje
+  // de Julia, no el de Pluto, y el MessageBox de Pluto no debe salir.
+  int calls = 0;
+  std::string result = rj2xcl::PlutoManager::Instance().StartPlutoNotifying(
+      [&](const std::string&, const std::string&) { ++calls; });
+  EXPECT_EQ(calls, 0);
+  EXPECT_FALSE(IsPlutoMissingMessage(result));
+  EXPECT_EQ(result, rj2xcl::PlutoManager::Instance().StartPluto());
+}
 TEST(PlutoEnvTests, PlutoManagerReportsMissingPlutoFromProcessDepots) {
   // Contrato que usara la etapa 1: vacio si Pluto esta en @pluto; si no, el mensaje con el comando.
   std::string depot = TempDir("neven_pluto_mgr_test");

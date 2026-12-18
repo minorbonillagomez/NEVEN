@@ -46,10 +46,10 @@ LEGACY_RULES = dict(
 )
 
 
-# Funciones de R4XCL-0-*.R (archivos que el lint trata como internos) que el XLL registra en Excel de todos modos:
-# comprobado en el registro de arranque de neven.log. Se listan como funciones de la biblioteca. UT_Referencias lleva
-# prefijo de familia desde 2025 y por eso queda fuera de la comprobacion CF-16 de los nombres visibles.
-INTERNAS_REGISTRADAS = {("R", "UT_Referencias")}
+# Funciones de R4XCL-0-*.R (archivos que el lint trata como internos) que el XLL registra en Excel de todos modos y que
+# el lint no reconoce por si mismo. Vacio desde que R.Referencias (antes UT_Referencias, con prefijo de familia) esta en
+# neven_lint.R_REGISTERED_ZERO_FILE: ya se lista como funcion de la biblioteca y UT_Referencias como su alias oculto.
+INTERNAS_REGISTRADAS = set()
 def parse_header_rules(header_path):
     """Extrae las reglas de IsHiddenFromExcel del header C++. None si no existe."""
     if not os.path.isfile(header_path):
@@ -180,7 +180,7 @@ def user_functions(user_dirs):
         for root, _dirs, files in os.walk(d):
             for fn in sorted(files):
                 ext = os.path.splitext(fn)[1].lower()
-                if not fn.startswith("usr_") or ext not in neven_lint.EXTRACT:
+                if not fn.startswith(neven_lint.USER_FUNCTION_PREFIX) or ext not in neven_lint.EXTRACT:
                     continue
                 motor, extract = neven_lint.EXTRACT[ext]
                 path = os.path.join(root, fn)

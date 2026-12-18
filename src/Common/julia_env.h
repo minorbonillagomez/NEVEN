@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 #include <fstream>
+#include <functional>
 #include <sstream>
 
 namespace rj2xcl {
@@ -132,6 +133,16 @@ inline std::string PlutoMissingMessage() {
          "Despues vuelva a iniciar Pluto.";
 }
 
+/// True when `text` is the "Pluto missing" message (what PlutoManager::StartPluto returns in that case).
+inline bool IsPlutoMissingMessage(const std::string& text) { return text == PlutoMissingMessage(); }
+/// Calls notify(title, text) once when `result` is the "Pluto missing" message. True if it did.
+/// The ribbon command uses it: a command has no cell to show the returned text in.
+inline bool NotifyIfPlutoMissing(const std::string& result,
+                                 const std::function<void(const std::string&, const std::string&)>& notify) {
+  if (!notify || !IsPlutoMissingMessage(result)) return false;
+  notify("NEVEN - Pluto", result);
+  return true;
+}
 enum class PlutoEnvStatus { Installed, NoEnvironment, NoPlutoPackage };
 
 /// Texto de un Project.toml: true si declara el paquete Pluto en [deps].

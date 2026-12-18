@@ -263,6 +263,7 @@
     # --- Otros ---
     "MP_MapaISO03"         = "MapaISO",
     "UT_Computo_Vars"      = "Dummies",
+    "UT_Referencias"       = "Referencias",
     "Choleski"             = "Cholesky",
     "MM_Cholesky"          = "Cholesky",
     "Algebra"              = "MM_Algebra.C"

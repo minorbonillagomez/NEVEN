@@ -80,7 +80,7 @@ inline bool IsHiddenFromExcel(const std::string& prefix, const std::string& name
 /**
  * True when the name is an old name (alias) that stays registered in Excel but hidden
  * from the Function Wizard (macro type 0). The sets are per engine: "P.Cholesky" is a
- * final name while "R.MM_Cholesky" and "P.PM_Cholesky" are old ones. J.JML_Clasificacion
+ * final name while "R.MM_Cholesky" and "P.PM_Cholesky" are old ones (R.UT_Referencias is the old name of R.Referencias). J.JML_Clasificacion
  * and J.JM_Algebra, J.JM_Calculo and R.MM_Algebra.C are documented extras: each is the real
  * function behind an alias (J.Clasificacion, J.Algebra, J.Calculo) or an old name that was
  * split into new functions; like the alias, they stay callable from cells without being
@@ -128,6 +128,7 @@ inline bool IsLegacyAlias(const std::string& prefix, const std::string& name) {
       "ST_SeriesTemporales",
       "TM_TextMining",
       "UT_Computo_Vars",
+      "UT_Referencias",
   };
   static const std::set<std::string> kLegacyJ = {
       "Algebra",

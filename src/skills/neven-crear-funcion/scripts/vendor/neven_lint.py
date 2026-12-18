@@ -123,6 +123,11 @@ RULES = {
 }
 HELP_MAX = 255
 R_INTERNAL_NAMES = {"Extraer_outputs", "AD_plot_rolcor_estim_heatmap"}
+# Funciones de archivos R4XCL-0-* que el XLL registra en Excel (comprobado en el registro de arranque de neven.log): se tratan
+# como funciones de la biblioteca y no como internas. UT_Referencias (nombre anterior) es su alias `Viejo <- Nuevo`.
+R_REGISTERED_ZERO_FILE = {"Referencias"}
+# Prefijo de los archivos de funciones de usuario (SKILL neven-crear-funcion); misma regla que listar_funciones_excel.user_functions.
+USER_FUNCTION_PREFIX = "usr_"
 # CF-14 (D11): los graficos salen por el helper del visor (.neven_visor / _neven_visor / neven_visor).
 # Solo los helpers pueden abrir un dispositivo grafico; las funciones .Studio no salen a Excel.
 CF14_HELPERS = {"R4XCL-0-Visor.R", "J4XCL-Visor.jl", "neven_visor.py"}
@@ -326,7 +331,8 @@ def r_functions(path):
         has_to = bool(re.search(pre + r"[\"']tipo_outputs[\"']", text))
         helps = r_help_lengths(text, name)
         dinfo = r_description_info(text, name, r_dialogos(os.path.dirname(path)))
-        if name.startswith((".", "_")) or name.startswith("R4XCL_INT") or name in R_INTERNAL_NAMES or fname.startswith("R4XCL-0-"):
+        if name.startswith((".", "_")) or name.startswith("R4XCL_INT") or name in R_INTERNAL_NAMES \
+                or (fname.startswith("R4XCL-0-") and name not in R_REGISTERED_ZERO_FILE):
             kind = "interna"
         elif name.endswith(".Studio"):
             kind = "studio"
@@ -1047,8 +1053,11 @@ def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, 
 
     # CF-10
     if prod_dir and os.path.isdir(prod_dir):
-        prod_code = [n for n in sorted(os.listdir(prod_dir))
+        # Las funciones de usuario (usr_*, convencion del SKILL neven-crear-funcion y de listar_funciones_excel.py --usuario)
+        # viven solo en produccion por diseno: CF-10 no se les aplica.
+        todo_prod = [n for n in sorted(os.listdir(prod_dir))
                      if os.path.splitext(n)[1].lower() in EXTRACT and os.path.isfile(os.path.join(prod_dir, n))]
+        prod_code = [n for n in todo_prod if not n.startswith(USER_FUNCTION_PREFIX)]
         ok10, ko10, drift = set(), set(), []
         for n in prod_code:
             hit = [os.path.join(d, n) for d in versioned_dirs if os.path.isfile(os.path.join(d, n))]
@@ -1058,7 +1067,8 @@ def run_rules(funcs, file_info, sidecars, bad_json, aliases, r_table, prod_dir, 
                     drift.append(n)
             else:
                 ko10.add(n)
-        rules["CF-10"] = result(prod_code, ok10, ko10, dict(versionados_pero_difieren_de_produccion=drift))
+        rules["CF-10"] = result(prod_code, ok10, ko10, dict(versionados_pero_difieren_de_produccion=drift,
+                                                              excluidos_funciones_de_usuario_usr_=[n for n in todo_prod if n.startswith(USER_FUNCTION_PREFIX)]))
     else:
         rules["CF-10"] = result([], [], [], None, "sin directorio de produccion: no medible")
 

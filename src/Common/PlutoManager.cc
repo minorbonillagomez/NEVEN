@@ -222,6 +222,11 @@ std::string PlutoManager::StartPluto() {
     return "Pluto started on port " + std::to_string(port_);
 }
 
+std::string PlutoManager::StartPlutoNotifying(const NoticeFn& notify) {
+    std::string result = StartPluto();
+    julia_env::NotifyIfPlutoMissing(result, notify);
+    return result;
+}
 std::string PlutoManager::StopPluto() {
     std::lock_guard<std::mutex> lock(state_mutex_);
 
