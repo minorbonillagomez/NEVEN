@@ -271,7 +271,7 @@ En esta fase el lint es informativo: las funciones anteriores al contrato incump
 
 ## 10. Una sola ubicación por función
 
-El código de cada función vive solo en `src/libreria` (`R/`, `JULIA/`, `PYTHON/`). `src/Install/functions` contiene únicamente sidecars `.json` y `aliases.json`. En la Fase 1 se retiraron de `src/Install/functions` las diez copias de código (`*.Studio.R`, `TM_TextAnalysis.Studio.py`). `Build-Setup.ps1` empaqueta `libreria\R`, `libreria\JULIA` y `libreria\Python` y `Install-NEVEN.ps1` los copia a `C:\NEVEN\functions`; ninguno de los dos dependía de las copias retiradas.
+El código de cada función vive solo en `src/libreria` (`R/`, `JULIA/`, `PYTHON/`). `src/Install/functions` contiene únicamente sidecars `.json` y `aliases.json`. En la Fase 1 se retiraron de `src/Install/functions` las diez copias de código (`*.Studio.R`, `TM_TextAnalysis.Studio.py`). `Build-Setup.ps1` empaqueta `libreria\R`, `libreria\JULIA` y `libreria\Python` y `Install-NEVEN.ps1` los copia a `C:\NEVEN\functions`; ninguno de los dos dependía de las copias retiradas. Además, `Build-Setup.ps1` empaqueta `libreria\DOCUMENTACION\R` (PDFs de referencia de paquetes R que usa `R.Referencias`) e `Install-NEVEN.ps1` los instala en `<NEVEN home>\libreria\DOCUMENTACION\R`.
 
 Copias en producción (`C:\NEVEN\functions`), repositorio y `Dist` se sincronizan siempre desde `src/libreria`:
 

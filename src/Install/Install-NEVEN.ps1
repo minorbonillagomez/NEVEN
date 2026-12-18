@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     NEVEN Installer - Automates the full deployment of the NEVEN Excel add-in.
 
@@ -2642,6 +2642,18 @@ if (Test-Path $srcLibreria) {
         }
         Write-Log "Deployed $($pyFiles.Count) Python library files to functions/"
         Write-Host "   [OK] $($pyFiles.Count) Python functions deployed" -ForegroundColor Green
+    }
+    # R package reference PDFs (used by R.Referencias) -> <InstallDir>\libreria\DOCUMENTACION\R
+    $srcDocR = Join-Path $srcLibreria 'DOCUMENTACION\R'
+    if (Test-Path $srcDocR) {
+        $dstDocR = Join-Path $choices.InstallDir 'libreria\DOCUMENTACION\R'
+        if (-not (Test-Path $dstDocR)) { New-Item -Path $dstDocR -ItemType Directory -Force | Out-Null }
+        $pdfFiles = Get-ChildItem $srcDocR -Filter '*.pdf' -File -ErrorAction SilentlyContinue
+        foreach ($f in $pdfFiles) {
+            [System.IO.File]::Copy($f.FullName, (Join-Path $dstDocR $f.Name), $true)
+        }
+        Write-Log "Deployed $($pdfFiles.Count) R reference PDFs to libreria/DOCUMENTACION/R"
+        Write-Host "   [OK] $($pdfFiles.Count) R reference PDFs deployed" -ForegroundColor Green
     }
 } else {
     Write-Log 'libreria/ not found alongside installer - skipping function deployment' -Level WARN

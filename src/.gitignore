@@ -1,4 +1,4 @@
-# ═══════════════════════════════════════════════════════════════
+﻿# ═══════════════════════════════════════════════════════════════
 # NEVEN .gitignore — Open Source Polyglot Infrastructure for Excel
 # ═══════════════════════════════════════════════════════════════
 
@@ -138,3 +138,5 @@ docs/Evaluaciones/Evaluacion_Perfil_Profesional.md
 *.PDF
 ONTOLOGIA/**/*.pdf
 ONTOLOGIA/**/*.PDF
+# PDFs de referencia de paquetes R (acceso publico) que R.Referencias muestra y el instalador distribuye
+!libreria/DOCUMENTACION/R/*.pdf

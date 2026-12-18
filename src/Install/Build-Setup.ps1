@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Sincroniza archivos del repositorio a Dist/ y genera NEVEN-v2.0-Setup.zip.
 
@@ -111,6 +111,8 @@ if (-not $SkipSync) {
     Sync-Dir  (Join-Path $repoRoot 'libreria\R')                    (Join-Path $distDir 'libreria\R')
     Sync-Dir  (Join-Path $repoRoot 'libreria\JULIA')                (Join-Path $distDir 'libreria\JULIA')
     Sync-Dir  (Join-Path $repoRoot 'libreria\Python')               (Join-Path $distDir 'libreria\Python')
+    # -- PDFs de referencia de paquetes R (R.Referencias) --
+    Sync-Dir  (Join-Path $repoRoot 'libreria\DOCUMENTACION\R')      (Join-Path $distDir 'libreria\DOCUMENTACION\R')
 
     Write-Host "Sincronizacion completada." -ForegroundColor Green
 } else {
