@@ -1,0 +1,103 @@
+{
+    "commit":  "8d989e6",
+    "branch":  "fix-referencias-lint-pluto",
+    "base":  "6bed5f4",
+    "generated":  "2026-12-18 16:16:38",
+    "prodRoot":  "C:\\NEVEN",
+    "backupDir":  "C:\\NEVEN_backup_referencias_20261218-1616",
+    "nevenConfigModified":  false,
+    "expectedExports":  2111,
+    "expectedDllCharacteristics":  "0x4160",
+    "files":  [
+                  {
+                      "name":  "NEVEN64.xll",
+                      "mode":  "COPY",
+                      "repoPath":  "(compilado) F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-referencias-lint-pluto\\src\\Build\\Core\\Release\\NEVEN64.dll",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-referencias-lint-pluto\\.agents\\tasks\\fix-referencias-lint-pluto\\deploy\\files\\NEVEN64.xll",
+                      "destination":  "C:\\NEVEN\\NEVEN64.xll",
+                      "sourceSha256":  "1D338980FC4F79C1CE431135AF5FFD9636EDA0CE66B22780920B30958D9AAAFD",
+                      "destSha256Current":  "AB0CE4AA2D1F39BC9E1A6E8FD773B5ADF8D7BA52A77F187A4BD4BC8A44DCAA6E",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "R4XCL-0-UT-Ayuda.R",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-0-UT-Ayuda.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-referencias-lint-pluto\\.agents\\tasks\\fix-referencias-lint-pluto\\deploy\\files\\functions__R4XCL-0-UT-Ayuda.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-0-UT-Ayuda.R",
+                      "sourceSha256":  "8F12B2C5BF700FE48464C839AEF9432404984B10628D8388CCEAB1B6812ECABE",
+                      "destSha256Current":  "BAC8DB97DF41D15D735D9570D5DDAB8B646AE61B1D551C751B33779C160262D0",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "R4XCL-0-NevenX.R",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\libreria\\R\\R4XCL-0-NevenX.R",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-referencias-lint-pluto\\.agents\\tasks\\fix-referencias-lint-pluto\\deploy\\files\\functions__R4XCL-0-NevenX.R",
+                      "destination":  "C:\\NEVEN\\functions\\R4XCL-0-NevenX.R",
+                      "sourceSha256":  "E5E1F6BF3F36DBBE915ED1439178D8AAAE71020D497FF213802501CDEF41FFB3",
+                      "destSha256Current":  "0D9C99A3C8E7EB7449807E2317EB691CEE581796A5594510DB43C33060CDC872",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "aliases.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\Install\\functions\\aliases.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-referencias-lint-pluto\\.agents\\tasks\\fix-referencias-lint-pluto\\deploy\\files\\functions__aliases.json",
+                      "destination":  "C:\\NEVEN\\functions\\aliases.json",
+                      "sourceSha256":  "B8D399428FFC19E8999C8F84B4DF53CB51D24F6A5D796B02D5F7A8E45ED7DABC",
+                      "destSha256Current":  "8964929F2AEA083BE402C44CE6DEEDEAF12E526500E678453B6F3AC204A31AAD",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "excel_visibility.h",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\skills\\neven-crear-funcion\\scripts\\vendor\\excel_visibility.h",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-referencias-lint-pluto\\.agents\\tasks\\fix-referencias-lint-pluto\\deploy\\files\\skills__neven-crear-funcion__scripts__vendor__excel_visibility.h",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\excel_visibility.h",
+                      "sourceSha256":  "46188361603CC788F80CF1A1548AE95117A151398AE6000A4FB09CEF20FB110F",
+                      "destSha256Current":  "F2AD63B8DED36EA969F16A78F06E959B7F02D432C6462AEC02760B8B089BA3E8",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "LEEME.md",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\skills\\neven-crear-funcion\\scripts\\vendor\\LEEME.md",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-referencias-lint-pluto\\.agents\\tasks\\fix-referencias-lint-pluto\\deploy\\files\\skills__neven-crear-funcion__scripts__vendor__LEEME.md",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\LEEME.md",
+                      "sourceSha256":  "D301B335EC0CE7B78BF375CE64D2D7EF8DFF3356E28A8D4A59E91418467164F4",
+                      "destSha256Current":  "6B8896EFE7140BC3E83947188FEBE439E12D64D86455B1D65422C4E35BCA0A4D",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "listar_funciones_excel.py",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\skills\\neven-crear-funcion\\scripts\\vendor\\listar_funciones_excel.py",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-referencias-lint-pluto\\.agents\\tasks\\fix-referencias-lint-pluto\\deploy\\files\\skills__neven-crear-funcion__scripts__vendor__listar_funciones_excel.py",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\listar_funciones_excel.py",
+                      "sourceSha256":  "46A41AC69B082500CDABA99A1E238ADC0A72A208A255957B346B069C3E55E0A9",
+                      "destSha256Current":  "60234B41838DA0318AE06B73A549F9B7C033C1FD3DF7E8F2DA243BC3DABA622C",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "neven_lint.py",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\skills\\neven-crear-funcion\\scripts\\vendor\\neven_lint.py",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-referencias-lint-pluto\\.agents\\tasks\\fix-referencias-lint-pluto\\deploy\\files\\skills__neven-crear-funcion__scripts__vendor__neven_lint.py",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\neven_lint.py",
+                      "sourceSha256":  "BA43EAD3F2260C0F755DB1509184E3B60DEA07A531E3D7717CB74B9AF701DC56",
+                      "destSha256Current":  "5F83AD75EF9FAB9EBCD6CC13246D1BF72E3B19C9F6F09AECB9B7AA1218D78395",
+                      "destinoExistiaHoy":  true
+                  },
+                  {
+                      "name":  "neven_lint_allowlist.json",
+                      "mode":  "COPY",
+                      "repoPath":  "src\\skills\\neven-crear-funcion\\scripts\\vendor\\neven_lint_allowlist.json",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-referencias-lint-pluto\\.agents\\tasks\\fix-referencias-lint-pluto\\deploy\\files\\skills__neven-crear-funcion__scripts__vendor__neven_lint_allowlist.json",
+                      "destination":  "C:\\NEVEN\\skills\\neven-crear-funcion\\scripts\\vendor\\neven_lint_allowlist.json",
+                      "sourceSha256":  "8F9D1B99899A1A88483271D562153A03D3F4CBF3B3BCF9245D6124C6791F2DCB",
+                      "destSha256Current":  "E1342323B2CD9453A05813BC1826D95C21A9B5DD70C9283A29003CB36BE3D2AE",
+                      "destinoExistiaHoy":  true
+                  }
+              ]
+}

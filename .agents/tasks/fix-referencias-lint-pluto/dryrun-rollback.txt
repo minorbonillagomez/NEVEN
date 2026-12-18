@@ -1,0 +1,26 @@
+﻿== DRY RUN: no se modifica nada ==
+AVISO: EXCEL.EXE esta en ejecucion (PID 14776). Cierrelo. (en real se negaria).
+AVISO: Studio o motores vivos: ControlR (PID 8364); ControlR (PID 10564); ControlJulia (PID 9900); ControlJulia (PID 18108); 
+ControlPython (PID 11352); ControlPython (PID 22376); Studio, python (PID 16980). Este script no los detiene. Reinicie Studio 
+despues del despliegue real para que lea aliases.json; si un archivo a reemplazar esta en uso, el despliegue se niega.
+AVISO: el backup aun no existe (se crea en el despliegue real): C:\NEVEN_backup_referencias_20261218-1616
+[restore] C:\NEVEN_backup_referencias_20261218-1616\NEVEN64.xll -> C:\NEVEN\NEVEN64.xll  hash AB0CE4AA2D1F
+[restore] C:\NEVEN_backup_referencias_20261218-1616\functions\R4XCL-0-UT-Ayuda.R -> C:\NEVEN\functions\R4XCL-0-UT-Ayuda.R  hash 
+BAC8DB97DF41
+[restore] C:\NEVEN_backup_referencias_20261218-1616\functions\R4XCL-0-NevenX.R -> C:\NEVEN\functions\R4XCL-0-NevenX.R  hash 
+0D9C99A3C8E7
+[restore] C:\NEVEN_backup_referencias_20261218-1616\functions\aliases.json -> C:\NEVEN\functions\aliases.json  hash 8964929F2AEA
+[restore] C:\NEVEN_backup_referencias_20261218-1616\skills\neven-crear-funcion\scripts\vendor\excel_visibility.h -> 
+C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\excel_visibility.h  hash F2AD63B8DED3
+[restore] C:\NEVEN_backup_referencias_20261218-1616\skills\neven-crear-funcion\scripts\vendor\LEEME.md -> 
+C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\LEEME.md  hash 6B8896EFE714
+[restore] C:\NEVEN_backup_referencias_20261218-1616\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py -> 
+C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py  hash 60234B41838D
+[restore] C:\NEVEN_backup_referencias_20261218-1616\skills\neven-crear-funcion\scripts\vendor\neven_lint.py -> 
+C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint.py  hash 5F83AD75EF9F
+[restore] C:\NEVEN_backup_referencias_20261218-1616\skills\neven-crear-funcion\scripts\vendor\neven_lint_allowlist.json -> 
+C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint_allowlist.json  hash E1342323B2CD
+[limpiar] C:\NEVEN\skills\neven-crear-funcion\scripts\__pycache__
+[limpiar] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\__pycache__
+DRY RUN completado: sin errores.
+

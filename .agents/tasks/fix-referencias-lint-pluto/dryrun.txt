@@ -1,0 +1,49 @@
+﻿== DRY RUN: no se modifica nada ==
+AVISO: EXCEL.EXE esta en ejecucion (PID 14776). Cierrelo. (en real se negaria).
+AVISO: Studio o motores vivos: ControlR (PID 8364); ControlR (PID 10564); ControlJulia (PID 9900); ControlJulia (PID 18108); 
+ControlPython (PID 11352); ControlPython (PID 22376); Studio, python (PID 16980). Este script no los detiene. Reinicie Studio 
+despues del despliegue real para que lea aliases.json; si un archivo a reemplazar esta en uso, el despliegue se niega.
+[pe] NEVEN64.xll: DllCharacteristics 0x4160, 2111 exports: OK
+AVISO: Archivo en uso: C:\NEVEN\NEVEN64.xll (Excel o Studio lo tiene abierto). (en real se negaria).
+[backup] C:\NEVEN\NEVEN64.xll -> C:\NEVEN_backup_referencias_20261218-1616\NEVEN64.xll
+[backup] C:\NEVEN\functions\R4XCL-0-UT-Ayuda.R -> C:\NEVEN_backup_referencias_20261218-1616\functions\R4XCL-0-UT-Ayuda.R
+[backup] C:\NEVEN\functions\R4XCL-0-NevenX.R -> C:\NEVEN_backup_referencias_20261218-1616\functions\R4XCL-0-NevenX.R
+[backup] C:\NEVEN\functions\aliases.json -> C:\NEVEN_backup_referencias_20261218-1616\functions\aliases.json
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\excel_visibility.h -> 
+C:\NEVEN_backup_referencias_20261218-1616\skills\neven-crear-funcion\scripts\vendor\excel_visibility.h
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\LEEME.md -> 
+C:\NEVEN_backup_referencias_20261218-1616\skills\neven-crear-funcion\scripts\vendor\LEEME.md
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py -> 
+C:\NEVEN_backup_referencias_20261218-1616\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint.py -> 
+C:\NEVEN_backup_referencias_20261218-1616\skills\neven-crear-funcion\scripts\vendor\neven_lint.py
+[backup] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint_allowlist.json -> 
+C:\NEVEN_backup_referencias_20261218-1616\skills\neven-crear-funcion\scripts\vendor\neven_lint_allowlist.json
+[copy] 
+F:\ANTIGRAVITY\2026\NEVEN_wt\fix-referencias-lint-pluto\.agents\tasks\fix-referencias-lint-pluto\deploy\files\NEVEN64.xll -> 
+C:\NEVEN\NEVEN64.xll  hash previo AB0CE4AA2D1F  hash nuevo 1D338980FC4F
+[copy] F:\ANTIGRAVITY\2026\NEVEN_wt\fix-referencias-lint-pluto\.agents\tasks\fix-referencias-lint-pluto\deploy\files\functions__
+R4XCL-0-UT-Ayuda.R -> C:\NEVEN\functions\R4XCL-0-UT-Ayuda.R  hash previo BAC8DB97DF41  hash nuevo 8F12B2C5BF70
+[copy] F:\ANTIGRAVITY\2026\NEVEN_wt\fix-referencias-lint-pluto\.agents\tasks\fix-referencias-lint-pluto\deploy\files\functions__
+R4XCL-0-NevenX.R -> C:\NEVEN\functions\R4XCL-0-NevenX.R  hash previo 0D9C99A3C8E7  hash nuevo E5E1F6BF3F36
+[copy] F:\ANTIGRAVITY\2026\NEVEN_wt\fix-referencias-lint-pluto\.agents\tasks\fix-referencias-lint-pluto\deploy\files\functions__
+aliases.json -> C:\NEVEN\functions\aliases.json  hash previo 8964929F2AEA  hash nuevo B8D399428FFC
+[copy] F:\ANTIGRAVITY\2026\NEVEN_wt\fix-referencias-lint-pluto\.agents\tasks\fix-referencias-lint-pluto\deploy\files\skills__nev
+en-crear-funcion__scripts__vendor__excel_visibility.h -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\excel_visibility.h  
+hash previo F2AD63B8DED3  hash nuevo 46188361603C
+[copy] F:\ANTIGRAVITY\2026\NEVEN_wt\fix-referencias-lint-pluto\.agents\tasks\fix-referencias-lint-pluto\deploy\files\skills__nev
+en-crear-funcion__scripts__vendor__LEEME.md -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\LEEME.md  hash previo 
+6B8896EFE714  hash nuevo D301B335EC0C
+[copy] F:\ANTIGRAVITY\2026\NEVEN_wt\fix-referencias-lint-pluto\.agents\tasks\fix-referencias-lint-pluto\deploy\files\skills__nev
+en-crear-funcion__scripts__vendor__listar_funciones_excel.py -> 
+C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\listar_funciones_excel.py  hash previo 60234B41838D  hash nuevo 46A41AC69B08
+[copy] F:\ANTIGRAVITY\2026\NEVEN_wt\fix-referencias-lint-pluto\.agents\tasks\fix-referencias-lint-pluto\deploy\files\skills__nev
+en-crear-funcion__scripts__vendor__neven_lint.py -> C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint.py  hash 
+previo 5F83AD75EF9F  hash nuevo BA43EAD3F226
+[copy] F:\ANTIGRAVITY\2026\NEVEN_wt\fix-referencias-lint-pluto\.agents\tasks\fix-referencias-lint-pluto\deploy\files\skills__nev
+en-crear-funcion__scripts__vendor__neven_lint_allowlist.json -> 
+C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\neven_lint_allowlist.json  hash previo E1342323B2CD  hash nuevo 8F9D1B99899A
+[limpiar] C:\NEVEN\skills\neven-crear-funcion\scripts\__pycache__
+[limpiar] C:\NEVEN\skills\neven-crear-funcion\scripts\vendor\__pycache__
+DRY RUN completado: sin errores.
+
