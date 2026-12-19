@@ -1,0 +1,10 @@
+﻿test_gr_funciones.R tests=12 expect=33 failed=0 error=0 skipped=9 warn=0
+  SKIP [GR_Barras ÔÇö slot html con datos b├ísicos (X categ├│rico, Y num├®rico)]: Reason: GR_Barras: argument "data_Y" is missing, with no default
+  SKIP [GR_Barras ÔÇö funciona en modo apilado (Modo=3)]: Reason: GR_Barras modo apilado: argument "data_Y" is missing, with no default
+  SKIP [GR_Lineas ÔÇö slot html con Y num├®rico (sin X)]: Reason: GR_Lineas: argument "data_Y" is missing, with no default
+  SKIP [GR_SeriesTiempo ÔÇö slot html con serie num├®rica]: Reason: GR_SeriesTiempo: argument "data_Y" is missing, with no default
+  SKIP [GR_EjemploBasico ÔÇö slot html con X e Y num├®ricos]: Reason: No se pudo cargar GR_EjemploBasico.Studio : No encontrado: GR_EjemploBasico.Studio.R
+  SKIP [GR_EjemploAvanzado ÔÇö slot html con color num├®rico continuo]: Reason: GR_EjemploAvanzado continuo: argument "data_Y" is missing, with no default
+  SKIP [GR_EjemploAvanzado ÔÇö slot html con color categ├│rico]: Reason: GR_EjemploAvanzado categ├│rico: argument "data_Y" is missing, with no default
+  SKIP [GR_BoxPlot ÔÇö slot html con Y num├®rico y grupo categ├│rico]: Reason: GR_BoxPlot: argument "data_Y" is missing, with no default
+  SKIP [GR_BoxPlot ÔÇö funciona sin columna de grupo (solo Y)]: Reason: GR_BoxPlot sin grupo: argument "data_Y" is missing, with no default

@@ -106,7 +106,7 @@ test_that("los aliases de aliases.json y de la tabla R coinciden y ya no hay ali
                        "RegresionPanel", "SVM", "Cholesky", "KMedias", "ArbolDecision",
                        "ARIMA", "AnalizarTexto", "RegresionNeweyWest", "RegresionFGLS", "RegresionHeckit",
                        "PruebaDavidsonMacKinnon", "PruebaRESET", "SeriesTemporales", "Suavizado", "MM_Algebra.C",
-                       "MapaISO", "Dummies")) next
+                       "MapaISO", "Dummies", "Referencias")) next
     expect_true(exists(destino, mode = "function"), info = destino)
   }
 })

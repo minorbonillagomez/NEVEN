@@ -1,0 +1,4 @@
+﻿test_rg_econometrico.R tests=13 expect=43 failed=0 error=0 skipped=3 warn=0
+  SKIP [RG_2SLS ÔÇö produce slots v├ílidos con instrumento Z]: Reason: RG_2SLS: argument "data_Instru" is missing, with no default
+  SKIP [RG_2SLS ÔÇö incluye diagn├│sticos (F-test, Wu-Hausman)]: Reason: is.null(result) is TRUE
+  SKIP [RG_HECKIT ÔÇö produce slots v├ílidos]: Reason: RG_HECKIT: argument "data_S_binary" is missing, with no default

@@ -1,0 +1,3 @@
+﻿test_rg_avanzado.R tests=7 expect=22 failed=0 error=0 skipped=2 warn=0
+  SKIP [RG_DatosPanel ÔÇö produce slots v├ílidos]: Reason: RG_DatosPanel error: unused arguments (id_col = "entidad", time_col = "periodo")
+  SKIP [RG_DatosPanel ÔÇö incluye tabla de coeficientes o test de Hausman]: Reason: Funci├│n no corri├│ correctamente
