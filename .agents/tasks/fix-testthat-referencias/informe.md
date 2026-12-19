@@ -16,5 +16,4 @@ Mismo metodo que el paso del paper (apply\run_tt.ps1: `Rscript tests-paper\tt.R 
 - pytest test_aliases_paridad.py, test_alias_mayusculas.py, test_neven_lint.py: 10 passed (Python 3.12.10).
 
 ## Commit
-5749a51
-
+eff0dfd (fix); el informe va en un commit docs posterior
