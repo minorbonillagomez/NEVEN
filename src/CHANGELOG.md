@@ -6,6 +6,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added (agente de Studio: crear funciones con el SKILL neven-crear-funcion)
+- **Modo creacion** en la pestana Data IA («Crear funcion NEVEN»): ocho pasos, cada uno aprobado por el usuario con un
+  clic; el estado vive en el servidor (`creador_funciones.py`, `/api/creador/*`). El SKILL entra completo y por paso
+  (`skill_loader`: descripcion siempre, SKILL.md y referencias bajo demanda, sin truncar). Aviso explicito antes de enviar
+  nada a un perfil de IA en la nube.
+- **Instalacion y rollback** (`/api/creador/install/preview`, `install`, `rollback`): confirmacion con lista exacta de
+  archivos, respaldo con manifiesto SHA-256 en `backup\`, Excel cerrado, sin sobrescribir; el `.R` se copia en bytes
+  (ASCII sin BOM) antes que el sidecar (INV-SB-10).
+- **`sandbox_guard.py`** (A-10): puerto de `SandboxVerifier.cc` aplicado a `/api/r|python|julia` y a Data Lab, que ahora
+  valida y escapa `function_id`, columnas, parametros y `filter_clause`. `scripts/medir_sandbox.py` mide el corpus legitimo.
+- Contenido no confiable: celdas y fragmentos RAG van delimitados en el prompt; la `key` del bridge y el `prompt_id` se validan.
+### Changed
+- **Chart Gallery**: el codigo R, Python y Julia ya no se ejecuta desde la galeria (se ve, copia e inserta en Run Script);
+  se corrigio «Insertar en el editor» (apuntaba a un elemento inexistente) y se quito la ruta fija de un usuario.
+### Fixed
+- `_markdownToHtml` (datalab.js): el respaldo de KaTeX insertaba el LaTeX del asistente sin escapar.
+- `/api/save_script`: al sobrescribir un archivo de `functions\` guarda antes una copia con SHA-256 en `backup\guardar-*`
+  (accion manual del editor; no cambia nada mas). INV-SB-10 y el docstring de `creador_funciones.py` ahora dicen que
+  `install` es el unico camino para funciones propuestas por el agente.
+- Rollback del creador: el `proc` del manifiesto debe ser valido e igual al del identificador (antes un `proc` vacio
+  hacia coincidir cualquier `UC_*`).
+- Verificador: el simulador tiene su propio limite (100 s) y, al agotarse el tiempo, se mata todo el arbol de procesos
+  (tambien en el runner del creador).
+- Ejemplos de `libreria\EJEMPLOS` (6 de 7 que la sandbox de Run Script bloqueaba por texto en comentarios o docstrings):
+  se reescribio el texto; `Python\quarto_functions.py` (subprocess real) sigue bloqueado y no se toco.
+### Removed
+- `/api/functions/create` y el bloque `neven-create-function` (escribian directo en `functions` con el contrato antiguo).
 
 ### Removed
 - **Console/ (Electron REPL) eliminated** — The Electron 1.8.2 REPL application has been

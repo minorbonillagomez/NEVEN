@@ -46,7 +46,7 @@ new_sheet.get_Range("B2:F21").put_Value(data)
 #
 # add some headers. NOTE: transponse does not work on 
 # strings in julia? seems like an oversight. 
-# [NB: it's `permutedims`]
+# [NB: it's 'permutedims']
 #
 header_range = new_sheet.get_Range("B1:F1")
 header_range.put_Value(hcat("A", "B", "C", "D", "E"))

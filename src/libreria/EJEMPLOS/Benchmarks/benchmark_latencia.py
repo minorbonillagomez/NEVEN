@@ -1,6 +1,7 @@
 # NEVEN Benchmark — Latencia de Llamadas Python
-# Ejecutar desde Excel: =NEVEN.P("exec(open('benchmark_latencia.py').read())")
-# O usar las funciones individuales via =P.func()
+# Ejecutar desde Excel: copiar y pegar cada bloque en celdas individuales
+# (la sandbox no permite ejecutar archivos de script desde una celda),
+# o usar las funciones individuales via =P.func()
 
 import time
 import random

@@ -859,6 +859,7 @@
         <div class="chart-gallery-code" style="display:none">
           <div class="chart-gallery-code-header">
             <span class="chart-gallery-code-lang"></span>
+        <div class="chart-gallery-backend-note" style="display:none;font-size:10px;color:var(--text-secondary);margin:4px 0">${t('chartGallery.runFromScript')}</div>
             <div class="chart-gallery-code-actions">
               <button class="btn-use-data" style="display:none">${t('chartGallery.useMyData') || 'Usar mis datos'}</button>
               <button class="btn-run" style="display:none">${t('chartGallery.run')}</button>
@@ -1171,16 +1172,20 @@ ${dataPart.split('\n').map(line => '// ' + line).join('\n')}
     const t = (key) => (typeof i18n !== 'undefined' && i18n.t) ? i18n.t(key) : key.split('.').pop();
     
     codeSection.style.display = 'block';
+    const aviso = codeSection.querySelector('.chart-gallery-backend-note');
+    if (aviso) { aviso.style.display = ['r', 'python', 'julia'].includes(language) ? 'block' : 'none'; }
     codeEl.textContent = t('messages.loadingCode');
     langEl.textContent = `${language} / ${library}`;
     previewSection.style.display = 'none';
     
     // Mostrar botón Run para:
     // - JavaScript: librerías ejecutables en browser (echarts, chartjs, d3)
-    // - R/Python/Julia: todas las librerías (ejecutan en backend via ControlR/ControlPython/ControlJulia)
+    // - R/Python/Julia: no se ejecutan desde la galeria (ver canRunBackend)
     const jsExecutableLibs = ['echarts', 'chartjs', 'd3'];
     const canRunJs = language === 'javascript' && jsExecutableLibs.includes(library);
-    const canRunBackend = ['r', 'python', 'julia'].includes(language);
+    // D reducida (decision del autor 17-12): R/Python/Julia no se ejecutan desde la galeria. Su codigo se
+    // puede ver, copiar e insertar en Run Script, donde pasa por la sandbox como cualquier otro script.
+    const canRunBackend = false;
     const canRun = canRunJs || canRunBackend;
     
     runBtn.style.display = canRun ? 'inline-block' : 'none';
@@ -1213,14 +1218,12 @@ ${dataPart.split('\n').map(line => '// ' + line).join('\n')}
         codeEl.contentEditable = 'false';
       }
       
-      // Evento Run - JavaScript en browser, R/Python/Julia en backend
+      // Evento Run - solo JavaScript en el navegador
       if (canRun) {
         runBtn.onclick = async () => {
           const currentCode = codeEl.textContent;
           if (canRunJs) {
             await executeJsChart(library, currentCode, previewSection);
-          } else if (canRunBackend) {
-            await executeBackendChart(language, library, currentCode, previewSection);
           }
           // Mostrar botón de slide después de ejecutar
           slideBtn.style.display = 'inline-block';
@@ -1297,7 +1300,7 @@ ${dataPart.split('\n').map(line => '// ' + line).join('\n')}
       
       insertBtn.onclick = () => {
         // Insertar en el editor de Run Script si está disponible
-        const editor = document.getElementById('script-code');
+        const editor = document.getElementById('script-input');
         if (editor) {
           const currentCode = codeEl.textContent;
           editor.value = currentCode;
@@ -1441,208 +1444,6 @@ ${dataPart.split('\n').map(line => '// ' + line).join('\n')}
     }
   }
   
-  // ─── Ejecutar Gráfico R/Python/Julia en Backend ────────────────────────────
-  // Usa los endpoints /api/r, /api/python, /api/julia que comunican con 
-  // ControlR.exe, ControlPython.exe, ControlJulia.exe via Named Pipes
-  // El TaskPane usa HTTP → neven_http_server.py → PipeClient → ControlX.exe
-  // Es el MISMO motor que usa la hoja de Excel (XLL → pipe → ControlX.exe)
-  
-  async function executeBackendChart(language, library, code, previewSection) {
-    const container = previewSection.querySelector('#chart-preview-container');
-    const t = (key) => (typeof i18n !== 'undefined' && i18n.t) ? i18n.t(key) : key.split('.').pop();
-    
-    // Mostrar estado de carga
-    container.innerHTML = `<div style="color:#a0a0a0;padding:20px;text-align:center;">
-      <div style="margin-bottom:8px;">⏳ ${t('chartGallery.executingCode') || 'Ejecutando código'}...</div>
-      <div style="font-size:10px;color:#666;">${language.toUpperCase()} / ${library}</div>
-    </div>`;
-    previewSection.style.display = 'block';
-    
-    try {
-      // Mapear lenguaje a endpoint
-      const langEndpoint = {
-        r: 'r',
-        python: 'python',
-        julia: 'julia'
-      };
-      
-      const endpoint = langEndpoint[language.toLowerCase()];
-      if (!endpoint) {
-        throw new Error(`Lenguaje no soportado: ${language}`);
-      }
-      
-      // ═══════════════════════════════════════════════════════════════════════
-      // ESTRATEGIA: Usar SIEMPRE HTTP → ControlR.exe via named pipes
-      // Es el MISMO mecanismo que usa la hoja de Excel
-      // Ventaja en TaskPane: podemos mostrar gráficos interactivos (Plotly)
-      // ═══════════════════════════════════════════════════════════════════════
-      
-      const graphicsDir = 'C:/Users/Minor Bonilla G/Documents/NEVEN/graphics';
-      
-      // Construir wrapper según lenguaje:
-      // 1. Crea directorio si no existe
-      // 2. Cambia al directorio
-      // 3. Ejecuta el código del gráfico
-      // 4. Devuelve la ruta del PNG generado
-      let fullCode = code;
-      
-      if (endpoint === 'r') {
-        // ─── Wrapper R ─────────────────────────────────────────────────────────
-        fullCode = `
-# NEVEN Chart Gallery - Wrapper
-.graphics_dir <- "${graphicsDir}"
-if (!dir.exists(.graphics_dir)) dir.create(.graphics_dir, recursive = TRUE)
-.old_wd <- getwd()
-setwd(.graphics_dir)
-tryCatch({
-${code}
-}, finally = {
-  setwd(.old_wd)
-})
-# Devolver ruta del PNG más reciente (soporta plot-*.png y neven_plot_*.png)
-.pngs <- list.files("${graphicsDir}", pattern = "(plot-|neven_plot_).*\\\\.png$", full.names = TRUE)
-if (length(.pngs) > 0) normalizePath(.pngs[which.max(file.mtime(.pngs))], winslash = "/") else "No PNG"
-`;
-      } else if (endpoint === 'python') {
-        // ─── Wrapper Python ────────────────────────────────────────────────────
-        // NOTA: ControlPython solo evalúa expresiones de UNA línea.
-        // Código multilinea cae a PyRun_SimpleString → devuelve boolean True.
-        // Estrategia: ejecutar código y al final usar expresión de una línea para PNG.
-        const escapedGraphicsDir = graphicsDir.replace(/\\/g, '/');
-        const indentedCode = code.split('\n').map(line => '    ' + line).join('\n');
-        fullCode = `
-import os
-import glob
-
-_graphics_dir = "${escapedGraphicsDir}"
-os.makedirs(_graphics_dir, exist_ok=True)
-_old_cwd = os.getcwd()
-os.chdir(_graphics_dir)
-try:
-${indentedCode}
-finally:
-    os.chdir(_old_cwd)
-
-# Guardar path del PNG más reciente en variable global para recuperarlo
-_pngs = glob.glob(os.path.join("${escapedGraphicsDir}", "*.png"))
-_NEVEN_LAST_PNG = max(_pngs, key=os.path.getmtime).replace("\\\\", "/") if _pngs else "No PNG"
-`;
-        // NOTA: Este código devuelve boolean True, pero el PNG está en _NEVEN_LAST_PNG
-        // El renderizador buscará el PNG directamente del directorio
-      } else if (endpoint === 'julia') {
-        // ─── Wrapper Julia ─────────────────────────────────────────────────────
-        // PROBLEMA: Los archivos anyplot usan colorant"#..." que es una macro de Colors.
-        // Julia parsea TODO el código antes de ejecutarlo, y las macros deben existir
-        // al momento del parseo. Si Colors no está cargado, @colorant_str no existe.
-        //
-        // SOLUCIÓN: Usar Base.include_string para evaluar el código del gráfico
-        // DESPUÉS de que using Colors se haya ejecutado.
-        const escapedGraphicsDir = graphicsDir.replace(/\\/g, '/');
-        
-        // Escapar el código para ponerlo en un string de Julia
-        const escapedCode = code
-          .replace(/\\/g, '\\\\')  // backslashes
-          .replace(/"/g, '\\"')    // quotes
-          .replace(/\$/g, '\\$');  // dollar signs
-        
-        fullCode = `
-# Paso 1: Cargar paquetes (esto hace que las macros estén disponibles)
-using CairoMakie
-using Colors
-using ColorSchemes
-
-# Paso 2: Configurar directorio
-_graphics_dir = "${escapedGraphicsDir}"
-isdir(_graphics_dir) || mkpath(_graphics_dir)
-_old_cwd = pwd()
-cd(_graphics_dir)
-
-# Paso 3: Evaluar el código del gráfico DESPUÉS de cargar Colors
-# Usamos include_string para que se parsee con Colors ya cargado
-_chart_code = raw"""
-${code}
-"""
-
-try
-    Base.include_string(Main, _chart_code)
-finally
-    cd(_old_cwd)
-end
-
-# Paso 4: Devolver ruta del PNG más reciente
-_pngs = filter(f -> endswith(f, ".png"), readdir("${escapedGraphicsDir}"; join=true))
-if !isempty(_pngs)
-    replace(_pngs[argmax(mtime.(_pngs))], "\\\\" => "/")
-else
-    "No PNG generated"
-end
-`;
-      }
-      
-      // ─── Ejecutar via HTTP → PipeClient → ControlR.exe ───────────────────────
-      console.log(`[ChartGallery] Executing ${language}/${library} via /api/${endpoint}`);
-      console.log(`[ChartGallery] Code length: ${fullCode.length} chars`);
-      console.log(`[ChartGallery] First 200 chars:`, fullCode.substring(0, 200));
-      
-      const requestBody = JSON.stringify({ 
-        code: fullCode,
-        timeout_ms: 120000
-      });
-      console.log(`[ChartGallery] Request body length: ${requestBody.length} chars`);
-      
-      const resp = await fetch(`${API_BASE}/api/${endpoint}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json; charset=utf-8' },
-        body: requestBody
-      });
-      
-      const data = await resp.json();
-      console.log('[ChartGallery] HTTP response:', data);
-      
-      // Manejar error del servidor
-      if (data.status === 'error') {
-        // Mensajes de error específicos para mejor diagnóstico
-        let errorMsg = data.message || 'Error ejecutando código';
-        let suggestion = `💡 Verifica que el motor ${language.toUpperCase()} esté corriendo y que las librerías estén instaladas.`;
-        
-        if (errorMsg.includes('engine not available')) {
-          errorMsg = `Motor ${language.toUpperCase()} no disponible`;
-          suggestion = `💡 El motor ${language.toUpperCase()} no está iniciado. Abre Excel con NEVEN cargado para activar los motores de ejecución.`;
-        } else if (errorMsg.includes('Failed to deserialize')) {
-          errorMsg = `Error de comunicación con ${language.toUpperCase()}`;
-          suggestion = `💡 Hubo un problema al ejecutar el código. Posibles causas:\n` +
-            `• El paquete de gráficos (${library}) no está instalado\n` +
-            `• El código generó una excepción\n` +
-            `• Problema de comunicación con el motor`;
-        } else if (errorMsg.includes('timeout') || errorMsg.includes('Timeout')) {
-          errorMsg = `Timeout ejecutando ${language.toUpperCase()}`;
-          suggestion = `💡 El código tardó demasiado. Esto puede ocurrir la primera vez que se carga una librería pesada como ${library}.`;
-        }
-        
-        throw { message: errorMsg, suggestion: suggestion };
-      }
-      
-      // Renderizar según el tipo de resultado
-      _renderBackendResult(data, container, language, library);
-      
-    } catch (e) {
-      console.error('[ChartGallery] Backend execution error:', e);
-      const errorMsg = e.message || String(e);
-      const suggestion = e.suggestion || `💡 Verifica que el motor ${language.toUpperCase()} esté corriendo y que las librerías estén instaladas.`;
-      
-      container.innerHTML = `
-        <div style="color:#ff6b6b;padding:20px;">
-          <div style="font-weight:600;margin-bottom:8px;">❌ Error</div>
-          <div style="font-size:11px;font-family:monospace;white-space:pre-wrap;background:#1a1a1a;padding:12px;border-radius:4px;max-height:200px;overflow:auto;">${_escapeHtml(errorMsg)}</div>
-          <div style="margin-top:12px;font-size:10px;color:#888;white-space:pre-wrap;">
-            ${_escapeHtml(suggestion)}
-          </div>
-        </div>
-      `;
-    }
-  }
-  
-  // Renderizar resultado del backend según su tipo
   function _renderBackendResult(data, container, language, library) {
     const t = (key) => (typeof i18n !== 'undefined' && i18n.t) ? i18n.t(key) : key.split('.').pop();
     

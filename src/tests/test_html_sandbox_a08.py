@@ -109,8 +109,8 @@ def test_el_modulo_no_lee_el_token_ni_hace_peticiones():
 def test_los_scripts_modificados_invalidan_la_cache():
     """Los .js se sirven sin cabecera de cache: el ?v= debe cambiar para no mantener allow-same-origin."""
     html = _read("taskpane.html")
-    for name in ("chart-gallery.js", "taskpane.js"):
-        assert f'{name}?v=20260927a08' in html, name
+    assert 'taskpane.js?v=20260927a08' in html
+    assert 'chart-gallery.js?v=20261217galeria' in html   # D reducida: la galeria ya no ejecuta R/Python/Julia
     # D11: datalab.js cambio (tipos image, pdf y latex del visor); la paleta del visor lo subio otra vez
-    assert 'datalab.js?v=20261203palette' in html
+    assert 'datalab.js?v=20261216crear' in html
     assert re.search(r'visor\.js\?v=\d{8}\w+', html), 'visor.js sin parametro ?v= de version'

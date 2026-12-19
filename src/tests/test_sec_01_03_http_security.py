@@ -124,7 +124,7 @@ def test_exec_endpoint_with_token_reaches_the_engine(live):
     assert _FakePipe.calls == [["1+1"]]
 
 
-@pytest.mark.parametrize("path", ["api/datalab/run", "api/rpivot", "api/functions/create",
+@pytest.mark.parametrize("path", ["api/datalab/run", "api/rpivot",
                                   "api/packages/install", "api/db_connect", "api/bridge/write",
                                   "api/engines/config", "api/shutdown", "api/audiobook/start"])
 def test_every_post_requires_token(live, path):

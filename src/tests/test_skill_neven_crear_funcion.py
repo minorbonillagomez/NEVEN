@@ -532,8 +532,17 @@ class TestPaquetesJulia(unittest.TestCase):
         self.assertEqual(set(ee.ESTADOS_JULIA), {"stdlib", "instalado", "ausente"})
     def test_verificador_pasa_la_imagen_al_simulador_solo_si_existe(self):
         llamadas = []
-        original = self.vf.subprocess.run
-        self.vf.subprocess.run = lambda cmd, **kw: (llamadas.append(cmd), subprocess.CompletedProcess(cmd, 0, b"", b""))[1]
+        class FalsoPopen:
+            returncode = 0
+
+            def __init__(self, cmd, **kw):
+                llamadas.append(cmd)
+
+            def communicate(self, timeout=None):
+                return b"", b""
+
+        original = self.vf.subprocess.Popen
+        self.vf.subprocess.Popen = FalsoPopen
         try:
             with tempfile.TemporaryDirectory() as d:
                 imagen = os.path.join(d, "neven_julia.dll")
@@ -542,7 +551,7 @@ class TestPaquetesJulia(unittest.TestCase):
                     f.write(b"x")
                 self.vf.correr_simulador(SRC, ["J"], {}, imagen, d)
         finally:
-            self.vf.subprocess.run = original
+            self.vf.subprocess.Popen = original
         sin, con = llamadas
         self.assertEqual(sin[sin.index("--sysimage") + 1], "")
         self.assertEqual(con[con.index("--sysimage") + 1], imagen)

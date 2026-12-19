@@ -44,6 +44,7 @@ import threading
 import logging
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, unquote, parse_qs
+from urllib.parse import parse_qs as _parse_qs  # do_GET importa parse_qs localmente
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Logging Configuration
@@ -179,12 +180,27 @@ try:
     from skill_loader import (  # type: ignore
         get_skill_system_prompt as _get_skill_system_prompt,
         load_skills_for_agent as _load_skills_for_agent,
+        build_skill_catalog_line as _build_skill_catalog_line,
     )
     _SKILL_LOADER_AVAILABLE = True
 except ImportError:
     _SKILL_LOADER_AVAILABLE = False
     _get_skill_system_prompt = None
     _load_skills_for_agent = None
+    _build_skill_catalog_line = None
+# Verificacion de sandbox (A-10): puerto de SandboxVerifier.cc. Sin ella los endpoints de
+# ejecucion de codigo responden 503 (falla cerrado).
+try:
+    import sandbox_guard as _sandbox_guard  # type: ignore
+except Exception as _e_sg:  # pragma: no cover
+    _sandbox_guard = None
+    logging.getLogger("neven.http").error("sandbox_guard no disponible: %s", _e_sg)
+# Creador de funciones (SKILL neven-crear-funcion en el agente de Studio)
+try:
+    import creador_funciones as _creador  # type: ignore
+except Exception as _e_creador:  # pragma: no cover - los endpoints responden 503
+    _creador = None
+    logging.getLogger("neven.http").warning("creador_funciones no disponible: %s", _e_creador)
 
 
 # Chart Ontology — catálogo de gráficos para el agente agnóstico
@@ -957,6 +973,31 @@ def _visor_dir():
     return os.path.join(os.path.dirname(static_dir), "bridge", "visor")
 
 
+_BRIDGE_KEY_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
+_PROMPT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+
+
+def _clave_bridge_valida(key):
+    """True si *key* es un nombre de buffer del bridge seguro (sin rutas ni '..')."""
+    return (isinstance(key, str) and bool(_BRIDGE_KEY_RE.match(key))
+            and ".." not in key)
+
+
+def _prompt_id_valido(pid):
+    """True si *pid* es un id de prompt seguro (sin rutas, sin extension)."""
+    return isinstance(pid, str) and bool(_PROMPT_ID_RE.match(pid))
+
+
+def _ruta_dentro_de(base, ruta):
+    """True si *ruta* resuelta queda dentro de *base* resuelta."""
+    try:
+        b = os.path.realpath(base)
+        r = os.path.realpath(ruta)
+        return os.path.commonpath([b, r]) == b
+    except (ValueError, OSError):
+        return False
+
+
 class NEVENHandler(BaseHTTPRequestHandler):
     """HTTP handler for NEVEN Task Pane server."""
 
@@ -1127,12 +1168,24 @@ class NEVENHandler(BaseHTTPRequestHandler):
             self._handle_functions()
             return
 
+        if path == 'api/creador/info':
+            self._handle_creador_info()
+            return
+
         # Bridge pull (TaskPane reads data that Excel pushed)
         if path == 'api/bridge/pull':
-            key = unquote(parsed.query.split('=')[1]) if '=' in (parsed.query or '') else 'default'
+            key = (_parse_qs(parsed.query or '').get('key') or ['default'])[0]
+            if not _clave_bridge_valida(key):
+                self._send_json({"status": "error", "code": "clave_invalida",
+                                 "message": "Clave de bridge invalida."}, 400)
+                return
             static_dir = _config.get("staticDir", "C:\\NEVEN\\taskpane").rstrip('/\\')
             bridge_dir = os.path.join(os.path.dirname(static_dir), "bridge")
             filepath = os.path.join(bridge_dir, f"{key}.json")
+            if not _ruta_dentro_de(bridge_dir, filepath):
+                self._send_json({"status": "error", "code": "clave_invalida",
+                                 "message": "Clave de bridge invalida."}, 400)
+                return
             if os.path.isfile(filepath):
                 with open(filepath, 'r', encoding='utf-8') as f:
                     data = json.load(f)
@@ -1628,8 +1681,8 @@ class NEVENHandler(BaseHTTPRequestHandler):
             self._handle_ai_context(body)
         elif path == 'api/ai/chart':
             self._handle_ai_chart(body)
-        elif path == 'api/functions/create':
-            self._handle_function_create(body)
+        elif path.startswith('api/creador/'):
+            self._handle_creador(path[len('api/creador/'):], body)
         elif path == 'api/packages/install':
             self._handle_pkg_install(body)
         elif path == 'api/engines/config':
@@ -2157,6 +2210,10 @@ class NEVENHandler(BaseHTTPRequestHandler):
 
     def _handle_config_prompt_get(self, prompt_id: str):
         """GET /api/config/prompts/{id} — Obtener contenido de un prompt."""
+        if not _prompt_id_valido(prompt_id):
+            self._send_json({"status": "error", "code": "prompt_id_invalido",
+                             "message": "Id de prompt invalido."}, 400)
+            return
         if not _CONFIG_MANAGER_AVAILABLE:
             self._send_error_json("Config Manager no disponible", 503)
             return
@@ -2304,9 +2361,12 @@ class NEVENHandler(BaseHTTPRequestHandler):
             self._send_error_json(f"Error interno en AI Chat: {e}", 500)
             return
 
-    def _handle_ai_chat_impl(self, body: dict, _url_req):
-        """Implementación interna del chat con AI."""
+    def _ajustes_ai(self):
+        """Lee neven-config.json y el perfil activo de IA.
 
+        Devuelve un dict con los ajustes (incluye api_key: no se registra ni se
+        devuelve al cliente) o None si ya respondio el error HTTP.
+        """
         # ── Load AI config from neven-config.json ────────────────────────────
         static_dir = _config.get("staticDir", r"C:\NEVEN\taskpane").rstrip('/\\')
         config_path = os.path.join(
@@ -2321,7 +2381,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
                 full_cfg = json.load(_f)
         except Exception as exc:
             self._send_error_json(f"No se pudo leer neven-config.json: {exc}", 503)
-            return
+            return None
 
         # ═══ Obtener configuración AI del perfil activo (v2) o sección legacy ═══
         endpoint    = ""
@@ -2361,7 +2421,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
                     "AI.enabled=false en neven-config.json. Habilite la integración AI primero.",
                     503
                 )
-                return
+                return None
             endpoint    = ai.get("endpoint", "http://localhost:1234/v1/chat/completions")
             model       = ai.get("model", "local-model")
             max_tokens  = int(ai.get("maxTokens", 1000))
@@ -2373,21 +2433,62 @@ class NEVENHandler(BaseHTTPRequestHandler):
         
         prompts_cfg = full_cfg.get("prompts", {})
         prompts_dir = prompts_cfg.get("prompts_directory", r"C:\NEVEN\prompts")
+        return {
+            "full_cfg": full_cfg, "endpoint": endpoint, "model": model,
+            "max_tokens": max_tokens, "temperature": temperature,
+            "timeout_sec": timeout_sec, "api_key": api_key, "provider": provider,
+            "prompts_dir": prompts_dir, "api_version": api_version,
+        }
+
+    def _handle_ai_chat_impl(self, body: dict, _url_req):
+        """Implementación interna del chat con AI."""
+
+        _aj = self._ajustes_ai()
+        if _aj is None:
+            return
+        full_cfg    = _aj["full_cfg"]
+        endpoint    = _aj["endpoint"]
+        model       = _aj["model"]
+        max_tokens  = _aj["max_tokens"]
+        temperature = _aj["temperature"]
+        timeout_sec = _aj["timeout_sec"]
+        api_key     = _aj["api_key"]
+        provider    = _aj["provider"]
+        prompts_dir = _aj["prompts_dir"]
+        api_version = _aj["api_version"]
 
         # ── Build messages array ──────────────────────────────────────────────
         messages = body.get("messages", [])
-        context  = body.get("context", "").strip()
+        context  = body.get("context", "")
+        if not isinstance(context, str):
+            self._send_json({"status": "error", "code": "contexto_invalido",
+                             "message": "El campo 'context' debe ser texto."}, 400)
+            return
+        context = context.strip()
+        if _creador is None:
+            self._send_error_json("Modulo creador_funciones no disponible.", 503)
+            return
+        # El contexto (celdas, resultados) y los fragmentos RAG son contenido no
+        # confiable: entran siempre delimitados y con aviso al modelo.
+        ctx_d = _creador.delimitar_no_confiable("celdas_y_resultados", context) if context else ""
 
         # Resolve prompt template if requested
-        prompt_id = body.get("prompt_id", "").strip()
+        prompt_id = body.get("prompt_id", "")
+        if not isinstance(prompt_id, str):
+            prompt_id = ""
+        prompt_id = prompt_id.strip()
+        if prompt_id and not _prompt_id_valido(prompt_id):
+            self._send_json({"status": "error", "code": "prompt_id_invalido",
+                             "message": "Id de prompt invalido."}, 400)
+            return
         if prompt_id:
             tmpl_path = os.path.join(prompts_dir, f"{prompt_id}.txt")
-            if os.path.isfile(tmpl_path):
+            if os.path.isfile(tmpl_path) and _ruta_dentro_de(prompts_dir, tmpl_path):
                 try:
                     template = open(tmpl_path, "r", encoding="utf-8").read()
                     # Replace {{resultado}} and {{datos}} placeholders with context
-                    template = template.replace("{{resultado}}", context)
-                    template = template.replace("{{datos}}", context)
+                    template = template.replace("{{resultado}}", ctx_d)
+                    template = template.replace("{{datos}}", ctx_d)
                     template = template.replace("{{contexto}}", "")
                     # Inject as first user message if messages is empty
                     if not messages:
@@ -2409,6 +2510,23 @@ class NEVENHandler(BaseHTTPRequestHandler):
                 self._send_error_json(f"Rol inválido '{msg['role']}'. Use: user, assistant, system.", 400)
                 return
 
+        # ── Modo creacion (SKILL neven-crear-funcion): solo con una sesion del servidor ──
+        ses_crea = None
+        if body.get("creador_sesion") is not None:
+            try:
+                ses_crea = _creador.obtener(body.get("creador_sesion"))
+            except _creador.CreadorError as e:
+                self._send_json({"status": "error", "code": e.code, "message": e.message}, e.status)
+                return
+            if _creador.es_nube(provider, endpoint) and not ses_crea.acepta_nube:
+                self._send_json({"status": "error", "code": "nube_sin_aceptar",
+                                 "message": "Debe aceptar el aviso de envío a la nube antes de usar el asistente."},
+                                409)
+                return
+            # Solo en modo creacion: respuestas largas (archivos completos)
+            max_tokens = max(max_tokens, 8000)
+            timeout_sec = max(timeout_sec, 180)
+
         # Inject dataset context as system message (first in list)
         # Carga el catálogo de funciones para que el agente pueda sugerir análisis concretos
         try:
@@ -2424,7 +2542,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
         rag_domains = []
         rag_sources = []  # Inicializar fuentes RAG
         _log.info(f"[RAG] _RAG_AVAILABLE={_RAG_AVAILABLE}, _get_rag_engine={_get_rag_engine is not None}")
-        if _RAG_AVAILABLE and _get_rag_engine:
+        if _RAG_AVAILABLE and _get_rag_engine and ses_crea is None:
             try:
                 # Extraer la pregunta del último mensaje del usuario
                 user_messages = [m for m in messages if m.get("role") == "user"]
@@ -2466,9 +2584,10 @@ class NEVENHandler(BaseHTTPRequestHandler):
                                 domain = chunk.get("domain", "general")
                                 score = chunk.get("score", 0)
                                 content = chunk.get("content", "")[:800]  # Limitar cada chunk
-                                rag_parts.append(
+                                rag_parts.append(_creador.delimitar_no_confiable(
+                                    "fragmento_libro",
                                     f"[Fuente {i}: {source} ({domain}, relevancia: {score:.2f})]\n{content}"
-                                )
+                                ))
                             
                             if rag_parts:
                                 rag_context = (
@@ -2522,28 +2641,23 @@ class NEVENHandler(BaseHTTPRequestHandler):
             "Convención de posiciones: Pos2=Y, Pos3=X, Pos4=TipoOutput, Pos5=Escala, "
             "Pos6=Filtro, Pos7=Constante, Pos8+=rangos libres (ej: instrumentos Z). "
             "\n\n"
-            "Si la función que necesitas NO existe en el catálogo, puedes crearla. "
-            "SOLO bajo solicitud o aprobación explícita del usuario, incluye un bloque "
-            "```neven-create-function con el JSON: "
-            "{\"filename\": \"R4XCL-RG-NombreFuncion.R\", "
-            "\"language\": \"r\", "
-            "\"description\": \"descripción breve\", "
-            "\"code\": \"<código R completo siguiendo el protocolo NEVEN>\", "
-            "\"excel_usage\": \"=NevenX.R(\\\"NombreFuncion\\\", Y, X, 1)\"}. "
-            "El código DEBE seguir el protocolo de C:\\\\NEVEN\\\\functions\\\\: "
-            "función con SetDatosY/SetDatosX como primeros parámetros, "
-            "primera fila de cada rango = nombres de columnas, "
-            "filas restantes = datos, retornar data.frame con prefijo R4XCL_. "
-            "\n\n"
-            "Si el usuario pide EXPLÍCITAMENTE instalar un paquete, genera un bloque "
-            "```neven-install con el JSON: "
-            "{\"package\": \"nombre\", \"language\": \"r\"|\"python\"|\"julia\", "
-            "\"context_note\": \"para qué se necesita\"}. "
-            "NUNCA sugiereas instalar paquetes ni crear funciones proactivamente — "
-            "solo bajo solicitud o aprobación explícita del usuario."
+            "No crees funciones ni instales paquetes por tu cuenta ni las propongas como "
+            "acciones automaticas. Si el usuario quiere una funcion propia, indicale que "
+            "use el boton \"Crear funcion NEVEN\" de la pestana Data IA: alli cada paso "
+            "lo aprueba el usuario."
         )
 
-        if context or catalog_section:
+        try:
+            _skill_linea = (_build_skill_catalog_line(_creador.SKILL_NOMBRE)
+                            if _SKILL_LOADER_AVAILABLE and _build_skill_catalog_line else "")
+        except Exception:
+            _skill_linea = ""
+
+        if ses_crea is not None:
+            sys_content = _creador.componer_prompt_creacion(ses_crea, prompts_dir, context, _config)
+            messages = [{"role": "system", "content": sys_content}] + \
+                       [m for m in messages if m.get("role") != "system"]
+        elif context or catalog_section:
             if has_sheet_analysis:
                 # ═══════════════════════════════════════════════════════════════
                 # Excel Forensic Analysis Mode — Usa prompt forense para auditoria
@@ -2560,7 +2674,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
                 if forense_prompt:
                     sys_content = (
                         forense_prompt + "\n\n"
-                        f"## DATOS DEL ANALISIS ACTUAL:\n\n{context}\n\n"
+                        f"## DATOS DEL ANALISIS ACTUAL:\n\n{ctx_d}\n\n"
                         + _fmt
                     )
                 else:
@@ -2575,7 +2689,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
                         "1. Busca en '## Estructura de columnas' que columna tiene ese nombre\n"
                         "2. Usa el rango exacto mostrado para tu formula\n"
                         "3. NUNCA pidas mas informacion si ya la tienes en el contexto\n\n"
-                        f"## Contexto del analisis de la hoja:\n\n{context}\n\n"
+                        f"## Contexto del analisis de la hoja:\n\n{ctx_d}\n\n"
                         "Responde siempre basandote en los datos reales de la hoja del usuario.\n\n"
                         + _fmt
                     )
@@ -2588,7 +2702,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
                     "especificación incorrecta), cita el diagnóstico concreto y sugiere "
                     "la función NEVEN que lo corrige.\n\n"
                     + _run_hint + "\n\n"
-                    + (f"Contexto del usuario:\n\n{context}\n\n" if context else "")
+                    + (f"Contexto del usuario:\n\n{ctx_d}\n\n" if context else "")
                     + (catalog_section + "\n\n" if catalog_section else "")
                     + _fmt
                 )
@@ -2598,7 +2712,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
                     "Tienes acceso a los resultados del análisis del usuario. "
                     "Responde sobre ESTE modelo específico.\n\n"
                     + _run_hint + "\n\n"
-                    + (f"Resultados:\n\n{context}\n\n" if context else "")
+                    + (f"Resultados:\n\n{ctx_d}\n\n" if context else "")
                     + (catalog_section + "\n\n" if catalog_section else "")
                     + _fmt
                 )
@@ -2610,7 +2724,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
                     "Cuando sugieras un análisis, menciona las columnas por su nombre real "
                     "y la función NEVEN exacta que ejecutarlo.\n\n"
                     + _run_hint + "\n\n"
-                    + (f"Datos de Excel:\n\n{context}\n\n" if context else "")
+                    + (f"Datos de Excel:\n\n{ctx_d}\n\n" if context else "")
                     + (catalog_section + "\n\n" if catalog_section else "")
                     + _fmt
                 )
@@ -2618,7 +2732,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
                 sys_content = (
                     "Eres NEVEN Assistant, un econometrista y analista de datos experto. "
                     "El usuario trabaja con NEVEN, un add-in de Excel con R, Julia y Python.\n\n"
-                    + (f"Contexto actual:\n\n{context}\n\n" if context else "")
+                    + (f"Contexto actual:\n\n{ctx_d}\n\n" if context else "")
                     + (catalog_section + "\n\n" if catalog_section else "")
                     + _fmt
                 )
@@ -2626,6 +2740,8 @@ class NEVENHandler(BaseHTTPRequestHandler):
             # ═══ Inyectar contexto RAG si existe ═══
             if rag_context:
                 sys_content = sys_content + rag_context
+            if context or rag_context:
+                sys_content = sys_content + "\n\n" + _creador.AVISO_NO_CONFIABLE
 
             # ═══ Inyectar Skills si están disponibles ═══
             # El frontend puede especificar agent_id para cargar skills específicos
@@ -2650,6 +2766,8 @@ class NEVENHandler(BaseHTTPRequestHandler):
                 except Exception as e:
                     _log.warning(f"[Skills] Error cargando skills: {e}")
 
+            if _skill_linea:
+                sys_content = sys_content + "\n\n## SKILL DISPONIBLE\n" + _skill_linea
             sys_msg = {"role": "system", "content": sys_content}
             messages = [sys_msg] + [m for m in messages if m.get("role") != "system"]
         else:
@@ -2659,6 +2777,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
                     "Eres NEVEN Assistant, un econometrista y analista de datos experto. "
                     "Responde siempre en español. Usa Markdown. "
                     "Para fórmulas usa $$...$$ (bloque) y $...$ (inline)."
+                    + (("\n\n## SKILL DISPONIBLE\n" + _skill_linea) if _skill_linea else "")
                 )}] + messages
 
         # ── HTTP request to LLM ───────────────────────────────────────────────
@@ -2763,7 +2882,106 @@ class NEVENHandler(BaseHTTPRequestHandler):
             "rag_used":    bool(rag_context),
             "rag_domains": rag_domains if rag_context else [],
             "rag_sources": rag_sources if rag_context else [],
+            **({"creador": {"paso": ses_crea.paso, "iteracion": ses_crea.iteraciones,
+                            "max_iteraciones": _creador.MAX_ITERACIONES}}
+               if ses_crea is not None else {}),
         })
+
+    # ── Creador de funciones (SKILL neven-crear-funcion) ──────────────────────
+    # Handlers delgados: toda la logica y las validaciones viven en creador_funciones.
+
+    def _handle_creador_info(self):
+        """GET /api/creador/info - estado del perfil de IA (sin claves) y pasos del flujo."""
+        if _creador is None:
+            self._send_error_json("Creador de funciones no disponible.", 503)
+            return
+        aj = self._ajustes_ai()
+        if aj is None:
+            return
+        nube = _creador.es_nube(aj["provider"], aj["endpoint"])
+        self._send_json(dict({"status": "ok"}, **_creador.info(nube, aj["provider"], aj["model"])))
+
+    def _handle_creador(self, accion, body):
+        if _creador is None:
+            self._send_error_json("Creador de funciones no disponible.", 503)
+            return
+        try:
+            self._creador_accion(accion, body)
+        except _creador.CreadorError as e:
+            self._send_json({"status": "error", "code": e.code, "message": e.message}, e.status)
+        except Exception as e:  # no filtrar detalles internos al cliente
+            _log.error("Error en /api/creador/%s: %s", accion, e, exc_info=True)
+            self._send_json({"status": "error", "code": "error_interno",
+                             "message": "Error interno del creador de funciones."}, 500)
+
+    def _creador_home(self, motor):
+        if motor not in ("R", "Julia"):
+            return ""
+        try:
+            return _detect_engine_installations().get("r" if motor == "R" else "julia", {}).get("home", "") or ""
+        except Exception:
+            return ""
+
+    def _creador_accion(self, accion, body):
+        C = _creador
+        if not isinstance(body, dict):
+            raise C.CreadorError(400, "cuerpo_invalido", "Cuerpo inválido.")
+        if accion == "iniciar":
+            aj = self._ajustes_ai()
+            if aj is None:
+                return
+            nube = C.es_nube(aj["provider"], aj["endpoint"])
+            s = C.iniciar(nube, body.get("acepta_nube"))
+            self._send_json({"status": "ok", "estado": C.vista(s)})
+            return
+        if accion == "rollback":
+            # no necesita sesion: el respaldo en disco es la fuente (la sesion puede haber vencido)
+            r = C.revertir(_config, body.get("id_instalacion"), body.get("confirmo_rollback"))
+            _log.info("[Creador] rollback %s", r.get("id_instalacion"))
+            self._send_json(dict({"status": "ok"}, **r))
+            return
+        s = C.obtener(body.get("sesion"))
+        if accion == "install/preview":
+            self._send_json(dict({"status": "ok"}, **C.preparar_instalacion(s, _config)))
+        elif accion == "install":
+            r = C.instalar(s, _config, body.get("nonce"), body.get("proc_escrito"))
+            _log.info("[Creador] instalada %s (%s)", r.get("proc"), r.get("id_instalacion"))
+            self._send_json(dict({"status": "ok", "estado": C.vista(s)}, **r))
+        elif accion == "aprobar":
+            estado = C.aprobar(s, body.get("paso"), body, _config)
+            self._send_json({"status": "ok", "estado": estado})
+        elif accion == "nombre":
+            out = C.comprobar_nombre(s, body.get("proc"), _config)
+            self._send_json({"status": "ok", "libre": s.proc_libre, "resultado": C._resumen_salida(out),
+                             "estado": C.vista(s)})
+        elif accion == "entorno":
+            out = C.evaluar_entorno(s, body.get("paquetes"), _config)
+            self._send_json({"status": "ok", "resultado": C._resumen_salida(out), "estado": C.vista(s)})
+        elif accion == "stage":
+            hashes = C.stage(s, body.get("archivos"), _config)
+            self._send_json({"status": "ok", "sha256": hashes, "carpeta": s.carpeta, "estado": C.vista(s)})
+        elif accion == "archivos":
+            r = C.leer_archivos(s, _config)
+            self._send_json(dict({"status": "ok", "estado": C.vista(s)}, **r))
+        elif accion == "verify":
+            out = C.verificar(s, _config)
+            informe = None
+            try:
+                informe = json.loads(out.get("salida", ""))
+            except ValueError:
+                informe = None
+            self._send_json({"status": "ok", "ok": out.get("rc") == 0, "resultado": C._resumen_salida(out),
+                             "informe": informe, "estado": C.vista(s)})
+        elif accion == "test":
+            out = C.probar(s, body.get("confirmo_codigo"), body.get("sha256"),
+                           self._creador_home(s.motor), _config)
+            self._send_json({"status": "ok", "ok": out.get("rc") == 0, "resultado": C._resumen_salida(out),
+                             "estado": C.vista(s)})
+        elif accion == "cancelar":
+            C.cancelar(s)
+            self._send_json({"status": "ok"})
+        else:
+            raise C.CreadorError(404, "ruta_desconocida", "Ruta desconocida.")
 
     def _handle_show_taskpane(self):
         """POST /api/show-taskpane — señal del Ribbon para mostrar el TaskPane.
@@ -3143,82 +3361,6 @@ class NEVENHandler(BaseHTTPRequestHandler):
 """
         return prompt
 
-    def _handle_function_create(self, body: dict):
-        """POST /api/functions/create — guarda una nueva función en C:\\NEVEN\\functions\\
-
-        Llamado por el agente IA cuando el usuario aprueba crear una función nueva.
-        Body:
-            filename   : str — nombre del archivo, ej: "R4XCL-RG-2SLS.R"
-            code       : str — código R/Python/Julia completo de la función
-            language   : str — "r" | "python" | "julia"
-            description: str — descripción breve para el log
-        Returns:
-            {status, path, message}
-        """
-        filename    = body.get("filename", "").strip()
-        code        = body.get("code", "").strip()
-        language    = body.get("language", "r").lower()
-        description = body.get("description", "")
-
-        if not filename or not code:
-            self._send_error_json("'filename' y 'code' son requeridos.", 400)
-            return
-
-        # Validar extensión según lenguaje
-        ext_map = {"r": ".R", "python": ".py", "julia": ".jl"}
-        expected_ext = ext_map.get(language, ".R")
-        if not filename.endswith(expected_ext) and not filename.endswith(expected_ext.lower()):
-            self._send_error_json(
-                f"El filename '{filename}' debe terminar en '{expected_ext}' para lenguaje '{language}'.",
-                400
-            )
-            return
-
-        # Solo permitir nombres seguros (sin rutas relativas o absolutas)
-        import re as _re
-        if not _re.match(r'^[A-Za-z0-9_\-\.]+$', filename):
-            self._send_error_json(
-                f"Nombre de archivo inválido: '{filename}'. Solo se permiten letras, números, guiones y puntos.",
-                400
-            )
-            return
-
-        functions_dir = _config.get("functionsDir",
-                        _config.get("Standalone", {}).get("functionsDir", r"C:\NEVEN\functions"))
-        dest_path = os.path.join(functions_dir, filename)
-
-        # No sobreescribir funciones del sistema sin confirmación explícita
-        is_system = filename.startswith("R4XCL-") or filename.startswith("J4XCL-")
-        if os.path.exists(dest_path) and is_system:
-            self._send_error_json(
-                f"El archivo '{filename}' ya existe. Para sobreescribirlo, renombra el archivo nuevo.",
-                409
-            )
-            return
-
-        try:
-            with open(dest_path, "w", encoding="utf-8") as f:
-                f.write(code)
-
-            import logging as _log
-            _log.getLogger("neven.functions").info(
-                f"Función creada por el agente: {filename} ({len(code)} chars) — {description}"
-            )
-
-            self._send_json({
-                "status":   "ok",
-                "path":     dest_path,
-                "filename": filename,
-                "message":  (
-                    f"Función guardada en {dest_path}. "
-                    f"Reinicia NEVEN Studio para que aparezca en DataLab, "
-                    f"o usa =NevenX.R(\"{filename.replace('.R','').replace('R4XCL-RG-','MR_').replace('R4XCL-','')}\", Y, X, 1) "
-                    f"desde Excel directamente."
-                ),
-            })
-        except Exception as exc:
-            self._send_error_json(f"No se pudo guardar '{filename}': {exc}", 500)
-
     def _handle_sheet_analyze(self, body: dict):
         """POST /api/sheet/analyze — Analiza fórmulas Excel y retorna metadatos estructurados.
 
@@ -3324,7 +3466,16 @@ class NEVENHandler(BaseHTTPRequestHandler):
                 "Ruta no permitida: solo se puede guardar dentro de " + ", ".join(allowed_dirs), 403)
             return
         path = safe_path
-
+        # Accion manual del usuario (editor Run Script). Si sobrescribe un archivo de functions\\,
+        # primero se guarda una copia con SHA-256 en backup\\ (INV-SB-10). No comprueba Excel.
+        respaldo = None
+        try:
+            respaldo = _creador.respaldar_antes_de_guardar(_config, path)
+        except Exception as e:
+            _log.error(f"save_script: no se pudo respaldar {path}: {e}")
+            self._send_error_json(
+                f"No se guardo: no se pudo respaldar el archivo existente ({e}).", 500)
+            return
         try:
             # Crear directorio si no existe
             dirpath = _os.path.dirname(path)
@@ -3332,8 +3483,11 @@ class NEVENHandler(BaseHTTPRequestHandler):
                 _os.makedirs(dirpath, exist_ok=True)
             with open(path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(content)
-            self._send_json({"status": "ok", "path": path,
-                             "bytes": len(content.encode("utf-8"))})
+            resp = {"status": "ok", "path": path, "bytes": len(content.encode("utf-8"))}
+            if respaldo:
+                resp["respaldo"] = respaldo["respaldo"]
+                resp["respaldo_sha256"] = respaldo["sha256"]
+            self._send_json(resp)
         except PermissionError:
             self._send_error_json(f"Sin permiso para escribir en: {path}")
         except Exception as e:
@@ -4939,6 +5093,10 @@ else:
         key = body.get("key", "default")
         columns = body.get("columns", [])
         rows = body.get("rows", [])
+        if not _clave_bridge_valida(key):
+            self._send_json({"status": "error", "code": "clave_invalida",
+                             "message": "Clave de bridge invalida."}, 400)
+            return
         if not columns:
             self._send_error_json("Missing 'columns'")
             return
@@ -4946,6 +5104,10 @@ else:
         bridge_dir = os.path.join(os.path.dirname(static_dir), "bridge")
         os.makedirs(bridge_dir, exist_ok=True)
         filepath = os.path.join(bridge_dir, f"{key}.json")
+        if not _ruta_dentro_de(bridge_dir, filepath):
+            self._send_json({"status": "error", "code": "clave_invalida",
+                             "message": "Clave de bridge invalida."}, 400)
+            return
         data = {"columns": columns, "rows": rows, "timestamp": time.time(), "source": "excel"}
         with open(filepath, 'w', encoding='utf-8') as f:
             json.dump(data, f)
@@ -4955,6 +5117,10 @@ else:
         """TaskPane writes data to bridge buffer (TaskPane → Excel) via file."""
         key = body.get("key", "result")
         data = body.get("data")
+        if not _clave_bridge_valida(key):
+            self._send_json({"status": "error", "code": "clave_invalida",
+                             "message": "Clave de bridge invalida."}, 400)
+            return
         if data is None:
             self._send_error_json("Missing 'data'")
             return
@@ -4962,6 +5128,10 @@ else:
         bridge_dir = os.path.join(os.path.dirname(static_dir), "bridge")
         os.makedirs(bridge_dir, exist_ok=True)
         filepath = os.path.join(bridge_dir, f"{key}.json")
+        if not _ruta_dentro_de(bridge_dir, filepath):
+            self._send_json({"status": "error", "code": "clave_invalida",
+                             "message": "Clave de bridge invalida."}, 400)
+            return
         payload = {"data": data, "timestamp": time.time(), "source": "taskpane"}
         with open(filepath, 'w', encoding='utf-8') as f:
             json.dump(payload, f)
@@ -4989,6 +5159,16 @@ else:
             )
             return
 
+        # A-10: misma verificacion de sandbox que el XLL (lista de bloqueo por lenguaje).
+        if _sandbox_guard is None:
+            self._send_json({"status": "error", "code": "sandbox_no_disponible",
+                             "message": "La verificacion de seguridad no esta disponible."}, 503)
+            return
+        _ok, _why = _sandbox_guard.check_code(code, lang)
+        if not _ok:
+            _log.warning("[Sandbox] /api/%s bloqueado: %s", lang, _why)
+            self._send_json({"status": "error", "code": "sandbox_bloqueado", "message": _why}, 403)
+            return
         # Req 3.2 — optional timeout_ms
         timeout_ms = body.get("timeout_ms", 60_000)
 

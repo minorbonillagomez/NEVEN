@@ -272,7 +272,7 @@ componentes:
         "/api/db_connect":        "Conecta DB externa (postgresql, mysql, sqlite, sqlserver)"
         "/api/ai/chat":           "Proxea mensaje al LLM (LM Studio, Ollama, OpenAI, Azure)"
         "/api/ai/context":        "Recibe contexto de =NEVEN.IA.Contexto() desde Excel"
-        "/api/functions/create":  "Guarda nueva funcion .R/.py/.jl en functions_dir"
+        "/api/creador/*":         "Creador de funciones (SKILL neven-crear-funcion): info, iniciar, aprobar, nombre, entorno, stage, archivos, verify, test, cancelar, install/preview, install, rollback. Escribe en %USERPROFILE%/NEVEN-funciones/<Proc>/ (INV-SB-12) y, solo con install, en functions\ (INV-SB-10). /api/functions/create se retiro"
         "/api/engines/config":    "Escribe NEVEN.<Lang>.enabled en neven-config.json (lee con utf-8-sig como _detect_engine_installations, escribe UTF-8 sin BOM) y devuelve warnings por motor habilitado sin instalacion"
 
     flujo_datalab_run:
@@ -313,13 +313,15 @@ componentes:
 
       - id: INV-SB-02
         descripcion: >
-          _handle_save_script() y _handle_function_create() usan
-          open(path, 'w', encoding='utf-8', newline='\n') — UTF-8 SIN BOM.
-          Los archivos .R guardados desde Studio se despliegan directamente a
-          C:/NEVEN/functions/ y los carga ControlR. Un BOM romperia la carga.
+          _handle_save_script() usa open(path, 'w', encoding='utf-8', newline='\n') — UTF-8 SIN BOM.
+          (_handle_function_create se retiro: escribia directo en functions\ con el contrato antiguo.)
+          La preparacion del creador (creador_funciones.stage) escribe los .R como bytes ASCII
+          sin BOM y con LF, y el resto en UTF-8 sin BOM con LF. Los .R que se despliegan a
+          C:/NEVEN/functions/ los carga ControlR. Un BOM romperia la carga (INV-NX-01).
         como_verificar: >
           grep -n "open.*utf-8" startup/neven_http_server.py
-          # debe mostrar encoding='utf-8' en _handle_save_script y _handle_function_create
+          # debe mostrar encoding='utf-8' en _handle_save_script
+          python -m pytest tests/test_creador_seguridad_f1.py -q -k "bom or ascii"
 
       - id: INV-SB-03
         descripcion: >
@@ -346,7 +348,8 @@ componentes:
           Todo POST exige el secreto de sesion en la cabecera X-NEVEN-Token (HTTP 401 si falta)
           y Host/Origin locales (HTTP 403). El secreto se genera al arrancar el servidor y se publica
           en %LOCALAPPDATA%\NEVEN\session.token (clientes nativos) y como meta neven-token en el HTML
-          servido (TaskPane, via neven-auth.js). Sin CORS comodin. /api/save_script solo escribe dentro de
+          servido (TaskPane, via neven-auth.js). Sin CORS comodin. /api/functions/create se retiro (404);
+          el flujo de crear funciones es /api/creador/* (INV-SB-12). /api/save_script solo escribe dentro de
           functions\, workspace\ y Documents\NEVEN. Todo cliente nuevo de POST debe enviar el secreto. Riesgo residual (SEC-04): el secreto se inyecta en el HTML servido desde el origen 5555, asi que cualquier HTML de ese origen (viewers, graficos generados) puede leerlo. Al lanzar el servidor de audiolibros, el servidor pasa NEVEN_TOKEN_FILE (ruta del fichero de secreto) y NEVEN_STUDIO_PORT al hijo, y expone GET /api/audiobook/status con el estado en vivo (INV-AB-01..04 en P3).
         como_verificar: "Ver _guard_local, _guard_token, _resolve_save_path y src/tests/test_sec_01_03_http_security.py"
       - id: INV-SB-07
@@ -375,6 +378,62 @@ componentes:
           WaitNamedPipe y nunca abre el pipe: cerrar el cliente de la instancia primaria de un
           ControlR termina el proceso (controlr.cc). El taskkill del XLL (P1) no se toca.
         como_verificar: 'python -m pytest src/tests/test_studio_engine_relaunch.py -q'
+      - id: INV-SB-10
+        descripcion: >
+          Para una funcion propuesta por el agente, el servidor NUNCA escribe en functions\ sin confirmacion
+          del usuario, respaldo y Excel cerrado. El UNICO camino es POST /api/creador/install
+          (creador_funciones.instalar). Excepcion que NO es del agente: POST /api/save_script es la accion manual
+          del usuario en el editor Run Script; sobrescribe, no comprueba Excel (semantica sin cambios) y, si el
+          destino esta en functions\ y ya existe, guarda antes una copia con SHA-256 en
+          <NEVEN>\backup\guardar-<fecha>-<n>\ (creador_funciones.respaldar_antes_de_guardar); si no puede
+          respaldar, no guarda. install exige: sesion con todos los
+          pasos aprobados hasta la verificacion y archivos con el mismo sha256 que se verifico; vista previa
+          previa (install/preview) con la lista exacta de archivos, que devuelve un nonce de un solo uso (5
+          min, ligado a los hashes); el nombre de la funcion tecleado por el usuario; EXCEL.EXE cerrado
+          (se comprueba al inicio y antes de cada copia; si no se puede saber se asume abierto); que no exista
+          en functions\ ningun usr_<Proc>.* ni UC_<Proc>_* (sin importar mayusculas; no hay parametro para
+          forzar ni sobrescribir). Antes de copiar crea <NEVEN>\backup\creador-<fecha>-<Proc>\ con
+          manifest.json (SHA-256 de origen, destinos y listado previo de functions\) y copia de los archivos.
+          Copia por bytes con apertura exclusiva ('xb', nunca sobrescribe): el .R/.jl/.py primero y el sidecar
+          despues; verifica el hash de cada destino y, si algo falla, borra lo ya copiado. El .R se revisa
+          como ASCII sin BOM (INV-NX-01). Un candado impide dos instalaciones a la vez. POST
+          /api/creador/rollback (con Excel cerrado y confirmo_rollback) solo borra los dos archivos del
+          manifiesto si su sha256 no cambio y estan dentro de functions\; exige que el proc del manifiesto sea
+          valido (PROC_RE) e igual al del id_instalacion, sin vacios ni comodines; escribe rollback.json y no toca
+          nada mas. El servidor no reinicia Excel ni NEVEN: avisa que hay que cerrar y abrir Excel.
+        como_verificar: >
+          python -m pytest tests/test_creador_instalacion_f2.py tests/test_verificador_timeout_f2.py -q
+      - id: INV-SB-11
+        descripcion: >
+          Todo codigo recibido por /api/r, /api/python y /api/julia pasa por
+          sandbox_guard.check_code(codigo, lenguaje) (puerto de SandboxVerifier.cc) antes de
+          llegar al pipe: bloqueo = HTTP 403 code sandbox_bloqueado y el motor no recibe nada.
+          Data Lab (datalab_handler.validar_entradas) valida function_id, roles, columnas,
+          parametros y filter_clause y escapa comillas en R y SQL; el script R que arma el
+          servidor NO se pasa por la sandbox (usa assign/get/source propios). Si sandbox_guard no
+          se importa, esos endpoints fallan cerrado (503 / SANDBOX_UNAVAILABLE). Es una LISTA DE
+          BLOQUEO sobre texto, no un sandbox completo. Solo se relaja con una entrada nombrada en
+          sandbox_guard.EXCEPCIONES, con su prueba y su linea en SECURITY.md.
+        como_verificar: >
+          python -m pytest tests/test_sandbox_guard.py tests/test_sandbox_http_a10.py -q
+          python scripts/medir_sandbox.py   # corpus legitimo: casos bloqueados por regla
+      - id: INV-SB-12
+        descripcion: >
+          CREADOR DE FUNCIONES (SKILL neven-crear-funcion en el agente de Studio). El agente
+          nunca decide ni instala: el estado de los pasos vive en el servidor
+          (creador_funciones.SESIONES), solo POST /api/creador/aprobar avanza un paso y exige la
+          salida del paso; ningun texto del modelo, de celdas o del RAG avanza el estado ni
+          dispara ejecucion. La preparacion escribe solo en la carpeta NEVEN-funciones/<Proc>/ del
+          perfil del usuario (nombres exactos usr_/UC_/probar_, maximo 200 KB, 3 archivos,
+          marcador de sesion, tope de 3 correcciones). La prueba de referencia exige haber
+          mostrado el codigo, confirmo_codigo y los sha256 vistos, y corre con subprocess de lista
+          (sin shell), carpeta temporal y tiempo limite. Celdas (context) y fragmentos RAG se
+          delimitan como no confiables y el prompt lo advierte. La key del bridge
+          (^[A-Za-z0-9_.-]{1,64}$) y el prompt_id (^[A-Za-z0-9_-]{1,64}$) se validan. Con perfil
+          de nube la sesion exige acepta_nube:true. La instalacion en functions\ solo ocurre por
+          INV-SB-10.
+        como_verificar: >
+          python -m pytest tests/test_creador_inyeccion_f1.py tests/test_creador_flujo_f1.py tests/test_creador_seguridad_f1.py -q
 
     deploy:
       metodo: >
@@ -926,4 +985,7 @@ reglas_validador:
       - "INV-SB-03: _handle_query valida que SQL es SELECT/WITH/SHOW/DESCRIBE"
       - "INV-SB-07: una sola copia versionada del servidor (src/startup/)"
       - "INV-SB-08: pipe roto => redescubrir y reintentar una vez (DataLab y /api/{lang})"
+      - "INV-SB-11: codigo por HTTP pasa por sandbox_guard (tests/test_sandbox_guard.py, test_sandbox_http_a10.py)"
+      - "INV-SB-10: el servidor no escribe en functions\\ sin confirmacion, respaldo y Excel cerrado (tests/test_creador_instalacion_f2.py)"
+      - "INV-SB-12: creador de funciones (tests/test_creador_*_f1.py)"
       - "NEVEN Studio debe estar detenido antes de reemplazar los .py"

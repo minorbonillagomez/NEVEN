@@ -212,6 +212,78 @@ def get_skill_system_prompt(agent_id: str,
     return build_skill_prompt_section(skills, include_references=include_references)
 
 
+# ---------------------------------------------------------------------------
+# Carga "B" (sin truncar, bajo demanda) - usada por el creador de funciones.
+# La descripcion va siempre en el prompt; SKILL.md completo y cada referencia
+# solo cuando el usuario esta en el flujo de creacion.
+# ---------------------------------------------------------------------------
+
+_REF_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
+_SKILL_NAME_RE = re.compile(r"^[A-Za-z0-9_-]{1,60}$")
+
+
+def _leer_skill_md(skill_name: str) -> Optional[str]:
+    if not isinstance(skill_name, str) or not _SKILL_NAME_RE.match(skill_name):
+        return None
+    path = os.path.join(SKILLS_DIR, skill_name, "SKILL.md")
+    if not os.path.isfile(path):
+        return None
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return f.read()
+    except Exception as e:
+        _log.warning(f"Error leyendo skill {skill_name}: {e}")
+        return None
+
+
+def get_skill_description(skill_name: str) -> str:
+    """Descripcion del frontmatter ('' si no existe el skill)."""
+    content = _leer_skill_md(skill_name)
+    if content is None:
+        return ""
+    return str(parse_skill_frontmatter(content.replace("\r\n", "\n")).get("description", ""))
+
+
+def load_skill_full(skill_name: str) -> str:
+    """Cuerpo completo de SKILL.md (sin frontmatter, sin truncar). '' si no existe."""
+    content = _leer_skill_md(skill_name)
+    if content is None:
+        return ""
+    content = content.replace("\r\n", "\n")
+    body_match = re.search(r'^---\s*\n.*?\n---\s*\n(.*)$', content, re.DOTALL)
+    return (body_match.group(1) if body_match else content).strip()
+
+
+def load_skill_reference(skill_name: str, ref: str) -> str:
+    """Contenido de references/<ref>.md. '' si el nombre no es valido o no existe.
+
+    *ref* debe ser un nombre simple (sin separadores, sin extension).
+    """
+    if not (isinstance(skill_name, str) and _SKILL_NAME_RE.match(skill_name)):
+        return ""
+    if not (isinstance(ref, str) and _REF_RE.match(ref)):
+        return ""
+    path = os.path.join(SKILLS_DIR, skill_name, "references", ref + ".md")
+    if not os.path.isfile(path):
+        return ""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return f.read().replace("\r\n", "\n").strip()
+    except Exception as e:
+        _log.warning(f"Error leyendo referencia {skill_name}/{ref}: {e}")
+        return ""
+
+
+def build_skill_catalog_line(skill_name: str) -> str:
+    """Una linea de catalogo (nombre + descripcion) para el prompt normal."""
+    desc = get_skill_description(skill_name)
+    if not desc:
+        return ""
+    return (f"- SKILL disponible: {skill_name}. {desc} "
+            "El usuario inicia ese flujo con el boton 'Crear funcion NEVEN' de la pestana "
+            "Data IA; no lo inicies tu ni propongas instalar nada.")
+
+
 # Para testing
 if __name__ == "__main__":
     logging.basicConfig(level=logging.DEBUG)

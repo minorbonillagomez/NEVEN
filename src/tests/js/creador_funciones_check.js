@@ -1,0 +1,390 @@
+// NEVEN - Panel y tarjeta de "Crear funcion NEVEN" (INV-TF-07). Carga src/TaskPane/creador-funciones.js
+// en un contexto vm con un DOM simulado que REGISTRA toda asignacion a innerHTML y falla si el modulo
+// la usa. Tambien prueba que _markdownToHtml de datalab.js no deja pasar HTML del modelo.
+// Uso: node creador_funciones_check.js (codigo 0 = todo bien)
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const assert = require('assert');
+
+const TP = path.join(__dirname, '..', '..', 'TaskPane');
+const SRC = fs.readFileSync(path.join(TP, 'creador-funciones.js'), 'utf8');
+
+// ---- DOM simulado -------------------------------------------------------------------------
+const log = { innerHTML: [], elementos: [] };
+class Nodo {
+  constructor(tag) {
+    this.tag = tag; this.children = []; this.parentNode = null; this.attrs = {}; this.listeners = {};
+    this._texto = ''; this.className = ''; this.disabled = false; this.value = ''; this.style = {};
+    log.elementos.push(this);
+  }
+  set innerHTML(v) { log.innerHTML.push(String(v)); }
+  get innerHTML() { return ''; }
+  set textContent(v) { this.children = []; this._texto = String(v); }
+  get textContent() { return this._texto + this.children.map((c) => c.textContent).join(''); }
+  setAttribute(k, v) { this.attrs[k] = String(v); }
+  getAttribute(k) { return this.attrs[k]; }
+  appendChild(c) { if (c.parentNode) c.parentNode.removeChild(c); c.parentNode = this; this.children.push(c); return c; }
+  removeChild(c) { const i = this.children.indexOf(c); if (i >= 0) this.children.splice(i, 1); c.parentNode = null; return c; }
+  replaceChild(nuevo, viejo) {
+    const i = this.children.indexOf(viejo);
+    if (i < 0) throw new Error('replaceChild: no es hijo');
+    if (nuevo.parentNode) nuevo.parentNode.removeChild(nuevo);
+    nuevo.parentNode = this; this.children[i] = nuevo; viejo.parentNode = null; return viejo;
+  }
+  addEventListener(t, fn) { (this.listeners[t] = this.listeners[t] || []).push(fn); }
+  click() { if (this.disabled) return; (this.listeners.click || []).forEach((f) => f({ target: this })); }
+  querySelectorAll(sel) {
+    const m = sel.match(/^([a-z]+)\.([\w-]+)$/);
+    const out = [];
+    (function rec(n) {
+      n.children.forEach((c) => {
+        if (c.tag === m[1] && (c.className || '').split(' ').indexOf(m[2]) >= 0) out.push(c);
+        rec(c);
+      });
+    })(this);
+    return out;
+  }
+  todos() { const r = []; (function rec(n) { n.children.forEach((c) => { r.push(c); rec(c); }); })(this); return r; }
+  botones(texto) { return this.todos().filter((n) => n.tag === 'button' && n.textContent.indexOf(texto) >= 0); }
+  boton(texto) { const b = this.botones(texto); assert.ok(b.length >= 1, 'no hay boton: ' + texto); return b[0]; }
+}
+const documento = { createElement: (t) => new Nodo(t) };
+
+function cargar() {
+  const sandbox = { document: documento, Promise: Promise, console: console, Object: Object, JSON: JSON };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(SRC, sandbox, { filename: 'creador-funciones.js' });
+  return sandbox.NEVENCreador;
+}
+const eq = (a, b, m) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b), m);
+const tick = () => new Promise((r) => setImmediate(r));
+async function vaciarCola() { for (let i = 0; i < 8; i++) await tick(); }
+
+function estadoBase(extra) {
+  return Object.assign({
+    sesion: 'a'.repeat(32), paso: 'pedido', pasos: ['pedido', 'nombre', 'librerias', 'firma', 'archivos', 'prueba',
+      'verificacion', 'instalacion'], aprobados: [], proc: null, motor: null, iteracion: 0, max_iteraciones: 3,
+    nube: false, carpeta: null, archivos: {}, salidas: {}
+  }, extra || {});
+}
+function apiFalsa(opts) {
+  opts = opts || {};
+  const calls = [];
+  let estado = estadoBase(opts.estado);
+  return {
+    calls,
+    info() { calls.push(['info']); return Promise.resolve({ status: 'ok', nube: !!opts.nube, aviso_nube: opts.nube ? 'Sus datos salen del equipo.' : '', max_iteraciones: 3 }); },
+    post(accion, cuerpo) {
+      calls.push([accion, cuerpo]);
+      if (opts.respuestas && opts.respuestas[accion]) {
+        const r = opts.respuestas[accion](cuerpo);
+        if (r && r.estado) estado = r.estado;
+        return Promise.resolve(Object.assign({ status: 'ok', estado: estado }, r));
+      }
+      return Promise.resolve({ status: 'ok', estado: estado });
+    }
+  };
+}
+const tarjetaHtml = (pq) => {
+  const raiz = new Nodo('div'); const pre = new Nodo('pre'); const code = new Nodo('code');
+  code.className = 'language-neven-funcion-paquete'; code.textContent = typeof pq === 'string' ? pq : JSON.stringify(pq);
+  pre.appendChild(code); raiz.appendChild(pre); return raiz;
+};
+const paqueteBueno = (extra) => Object.assign({
+  proc: 'MiFuncion', motor: 'Python', descripcion: 'Suma dos columnas',
+  archivos: [{ nombre: 'usr_MiFuncion.py', contenido: 'x=1' }, { nombre: 'UC_MiFuncion_Python.json', contenido: '{}' },
+    { nombre: 'probar_MiFuncion.py', contenido: 'y=2' }]
+}, extra || {});
+
+let casos = 0;
+async function caso(nombre, fn) {
+  log.innerHTML.length = 0;
+  await fn();
+  eq(log.innerHTML, [], nombre + ': el modulo asigno innerHTML');
+  casos++;
+  console.log('ok  ' + nombre);
+}
+
+(async function main() {
+  const M = cargar();
+
+  await caso('el codigo fuente no usa APIs que interpretan HTML', async () => {
+    ['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'document.write', 'eval(', 'new Function', 'srcdoc'].forEach((p) => {
+      assert.ok(SRC.indexOf(p) < 0, 'el modulo contiene ' + p);
+    });
+  });
+
+  await caso('tarjeta: HTML del modelo queda como texto', async () => {
+    const raiz = tarjetaHtml(paqueteBueno({ descripcion: '<img src=x onerror=alert(1)>' }));
+    assert.strictEqual(M.hidratarBloques(raiz, { document: documento }), 1);
+    const todos = raiz.todos();
+    assert.ok(todos.every((n) => n.tag !== 'img' && n.tag !== 'script'), 'se creo un elemento img/script');
+    assert.ok(raiz.textContent.indexOf('<img src=x onerror=alert(1)>') >= 0, 'la descripcion debe verse como texto');
+    assert.ok(raiz.querySelectorAll('code.language-neven-funcion-paquete').length === 0, 'el bloque se reemplazo');
+  });
+
+  await caso('tarjeta: proc con HTML o invalido deja el bloque inerte', async () => {
+    for (const proc of ['<script>alert(1)</script>', 'a', 'Ab-c', 'A'.repeat(41), '']) {
+      const raiz = tarjetaHtml(paqueteBueno({ proc: proc }));
+      assert.strictEqual(M.hidratarBloques(raiz, { document: documento }), 0, proc);
+      assert.strictEqual(raiz.querySelectorAll('code.language-neven-funcion-paquete').length, 1);
+    }
+  });
+
+  await caso('tarjeta: JSON roto, gigante o de forma incorrecta no lanza excepcion', async () => {
+    const casosMalos = ['{no es json', '', '[]', 'null', '"x"', 'x'.repeat(900000),
+      JSON.stringify(paqueteBueno({ archivos: [] })), JSON.stringify(paqueteBueno({ motor: 'Perl' })),
+      JSON.stringify(paqueteBueno({ archivos: [{ nombre: 'a', contenido: 'x'.repeat(200001) }, { nombre: 'b', contenido: '' }, { nombre: 'c', contenido: '' }] })),
+      JSON.stringify(paqueteBueno({ archivos: [{ nombre: 5, contenido: '' }, { nombre: 'b', contenido: '' }, { nombre: 'c', contenido: '' }] }))];
+    for (const t of casosMalos) {
+      const raiz = tarjetaHtml(t);
+      assert.strictEqual(M.hidratarBloques(raiz, { document: documento }), 0);
+    }
+    assert.strictEqual(M.hidratarBloques(null), 0);
+    assert.strictEqual(M.hidratarBloques({}), 0);
+  });
+
+  await caso('tarjeta: no envia nada hasta el clic', async () => {
+    const raiz = tarjetaHtml(paqueteBueno());
+    let llamadas = 0;
+    M.hidratarBloques(raiz, { document: documento, onPreparar: () => { llamadas++; return Promise.resolve({ mensaje: 'ok' }); } });
+    await vaciarCola();
+    assert.strictEqual(llamadas, 0, 'se llamo sin clic');
+    raiz.boton('Preparar archivos').click();
+    await vaciarCola();
+    assert.strictEqual(llamadas, 1);
+    assert.ok(raiz.textContent.indexOf('ok') >= 0);
+  });
+
+  await caso('panel: con perfil local no pide aviso y cada paso exige su clic', async () => {
+    const api = apiFalsa({ nube: false });
+    const cont = new Nodo('div'); let chat = 0;
+    const p = M.crearPanel(cont, api, { document: documento, enviarAlChat: () => { chat++; } });
+    await vaciarCola();
+    eq(api.calls, [], 'no hay llamadas antes del primer clic');
+    cont.boton('Crear función NEVEN').click();
+    await vaciarCola();
+    eq(api.calls.map((c) => c[0]), ['info', 'iniciar']);
+    eq(api.calls[1][1], {}, 'sin aviso de nube no se envia acepta_nube');
+    assert.ok(cont.textContent.indexOf('1. Pedido ← paso actual') >= 0);
+    assert.strictEqual(p.sesion(), 'a'.repeat(32));
+    // sin clic en "Aprobar" no se aprueba nada
+    await vaciarCola();
+    assert.ok(!api.calls.some((c) => c[0] === 'aprobar'));
+    cont.todos().filter((n) => n.tag === 'textarea')[0].value = 'Una funcion';
+    cont.boton('Aprobar el pedido').click();
+    await vaciarCola();
+    const ap = api.calls.filter((c) => c[0] === 'aprobar');
+    assert.strictEqual(ap.length, 1);
+    assert.strictEqual(ap[0][1].paso, 'pedido'); assert.strictEqual(ap[0][1].sesion, 'a'.repeat(32));
+    assert.strictEqual(chat, 0, 'el panel no envia nada al chat por su cuenta');
+  });
+
+  await caso('nube: ningun envio ni chat antes de "Acepto"', async () => {
+    const api = apiFalsa({ nube: true }); const cont = new Nodo('div'); let chat = 0;
+    M.crearPanel(cont, api, { document: documento, enviarAlChat: () => { chat++; } });
+    cont.boton('Crear función NEVEN').click();
+    await vaciarCola();
+    eq(api.calls.map((c) => c[0]), ['info'], 'solo se consulta info, no se inicia');
+    assert.ok(cont.textContent.indexOf('Sus datos salen del equipo.') >= 0);
+    cont.boton('Cancelar').click();
+    await vaciarCola();
+    eq(api.calls.map((c) => c[0]), ['info']);
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    cont.boton('Acepto').click(); await vaciarCola();
+    eq(api.calls.map((c) => c[0]), ['info', 'info', 'iniciar']);
+    eq(api.calls[2][1], { acepta_nube: true });
+    assert.strictEqual(chat, 0);
+  });
+
+  await caso('prueba: no se ejecuta sin pasar por el modal y su clic final', async () => {
+    const archivos = [{ nombre: 'usr_MiFuncion.py', contenido: 'print(1)', sha256: 'h1', bytes: 8 },
+      { nombre: 'probar_MiFuncion.py', contenido: 'print(2)', sha256: 'h2', bytes: 8 }];
+    const api = apiFalsa({ estado: { paso: 'prueba', aprobados: ['pedido', 'nombre', 'librerias', 'firma', 'archivos'], proc: 'MiFuncion', motor: 'Python', archivos: { a: 'h1' } },
+      respuestas: { archivos: () => ({ archivos: archivos }) } });
+    const cont = new Nodo('div');
+    M.crearPanel(cont, api, { document: documento });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    cont.boton('Ejecutar prueba…').click(); await vaciarCola();
+    assert.ok(!api.calls.some((c) => c[0] === 'test'), 'la prueba se envio al abrir el modal');
+    assert.ok(cont.textContent.indexOf('print(1)') >= 0 && cont.textContent.indexOf('print(2)') >= 0, 'el modal muestra el codigo completo');
+    cont.boton('Cancelar').click(); await vaciarCola();
+    assert.ok(!api.calls.some((c) => c[0] === 'test'), 'cancelar no ejecuta');
+    cont.boton('Ejecutar prueba…').click(); await vaciarCola();
+    const finales = cont.botones('Ejecutar prueba').filter((b) => b.textContent === 'Ejecutar prueba');
+    assert.strictEqual(finales.length, 1);
+    finales[0].click(); await vaciarCola();
+    const t = api.calls.filter((c) => c[0] === 'test');
+    assert.strictEqual(t.length, 1);
+    assert.strictEqual(t[0][1].confirmo_codigo, true);
+    eq(t[0][1].sha256, { 'usr_MiFuncion.py': 'h1', 'probar_MiFuncion.py': 'h2' });
+  });
+
+  await caso('tope de correcciones deshabilita el boton', async () => {
+    for (const [it, esperado] of [[0, false], [2, false], [3, true]]) {
+      const api = apiFalsa({ estado: { paso: 'archivos', iteracion: it, proc: 'MiFuncion', motor: 'Python', aprobados: ['pedido', 'nombre', 'librerias', 'firma'] } });
+      const cont = new Nodo('div'); let enviados = 0;
+      M.crearPanel(cont, api, { document: documento, enviarAlChat: () => { enviados++; } });
+      cont.boton('Crear función NEVEN').click(); await vaciarCola();
+      const b = cont.boton('Pedir corrección al agente');
+      assert.strictEqual(b.disabled, esperado, 'iteracion ' + it);
+      b.click();
+      assert.strictEqual(enviados, esperado ? 0 : 1);
+      assert.ok(cont.textContent.indexOf('Correcciones: ' + it + ' de 3') >= 0);
+    }
+  });
+
+  await caso('salidas del servidor y codigo se pintan como texto', async () => {
+    const mala = '<script>alert(1)</script><img src=x onerror=alert(2)>';
+    const api = apiFalsa({ estado: { paso: 'verificacion', proc: 'MiFuncion', motor: 'Python', aprobados: [], salidas: { verificacion: { rc: 1, salida: mala, tiempo_s: 1, agotado: false } } } });
+    const cont = new Nodo('div');
+    M.crearPanel(cont, api, { document: documento });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    assert.ok(cont.textContent.indexOf(mala) >= 0);
+    assert.ok(cont.todos().every((n) => n.tag !== 'script' && n.tag !== 'img'));
+  });
+
+  await caso('cargarPaquete: exige sesion, paso correcto y mismo nombre/motor', async () => {
+    const api = apiFalsa({ estado: { paso: 'archivos', proc: 'MiFuncion', motor: 'Python', aprobados: [] } });
+    const cont = new Nodo('div');
+    const p = M.crearPanel(cont, api, { document: documento });
+    await assert.rejects(p.cargarPaquete(paqueteBueno()), /Inicie primero/);
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    await assert.rejects(p.cargarPaquete(paqueteBueno({ proc: 'Otra' })), /no coincide/);
+    await assert.rejects(p.cargarPaquete(paqueteBueno({ motor: 'R' })), /no coincide/);
+    assert.ok(!api.calls.some((c) => c[0] === 'stage'));
+    await p.cargarPaquete(paqueteBueno());
+    assert.strictEqual(api.calls.filter((c) => c[0] === 'stage').length, 1);
+  });
+
+  await caso('crearApi convierte errores del servidor en excepciones', async () => {
+    const api = M.crearApi((u, o) => Promise.resolve({ ok: false, status: 409, json: () => Promise.resolve({ status: 'error', code: 'x', message: 'no' }) }), 'http://h');
+    await assert.rejects(api.post('aprobar', {}), /no/);
+    const api2 = M.crearApi((u, o) => { assert.strictEqual(u, 'http://h/api/creador/info'); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ status: 'ok', nube: false }) }); }, 'http://h');
+    assert.strictEqual((await api2.info()).nube, false);
+  });
+
+  // ---- instalacion y rollback ----------------------------------------------------------------
+  const previewBase = (extra) => Object.assign({
+    status: 'ok', proc: 'MiFuncion', puede_instalar: true, excel_abierto: false, ya_existe: [], nonce: 'n'.repeat(32),
+    archivos: [{ nombre: 'usr_MiFuncion.py', destino: 'C:\\NEVEN\\functions\\usr_MiFuncion.py', bytes: 10, sha256: 'a'.repeat(64) },
+      { nombre: 'UC_MiFuncion_Python.json', destino: 'C:\\NEVEN\\functions\\UC_MiFuncion_Python.json', bytes: 20, sha256: 'b'.repeat(64) }],
+    verificador: { rc: 0, salida: 'VERIFICADO', agotado: false }, prueba: { rc: 0, salida: 'PRUEBA OK', agotado: false },
+    aviso_reinicio: 'Cierre Excel y vuelva a abrirlo: NEVEN registra las funciones solo al abrirlo.',
+    aviso_no_reemplaza: 'No se reemplaza nada.', carpeta_respaldo: 'C:\\NEVEN\\backup'
+  }, extra || {});
+  const panelInstalacion = async (previewResp) => {
+    const api = apiFalsa({
+      estado: { paso: 'instalacion', proc: 'MiFuncion', motor: 'Python', carpeta: 'C:\\x',
+        aprobados: ['pedido', 'nombre', 'librerias', 'firma', 'archivos', 'prueba', 'verificacion'] },
+      respuestas: {
+        'install/preview': () => previewResp,
+        install: () => ({ id_instalacion: 'creador-20261217-100000-MiFuncion', proc: 'MiFuncion', respaldo: 'C:\\NEVEN\\backup\\creador-20261217-100000-MiFuncion',
+          archivos: previewResp.archivos, aviso_reinicio: previewResp.aviso_reinicio, formulas_de_prueba: ['=P.MiFuncion(,,,,,0)'] }),
+        rollback: () => ({ borrados: [] })
+      }
+    });
+    const cont = new Nodo('div');
+    M.crearPanel(cont, api, { document: documento });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    return { api, cont };
+  };
+
+  await caso('instalacion: el modal muestra todos los archivos y el aviso de reinicio; Instalar exige el nombre exacto', async () => {
+    const { api, cont } = await panelInstalacion(previewBase());
+    assert.ok(!api.calls.some((c) => c[0] === 'install/preview'), 'no se pide la vista previa sin clic');
+    cont.boton('Preparar instalación').click(); await vaciarCola();
+    const txt = cont.textContent;
+    assert.ok(txt.indexOf('usr_MiFuncion.py') >= 0 && txt.indexOf('UC_MiFuncion_Python.json') >= 0);
+    assert.ok(txt.indexOf('a'.repeat(64)) >= 0 && txt.indexOf('VERIFICADO') >= 0 && txt.indexOf('PRUEBA OK') >= 0);
+    assert.ok(txt.indexOf('vuelva a abrirlo') >= 0 && txt.indexOf('No se reemplaza nada') >= 0);
+    const inst = cont.boton('Instalar');
+    const campo = cont.todos().filter((n) => n.tag === 'input').pop();
+    assert.strictEqual(inst.disabled, true, 'deshabilitado sin nombre');
+    campo.value = 'mifuncion'; (campo.listeners.input || []).forEach((f) => f());
+    assert.strictEqual(inst.disabled, true, 'nombre incorrecto');
+    inst.click(); await vaciarCola();
+    assert.ok(!api.calls.some((c) => c[0] === 'install'), 'no se instala con el nombre mal');
+    campo.value = 'MiFuncion'; (campo.listeners.input || []).forEach((f) => f());
+    assert.strictEqual(inst.disabled, false);
+    assert.ok(!api.calls.some((c) => c[0] === 'install'), 'aun no hay clic');
+    inst.click(); await vaciarCola();
+    const ins = api.calls.filter((c) => c[0] === 'install');
+    assert.strictEqual(ins.length, 1);
+    assert.strictEqual(ins[0][1].proc_escrito, 'MiFuncion'); assert.strictEqual(ins[0][1].nonce, 'n'.repeat(32));
+    assert.ok(cont.textContent.indexOf('Función instalada: MiFuncion') >= 0 && cont.textContent.indexOf('vuelva a abrirlo') >= 0);
+  });
+
+  await caso('instalacion: con Excel abierto, sin nonce o con choque, Instalar sigue deshabilitado', async () => {
+    for (const extra of [{ excel_abierto: true }, { nonce: '' }, { puede_instalar: false, ya_existe: ['usr_MiFuncion.R'] }]) {
+      const { api, cont } = await panelInstalacion(previewBase(extra));
+      cont.boton('Preparar instalación').click(); await vaciarCola();
+      const inst = cont.boton('Instalar');
+      const campo = cont.todos().filter((n) => n.tag === 'input').pop();
+      campo.value = 'MiFuncion'; (campo.listeners.input || []).forEach((f) => f());
+      assert.strictEqual(inst.disabled, true, JSON.stringify(extra));
+      inst.click(); await vaciarCola();
+      assert.ok(!api.calls.some((c) => c[0] === 'install'));
+    }
+    const { cont } = await panelInstalacion(previewBase({ excel_abierto: true }));
+    cont.boton('Preparar instalación').click(); await vaciarCola();
+    assert.ok(cont.textContent.indexOf('Excel está abierto') >= 0);
+  });
+
+  await caso('rollback: exige su propio clic de confirmacion', async () => {
+    const { api, cont } = await panelInstalacion(previewBase());
+    cont.boton('Preparar instalación').click(); await vaciarCola();
+    const campo = cont.todos().filter((n) => n.tag === 'input').pop();
+    campo.value = 'MiFuncion'; (campo.listeners.input || []).forEach((f) => f());
+    cont.boton('Instalar').click(); await vaciarCola();
+    cont.boton('Deshacer (rollback)').click(); await vaciarCola();
+    assert.ok(!api.calls.some((c) => c[0] === 'rollback'), 'el primer clic solo pide confirmar');
+    assert.ok(cont.textContent.indexOf('Se borrarán solo estos dos archivos') >= 0);
+    cont.boton('Cancelar').click(); await vaciarCola();
+    assert.ok(!api.calls.some((c) => c[0] === 'rollback'));
+    cont.boton('Deshacer (rollback)').click(); await vaciarCola();
+    cont.boton('Confirmar deshacer').click(); await vaciarCola();
+    const rb = api.calls.filter((c) => c[0] === 'rollback');
+    assert.strictEqual(rb.length, 1);
+    assert.strictEqual(rb[0][1].confirmo_rollback, true);
+    assert.strictEqual(rb[0][1].id_instalacion, 'creador-20261217-100000-MiFuncion');
+    assert.ok(cont.textContent.indexOf('Instalación revertida') >= 0);
+  });
+
+  await caso('instalacion: rutas y hashes del servidor se pintan como texto', async () => {
+    const mala = '<img src=x onerror=alert(1)>';
+    const { cont } = await panelInstalacion(previewBase({ archivos: [{ nombre: 'a', destino: mala, bytes: 1, sha256: mala }], verificador: { rc: 0, salida: mala } }));
+    cont.boton('Preparar instalación').click(); await vaciarCola();
+    assert.ok(cont.textContent.indexOf(mala) >= 0);
+    assert.ok(cont.todos().every((n) => n.tag !== 'img' && n.tag !== 'script'));
+  });
+
+  // ---- _markdownToHtml de datalab.js: no deja pasar HTML del modelo --------------------------
+  await caso('_markdownToHtml escapa el HTML del asistente', async () => {
+    const dl = fs.readFileSync(path.join(TP, 'datalab.js'), 'utf8');
+    const a = dl.indexOf('function _markdownToHtml(md)');
+    const b = dl.indexOf('// Task 8.22');
+    assert.ok(a > 0 && b > a);
+    const ctx = { console: console, btoa: (s) => Buffer.from(s, 'binary').toString('base64'), unescape: unescape, encodeURIComponent: encodeURIComponent };
+    vm.createContext(ctx);
+    vm.runInContext(dl.slice(a, b), ctx);
+    const md = ctx._markdownToHtml;
+    const mal = '<img src=x onerror=alert(1)>';
+    const vectores = [mal, '# ' + mal, '- ' + mal, '| a |\n|---|\n| ' + mal + ' |', '**' + mal + '**', '$$' + mal + '$$', '$' + mal + '\\alpha$',
+      '```js\n' + mal + '\n```', '```neven-funcion-paquete\n{"proc":"X","descripcion":"' + mal + '"}\n```', '`' + mal + '`'];
+    vectores.forEach((v) => {
+      const html = md(v);
+      assert.ok(!/<img\b/i.test(html), 'img sin escapar en: ' + v + ' -> ' + html);
+      assert.ok(!/<script\b/i.test(html));
+    });
+    const bloque = md('```neven-funcion-paquete\n{"proc":"X"}\n```');
+    assert.ok(bloque.indexOf('class="language-neven-funcion-paquete"') >= 0, 'el bloque con guiones debe salir como <code>');
+    assert.ok(bloque.indexOf('{"proc":"X"}') >= 0);
+    assert.ok(md('x\n```neven-create-function\n{"a":1}\n```').indexOf('_renderCreateFunctionBlock') < 0);
+  });
+
+  console.log('\n' + casos + ' casos OK');
+})().catch((e) => { console.error('FALLA:', e && e.stack || e); process.exit(1); });

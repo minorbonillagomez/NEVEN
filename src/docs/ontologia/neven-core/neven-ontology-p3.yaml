@@ -458,6 +458,20 @@ componentes:
         como_verificar: >
           python -m pytest tests/test_html_sandbox_a08.py  # y node tests/js/html_sandbox_check.js
 
+      - id: INV-TF-07
+        descripcion: >
+          PANEL Y TARJETA DE CREAR FUNCION. TaskPane/creador-funciones.js pinta con
+          textContent/createElement todo texto que viene del modelo, de los archivos, del
+          verificador o de la prueba; no usa innerHTML, insertAdjacentHTML, document.write ni
+          eval. El bloque neven-funcion-paquete (valla de codigo del chat) solo informa: la
+          tarjeta lo lee del <code> ya pintado (NEVENCreador.hidratarBloques) y solo envia algo
+          al servidor cuando el usuario pulsa su boton. Cada paso exige su clic; la prueba solo
+          se envia desde el modal que muestra el codigo completo; con perfil de nube nada se
+          envia antes de "Acepto". La instalacion exige el modal con la lista exacta de archivos, el nombre tecleado y Excel cerrado (Instalar queda deshabilitado si no); deshacer pide su propia confirmacion. Ningun HTML del modelo se inserta fuera de NEVENHtmlSandbox
+          (INV-TF-05). _markdownToHtml escapa el HTML del asistente (incluido el fallback de KaTeX).
+        como_verificar: >
+          node tests/js/creador_funciones_check.js
+          python -m pytest tests/test_creador_cliente_f1.py -q
       - id: INV-TF-06
         descripcion: >
           PESTANA VISOR (D11). visor.js lista GET /api/visor/list, baja con

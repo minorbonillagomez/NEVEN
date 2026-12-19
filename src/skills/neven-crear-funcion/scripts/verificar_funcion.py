@@ -335,7 +335,29 @@ def revisar_sidecars(nuevos, sidecars, funcs, codigo, ids_previos, errores):
     return sidecars
 
 
-def correr_simulador(src, motores, a_exes, sysimage, tmp):
+# Limite propio del simulador: menor que el de quien llama a este script (120 s en Studio).
+TIMEOUT_SIMULADOR_S = 100
+
+
+def matar_arbol(p):
+    """Mata el proceso y sus descendientes (Rscript, julia, python hijos), no solo el padre."""
+    try:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], stdin=subprocess.DEVNULL,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        else:
+            import signal
+            os.killpg(os.getpgid(p.pid), signal.SIGKILL)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    try:
+        p.kill()
+    except OSError:
+        pass
+
+
+def correr_simulador(src, motores, a_exes, sysimage, tmp, timeout=None):
     salida = os.path.join(tmp, "sim_out")
     cmd = [sys.executable, os.path.join(src, "scripts", "simular_registro.py"), "--repo-root", os.path.dirname(src),
            "--out", salida, "--solo", ",".join(motores), "--estricto"]
@@ -347,9 +369,22 @@ def correr_simulador(src, motores, a_exes, sysimage, tmp):
         cmd += ["--python", a_exes["P"]]
     # -J solo si la imagen opcional existe en la instalacion; si no, --sysimage "" para que el simulador no use la de C:\NEVEN
     cmd += ["--sysimage", sysimage if sysimage and os.path.isfile(sysimage) else ""]
-    p = subprocess.run(cmd, capture_output=True, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    limite = TIMEOUT_SIMULADOR_S if timeout is None else timeout
+    kw = {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)} if os.name == "nt" else {"start_new_session": True}
+    p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         env=dict(os.environ, PYTHONIOENCODING="utf-8"), **kw)
+    try:
+        out, err = p.communicate(timeout=limite)
+    except subprocess.TimeoutExpired:
+        matar_arbol(p)
+        try:
+            out, err = p.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            out, err = b"", b""
+        sal = (out + err).decode("utf-8", errors="replace")
+        return None, -1, sal + "\n[tiempo limite agotado: %s s; se detuvo el simulador y sus procesos hijos]" % limite
     rj = os.path.join(salida, "simulacion_registro.json")
-    sal = (p.stdout + p.stderr).decode("utf-8", errors="replace")
+    sal = (out + err).decode("utf-8", errors="replace")
     if not os.path.isfile(rj):
         return None, p.returncode, sal
     with open(rj, encoding="utf-8") as f:

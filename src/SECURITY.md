@@ -209,6 +209,102 @@ Tiempo de respuesta esperado: 48-72 horas.
 
 ---
 
+## Sandbox en el servidor de Studio (A-10)
+
+Hasta esta version la verificacion de sandbox de `SandboxVerifier.cc` solo protegia las funciones del XLL.
+Por HTTP, `/api/r`, `/api/python`, `/api/julia` y Data Lab ejecutaban el codigo sin esa capa. Ahora:
+
+- `startup/sandbox_guard.py` porta `SandboxVerifier.cc` e `InputSanitizer.cc` a Python. Cada solicitud a
+  `/api/r|python|julia` pasa por `check_code(codigo, lenguaje)`; si se bloquea, el servidor responde HTTP 403
+  (`sandbox_bloqueado`) y el motor no recibe nada. Si el modulo no se puede importar, esos endpoints responden 503
+  (falla cerrado). No hay interruptor por HTTP para apagarlo.
+- Desviacion deliberada frente al C++: por HTTP el lenguaje se conoce, asi que se aplica solo la lista de ese
+  lenguaje y las heuristicas que lo citan (por ejemplo `eval(` se bloquea en Julia y Python, no en R).
+  `check_code(codigo, None)` aplica todo, como el C++.
+- Data Lab (`validar_entradas` en `datalab_handler.py`): `function_id` (`^[A-Za-z0-9_.-]{1,80}$`), roles, nombres de columna
+  (sin caracteres de control, maximo 256), nombres y valores de parametros (los textos pasan por `check_code`) y
+  `filter_clause` (una sola expresion de condicion: sin `;`, comentarios, subconsultas ni lectura de archivos). Las
+  comillas y barras de los nombres de columna y de los textos se escapan al armar el script R y el SQL. El script R que
+  arma el servidor no se pasa por la sandbox (usa `source`, `assign` y `get` propios).
+- Limite: es una lista de bloqueo sobre texto, no un sandbox completo. Un atacante decidido puede evadirla.
+- Excepciones aplicadas: ninguna. La medicion (`scripts/medir_sandbox.py`) muestra que el codigo de la galeria de
+  graficos (scripts de anyplot que usan `library()`, `Sys.getenv`, `ENV`, `importlib`) y algunos ejemplos de
+  `libreria/EJEMPLOS` se bloquearian; el detalle y las opciones estan en el informe de la tarea. Mientras el autor no
+  apruebe una lista de excepciones acotada, no se relaja ninguna regla.
+
+## Modo creacion de funciones (agente de Studio)
+
+El boton «Crear funcion NEVEN» de la pestana Data IA lleva al usuario por ocho pasos con el SKILL
+`neven-crear-funcion`. El agente (el modelo) nunca decide ni instala: el estado lo lleva el servidor y cada paso lo
+aprueba el usuario con un clic.
+
+- Que sale del equipo: con un perfil de IA en la nube (Azure, OpenRouter, OpenAI o un endpoint no local) viajan al
+  proveedor la descripcion de la funcion, el SKILL y sus referencias, el codigo preparado, las salidas del verificador y
+  de la prueba y las celdas que el usuario comparta. El panel muestra un aviso explicito y no se envia nada hasta
+  que el usuario pulsa «Acepto»; el servidor tambien lo exige (`acepta_nube`). Con un perfil local (LM Studio, Ollama,
+  loopback) no hay aviso y nada sale del equipo.
+- Contenido no confiable: las celdas, los fragmentos de libros (RAG), las salidas de programas y el codigo del usuario
+  entran al prompt entre delimitadores `<<<DATOS_NO_CONFIABLES:...>>>` y el prompt avisa al modelo que son datos. El
+  servidor nunca ejecuta instrucciones que vengan de ese contenido ni del texto del modelo.
+- Escritura: en la carpeta de preparacion `%USERPROFILE%\NEVEN-funciones\<Proc>\` y, solo con la instalacion
+  (siguiente seccion), en `C:\NEVEN\functions`.
+- Prueba de referencia: solo despues de mostrar el codigo completo y con un clic explicito del usuario; subprocess
+  sin shell, carpeta temporal, tiempo limite, entorno minimo (sin variables de claves).
+- Cerrado ademas: `key` del bridge y `prompt_id` se validan (antes permitian `..`), y el HTML del asistente se
+  pinta escapado (el fallback de KaTeX de `_markdownToHtml` insertaba el LaTeX sin escapar).
+- Se retiro `/api/functions/create`, que escribia directo en `functions\` con el contrato antiguo.
+
+## Instalacion de funciones por el agente
+
+El ultimo paso del modo creacion copia dos archivos a `C:\NEVEN\functions`: el codigo (`usr_<Proc>.R|.jl|.py`) y su
+sidecar (`UC_<Proc>_<Motor>.json`). Para una funcion propuesta por el agente es el UNICO camino por el que el servidor
+de Studio escribe en esa carpeta (INV-SB-10). Hay otra via, que no es del agente: `/api/save_script`, la accion manual
+del usuario en el editor Run Script (ver «Excepcion: guardar desde el editor»).
+
+- Que hace: muestra al usuario la lista exacta de archivos con su SHA-256, el resultado del verificador y de la
+  prueba y el aviso de reinicio de Excel. El usuario debe teclear el nombre de la funcion y pulsar «Instalar». Cada
+  vista previa genera una confirmacion de un solo uso (5 minutos, ligada a los hashes).
+- Que exige el servidor: Excel cerrado (al inicio y antes de cada copia; si no puede saberlo, asume que esta abierto),
+  que no exista ningun `usr_<Proc>.*` ni `UC_<Proc>_*` en `functions` (sin importar mayusculas) y que los archivos
+  sean los mismos que se verificaron. No hay parametro para sobrescribir.
+- Respaldo: antes de copiar crea `C:\NEVEN\backup\creador-<AAAAMMDD-HHMMSS>-<Proc>\` con los dos archivos y
+  `manifest.json` (SHA-256 de cada archivo, destinos y listado previo de `functions`).
+- Copia: por bytes y con apertura exclusiva (no sobrescribe), el codigo antes que el sidecar; verifica el hash de cada
+  destino y, si algo falla, borra lo que ya copio. Los `.R` se revisan como ASCII sin BOM.
+- Lo que nunca hace: no cierra ni reinicia Excel ni NEVEN; no instala paquetes; no toca otros archivos de `functions`,
+  `aliases.json`, `neven-config.json` ni los motores. La funcion aparece en Excel cuando el usuario cierra y vuelve a
+  abrir Excel.
+- Revertir: boton «Deshacer (rollback)» (otra confirmacion; Excel cerrado). Borra solo esos dos archivos si su hash sigue
+  igual al del manifiesto; si el usuario los edito, se niega y no borra nada. A mano: cerrar Excel y borrar
+  `usr_<Proc>.*` y `UC_<Proc>_*` de `C:\NEVEN\functions` (el respaldo queda en `C:\NEVEN\backup`).
+- Limite: el verificador y la sandbox revisan texto; no prueban la funcion dentro de Excel. Por eso la funcion se prueba
+  en Excel despues del reinicio (`=R.<Proc>(,,,,,0)` muestra la ayuda).
+- Limite de la confirmacion por clic (SEC-04): el secreto de sesion se inyecta en el HTML que sirve el origen
+  `127.0.0.1:5555`, y el nonce de instalacion se pide con ese mismo secreto. Cualquier HTML o JavaScript servido desde
+  ese origen (viewers, graficos generados) podria leer el secreto y llamar a `install/preview` e `install`. Por eso el
+  clic del usuario NO es una garantia criptografica de que el usuario lo hizo. Lo que impide que el agente instale por
+  su cuenta es que el modelo no ejecuta JavaScript ni llama a ningun endpoint; no es una barrera frente a codigo
+  HTML hostil servido desde ese origen. Mitigaciones que existen: nonce de un solo uso (5 min, ligado a los hashes,
+  invalidado por un nuevo `stage`), nombre de la funcion tecleado por el usuario, Excel cerrado, ausencia total de
+  sobrescritura, y texto del modelo, de celdas y del RAG mostrado siempre como `textContent` y delimitado como dato
+  no confiable. La instalacion exige ademas los pasos previos aprobados en el servidor. Se cierra con SEC-04.
+- Rollback: el `proc` del `manifest.json` debe ser un nombre valido y exactamente el del identificador de instalacion
+  (sin vacios ni comodines); si no coincide el rollback se niega y no borra nada.
+- Verificador y prueba: ambos ejecutan codigo del usuario con sus permisos (no es un sandbox). Se agotan a los 120 s
+  (el simulador del verificador, a los 100 s) y al agotarse se mata todo el arbol de procesos (`taskkill /F /T`), no solo
+  el proceso lanzado, para no dejar `Rscript` o `julia` huerfanos.
+### Excepcion: guardar desde el editor (`/api/save_script`)
+`POST /api/save_script` ya existia antes del creador de funciones. Es la accion manual del editor Run Script: escribe
+`.r`, `.py` o `.jl` en `functions\`, `workspace\` o `graphics\`, protegido por secreto de sesion, Host/Origin locales y
+resolucion de ruta (sin `..` ni enlaces). Ningun codigo del modelo lo llama. A diferencia de `install`, sobrescribe y no
+comprueba si Excel esta abierto; esa semantica no cambio. Lo unico que se agrego: si el destino esta dentro de
+`functions\` y el archivo ya existe, antes de sobrescribirlo se guarda una copia en
+`C:\NEVEN\backup\guardar-<AAAAMMDD-HHMMSS>-<n>\` con `manifest.json` (SHA-256 del contenido anterior). Si no se puede
+respaldar, no se guarda y responde 500. El rollback del creador rechaza esos respaldos (su identificador no es de
+instalacion). Un archivo nuevo no genera respaldo porque no hay nada que perder.
+
+---
+
 ## Auditoria y Tests
 
 NEVEN tiene 357 tests automatizados, incluyendo:

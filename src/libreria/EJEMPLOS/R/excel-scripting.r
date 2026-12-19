@@ -1,7 +1,7 @@
 
 #
 # Here's an example of using the Excel scripting interface
-# (paste this code into the shell). 
+# (run this code from the NEVEN editor).
 # 
 # For more information, see
 #
