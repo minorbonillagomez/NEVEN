@@ -386,5 +386,72 @@ async function caso(nombre, fn) {
     assert.ok(md('x\n```neven-create-function\n{"a":1}\n```').indexOf('_renderCreateFunctionBlock') < 0);
   });
 
-  console.log('\n' + casos + ' casos OK');
+  // ---- regresion: paso 5 atascado (21-12). El agente contesto con una pregunta y sin bloque.
+  function panelEnPaso5(extra, opts) {
+    const api = apiFalsa(Object.assign({ estado: { paso: 'archivos', proc: 'Derivar', motor: 'R', aprobados: ['pedido', 'nombre', 'librerias', 'firma'] } }, extra || {}));
+    const cont = new Nodo('div'); const toasts = []; const chat = [];
+    const p = M.crearPanel(cont, api, Object.assign({ document: documento, avisar: (t) => toasts.push(t), enviarAlChat: (t) => chat.push(t) }, opts || {}));
+    return { api, cont, toasts, chat, p };
+  }
+  await caso('paso 5 sin archivos: ningun boton queda muerto, todos responden con algo visible', async () => {
+    const { api, cont, toasts, chat } = panelEnPaso5();
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    assert.ok(cont.textContent.indexOf('Todavía no hay archivos preparados') >= 0);
+    for (const t of ['Ver el código completo', 'Aprobar los archivos']) {
+      const b = cont.boton(t);
+      assert.strictEqual(b.disabled, false, t + ' no debe estar deshabilitado sin explicacion');
+      const n0 = toasts.length; b.click(); await vaciarCola();
+      assert.strictEqual(toasts.length, n0 + 1, t + ' debe avisar por que no actua');
+      assert.ok(!api.calls.some((c) => c[0] === 'archivos' || (c[0] === 'aprobar' && c[1].paso === 'archivos')), 'no debe llamar al servidor');
+    }
+    cont.boton('Pedir los archivos al agente').click(); await vaciarCola();
+    assert.strictEqual(chat.length, 1);
+    assert.ok(chat[0].indexOf('neven-funcion-paquete') >= 0);
+    assert.ok(cont.textContent.indexOf('Petición enviada al agente') >= 0);
+    cont.boton('Pedir corrección al agente').click(); await vaciarCola();
+    assert.strictEqual(chat.length, 2);
+  });
+  await caso('paso 5: Preparar archivos de la ultima respuesta usa el bloque aunque no se haya pintado la tarjeta', async () => {
+    const pq = paqueteBueno({ proc: 'Derivar', motor: 'R' });
+    const { api, cont, toasts } = panelEnPaso5({ respuestas: { stage: () => ({ estado: estadoBase({ paso: 'archivos', proc: 'Derivar', motor: 'R', archivos: { 'usr_Derivar.R': 'h' } }) }) } },
+      { ultimaRespuesta: () => 'Aqui va:\n```neven-funcion-paquete\n' + JSON.stringify(pq) + '\n```\n¿Algo mas?' });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    cont.boton('Preparar archivos de la última respuesta del agente').click(); await vaciarCola();
+    const st = api.calls.filter((c) => c[0] === 'stage');
+    assert.strictEqual(st.length, 1);
+    assert.strictEqual(st[0][1].archivos.length, 3);
+    assert.ok(cont.textContent.indexOf('Archivos preparados') >= 0);
+  });
+  await caso('paso 5: si la ultima respuesta solo trae codigo en prosa o una pregunta, avisa y no llama al servidor', async () => {
+    for (const txt of ['¿Quieres que prepare estos archivos en la carpeta de trabajo?', '```r\nf <- function(x) D(x)\n```', '']) {
+      const { api, cont, toasts } = panelEnPaso5({}, { ultimaRespuesta: () => txt });
+      cont.boton('Crear función NEVEN').click(); await vaciarCola();
+      cont.boton('Preparar archivos de la última respuesta del agente').click(); await vaciarCola();
+      assert.ok(!api.calls.some((c) => c[0] === 'stage'));
+      assert.ok(toasts.some((t) => t.indexOf('no trae el bloque') >= 0), 'sin aviso para: ' + txt);
+    }
+  });
+  await caso('extraerPaquete: valida la estructura y no acepta cualquier JSON', async () => {
+    const ok = paqueteBueno();
+    assert.ok(M.extraerPaquete('x\n```neven-funcion-paquete\n' + JSON.stringify(ok) + '\n```'));
+    assert.ok(M.extraerPaquete('```json\n' + JSON.stringify(ok) + '\n```'));
+    assert.strictEqual(M.extraerPaquete('```neven-funcion-paquete\n{"proc":"X"}\n```'), null);
+    assert.strictEqual(M.extraerPaquete(null), null);
+  });
+  await caso('Cancelar siempre funciona: servidor caido, sesion vencida o peticion en curso', async () => {
+    for (const modo of ['caido', 'vencida', 'ocupado']) {
+      const { api, cont, toasts, p } = panelEnPaso5();
+      cont.boton('Crear función NEVEN').click(); await vaciarCola();
+      const post0 = api.post;
+      if (modo === 'caido') { api.post = (a, c) => a === 'cancelar' ? Promise.reject(new Error('red')) : post0(a, c); }
+      if (modo === 'vencida') { api.post = (a, c) => { if (a !== 'cancelar') return post0(a, c); const e = new Error('Sesión desconocida o vencida.'); e.status = 404; return Promise.reject(e); }; }
+      if (modo === 'ocupado') { api.post = (a, c) => a === 'cancelar' ? post0(a, c) : new Promise(() => {}); cont.boton('Pedir corrección al agente'); cont.boton('Aprobar los archivos').click(); cont.boton('Ver el código completo').click(); }
+      const b = cont.boton('Cancelar y borrar la sesión');
+      assert.strictEqual(b.disabled, false, modo);
+      b.click(); await vaciarCola();
+      assert.strictEqual(p.sesion(), null, modo + ': la sesion local debe borrarse');
+      assert.ok(cont.botones('Crear función NEVEN').length === 1, modo + ': vuelve al inicio');
+      assert.ok(toasts.length >= 1, modo + ': debe avisar');
+    }
+  });  console.log('\n' + casos + ' casos OK');
 })().catch((e) => { console.error('FALLA:', e && e.stack || e); process.exit(1); });

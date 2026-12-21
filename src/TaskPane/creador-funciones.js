@@ -71,6 +71,24 @@
     return { proc: p.proc, motor: p.motor, descripcion: desc, archivos: archivos };
   }
 
+  /**
+   * Busca en el texto de una respuesta del agente el bloque neven-funcion-paquete (o, si el
+   * modelo uso otra etiqueta, cualquier bloque cercado cuyo JSON cumpla leerPaquete).
+   * Devuelve el paquete validado o null. Sirve cuando la tarjeta del chat no se pinto.
+   */
+  function extraerPaquete(texto) {
+    if (typeof texto !== 'string') { return null; }
+    var re = /```[ \t]*([\w-]*)[ \t]*\r?\n([\s\S]*?)```/g;
+    var m, otro = null;
+    while ((m = re.exec(texto)) !== null) {
+      var p = leerPaquete(m[2].trim());
+      if (!p) { continue; }
+      if (m[1] === 'neven-funcion-paquete') { return p; }
+      if (!otro) { otro = p; }
+    }
+    return otro;
+  }
+
   function tarjeta(d, paquete, opts) {
     var estado = h(d, 'div', { cls: 'neven-creador-estado' });
     var boton = h(d, 'button', { texto: 'Preparar archivos', cls: 'btn btn-secondary' });
@@ -127,7 +145,7 @@
     opts = opts || {};
     var d = doc(opts);
     var S = { fase: 'inicio', info: null, estado: null, error: '', salida: {}, vistos: null, paquete: null,
-              ocupado: false, modal: null, aviso: '' };
+              ocupado: false, modal: null, aviso: '', nota: '' };
     var self = {};
 
     function maxIter() { return (S.estado && S.estado.max_iteraciones) || (S.info && S.info.max_iteraciones) || 3; }
@@ -167,8 +185,39 @@
         ]);
       }));
     }
-    function boton(texto, fn, deshabilitado) {
-      return h(d, 'button', { texto: texto, cls: 'btn btn-secondary', disabled: !!deshabilitado || S.ocupado, click: fn });
+    /** Mensaje visible: toast de Studio si existe y siempre una linea dentro del panel. */
+    function avisar(t) {
+      S.nota = t;
+      var f = opts.avisar || root.showToast;
+      if (typeof f === 'function') { try { f(t); } catch (e) { /* el panel ya muestra la nota */ } }
+      render();
+    }
+    /**
+     * Con "motivo", un boton que no puede actuar sigue pulsable y explica por que (sin botones
+     * muertos). Sin "motivo" se deshabilita. Mientras hay una peticion en curso se deshabilita.
+     */
+    function boton(texto, fn, deshabilitado, motivo) {
+      var inactivo = !!deshabilitado && !!motivo && !S.ocupado;
+      var el = h(d, 'button', { texto: texto, cls: 'btn btn-secondary' + (inactivo ? ' neven-creador-inactivo' : ''),
+        disabled: (!!deshabilitado && !motivo) || S.ocupado,
+        click: inactivo ? function () { avisar(motivo); } : fn });
+      if (inactivo) { el.setAttribute('aria-disabled', 'true'); }
+      return el;
+    }
+    function pedirAlAgente(texto) {
+      if (!opts.enviarAlChat) { avisar('El chat de Data IA no está disponible para enviar la petición.'); return; }
+      opts.enviarAlChat(texto);
+      avisar('Petición enviada al agente. Su respuesta aparece en el chat, debajo de este panel.');
+    }
+    function prepararDeRespuesta() {
+      var txt = opts.ultimaRespuesta ? opts.ultimaRespuesta() : '';
+      var p = extraerPaquete(txt);
+      if (!p) {
+        avisar('La última respuesta del agente no trae el bloque de archivos. Pulse «Pedir los archivos al agente».');
+        return;
+      }
+      seguro(self.cargarPaquete(p).then(function (r) { avisar((r && r.mensaje) || 'Archivos preparados.'); },
+        function (e) { avisar((e && e.message) || 'No se pudo preparar.'); }));
     }
     function aprobar(paso, extra) {
       return boton('Aprobar este paso', function () { seguro(llamar('aprobar', Object.assign({ paso: paso }, extra || {}))); });
@@ -218,12 +267,23 @@
         }));
       } else if (paso === 'archivos') {
         cont.appendChild(h(d, 'div', { cls: 'neven-creador-contador', texto: 'Correcciones: ' + e.iteracion + ' de ' + maxIter() }));
-        cont.appendChild(aviso('Cuando el agente proponga los archivos, pulse «Preparar archivos» en su tarjeta del chat.'));
+        var hayArchivos = !!e.archivos && Object.keys(e.archivos).length > 0;
+        cont.appendChild(aviso(hayArchivos
+          ? 'Archivos preparados. Revise el código completo y apruebe.'
+          : 'Todavía no hay archivos preparados. Cuando el agente los proponga, pulse «Preparar archivos» en su tarjeta del chat, o use los botones de abajo.'));
+        if (!hayArchivos) {
+          cont.appendChild(boton('Pedir los archivos al agente', function () {
+            pedirAlAgente('Propón ahora los tres archivos de la función en un único bloque neven-funcion-paquete, sin preguntarme antes si deseas prepararlos.');
+          }));
+          cont.appendChild(boton('Preparar archivos de la última respuesta del agente', prepararDeRespuesta));
+        }
         cont.appendChild(boton('Ver el código completo', function () {
           seguro(llamar('archivos', {}).then(function (r) { S.vistos = r; render(); }));
-        }, !e.archivos || !Object.keys(e.archivos).length));
+        }, !hayArchivos, 'Todavía no hay archivos preparados: pídaselos al agente y pulse «Preparar archivos».'));
         if (S.vistos) { cont.appendChild(verCodigo(S.vistos)); }
-        cont.appendChild(boton('Aprobar los archivos', function () { seguro(llamar('aprobar', { paso: 'archivos' })); }, !S.vistos));
+        cont.appendChild(boton('Aprobar los archivos', function () { seguro(llamar('aprobar', { paso: 'archivos' })); }, !S.vistos,
+          hayArchivos ? 'Primero revise el código completo con «Ver el código completo».'
+                      : 'Todavía no hay archivos preparados: no hay nada que aprobar.'));
         cont.appendChild(correccion());
       } else if (paso === 'prueba') {
         cont.appendChild(boton('Ejecutar prueba…', function () { abrirModalPrueba(); }));
@@ -259,10 +319,8 @@
         tope ? aviso('Se alcanzó el tope de ' + maxIter() + ' correcciones. Cancele y empiece de nuevo.') : null,
         nota,
         boton('Pedir corrección al agente', function () {
-          if (opts.enviarAlChat) {
-            opts.enviarAlChat('Necesito una corrección de la función. ' + (nota.value || '') +
-              ' Revisa las salidas del servidor y propón los tres archivos corregidos en un bloque neven-funcion-paquete.');
-          }
+          pedirAlAgente('Necesito una corrección de la función. ' + (nota.value || '') +
+            ' Revisa las salidas del servidor y propón los tres archivos corregidos en un bloque neven-funcion-paquete.');
         }, tope)
       ]);
     }
@@ -370,6 +428,8 @@
       var raiz = h(d, 'div', { cls: 'neven-creador' });
       raiz.appendChild(h(d, 'div', { cls: 'neven-creador-titulo', texto: 'Crear función NEVEN' }));
       if (S.error) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-error', texto: S.error })); }
+      if (S.ocupado) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-aviso', texto: 'Esperando la respuesta del servidor…' })); }
+      if (S.nota) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-aviso', texto: S.nota })); }
       if (S.fase === 'inicio') {
         raiz.appendChild(aviso('El agente nunca decide ni instala por su cuenta: usted aprueba cada paso con un clic.'));
         raiz.appendChild(boton('Crear función NEVEN', function () { self.comenzar(); }));
@@ -389,7 +449,9 @@
         });
         raiz.appendChild(lista);
         if (S.modal) { raiz.appendChild(modal()); }
-        raiz.appendChild(boton('Cancelar y borrar la sesión', function () { seguro(self.cancelar()); }));
+        // Siempre activo, aunque haya una peticion en curso o el servidor no responda.
+        raiz.appendChild(h(d, 'button', { texto: 'Cancelar y borrar la sesión', cls: 'btn btn-secondary',
+          click: function () { seguro(self.cancelar()); } }));
       }
       contenedor.appendChild(raiz);
     }
@@ -411,12 +473,18 @@
       }, function (e) { S.error = (e && e.message) || 'Error.'; S.fase = 'inicio'; render(); });
     };
     self.cancelar = function () {
+      // Primero se limpia el panel: cancelar no depende de que el servidor responda.
       var sid = S.estado && S.estado.sesion;
+      S.estado = null; S.fase = 'inicio'; S.vistos = null; S.salida = {}; S.modal = null;
+      S.preview = null; S.instalado = null; S.revertido = false; S.confirmaRollback = false;
+      S.error = ''; S.ocupado = false; S.nota = ''; S.libre = false; S.evaluado = false;
+      if (opts.alCambiar) { opts.alCambiar(null); }
+      render();
+      var f = opts.avisar || root.showToast;
       return Promise.resolve(sid ? api.post('cancelar', { sesion: sid }) : null).then(function () {
-        S.estado = null; S.fase = 'inicio'; S.vistos = null; S.salida = {}; S.modal = null;
-        S.preview = null; S.instalado = null; S.revertido = false; S.confirmaRollback = false;
-        if (opts.alCambiar) { opts.alCambiar(null); }
-        render();
+        if (typeof f === 'function') { f('Sesión cancelada y borrada.'); }
+      }, function () {
+        if (typeof f === 'function') { f('Sesión cancelada. El servidor no confirmó el borrado; vence sola en unas horas.'); }
       });
     };
     self.sesion = function () { return S.estado ? S.estado.sesion : null; };
@@ -460,6 +528,6 @@
     };
   }
 
-  return { leerPaquete: leerPaquete, hidratarBloques: hidratarBloques, crearPanel: crearPanel, crearApi: crearApi,
+  return { leerPaquete: leerPaquete, extraerPaquete: extraerPaquete, hidratarBloques: hidratarBloques, crearPanel: crearPanel, crearApi: crearApi,
            panelActivo: function () { return panelActivo; }, ETIQUETAS: ETIQUETAS };
 });
