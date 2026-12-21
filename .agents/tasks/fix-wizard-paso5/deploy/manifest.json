@@ -1,0 +1,61 @@
+{
+    "commit":  "41193ef",
+    "branch":  "fix-wizard-paso5",
+    "generated":  "2026-12-21 11:42:05",
+    "prodRoot":  "C:\\NEVEN",
+    "backupBase":  "C:\\",
+    "backupPattern":  "NEVEN_backup_\u003cAAAAMMDD-HHMMSS\u003e",
+    "neverenConfigModified":  false,
+    "startupRDeployed":  false,
+    "omitidosPorIgualesAlDesplegado":  0,
+    "files":  [
+                  {
+                      "name":  "creador_funciones.py",
+                      "kind":  "codigo",
+                      "action":  "replace",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-wizard-paso5\\.agents\\tasks\\fix-wizard-paso5\\deploy\\files\\01__startup__creador_funciones.py",
+                      "destination":  "C:\\NEVEN\\startup\\creador_funciones.py",
+                      "relative":  "startup\\creador_funciones.py",
+                      "sourceSha256":  "6FAC3867B627334A1A2CE82D5429021BD0A5CF74E68F42EA9A88F19CB3A66E49",
+                      "destSha256Current":  "759D7D82261D84D5566FDB654532FB0EE18CD35C6DEC86A3235E054BBCCA9DDC",
+                      "baseSha256":  "759D7D82261D84D5566FDB654532FB0EE18CD35C6DEC86A3235E054BBCCA9DDC",
+                      "prodEqualsBase":  true
+                  },
+                  {
+                      "name":  "taskpane.html",
+                      "kind":  "codigo",
+                      "action":  "replace",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-wizard-paso5\\.agents\\tasks\\fix-wizard-paso5\\deploy\\files\\02__taskpane__taskpane.html",
+                      "destination":  "C:\\NEVEN\\taskpane\\taskpane.html",
+                      "relative":  "taskpane\\taskpane.html",
+                      "sourceSha256":  "8B11FF51A314B23D19E9AC4E9F2853BCF54F33E560C42311F46257CA80EF6432",
+                      "destSha256Current":  "42CF9A714E8E7C5E5851F328D1CF39941DF9BF2F3820E51B52992D8C23D591A3",
+                      "baseSha256":  "42CF9A714E8E7C5E5851F328D1CF39941DF9BF2F3820E51B52992D8C23D591A3",
+                      "prodEqualsBase":  true
+                  },
+                  {
+                      "name":  "creador-funciones.js",
+                      "kind":  "codigo",
+                      "action":  "replace",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-wizard-paso5\\.agents\\tasks\\fix-wizard-paso5\\deploy\\files\\03__taskpane__creador-funciones.js",
+                      "destination":  "C:\\NEVEN\\taskpane\\creador-funciones.js",
+                      "relative":  "taskpane\\creador-funciones.js",
+                      "sourceSha256":  "178140980256DFB820D731906D55227AA164F7ACE39615C04D90C11DE2AD6D8D",
+                      "destSha256Current":  "DB825E2F9FE8A51551407BDC423E7E00282AA62E70C861B3ECF58C3CC3C25116",
+                      "baseSha256":  "DB825E2F9FE8A51551407BDC423E7E00282AA62E70C861B3ECF58C3CC3C25116",
+                      "prodEqualsBase":  true
+                  },
+                  {
+                      "name":  "creador_funciones.txt",
+                      "kind":  "codigo",
+                      "action":  "replace",
+                      "source":  "F:\\ANTIGRAVITY\\2026\\NEVEN_wt\\fix-wizard-paso5\\.agents\\tasks\\fix-wizard-paso5\\deploy\\files\\04__prompts__creador_funciones.txt",
+                      "destination":  "C:\\NEVEN\\prompts\\creador_funciones.txt",
+                      "relative":  "prompts\\creador_funciones.txt",
+                      "sourceSha256":  "A78A01388CF72A7E49B40727F37D5CC7E3BAD9254FB8CAA58A737C6EF800C6EF",
+                      "destSha256Current":  "CC4963AFE28FD28180B4CFB832B28AEA6BF43B40729E48DD9878FF118A95FAAA",
+                      "baseSha256":  "CC4963AFE28FD28180B4CFB832B28AEA6BF43B40729E48DD9878FF118A95FAAA",
+                      "prodEqualsBase":  true
+                  }
+              ]
+}
