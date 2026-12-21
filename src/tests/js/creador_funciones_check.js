@@ -453,5 +453,74 @@ async function caso(nombre, fn) {
       assert.ok(cont.botones('Crear función NEVEN').length === 1, modo + ': vuelve al inicio');
       assert.ok(toasts.length >= 1, modo + ': debe avisar');
     }
-  });  console.log('\n' + casos + ' casos OK');
+  });
+  // ---- regresion v2 (21-12, segundo reporte): el chat corrompia el bloque antes de que existiera la tarjeta ----
+  function mdReal() {
+    const dl = fs.readFileSync(path.join(TP, 'datalab.js'), 'utf8');
+    const a = dl.indexOf('function _markdownToHtml(md)'); const b = dl.indexOf('// Task 8.22');
+    const ctx = { console: console, btoa: (s) => Buffer.from(s, 'binary').toString('base64'), unescape: unescape, encodeURIComponent: encodeURIComponent };
+    vm.createContext(ctx); vm.runInContext(dl.slice(a, b), ctx); return ctx._markdownToHtml;
+  }
+  const des = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  await caso('_markdownToHtml no corrompe el codigo del bloque neven-funcion-paquete (R con $, \\n, \\alpha, $& y $\')', async () => {
+    const md = mdReal();
+    const codigos = [
+      'usr_Derivar <- function(f, x0) {\n  df <- data.frame(a = 1)\n  df$b <- res$val\n  df$c = 2\n  (f(x0 + 1e-6) - f(x0 - 1e-6)) / 2e-6\n}\n',
+      'cat("a\\nb\\n")\nx <- "\\alpha \\beta = 1"\ny <- "$&"; z <- "$\'"; w <- "$$ q $$"\n',
+      '# pendiente \\(x\\) y \\[z\\]\nf <- function(x) x^2 # \\frac{d}{dx}\n'
+    ];
+    for (const codigo of codigos) {
+      const pq = paqueteBueno({ proc: 'Derivar', motor: 'R', archivos: [{ nombre: 'usr_Derivar.R', contenido: codigo },
+        { nombre: 'UC_Derivar_R.json', contenido: JSON.stringify({ a: 1 }, null, 2) }, { nombre: 'probar_Derivar.R', contenido: 'cat("OK\\n")\n' }] });
+      for (const json of [JSON.stringify(pq), JSON.stringify(pq, null, 2)]) {
+        const html = md('Listo.\n\n```neven-funcion-paquete\n' + json + '\n```\n\n¿Algo mas?');
+        const m = html.match(/<code class="language-neven-funcion-paquete"[^>]*>([\s\S]*?)<\/code>/);
+        assert.ok(m, 'sin <code> del bloque');
+        const leido = M.leerPaquete(des(m[1]));
+        assert.ok(leido, 'el JSON del bloque llego corrupto: ' + des(m[1]).slice(0, 200));
+        assert.strictEqual(leido.archivos[0].contenido, codigo);
+      }
+    }
+  });
+  function bubbleEnPaso(paso, extra, opts) {
+    const api = apiFalsa(Object.assign({ estado: { paso: paso, proc: 'Derivar', motor: 'R' } }, extra || {}));
+    const cont = new Nodo('div'); const toasts = []; const chat = [];
+    const p = M.crearPanel(cont, api, Object.assign({ document: documento, avisar: (t) => toasts.push(t), enviarAlChat: (t) => chat.push(t) }, opts || {}));
+    return { api, cont, toasts, chat, p };
+  }
+  await caso('revisarRespuesta: sin bloque en el paso de archivos avisa por que y ofrece pedirlo', async () => {
+    const { cont, chat, p } = bubbleEnPaso('archivos');
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    const bubble = new Nodo('div');
+    const r = M.revisarRespuesta(bubble, 'Escribí los archivos en C:\\Users\\x\\NEVEN-funciones\\Derivar.', { document: documento, panel: p });
+    assert.strictEqual(r, 'sin_bloque');
+    assert.ok(bubble.textContent.indexOf('no trae el bloque neven-funcion-paquete') >= 0);
+    bubble.boton('Pedir los archivos al agente').click(); await vaciarCola();
+    assert.strictEqual(chat.length, 1);
+    assert.ok(chat[0].indexOf('neven-funcion-paquete') >= 0);
+  });
+  await caso('revisarRespuesta: bloque roto se distingue de bloque ausente', async () => {
+    const { cont, p } = bubbleEnPaso('archivos');
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    const bubble = new Nodo('div');
+    assert.strictEqual(M.revisarRespuesta(bubble, '```neven-funcion-paquete\n{"proc": "X", "archivos": [\n```', { document: documento, panel: p }), 'invalido');
+    assert.ok(bubble.textContent.indexOf('incompleto o no es un JSON válido') >= 0);
+  });
+  await caso('revisarRespuesta: bloque valido sin tarjeta pintada agrega la tarjeta; con tarjeta no duplica; fuera del paso no avisa', async () => {
+    const pq = paqueteBueno({ proc: 'Derivar', motor: 'R' });
+    const texto = 'Aqui:\n```neven-funcion-paquete\n' + JSON.stringify(pq) + '\n```';
+    const a = bubbleEnPaso('archivos'); a.cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    const b1 = new Nodo('div');
+    assert.strictEqual(M.revisarRespuesta(b1, texto, { document: documento, panel: a.p }), 'tarjeta_agregada');
+    assert.strictEqual(b1.querySelectorAll('div.neven-creador-tarjeta').length, 1);
+    assert.strictEqual(M.revisarRespuesta(b1, texto, { document: documento, panel: a.p }), 'tarjeta');
+    assert.strictEqual(b1.querySelectorAll('div.neven-creador-tarjeta').length, 1);
+    const f = bubbleEnPaso('firma'); f.cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    const b2 = new Nodo('div');
+    assert.strictEqual(M.revisarRespuesta(b2, 'Hola', { document: documento, panel: f.p }), 'nada');
+    assert.strictEqual(b2.children.length, 0);
+    const sin = bubbleEnPaso('archivos');                    // sin sesion iniciada: chat normal, no se toca
+    assert.strictEqual(M.revisarRespuesta(new Nodo('div'), 'Hola', { document: documento, panel: sin.p }), 'nada');
+  });
+  console.log('\n' + casos + ' casos OK');
 })().catch((e) => { console.error('FALLA:', e && e.stack || e); process.exit(1); });

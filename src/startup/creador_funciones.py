@@ -24,6 +24,7 @@ existe, respaldar_antes_de_guardar() guarda antes una copia con SHA-256 en backu
 import datetime
 import hashlib
 import json
+import logging
 import os
 import re
 import secrets
@@ -39,6 +40,7 @@ from urllib.parse import urlparse
 # Contenido no confiable
 # ---------------------------------------------------------------------------
 
+_log = logging.getLogger("NEVEN.HTTP")
 DELIM_ABRE = "<<<DATOS_NO_CONFIABLES"
 DELIM_CIERRA = "<<<FIN_DATOS_NO_CONFIABLES>>>"
 
@@ -125,6 +127,36 @@ PREAMBULO_RESPALDO = (
 )
 
 
+# Va al final del prompt (despues del SKILL completo) y SIEMPRE, aunque falte prompts\creador_funciones.txt.
+# El SKILL esta escrito para un agente con herramientas ("crear la carpeta", "escribir ahi"): sin este
+# anexo el modelo afirmaba haber escrito archivos en carpetas que no existen y no entregaba el bloque.
+ANEXO_MODO_PANEL = (
+    "## ANEXO DEL MODO PANEL (prevalece sobre lo que diga el SKILL)\n"
+    "- En este modo no creas carpetas ni escribes archivos. Donde el SKILL diga crear una carpeta, "
+    "escribir, guardar o copiar archivos (por ejemplo en %USERPROFILE%\\NEVEN-funciones o en "
+    "C:\\NEVEN\\functions), entrega el contenido en el bloque neven-funcion-paquete: es la única "
+    "forma de que los archivos existan.\n"
+    "- Nunca digas que escribiste, creaste o guardaste archivos ni indiques rutas donde estarían. "
+    "Los archivos existen solo cuando el usuario pulsa «Preparar archivos» en la tarjeta del chat y "
+    "el servidor los guarda en su carpeta de preparación.\n"
+    "- Cuando el paso actual sea archivos, tu respuesta contiene un bloque neven-funcion-paquete con "
+    "JSON válido y exactamente tres archivos (código, sidecar y prueba), sin preguntar antes si el "
+    "usuario quiere que se preparen."
+)
+_BLOQUE_PAQUETE_RE = re.compile(r"```[ \t]*neven-funcion-paquete[ \t]*\r?\n([\s\S]*?)```")
+def analizar_respuesta(texto):
+    """Clasifica una respuesta del agente: 'ok', 'invalido' (bloque roto) o 'sin_bloque'."""
+    if not isinstance(texto, str) or "neven-funcion-paquete" not in texto:
+        return "sin_bloque"
+    for m in _BLOQUE_PAQUETE_RE.finditer(texto):
+        try:
+            p = json.loads(m.group(1))
+        except ValueError:
+            continue
+        if (isinstance(p, dict) and isinstance(p.get("proc"), str) and isinstance(p.get("archivos"), list)
+                and len(p["archivos"]) == 3):
+            return "ok"
+    return "invalido"
 class CreadorError(Exception):
     def __init__(self, status, code, message):
         Exception.__init__(self, message)
@@ -1148,4 +1180,9 @@ def componer_prompt_creacion(s, prompts_dir, context="", cfg=None):
     if context:
         partes.append("## CONTEXTO COMPARTIDO POR EL USUARIO\n" + delimitar_no_confiable("celdas", context))
     partes.append(AVISO_NO_CONFIABLE)
-    return "\n\n".join(partes)
+    partes.append(ANEXO_MODO_PANEL)
+    sistema = "\n\n".join(partes)
+    _log.info("[Creador] prompt de creacion: sesion=%s paso=%s sistema_chars=%d preambulo=%s skill_chars=%d anexo=si",
+              str(s.id)[:8], s.paso, len(sistema), "archivo" if partes[0] != PREAMBULO_RESPALDO else "respaldo",
+              len(cuerpo or ""))
+    return sistema

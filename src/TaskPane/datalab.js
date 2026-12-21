@@ -2159,7 +2159,16 @@ function _renderPlotlyJSON(jsonStr, slotName, opts) {
 function _markdownToHtml(md) {
   var accent = 'var(--accent)';
 
-  // ── Paso 0: normalizar caracteres y escapes ───────────────────────────────
+  // ── Paso 0: extraer bloques de código fenced (```lang ... ```) ───────────
+  // Va PRIMERO: el codigo (R con df$a, JSON con \n o \\n) no debe pasar por la deteccion de LaTeX ni por
+  // la normalizacion de barras, que lo corrompian (el bloque neven-funcion-paquete dejaba de ser JSON valido).
+  var codeBlocks = [];
+  md = md.replace(/```([\w-]*)\n([\s\S]*?)```/g, function(_, lang, code) {
+    var idx = codeBlocks.length;
+    codeBlocks.push({ lang: lang || '', code: code });
+    return '\x00CODE' + idx + '\x00';
+  });
+  // ── Paso 0b: normalizar caracteres y escapes ───────────────────────────────
   // 0a. Normalizar caracteres Unicode que parecen backslash al backslash ASCII real
   md = md.replace(/[\u2216\u29F5\uFF3C]/g, '\\');
   
@@ -2324,13 +2333,6 @@ function _markdownToHtml(md) {
     return line;
   }).join('\n');
 
-  // ── Paso 1.5: extraer bloques de código fenced (```lang ... ```) ─────────
-  var codeBlocks = [];
-  md = md.replace(/```([\w-]*)\n([\s\S]*?)```/g, function(_, lang, code) {
-    var idx = codeBlocks.length;
-    codeBlocks.push({ lang: lang || '', code: code });
-    return '\x00CODE' + idx + '\x00';
-  });
 
   // ── Paso 2: parseo Markdown normal ───────────────────────────────────────
   var lines  = md.split('\n');
@@ -2483,7 +2485,7 @@ function _markdownToHtml(md) {
                     escaped + '</code></pre>';
     }
     
-    html = html.replace('\x00CODE' + idx + '\x00', replacement);
+    html = html.replace('\x00CODE' + idx + '\x00', function() { return replacement; });  // funcion: el codigo puede traer dolar-ampersand
   });
 
   return html;

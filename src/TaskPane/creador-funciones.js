@@ -89,6 +89,45 @@
     return otro;
   }
 
+  /**
+   * Explica por que una respuesta del agente no sirve para preparar archivos.
+   * { estado: 'ok' | 'invalido' | 'sin_bloque', mensaje }
+   */
+  function diagnosticarRespuesta(texto) {
+    if (typeof texto !== 'string' || !texto) { return { estado: 'sin_bloque', mensaje: 'Aún no hay respuesta del agente (no trae el bloque neven-funcion-paquete con los archivos).' }; }
+    if (extraerPaquete(texto)) { return { estado: 'ok', mensaje: '' }; }
+    if (texto.indexOf('neven-funcion-paquete') >= 0) {
+      return { estado: 'invalido', mensaje: 'La respuesta trae un bloque neven-funcion-paquete, pero llegó incompleto o no es un JSON válido con exactamente tres archivos.' };
+    }
+    return { estado: 'sin_bloque', mensaje: 'La respuesta no trae el bloque neven-funcion-paquete con los archivos. Lo que el agente dice haber escrito no existe en su equipo: el agente solo escribe texto.' };
+  }
+  var PEDIR_ARCHIVOS = 'Propón ahora los tres archivos de la función en un único bloque neven-funcion-paquete, sin preguntarme antes si deseas prepararlos.';
+  /**
+   * Despues de pintar una respuesta del agente: si el bloque no se convirtio en tarjeta pero el texto
+   * si lo trae, agrega la tarjeta; si estamos en el paso de archivos y no lo trae, avisa por que.
+   */
+  function revisarRespuesta(raiz, texto, opts) {
+    opts = opts || {};
+    if (!raiz || typeof raiz.appendChild !== 'function') { return 'nada'; }
+    var panel = opts.panel || panelActivo;
+    if (!panel || !panel.sesion()) { return 'nada'; }
+    if (typeof raiz.querySelectorAll === 'function' && raiz.querySelectorAll('div.neven-creador-tarjeta').length) { return 'tarjeta'; }
+    var d = doc(opts);
+    var paquete = extraerPaquete(texto);
+    if (paquete) { raiz.appendChild(tarjeta(d, paquete, opts)); return 'tarjeta_agregada'; }
+    var est = panel.estado();
+    if (!est || est.paso !== 'archivos') { return 'nada'; }
+    var dg = diagnosticarRespuesta(texto);
+    var botonera = [];
+    if (panel.pedirArchivos) {
+      var b = h(d, 'button', { texto: 'Pedir los archivos al agente', cls: 'btn btn-secondary' });
+      b.addEventListener('click', function () { panel.pedirArchivos(); });
+      botonera.push(b);
+    }
+    raiz.appendChild(h(d, 'div', { cls: 'neven-creador-aviso neven-creador-sin-bloque' },
+      [h(d, 'div', { texto: dg.mensaje })].concat(botonera)));
+    return dg.estado;
+  }
   function tarjeta(d, paquete, opts) {
     var estado = h(d, 'div', { cls: 'neven-creador-estado' });
     var boton = h(d, 'button', { texto: 'Preparar archivos', cls: 'btn btn-secondary' });
@@ -213,7 +252,7 @@
       var txt = opts.ultimaRespuesta ? opts.ultimaRespuesta() : '';
       var p = extraerPaquete(txt);
       if (!p) {
-        avisar('La última respuesta del agente no trae el bloque de archivos. Pulse «Pedir los archivos al agente».');
+        avisar(diagnosticarRespuesta(txt).mensaje + ' Pulse «Pedir los archivos al agente».');
         return;
       }
       seguro(self.cargarPaquete(p).then(function (r) { avisar((r && r.mensaje) || 'Archivos preparados.'); },
@@ -273,7 +312,7 @@
           : 'Todavía no hay archivos preparados. Cuando el agente los proponga, pulse «Preparar archivos» en su tarjeta del chat, o use los botones de abajo.'));
         if (!hayArchivos) {
           cont.appendChild(boton('Pedir los archivos al agente', function () {
-            pedirAlAgente('Propón ahora los tres archivos de la función en un único bloque neven-funcion-paquete, sin preguntarme antes si deseas prepararlos.');
+            pedirAlAgente(PEDIR_ARCHIVOS);
           }));
           cont.appendChild(boton('Preparar archivos de la última respuesta del agente', prepararDeRespuesta));
         }
@@ -488,6 +527,7 @@
       });
     };
     self.sesion = function () { return S.estado ? S.estado.sesion : null; };
+    self.pedirArchivos = function () { pedirAlAgente(PEDIR_ARCHIVOS); };
     self.estado = function () { return S.estado; };
     self.cargarPaquete = function (p) {
       if (!S.estado) { return Promise.reject(new Error('Inicie primero la sesión de «Crear función NEVEN».')); }
@@ -528,6 +568,7 @@
     };
   }
 
-  return { leerPaquete: leerPaquete, extraerPaquete: extraerPaquete, hidratarBloques: hidratarBloques, crearPanel: crearPanel, crearApi: crearApi,
+  return { leerPaquete: leerPaquete, extraerPaquete: extraerPaquete, hidratarBloques: hidratarBloques, diagnosticarRespuesta: diagnosticarRespuesta,
+           revisarRespuesta: revisarRespuesta, crearPanel: crearPanel, crearApi: crearApi,
            panelActivo: function () { return panelActivo; }, ETIQUETAS: ETIQUETAS };
 });

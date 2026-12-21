@@ -2527,6 +2527,8 @@ class NEVENHandler(BaseHTTPRequestHandler):
             max_tokens = max(max_tokens, 8000)
             timeout_sec = max(timeout_sec, 180)
 
+        if ses_crea is None:
+            _log.info("[Chat] modo=general (sin creador_sesion); agent_id=%r", str(body.get("agent_id") or ""))
         # Inject dataset context as system message (first in list)
         # Carga el catálogo de funciones para que el agente pueda sugerir análisis concretos
         try:
@@ -2655,6 +2657,8 @@ class NEVENHandler(BaseHTTPRequestHandler):
 
         if ses_crea is not None:
             sys_content = _creador.componer_prompt_creacion(ses_crea, prompts_dir, context, _config)
+            _log.info("[Chat] modo=creacion sesion=%s paso=%s (SKILL %s inyectado por el modo creacion)",
+                      str(ses_crea.id)[:8], ses_crea.paso, _creador.SKILL_NOMBRE)
             messages = [{"role": "system", "content": sys_content}] + \
                        [m for m in messages if m.get("role") != "system"]
         elif context or catalog_section:
@@ -2874,6 +2878,11 @@ class NEVENHandler(BaseHTTPRequestHandler):
             self._send_error_json(f"Respuesta inesperada del LLM: {exc}. Raw: {str(data)[:200]}", 500)
             return
 
+        bloque = None
+        if ses_crea is not None:
+            bloque = _creador.analizar_respuesta(reply)
+            _log.info("[Creador] respuesta del agente: sesion=%s paso=%s chars=%d bloque_paquete=%s",
+                      str(ses_crea.id)[:8], ses_crea.paso, len(reply), bloque)
         self._send_json({
             "status":      "ok",
             "reply":       reply,
@@ -2905,9 +2914,14 @@ class NEVENHandler(BaseHTTPRequestHandler):
         if _creador is None:
             self._send_error_json("Creador de funciones no disponible.", 503)
             return
+        sid = str(body.get("sesion") or "")[:8] if isinstance(body, dict) else ""
+        t0 = time.time()
         try:
             self._creador_accion(accion, body)
+            _log.info("[Creador] %s sesion=%s ok (%d ms)", accion, sid or "-", (time.time() - t0) * 1000)
         except _creador.CreadorError as e:
+            _log.warning("[Creador] %s sesion=%s rechazado: %s %s (%d ms)", accion, sid or "-", e.status, e.code,
+                         (time.time() - t0) * 1000)
             self._send_json({"status": "error", "code": e.code, "message": e.message}, e.status)
         except Exception as e:  # no filtrar detalles internos al cliente
             _log.error("Error en /api/creador/%s: %s", accion, e, exc_info=True)
@@ -2959,6 +2973,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
             self._send_json({"status": "ok", "resultado": C._resumen_salida(out), "estado": C.vista(s)})
         elif accion == "stage":
             hashes = C.stage(s, body.get("archivos"), _config)
+            _log.info("[Creador] stage: %d archivos en %s", len(hashes), s.carpeta)
             self._send_json({"status": "ok", "sha256": hashes, "carpeta": s.carpeta, "estado": C.vista(s)})
         elif accion == "archivos":
             r = C.leer_archivos(s, _config)
