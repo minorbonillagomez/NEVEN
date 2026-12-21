@@ -323,6 +323,15 @@
         cont.appendChild(boton('Aprobar los archivos', function () { seguro(llamar('aprobar', { paso: 'archivos' })); }, !S.vistos,
           hayArchivos ? 'Primero revise el código completo con «Ver el código completo».'
                       : 'Todavía no hay archivos preparados: no hay nada que aprobar.'));
+        if (S.rechazo) {
+          cont.appendChild(h(d, 'div', { cls: 'neven-creador-error neven-creador-rechazo' }, [
+            h(d, 'div', { texto: 'El servidor no guardó los archivos propuestos, por eso no hay nada que ver.' }),
+            h(d, 'div', { texto: S.rechazo.mensaje })
+          ]));
+          cont.appendChild(boton('Pedir corrección al agente', function () {
+            pedirAlAgente(textoCorreccionRechazo(S.rechazo));
+          }, e.iteracion >= maxIter(), 'Se alcanzó el tope de ' + maxIter() + ' correcciones. Cancele y empiece de nuevo.'));
+        }
         cont.appendChild(correccion());
       } else if (paso === 'prueba') {
         cont.appendChild(boton('Ejecutar prueba…', function () { abrirModalPrueba(); }));
@@ -350,6 +359,10 @@
       return cont;
     }
 
+    function textoCorreccionRechazo(r) {
+      return 'El servidor rechazó los archivos que propusiste y no guardó nada. Motivo exacto: ' + r.mensaje +
+        ' Corrige solo eso y entrega de nuevo los tres archivos completos en un único bloque neven-funcion-paquete.';
+    }
     function correccion() {
       var e = S.estado;
       var tope = e.iteracion >= maxIter();
@@ -516,7 +529,7 @@
       var sid = S.estado && S.estado.sesion;
       S.estado = null; S.fase = 'inicio'; S.vistos = null; S.salida = {}; S.modal = null;
       S.preview = null; S.instalado = null; S.revertido = false; S.confirmaRollback = false;
-      S.error = ''; S.ocupado = false; S.nota = ''; S.libre = false; S.evaluado = false;
+      S.error = ''; S.rechazo = null; S.ocupado = false; S.nota = ''; S.libre = false; S.evaluado = false;
       if (opts.alCambiar) { opts.alCambiar(null); }
       render();
       var f = opts.avisar || root.showToast;
@@ -538,7 +551,15 @@
       if (S.estado.motor && p.motor !== S.estado.motor) { return Promise.reject(new Error('El motor de la propuesta no coincide con el aprobado (' + S.estado.motor + ').')); }
       S.vistos = null;
       return llamar('stage', { archivos: p.archivos }).then(function () {
+        S.rechazo = null;
         return { mensaje: 'Archivos preparados en la carpeta de preparación. Revíselos en el panel.' };
+      }, function (e) {
+        // El servidor no guardo nada: se dice por que, en el panel y en el toast, y se ofrece pedir la correccion.
+        var motivo = (e && e.message) || 'El servidor no aceptó los archivos.';
+        S.rechazo = { codigo: e && e.code, mensaje: motivo, detalle: e && e.detalle };
+        S.error = '';
+        avisar('No se prepararon archivos. ' + motivo);
+        throw e;
       });
     };
     render();
@@ -552,7 +573,7 @@
       return r.json().then(function (js) {
         if (!r.ok || !js || js.status !== 'ok') {
           var e = new Error((js && js.message) || ('Error HTTP ' + r.status));
-          e.code = js && js.code; e.status = r.status;
+          e.code = js && js.code; e.status = r.status; e.detalle = js && js.detalle;
           throw e;
         }
         return js;

@@ -522,5 +522,41 @@ async function caso(nombre, fn) {
     const sin = bubbleEnPaso('archivos');                    // sin sesion iniciada: chat normal, no se toca
     assert.strictEqual(M.revisarRespuesta(new Nodo('div'), 'Hola', { document: documento, panel: sin.p }), 'nada');
   });
-  console.log('\n' + casos + ' casos OK');
+  await caso('stage rechazado (422 r_no_ascii): el panel y el toast dicen el motivo, sigue sin archivos y la correccion va prellenada', async () => {
+    const motivo = 'El archivo usr_Derivar.R tiene 2 carácter(es) no ASCII en las líneas 3, 7. Ejemplos: «é» en la línea 3, columna 12 (se escribe \\u00e9).';
+    const { api, cont, toasts, chat, p } = bubbleEnPaso('archivos');
+    const postOriginal = api.post.bind(api);
+    api.post = (accion, cuerpo) => {
+      if (accion === 'stage') { api.calls.push([accion, cuerpo]); const e = new Error(motivo); e.code = 'r_no_ascii'; e.status = 422; return Promise.reject(e); }
+      return postOriginal(accion, cuerpo);
+    };
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    const raiz = new Nodo('div');
+    M.hidratarBloques(tarjetaHtml(paqueteBueno({ proc: 'Derivar', motor: 'R' })), { document: documento });
+    const tarj = tarjetaHtml(paqueteBueno({ proc: 'Derivar', motor: 'R' })); raiz.appendChild(tarj);
+    M.hidratarBloques(raiz, { document: documento });
+    raiz.boton('Preparar archivos').click(); await vaciarCola();
+    assert.ok(toasts.some((t) => t.indexOf('líneas 3, 7') >= 0 && t.indexOf('No se prepararon archivos') >= 0), 'el toast debe traer el motivo: ' + toasts.join('|'));
+    assert.ok(cont.textContent.indexOf('El servidor no guardó los archivos propuestos') >= 0);
+    assert.ok(cont.textContent.indexOf('columna 12') >= 0, 'el panel debe mostrar el motivo');
+    assert.ok(cont.textContent.indexOf('Todavía no hay archivos preparados') >= 0, 'sigue sin archivos, sin fingir lo contrario');
+    assert.ok(raiz.textContent.indexOf('líneas 3, 7') >= 0, 'la tarjeta tambien muestra el motivo');
+    const b = cont.botones('Pedir corrección al agente');
+    assert.strictEqual(b.length, 2, 'uno del rechazo y el de siempre');
+    b[0].click(); await vaciarCola();
+    assert.strictEqual(chat.length, 1);
+    assert.ok(chat[0].indexOf(motivo) >= 0, 'la peticion al agente lleva el motivo exacto');
+    assert.ok(chat[0].indexOf('neven-funcion-paquete') >= 0);
+    assert.strictEqual(api.calls.filter((c) => c[0] === 'stage').length, 1, 'no se reescribe ni se reintenta en silencio');
+  });
+  await caso('stage rechazado: en el tope de correcciones el boton explica y no envia', async () => {
+    const motivo = 'El archivo usr_Derivar.R tiene 1 carácter(es) no ASCII en las líneas 1.';
+    const { api, cont, chat, toasts, p } = bubbleEnPaso('archivos', { estado: { paso: 'archivos', proc: 'Derivar', motor: 'R', iteracion: 3 } });
+    api.post = (accion) => { if (accion === 'stage') { const e = new Error(motivo); e.code = 'r_no_ascii'; return Promise.reject(e); } return Promise.resolve({ status: 'ok', estado: estadoBase({ paso: 'archivos', proc: 'Derivar', motor: 'R', iteracion: 3 }) }); };
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    await p.cargarPaquete(paqueteBueno({ proc: 'Derivar', motor: 'R' })).then(null, () => null); await vaciarCola();
+    cont.botones('Pedir corrección al agente')[0].click(); await vaciarCola();
+    assert.strictEqual(chat.length, 0);
+    assert.ok(toasts.some((t) => t.indexOf('tope de 3 correcciones') >= 0));
+  });  console.log('\n' + casos + ' casos OK');
 })().catch((e) => { console.error('FALLA:', e && e.stack || e); process.exit(1); });

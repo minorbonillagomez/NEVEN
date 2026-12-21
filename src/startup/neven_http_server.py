@@ -2922,7 +2922,10 @@ class NEVENHandler(BaseHTTPRequestHandler):
         except _creador.CreadorError as e:
             _log.warning("[Creador] %s sesion=%s rechazado: %s %s (%d ms)", accion, sid or "-", e.status, e.code,
                          (time.time() - t0) * 1000)
-            self._send_json({"status": "error", "code": e.code, "message": e.message}, e.status)
+            cuerpo_error = {"status": "error", "code": e.code, "message": e.message}
+            if getattr(e, "detalle", None):
+                cuerpo_error["detalle"] = e.detalle
+            self._send_json(cuerpo_error, e.status)
         except Exception as e:  # no filtrar detalles internos al cliente
             _log.error("Error en /api/creador/%s: %s", accion, e, exc_info=True)
             self._send_json({"status": "error", "code": "error_interno",
