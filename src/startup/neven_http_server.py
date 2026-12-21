@@ -2971,6 +2971,12 @@ class NEVENHandler(BaseHTTPRequestHandler):
             out = C.comprobar_nombre(s, body.get("proc"), _config)
             self._send_json({"status": "ok", "libre": s.proc_libre, "resultado": C._resumen_salida(out),
                              "estado": C.vista(s)})
+        elif accion == "renombrar":
+            C.renombrar(s, body.get("proc"), _config)
+            self._send_json({"status": "ok", "libre": s.proc_libre, "estado": C.vista(s)})
+        elif accion == "volver":
+            C.volver(s, body.get("a"), _config)
+            self._send_json({"status": "ok", "estado": C.vista(s)})
         elif accion == "entorno":
             out = C.evaluar_entorno(s, body.get("paquetes"), _config)
             self._send_json({"status": "ok", "resultado": C._resumen_salida(out), "estado": C.vista(s)})

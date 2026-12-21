@@ -89,8 +89,10 @@ def leer_json(ruta):
         return json.load(f)
 
 
-def nombres_existentes(funciones_dir):
-    """{motor: {nombre_en_minusculas}} de funciones y alias de codigo ya presentes, mas claves de aliases.json."""
+def nombres_existentes(funciones_dir, origen=None):
+    """{motor: {nombre_en_minusculas}} de funciones y alias de codigo ya presentes, mas claves de aliases.json.
+    Si se pasa un dict en *origen*, se llena con {(motor, nombre_en_minusculas): ruta del archivo} y
+    {("alias", nombre_en_minusculas): ruta de aliases.json} para poder decir de donde viene un choque."""
     res = {"R": set(), "J": set(), "P": set()}
     for n in os.listdir(funciones_dir):
         ext = os.path.splitext(n)[1].lower()
@@ -99,6 +101,8 @@ def nombres_existentes(funciones_dir):
             try:
                 for f in neven_lint.EXTRACT[ext][1](p):
                     res[f["motor"]].add(f["name"].lower())
+                    if origen is not None:
+                        origen.setdefault((f["motor"], f["name"].lower()), p)
             except Exception:
                 pass
     alias = set()
@@ -106,6 +110,9 @@ def nombres_existentes(funciones_dir):
     if os.path.isfile(ap):
         try:
             alias = {k.lower() for k in leer_json(ap).get("alias_to_function", {})}
+            if origen is not None:
+                for k in alias:
+                    origen[("alias", k)] = ap
         except (OSError, ValueError):
             pass
     return res, alias
@@ -542,20 +549,23 @@ def comprobar_nombre(nombre, base):
     for pref in ("AD_", "MR_", "ST_", "MM_", "JM_", "JML_", "JO_", "JC_", "DB_", "DS_", "FX_", "GR_", "MP_", "TM_", "UT_", "UC_", "RG_", "PM_"):
         if nombre.startswith(pref):
             problemas.append("el nombre no puede empezar por el prefijo de familia %s" % pref)
-    previos, alias = nombres_existentes(funciones_dir)
+    origen = {}
+    previos, alias = nombres_existentes(funciones_dir, origen)
     for m in "RJP":
         if nombre.lower() in previos[m]:
-            problemas.append("ya existe %s.%s (Excel no distingue mayusculas)" % (m, nombre))
+            problemas.append("ya existe %s.%s (Excel no distingue mayusculas) en %s"
+                             % (m, nombre, origen.get((m, nombre.lower()), funciones_dir)))
     if nombre.lower() in alias:
-        problemas.append("coincide con un alias existente de NEVEN")
+        problemas.append("coincide con un alias existente de NEVEN (%s)"
+                         % origen.get(("alias", nombre.lower()), os.path.join(funciones_dir, "aliases.json")))
     ej_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "ejemplos")
     for raiz, _d, archivos in (os.walk(ej_dir) if os.path.isdir(ej_dir) else []):
         for n in archivos:
             if n.lower() in ("usr_%s.r" % nombre.lower(), "usr_%s.jl" % nombre.lower(), "usr_%s.py" % nombre.lower()):
-                problemas.append("es el nombre de un ejemplo del SKILL (%s)" % n)
+                problemas.append("es el nombre de un ejemplo del SKILL (%s)" % os.path.join(raiz, n))
     for n in os.listdir(funciones_dir):
         if n.lower() in ("usr_%s.r" % nombre.lower(), "usr_%s.jl" % nombre.lower(), "usr_%s.py" % nombre.lower()):
-            problemas.append("ya existe el archivo %s" % n)
+            problemas.append("ya existe el archivo %s" % os.path.join(funciones_dir, n))
     if problemas:
         print("NOMBRE OCUPADO O NO VALIDO: " + nombre)
         for p in problemas:

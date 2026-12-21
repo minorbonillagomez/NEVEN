@@ -431,9 +431,19 @@ componentes:
           delimitan como no confiables y el prompt lo advierte. La key del bridge
           (^[A-Za-z0-9_.-]{1,64}$) y el prompt_id (^[A-Za-z0-9_-]{1,64}$) se validan. Con perfil
           de nube la sesion exige acepta_nube:true. La instalacion en functions\ solo ocurre por
-          INV-SB-10.
+          INV-SB-10. BUCLE DE REVISION (wizard-revision-loop): desde archivos, prueba, verificacion e
+          instalacion (aun sin instalar) stage reemplaza los archivos de la sesion y rebobina a archivos;
+          POST /api/creador/renombrar cambia el nombre (comprueba que este libre, borra la preparacion
+          propia anterior y deja la sesion en archivos) y POST /api/creador/volver {a} vuelve a nombre,
+          librerias, firma o archivos. Cada paquete cuenta una correccion (tope 3); renombrar o volver a
+          firma o antes con un paquete ya preparado es una reescritura, reinicia las correcciones y tiene
+          tope propio de 3 por sesion. La comprobacion de nombre cuenta como ocupada una carpeta de
+          preparacion ajena (otra sesion o sin marcador) y NO cuenta la propia. Borrar preparacion
+          solo borra los 3 archivos esperados y el marcador de la carpeta de ESTA sesion, sin seguir
+          enlaces, y nunca toca functions\. Ni stage, ni renombrar, ni volver, ni la prueba escriben en
+          functions\ (la prueba carga el codigo de una copia temporal de la preparacion).
         como_verificar: >
-          python -m pytest tests/test_creador_inyeccion_f1.py tests/test_creador_flujo_f1.py tests/test_creador_seguridad_f1.py -q
+          python -m pytest tests/test_creador_inyeccion_f1.py tests/test_creador_flujo_f1.py tests/test_creador_seguridad_f1.py tests/test_creador_revision.py -q
 
     deploy:
       metodo: >

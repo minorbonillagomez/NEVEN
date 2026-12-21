@@ -161,7 +161,13 @@ def test_carpeta_de_otra_sesion_da_409(creador_live, runner_falso):
     sid1 = L["avanzar"]("archivos")
     st, _, _ = _post(L, "stage", sesion=sid1, archivos=L["archivos"]("MiFuncion", "Python"))
     assert st == 200
-    sid2 = L["avanzar"]("archivos", proc="MiFuncion")
+    # la comprobacion del nombre ya cuenta la carpeta ajena como ocupada (wizard-revision-loop)...
+    sid_nombre = L["avanzar"]("nombre")
+    st, js, _ = _post(L, "nombre", sesion=sid_nombre, proc="MiFuncion")
+    assert st == 200 and js["libre"] is False
+    # ...y el stage sigue negandose por si el estado llegara a otro nombre (defensa en profundidad)
+    sid2 = L["avanzar"]("archivos", proc="Otra")
+    C.SESIONES[sid2].proc = "MiFuncion"
     st, js, _ = _post(L, "stage", sesion=sid2, archivos=L["archivos"]("MiFuncion", "Python"))
     assert st == 409 and js["code"] == "carpeta_ajena"
 

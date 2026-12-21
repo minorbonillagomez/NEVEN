@@ -48,7 +48,7 @@ Nombre corto, en español, `^[A-Z][A-Za-z0-9]*$`, sin guion bajo ni prefijo de f
 python <SKILL>\scripts\verificar_funcion.py --nombre ResolverEDO
 ```
 
-Sale con 0 y `NOMBRE LIBRE` si no existe en R, J ni P. Si está ocupado o no es válido, elegir otro. Nunca se reutiliza un nombre ni se reemplaza un archivo. Los nombres de `assets/ejemplos/` (`ResolverEDO`, `RegresionBoxCox`) cuentan como ocupados: el comando también los rechaza.
+Sale con 0 y `NOMBRE LIBRE` si no existe en R, J ni P. Si está ocupado o no es válido, elegir otro. Nunca se reutiliza un nombre existente ni se reemplaza un archivo de `functions\`. Un nombre que esta misma sesión descartó (porque se renombró o se volvió atrás) queda libre, y los archivos preparados de la sesión no cuentan como ocupados. Los nombres de `assets/ejemplos/` (`ResolverEDO`, `RegresionBoxCox`) cuentan como ocupados: el comando también los rechaza.
 
 `<SKILL>` es la carpeta de este SKILL (donde está este archivo).
 
@@ -115,6 +115,8 @@ Corre el lint de NEVEN (reglas CF-01 a CF-17, salvo CF-15, que para una función
 - Sale con 0 y `RESULTADO: CUMPLE el contrato`. Con 1, imprime cada problema como `[REGLA] mensaje`. Corregir **todo** lo que informe, y volver a correr la prueba (paso 7) y el verificador. Con 2, hubo un error de uso.
 - No se exigen CF-06, CF-10, CF-11 ni CF-12 (alias, función versionada en el repositorio, test del repositorio, documentos): no aplican a una función de usuario. CF-15 (lista cerrada de paquetes de Julia) es una regla de la biblioteca de NEVEN; aquí se sustituye por la revisión `PAQUETES`: un `using` de nivel superior de un paquete ausente es un error, y de uno instalado fuera de la stdlib es un aviso que recomienda la carga perezosa.
 
+### Corregir y reescribir
+Si la prueba (paso 7) o el verificador (paso 8) fallan por un defecto del diseño, o el usuario pide rehacer la función con otra librería, se entrega un paquete nuevo con el mismo nombre o con uno nuevo. Con un nombre nuevo se vuelve a comprobar que esté libre (paso 2). Una librería nueva se evalúa de nuevo (paso 3) y se instala solo con la aprobación del usuario (`R.Instalar`, `P.Instalar`; las de Julia las instala el usuario). Los archivos nuevos reemplazan los preparados de la sesión, nunca los de `functions\`. Cada paquete del mismo diseño cuenta como una corrección (tope 3); renombrar o volver a un paso anterior es una reescritura, reinicia ese tope y tiene su propio límite (3 por sesión).
 ### 9. Entregar
 
 Informar al usuario, en este orden:

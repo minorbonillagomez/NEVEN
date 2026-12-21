@@ -558,5 +558,137 @@ async function caso(nombre, fn) {
     cont.botones('Pedir corrección al agente')[0].click(); await vaciarCola();
     assert.strictEqual(chat.length, 0);
     assert.ok(toasts.some((t) => t.indexOf('tope de 3 correcciones') >= 0));
-  });  console.log('\n' + casos + ' casos OK');
+  });
+  // ---- bucle de revision (wizard-revision-loop) -----------------------------------------------
+  const conPaquete = { 'usr_Derivar.R': 'a'.repeat(64), 'UC_Derivar_R.json': 'b'.repeat(64), 'probar_Derivar.R': 'c'.repeat(64) };
+  const textoConBloque = (pq) => 'Aquí va el paquete corregido:\n```neven-funcion-paquete\n' + JSON.stringify(pq) + '\n```';
+  const sinStage = (api) => api.calls.filter((c) => c[0] === 'stage').length;
+  await caso('revision: en prueba, verificacion y archivos con archivos hay Preparar de la ultima respuesta y Cambiar nombre o libreria', async () => {
+    for (const paso of ['archivos', 'prueba', 'verificacion', 'instalacion']) {
+      const { cont } = bubbleEnPaso(paso, { estado: { paso: paso, proc: 'Derivar', motor: 'R', archivos: conPaquete } });
+      cont.boton('Crear función NEVEN').click(); await vaciarCola();
+      assert.strictEqual(cont.botones('Preparar archivos de la última respuesta del agente').length, 1, paso);
+      assert.strictEqual(cont.botones('Cambiar nombre o librería').length, 1, paso);
+      assert.ok(cont.textContent.indexOf('Reescrituras: 0 de 3') >= 0, paso);
+    }
+  });
+  await caso('revision: Preparar de la ultima respuesta en prueba pasa por stage con el mismo nombre (restage)', async () => {
+    const pq = paqueteBueno({ proc: 'Derivar', motor: 'R' });
+    const { api, cont } = bubbleEnPaso('prueba', { estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', archivos: conPaquete } },
+      { ultimaRespuesta: () => textoConBloque(pq) });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    cont.boton('Preparar archivos de la última respuesta del agente').click(); await vaciarCola();
+    assert.deepStrictEqual(api.calls.filter((c) => c[0] !== 'info' && c[0] !== 'iniciar').map((c) => c[0]), ['stage']);
+  });
+  await caso('revision: paquete con otro nombre pide confirmacion y luego llama renombrar y stage, en ese orden', async () => {
+    const pq = paqueteBueno({ proc: 'Nueva', motor: 'R' });
+    const api = apiFalsa({ estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', archivos: conPaquete },
+      respuestas: { renombrar: (c) => ({ estado: estadoBase({ paso: 'archivos', proc: c.proc, motor: 'R', reescrituras: 1 }) }) } });
+    const cont = new Nodo('div');
+    const p = M.crearPanel(cont, api, { document: documento, avisar: () => {}, enviarAlChat: () => {} });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    await assert.rejects(p.cargarPaquete(pq), (e) => e.code === 'requiere_confirmacion' && /no coincide/.test(e.message));
+    assert.strictEqual(api.calls.filter((c) => c[0] === 'renombrar' || c[0] === 'stage').length, 0);
+    // desde la tarjeta del chat
+    const raiz = new Nodo('div'); raiz.appendChild(tarjetaHtml(pq)); M.hidratarBloques(raiz, { document: documento });
+    raiz.boton('Preparar archivos').click(); await vaciarCola();
+    assert.ok(raiz.textContent.indexOf('Confirme el cambio de nombre') >= 0);
+    assert.strictEqual(api.calls.filter((c) => c[0] === 'renombrar' || c[0] === 'stage').length, 0, 'sin confirmar no se hace nada');
+    raiz.boton('Confirmar el cambio de nombre y preparar').click(); await vaciarCola();
+    const orden = api.calls.filter((c) => c[0] === 'renombrar' || c[0] === 'stage');
+    assert.deepStrictEqual(orden.map((c) => c[0]), ['renombrar', 'stage']);
+    assert.strictEqual(orden[0][1].proc, 'Nueva');
+    assert.strictEqual(orden[1][1].archivos.length, 3);
+    assert.strictEqual(p.estado().proc, 'Nueva');
+  });
+  await caso('revision: el boton del panel con otro nombre muestra la confirmacion y cancelar no llama al servidor', async () => {
+    const pq = paqueteBueno({ proc: 'Nueva', motor: 'R' });
+    const api = apiFalsa({ estado: { paso: 'verificacion', proc: 'Derivar', motor: 'R', archivos: conPaquete },
+      respuestas: { renombrar: (c) => ({ estado: estadoBase({ paso: 'archivos', proc: c.proc, motor: 'R', reescrituras: 1 }) }) } });
+    const cont = new Nodo('div');
+    M.crearPanel(cont, api, { document: documento, avisar: () => {}, enviarAlChat: () => {}, ultimaRespuesta: () => textoConBloque(pq) });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    cont.boton('Preparar archivos de la última respuesta del agente').click(); await vaciarCola();
+    assert.ok(cont.textContent.indexOf('Se liberará Derivar') >= 0 && cont.textContent.indexOf('Nueva') >= 0);
+    cont.boton('Cancelar').click(); await vaciarCola();
+    assert.strictEqual(cont.botones('Confirmar el cambio de nombre y preparar').length, 0);
+    assert.strictEqual(api.calls.filter((c) => c[0] === 'renombrar' || c[0] === 'stage').length, 0);
+    cont.boton('Preparar archivos de la última respuesta del agente').click(); await vaciarCola();
+    cont.boton('Confirmar el cambio de nombre y preparar').click(); await vaciarCola();
+    assert.deepStrictEqual(api.calls.filter((c) => c[0] === 'renombrar' || c[0] === 'stage').map((c) => c[0]), ['renombrar', 'stage']);
+  });
+  await caso('revision: un motor distinto se sigue rechazando sin llamar al servidor', async () => {
+    const { api, cont, p } = bubbleEnPaso('prueba', { estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', archivos: conPaquete } });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    await assert.rejects(p.cargarPaquete(paqueteBueno({ proc: 'Derivar', motor: 'Python' }), { confirmoRenombre: true }), /motor.*no coincide/);
+    await assert.rejects(p.cargarPaquete(paqueteBueno({ proc: 'Otra', motor: 'Julia' }), { confirmoRenombre: true }), /motor.*no coincide/);
+    assert.strictEqual(api.calls.filter((c) => c[0] === 'renombrar' || c[0] === 'stage').length, 0);
+  });
+  await caso('revision: Renombrar valida el nombre, llama renombrar y deja el panel en archivos', async () => {
+    const api = apiFalsa({ estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', archivos: conPaquete },
+      respuestas: { renombrar: (c) => ({ estado: estadoBase({ paso: 'archivos', proc: c.proc, motor: 'R', reescrituras: 1 }) }) } });
+    const cont = new Nodo('div'); const toasts = [];
+    M.crearPanel(cont, api, { document: documento, avisar: (t) => toasts.push(t), enviarAlChat: () => {} });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    cont.boton('Cambiar nombre o librería').click(); await vaciarCola();
+    const campoNuevo = () => cont.todos().filter((n) => n.tag === 'input' && n.attrs.placeholder === 'NuevoNombre')[0];   // el panel se repinta tras cada aviso
+    assert.ok(campoNuevo(), 'falta el campo del nombre nuevo');
+    campoNuevo().value = 'nombre malo';
+    cont.boton('Renombrar').click(); await vaciarCola();
+    assert.strictEqual(api.calls.filter((c) => c[0] === 'renombrar').length, 0);
+    assert.ok(toasts.some((t) => t.indexOf('empezar con mayúscula') >= 0 || t.indexOf('empiece') >= 0 || t.indexOf('mayúscula') >= 0));
+    campoNuevo().value = 'Derivar';
+    cont.boton('Renombrar').click(); await vaciarCola();
+    assert.strictEqual(api.calls.filter((c) => c[0] === 'renombrar').length, 0);
+    campoNuevo().value = 'DerivarPracma';
+    cont.boton('Renombrar').click(); await vaciarCola();
+    const r = api.calls.filter((c) => c[0] === 'renombrar');
+    assert.strictEqual(r.length, 1); assert.strictEqual(r[0][1].proc, 'DerivarPracma');
+    assert.ok(cont.textContent.indexOf('5. Archivos ← paso actual') >= 0);
+    assert.ok(cont.textContent.indexOf('Reescrituras: 1 de 3') >= 0);
+    assert.ok(toasts.some((t) => t.indexOf('se liberó Derivar') >= 0));
+  });
+  await caso('revision: Volver a Librerias / Firma / Nombre llaman volver con el destino y olvidan lo del diseno viejo', async () => {
+    for (const [boton, destino] of [['Volver a Librerías', 'librerias'], ['Volver a Firma y motor', 'firma'], ['Volver al Nombre', 'nombre']]) {
+      const api = apiFalsa({ estado: { paso: 'verificacion', proc: 'Derivar', motor: 'R', archivos: conPaquete },
+        respuestas: { volver: (c) => ({ estado: estadoBase({ paso: c.a, proc: c.a === 'nombre' ? null : 'Derivar', motor: null, reescrituras: 1 }) }) } });
+      const cont = new Nodo('div');
+      M.crearPanel(cont, api, { document: documento, avisar: () => {}, enviarAlChat: () => {} });
+      cont.boton('Crear función NEVEN').click(); await vaciarCola();
+      cont.boton('Cambiar nombre o librería').click(); await vaciarCola();
+      cont.boton(boton).click(); await vaciarCola();
+      const v = api.calls.filter((c) => c[0] === 'volver');
+      assert.strictEqual(v.length, 1, boton); assert.strictEqual(v[0][1].a, destino);
+      assert.ok(cont.textContent.indexOf('← paso actual') >= 0);
+      assert.strictEqual(cont.botones('Renombrar').length, 0, 'el formulario se cierra');
+    }
+  });
+  await caso('revision: Renombrar rechazado por el servidor muestra el motivo y no cambia el panel', async () => {
+    const api = apiFalsa({ estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', archivos: conPaquete } });
+    const original = api.post.bind(api);
+    api.post = (a, c) => (a === 'renombrar'
+      ? (api.calls.push([a, c]), Promise.reject(Object.assign(new Error('El nombre Ocupada no esta libre: ya existe el archivo C:\\NEVEN\\functions\\usr_Ocupada.R'), { code: 'nombre_ocupado' })))
+      : original(a, c));
+    const cont = new Nodo('div');
+    M.crearPanel(cont, api, { document: documento, avisar: () => {}, enviarAlChat: () => {} });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    cont.boton('Cambiar nombre o librería').click(); await vaciarCola();
+    cont.todos().filter((n) => n.tag === 'input' && n.attrs.placeholder === 'NuevoNombre')[0].value = 'Ocupada';
+    cont.boton('Renombrar').click(); await vaciarCola();
+    assert.ok(cont.textContent.indexOf('C:\\NEVEN\\functions\\usr_Ocupada.R') >= 0);
+    assert.ok(cont.textContent.indexOf('3. Librerías') >= 0 && cont.textContent.indexOf('6. Prueba de referencia ← paso actual') >= 0);
+  });
+  await caso('revision: con el tope de correcciones el aviso manda a Cambiar nombre o libreria; con ambos topes manda a cancelar', async () => {
+    const a = bubbleEnPaso('prueba', { estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', iteracion: 3, reescrituras: 1, archivos: conPaquete } });
+    a.cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    assert.ok(a.cont.textContent.indexOf('Cambiar nombre o librería') >= 0 && a.cont.textContent.indexOf('quedan 2 reescrituras') >= 0);
+    assert.strictEqual(a.cont.botones('Cambiar nombre o librería')[0].disabled, false);
+    const b = bubbleEnPaso('prueba', { estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', iteracion: 3, reescrituras: 3, archivos: conPaquete } });
+    b.cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    assert.ok(b.cont.textContent.indexOf('tope de correcciones y de reescrituras') >= 0);
+    b.cont.boton('Cambiar nombre o librería').click(); await vaciarCola();
+    assert.strictEqual(b.cont.botones('Renombrar').length, 0, 'sin reescrituras el formulario no se abre');
+    assert.ok(b.cont.textContent.indexOf('tope de 3 reescrituras') >= 0);
+  });
+  console.log('\n' + casos + ' casos OK');
 })().catch((e) => { console.error('FALLA:', e && e.stack || e); process.exit(1); });
