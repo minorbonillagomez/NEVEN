@@ -1,16 +1,13 @@
 # Repair-NEVENTaskPane.ps1 -DryRun on this machine
-# Date: 2026-12-21 10:25:06   Host: MIBOGO-XPS-L   User: Minor Bonilla G
+# Date: 2026-12-21 10:41:03   Host: MIBOGO-XPS-L   User: Minor Bonilla G
 # Read-only: no registry value, file, process or C:\NEVEN item was changed. -Apply was NOT run.
-
+# Revision 2: the Developer value is now named after the manifest Id (office-addin-dev-settings format); NEVENStudio is treated as legacy.
 ## A. Registry state read before the run (read-only queries)
 [HKCU:\Software\Microsoft\Office\16.0\WEF\Developer] exists=True
     value NEVENStudio [String] = C:\NEVEN\manifest.xml
     subkey a1b2c3d4-e5f6-7890-abcd-ef1234567890
         value Manifest [String] = file:///C:/NEVEN/taskpane/manifest.xml
         value Status [DWord] = 1
-[HKCU:\Software\Microsoft\Office\16.0\WEF\Developer\a1b2c3d4-e5f6-7890-abcd-ef1234567890] exists=True
-    value Manifest [String] = file:///C:/NEVEN/taskpane/manifest.xml
-    value Status [DWord] = 1
 [HKCU:\Software\Microsoft\Office\16.0\WEF\TrustedCatalogs] exists=True
     subkey {D062EE4B-05E2-4580-9AB0-9676A11E83E6}
         value Id [String] = {D062EE4B-05E2-4580-9AB0-9676A11E83E6}
@@ -20,17 +17,14 @@
         value Id [String] = {D895C21F-16D2-4455-A85E-6A5B2677757F}
         value Url [String] = \\localhost\C$\NEVEN\manifest-share
         value Flags [DWord] = 1
-
 ## B. Manifest files under C:\NEVEN (hash, size, Studio Id)
 manifest.xml                       MD5=F844165A bytes=4949 Id=a1b2c3d4-e5f6-7890-abcd-ef1234567890
 taskpane\manifest.xml              MD5=4AA9506D bytes=1442 Id=a1b2c3d4-e5f6-7890-abcd-ef1234567890
 catalog\manifest.xml               MD5=F844165A bytes=4949 Id=a1b2c3d4-e5f6-7890-abcd-ef1234567890
 catalog\manifest-ai.xml            MD5=6C8A4EDD bytes=1070 Id=b9c8d7e6-f5a4-3210-9876-fedcba654321
 manifest-share\manifest.xml        MD5=F844165A bytes=4949 Id=a1b2c3d4-e5f6-7890-abcd-ef1234567890
-
 ## C. Command 1: -DryRun with the canonical manifest from the repo as -ManifestSource
 powershell -NoProfile -File src\Install\Repair-NEVENTaskPane.ps1 -DryRun -ManifestSource src\TaskPane\manifest.xml
-
 === NEVEN Studio task pane registration ===
 Mode        : DRY-RUN (nothing will be changed)
 InstallDir  : C:\NEVEN
@@ -39,6 +33,10 @@ Registry    : HKCU:\Software\Microsoft\Office\16.0\WEF
 Plan:
   [REPLACEFILE] C:\NEVEN\manifest.xml  <= F:\ANTIGRAVITY\2026\NEVEN_wt\studio-manifest-durable\src\TaskPane\manifest.xml
          reason: content differs from ManifestSource
+  [SETVALUE] HKCU:\Software\Microsoft\Office\16.0\WEF\Developer [a1b2c3d4-e5f6-7890-abcd-ef1234567890]  <= C:\NEVEN\manifest.xml
+         reason: value missing
+  [REMOVEVALUE] HKCU:\Software\Microsoft\Office\16.0\WEF\Developer [NEVENStudio]
+         reason: duplicate or legacy-named NEVEN registration (data: C:\NEVEN\manifest.xml)
   [REMOVEKEY] HKCU:\Software\Microsoft\Office\16.0\WEF\Developer\a1b2c3d4-e5f6-7890-abcd-ef1234567890
          reason: Manifest points to legacy copy (file:///C:/NEVEN/taskpane/manifest.xml)
   [WARN] HKCU:\Software\Microsoft\Office\16.0\WEF\TrustedCatalogs\{D062EE4B-05E2-4580-9AB0-9676A11E83E6}
@@ -55,24 +53,20 @@ Plan:
 DryRun: no changes made. Re-run with -Apply to perform the plan.
 
 Verification of the current state (read-only):
-  [OK]   Developer value NEVENStudio = C:\NEVEN\manifest.xml
-  [OK]   manifest file exists
-  [OK]   Id matches the Studio Id
-  [OK]   SourceLocation starts with https://localhost:5555/
-  [WARN] manifest still contains http://localhost:5555
-  [OK]   VersionOverrides present
-
+  [WARN] Developer value a1b2c3d4-e5f6-7890-abcd-ef1234567890 not found under HKCU:\Software\Microsoft\Office\16.0\WEF\Developer
 exit code: 1
-
 ## D. Command 2: -DryRun without -ManifestSource (what a bare repair on the installed files would do)
 powershell -NoProfile -File src\Install\Repair-NEVENTaskPane.ps1
-
 === NEVEN Studio task pane registration ===
 Mode        : DRY-RUN (nothing will be changed)
 InstallDir  : C:\NEVEN
 Registry    : HKCU:\Software\Microsoft\Office\16.0\WEF
 
 Plan:
+  [SETVALUE] HKCU:\Software\Microsoft\Office\16.0\WEF\Developer [a1b2c3d4-e5f6-7890-abcd-ef1234567890]  <= C:\NEVEN\manifest.xml
+         reason: value missing
+  [REMOVEVALUE] HKCU:\Software\Microsoft\Office\16.0\WEF\Developer [NEVENStudio]
+         reason: duplicate or legacy-named NEVEN registration (data: C:\NEVEN\manifest.xml)
   [REMOVEKEY] HKCU:\Software\Microsoft\Office\16.0\WEF\Developer\a1b2c3d4-e5f6-7890-abcd-ef1234567890
          reason: Manifest points to legacy copy (file:///C:/NEVEN/taskpane/manifest.xml)
   [WARN] HKCU:\Software\Microsoft\Office\16.0\WEF\TrustedCatalogs\{D062EE4B-05E2-4580-9AB0-9676A11E83E6}
@@ -89,14 +83,5 @@ Plan:
 DryRun: no changes made. Re-run with -Apply to perform the plan.
 
 Verification of the current state (read-only):
-  [OK]   Developer value NEVENStudio = C:\NEVEN\manifest.xml
-  [OK]   manifest file exists
-  [OK]   Id matches the Studio Id
-  [OK]   SourceLocation starts with https://localhost:5555/
-  [WARN] manifest still contains http://localhost:5555
-  [OK]   VersionOverrides present
-
+  [WARN] Developer value a1b2c3d4-e5f6-7890-abcd-ef1234567890 not found under HKCU:\Software\Microsoft\Office\16.0\WEF\Developer
 exit code: 1
-
-## E. Backup folder that -Apply would create (not created now)
-C:\NEVEN_backup_taskpane_<yyyyMMdd-HHmmss>\Developer.reg, TrustedCatalogs.reg, files\<relative path of each file to delete or replace>

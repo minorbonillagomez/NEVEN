@@ -55,7 +55,7 @@ C:\NEVEN\
 
 El instalador (`NEVEN-Setup.exe` o `Install-NEVEN.ps1`) registra el Add-in solo para el
 usuario actual, sin permisos de administrador y sin carpetas compartidas. Escribe el valor
-`NEVENStudio` con la ruta de `C:\NEVEN\manifest.xml` en:
+con nombre igual al Id del manifiesto (`a1b2c3d4-e5f6-7890-abcd-ef1234567890`) y la ruta de `C:\NEVEN\manifest.xml` como dato en:
 
 ```
 HKCU\Software\Microsoft\Office\16.0\WEF\Developer

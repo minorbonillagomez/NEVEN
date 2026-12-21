@@ -95,7 +95,7 @@ Dist/
 `src/TaskPane/manifest.xml` es el único manifiesto de NEVEN Studio. `Build-Setup.ps1` y
 `Sync-Dist.ps1` lo copian a `Dist/manifest.xml`; los instaladores (`NEVEN-Setup.exe` e
 `Install-NEVEN.ps1`) lo dejan en `C:\NEVEN\manifest.xml` y llaman a
-`Repair-NEVENTaskPane.ps1`, que escribe el valor `NEVENStudio` en
+`Repair-NEVENTaskPane.ps1`, que escribe un valor cuyo nombre es el Id del manifiesto (`a1b2c3d4-e5f6-7890-abcd-ef1234567890`) en
 `HKCU\Software\Microsoft\Office\16.0\WEF\Developer` y retira los registros antiguos de NEVEN.
 No hay carpetas compartidas ni catálogos de confianza.
 

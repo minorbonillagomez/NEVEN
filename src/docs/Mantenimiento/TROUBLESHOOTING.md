@@ -382,7 +382,7 @@ Si el plan solo toca entradas de NEVEN, aplicarlo:
 powershell -NoProfile -File C:\NEVEN\Repair-NEVENTaskPane.ps1 -Apply
 ```
 
-El script exporta las claves afectadas y copia los ficheros que cambia a `C:\NEVEN_backup_taskpane_<fecha>`, deja el valor `NEVENStudio` en `HKCU\Software\Microsoft\Office\16.0\WEF\Developer` apuntando a `C:\NEVEN\manifest.xml` y verifica el manifiesto (Id, `https://localhost:5555/`, `VersionOverrides`). Después abrir Excel. No toca catálogos de la organización, catálogos creados por el usuario ni otros complementos; si un catálogo de usuario apunta dentro de `C:\NEVEN`, lo avisa y se quita desde el Centro de confianza. No editar el registro a mano.
+El script exporta las claves afectadas y copia los ficheros que cambia a `C:\NEVEN_backup_taskpane_<fecha>`, deja un valor con nombre igual al Id del manifiesto (`a1b2c3d4-e5f6-7890-abcd-ef1234567890`) en `HKCU\Software\Microsoft\Office\16.0\WEF\Developer` apuntando a `C:\NEVEN\manifest.xml`, sustituye el valor anterior `NEVENStudio` y verifica el manifiesto (Id, `https://localhost:5555/`, `VersionOverrides`). Después abrir Excel. No toca catálogos de la organización, catálogos creados por el usuario ni otros complementos; si un catálogo de usuario apunta dentro de `C:\NEVEN`, lo avisa y se quita desde el Centro de confianza. No editar el registro a mano.
 
 
 ---

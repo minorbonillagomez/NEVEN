@@ -1191,7 +1191,7 @@ function Register-TaskPaneManifest {
     [OutputType([void])]
     param([Parameter(Mandatory)][string]$TargetDir)
 
-    # Single mechanism: value NEVENStudio under HKCU\...\WEF\Developer pointing to
+    # Single mechanism: value named after the manifest Id under HKCU\...\WEF\Developer pointing to
     # <TargetDir>\manifest.xml. Registration, legacy cleanup and verification live in
     # Repair-NEVENTaskPane.ps1 so the zip installer, the exe installer and the repair
     # command behave the same way.
@@ -1221,7 +1221,7 @@ function Register-TaskPaneManifest {
         $code = $LASTEXITCODE
         foreach ($line in @($output)) { Write-Log "  $line" }
         if ($code -eq 0) {
-            Write-Log "Task Pane registered for the current user (WEF\Developer\NEVENStudio)"
+            Write-Log "Task Pane registered for the current user (WEF\Developer\<Id>)"
         } else {
             Write-Log "Task Pane registration finished with exit code $code - see messages above" -Level WARN
             Write-Log "  Repair later with: powershell -File `"$repairDst`" -Apply" -Level WARN

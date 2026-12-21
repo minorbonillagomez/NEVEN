@@ -334,7 +334,7 @@ Section "Uninstall"
     Delete "$APPDATA\Microsoft\Excel\XLSTART\NEVEN64.xll"
     
     ; Quitar el registro de NEVEN Studio en Office: solo lo que NEVEN creo
-    ; (valor NEVENStudio y registros antiguos). No toca catalogos de la organizacion
+    ; (valor con el Id del manifiesto y registros antiguos). No toca catalogos de la organizacion
     ; ni otros complementos. La copia de seguridad va a %TEMP%, fuera de $INSTDIR.
     IfFileExists "$INSTDIR\Repair-NEVENTaskPane.ps1" 0 taskpane_unregister_done
     nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\Repair-NEVENTaskPane.ps1" -Uninstall -Apply -Silent -InstallDir "$INSTDIR" -BackupRoot "$TEMP\NEVEN_backup_taskpane_uninstall"'

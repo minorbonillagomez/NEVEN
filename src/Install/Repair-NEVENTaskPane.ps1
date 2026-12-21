@@ -3,9 +3,11 @@
     Registers (or repairs, or unregisters) the NEVEN Studio Office add-in for the current user.
 
 .DESCRIPTION
-    Single mechanism: value 'NEVENStudio' under
+    Single mechanism: a value named after the manifest Id under
     HKCU\Software\Microsoft\Office\16.0\WEF\Developer, whose data is the path of the single
-    Studio manifest, <InstallDir>\manifest.xml (developer sideload, per user, no admin rights).
+    Studio manifest, <InstallDir>\manifest.xml (developer sideload, per user, no admin rights). Name = Id, data = path is the format written
+    by Microsoft's office-addin-dev-settings (registerAddIn). The older value name 'NEVENStudio' is
+    treated as legacy: it is replaced by the Id-named value.
 
     The script also removes legacy NEVEN registrations of the same add-in Id
     (a1b2c3d4-e5f6-7890-abcd-ef1234567890):
@@ -31,7 +33,7 @@
 .PARAMETER Apply
     Make the changes.
 .PARAMETER Uninstall
-    Remove only what NEVEN created (value NEVENStudio when it points to <InstallDir>\manifest.xml,
+    Remove only what NEVEN created (value named after the Id when it points to <InstallDir>\manifest.xml,
     plus legacy entries). Leaves manifest.xml itself to the uninstaller.
 .PARAMETER Silent
     No banner. The script never prompts.
@@ -55,7 +57,8 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $script:StudioId       = 'a1b2c3d4-e5f6-7890-abcd-ef1234567890'
-$script:ValueName      = 'NEVENStudio'
+$script:ValueName      = $script:StudioId   # Developer value name = manifest Id (office-addin-dev-settings format)
+$script:LegacyValueName = 'NEVENStudio'
 $script:LegacyCatalog  = '{NEVEN-STUDIO-CATALOG}'
 $script:StudioOrigin   = 'https://localhost:5555/'
 $script:LegacyRelPaths = @('taskpane\manifest.xml', 'catalog\manifest.xml', 'manifest-share\manifest.xml')
@@ -211,7 +214,7 @@ function Get-RepairPlan {
             if (Test-SamePath $data (Join-Path $InstallDir $rel)) { $isLegacy = $true }
         }
         if ($isLegacy -or (Test-SamePath $data $canonical)) {
-            [void]$plan.Add((New-PlanItem 'RemoveValue' "$devKey [$n]" "duplicate NEVEN registration (data: $data)"))
+            [void]$plan.Add((New-PlanItem 'RemoveValue' "$devKey [$n]" "duplicate or legacy-named NEVEN registration (data: $data)"))
         }
     }
 

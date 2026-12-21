@@ -652,14 +652,14 @@ componentes:
         descripcion: >
           NEVEN Studio (Id a1b2c3d4-e5f6-7890-abcd-ef1234567890) tiene un solo manifiesto
           en el repo, src/TaskPane/manifest.xml, que ambos instaladores copian a
-          <NEVEN home>/manifest.xml. Se registra solo como el valor NEVENStudio bajo
+          <NEVEN home>/manifest.xml. Se registra solo como un valor cuyo nombre es el Id del manifiesto (formato de office-addin-dev-settings) y cuyo dato es esa ruta, bajo
           HKCU/Software/Microsoft/Office/16.0/WEF/Developer (por usuario, sin administrador,
           sin carpetas compartidas ni TrustedCatalogs). Esa es la unica via: no se escribe
           {NEVEN-STUDIO-CATALOG}, no hay copias catalog/ ni manifest-share/ y el manifiesto
           lleva VersionOverrides y solo URLs https://localhost:5555. Toda la logica de
           registro, limpieza y verificacion vive en Repair-NEVENTaskPane.ps1, que llaman
           Install-NEVEN.ps1, NEVEN-Setup.nsi y sus desinstaladores. Al actualizar solo se
-          retiran entradas de NEVEN: el catalogo {NEVEN-STUDIO-CATALOG}, la subclave
+          retiran entradas de NEVEN: el valor antiguo NEVENStudio si apunta a un manifiesto de NEVEN, el catalogo {NEVEN-STUDIO-CATALOG}, la subclave
           Developer/<Id> si su Manifest apunta a una copia antigua de NEVEN y las copias
           antiguas del manifiesto con ese Id. Nunca se tocan catalogos de la organizacion,
           catalogos GUID creados por el usuario ni otros complementos (BUKLO, NEVEN AI con

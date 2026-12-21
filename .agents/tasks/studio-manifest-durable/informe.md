@@ -8,18 +8,18 @@ No se escribió el registro real, no se copió ni borró nada en `C:\NEVEN`, no 
 | Pieza | Decisión |
 |---|---|
 | Manifiesto | Uno solo: `src\TaskPane\manifest.xml`. Es `C:\NEVEN\manifest.xml` v3.1.0.0 copiado byte a byte con `[System.IO.File]::Copy` (MD5 `F844165A...`), con una sola normalización: se quitó la línea `<AppDomain>http://localhost:5555</AppDomain>` (4949 a 4899 bytes). Conserva https, `VersionOverrides` (pestaña NEVEN y botón NEVEN Studio) y `AppDomains` https. Se eliminó del repo `src\Addin\catalog\manifest.xml` (3.0.2.0, tercer manifiesto con el mismo Id). Los manifiestos de NEVEN AI (`src\AgentService`, Id `b9c8d7e6-...`, puerto 5556) no se tocaron. |
-| Mecanismo | Uno solo: valor `NEVENStudio` (REG_SZ) bajo `HKCU\Software\Microsoft\Office\16.0\WEF\Developer`, con la ruta `<NEVEN home>\manifest.xml`. Por usuario, sin administrador, sin UNC ni `C$`. |
+| Mecanismo | Uno solo: valor (REG_SZ) bajo `HKCU\Software\Microsoft\Office\16.0\WEF\Developer` con nombre = Id del manifiesto (`a1b2c3d4-e5f6-7890-abcd-ef1234567890`) y dato = `<NEVEN home>\manifest.xml`. El valor antiguo `NEVENStudio` se trata como legado y se sustituye. Por usuario, sin administrador, sin UNC ni `C$`. |
 | Lógica | Una sola implementación: `src\Install\Repair-NEVENTaskPane.ps1`. La llaman `Install-NEVEN.ps1` (flujo zip), `NEVEN-Setup.nsi` (flujo exe) y ambos desinstaladores, como proceso hijo de `powershell.exe`, igual que `Set-InstallPermissions.ps1`. Los nombres antiguos (`{NEVEN-STUDIO-CATALOG}`, `catalog\`, `manifest-share\`, `taskpane\manifest.xml`) solo aparecen en ese script. |
 | Empaquetado | `Build-Setup.ps1` y `Sync-Dist.ps1` copian `src\TaskPane\manifest.xml` a `Dist\manifest.xml` (ya no desde `C:\NEVEN`, que puede tener ediciones a mano) y descartan cualquier `taskpane\manifest.xml` viejo del Dist. El NSI incluye `Dist\manifest.xml` y `Repair-NEVENTaskPane.ps1`. `Check-NSISSyntax.ps1` se ajustó y compila con makensis: `OK`. |
-| Desinstalación | Ambos desinstaladores llaman al script con `-Uninstall -Apply`, con la copia de seguridad en `%TEMP%\NEVEN_backup_taskpane_uninstall`. Solo se quita `NEVENStudio` si apunta a `<NEVEN home>\manifest.xml`, más los restos antiguos de NEVEN. |
+| Desinstalación | Ambos desinstaladores llaman al script con `-Uninstall -Apply`, con la copia de seguridad en `%TEMP%\NEVEN_backup_taskpane_uninstall`. Solo se quita el valor con nombre Id si apunta a `<NEVEN home>\manifest.xml`, más los restos antiguos de NEVEN. |
 
 ### Qué hace el script (`-DryRun` por defecto, `-Apply`, `-Uninstall`)
 
-Registra o refresca `NEVENStudio`. Elimina solo entradas de NEVEN:
+Registra o refresca el valor con nombre = Id. Elimina solo entradas de NEVEN:
 
 - `TrustedCatalogs\{NEVEN-STUDIO-CATALOG}` (no es GUID, lo escribían los instaladores anteriores).
 - La subclave `Developer\<Id>` solo si su `Manifest` apunta a `taskpane\`, `catalog\` o `manifest-share\` bajo el directorio de NEVEN. Si apunta a otro sitio, se conserva y se avisa.
-- Otros valores de `Developer` cuyo dato sea una copia antigua de NEVEN o el mismo manifiesto canónico con otro nombre.
+- Valores de `Developer` con otro nombre (entre ellos el `NEVENStudio` anterior) cuyo dato sea una copia antigua de NEVEN o el mismo manifiesto canónico con otro nombre.
 - Copias antiguas `taskpane\manifest.xml`, `catalog\manifest.xml` y `manifest-share\manifest.xml`, solo si su `<Id>` es el de Studio. `manifest-ai.xml` y cualquier otro Id se conservan; la carpeta se quita solo si queda vacía.
 
 No toca catálogos de la organización, catálogos GUID creados por el usuario (si uno apunta dentro de `C:\NEVEN` solo imprime `[WARN]`), BUKLO ni NEVEN AI.
@@ -48,25 +48,24 @@ Códigos de salida: 0 correcto, 1 verificación fallida, 2 error. `-Apply` junto
 
 Se leyó la fecha de última escritura con `RegQueryInfoKey` (ver `dryrun-output.txt`, sección A, para los valores). La subclave `<Id>` es anterior en dos meses al valor `NEVENStudio` y a los manifiestos actuales, y apunta a un manifiesto distinto del que apunta el valor. Excel se abrió muchas veces desde entonces sin reescribirla. Por tanto no la crea ni la actualiza el arranque de Office a partir del valor, y ningún instalador de NEVEN la escribe. Es un resto de una prueba anterior.
 
-**Decisión sobre el nombre.** Se mantiene `NEVENStudio` porque es la variante usada en la configuración del autor (`CHAT.md` línea 784 declara el sideload `WEF\Developer` con `C:\NEVEN\manifest.xml`) y marca el valor como propio para la limpieza. La documentación de Microsoft dice que Office usa el dato y que el nombre varía, pero la propia herramienta de Microsoft nombra el valor con el Id. **No está probado en esta máquina que Office cargue el complemento a partir de un valor llamado `NEVENStudio` tras una instalación limpia**: hoy ese valor convive con la subclave antigua y con dos catálogos que también publican el mismo Id, así que no aísla la causa. La prueba manual de la sección 4 lo decide. Si fallara, el cambio es una constante (`$script:ValueName` en `Repair-NEVENTaskPane.ps1`, por el Id) y la limpieza de legado ya cubre ambos nombres, porque borra cualquier valor de `Developer` que apunte al manifiesto canónico o a copias antiguas.
-
+**Decisión sobre el nombre (revisión 2).** Nombre del valor = Id del manifiesto, fijado en el script (`$script:ValueName`). Motivos: es el formato que escribe `office-addin-dev-settings` (Microsoft), y el nombre `NEVENStudio` ya existe en esta máquina, que es justo donde el botón NEVEN Studio no aparecía; repetirlo reproduciría el estado que falla. La documentación de Microsoft dice que Office usa el dato y que el nombre "varía", así que ambos formatos son compatibles en teoría, pero solo el del Id está respaldado por la herramienta oficial. Un valor `NEVENStudio` que apunta a un manifiesto de NEVEN se elimina en la reparación (queda en la copia `Developer.reg`). Uno que apunta a otro sitio no se toca. **Tampoco se ha probado en esta máquina que Office cargue el complemento solo con el valor con nombre Id**: la prueba manual de la sección 4 lo decide.
 **Tampoco está probado** si Office crea la subclave `Developer\<Id>` por sí mismo. Por eso el script no la crea y solo la borra cuando apunta a una copia antigua de NEVEN.
 
 ## 3. Verificación ejecutada
 
 | Comprobación | Resultado |
 |---|---|
-| `python -m pytest tests/test_studio_manifest_durable.py tests/test_repair_neventtaskpane.py tests/test_configure_only.py tests/test_b08_single_http_server.py tests/test_visor_taskpane.py tests/test_install_permissions.py -q` (desde `src\`, Python 3.12) | 74 passed |
+| `python -m pytest tests/test_studio_manifest_durable.py tests/test_repair_neventtaskpane.py tests/test_configure_only.py tests/test_b08_single_http_server.py tests/test_visor_taskpane.py tests/test_install_permissions.py -q` (desde `src\`, Python 3.12) | 75 passed |
 | `Check-NSISSyntax.ps1` (makensis real) | `OK: makensis compilo NEVEN-Setup.nsi completo (codigo 0)` |
 | Análisis sintáctico de `Install-NEVEN.ps1`, `Uninstall-NEVEN.ps1`, `Build-Setup.ps1`, `Sync-Dist.ps1`, `Check-NSISSyntax.ps1`, `Repair-NEVENTaskPane.ps1` | 0 errores |
 | `Repair-NEVENTaskPane.ps1 -DryRun` en esta máquina | `dryrun-output.txt` |
 | `ctest` | No se ejecutó: no se tocó C++ y el worktree no tiene directorio de build. `repo_hygiene_tests.cc` (líneas 424-470) exige `Set-InstallPermissions.ps1` en el NSI y al menos 3 `Pop $0` cada uno seguido de `StrCmp $0`; `test_nsi_ships_the_manifest_and_registers_through_the_repair_script` comprueba lo mismo sobre el NSI nuevo. Pendiente: confirmar 527/527 en un build real antes de integrar. |
 
-Los tests de comportamiento (15) usan un almacén de registro en memoria y un `InstallDir` temporal. Cubren: DryRun sin cambios, aplicación con limpieza de legado y conservación de BUKLO, catálogos GUID y `manifest-ai.xml`, copias de seguridad, idempotencia, instalación limpia, reemplazo con `-ManifestSource`, subclave `<Id>` que apunta a otro sitio, desinstalación selectiva, cinco casos de verificación fallida (manifiesto ausente, `http` en AppDomain, `http` en SourceLocation, sin `VersionOverrides`, Id incorrecto), fallo de copia de seguridad y `-Apply` con `-DryRun`. Los de repositorio fallan si hay más de un manifiesto con el Id de Studio, si algún origen usa `http://localhost:5555`, si falta `VersionOverrides`, o si un instalador nombra de nuevo el catálogo, `manifest-share`, `catalog\manifest.xml` o `TaskPane\manifest.xml`.
+Los tests de comportamiento (16) usan un almacén de registro en memoria y un `InstallDir` temporal. Cubren: DryRun sin cambios, aplicación con limpieza de legado y conservación de BUKLO, catálogos GUID y `manifest-ai.xml`, copias de seguridad, idempotencia, instalación limpia, reemplazo con `-ManifestSource`, subclave `<Id>` que apunta a otro sitio, desinstalación selectiva, cinco casos de verificación fallida (manifiesto ausente, `http` en AppDomain, `http` en SourceLocation, sin `VersionOverrides`, Id incorrecto), fallo de copia de seguridad y `-Apply` con `-DryRun`. Los de repositorio fallan si hay más de un manifiesto con el Id de Studio, si algún origen usa `http://localhost:5555`, si falta `VersionOverrides`, o si un instalador nombra de nuevo el catálogo, `manifest-share`, `catalog\manifest.xml` o `TaskPane\manifest.xml`.
 
 ### Resultado del DryRun en esta máquina
 
-Con `-ManifestSource` del repo, el plan es: reemplazar `C:\NEVEN\manifest.xml` (la copia de 27-11 trae el AppDomain `http`), borrar la subclave `Developer\a1b2c3d4-...` (apunta a `taskpane\manifest.xml`), borrar `taskpane\manifest.xml`, `catalog\manifest.xml` y `manifest-share\manifest.xml`. El valor `NEVENStudio` ya es correcto y no se toca. Se conservan `BUKLO`, `catalog\manifest-ai.xml` y los dos catálogos GUID, que solo producen `[WARN]` porque apuntan dentro de `C:\NEVEN`: tras la reparación quedarán apuntando a carpetas sin manifiesto Studio (`manifest-share` desaparece) y conviene quitarlos en Excel > Centro de confianza > Catálogos de complementos de confianza. Sin `-ManifestSource` el plan es el mismo salvo el reemplazo, y la verificación avisa de que el manifiesto instalado aún contiene `http://localhost:5555`.
+Con `-ManifestSource` del repo, el plan es: reemplazar `C:\NEVEN\manifest.xml` (la copia de 27-11 trae el AppDomain `http`), borrar la subclave `Developer\a1b2c3d4-...` (apunta a `taskpane\manifest.xml`), borrar `taskpane\manifest.xml`, `catalog\manifest.xml` y `manifest-share\manifest.xml`. El valor `NEVENStudio` se sustituye por el valor con nombre Id (`[SETVALUE]` y `[REMOVEVALUE]`) y la verificación en seco avisa de que el valor con nombre Id aún no existe. Se conservan `BUKLO`, `catalog\manifest-ai.xml` y los dos catálogos GUID, que solo producen `[WARN]` porque apuntan dentro de `C:\NEVEN`: tras la reparación quedarán apuntando a carpetas sin manifiesto Studio (`manifest-share` desaparece) y conviene quitarlos en Excel > Centro de confianza > Catálogos de complementos de confianza. Sin `-ManifestSource` el plan es el mismo salvo el reemplazo, y la verificación avisa de que el manifiesto instalado aún contiene `http://localhost:5555`.
 
 ## 4. Pasos de prueba manual para el autor
 
@@ -81,16 +80,16 @@ Nada de esto se ejecutó aquí.
 3. Aplicar: el mismo comando con `-Apply` en lugar de `-DryRun`. Debe imprimir las rutas de copia de seguridad en `C:\NEVEN_backup_taskpane_<fecha>` y terminar con `[OK]` en las seis comprobaciones (código 0).
 4. Abrir Excel y comprobar que `Insertar > Complementos` lista NEVEN Studio y que aparece la pestaña NEVEN con el botón NEVEN Studio. Pulsar el botón de la cinta NEVEN Studio (COM) y comprobar que se abre el panel.
 5. Cerrar Excel por completo y repetir el paso 4 dos veces más: tres arranques consecutivos con el complemento listado y el panel abriendo.
-6. Si no aparece en ninguno: cambiar `$script:ValueName` por el Id en el script, ejecutar `-Apply` de nuevo y repetir los tres arranques. Anotar el resultado, porque decide el nombre definitivo.
+6. Si no aparece en ninguno: no editar el registro a mano. Guardar `Developer.reg` y la salida de `-DryRun` y avisar, porque el mecanismo queda sin validar.
 7. Opcional: quitar los dos catálogos GUID de Excel > Centro de confianza > Catálogos de complementos de confianza (ahora apuntan dentro de `C:\NEVEN` y ya no sirven).
 8. Deshacer si hace falta: doble clic en `Developer.reg` y `TrustedCatalogs.reg` de la carpeta de copia, y copiar de vuelta los ficheros de `files\`.
 
 **B. Instalación limpia (pendiente: no hay perfil nuevo ni VM en esta máquina)**
 
 1. En una VM o un perfil de Windows nuevo con Office instalado, sin `C:\NEVEN`: construir con `Build-Setup.ps1` (zip) y `makensis` (exe), e instalar.
-2. Comprobar que existen `C:\NEVEN\manifest.xml` y `C:\NEVEN\Repair-NEVENTaskPane.ps1`, que `WEF\Developer` tiene el valor `NEVENStudio` y que no existen `TrustedCatalogs\{NEVEN-STUDIO-CATALOG}`, `catalog\` ni `manifest-share\`.
+2. Comprobar que existen `C:\NEVEN\manifest.xml` y `C:\NEVEN\Repair-NEVENTaskPane.ps1`, que `WEF\Developer` tiene un valor con nombre `a1b2c3d4-e5f6-7890-abcd-ef1234567890` (dato `C:\NEVEN\manifest.xml`), sin valor `NEVENStudio`, y que no existen `TrustedCatalogs\{NEVEN-STUDIO-CATALOG}`, `catalog\` ni `manifest-share\`.
 3. Abrir Excel tres veces seguidas y comprobar el complemento y el botón del panel. Probar con un usuario sin derechos de administrador si el instalador lo permite (el registro es HKCU; el instalador elevado escribe en el HKCU del usuario que elevó).
-4. Desinstalar y comprobar que desaparece `NEVENStudio` y que no se tocan catálogos de la organización ni BUKLO.
+4. Desinstalar y comprobar que desaparece el valor con nombre Id y que no se tocan catálogos de la organización ni BUKLO.
 
 ## 5. Pendientes y límites
 

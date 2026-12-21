@@ -165,7 +165,7 @@ def _author_state(inst):
     rest = os.path.splitdrive(inst)[1]
     return {
         DEV: {
-            "NEVENStudio": os.path.join(inst, "manifest.xml"),
+            "NEVENStudio": os.path.join(inst, "manifest.xml"),  # legacy name found on the author machine
             "BUKLO": r"C:\other\buklo\manifest.xml",
         },
         ID_KEY: {
@@ -213,13 +213,15 @@ def test_dryrun_changes_nothing_and_lists_the_plan(tmp_path):
     assert "DRY-RUN" in out
     assert "[REMOVEKEY] " + ID_KEY in out
     assert "[REMOVEKEY] " + LEGACY_CAT in out
+    assert "[SETVALUE] " + DEV + " [" + STUDIO_ID + "]" in out
+    assert "[REMOVEVALUE] " + DEV + " [NEVENStudio]" in out
     for rel in ("taskpane\\manifest.xml", "catalog\\manifest.xml", "manifest-share\\manifest.xml"):
         assert "[REMOVEFILE] " + os.path.join(inst, rel) in out
     assert "BUKLO" not in out
     assert "manifest-ai.xml" not in out
     assert "{D062EE4B-05E2-4580-9AB0-9676A11E83E6}" in out  # solo aviso
     assert "[REMOVEKEY] " + CATS + r"\{D062EE4B" not in out
-    assert res["code"] == 0, out
+    assert res["code"] == 1, out  # the Id-named value is not registered yet
 
 
 def test_apply_cleans_legacy_and_keeps_foreign_entries(tmp_path):
@@ -231,7 +233,8 @@ def test_apply_cleans_legacy_and_keeps_foreign_entries(tmp_path):
     store = {k.lower(): v for k, v in res["store"].items()}
     assert ID_KEY.lower() not in store
     assert LEGACY_CAT.lower() not in store
-    assert store[DEV.lower()]["NEVENStudio"] == os.path.join(inst, "manifest.xml")
+    assert store[DEV.lower()][STUDIO_ID] == os.path.join(inst, "manifest.xml")
+    assert "NEVENStudio" not in store[DEV.lower()]
     assert store[DEV.lower()]["BUKLO"] == r"C:\other\buklo\manifest.xml"
     assert (CATS + r"\{D062EE4B-05E2-4580-9AB0-9676A11E83E6}").lower() in store
     assert (CATS + r"\{D895C21F-16D2-4455-A85E-6A5B2677757F}").lower() in store
@@ -270,7 +273,7 @@ def test_fresh_install_creates_only_the_value(tmp_path):
     inst = _build_install(tmp_path, with_legacy=False)
     res = _run(tmp_path, inst, {}, [{"apply": True, "backupRoot": str(tmp_path / "b")}])[0]
     assert res["code"] == 0, res["output"]
-    assert res["store"] == {DEV: {"NEVENStudio": os.path.join(inst, "manifest.xml")}}
+    assert res["store"] == {DEV: {STUDIO_ID: os.path.join(inst, "manifest.xml")}}
 
 
 def test_manifest_source_replaces_stale_manifest(tmp_path):
@@ -286,7 +289,7 @@ def test_manifest_source_replaces_stale_manifest(tmp_path):
 def test_id_subkey_pointing_elsewhere_is_kept(tmp_path):
     inst = _build_install(tmp_path, with_legacy=False)
     state = {
-        DEV: {"NEVENStudio": os.path.join(inst, "manifest.xml")},
+        DEV: {STUDIO_ID: os.path.join(inst, "manifest.xml")},
         ID_KEY: {"Manifest": r"D:\somewhere\else\manifest.xml", "Status": "1"},
     }
     res = _run(tmp_path, inst, state, [{"apply": True, "backupRoot": str(tmp_path / "b")}])[0]
@@ -296,13 +299,13 @@ def test_id_subkey_pointing_elsewhere_is_kept(tmp_path):
 
 def test_uninstall_removes_only_what_neven_created(tmp_path):
     inst = _build_install(tmp_path, with_legacy=False)
-    state = {DEV: {"NEVENStudio": os.path.join(inst, "manifest.xml"), "BUKLO": r"C:\o\m.xml"}}
+    state = {DEV: {STUDIO_ID: os.path.join(inst, "manifest.xml"), "NEVENStudio": os.path.join(inst, "manifest.xml"), "BUKLO": r"C:\o\m.xml"}}
     res = _run(tmp_path, inst, state, [{"apply": True, "uninstall": True, "backupRoot": str(tmp_path / "b")}])[0]
     assert res["code"] == 0, res["output"]
     assert res["store"] == {DEV: {"BUKLO": r"C:\o\m.xml"}}
     assert os.path.exists(os.path.join(inst, "manifest.xml"))
-    # un valor NEVENStudio que apunta a otro sitio no es nuestro
-    state2 = {DEV: {"NEVENStudio": r"D:\other\manifest.xml"}}
+    # un valor con el Id que apunta a otro sitio no es nuestro
+    state2 = {DEV: {STUDIO_ID: r"D:\other\manifest.xml"}}
     res2 = _run(tmp_path, inst, state2, [{"apply": True, "uninstall": True, "backupRoot": str(tmp_path / "b2")}])[0]
     assert res2["store"] == state2
 
@@ -325,10 +328,10 @@ def test_verification_fails_with_exit_1(tmp_path, kind):
     manifest = os.path.join(inst, "manifest.xml")
     if kind == "missing":
         os.remove(manifest)
-        state = {DEV: {"NEVENStudio": manifest}}
+        state = {DEV: {STUDIO_ID: manifest}}
     else:
         _write(manifest, _break(_read(_CANONICAL), kind))
-        state = {DEV: {"NEVENStudio": manifest}}
+        state = {DEV: {STUDIO_ID: manifest}}
     res = _run(tmp_path, inst, state, [{"apply": False}])[0]
     assert res["code"] == 1, res["output"]
     assert "[WARN]" in res["output"]
@@ -336,7 +339,7 @@ def test_verification_fails_with_exit_1(tmp_path, kind):
 
 def test_verification_passes_for_canonical_manifest(tmp_path):
     inst = _build_install(tmp_path, with_legacy=False)
-    state = {DEV: {"NEVENStudio": os.path.join(inst, "manifest.xml")}}
+    state = {DEV: {STUDIO_ID: os.path.join(inst, "manifest.xml")}}
     res = _run(tmp_path, inst, state, [{"apply": False}])[0]
     assert res["code"] == 0, res["output"]
     assert "VersionOverrides present" in res["output"]
@@ -359,3 +362,15 @@ def test_apply_and_dryrun_together_exit_2(tmp_path):
         capture_output=True, text=True, timeout=120,
     )
     assert proc.returncode == 2, proc.stdout + proc.stderr
+
+
+def test_legacy_named_value_is_not_enough(tmp_path):
+    """A value named NEVENStudio alone (the failing state) must be migrated to the Id-named value."""
+    inst = _build_install(tmp_path, with_legacy=False)
+    state = {DEV: {"NEVENStudio": os.path.join(inst, "manifest.xml")}}
+    res = _run(tmp_path, inst, state, [{"apply": False}])[0]
+    assert res["code"] == 1, res["output"]
+    assert "[SETVALUE]" in res["output"] and "[REMOVEVALUE]" in res["output"]
+    res = _run(tmp_path, inst, state, [{"apply": True, "backupRoot": str(tmp_path / "b")}])[0]
+    assert res["code"] == 0, res["output"]
+    assert res["store"] == {DEV: {STUDIO_ID: os.path.join(inst, "manifest.xml")}}

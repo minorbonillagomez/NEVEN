@@ -191,7 +191,7 @@ NEVEN Studio (Id `a1b2c3d4-e5f6-7890-abcd-ef1234567890`) tiene un solo manifiest
 
 1. `Build-Setup.ps1` y `Sync-Dist.ps1` lo copian a `Dist\manifest.xml` (nunca desde `C:\NEVEN`).
 2. `NEVEN-Setup.nsi` e `Install-NEVEN.ps1` lo dejan en `C:\NEVEN\manifest.xml` y ejecutan `Repair-NEVENTaskPane.ps1 -Apply`.
-3. El script escribe el valor `NEVENStudio` en `HKCU\Software\Microsoft\Office\16.0\WEF\Developer` (por usuario, sin administrador) y retira solo registros antiguos de NEVEN. Los desinstaladores lo llaman con `-Uninstall`.
+3. El script escribe un valor con nombre igual al Id del manifiesto (`a1b2c3d4-e5f6-7890-abcd-ef1234567890`) y dato igual a la ruta de `manifest.xml` en `HKCU\Software\Microsoft\Office\16.0\WEF\Developer` (por usuario, sin administrador) y retira solo registros antiguos de NEVEN, incluido el valor anterior llamado `NEVENStudio`. Los desinstaladores lo llaman con `-Uninstall`.
 
 Modificar el manifiesto: editar `src\TaskPane\manifest.xml`, correr `python -m pytest src/tests/test_studio_manifest_durable.py -q` y empaquetar de nuevo. Mantener `VersionOverrides` y solo URLs `https://localhost:5555`. El complemento NEVEN AI (Id `b9c8d7e6-f5a4-3210-9876-fedcba654321`, puerto 5556) es otro y no entra en este registro.
 
