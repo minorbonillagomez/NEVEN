@@ -134,6 +134,15 @@ foreach ($ver in $ExcelVersions) {
     }
 }
 
+# 3b-bis. Office task pane registration (NEVEN Studio): remove only what NEVEN created
+$repairTaskPane = Join-Path $NEVENHome 'Repair-NEVENTaskPane.ps1'
+if (Test-Path $repairTaskPane) {
+    $tpBackup = Join-Path $env:TEMP 'NEVEN_backup_taskpane_uninstall'
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $repairTaskPane -Uninstall -Apply -Silent -InstallDir $NEVENHome -BackupRoot $tpBackup | Out-Null
+    if ($LASTEXITCODE -eq 0) { $removed += 'Task pane registration (WEF Developer)' }
+    else { Write-Host "  Warning: task pane registration cleanup exited with $LASTEXITCODE" -ForegroundColor Yellow }
+}
+
 # 3c. Clear DisabledItems (in case Excel blocked the XLL)
 foreach ($ver in $ExcelVersions) {
     $resiliencyKey = "HKCU:\Software\Microsoft\Office\$ver\Excel\Resiliency\DisabledItems"

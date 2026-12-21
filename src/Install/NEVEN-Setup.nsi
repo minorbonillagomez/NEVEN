@@ -121,6 +121,10 @@ permissions_probe_done:
     File "Dist\packages-manifest.json"
     File "Dist\NEVEN_studio.ico"
     File "Dist\NEVEN Studio.vbs"
+
+    ; Manifiesto unico de NEVEN Studio (copia unica del repo, via Dist).
+    ; El registro por usuario lo hace la seccion "Registro Office Add-in".
+    File "Dist\manifest.xml"
     
     ; Engine detection script, para que el usuario pueda volver a correr
     ; -ConfigureOnly mas adelante. La deteccion de esta instalacion NO usa
@@ -131,6 +135,11 @@ permissions_probe_done:
     ; instalacion cuando quiera:
     ;   Set-InstallPermissions.ps1 -InstallDir C:\NEVEN -AuditOnly
     File "Set-InstallPermissions.ps1"
+
+    ; Comando de reparacion del registro de NEVEN Studio en Office:
+    ;   Repair-NEVENTaskPane.ps1 -DryRun   (muestra que cambiaria)
+    ;   Repair-NEVENTaskPane.ps1 -Apply    (lo aplica, con copia de seguridad)
+    File "Repair-NEVENTaskPane.ps1"
     
     ; Directories
     SetOutPath "$INSTDIR\functions"
@@ -162,11 +171,6 @@ permissions_probe_done:
     CreateDirectory "$INSTDIR\notebooks"
     CreateDirectory "$INSTDIR\logs"
     CreateDirectory "$INSTDIR\temp"
-    CreateDirectory "$INSTDIR\catalog"
-    
-    ; Copy manifest to catalog
-    SetOutPath "$INSTDIR\catalog"
-    CopyFiles "$INSTDIR\TaskPane\manifest.xml" "$INSTDIR\catalog\manifest.xml"
     
     ; Write uninstaller
     WriteUninstaller "$INSTDIR\Uninstall-NEVEN.exe"
@@ -271,12 +275,20 @@ SectionEnd
 Section "Registro Office Add-in" SecOfficeAddin
     SectionIn RO
     
-    ; Register TaskPane manifest in Excel Trusted Catalogs
-    ; Use localhost admin share path (works without creating SMB share)
-    WriteRegStr HKCU "Software\Microsoft\Office\16.0\Wef\TrustedCatalogs\{NEVEN-STUDIO-CATALOG}" \
-                     "Url" "\\localhost\C$$\NEVEN\catalog"
-    WriteRegDWORD HKCU "Software\Microsoft\Office\16.0\Wef\TrustedCatalogs\{NEVEN-STUDIO-CATALOG}" \
-                      "Flags" 1
+    ; Registro por usuario (sin carpetas compartidas) del manifiesto unico de NEVEN
+    ; Studio, mas limpieza de registros antiguos de NEVEN. Toda la logica vive en
+    ; Repair-NEVENTaskPane.ps1, el mismo script que usan Install-NEVEN.ps1 y el
+    ; comando de reparacion. Corre desde $PLUGINSDIR (INV-INS-05).
+    InitPluginsDir
+    File "/oname=$PLUGINSDIR\Repair-NEVENTaskPane.ps1" "Repair-NEVENTaskPane.ps1"
+    DetailPrint "Registrando NEVEN Studio en Office para el usuario actual..."
+    nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\Repair-NEVENTaskPane.ps1" -Apply -Silent -InstallDir "$INSTDIR"'
+    Pop $0
+    DetailPrint "Registro del complemento NEVEN Studio: codigo $0"
+    StrCmp $0 "0" taskpane_register_done 0
+    IfSilent taskpane_register_done 0
+    MessageBox MB_OK|MB_ICONEXCLAMATION "NEVEN Studio no quedo registrado del todo en Office (codigo $0).$\r$\n$\r$\nPuede repararlo mas tarde con:$\r$\npowershell -File $\"$INSTDIR\Repair-NEVENTaskPane.ps1$\" -Apply"
+taskpane_register_done:
 
 SectionEnd
 
@@ -321,10 +333,19 @@ Section "Uninstall"
     ; Remove XLL from Excel (XLSTART)
     Delete "$APPDATA\Microsoft\Excel\XLSTART\NEVEN64.xll"
     
+    ; Quitar el registro de NEVEN Studio en Office: solo lo que NEVEN creo
+    ; (valor NEVENStudio y registros antiguos). No toca catalogos de la organizacion
+    ; ni otros complementos. La copia de seguridad va a %TEMP%, fuera de $INSTDIR.
+    IfFileExists "$INSTDIR\Repair-NEVENTaskPane.ps1" 0 taskpane_unregister_done
+    nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\Repair-NEVENTaskPane.ps1" -Uninstall -Apply -Silent -InstallDir "$INSTDIR" -BackupRoot "$TEMP\NEVEN_backup_taskpane_uninstall"'
+    Pop $0
+    StrCmp $0 "0" taskpane_unregister_done 0
+    DetailPrint "El registro de NEVEN Studio en Office no se pudo limpiar del todo (codigo $0)"
+taskpane_unregister_done:
+
     ; Remove registry entries
     DeleteRegKey HKCU "Software\NEVEN"
     DeleteRegKey HKCU "Software\Microsoft\Office\Excel\Addins\NEVENRibbon.Connect"
-    DeleteRegKey HKCU "Software\Microsoft\Office\16.0\Wef\TrustedCatalogs\{NEVEN-STUDIO-CATALOG}"
     DeleteRegKey HKCU "Software\Microsoft\Office\16.0\Excel\Security\Trusted Locations\NEVEN"
     DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\NEVEN"
     
@@ -345,6 +366,8 @@ Section "Uninstall"
     Delete "$INSTDIR\NEVEN Studio.vbs"
     Delete "$INSTDIR\Install-NEVEN.ps1"
     Delete "$INSTDIR\Set-InstallPermissions.ps1"
+    Delete "$INSTDIR\Repair-NEVENTaskPane.ps1"
+    Delete "$INSTDIR\manifest.xml"
     Delete "$INSTDIR\Uninstall-NEVEN.exe"
     
     ; Remove directories (only if empty or system-created)
@@ -355,7 +378,7 @@ Section "Uninstall"
     RMDir /r "$INSTDIR\ontology"
     RMDir /r "$INSTDIR\prompts"
     RMDir /r "$INSTDIR\libreria"
-    RMDir /r "$INSTDIR\catalog"
+    RMDir "$INSTDIR\catalog"
     RMDir /r "$INSTDIR\temp"
     RMDir /r "$INSTDIR\logs"
     

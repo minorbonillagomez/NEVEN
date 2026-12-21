@@ -41,7 +41,6 @@ $Files = @(
     'ControlPython.exe',
     'neven-config.json',
     'neven-languages.json',
-    'manifest.xml',
     'packages-manifest.json',
     'NEVEN Studio.vbs',
     'NEVEN_studio.ico'
@@ -212,6 +211,17 @@ foreach ($dir in $Directories) {
     $src = Join-Path $SourceDir $dir
     $dst = Join-Path $DistDir $dir
     Copy-DirectoryFiltered -Source $src -Dest $dst -Exclude $ExcludePatterns
+}
+
+# Manifiesto unico de NEVEN Studio: viene del repo (TaskPane\manifest.xml), no de C:\NEVEN
+# (alli puede haberse editado a mano). C:\NEVEN\TaskPane puede traer una copia vieja: se descarta.
+Write-Host ""
+Write-Host "  === MANIFIESTO ===" -ForegroundColor Yellow
+$repoManifest = Join-Path $PSScriptRoot '..\TaskPane\manifest.xml'
+Copy-FileIfNewer -Source $repoManifest -Dest (Join-Path $DistDir 'manifest.xml') | Out-Null
+foreach ($stale in @('TaskPane\manifest.xml')) {
+    $stalePath = Join-Path $DistDir $stale
+    if (Test-Path $stalePath) { Remove-Item $stalePath -Force; Write-Status "Descartada copia vieja: $stale" 'INFO' }
 }
 
 # Resumen

@@ -1057,6 +1057,18 @@ function Install-TaskPane {
     )
     Write-Log "Deploying Task Pane files..."
 
+    # Single Studio manifest: <Dist>\manifest.xml -> <NEVEN home>\manifest.xml.
+    # Registration is done later by Repair-NEVENTaskPane.ps1 (Register-TaskPaneManifest).
+    $manifestSrc = Join-Path $SourceDir 'manifest.xml'
+    $manifestDst = Join-Path $TargetDir 'manifest.xml'
+    if (Test-Path $manifestSrc) {
+        [System.IO.File]::Copy($manifestSrc, $manifestDst, $true)
+        Write-Log "Copied manifest.xml"
+    } else {
+        Write-Log "manifest.xml not found at $manifestSrc - NEVEN Studio will not be registered in Office" -Level WARN
+        $script:HasWarnings = $true
+    }
+
     # Create taskpane directory
     $taskpaneDir = Join-Path $TargetDir 'taskpane'
     if (-not (Test-Path $taskpaneDir)) {
@@ -1103,14 +1115,6 @@ function Install-TaskPane {
 
     # B-08: retire the legacy taskpane\neven_http_server.py (single copy lives in startup\)
     Remove-LegacyTaskPaneServer -TargetDir $TargetDir
-
-    # Copy manifest.xml
-    $manifestSrc = Join-Path $taskpaneSource 'manifest.xml'
-    $manifestDst = Join-Path $TargetDir 'manifest.xml'
-    if (Test-Path $manifestSrc) {
-        Copy-Item -Path $manifestSrc -Destination $manifestDst -Force
-        Write-Log "Copied manifest.xml"
-    }
 
     # Generate HTTPS certificate
     Install-TaskPaneCert -TargetDir $TargetDir
@@ -1187,69 +1191,48 @@ function Register-TaskPaneManifest {
     [OutputType([void])]
     param([Parameter(Mandatory)][string]$TargetDir)
 
-    # Register manifest via Trusted Catalogs (network share method)
+    # Single mechanism: value NEVENStudio under HKCU\...\WEF\Developer pointing to
+    # <TargetDir>\manifest.xml. Registration, legacy cleanup and verification live in
+    # Repair-NEVENTaskPane.ps1 so the zip installer, the exe installer and the repair
+    # command behave the same way.
     $manifestPath = Join-Path $TargetDir 'manifest.xml'
     if (-not (Test-Path $manifestPath)) {
-        Write-Log "manifest.xml not found - Task Pane sideload registration skipped" -Level WARN
+        Write-Log "manifest.xml not found - Task Pane registration skipped" -Level WARN
+        $script:HasWarnings = $true
         return
     }
 
-    # Method: Use SharedFolder catalog in Excel Trust Center
-    # Create a folder for the manifest catalog
-    $catalogDir = Join-Path $TargetDir 'catalog'
-    if (-not (Test-Path $catalogDir)) {
-        New-Item -Path $catalogDir -ItemType Directory -Force | Out-Null
+    $repairName = 'Repair-NEVENTaskPane.ps1'
+    $repairDst  = Join-Path $TargetDir $repairName
+    $repairSrc  = Join-Path $PSScriptRoot $repairName
+    if (-not (Test-Path $repairSrc)) { $repairSrc = $repairDst }
+    if (-not (Test-Path $repairSrc)) {
+        Write-Log "$repairName not found - NEVEN Studio not registered in Office" -Level WARN
+        $script:HasWarnings = $true
+        return
     }
-    Copy-Item -Path $manifestPath -Destination (Join-Path $catalogDir 'manifest.xml') -Force
+    if ($repairSrc -ne $repairDst) {
+        try { [System.IO.File]::Copy($repairSrc, $repairDst, $true) }
+        catch { Write-Log "Could not copy $repairName to ${TargetDir}: $_" -Level WARN }
+    }
 
-    # Register the catalog in Excel settings (Office 16.0)
-    $regPath = 'HKCU:\Software\Microsoft\Office\16.0\Wef\TrustedCatalogs'
     try {
-        if (-not (Test-Path $regPath)) {
-            New-Item -Path $regPath -Force | Out-Null
-        }
-        $catalogId = '{NEVEN-STUDIO-CATALOG}'
-        $catalogRegPath = Join-Path $regPath $catalogId
-        if (-not (Test-Path $catalogRegPath)) {
-            New-Item -Path $catalogRegPath -Force | Out-Null
-        }
-
-        # Try SMB share first, fallback to localhost admin share
-        $catalogUrl = $null
-        $shareName = 'NEVEN_Catalog'
-        $existingShare = Get-SmbShare -Name $shareName -ErrorAction SilentlyContinue
-        
-        if ($existingShare) {
-            $catalogUrl = "\\$env:COMPUTERNAME\$shareName"
-            Write-Log "Using existing SMB share: $catalogUrl"
+        $output = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $repairSrc -Apply -Silent -InstallDir $TargetDir 2>&1
+        $code = $LASTEXITCODE
+        foreach ($line in @($output)) { Write-Log "  $line" }
+        if ($code -eq 0) {
+            Write-Log "Task Pane registered for the current user (WEF\Developer\NEVENStudio)"
         } else {
-            # Try to create SMB share (requires admin)
-            try {
-                New-SmbShare -Name $shareName -Path $catalogDir -ReadAccess "$env:USERDOMAIN\$env:USERNAME" -ErrorAction Stop | Out-Null
-                $catalogUrl = "\\$env:COMPUTERNAME\$shareName"
-                Write-Log "Created SMB share: $catalogUrl"
-            } catch {
-                # Fallback: use localhost admin share (works without creating new share)
-                # Convert C:\NEVEN\catalog to \\localhost\C$\NEVEN\catalog
-                $driveLetter = $catalogDir.Substring(0, 1)
-                $pathWithoutDrive = $catalogDir.Substring(2)
-                $catalogUrl = "\\localhost\$driveLetter`$$pathWithoutDrive"
-                Write-Log "SMB share failed, using localhost path: $catalogUrl" -Level WARN
-            }
+            Write-Log "Task Pane registration finished with exit code $code - see messages above" -Level WARN
+            Write-Log "  Repair later with: powershell -File `"$repairDst`" -Apply" -Level WARN
+            $script:HasWarnings = $true
         }
-
-        Set-ItemProperty -Path $catalogRegPath -Name 'Url' -Value $catalogUrl -Type String
-        Set-ItemProperty -Path $catalogRegPath -Name 'Flags' -Value 1 -Type DWord
-
-        Write-Log "Task Pane manifest registered in Excel Trusted Catalogs"
-        Write-Log "  Catalog URL: $catalogUrl"
     }
     catch {
-        Write-Log "Manifest registration failed: $_ - use manual sideload" -Level WARN
+        Write-Log "Task Pane registration failed: $_ - run `"$repairDst`" -Apply" -Level WARN
         $script:HasWarnings = $true
     }
 }
-
 # ============================================================
 #  Phase 5: User Setup
 # ============================================================
@@ -2100,6 +2083,15 @@ function New-Uninstaller {
     $lines += 'if (Test-Path $ribbonKey) {'
     $lines += '    Remove-Item -Path $ribbonKey -Recurse -Force -ErrorAction SilentlyContinue'
     $lines += '    $removed += ''Ribbon registry key'''
+    $lines += '}'
+    $lines += ''
+    $lines += '# 3b. Office task pane registration (NEVEN Studio): remove only what NEVEN created'
+    $lines += '$repairTaskPane = Join-Path $NEVENHome ''Repair-NEVENTaskPane.ps1'''
+    $lines += 'if (Test-Path $repairTaskPane) {'
+    $lines += '    $tpBackup = Join-Path $env:TEMP ''NEVEN_backup_taskpane_uninstall'''
+    $lines += '    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $repairTaskPane -Uninstall -Apply -Silent -InstallDir $NEVENHome -BackupRoot $tpBackup | Out-Null'
+    $lines += '    if ($LASTEXITCODE -eq 0) { $removed += ''Task pane registration (WEF Developer)'' }'
+    $lines += '    else { Write-Host "  Warning: task pane registration cleanup exited with $LASTEXITCODE" -ForegroundColor Yellow }'
     $lines += '}'
     $lines += ''
     $lines += '# 4. User scripts'

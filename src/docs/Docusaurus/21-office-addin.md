@@ -45,34 +45,40 @@ El instalador de NEVEN crea estos archivos:
 
 ```
 C:\NEVEN\
-├── manifest.xml           ← Manifiesto del Add-in
-├── catalog\
-│   └── manifest.xml       ← Copia para el catálogo
+├── manifest.xml                 ← Único manifiesto del Add-in (copia del repo: src\TaskPane\manifest.xml)
+├── Repair-NEVENTaskPane.ps1     ← Registro, reparación y limpieza del Add-in
 └── TaskPane\
-    └── taskpane.html      ← Interfaz del Add-in
+    └── taskpane.html            ← Interfaz del Add-in
 ```
 
-### Paso 2: Configurar catálogo de confianza
+### Paso 2: Registro del Add-in
 
-Excel debe confiar en el directorio del catálogo:
+El instalador (`NEVEN-Setup.exe` o `Install-NEVEN.ps1`) registra el Add-in solo para el
+usuario actual, sin permisos de administrador y sin carpetas compartidas. Escribe el valor
+`NEVENStudio` con la ruta de `C:\NEVEN\manifest.xml` en:
 
 ```
-1. Excel → Archivo → Opciones
-2. Centro de confianza → Configuración del Centro de confianza
-3. Catálogos de complementos de confianza
-4. Agregar: \\localhost\C$\NEVEN\catalog
-5. Marcar "Mostrar en menú"
-6. Aceptar y reiniciar Excel
+HKCU\Software\Microsoft\Office\16.0\WEF\Developer
 ```
 
-**Nota:** El path usa `\\localhost\C$\...` (UNC path) porque Excel requiere este formato para catálogos locales.
+Office lee ese valor al arrancar y carga el Add-in (sideload de desarrollo). Al actualizar,
+el mismo script retira los registros antiguos de NEVEN (el catálogo de carpeta compartida que creaban
+los instaladores anteriores, la subclave `Developer\<Id>` que apunte a una copia vieja del manifiesto y las copias viejas
+del manifiesto). No toca catálogos de la organización ni otros complementos.
+
+Para ver o rehacer el registro:
+
+```powershell
+powershell -NoProfile -File C:\NEVEN\Repair-NEVENTaskPane.ps1 -DryRun   # muestra qué cambiaría
+powershell -NoProfile -File C:\NEVEN\Repair-NEVENTaskPane.ps1 -Apply    # lo aplica, con copia de seguridad
+```
 
 ### Paso 3: Insertar el Add-in
 
 ```
-1. Excel → Insertar → Mis complementos
-2. Carpeta compartida → NEVEN Studio
-3. Clic "Agregar"
+1. Cerrar y volver a abrir Excel
+2. Excel → Insertar → Mis complementos → NEVEN Studio (también aparece la pestaña NEVEN)
+3. Clic "Agregar", o el botón NEVEN Studio de la cinta
 4. El TaskPane aparece como panel lateral
 ```
 
@@ -303,9 +309,9 @@ Ambos aparecen en Excel pero con propósitos diferentes.
 ## 21.11 Troubleshooting
 
 **El Add-in no aparece en "Mis complementos":**
-- Verificar que el catálogo esté configurado correctamente
-- Usar ruta UNC: `\\localhost\C$\NEVEN\catalog`
-- Reiniciar Excel después de agregar el catálogo
+- Cerrar Excel y ejecutar `C:\NEVEN\Repair-NEVENTaskPane.ps1 -DryRun`; si el plan es correcto, ejecutarlo con `-Apply`
+- Reiniciar Excel después de aplicar la reparación
+- No editar el registro a mano ni agregar catálogos de carpeta compartida para NEVEN
 
 **El TaskPane muestra error de conexión:**
 - Verificar que el servidor HTTP esté corriendo (puerto 5555)
@@ -356,7 +362,7 @@ Office.onReady((info) => {
 
 Cuando se actualiza NEVEN:
 
-1. **Actualizar manifest.xml** si hay cambios de configuración
+1. **Actualizar manifest.xml** en el repo (`src\TaskPane\manifest.xml`, la única copia); el empaquetado lo lleva a `C:\NEVEN\manifest.xml` y el instalador vuelve a registrarlo
 2. **Limpiar cache de Office:**
    ```
    %LOCALAPPDATA%\Microsoft\Office\16.0\Wef\

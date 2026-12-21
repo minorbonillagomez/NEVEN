@@ -13,6 +13,7 @@ Este directorio contiene todo lo necesario para construir y distribuir el instal
 | `Uninstall-NEVEN.exe` | Desinstalador ejecutable |
 | `Uninstall-NEVEN.cmd` | Wrapper para el desinstalador |
 | `Set-InstallPermissions.ps1` | Endurece y audita los permisos del directorio instalado (`-AuditOnly`, `-Probe`) |
+| `Repair-NEVENTaskPane.ps1` | Registra, repara y quita NEVEN Studio en Office (`-DryRun` por defecto, `-Apply`, `-Uninstall`) |
 | `Build-Installers.ps1` | Genera los .exe a partir de los .ps1 |
 | `Dist/` | Artefactos compilados para distribución |
 | `neven-config.json` | Plantilla de configuración por defecto |
@@ -64,6 +65,7 @@ Dist/
 ├── packages-manifest.json   # Paquetes requeridos
 ├── NEVEN Studio.vbs         # Launcher del Studio
 ├── NEVEN_studio.ico         # Icono
+├── manifest.xml             # Manifiesto único de NEVEN Studio (copia de src/TaskPane/manifest.xml)
 ├── startup/                 # Scripts de inicio
 │   ├── startup.r
 │   ├── startup.jl
@@ -74,7 +76,6 @@ Dist/
 │   ├── taskpane.js
 │   ├── taskpane.css
 │   ├── datalab.js
-│   ├── manifest.xml
 │   ├── start_studio.py
 │   └── presentaciones/
 ├── docs/                    # Documentación
@@ -87,6 +88,22 @@ Dist/
 │   └── PYTHON/
 ├── prompts/                 # Templates IA
 └── notebooks/               # Notebooks Pluto
+```
+
+## Registro de NEVEN Studio en Office
+
+`src/TaskPane/manifest.xml` es el único manifiesto de NEVEN Studio. `Build-Setup.ps1` y
+`Sync-Dist.ps1` lo copian a `Dist/manifest.xml`; los instaladores (`NEVEN-Setup.exe` e
+`Install-NEVEN.ps1`) lo dejan en `C:\NEVEN\manifest.xml` y llaman a
+`Repair-NEVENTaskPane.ps1`, que escribe el valor `NEVENStudio` en
+`HKCU\Software\Microsoft\Office\16.0\WEF\Developer` y retira los registros antiguos de NEVEN.
+No hay carpetas compartidas ni catálogos de confianza.
+
+Reparar una instalación existente (con Excel cerrado):
+
+```powershell
+powershell -NoProfile -File C:\NEVEN\Repair-NEVENTaskPane.ps1 -DryRun   # muestra el plan
+powershell -NoProfile -File C:\NEVEN\Repair-NEVENTaskPane.ps1 -Apply    # aplica, con copia en C:\NEVEN_backup_taskpane_<fecha>
 ```
 
 ## Publicar una Release

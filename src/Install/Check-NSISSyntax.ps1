@@ -53,7 +53,7 @@ $dist    = Join-Path $workDir 'Dist'
 $distFiles = @(
     'NEVEN64.xll', 'NEVENRibbon.dll', 'ControlR.exe', 'ControlJulia.exe',
     'ControlPython.exe', 'neven-config.json', 'neven-languages.json',
-    'packages-manifest.json', 'NEVEN Studio.vbs'
+    'packages-manifest.json', 'NEVEN Studio.vbs', 'manifest.xml'
 )
 $distDirs = @('functions', 'startup', 'TaskPane', 'docs', 'examples', 'ontology', 'prompts', 'libreria')
 
@@ -62,6 +62,7 @@ try {
     Copy-Item $nsi $workDir
     Copy-Item (Join-Path $scriptDir 'Install-NEVEN.ps1') $workDir
     Copy-Item (Join-Path $scriptDir 'Set-InstallPermissions.ps1') $workDir
+    Copy-Item (Join-Path $scriptDir 'Repair-NEVENTaskPane.ps1') $workDir
     Copy-Item (Join-Path $scriptDir 'license.rtf') $workDir
 
     foreach ($f in $distFiles) { Set-Content -Path (Join-Path $dist $f) -Value 'placeholder' }
@@ -70,7 +71,6 @@ try {
         New-Item -ItemType Directory -Path $sub -Force | Out-Null
         Set-Content -Path (Join-Path $sub 'placeholder.txt') -Value 'placeholder'
     }
-    Set-Content -Path (Join-Path $dist 'TaskPane\manifest.xml') -Value '<placeholder/>'
 
     # Un icono y dos BMP reales: makensis valida el formato al compilar.
     Add-Type -AssemblyName System.Drawing

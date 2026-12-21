@@ -94,6 +94,14 @@ if (-not $SkipSync) {
     Sync-Dir  (Join-Path $repoRoot 'TaskPane')                      (Join-Path $distDir 'taskpane') '*.js'
     Sync-Dir  (Join-Path $repoRoot 'TaskPane')                      (Join-Path $distDir 'taskpane') '*.css'
 
+    # -- manifiesto unico de NEVEN Studio: TaskPane\manifest.xml (repo) -> Dist\manifest.xml --
+    Sync-File (Join-Path $repoRoot 'TaskPane\manifest.xml')         (Join-Path $distDir 'manifest.xml')
+    # Un Dist viejo puede traer copias del manifiesto dentro de taskpane\: no se empaquetan.
+    foreach ($stale in @('taskpane\manifest.xml')) {
+        $stalePath = Join-Path $distDir $stale
+        if (Test-Path $stalePath) { Remove-Item $stalePath -Force; Write-Host "  removed stale: Dist\$stale" -ForegroundColor Gray }
+    }
+
     # -- docs (documentacion trackeada en git) --
     Sync-File (Join-Path $repoRoot 'docs\RAG_GUIDE.md')             (Join-Path $distDir 'docs\RAG_GUIDE.md')
     Sync-File (Join-Path $repoRoot 'docs\neven-docs.html')          (Join-Path $distDir 'docs\neven-docs.html')

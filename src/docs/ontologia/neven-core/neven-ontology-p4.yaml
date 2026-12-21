@@ -386,6 +386,7 @@ componentes:
         - "Build-Installers.ps1"        # genera .exe desde los .ps1
         - "Check-NSISSyntax.ps1"        # compila NEVEN-Setup.nsi con un Dist/ de relleno
         - "Set-InstallPermissions.ps1"  # endurece y audita la DACL de la instalacion
+        - "Repair-NEVENTaskPane.ps1"    # registra, repara y quita el complemento NEVEN Studio en Office
         - "functions/*.json"            # sidecars pre-instalados
         - "README.md"
 
@@ -647,7 +648,38 @@ componentes:
           ctest --output-on-failure -C Release -R RepoHygiene
           # InstallerChecksEveryPermissionOperationExitCode y ConfigureOnlyDoesNotTouchPermissions
 
+      - id: INV-INS-06
+        descripcion: >
+          NEVEN Studio (Id a1b2c3d4-e5f6-7890-abcd-ef1234567890) tiene un solo manifiesto
+          en el repo, src/TaskPane/manifest.xml, que ambos instaladores copian a
+          <NEVEN home>/manifest.xml. Se registra solo como el valor NEVENStudio bajo
+          HKCU/Software/Microsoft/Office/16.0/WEF/Developer (por usuario, sin administrador,
+          sin carpetas compartidas ni TrustedCatalogs). Esa es la unica via: no se escribe
+          {NEVEN-STUDIO-CATALOG}, no hay copias catalog/ ni manifest-share/ y el manifiesto
+          lleva VersionOverrides y solo URLs https://localhost:5555. Toda la logica de
+          registro, limpieza y verificacion vive en Repair-NEVENTaskPane.ps1, que llaman
+          Install-NEVEN.ps1, NEVEN-Setup.nsi y sus desinstaladores. Al actualizar solo se
+          retiran entradas de NEVEN: el catalogo {NEVEN-STUDIO-CATALOG}, la subclave
+          Developer/<Id> si su Manifest apunta a una copia antigua de NEVEN y las copias
+          antiguas del manifiesto con ese Id. Nunca se tocan catalogos de la organizacion,
+          catalogos GUID creados por el usuario ni otros complementos (BUKLO, NEVEN AI con
+          Id b9c8d7e6-f5a4-3210-9876-fedcba654321). Antes de cambiar algo se exportan las
+          claves afectadas y se copian los ficheros a C:/NEVEN_backup_taskpane_<fecha>.
+        como_verificar: >
+          python -m pytest src/tests/test_studio_manifest_durable.py src/tests/test_repair_neventtaskpane.py -q
+          powershell -NoProfile -File C:/NEVEN/Repair-NEVENTaskPane.ps1 -DryRun
+          # exit 0 sin cambios pendientes; exit 1 si la verificacion falla; -Apply aplica con copia de seguridad
+
     errores:
+      - sintoma: "NEVEN Studio no aparece en Insertar > Complementos o falta la pestana NEVEN"
+        causa: >
+          El mismo Id registrado por varias vias con manifiestos distintos (WEF/Developer,
+          catalogos de carpeta compartida) o sin ningun registro. Un manifiesto sin
+          VersionOverrides no crea la pestana ni el boton.
+        fix: >
+          Cerrar Excel. Ejecutar Repair-NEVENTaskPane.ps1 -DryRun, revisar el plan y luego
+          Repair-NEVENTaskPane.ps1 -Apply. Abrir Excel. No editar el registro a mano.
+
       - sintoma: "regsvr32 fallo con codigo de error"
         causa: "Permisos insuficientes o DLL no encontrada"
         fix: "Ejecutar Install-NEVEN.ps1 como administrador o aceptar el UAC prompt"

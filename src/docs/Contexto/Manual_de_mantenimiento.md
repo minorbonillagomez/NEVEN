@@ -185,6 +185,16 @@ copy /Y ControlPython\Release\ControlPython.exe C:\NEVEN\ControlPython.exe
 copy /Y "F:\ANTIGRAVITY\2026\NEVEN\NEVEN\startup\startup.r" "C:\NEVEN\startup\startup.r"
 ```
 
+### Registro de NEVEN Studio en Office
+
+NEVEN Studio (Id `a1b2c3d4-e5f6-7890-abcd-ef1234567890`) tiene un solo manifiesto en el repo, `src\TaskPane\manifest.xml`. El flujo es:
+
+1. `Build-Setup.ps1` y `Sync-Dist.ps1` lo copian a `Dist\manifest.xml` (nunca desde `C:\NEVEN`).
+2. `NEVEN-Setup.nsi` e `Install-NEVEN.ps1` lo dejan en `C:\NEVEN\manifest.xml` y ejecutan `Repair-NEVENTaskPane.ps1 -Apply`.
+3. El script escribe el valor `NEVENStudio` en `HKCU\Software\Microsoft\Office\16.0\WEF\Developer` (por usuario, sin administrador) y retira solo registros antiguos de NEVEN. Los desinstaladores lo llaman con `-Uninstall`.
+
+Modificar el manifiesto: editar `src\TaskPane\manifest.xml`, correr `python -m pytest src/tests/test_studio_manifest_durable.py -q` y empaquetar de nuevo. Mantener `VersionOverrides` y solo URLs `https://localhost:5555`. El complemento NEVEN AI (Id `b9c8d7e6-f5a4-3210-9876-fedcba654321`, puerto 5556) es otro y no entra en este registro.
+
 ### Regenerar libs de R (si se actualiza R)
 
 ```cmd
@@ -231,6 +241,12 @@ Cuando Excel carga el XLL, ocurre lo siguiente:
 2. En "Administrar", seleccionar "Complementos de Excel" --> Ir
 3. Verificar que `NEVEN64.xll` está marcado
 4. Si no aparece, hacer clic en Examinar y seleccionar `C:\NEVEN\NEVEN64.xll`
+
+### Problema: NEVEN Studio no aparece en Insertar > Complementos
+
+**Causa probable**: El Id de NEVEN Studio está registrado por varias vías con manifiestos distintos, o por ninguna.
+
+**Solución**: Cerrar Excel, ejecutar `powershell -NoProfile -File C:\NEVEN\Repair-NEVENTaskPane.ps1 -DryRun`, revisar el plan y aplicarlo con `-Apply`. Se guarda una copia de seguridad en `C:\NEVEN_backup_taskpane_<fecha>`. Detalle en `docs\Mantenimiento\TROUBLESHOOTING.md` (J6).
 
 ### Problema: Las funciones NEVEN.r y NEVEN.j aparecen pero las funciones R.* no
 

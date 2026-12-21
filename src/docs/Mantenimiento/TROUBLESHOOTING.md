@@ -362,6 +362,28 @@ Si `"r": false`, ControlR no conectó al pipe. El servidor arranca inmediatament
 2. Verificar que ControlR.exe está corriendo: `Get-Process | Where-Object {$_.Name -like "*ControlR*"}`
 3. Si no está corriendo, el `.vbs` de arranque no lo inició — revisar `neven-config.json` sección `Standalone.controlDir`
 
+------------------------------------------------------------------------
+
+## J6. NEVEN Studio no aparece en Insertar > Complementos (sin pestaña NEVEN)
+
+**Síntoma:** En Excel, `Insertar > Complementos` no lista NEVEN Studio, o la lista cambia entre un arranque y otro. No existe la pestaña NEVEN ni el botón NEVEN Studio de Office.js. El panel no se puede abrir desde la cinta COM porque Office no cargó el complemento.
+
+**Causa:** El Id `a1b2c3d4-e5f6-7890-abcd-ef1234567890` estaba registrado por varias vías con manifiestos distintos (valor y subclave de `WEF\Developer`, catálogos de carpeta compartida), o por ninguna. Un manifiesto sin `VersionOverrides` no crea la pestaña ni el botón, y uno con `http://localhost:5555` carga el panel en negro porque Studio sirve por https.
+
+**Solución:** Cerrar Excel y ejecutar la reparación. Primero en modo simulación, que no cambia nada:
+
+```powershell
+powershell -NoProfile -File C:\NEVEN\Repair-NEVENTaskPane.ps1 -DryRun
+```
+
+Si el plan solo toca entradas de NEVEN, aplicarlo:
+
+```powershell
+powershell -NoProfile -File C:\NEVEN\Repair-NEVENTaskPane.ps1 -Apply
+```
+
+El script exporta las claves afectadas y copia los ficheros que cambia a `C:\NEVEN_backup_taskpane_<fecha>`, deja el valor `NEVENStudio` en `HKCU\Software\Microsoft\Office\16.0\WEF\Developer` apuntando a `C:\NEVEN\manifest.xml` y verifica el manifiesto (Id, `https://localhost:5555/`, `VersionOverrides`). Después abrir Excel. No toca catálogos de la organización, catálogos creados por el usuario ni otros complementos; si un catálogo de usuario apunta dentro de `C:\NEVEN`, lo avisa y se quita desde el Centro de confianza. No editar el registro a mano.
+
 
 ---
 
