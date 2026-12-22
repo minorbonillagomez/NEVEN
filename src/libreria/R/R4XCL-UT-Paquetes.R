@@ -9,6 +9,7 @@
 #   =R.instalar("ggplot2 dplyr tidyr")        -> Instala varios (separados por espacio)
 #   =R.verificar("ggplot2")                   -> Verifica si esta instalado
 #   =R.paquetes()                             -> Lista paquetes instalados
+#   =R.Librerias()                            -> Tabla Paquete, Version, Ruta de las librerias
 
 Instalar <- function(paquetes) {
   lista <- unlist(strsplit(trimws(paquetes), "\\s+"))
@@ -47,6 +48,15 @@ Paquetes <- function() {
                     stringsAsFactors = FALSE))
 }
 
+Librerias <- function() {
+  pkgs <- installed.packages(lib.loc = .libPaths())
+  if (nrow(pkgs) == 0) return("No hay librerias R instaladas")
+  res <- data.frame(Paquete = unname(pkgs[, "Package"]), Version = unname(pkgs[, "Version"]),
+                    Ruta = unname(pkgs[, "LibPath"]), stringsAsFactors = FALSE)
+  res <- res[order(tolower(res$Paquete)), , drop = FALSE]
+  rownames(res) <- NULL
+  return(res)
+}
 attr(Instalar, "description") <- list(
   "Instala paquetes R desde CRAN. Varios separados por espacio.",
   paquetes = "Nombre(s) del paquete a instalar (ej: 'ggplot2 dplyr tidyr')"
@@ -63,6 +73,10 @@ attr(Paquetes, "description") <- list(
   "Lista todos los paquetes R instalados con sus versiones."
 )
 attr(Paquetes, "category") <- "Sistema y utilidades"
+attr(Librerias, "description") <- list(
+  "Muestra una tabla con las librer\u00edas R instaladas: Paquete, Versi\u00f3n y Ruta. Sin par\u00e1metros. Paquetes es la lista de texto anterior."
+)
+attr(Librerias, "category") <- "Sistema y utilidades"
 # Nombre anterior (D6): =R.instalar() sigue funcionando como alias de =R.Instalar().
 instalar <- Instalar
 # Nombre anterior (D6): =R.verificar() sigue funcionando como alias de =R.Verificar().

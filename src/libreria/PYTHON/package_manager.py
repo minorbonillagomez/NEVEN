@@ -137,6 +137,27 @@ def Paquetes():
 
 
 # ─── Registro ─────────────────────────────────────────────────────────────────
+def Librerias():
+    """Tabla (Paquete, Version, Ruta) de las librerias Python instaladas. Solo lectura, sin pip."""
+    try:
+        from importlib import metadata
+        filas = {}
+        for d in metadata.distributions():
+            try:
+                nombre = d.metadata["Name"]
+                if not nombre:
+                    continue
+                ruta = str(getattr(d, "_path", "") or "")
+                ruta = os.path.dirname(ruta) if ruta else ""
+                filas.setdefault(nombre.lower(), [nombre, d.version or "", ruta])
+            except Exception:
+                continue
+        if not filas:
+            return "No hay librerias Python instaladas"
+        return [["Paquete", "Version", "Ruta"]] + [filas[k] for k in sorted(filas)]
+    except Exception as e:
+        return f"Error: {str(e)}"
+
 
 instalar = Instalar
 verificar = Verificar
@@ -153,5 +174,9 @@ register_function("Verificar",
 
 register_function("Paquetes",
     "Lista todos los paquetes Python instalados con sus versiones.",
+    "Sistema y utilidades",
+    [])
+register_function("Librerias",
+    "Tabla de librerías Python instaladas: Paquete, Versión y Ruta. Sin parámetros.",
     "Sistema y utilidades",
     [])
