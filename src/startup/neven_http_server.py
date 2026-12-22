@@ -2987,6 +2987,11 @@ class NEVENHandler(BaseHTTPRequestHandler):
             hashes = C.stage(s, body.get("archivos"), _config)
             _log.info("[Creador] stage: %d archivos en %s", len(hashes), s.carpeta)
             self._send_json({"status": "ok", "sha256": hashes, "carpeta": s.carpeta, "estado": C.vista(s)})
+        elif accion == "convertir/preview":
+            self._send_json(dict({"status": "ok"}, **C.convertir_preview(s, body.get("archivos"), _config)))
+        elif accion == "convertir/aprobar":
+            hashes = C.convertir_aprobar(s, body.get("token"), _config)
+            self._send_json({"status": "ok", "sha256": hashes, "carpeta": s.carpeta, "estado": C.vista(s)})
         elif accion == "archivos":
             r = C.leer_archivos(s, _config)
             self._send_json(dict({"status": "ok", "estado": C.vista(s)}, **r))

@@ -207,7 +207,7 @@
     /** Lo que el panel recuerda de un diseno que ya no vale (se llama tras renombrar o volver). */
     function olvidarDiseno(destino) {
       S.vistos = null; S.informe = null; S.preview = null; S.rechazo = null; S.modal = null; S.revision = false;
-      S.confirmaRenombre = null; S.confirmaVolver = null; delete S.salida.prueba; delete S.salida.verificacion;
+      S.confirmaRenombre = null; S.confirmaVolver = null; S.conversion = null; delete S.salida.prueba; delete S.salida.verificacion;
       if (destino === 'nombre') { S.libre = false; delete S.salida.nombre; }
       if (destino === 'nombre' || destino === 'librerias') { S.evaluado = false; delete S.salida.entorno; }
     }
@@ -383,9 +383,64 @@
       cont.appendChild(boton('Cancelar', function () { S.revision = false; render(); }));
       return cont;
     }
+    /** Huella del contenido de un paquete: sirve para saber si el autor pulso Preparar sobre lo mismo. */
+    function huella(p) {
+      return JSON.stringify((p && p.archivos || []).map(function (a) { return [a.nombre, a.contenido]; }));
+    }
+    function pedirConversion() {
+      var p = S.rechazo && S.rechazo.paquete;
+      if (!p) { avisar('No hay un paquete rechazado que convertir. Pulse «Preparar archivos» primero.'); return; }
+      seguro(llamar('convertir/preview', { archivos: p.archivos }).then(function (r) {
+        S.conversion = { diff: r.diff || [], token: r.token, lineas: r.lineas, archivos: r.archivos || [] };
+        avisar('Vista previa de la conversión a ASCII: ' + S.conversion.lineas + ' línea(s) cambian en ' +
+          S.conversion.archivos.join(', ') + '. Revise y apruebe; hasta entonces no se escribió nada.');
+      }, function (e) { S.conversion = null; avisar((e && e.message) || 'No se pudo convertir.'); }));
+    }
+    function aprobarConversion() {
+      var c = S.conversion;
+      if (!c) { return; }
+      seguro(llamar('convertir/aprobar', { token: c.token }).then(function () {
+        S.conversion = null; S.rechazo = null; S.vistos = null; S.revision = false;
+        avisar('Archivos preparados con la conversión a ASCII aprobada. Pulse «Ver el código completo» para revisarlos y aprobar.');
+      }, function (e) { S.conversion = null; avisar((e && e.message) || 'No se pudo preparar la conversión.'); }));
+    }
+    function vistaConversion() {
+      var c = S.conversion;
+      if (!c) { return null; }
+      var porArchivo = {};
+      c.diff.forEach(function (x) { (porArchivo[x.archivo] = porArchivo[x.archivo] || []).push(x); });
+      var hijos = [h(d, 'div', { texto: 'Cambios propuestos (' + c.lineas + ' línea(s)). Nada se escribió todavía.' })];
+      Object.keys(porArchivo).forEach(function (n) {
+        hijos.push(h(d, 'div', { cls: 'neven-creador-titulo', texto: n }));
+        porArchivo[n].forEach(function (x) {
+          hijos.push(h(d, 'div', { cls: 'neven-creador-diff' }, [
+            h(d, 'div', { texto: 'línea ' + x.linea }),
+            h(d, 'pre', { cls: 'neven-creador-diff-antes', texto: '- ' + x.antes }),
+            h(d, 'pre', { cls: 'neven-creador-diff-despues', texto: '+ ' + x.despues })
+          ]));
+        });
+      });
+      hijos.push(boton('Aprobar la conversión y preparar archivos', aprobarConversion));
+      hijos.push(boton('Descartar la conversión', function () { S.conversion = null; render(); }));
+      return h(d, 'div', { cls: 'neven-creador-aviso neven-creador-conversion' }, hijos);
+    }
+    /** Convertir a ASCII solo se ofrece cuando el servidor rechazo por r_no_ascii. */
+    function bloqueConversion() {
+      var r = S.rechazo;
+      if (!r || r.codigo !== 'r_no_ascii' || !r.paquete) { return null; }
+      var cont = h(d, 'div', { cls: 'neven-creador-bloque-conversion' });
+      cont.appendChild(boton('Convertir a ASCII', pedirConversion, (S.estado.iteracion || 0) >= maxIter(),
+        'Se alcanzó el tope de ' + maxIter() + ' correcciones. Use «Cambiar nombre o librería» o cancele y empiece de nuevo.'));
+      agregar(cont, vistaConversion());
+      return cont;
+    }
     /** Bloque comun de los pasos archivos (con archivos), prueba, verificacion e instalacion. */
     function bloqueRevision() {
       var cont = h(d, 'div', { cls: 'neven-creador-bloque-revision' });
+      if (S.rechazo && S.estado && S.estado.paso !== 'archivos') {
+        cont.appendChild(h(d, 'div', { cls: 'neven-creador-error neven-creador-rechazo', texto: S.rechazo.mensaje }));
+        agregar(cont, bloqueConversion());
+      }
       cont.appendChild(boton('Preparar archivos de la última respuesta del agente', prepararDeRespuesta));
       cont.appendChild(revision());
       return cont;
@@ -457,8 +512,10 @@
         if (S.rechazo) {
           cont.appendChild(h(d, 'div', { cls: 'neven-creador-error neven-creador-rechazo' }, [
             h(d, 'div', { texto: 'El servidor no guardó los archivos propuestos, por eso no hay nada que ver.' }),
+            S.rechazo.nota ? h(d, 'div', { cls: 'neven-creador-aviso', texto: S.rechazo.nota }) : null,
             h(d, 'div', { texto: S.rechazo.mensaje })
           ]));
+          agregar(cont, bloqueConversion());
           cont.appendChild(boton('Pedir corrección al agente', function () {
             pedirAlAgente(textoCorreccionRechazo(S.rechazo));
           }, e.iteracion >= maxIter(), 'Se alcanzó el tope de ' + maxIter() + ' correcciones. Use «Cambiar nombre o librería» o cancele y empiece de nuevo.'));
@@ -671,7 +728,7 @@
       S.estado = null; S.fase = 'inicio'; S.vistos = null; S.salida = {}; S.modal = null;
       S.preview = null; S.instalado = null; S.revertido = false; S.confirmaRollback = false;
       S.error = ''; S.rechazo = null; S.ocupado = false; S.nota = ''; S.libre = false; S.evaluado = false;
-      S.revision = false; S.confirmaRenombre = null; S.confirmaVolver = null; S.borradorNuevo = '';
+      S.revision = false; S.confirmaRenombre = null; S.confirmaVolver = null; S.borradorNuevo = ''; S.conversion = null;
       if (opts.alCambiar) { opts.alCambiar(null); }
       render();
       var f = opts.avisar || root.showToast;
@@ -715,7 +772,17 @@
       }, function (e) {
         // El servidor no guardo nada: se dice por que, en el panel y en el toast, y se ofrece pedir la correccion.
         var motivo = (e && e.message) || 'El servidor no aceptó los archivos.';
-        S.rechazo = { codigo: e && e.code, mensaje: motivo, detalle: e && e.detalle };
+        var firma = huella(p);
+        var repetido = !!S.rechazo && S.rechazo.firma === firma;
+        var nota = '';
+        if (repetido) {
+          // Pulsar Preparar de nuevo sobre la misma respuesta no cambia nada: se dice y se ofrecen las salidas.
+          nota = 'Es el mismo contenido que el servidor ya rechazó: pulsar «Preparar archivos» otra vez no lo cambia. ' +
+            (e && e.code === 'r_no_ascii' ? 'Use «Convertir a ASCII» o «Pedir corrección al agente».' : 'Use «Pedir corrección al agente».');
+        }
+        S.rechazo = { codigo: e && e.code, mensaje: motivo, nota: nota, detalle: e && e.detalle, paquete: p, firma: firma, repetido: repetido };
+        S.conversion = null;
+        if (nota) { motivo = nota + ' ' + motivo; }
         S.error = '';
         avisar('No se prepararon archivos. ' + motivo);
         throw e;

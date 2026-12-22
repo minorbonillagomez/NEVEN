@@ -21,6 +21,7 @@ Script (el modelo no la invoca); puede escribir en functions\\ y, si el archivo 
 existe, respaldar_antes_de_guardar() guarda antes una copia con SHA-256 en backup\\.
 """
 
+import bisect
 import datetime
 import hashlib
 import json
@@ -34,6 +35,7 @@ import sys
 import tempfile
 import threading
 import time
+import unicodedata
 from urllib.parse import urlparse
 
 # ---------------------------------------------------------------------------
@@ -371,6 +373,7 @@ class Sesion:
         self.salidas = {}         # paso -> {rc, salida, tiempo_s, agotado, hashes}
         self.carpeta = None
         self.huerfanas = []       # carpetas viejas de esta sesion que no se pudieron borrar
+        self.conversion = None    # propuesta de 'Convertir a ASCII' pendiente de aprobar
         self.lock = threading.RLock()
 
 
@@ -602,6 +605,143 @@ def _error_no_ascii(nombre, texto):
                                        "…" if total > len(hallazgos) else "", ejemplos))
     return CreadorError(422, "r_no_ascii", msg, {"archivo": nombre, "total": total, "lineas": lineas,
                                                   "caracteres": hallazgos})
+
+# ---------------------------------------------------------------------------
+# Conversion a ASCII de codigo R (accion "Convertir a ASCII", la aprueba el autor)
+# ---------------------------------------------------------------------------
+
+_TRANSLIT = {
+    "\u00bf": "", "\u00a1": "", "\u00df": "ss", "\u00e6": "ae", "\u00c6": "AE", "\u0153": "oe", "\u0152": "OE",
+    "\u00f8": "o", "\u00d8": "O", "\u0111": "d", "\u0110": "D", "\u0142": "l", "\u0141": "L", "\u00f0": "d",
+    "\u00fe": "th", "\u00a0": " ", "\u2013": "-", "\u2014": "-", "\u2212": "-", "\u2018": "'", "\u2019": "'",
+    "\u201c": '"', "\u201d": '"', "\u00ab": '"', "\u00bb": '"', "\u2022": "-", "\u00b7": ".", "\u00d7": "x",
+    "\u00f7": "/", "\u00b0": "o", "\u20ac": "EUR", "\u00a3": "GBP", "\u2192": "->", "\u2190": "<-",
+    "\u2264": "<=", "\u2265": ">=", "\u2260": "!=", "\u00b1": "+/-", "\u00b5": "u", "\ufeff": "",
+}
+_ID_CH = re.compile(r"[A-Za-z0-9._]")
+
+
+def _translit_char(ch):
+    """Version ASCII de un caracter para comentarios (tildes fuera, signos de apertura fuera)."""
+    if ord(ch) < 128:
+        return ch
+    if ch in _TRANSLIT:
+        return _TRANSLIT[ch]
+    base = "".join(c for c in unicodedata.normalize("NFKD", ch) if not unicodedata.combining(c))
+    if base and all(ord(c) < 128 for c in base):
+        return base
+    return "?"
+
+
+def _escape_r(ch):
+    cp = ord(ch)
+    return "\\u%04x" % cp if cp <= 0xFFFF else "\\U%08x" % cp
+
+
+def _cierre_raw(texto, i):
+    """Si en texto[i] (una comilla) empieza una cadena cruda r\"(...)\", devuelve (fin_exclusivo, contenido)."""
+    q = texto[i]
+    j = i + 1
+    while j < len(texto) and texto[j] == "-":
+        j += 1
+    if j >= len(texto) or texto[j] not in "([{":
+        return None
+    guiones = texto[i + 1:j]
+    cierre = {"(": ")", "[": "]", "{": "}"}[texto[j]] + guiones + q
+    fin = texto.find(cierre, j + 1)
+    if fin < 0:
+        return None
+    return fin + len(cierre), texto[j + 1:fin]
+
+
+def convertir_r_a_ascii(texto):
+    """Convierte codigo R a ASCII sin cambiar lo que significa.
+    - En cadenas (comillas simples o dobles): cada caracter no ASCII pasa a su escape \\uXXXX (\\UXXXXXXXX fuera
+      del plano basico). Los escapes que ya estaban se respetan.
+    - Una cadena cruda r\"(...)\" con caracteres no ASCII pasa a cadena normal con \\ y comillas escapadas.
+    - En comentarios (# hasta el fin de linea, incluidos los de roxygen) se translitera: a, n, u, sin signos de apertura.
+    - Caracteres no ASCII en el codigo mismo (identificadores, nombres entre acentos graves, operadores) no se tocan: se devuelven en
+      "pendientes" porque convertirlos cambiaria el programa.
+    Devuelve (texto_nuevo, pendientes) con pendientes = [{linea, columna, caracter, motivo}]."""
+    n = len(texto)
+    inicios = [0] + [k + 1 for k, c in enumerate(texto) if c == "\n"]
+    out = []
+    pendientes = []
+
+    def pos(k):
+        lin = bisect.bisect_right(inicios, k) - 1
+        return lin + 1, k - inicios[lin] + 1
+
+    def pendiente(k, motivo):
+        lin, col = pos(k)
+        pendientes.append({"linea": lin, "columna": col, "caracter": texto[k], "motivo": motivo})
+
+    i = 0
+    while i < n:
+        c = texto[i]
+        if c == "#":
+            j = texto.find("\n", i)
+            j = n if j < 0 else j
+            out.append("".join(_translit_char(x) for x in texto[i:j]))
+            i = j
+        elif c in "rR" and i + 1 < n and texto[i + 1] in "\"'" and (i == 0 or not _ID_CH.match(texto[i - 1])
+                                                                   and ord(texto[i - 1]) < 128):
+            crudo = _cierre_raw(texto, i + 1)
+            if crudo is None:
+                out.append(c)
+                i += 1
+                continue
+            fin, contenido = crudo
+            if all(ord(x) < 128 for x in contenido):
+                out.append(texto[i:fin])
+            else:
+                cuerpo = "".join(_escape_r(x) if ord(x) > 127 else x for x in
+                                 contenido.replace("\\", "\\\\").replace('"', '\\"'))
+                out.append('"' + cuerpo + '"')
+            i = fin
+        elif c in "\"'`":
+            j = i + 1
+            trozo = [c]
+            while j < n and texto[j] != c:
+                x = texto[j]
+                if x == "\\" and j + 1 < n:
+                    y = texto[j + 1]
+                    if ord(y) > 127:
+                        pendiente(j + 1, "barra invertida seguida de un caracter no ASCII")
+                    trozo.append(x + y)
+                    j += 2
+                    continue
+                if ord(x) > 127 and c == "`":
+                    pendiente(j, "nombre entre acentos graves con caracter no ASCII (R no admite escapes ahi)")
+                    trozo.append(x)
+                else:
+                    trozo.append(_escape_r(x) if ord(x) > 127 else x)
+                j += 1
+            if j < n:
+                trozo.append(c)
+                j += 1
+            else:
+                for k in range(i, n):
+                    if ord(texto[k]) > 127:
+                        pendiente(k, "cadena sin cerrar")
+                        break
+            out.append("".join(trozo))
+            i = j
+        else:
+            if ord(c) > 127:
+                pendiente(i, "caracter no ASCII en el codigo (no en una cadena ni en un comentario)")
+            out.append(c)
+            i += 1
+    return "".join(out), pendientes
+
+
+def _diff_lineas(nombre, antes, despues):
+    a = antes.split("\n")
+    b = despues.split("\n")
+    return [{"archivo": nombre, "linea": k, "antes": x, "despues": y}
+            for k, (x, y) in enumerate(zip(a, b), 1) if x != y]
+
+
 def _preparar_contenido(clave, nombre, contenido, proc, motor):
     if not isinstance(contenido, str):
         raise CreadorError(400, "archivo_invalido", "El contenido de %s debe ser texto." % nombre)
@@ -737,6 +877,7 @@ def _descartar_paquete(s, cfg):
     liberada = _liberar_staging(s, cfg)
     s.hashes = {}
     s.mostrado = {}
+    s.conversion = None
     s.carpeta = None
     for k in ("prueba", "verificacion"):
         s.salidas.pop(k, None)
@@ -829,6 +970,24 @@ def renombrar(s, proc, cfg):
         return vista(s)
 
 
+def _mapear_archivos(s, archivos):
+    """Valida la forma de los 3 archivos y devuelve (nombres esperados, {nombre: contenido})."""
+    if not isinstance(archivos, list) or len(archivos) != 3:
+        raise CreadorError(400, "archivos_invalidos",
+                           "Se esperan exactamente 3 archivos: código, sidecar y prueba.")
+    esp = nombres_esperados(s.proc, s.motor)
+    por_nombre = {}
+    for a in archivos:
+        if not isinstance(a, dict) or not isinstance(a.get("nombre"), str):
+            raise CreadorError(400, "archivos_invalidos", "Cada archivo necesita «nombre» y «contenido».")
+        if a["nombre"] in por_nombre:
+            raise CreadorError(400, "archivos_invalidos", "Archivo repetido: %s." % a["nombre"])
+        por_nombre[a["nombre"]] = a.get("contenido")
+    if set(por_nombre) != set(esp.values()):
+        raise CreadorError(400, "nombre_no_permitido",
+                           "Los nombres deben ser exactamente: %s." % ", ".join(sorted(esp.values())))
+    return esp, por_nombre
+
 def stage(s, archivos, cfg):
     with s.lock:
         if s.paso not in ("archivos", "prueba", "verificacion", "instalacion"):
@@ -846,20 +1005,8 @@ def stage(s, archivos, cfg):
             raise CreadorError(409, "tope_iteraciones",
                                "Se alcanzó el tope de %d correcciones y de %d reescrituras; empiece una sesión nueva."
                                % (MAX_ITERACIONES, MAX_REESCRITURAS))
-        if not isinstance(archivos, list) or len(archivos) != 3:
-            raise CreadorError(400, "archivos_invalidos",
-                               "Se esperan exactamente 3 archivos: código, sidecar y prueba.")
-        esp = nombres_esperados(s.proc, s.motor)
-        por_nombre = {}
-        for a in archivos:
-            if not isinstance(a, dict) or not isinstance(a.get("nombre"), str):
-                raise CreadorError(400, "archivos_invalidos", "Cada archivo necesita «nombre» y «contenido».")
-            if a["nombre"] in por_nombre:
-                raise CreadorError(400, "archivos_invalidos", "Archivo repetido: %s." % a["nombre"])
-            por_nombre[a["nombre"]] = a.get("contenido")
-        if set(por_nombre) != set(esp.values()):
-            raise CreadorError(400, "nombre_no_permitido",
-                               "Los nombres deben ser exactamente: %s." % ", ".join(sorted(esp.values())))
+        esp, por_nombre = _mapear_archivos(s, archivos)
+
         listos = {}
         for clave, nombre in esp.items():
             listos[nombre] = _preparar_contenido(clave, nombre, por_nombre[nombre], s.proc, s.motor)
@@ -881,6 +1028,7 @@ def stage(s, archivos, cfg):
         paso_previo = s.paso
         s.hashes = hashes
         s.mostrado = {}
+        s.conversion = None
         s.iteraciones += 1
         _log.info("[Creador] stage sesion=%s proc=%s reestage=%s iteracion=%d paso_previo=%s reemplaza=%s",
                   str(s.id)[:8], s.proc, "si" if previo else "no", s.iteraciones, paso_previo,
@@ -890,6 +1038,68 @@ def stage(s, archivos, cfg):
         s.salidas.pop("verificacion", None)
         s.aprobados = [p for p in s.aprobados if PASOS.index(p) < PASOS.index("archivos")]
         s.paso = "archivos"
+        return hashes
+
+
+
+
+def convertir_preview(s, archivos, cfg):
+    """Propone la conversion a ASCII de los .R del paquete que el servidor rechazo. No escribe nada:
+    guarda la propuesta en la sesion y devuelve el diff por linea para que el autor la apruebe."""
+    with s.lock:
+        if s.paso not in ("archivos", "prueba", "verificacion", "instalacion"):
+            raise CreadorError(409, "paso_fuera_de_orden", "Primero apruebe nombre y firma.")
+        if not s.proc or not s.proc_libre or s.motor not in MOTORES:
+            raise CreadorError(409, "falta_nombre_o_motor", "Falta el nombre o el motor aprobados.")
+        esp, por_nombre = _mapear_archivos(s, archivos)
+        convertidos = {}
+        diff = []
+        pendientes = []
+        for clave, nombre in esp.items():
+            contenido = por_nombre[nombre]
+            if not isinstance(contenido, str):
+                raise CreadorError(400, "archivo_invalido", "El contenido de %s debe ser texto." % nombre)
+            texto = contenido.replace("\r\n", "\n").replace("\r", "\n")
+            if nombre.lower().endswith(".r"):
+                nuevo, pend = convertir_r_a_ascii(texto)
+                diff.extend(_diff_lineas(nombre, texto, nuevo))
+                pendientes.extend(dict(p, archivo=nombre) for p in pend)
+                convertidos[nombre] = nuevo
+            else:
+                convertidos[nombre] = contenido      # el sidecar sigue en UTF-8: el servidor no lo rechaza
+        if pendientes:
+            p0 = pendientes[0]
+            raise CreadorError(422, "conversion_incompleta",
+                               "No se puede convertir solo: %s tiene «%s» en la línea %d, columna %d (%s). "
+                               "Pida la corrección al agente." % (p0["archivo"], p0["caracter"], p0["linea"],
+                                                                  p0["columna"], p0["motivo"]),
+                               {"pendientes": pendientes[:10], "total": len(pendientes)})
+        if not diff:
+            raise CreadorError(409, "sin_cambios", "Los archivos .R ya son ASCII: no hay nada que convertir.")
+        for clave, nombre in esp.items():           # la propuesta debe pasar la misma validacion que el stage
+            _preparar_contenido(clave, nombre, convertidos[nombre], s.proc, s.motor)
+        token = sha256_bytes(json.dumps(convertidos, sort_keys=True, ensure_ascii=True).encode("ascii"))
+        s.conversion = {"token": token, "archivos": convertidos}
+        _log.info("[Creador] convertir preview sesion=%s proc=%s lineas=%d archivos=%s token=%s",
+                  str(s.id)[:8], s.proc, len(diff), sorted({d["archivo"] for d in diff}), token[:8])
+        return {"diff": diff, "token": token, "lineas": len(diff),
+                "archivos": sorted({d["archivo"] for d in diff})}
+
+
+def convertir_aprobar(s, token, cfg):
+    """El autor aprobo el diff mostrado: se prepara exactamente esa propuesta con stage() (misma carpeta,
+    mismas validaciones, sin tocar functions). Gasta lo mismo que cualquier stage: ver informe."""
+    with s.lock:
+        conv = getattr(s, "conversion", None)
+        if not conv or not isinstance(token, str) or token != conv["token"]:
+            raise CreadorError(409, "conversion_no_vigente",
+                               "No hay una conversión pendiente que coincida con la que aprobó; vuelva a pulsar "
+                               "«Convertir a ASCII».")
+        esp = nombres_esperados(s.proc, s.motor)
+        archivos = [{"nombre": n, "contenido": conv["archivos"][n]} for n in esp.values()]
+        _log.info("[Creador] convertir aprobar sesion=%s proc=%s token=%s", str(s.id)[:8], s.proc, token[:8])
+        hashes = stage(s, archivos, cfg)
+        _log.info("[Creador] convertir listo sesion=%s proc=%s iteracion=%d", str(s.id)[:8], s.proc, s.iteraciones)
         return hashes
 
 

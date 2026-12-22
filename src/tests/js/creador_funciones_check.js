@@ -559,10 +559,88 @@ async function caso(nombre, fn) {
     assert.strictEqual(chat.length, 0);
     assert.ok(toasts.some((t) => t.indexOf('tope de 3 correcciones') >= 0));
   });
+  const conPaqueteCA = { 'usr_Derivar.R': 'a'.repeat(64), 'UC_Derivar_R.json': 'b'.repeat(64), 'probar_Derivar.R': 'c'.repeat(64) };
+  const sinStage = (api) => api.calls.filter((c) => c[0] === 'stage').length;
+  // ---- Convertir a ASCII (wizard-convert-ascii): rechazo r_no_ascii -> vista previa -> aprobar -> stage ok
+  await caso('convertir a ASCII: rechazo, mismo contenido avisa, vista previa con diff, aprobar prepara y el panel lo muestra', async () => {
+    const motivo = 'El archivo usr_Derivar.R tiene 2 carácter(es) no ASCII en las líneas 1, 3.';
+    const pq = paqueteBueno({ proc: 'Derivar', motor: 'R' });
+    const diff = [{ archivo: 'usr_Derivar.R', linea: 1, antes: '# descripción', despues: '# descripcion' },
+                  { archivo: 'usr_Derivar.R', linea: 3, antes: 'stop("inválido")', despues: 'stop("inv\\u00e1lido")' }];
+    let aceptar = false;
+    const api = apiFalsa({ estado: { paso: 'archivos', proc: 'Derivar', motor: 'R', aprobados: ['pedido', 'nombre', 'librerias', 'firma'] },
+      respuestas: {
+        'convertir/preview': () => ({ diff: diff, token: 't'.repeat(64), lineas: 2, archivos: ['usr_Derivar.R'] }),
+        'convertir/aprobar': () => { aceptar = true; return { sha256: {}, estado: estadoBase({ paso: 'archivos', proc: 'Derivar', motor: 'R', iteracion: 1, archivos: conPaqueteCA }) }; }
+      } });
+    const orig = api.post.bind(api);
+    api.post = (accion, cuerpo) => {
+      if (accion === 'stage') { api.calls.push([accion, cuerpo]); const e = new Error(motivo); e.code = 'r_no_ascii'; e.status = 422; return Promise.reject(e); }
+      if (accion === 'archivos') { api.calls.push([accion, cuerpo]); return Promise.resolve({ status: 'ok', estado: estadoBase({ paso: 'archivos', proc: 'Derivar', motor: 'R', iteracion: 1, archivos: conPaqueteCA }),
+        archivos: [{ nombre: 'usr_Derivar.R', bytes: 10, sha256: 'a'.repeat(64), contenido: 'stop("inv\\u00e1lido")' }] }); }
+      return orig(accion, cuerpo);
+    };
+    const cont = new Nodo('div'); const toasts = []; const chat = [];
+    const respuesta = '```neven-funcion-paquete\n' + JSON.stringify(pq) + '\n```';
+    M.crearPanel(cont, api, { document: documento, avisar: (t) => toasts.push(t), enviarAlChat: (t) => chat.push(t), ultimaRespuesta: () => respuesta });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    assert.strictEqual(cont.botones('Convertir a ASCII').length, 0, 'sin rechazo no se ofrece');
+    cont.boton('Preparar archivos de la última respuesta del agente').click(); await vaciarCola();
+    assert.strictEqual(cont.botones('Convertir a ASCII').length, 1, 'tras el 422 r_no_ascii aparece la accion');
+    assert.ok(cont.textContent.indexOf('Es el mismo contenido') < 0, 'la primera vez no hay aviso de repeticion');
+    // 4: otra vez Preparar sobre la MISMA respuesta
+    cont.boton('Preparar archivos de la última respuesta del agente').click(); await vaciarCola();
+    assert.ok(cont.textContent.indexOf('Es el mismo contenido que el servidor ya rechazó') >= 0);
+    assert.ok(cont.textContent.indexOf('Convertir a ASCII') >= 0 && cont.textContent.indexOf('Pedir corrección al agente') >= 0);
+    assert.ok(toasts.some((t) => t.indexOf('Es el mismo contenido') >= 0));
+    // el texto que va al agente sigue siendo solo el motivo del servidor
+    cont.botones('Pedir corrección al agente')[0].click(); await vaciarCola();
+    assert.ok(chat[0].indexOf('Es el mismo contenido') < 0 && chat[0].indexOf(motivo) >= 0);
+    // vista previa: nada se aprueba ni se prepara todavia
+    const stages = sinStage(api);
+    cont.boton('Convertir a ASCII').click(); await vaciarCola();
+    const pv = api.calls.filter((c) => c[0] === 'convertir/preview');
+    assert.strictEqual(pv.length, 1); assert.strictEqual(pv[0][1].archivos.length, 3);
+    assert.ok(cont.textContent.indexOf('# descripción') >= 0 && cont.textContent.indexOf('# descripcion') >= 0, 'muestra antes y despues');
+    assert.ok(cont.textContent.indexOf('línea 3') >= 0 && cont.textContent.indexOf('inv\\u00e1lido') >= 0);
+    assert.ok(cont.textContent.indexOf('Nada se escribió todavía') >= 0);
+    assert.strictEqual(api.calls.filter((c) => c[0] === 'convertir/aprobar').length, 0, 'sin aprobar no se prepara');
+    assert.strictEqual(sinStage(api), stages);
+    // descartar y volver a pedir
+    cont.boton('Descartar la conversión').click(); await vaciarCola();
+    assert.strictEqual(cont.botones('Aprobar la conversión y preparar archivos').length, 0);
+    cont.boton('Convertir a ASCII').click(); await vaciarCola();
+    cont.boton('Aprobar la conversión y preparar archivos').click(); await vaciarCola();
+    const ap = api.calls.filter((c) => c[0] === 'convertir/aprobar');
+    assert.strictEqual(ap.length, 1); assert.strictEqual(ap[0][1].token, 't'.repeat(64)); assert.ok(aceptar);
+    assert.strictEqual(cont.botones('Convertir a ASCII').length, 0, 'el rechazo ya no esta');
+    assert.ok(cont.textContent.indexOf('Archivos preparados. Revise el código completo y apruebe.') >= 0);
+    assert.ok(toasts.some((t) => t.indexOf('Archivos preparados con la conversión') >= 0));
+    cont.boton('Ver el código completo').click(); await vaciarCola();
+    assert.ok(cont.textContent.indexOf('usr_Derivar.R · 10 bytes') >= 0 && cont.textContent.indexOf('stop("inv\\u00e1lido")') >= 0);
+    assert.ok(!cont.boton('Aprobar los archivos').disabled);
+  });
+  await caso('convertir a ASCII: error del servidor (conversion incompleta) se muestra y no queda vista previa', async () => {
+    const pq = paqueteBueno({ proc: 'Derivar', motor: 'R' });
+    const api = apiFalsa({ estado: { paso: 'archivos', proc: 'Derivar', motor: 'R', aprobados: ['pedido', 'nombre', 'librerias', 'firma'] } });
+    const orig = api.post.bind(api);
+    api.post = (accion, cuerpo) => {
+      if (accion === 'stage') { api.calls.push([accion, cuerpo]); const e = new Error('r'); e.code = 'r_no_ascii'; return Promise.reject(e); }
+      if (accion === 'convertir/preview') { api.calls.push([accion, cuerpo]); const e = new Error('No se puede convertir solo: usr_Derivar.R tiene «ñ» en la línea 1'); e.code = 'conversion_incompleta'; return Promise.reject(e); }
+      return orig(accion, cuerpo);
+    };
+    const cont = new Nodo('div'); const toasts = [];
+    const p = M.crearPanel(cont, api, { document: documento, avisar: (t) => toasts.push(t), enviarAlChat: () => {} });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    await p.cargarPaquete(pq).then(null, () => null); await vaciarCola();
+    cont.boton('Convertir a ASCII').click(); await vaciarCola();
+    assert.ok(toasts.some((t) => t.indexOf('No se puede convertir solo') >= 0));
+    assert.strictEqual(cont.botones('Aprobar la conversión y preparar archivos').length, 0);
+    assert.strictEqual(cont.botones('Pedir corrección al agente').length >= 1, true);
+  });
   // ---- bucle de revision (wizard-revision-loop) -----------------------------------------------
   const conPaquete = { 'usr_Derivar.R': 'a'.repeat(64), 'UC_Derivar_R.json': 'b'.repeat(64), 'probar_Derivar.R': 'c'.repeat(64) };
   const textoConBloque = (pq) => 'Aquí va el paquete corregido:\n```neven-funcion-paquete\n' + JSON.stringify(pq) + '\n```';
-  const sinStage = (api) => api.calls.filter((c) => c[0] === 'stage').length;
   await caso('revision: en prueba, verificacion y archivos con archivos hay Preparar de la ultima respuesta y Cambiar nombre o libreria', async () => {
     for (const paso of ['archivos', 'prueba', 'verificacion', 'instalacion']) {
       const { cont } = bubbleEnPaso(paso, { estado: { paso: paso, proc: 'Derivar', motor: 'R', archivos: conPaquete } });
