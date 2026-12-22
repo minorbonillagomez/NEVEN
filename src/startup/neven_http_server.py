@@ -42,7 +42,7 @@ import shutil
 import time
 import threading
 import logging
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import HTTPServer, ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, unquote, parse_qs
 from urllib.parse import parse_qs as _parse_qs  # do_GET importa parse_qs localmente
 
@@ -790,6 +790,19 @@ class RateLimiter:
 
 _rate_limiter = RateLimiter(max_requests=300, window_sec=60)
 
+# --- Concurrencia del servidor ---------------------------------------------------------------
+# El servidor atiende cada conexion en su propio hilo (ThreadingHTTPServer), pero casi todo el
+# estado del handler NO es seguro entre hilos: los PipeClient a ControlR/Julia/Python (una pipe, una
+# conversacion), _excel_context_pending, _bridge_buffer, _invalidated_pipe_langs, el dict
+# pipe_client_factory y el servicio de paquetes. Por eso cada ruta toma _ESTADO_LOCK y se
+# atiende de a una, igual que antes con un solo hilo. Solo salen del candado las rutas que no tocan
+# ese estado: /health y /api/ai/chat (llama al LLM hasta 180 s; sus datos propios usan locks:
+# sesiones del creador con s.lock, RateLimiter con su lock). Asi un chat lento ya no deja sin
+# respuesta a /health ni al resto del panel. Ver informe.md (auditoria de estado compartido).
+_ESTADO_LOCK = threading.RLock()
+_RUTAS_CONCURRENTES = frozenset({'health', 'api/ai/chat'})
+_ESPERA_CANDADO_S = 300
+
 
 # ─── DuckDB Engine ────────────────────────────────────────────────────────────
 
@@ -1136,7 +1149,29 @@ class NEVENHandler(BaseHTTPRequestHandler):
         self._add_cors_headers()
         self.end_headers()
 
+    def _con_candado(self, atender):
+        """Ejecuta atender() de a una ruta por vez, salvo las de _RUTAS_CONCURRENTES."""
+        ruta = unquote(urlparse(self.path).path).lstrip('/')
+        if ruta in _RUTAS_CONCURRENTES:
+            atender()
+            return
+        if not _ESTADO_LOCK.acquire(timeout=_ESPERA_CANDADO_S):
+            _log.error("Peticion %s %s sin turno tras %d s: otra peticion sigue en curso", self.command, ruta,
+                       _ESPERA_CANDADO_S)
+            self._send_error_json("El servidor sigue ocupado con otra peticion. Intente de nuevo.", 503)
+            return
+        try:
+            atender()
+        finally:
+            _ESTADO_LOCK.release()
+
     def do_GET(self):
+        self._con_candado(self._atender_get)
+
+    def do_POST(self):
+        self._con_candado(self._atender_post)
+
+    def _atender_get(self):
         """Serve static files and health endpoint."""
         if not _rate_limiter.allow():
             self._send_error_json("Rate limit exceeded (300 req/min)", 429)
@@ -1606,7 +1641,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(content)
 
-    def do_POST(self):
+    def _atender_post(self):
         """Handle API endpoints."""
         if not _rate_limiter.allow():
             self._send_error_json("Rate limit exceeded (300 req/min)", 429)
@@ -2552,17 +2587,20 @@ class NEVENHandler(BaseHTTPRequestHandler):
                     last_question = user_messages[-1].get("content", "")[:500]  # Limitar a 500 chars
                     
                     # Obtener idiomas disponibles y expandir query con traducciones
-                    engine = _get_rag_engine()
-                    available_languages = engine.get_available_languages()
-                    query_for_rag = engine.translate_query_for_languages(
-                        last_question, 
-                        available_languages if available_languages else ["en", "es"]
-                    )
+                    # El motor RAG lo comparten otras rutas que corren bajo _ESTADO_LOCK: se consulta con el mismo candado
+                    # (solo la consulta; la llamada al LLM, que es lo lento, queda fuera).
+                    with _ESTADO_LOCK:
+                        engine = _get_rag_engine()
+                        available_languages = engine.get_available_languages()
+                        query_for_rag = engine.translate_query_for_languages(
+                            last_question, 
+                            available_languages if available_languages else ["en", "es"]
+                        )
                     
-                    _log.info(f"[RAG] Query expandida ({len(available_languages)} idiomas): {query_for_rag[:100]}...")
+                        _log.info(f"[RAG] Query expandida ({len(available_languages)} idiomas): {query_for_rag[:100]}...")
                     
-                    # Consultar RAG con ontología
-                    rag_result = engine.query_with_ontology(query_for_rag, top_k=3)
+                        # Consultar RAG con ontología
+                        rag_result = engine.query_with_ontology(query_for_rag, top_k=3)
                     
                     if rag_result.get("results"):
                         rag_domains = rag_result.get("detected_domains", [])
@@ -5705,7 +5743,7 @@ def start_server(config=None):
     server = None
     for port in ports:
         try:
-            server = HTTPServer(('127.0.0.1', port), NEVENHandler)
+            server = ThreadingHTTPServer(('127.0.0.1', port), NEVENHandler)
             _server_port = port
             _log.info(f"Bound to localhost:{port}")
             break

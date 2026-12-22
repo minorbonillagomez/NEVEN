@@ -20,6 +20,12 @@
   var CLASE_BLOQUE = 'language-neven-funcion-paquete';
   var MAX_JSON = 800000;
   var MAX_ARCHIVO = 200000;
+  var MAX_RESPUESTA = 1000000;     // texto del agente que se analiza; mas grande se rechaza sin recorrerlo
+  var MAX_BLOQUES = 50;            // bloques cercados que se prueban por respuesta
+  var MAX_LINEAS_VISTA = 200;      // lineas de la vista previa de conversion que se pintan
+  var PLAZO_DEFECTO_MS = 120000;   // una llamada al servidor que no responde libera el panel
+  var PLAZO_LARGO_MS = 360000;     // entorno, prueba, verificacion e instalacion (el servidor espera hasta 300 s)
+  var PLAZOS_MS = { entorno: PLAZO_LARGO_MS, test: PLAZO_LARGO_MS, verify: PLAZO_LARGO_MS, install: PLAZO_LARGO_MS };
   var PROC_RE = /^[A-Z][A-Za-z0-9]{0,39}$/;
   var MOTORES = ['R', 'Julia', 'Python'];
   var ETIQUETAS = {
@@ -76,27 +82,56 @@
    * modelo uso otra etiqueta, cualquier bloque cercado cuyo JSON cumpla leerPaquete).
    * Devuelve el paquete validado o null. Sirve cuando la tarjeta del chat no se pinto.
    */
+  var ultimaExtraccion = { texto: null, paquete: null };
   function extraerPaquete(texto) {
-    if (typeof texto !== 'string') { return null; }
+    if (typeof texto !== 'string' || texto.length > MAX_RESPUESTA) { return null; }
+    // render() y revisarRespuesta() preguntan varias veces por la misma respuesta: se analiza una vez.
+    if (ultimaExtraccion.texto === texto) { return ultimaExtraccion.paquete; }
     var re = /```[ \t]*([\w-]*)[ \t]*\r?\n([\s\S]*?)```/g;
-    var m, otro = null;
-    while ((m = re.exec(texto)) !== null) {
+    var m, otro = null, hallado = null, vistos = 0;
+    while (vistos < MAX_BLOQUES && (m = re.exec(texto)) !== null) {
+      vistos++;
       var p = leerPaquete(m[2].trim());
       if (!p) { continue; }
-      if (m[1] === 'neven-funcion-paquete') { return p; }
+      if (m[1] === 'neven-funcion-paquete') { hallado = p; break; }
       if (!otro) { otro = p; }
     }
-    return otro;
+    hallado = hallado || otro;
+    ultimaExtraccion = { texto: texto, paquete: hallado };
+    return hallado;
+  }
+
+  /** Texto en espanol para un motivo que clasifico el servidor (analizar_respuesta_detalle). */
+  function motivoLegible(motivo) {
+    if (typeof motivo !== 'string' || !motivo) { return ''; }
+    var n = /\d+/.exec(motivo);
+    if (motivo.indexOf('json_invalido') === 0) {
+      return 'el JSON del bloque no se puede leer' + (n ? ' (el error est\u00e1 cerca del car\u00e1cter ' + n[0] + ')' : '') +
+        '. Suele ser un salto de l\u00ednea o una barra invertida sin escapar dentro de una cadena';
+    }
+    if (motivo === 'sin_cierre') { return 'el bloque no tiene la l\u00ednea de cierre; la respuesta se cort\u00f3 antes de terminar'; }
+    if (motivo.indexOf('numero_archivos') === 0) { return 'el bloque trae ' + (n ? n[0] : 'otra cantidad de') + ' archivo(s) y deben ser exactamente tres'; }
+    if (motivo === 'falta_proc') { return 'el bloque no trae el campo proc con el nombre de la funci\u00f3n'; }
+    if (motivo === 'fence_interno') { return 'un archivo contiene tres acentos graves seguidos y cierra el bloque antes de tiempo'; }
+    return motivo;
   }
 
   /**
    * Explica por que una respuesta del agente no sirve para preparar archivos.
    * { estado: 'ok' | 'invalido' | 'sin_bloque', mensaje }
    */
-  function diagnosticarRespuesta(texto) {
+  function diagnosticarRespuesta(texto, motivo) {
     if (typeof texto !== 'string' || !texto) { return { estado: 'sin_bloque', mensaje: 'Aún no hay respuesta del agente (no trae el bloque neven-funcion-paquete con los archivos).' }; }
+    if (texto.length > MAX_RESPUESTA) {
+      return { estado: 'invalido', mensaje: 'La respuesta del agente es demasiado grande (' + Math.round(texto.length / 1000) +
+        ' KB) para analizarla. P\u00eddale los archivos de nuevo, con menos c\u00f3digo.' };
+    }
     if (extraerPaquete(texto)) { return { estado: 'ok', mensaje: '' }; }
     if (texto.indexOf('neven-funcion-paquete') >= 0) {
+      var porque = motivoLegible(motivo);
+      if (porque) {
+        return { estado: 'invalido', mensaje: 'La respuesta trae un bloque neven-funcion-paquete que no sirve: ' + porque + '.' };
+      }
       return { estado: 'invalido', mensaje: 'La respuesta trae un bloque neven-funcion-paquete, pero llegó incompleto o no es un JSON válido con exactamente tres archivos.' };
     }
     return { estado: 'sin_bloque', mensaje: 'La respuesta no trae el bloque neven-funcion-paquete con los archivos. Lo que el agente dice haber escrito no existe en su equipo: el agente solo escribe texto.' };
@@ -117,7 +152,7 @@
     if (paquete) { raiz.appendChild(tarjeta(d, paquete, opts)); return 'tarjeta_agregada'; }
     var est = panel.estado();
     if (!est || est.paso !== 'archivos') { return 'nada'; }
-    var dg = diagnosticarRespuesta(texto);
+    var dg = diagnosticarRespuesta(texto, opts.motivo);
     var botonera = [];
     if (panel.pedirArchivos) {
       var b = h(d, 'button', { texto: 'Pedir los archivos al agente', cls: 'btn btn-secondary' });
@@ -196,7 +231,7 @@
   function crearPanel(contenedor, api, opts) {
     opts = opts || {};
     var d = doc(opts);
-    var S = { fase: 'inicio', info: null, estado: null, error: '', salida: {}, vistos: null, paquete: null,
+    var S = { fase: 'inicio', info: null, trabajando: null, estado: null, error: '', salida: {}, vistos: null, paquete: null,
               ocupado: false, modal: null, aviso: '', nota: '', revision: false, confirmaRenombre: null,
               confirmaVolver: null, borradorNuevo: '' };
     var self = {};
@@ -212,17 +247,42 @@
       if (destino === 'nombre' || destino === 'librerias') { S.evaluado = false; delete S.salida.entorno; }
     }
 
+    function plazoMs(accion) { return opts.timeoutMs || PLAZOS_MS[accion] || PLAZO_DEFECTO_MS; }
+    /**
+     * Llama al servidor con un plazo: si no responde, aborta el fetch, libera el panel (S.ocupado)
+     * y muestra por que. Antes una peticion colgada dejaba todos los botones deshabilitados para siempre.
+     */
     function llamar(accion, cuerpo) {
-      S.error = ''; S.ocupado = true; render();
+      var ms = plazoMs(accion);
+      S.error = ''; S.ocupado = true; S.trabajando = { accion: accion, segundos: Math.round(ms / 1000) }; render();
       cuerpo = cuerpo || {};
       if (S.estado) { cuerpo.sesion = S.estado.sesion; }
-      return Promise.resolve(api.post(accion, cuerpo)).then(function (r) {
-        S.ocupado = false;
+      var ctl = typeof root.AbortController === 'function' ? new root.AbortController() : null;
+      var timer = null;
+      var vencido = new Promise(function (ok, rechazar) {
+        if (typeof root.setTimeout !== 'function') { return; }
+        timer = root.setTimeout(function () {
+          if (ctl) { try { ctl.abort(); } catch (x) { /* ya terminado */ } }
+          var e = new Error('El servidor tard\u00f3 m\u00e1s de ' + Math.round(ms / 1000) + ' s en responder (' + accion +
+            '). Se liber\u00f3 el panel; el servidor puede seguir trabajando. Compruebe el resultado y reintente.');
+          e.code = 'tiempo_agotado';
+          rechazar(e);
+        }, ms);
+      });
+      var llamada;
+      try { llamada = Promise.resolve(api.post(accion, cuerpo, ctl ? { signal: ctl.signal } : undefined)); }
+      catch (x) { llamada = Promise.reject(x); }
+      function soltar() {
+        if (timer !== null && typeof root.clearTimeout === 'function') { root.clearTimeout(timer); }
+        S.ocupado = false; S.trabajando = null;
+      }
+      return Promise.race([llamada, vencido]).then(function (r) {
+        soltar();
         if (r && r.estado) { S.estado = r.estado; if (opts.alCambiar) { opts.alCambiar(S.estado); } }
         render();
         return r;
       }, function (e) {
-        S.ocupado = false;
+        soltar();
         S.error = (e && e.message) || 'Error.';
         render();
         throw e;
@@ -275,7 +335,7 @@
       var txt = opts.ultimaRespuesta ? opts.ultimaRespuesta() : '';
       var p = extraerPaquete(txt);
       if (!p) {
-        avisar(diagnosticarRespuesta(txt).mensaje + ' Pulse «Pedir los archivos al agente».');
+        avisar(diagnosticarRespuesta(txt, opts.ultimoMotivo ? opts.ultimoMotivo() : '').mensaje + ' Pulse «Pedir los archivos al agente».');
         return;
       }
       seguro(self.cargarPaquete(p).then(function (r) { avisar((r && r.mensaje) || 'Archivos preparados.'); },
@@ -384,8 +444,12 @@
       return cont;
     }
     /** Huella del contenido de un paquete: sirve para saber si el autor pulso Preparar sobre lo mismo. */
+    var huellas = typeof WeakMap === 'function' ? new WeakMap() : null;
     function huella(p) {
-      return JSON.stringify((p && p.archivos || []).map(function (a) { return [a.nombre, a.contenido]; }));
+      if (huellas && p && typeof p === 'object' && huellas.has(p)) { return huellas.get(p); }
+      var h = JSON.stringify((p && p.archivos || []).map(function (a) { return [a.nombre, a.contenido]; }));
+      if (huellas && p && typeof p === 'object') { huellas.set(p, h); }
+      return h;
     }
     function pedirConversion() {
       var p = S.rechazo && S.rechazo.paquete;
@@ -408,8 +472,15 @@
       var c = S.conversion;
       if (!c) { return null; }
       var porArchivo = {};
-      c.diff.forEach(function (x) { (porArchivo[x.archivo] = porArchivo[x.archivo] || []).push(x); });
+      // Una conversion grande no se pinta entera: el panel se congelaba con miles de nodos. Aprobar aplica todo.
+      var visibles = c.diff.length > MAX_LINEAS_VISTA ? c.diff.slice(0, MAX_LINEAS_VISTA) : c.diff;
+      visibles.forEach(function (x) { (porArchivo[x.archivo] = porArchivo[x.archivo] || []).push(x); });
+      var recorte = visibles.length < c.diff.length
+        ? h(d, 'div', { cls: 'neven-creador-aviso', texto: 'Mostrando las primeras ' + visibles.length + ' de ' + c.diff.length +
+            ' l\u00edneas que cambian (' + (c.diff.length - visibles.length) + ' m\u00e1s no se muestran). Al aprobar se aplican todas.' })
+        : null;
       var hijos = [h(d, 'div', { texto: 'Cambios propuestos (' + c.lineas + ' línea(s)). Nada se escribió todavía.' })];
+      if (recorte) { hijos.push(recorte); }
       Object.keys(porArchivo).forEach(function (n) {
         hijos.push(h(d, 'div', { cls: 'neven-creador-titulo', texto: n }));
         porArchivo[n].forEach(function (x) {
@@ -670,12 +741,15 @@
     }
 
     // ---- render
+    function detalleEspera() {
+      return S.trabajando ? ' (' + S.trabajando.accion + '; si no responde en ' + S.trabajando.segundos + ' s se libera el panel)' : '';
+    }
     function render() {
       vaciar(contenedor);
       var raiz = h(d, 'div', { cls: 'neven-creador' });
       raiz.appendChild(h(d, 'div', { cls: 'neven-creador-titulo', texto: 'Crear función NEVEN' }));
       if (S.error) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-error', texto: S.error })); }
-      if (S.ocupado) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-aviso', texto: 'Esperando la respuesta del servidor…' })); }
+      if (S.ocupado) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-aviso', texto: 'Esperando la respuesta del servidor' + detalleEspera() + '…' })); }
       if (S.nota) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-aviso', texto: S.nota })); }
       if (S.fase === 'activo') {
         agregar(raiz, confirmacionRenombre()); agregar(raiz, confirmacionVolver()); agregar(raiz, avisoHuerfanas());
@@ -807,10 +881,10 @@
     }
     return {
       info: function () { return fetchFn(base + '/api/creador/info').then(leer); },
-      post: function (accion, cuerpo) {
-        return fetchFn(base + '/api/creador/' + accion, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo || {})
-        }).then(leer);
+      post: function (accion, cuerpo, o) {
+        var init = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo || {}) };
+        if (o && o.signal) { init.signal = o.signal; }
+        return fetchFn(base + '/api/creador/' + accion, init).then(leer);
       }
     };
   }

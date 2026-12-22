@@ -201,7 +201,7 @@ def test_engines_endpoint_keeps_its_boolean_shape(server):
 
 def test_get_router_serves_the_engines_config_endpoint(server):
     assert hasattr(server.NEVENHandler, "_handle_engines_config_get")
-    source = inspect.getsource(server.NEVENHandler.do_GET)
+    source = inspect.getsource(server.NEVENHandler._atender_get)
     assert "api/engines/config" in source
     assert "api/engines'" in source
 

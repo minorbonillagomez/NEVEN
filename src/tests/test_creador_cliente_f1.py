@@ -82,3 +82,26 @@ def test_galeria_ya_no_ejecuta_r_python_julia_ni_tiene_ruta_fija():
     assert "script-code" not in js
     for idioma in ("es.js", "en.js"):
         assert "runFromScript" in _leer("TaskPane", "lang", idioma)
+
+def test_la_prueba_node_de_congelamiento_pasa():
+    # FEAT-004: respuesta de 200 KB, bloque invalido de 5k lineas, preview de 20k lineas y api.post que
+    # nunca resuelve; todo dentro de presupuesto de tiempo y con el panel liberado tras el timeout.
+    node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
+    if not os.path.isfile(node) and not shutil.which("node"):
+        pytest.skip("node no disponible")
+    env = dict(os.environ)
+    env.pop("NEVEN_REPRO", None)
+    r = subprocess.run([node, os.path.join(SRC, "tests", "js", "creador_congelamiento_check.js")],
+                       capture_output=True, text=True, timeout=120, env=env)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_el_chat_del_taskpane_tiene_plazo_y_pasa_el_motivo():
+    html = _leer("TaskPane", "taskpane.html")
+    i = html.index("fetch(API + '/api/ai/chat'")
+    antes = html[i - 700:i]
+    assert "new AbortController()" in antes and "_aiCtl.abort()" in antes
+    assert "signal:  _aiCtl ? _aiCtl.signal : undefined" in html[i:i + 400]
+    assert "err.name === 'AbortError'" in html
+    assert "data.creador.motivo" in html
+    assert "revisarRespuesta(bubble, content, { motivo: _aiState.motivoUltima" in html

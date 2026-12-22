@@ -5815,6 +5815,7 @@ function initAITab() {
       NEVENCreador.crearApi(function (u, o) { return fetch(u, o); }, API),
       { enviarAlChat: function (texto) { _aiAddMessage('user', texto); _aiCallLLM({}); },
         avisar: function (t) { if (typeof showToast === 'function') { showToast(t); } },
+        ultimoMotivo: function () { return _aiState.motivoUltima || ''; },
         ultimaRespuesta: function () {
           for (var i = _aiState.messages.length - 1; i >= 0; i--) {
             if (_aiState.messages[i].role === 'assistant') { return _aiState.messages[i].content; }
@@ -6288,10 +6289,16 @@ function _aiCallLLM(extra) {
     hasSheetAnalysis: (payload.context || '').includes('=== SHEET ANALYSIS ===')
   });
 
+  // Plazo: el servidor espera al modelo hasta 180 s; pasado este tiempo se aborta y se dice por que
+  // (antes el fetch podia quedar colgado y el chat y el panel Crear funcion se veian congelados).
+  var _aiPlazoMs = 200000;
+  var _aiCtl = (typeof AbortController === 'function') ? new AbortController() : null;
+  var _aiTimer = _aiCtl ? setTimeout(function() { _aiCtl.abort(); }, _aiPlazoMs) : null;
   fetch(API + '/api/ai/chat', {
     method:  'POST',
     headers: {'Content-Type': 'application/json'},
     body:    JSON.stringify(payload),
+    signal:  _aiCtl ? _aiCtl.signal : undefined,
   })
     .then(function(r){
       if (!r.ok) {
@@ -6303,6 +6310,7 @@ function _aiCallLLM(extra) {
       return r.json();
     })
     .then(function(data) {
+      if (_aiTimer) { clearTimeout(_aiTimer); }
       spinner.style.display = 'none';
       sendBtn.disabled = false;
 
@@ -6311,6 +6319,8 @@ function _aiCallLLM(extra) {
         return;
       }
 
+      // Motivo por el que el servidor juzgo invalido el bloque neven-funcion-paquete (si lo hay)
+      _aiState.motivoUltima = (data.creador && typeof data.creador.motivo === 'string') ? data.creador.motivo : '';
       // Pasar rag_sources para mostrar el boton de fuentes RAG
       _aiAddMessage('assistant', data.reply, data.rag_sources || null);
       _aiState.tokenAccum += (data.tokens_used || 0);
@@ -6319,13 +6329,20 @@ function _aiCallLLM(extra) {
       }
     })
     .catch(function(err) {
+      if (_aiTimer) { clearTimeout(_aiTimer); }
       spinner.style.display = 'none';
       sendBtn.disabled = false;
+      if (err && err.name === 'AbortError') {
+        _aiAddMessage('error', 'El agente no respondi\u00f3 en ' + Math.round(_aiPlazoMs / 1000) +
+          ' s y se cancel\u00f3 la espera. Puede que el modelo est\u00e9 lento o apagado: reintente o revise el perfil de IA.');
+        return;
+      }
       _aiAddMessage('error', 'Error de red: ' + err.message);
     });
 }
 
 function _aiAddMessage(role, content, ragSources) {
+  if (role === 'user') { _aiState.motivoUltima = ''; }   // el motivo vale solo para la respuesta que sigue
   // Actualizar estado (no guardar errores en el historial)
   if (role !== 'error') {
     _aiState.messages.push({ role: role, content: content });
@@ -6359,7 +6376,7 @@ function _aiAddMessage(role, content, ragSources) {
     if (window.NEVENCreador) {
       NEVENCreador.hidratarBloques(bubble);
       // Sin tarjeta pero con bloque valido en el texto: la agrega; sin bloque en el paso de archivos: avisa por que
-      NEVENCreador.revisarRespuesta(bubble, content);
+      NEVENCreador.revisarRespuesta(bubble, content, { motivo: _aiState.motivoUltima || '' });
     }
 
     // Renderizar diagramas Mermaid pendientes (async)
