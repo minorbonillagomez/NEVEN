@@ -36,13 +36,13 @@ isdefined(Main, :_neven_categorias) && (Main._neven_categorias["Plantilla"] = "A
 # "#NEVEN! J.Plantilla: Falta el paquete ...". Instalarlo es responsabilidad del usuario.
 function _plantilla_paquete(nombre)
     id = Base.identify_package(nombre)
-    id === nothing && error("Falta el paquete $nombre. Instálelo en su Julia (consola con Excel cerrado: julia -e \"using Pkg; Pkg.add(\\\"$nombre\\\")\") y reinicie Excel.")
+    id === nothing && error("Falta el paquete $nombre. Instalelo en su Julia (consola con Excel cerrado: julia -e \"using Pkg; Pkg.add(\\\"$nombre\\\")\") y reinicie Excel.")
     return Base.require(id)
 end
 function _plantilla_datos(SetDatosX)
     M = SetDatosX
     if M === nothing || ndims(M) != 2 || size(M, 1) < 2
-        error("SetDatosX (posición 1) debe ser un rango con encabezado y al menos una fila de datos")
+        error("SetDatosX (posicion 1) debe ser un rango con encabezado y al menos una fila de datos")
     end
     nombres = string.(M[1, :])
     datos = Float64.(M[2:end, :])
@@ -50,16 +50,16 @@ function _plantilla_datos(SetDatosX)
 end
 
 """
-Calcula las medias o las desviaciones estándar de cada columna de un rango numérico.
+Calcula las medias o las desviaciones estandar de cada columna de un rango numerico.
 
 # Arguments
-- `SetDatosX`: Variables numéricas (rango con encabezado en la fila 1)
-- `SetDatosY`: No se usa en esta función (reservado)
-- `Escala`: ¿Escalar los datos? 1:Sí, 0:No (0:Default)
+- `SetDatosX`: Variables numericas (rango con encabezado en la fila 1)
+- `SetDatosY`: No se usa en esta funcion (reservado)
+- `Escala`: Escalar los datos. 1:Si, 0:No (0:Default)
 - `Categorica`: Reservado, no se usa (0:Default)
 - `Filtro`: Reservado, no se usa
-- `TipoOutput`: 0:Ayuda, 1:Medias por columna, 2:Desviaciones estándar por columna
-- `SetDatosPredecir`: No se usa en esta función (reservado)
+- `TipoOutput`: 0:Ayuda, 1:Medias por columna, 2:Desviaciones estandar por columna
+- `SetDatosPredecir`: No se usa en esta funcion (reservado)
 - `Decimales`: Cantidad de decimales del resultado (4:Default)
 """
 function Plantilla(SetDatosX, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=nothing,
@@ -68,7 +68,7 @@ function Plantilla(SetDatosX, SetDatosY=nothing, Escala=0, Categorica=0, Filtro=
         tipo = isnothing(TipoOutput) ? 0 : Int(TipoOutput)
         dec = isnothing(Decimales) ? 4 : Int(Decimales)
         if tipo <= 0
-            return [["TipoOutput" "Salida"]; [0 "Esta ayuda"]; [1 "Medias por columna"]; [2 "Desviaciones estándar por columna"]]
+            return [["TipoOutput" "Salida"]; [0 "Esta ayuda"]; [1 "Medias por columna"]; [2 "Desviaciones estandar por columna"]]
         end
         if !(tipo in (1, 2))
             error("TipoOutput $tipo no existe; use 0 para ver las salidas")

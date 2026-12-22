@@ -34,7 +34,7 @@ RegresionBoxCox <- function(
   def <- function(x, d) if (is.null(x) || length(x) == 0L || is.na(x[[1L]])) d else x
   num <- function(x, nombre) {
     v <- suppressWarnings(as.numeric(x))
-    if (length(v) != 1L || !is.finite(v)) stop(sprintf("%s debe ser un n\u00famero.", nombre))
+    if (length(v) != 1L || !is.finite(v)) stop(sprintf("%s debe ser un numero.", nombre))
     v
   }
   TipoOutput <- num(def(TipoOutput, 0), "TipoOutput")
@@ -42,14 +42,14 @@ RegresionBoxCox <- function(
   if (!(TipoOutput %in% seq_along(Salidas))) {
     stop(sprintf("TipoOutput %s no existe; use 0 para ver las salidas.", TipoOutput))
   }
-  LambdaMin <- num(def(LambdaMin, -2), "LambdaMin (posici\u00f3n 8)")
-  LambdaMax <- num(def(LambdaMax, 2), "LambdaMax (posici\u00f3n 9)")
-  Nivel <- num(def(Nivel, 0.95), "Nivel (posici\u00f3n 10)")
+  LambdaMin <- num(def(LambdaMin, -2), "LambdaMin (posicion 8)")
+  LambdaMax <- num(def(LambdaMax, 2), "LambdaMax (posicion 9)")
+  Nivel <- num(def(Nivel, 0.95), "Nivel (posicion 10)")
   if (LambdaMin >= LambdaMax) stop("LambdaMin debe ser menor que LambdaMax.")
   if (Nivel <= 0 || Nivel >= 1) stop("Nivel debe estar entre 0 y 1, sin incluirlos.")
 
   if (R4XCL_INT_VACIO(SetDatosY)) {
-    stop("SetDatosY (posici\u00f3n 2) es obligatorio: rango de la variable dependiente con encabezado.")
+    stop("SetDatosY (posicion 2) es obligatorio: rango de la variable dependiente con encabezado.")
   }
   if (!is.null(dim(SetDatosX)) && !is.null(dim(SetDatosY)) && nrow(SetDatosX) != nrow(SetDatosY)) {
     stop(sprintf("SetDatosX tiene %d filas y SetDatosY tiene %d; deben tener las mismas.",
@@ -61,16 +61,16 @@ RegresionBoxCox <- function(
   y <- as.numeric(DT$Y[[1L]])
   X <- DT$X
   n <- length(y)
-  if (anyNA(y) || any(!is.finite(y))) stop("SetDatosY tiene celdas vac\u00edas, texto o valores no finitos.")
-  if (anyNA(X) || any(!is.finite(as.matrix(X)))) stop("SetDatosX tiene celdas vac\u00edas, texto o valores no finitos.")
+  if (anyNA(y) || any(!is.finite(y))) stop("SetDatosY tiene celdas vacias, texto o valores no finitos.")
+  if (anyNA(X) || any(!is.finite(as.matrix(X)))) stop("SetDatosX tiene celdas vacias, texto o valores no finitos.")
   if (any(y <= 0)) {
-    stop(sprintf("SetDatosY debe ser estrictamente positiva para Box-Cox; el m\u00ednimo es %s (fila %d).",
+    stop(sprintf("SetDatosY debe ser estrictamente positiva para Box-Cox; el minimo es %s (fila %d).",
                  format(min(y), digits = 6), which.min(y)))
   }
   Xm <- cbind(1, as.matrix(X))
   colnames(Xm) <- c("(Intercepto)", names(X))
   p <- ncol(Xm)
-  if (n <= p) stop(sprintf("Hay %d observaciones y %d coeficientes; se necesitan m\u00e1s observaciones.", n, p))
+  if (n <= p) stop(sprintf("Hay %d observaciones y %d coeficientes; se necesitan mas observaciones.", n, p))
   qx <- qr(Xm)
   if (qx$rank < p) stop("Las variables explicativas son colineales o hay una columna constante; elimine una.")
 
@@ -97,11 +97,11 @@ RegresionBoxCox <- function(
     limita <- as.numeric(gf(LambdaMin) <= 0 || gf(LambdaMax) <= 0 ||
                          lam - LambdaMin < 1e-6 || LambdaMax - lam < 1e-6)
     return(data.frame(
-      Indicador = c("Lambda (estimaci\u00f3n)", "L\u00edmite inferior", "L\u00edmite superior", "Nivel de confianza",
-                    "Log-verosimilitud en lambda", "Estad\u00edstico RV contra lambda = 0",
-                    "Valor p contra lambda = 0", "Estad\u00edstico RV contra lambda = 1",
+      Indicador = c("Lambda (estimacion)", "Limite inferior", "Limite superior", "Nivel de confianza",
+                    "Log-verosimilitud en lambda", "Estadistico RV contra lambda = 0",
+                    "Valor p contra lambda = 0", "Estadistico RV contra lambda = 1",
                     "Valor p contra lambda = 1", "N",
-                    "El rango de b\u00fasqueda limita el resultado (1:S\u00ed, 0:No)"),
+                    "El rango de busqueda limita el resultado (1:Si, 0:No)"),
       Valor = c(lam, inf, sup, Nivel, Lmax, e0, stats::pchisq(e0, 1, lower.tail = FALSE),
                 e1, stats::pchisq(e1, 1, lower.tail = FALSE), n, limita),
       stringsAsFactors = FALSE))
@@ -118,18 +118,18 @@ RegresionBoxCox <- function(
     s2 <- sum(res^2) / (n - p)
     se <- sqrt(diag(chol2inv(qr.R(qx))) * s2)
     tv <- as.numeric(b) / se
-    return(data.frame(Variable = colnames(Xm), "Estimaci\u00f3n" = as.numeric(b),
-                      "Error est\u00e1ndar" = se, t = tv,
+    return(data.frame(Variable = colnames(Xm), "Estimacion" = as.numeric(b),
+                      "Error estandar" = se, t = tv,
                       "Valor p" = 2 * stats::pt(-abs(tv), n - p),
                       check.names = FALSE, stringsAsFactors = FALSE))
   }
   if (TipoOutput == 4) {
-    return(data.frame("Observaci\u00f3n" = seq_len(n), Transformada = z, Ajustado = z - res, Residuo = res,
+    return(data.frame("Observacion" = seq_len(n), Transformada = z, Ajustado = z - res, Residuo = res,
                       check.names = FALSE))
   }
   # TipoOutput 5: predicciones en la escala original
   if (R4XCL_INT_VACIO(SetDatosPredecir)) {
-    stop("SetDatosPredecir (posici\u00f3n 7) es obligatorio para TipoOutput 5: observaciones nuevas con encabezado.")
+    stop("SetDatosPredecir (posicion 7) es obligatorio para TipoOutput 5: observaciones nuevas con encabezado.")
   }
   Xn <- R4XCL_INT_DATOS(SetDatosX = SetDatosPredecir, Escala = 0, Categorica = 0)
   Xn$PESOS <- NULL
@@ -140,23 +140,23 @@ RegresionBoxCox <- function(
   zn <- as.numeric(cbind(1, as.matrix(Xn[, names(X), drop = FALSE])) %*% as.numeric(b))
   yn <- if (abs(lam) < 1e-10) exp(zn) else {
     v <- lam * zn + 1
-    if (any(v <= 0)) stop("La transformaci\u00f3n inversa no existe para alguna observaci\u00f3n nueva (lambda * z + 1 <= 0).")
+    if (any(v <= 0)) stop("La transformacion inversa no existe para alguna observacion nueva (lambda * z + 1 <= 0).")
     v^(1 / lam)
   }
-  data.frame("Observaci\u00f3n" = seq_along(zn), "Predicci\u00f3n transformada" = zn,
-             "Predicci\u00f3n escala original" = yn, check.names = FALSE)
+  data.frame("Observacion" = seq_along(zn), "Prediccion transformada" = zn,
+             "Prediccion escala original" = yn, check.names = FALSE)
 }
 attr(RegresionBoxCox, "description") <- list(
-  Detalle          = "Estima la transformaci\u00f3n de Box-Cox de Y por m\u00e1xima verosimilitud y devuelve lambda, su intervalo de confianza y el modelo lineal con Y transformada.",
+  Detalle          = "Estima la transformacion de Box-Cox de Y por maxima verosimilitud y devuelve lambda, su intervalo de confianza y el modelo lineal con Y transformada.",
   SetDatosX        = "Variables explicativas (rango con encabezado en la fila 1)",
   SetDatosY        = "Variable dependiente, estrictamente positiva (rango con encabezado en la fila 1)",
-  Escala           = "No se usa: la transformaci\u00f3n exige Y sin centrar (reservado)",
+  Escala           = "No se usa: la transformacion exige Y sin centrar (reservado)",
   Categorica       = "Texto en los datos: 0:Auto, 1:Elegir variables (0:Default)",
   Filtro           = "Una columna con encabezado. 0:Incluir registro, distinto de 0:Excluir registro",
-  TipoOutput       = "0:Ayuda, 1:Lambda e intervalo, 2:Coeficientes, 3:Perfil de verosimilitud, 4:Ajustados y residuos, 5:Predicci\u00f3n",
+  TipoOutput       = "0:Ayuda, 1:Lambda e intervalo, 2:Coeficientes, 3:Perfil de verosimilitud, 4:Ajustados y residuos, 5:Prediccion",
   SetDatosPredecir = "Observaciones nuevas con encabezado y las columnas de SetDatosX (solo TipoOutput 5)",
-  LambdaMin        = "L\u00edmite inferior de la b\u00fasqueda de lambda (-2:Default)",
-  LambdaMax        = "L\u00edmite superior de la b\u00fasqueda de lambda (2:Default)",
+  LambdaMin        = "Limite inferior de la busqueda de lambda (-2:Default)",
+  LambdaMax        = "Limite superior de la busqueda de lambda (2:Default)",
   Nivel            = "Nivel de confianza del intervalo de lambda, entre 0 y 1 (0.95:Default)"
 )
 attr(RegresionBoxCox, "category") <- "Regresi\u00f3n"

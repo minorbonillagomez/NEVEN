@@ -3,7 +3,7 @@
   "family": "UC",
   "family_label": "Mis Funciones",
   "name": "Plantilla (Python)",
-  "description": "Medias o desviaciones estándar de cada columna de un rango. Llamada: =P.Plantilla(A1:C10,,,,,1).",
+  "description": "Medias o desviaciones estandar de cada columna de un rango. Llamada: =P.Plantilla(A1:C10,,,,,1).",
   "languages": ["python"],
   "function_name": "Plantilla",
   "function_name_xll": "Plantilla",
@@ -12,6 +12,6 @@
   "tipo_outputs": [
     {"id": 0, "label": "Ayuda: salidas disponibles"},
     {"id": 1, "label": "Medias por columna"},
-    {"id": 2, "label": "Desviaciones estándar por columna"}
+    {"id": 2, "label": "Desviaciones estandar por columna"}
   ]
 }

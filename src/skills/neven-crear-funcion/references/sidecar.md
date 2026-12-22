@@ -21,7 +21,7 @@ Fuente: contrato (`src/docs/CONTRATO_FUNCIONES.md`, sección 6 e INV-SJ de la on
 | `function_name` | `"<Proc>"` | igual al nombre de la función |
 | `function_name_xll` | `"<Proc>"` | **idéntico al nombre de la función en el código** (CF-05, INV-SJ-02) |
 | `file` | `"usr_<Proc>.<ext>"` | **solo el nombre**, sin ruta (INV-SJ); es el archivo de código que se copia junto al sidecar |
-| `categoria` | una de las 14 categorías, con tildes | contrato 8 |
+| `categoria` | una de las 14 categorías, con su ortografía exacta (única excepción a la Regla D) | contrato 8 |
 | `tipo_outputs` | lista `{"id": n, "label": "..."}` | el `id` 0 es la ayuda ("Ayuda: salidas disponibles") |
 | `wikipedia_url` | opcional | si se pone, una URL real |
 
@@ -29,7 +29,7 @@ Fuente: contrato (`src/docs/CONTRATO_FUNCIONES.md`, sección 6 e INV-SJ de la on
 
 ## Reglas de formato
 
-- JSON válido, UTF-8 sin BOM. Las tildes pueden escribirse directamente.
+- JSON válido, UTF-8 sin BOM. Regla D: sin tildes ni eñe en `name`, `description` y `label`; la única excepción es `categoria`.
 - `function_name_xll` e `id` se comprueban contra el código y contra los sidecars existentes.
 - `tipo_outputs` coincide con las salidas de `TipoOutput` de la función (mismas etiquetas que `attr(f, "tipo_outputs")` en R).
 

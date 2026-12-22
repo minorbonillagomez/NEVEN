@@ -42,6 +42,8 @@ sys.path.insert(0, VENDOR)
 import neven_lint  # noqa: E402  (vendor)
 import evaluar_entorno  # noqa: E402
 
+# Hallazgos del simulador que la Regla D (sin tildes ni enie) convierte en aviso para funciones de usuario
+ORTOGRAFIA_SOLO_AVISO = ("palabra_sin_tilde", "signo_sin_apertura")
 CATEGORIAS = [
     "Análisis de datos", "Regresión", "Series de tiempo", "Álgebra lineal", "Cálculo numérico",
     "Ecuaciones diferenciales", "Optimización", "Aprendizaje automático", "Manejo de datos",
@@ -500,6 +502,10 @@ def verificar(nuevos, base, solo=None):
                             continue
                         res["categorias"][fila["excel"]] = fila.get("categoria", "")
                         for k, v in fila.get("hallazgos", {}).items():
+                            if k in ORTOGRAFIA_SOLO_AVISO:
+                                # Regla D: las funciones nuevas van sin tildes; la ortografia es aviso, no error
+                                avisos.append("ORTOGRAFIA: %s: %s = %s" % (fila["excel"], k, json.dumps(v, ensure_ascii=False)[:200]))
+                                continue
                             errores.append(("SIMULADOR", "%s: %s = %s" % (fila["excel"], k, json.dumps(v, ensure_ascii=False)[:200])))
                         if norm(fila.get("categoria", "")) not in [norm(c) for c in CATEGORIAS]:
                             errores.append(("CATEGORIA", "%s: el motor informa la categoria %r, que no es una de las 14 "

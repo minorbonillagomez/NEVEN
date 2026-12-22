@@ -497,7 +497,7 @@ class TestPaquetesJulia(unittest.TestCase):
     def test_plantilla_tiene_carga_perezosa_y_mensaje(self):
         texto = leer(os.path.join(PLANTILLAS, "Plantilla.jl"))
         for frase in ("Base.identify_package(nombre)", "Base.require(id)", "Base.invokelatest",
-                      "Falta el paquete $nombre. Instálelo en su Julia (consola con Excel cerrado: julia -e",
+                      "Falta el paquete $nombre. Instalelo en su Julia (consola con Excel cerrado: julia -e",
                       "Pkg.add(", "reinicie Excel"):
             self.assertIn(frase, texto, frase)
         self.assertEqual(self.revisar(texto, {}), ([], []))  # ningún using de paquetes fuera de la stdlib
@@ -634,7 +634,7 @@ class TestPaquetesJulia(unittest.TestCase):
             p = subprocess.run(cmd, capture_output=True, timeout=300, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
         salida = p.stdout.decode("utf-8", errors="replace")
         self.assertEqual(p.returncode, 0, p.stderr.decode("utf-8", errors="replace")[-400:])
-        esperado = ("#NEVEN! J.Ficticia: Falta el paquete %s. Instálelo en su Julia (consola con Excel cerrado: julia -e "
+        esperado = ("#NEVEN! J.Ficticia: Falta el paquete %s. Instalelo en su Julia (consola con Excel cerrado: julia -e "
                     "\"using Pkg; Pkg.add(\\\"%s\\\")\") y reinicie Excel." % (PAQUETE_FICTICIO, PAQUETE_FICTICIO))
         self.assertEqual(salida, esperado)
         self.assertNotIn("\n", salida)

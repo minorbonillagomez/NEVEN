@@ -27,7 +27,7 @@ Los documentos `COMO_AGREGAR_FUNCIONES.md`, `AGENT_INSTRUCTIONS.md` y `SIDECAR_F
 
 - **D1** El centrado y escalado se llama `Escala`.
 - **D2** `SetDatosX` va primero y `SetDatosY` segundo.
-- **D3** Las 7 posiciones están siempre reservadas, aunque la función no use alguna (la deja con su valor por defecto y la ignora; en la ayuda dice "No se usa en esta función (reservado)"). Los parámetros propios van desde la posición 8, nunca antes.
+- **D3** Las 7 posiciones están siempre reservadas, aunque la función no use alguna (la deja con su valor por defecto y la ignora; en la ayuda dice "No se usa en esta funcion (reservado)"). Los parámetros propios van desde la posición 8, nunca antes.
 - **D4** Los rangos llevan siempre encabezado en la primera fila. Si la función necesita la matriz pura, **la propia función descarta esa fila**. El usuario no tiene que recordar excepciones.
 - **D5** Los errores se devuelven en la celda como `#NEVEN! <Motor>.<Procedimiento>: <mensaje>`.
 - **D8** NEVEN asume matrices dinámicas de Excel 365/2021+ (desbordamiento automático). Las fórmulas se escriben sin llaves ni Ctrl+Mayús+Enter.
@@ -58,7 +58,7 @@ Una línea y máximo 300 caracteres. El mensaje dice qué dato o parámetro fall
 
 ## 6. Las 14 categorías (sección 8)
 
-La categoría es metadato (cuadro fx, Tab Ayuda). Se escribe exactamente así, con tildes:
+La categoría es metadato (cuadro fx, Tab Ayuda). Se escribe exactamente así. Es la única excepción a la Regla D (sin tildes ni eñe), porque el valor debe coincidir con el registro:
 
 Análisis de datos · Regresión · Series de tiempo · Álgebra lineal · Cálculo numérico · Ecuaciones diferenciales · Optimización · Aprendizaje automático · Manejo de datos · Gráficos y mapas · Probabilidad y simulación · Minería de texto · Sistema y utilidades · Ejemplos
 
@@ -72,8 +72,8 @@ Al pulsar el botón fx, Excel muestra la descripción de la función, el nombre 
 - Cada argumento: **nombre propio** (nunca `a`, `x`, `x1..xn`, `args`, `kwargs`, `Parametro`, `ParametroN`) y **ayuda no vacía de 253 caracteres como máximo**. Con más de 255, Excel rechaza el registro y la función da `#NOMBRE?` (CF-13).
 - Los nombres de los argumentos unidos con `, ` caben en 255 caracteres. Máximo 16 argumentos.
 - R: `attr(f, "description")` es una lista con `Detalle` y una etiqueta por parámetro, con el nombre exacto y en el orden de `formals`. Julia: docstring con una frase y un bloque `# Arguments` con una viñeta ``- `Nombre`: texto`` por parámetro. Python: `register_function(nombre, descripcion, categoria, [{"name":..., "description":...}])`.
-- **Ortografía** (`ortografia_ayuda.py`, el verificador la aplica): tildes y eñes correctas en español (`función`, `número`, `estándar`, `regresión`, `-ción`/`-sión`, `SÍ`, `está instalado`); todo `?` o `!` lleva su signo de apertura `¿` `¡`. En un archivo `.R` las tildes se escriben con `\uXXXX` (el archivo es ASCII); en `.jl` y `.py` se escriben directamente en UTF-8.
-- Convención de los textos repetidos: `SetDatosX` "Variables ... (rango con encabezado en la fila 1)"; `Escala` "¿Escalar los datos? 1:Sí, 0:No (0:Default)"; `Filtro` "Una columna con encabezado. 0:Incluir registro, distinto de 0:Excluir registro"; reservado: "No se usa en esta función (reservado)"; `TipoOutput` lista corta "0:Ayuda, 1:..., 2:..." y remite a `TipoOutput = 0` para el detalle; valores por defecto "(4:Default)".
+- **Ortografía (Regla D)**: sin tildes ni eñe en las ayudas, descripciones, comentarios y mensajes; la eñe se escribe `nh` y no se usan `¿` ni `¡`. `ortografia_ayuda.py` sigue detectando palabras sin tilde, pero el verificador lo reporta como aviso (`palabra_sin_tilde`, `signo_sin_apertura`) y no bloquea. Las 14 categorías son la excepción y se escriben exactas (en `.R` con `\uXXXX`).
+- Convención de los textos repetidos: `SetDatosX` "Variables ... (rango con encabezado en la fila 1)"; `Escala` "Escalar los datos. 1:Si, 0:No (0:Default)"; `Filtro` "Una columna con encabezado. 0:Incluir registro, distinto de 0:Excluir registro"; reservado: "No se usa en esta funcion (reservado)"; `TipoOutput` lista corta "0:Ayuda, 1:..., 2:..." y remite a `TipoOutput = 0` para el detalle; valores por defecto "(4:Default)".
 
 ## 8. Qué mide el lint y qué se exige a una función de usuario (sección 9)
 

@@ -13,6 +13,6 @@
     {"id": 0, "label": "Ayuda: salidas disponibles"},
     {"id": 1, "label": "Trayectoria (t y una columna por variable)"},
     {"id": 2, "label": "Estado final"},
-    {"id": 3, "label": "Diagnóstico del integrador"}
+    {"id": 3, "label": "Diagnostico del integrador"}
   ]
 }

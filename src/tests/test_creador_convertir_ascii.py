@@ -28,8 +28,8 @@ def test_cadena_con_tilde_pasa_a_escape():
 
 
 def test_comentario_se_translitera_y_no_toca_el_codigo():
-    assert _conv("# descripción ¿qué? ¡hola! pingüino NIÑO\nx <- 1\n") == "# descripcion que? hola! pinguino NINO\nx <- 1\n"
-    assert _conv("x <- 1  # año\n") == "x <- 1  # ano\n"
+    assert _conv("# descripción ¿qué? ¡hola! pingüino NIÑO\nx <- 1\n") == "# descripcion que? hola! pinguino NINHO\nx <- 1\n"
+    assert _conv("x <- 1  # año\n") == "x <- 1  # anho\n"
 
 
 def test_roxygen_cuenta_como_comentario():

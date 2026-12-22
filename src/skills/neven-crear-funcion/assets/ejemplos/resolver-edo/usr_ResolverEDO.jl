@@ -1,20 +1,20 @@
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # J.ResolverEDO: sistema de ecuaciones diferenciales ordinarias con valores iniciales
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++
-# Función de usuario creada con el SKILL neven-crear-funcion. Guardar como
+# Funcion de usuario creada con el SKILL neven-crear-funcion. Guardar como
 # C:\NEVEN\functions\usr_ResolverEDO.jl (junto con UC_ResolverEDO_Julia.json) y reiniciar Excel.
 #   =J.ResolverEDO(SetDatosX, SetDatosY, Escala, Categorica, Filtro, TipoOutput, SetDatosPredecir,
 #                  Ecuaciones, TInicial, TFinal, NPuntos, Tolerancia)
-# Librerías: ninguna. DifferentialEquations.jl no está instalado en el Julia de la máquina de desarrollo y
-# el SKILL no instala paquetes de Julia, así que el integrador es propio: Dormand-Prince 5(4) con paso
+# Librerias: ninguna. DifferentialEquations.jl no esta instalado en el Julia de la maquina de desarrollo y
+# el SKILL no instala paquetes de Julia, asi que el integrador es propio: Dormand-Prince 5(4) con paso
 # adaptativo, escrito solo con la biblioteca base de Julia.
 # Seguridad: el texto de las ecuaciones NO se ejecuta. Se analiza con Meta.parse, se valida contra una
-# lista blanca (números, t, pi, variables, parámetros, + - * / ^ y sin cos tan exp log sqrt abs tanh)
-# y se evalúa con un intérprete propio sobre el árbol validado. No hay eval.
+# lista blanca (numeros, t, pi, variables, parametros, + - * / ^ y sin cos tan exp log sqrt abs tanh)
+# y se evalua con un interprete propio sobre el arbol validado. No hay eval.
 # Nombres auxiliares: prefijo "_resolveredo_" (todos los .jl comparten el espacio Main).
 
-# Categoría del cuadro fx. Solo escribe en la tabla en memoria de la sesión; no modifica ningún
-# archivo de NEVEN. Si la tabla aún no existe, la función queda en la categoría "Julia".
+# Categoria del cuadro fx. Solo escribe en la tabla en memoria de la sesion; no modifica ningun
+# archivo de NEVEN. Si la tabla aun no existe, la funcion queda en la categoria "Julia".
 isdefined(Main, :_neven_categorias) && (Main._neven_categorias["ResolverEDO"] = "Ecuaciones diferenciales")
 
 function _resolveredo_error(msg)
@@ -24,13 +24,13 @@ end
 
 _resolveredo_vacio(x) = x === nothing || x === missing || (x isa AbstractString && isempty(strip(x)))
 
-# Número finito desde una celda de Excel (Real, no Bool); `nombre` solo sirve para el mensaje.
+# Numero finito desde una celda de Excel (Real, no Bool); `nombre` solo sirve para el mensaje.
 function _resolveredo_numero(x, nombre)
     if _resolveredo_vacio(x)
-        error("$nombre está vacío")
+        error("$nombre esta vacio")
     end
     if x isa Bool || !(x isa Real) || !isfinite(x)
-        error("$nombre debe ser un número finito")
+        error("$nombre debe ser un numero finito")
     end
     return Float64(x)
 end
@@ -54,10 +54,10 @@ function _resolveredo_rango(M, arg, requerido)
         end
         s = strip(String(c))
         if !occursin(r"^[A-Za-z][A-Za-z0-9]*$", s)
-            error("$arg: el nombre '$s' no es válido (use letras y dígitos, empezando por una letra)")
+            error("$arg: el nombre '$s' no es valido (use letras y digitos, empezando por una letra)")
         end
         if s in ("t", "pi", "sin", "cos", "tan", "exp", "log", "sqrt", "abs", "tanh")
-            error("$arg: el nombre '$s' está reservado")
+            error("$arg: el nombre '$s' esta reservado")
         end
         push!(nombres, Symbol(s))
     end
@@ -68,10 +68,10 @@ function _resolveredo_rango(M, arg, requerido)
     return nombres, valores
 end
 
-# Valida el árbol contra la lista blanca y lo convierte en una función (t, y, p) -> Float64.
+# Valida el arbol contra la lista blanca y lo convierte en una funcion (t, y, p) -> Float64.
 function _resolveredo_compilar(ex, est::Dict{Symbol,Int}, par::Dict{Symbol,Int})
     if ex isa Bool
-        error("la ecuación contiene un valor lógico no permitido")
+        error("la ecuacion contiene un valor logico no permitido")
     elseif ex isa Real
         v = Float64(ex)
         return (t, y, p) -> v
@@ -88,7 +88,7 @@ function _resolveredo_compilar(ex, est::Dict{Symbol,Int}, par::Dict{Symbol,Int})
             i = par[ex]
             return (t, y, p) -> p[i]
         end
-        error("'$(ex)' no es una variable, un parámetro ni t")
+        error("'$(ex)' no es una variable, un parametro ni t")
     elseif ex isa Expr && ex.head === :call && length(ex.args) >= 2 && ex.args[1] isa Symbol
         op = ex.args[1]
         hijos = [_resolveredo_compilar(a, est, par) for a in ex.args[2:end]]
@@ -117,36 +117,36 @@ function _resolveredo_compilar(ex, est::Dict{Symbol,Int}, par::Dict{Symbol,Int})
                 return (t, y, p) -> f(a(t, y, p))
             end
         end
-        error("la operación '$(op)' con $n argumento(s) no está permitida; use + - * / ^ sin cos tan exp log sqrt abs tanh")
+        error("la operacion '$(op)' con $n argumento(s) no esta permitida; use + - * / ^ sin cos tan exp log sqrt abs tanh")
     end
-    error("la ecuación contiene una construcción no permitida")
+    error("la ecuacion contiene una construccion no permitida")
 end
 
 function _resolveredo_ecuaciones(texto, est, par)
     if _resolveredo_vacio(texto) || !(texto isa AbstractString)
-        error("Ecuaciones (posición 8) es obligatorio: una derivada por variable separadas por ;")
+        error("Ecuaciones (posicion 8) es obligatorio: una derivada por variable separadas por ;")
     end
     if length(texto) > 2000
-        error("Ecuaciones es demasiado largo (máximo 2000 caracteres)")
+        error("Ecuaciones es demasiado largo (maximo 2000 caracteres)")
     end
     piezas = [strip(s) for s in split(String(texto), ';')]
     ide = Dict(n => i for (i, n) in enumerate(est))
     idp = Dict(n => i for (i, n) in enumerate(par))
     fs = Function[]
     for (k, s) in enumerate(piezas)
-        isempty(s) && error("la ecuación $k está vacía")
+        isempty(s) && error("la ecuacion $k esta vacia")
         ex = try
             Meta.parse(s)
         catch
-            error("no se pudo leer la ecuación $k ('$(first(s, 40))')")
+            error("no se pudo leer la ecuacion $k ('$(first(s, 40))')")
         end
         if ex isa Expr && ex.head in (:error, :incomplete)
-            error("no se pudo leer la ecuación $k ('$(first(s, 40))')")
+            error("no se pudo leer la ecuacion $k ('$(first(s, 40))')")
         end
         push!(fs, try
             _resolveredo_compilar(ex, ide, idp)
         catch e
-            error("ecuación $k: " * (e isa ErrorException ? e.msg : "no permitida"))
+            error("ecuacion $k: " * (e isa ErrorException ? e.msg : "no permitida"))
         end)
     end
     if length(fs) != length(est)
@@ -156,7 +156,7 @@ function _resolveredo_ecuaciones(texto, est, par)
 end
 
 # Dormand-Prince 5(4) con paso adaptativo. Los instantes de salida son igualmente espaciados y el paso
-# se recorta para caer exactamente en cada uno (sin interpolación). Devuelve (T, Y, pasos, rechazos, razon, nfev).
+# se recorta para caer exactamente en cada uno (sin interpolacion). Devuelve (T, Y, pasos, rechazos, razon, nfev).
 function _resolveredo_integrar(fs, y0, p, t0, tf, npts, tol)
     n = length(y0)
     f!(dy, t, y) = (for i in 1:n; dy[i] = fs[i](t, y, p); end; dy)
@@ -186,12 +186,12 @@ function _resolveredo_integrar(fs, y0, p, t0, tf, npts, tol)
         tend = T[j]
         while t < tend
             if aceptados + rechazados > 2_000_000
-                error("se superó el máximo de 2 000 000 de pasos; el problema puede ser rígido")
+                error("se supero el maximo de 2 000 000 de pasos; el problema puede ser rigido")
             end
             ultimo = (tend - t) <= h
             hh = ultimo ? tend - t : h
             if hh < 1e-14 * max(1.0, abs(t))
-                error("el paso se hizo demasiado pequeño en t = $t; la solución diverge o el problema es rígido")
+                error("el paso se hizo demasiado pequenho en t = $t; la solucion diverge o el problema es rigido")
             end
             for s in 1:6
                 for i in 1:n
@@ -241,13 +241,13 @@ Resuelve un sistema de ecuaciones diferenciales ordinarias con condiciones inici
 
 # Arguments
 - `SetDatosX`: Condiciones iniciales: en la fila 1 los nombres de las variables y en la fila 2 sus valores en TInicial
-- `SetDatosY`: Parámetros (opcional): en la fila 1 los nombres y en la fila 2 sus valores, por ejemplo k y w
-- `Escala`: No se usa en esta función (reservado)
-- `Categorica`: No se usa en esta función (reservado)
-- `Filtro`: No se usa en esta función (reservado)
-- `TipoOutput`: 0:Ayuda, 1:Trayectoria, 2:Estado final, 3:Diagnóstico del integrador
-- `SetDatosPredecir`: No se usa en esta función (reservado)
-- `Ecuaciones`: Una derivada por variable, separadas por ; y en el orden de SetDatosX. Pueden usar t, variables y parámetros. Ejemplo: v; -w^2*x
+- `SetDatosY`: Parametros (opcional): en la fila 1 los nombres y en la fila 2 sus valores, por ejemplo k y w
+- `Escala`: No se usa en esta funcion (reservado)
+- `Categorica`: No se usa en esta funcion (reservado)
+- `Filtro`: No se usa en esta funcion (reservado)
+- `TipoOutput`: 0:Ayuda, 1:Trayectoria, 2:Estado final, 3:Diagnostico del integrador
+- `SetDatosPredecir`: No se usa en esta funcion (reservado)
+- `Ecuaciones`: Una derivada por variable, separadas por ; y en el orden de SetDatosX. Pueden usar t, variables y parametros. Ejemplo: v; -w^2*x
 - `TInicial`: Instante inicial (0:Default)
 - `TFinal`: Instante final; debe ser mayor que TInicial
 - `NPuntos`: Cantidad de instantes de salida, igualmente espaciados, entre 2 y 100000 (101:Default)
@@ -260,27 +260,27 @@ function ResolverEDO(SetDatosX, SetDatosY=nothing, Escala=0, Categorica=0, Filtr
         tipo = _resolveredo_vacio(TipoOutput) ? 0 : Int(_resolveredo_numero(TipoOutput, "TipoOutput"))
         if tipo <= 0
             return [["TipoOutput" "Salida"]; [0 "Esta ayuda"]; [1 "Trayectoria (t y cada variable)"];
-                    [2 "Estado final"]; [3 "Diagnóstico del integrador"]]
+                    [2 "Estado final"]; [3 "Diagnostico del integrador"]]
         end
         if !(tipo in (1, 2, 3))
             error("TipoOutput $tipo no existe; use 0 para ver las salidas")
         end
-        est, y0 = _resolveredo_rango(SetDatosX, "SetDatosX (posición 1)", true)
-        par, p = _resolveredo_rango(SetDatosY, "SetDatosY (posición 2)", false)
+        est, y0 = _resolveredo_rango(SetDatosX, "SetDatosX (posicion 1)", true)
+        par, p = _resolveredo_rango(SetDatosY, "SetDatosY (posicion 2)", false)
         if !isempty(intersect(est, par))
-            error("un nombre no puede ser variable y parámetro a la vez: $(first(intersect(est, par)))")
+            error("un nombre no puede ser variable y parametro a la vez: $(first(intersect(est, par)))")
         end
         fs = _resolveredo_ecuaciones(Ecuaciones, est, par)
-        t0 = _resolveredo_vacio(TInicial) ? 0.0 : _resolveredo_numero(TInicial, "TInicial (posición 9)")
-        tf = _resolveredo_numero(TFinal, "TFinal (posición 10)")
+        t0 = _resolveredo_vacio(TInicial) ? 0.0 : _resolveredo_numero(TInicial, "TInicial (posicion 9)")
+        tf = _resolveredo_numero(TFinal, "TFinal (posicion 10)")
         if tf <= t0
             error("TFinal debe ser mayor que TInicial")
         end
-        npts = _resolveredo_vacio(NPuntos) ? 101 : _resolveredo_numero(NPuntos, "NPuntos (posición 11)")
+        npts = _resolveredo_vacio(NPuntos) ? 101 : _resolveredo_numero(NPuntos, "NPuntos (posicion 11)")
         if npts != round(npts) || npts < 2 || npts > 100000
             error("NPuntos debe ser un entero entre 2 y 100000")
         end
-        tol = _resolveredo_vacio(Tolerancia) ? 1e-8 : _resolveredo_numero(Tolerancia, "Tolerancia (posición 12)")
+        tol = _resolveredo_vacio(Tolerancia) ? 1e-8 : _resolveredo_numero(Tolerancia, "Tolerancia (posicion 12)")
         if tol < 1e-12 || tol > 1e-2
             error("Tolerancia debe estar entre 1E-12 y 1E-2")
         end
@@ -292,7 +292,7 @@ function ResolverEDO(SetDatosX, SetDatosY=nothing, Escala=0, Categorica=0, Filtr
             return Any[["Variable" "Valor"]; hcat(String.(est), Y[end, :])]
         end
         return Any[["Indicador" "Valor"]; ["Pasos aceptados" ac]; ["Pasos rechazados" re];
-                   ["Máxima razón error/tolerancia" razon]; ["Evaluaciones de la función" nfev]]
+                   ["Maxima razon error/tolerancia" razon]; ["Evaluaciones de la funcion" nfev]]
     catch e
         msg = e isa ErrorException ? e.msg : first(split(sprint(showerror, e), '\n'))
         return _resolveredo_error(msg)

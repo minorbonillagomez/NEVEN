@@ -29,16 +29,16 @@ Si el usuario indica el motor, se usa ese. Un cálculo que necesita un paquete q
 
 Plantilla: `assets/plantillas/Plantilla.R`. Ejemplo completo: `assets/ejemplos/regresion-boxcox/usr_RegresionBoxCox.R`.
 
-- **ASCII puro sin BOM** (CF-07; INV-NX-01 de la ontología de NEVEN para los `.R`). Las tildes y la eñe se escriben con `\uXXXX`: `á` `\u00e1`, `é` `\u00e9`, `í` `\u00ed`, `ó` `\u00f3`, `ú` `\u00fa`, `ñ` `\u00f1`, `¿` `\u00bf`, `Á` `\u00c1`. Comprobar al terminar que ningún byte supera 127 (el verificador lo hace con CF-07). Una cabecera de columna con tilde se escribe como cadena: `data.frame("Estimaci\u00f3n" = b, check.names = FALSE)`.
+- **ASCII puro sin BOM** (CF-07; INV-NX-01 de la ontología de NEVEN para los `.R`). Regla D: sin tildes ni eñe (la eñe se escribe `nh`) y sin escapes `\uXXXX` en comentarios, cadenas, ayudas ni cabeceras. Única excepción: la categoría de `attr(f, "category")`, que se escribe con escapes (`á` `\u00e1`, `é` `\u00e9`, `í` `\u00ed`, `ó` `\u00f3`). Comprobar al terminar que ningún byte supera 127 (el verificador lo hace con CF-07). Una cabecera de columna se escribe sin tilde: `data.frame("Estimacion" = b, check.names = FALSE)`.
 - Llaves `{}` balanceadas (CF-07).
 - **Sin `library()` ni `require()` en el nivel superior (CF-08).** Un paquete opcional se usa dentro de la función:
   ```r
   if (!requireNamespace("MASS", quietly = TRUE)) {
-    stop("Falta el paquete MASS. Instálelo en Excel con =R.Instalar(\"MASS\") y vuelva a calcular.")
+    stop("Falta el paquete MASS. Instalelo en Excel con =R.Instalar(\"MASS\") y vuelva a calcular.")
   }
   MASS::boxcox(...)
   ```
-  (con `\u00e1` en lugar de la `á`). Usar siempre `paquete::función`.
+  Usar siempre `paquete::función`.
 - Errores: `stop("mensaje")`. No devolver `data.frame(R4XCL_Error = ...)`.
 - Argumentos: los huecos de la fórmula toman el valor por defecto de la firma. Una celda vacía referenciada llega `NULL`: tratarla en los extras numéricos (`def <- function(x, d) if (is.null(x) || length(x) == 0L || is.na(x[[1L]])) d else x`).
 - Ayudantes de producción que se pueden usar, definidos en `C:\NEVEN\functions\R4XCL-0-Interno-1.R` y `-3.R`: `R4XCL_INT_DATOS(SetDatosX=, SetDatosY=, Escala=, Filtro=, Categorica=)` (rango con encabezado a `data.frame`, aplica `Escala`, `Filtro` y `Categorica`; agrega una columna `PESOS` que hay que quitar), `R4XCL_INT_DATOS_YX(SetDatosX, SetDatosY, Escala, Filtro, Categorica)` (devuelve `list(Y=, X=)`), `R4XCL_INT_SALIDAS(vector_de_salidas)` (la tabla de `TipoOutput = 0`) y `R4XCL_INT_VACIO(x)`. Antes de usarlos, comprobar que existen: `Select-String -Path C:\NEVEN\functions\R4XCL-0-Interno-*.R -Pattern "R4XCL_INT_SALIDAS"`. Si falta alguno, escribir el código sin ese ayudante.
