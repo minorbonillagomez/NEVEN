@@ -1,0 +1,192 @@
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\COMO_AGREGAR_LIBROS.md
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\__combined.md
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\agent-context\ALIASES.md
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\agent-context\CHECKLIST_PRE_CAMBIOS.md
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\agent-context\COMO_AGREGAR_FUNCIONES.md
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\agent-context\INVARIANTES.md
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\A Portable Workbook for Data Analysis - R for the Social Sciences_econometria_afcb044ead67.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Advanced Modelling in Finance (Wiley)_excel_f05835f5f443.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\An Introduction to Spatial Data Analysis in R (Anselin, Bivand, Pebesma)_econometria_d6b9f64eeb7b.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\An Introduction to Statistical Learning with R_econometria_95327275d5e6.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\An Introduction to Statistical Learning with R_econometria_f6afde33abcb.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Applied Econometrics with R (Kleiber & Zeileis)_econometria_0b1c3125cfd5.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\CFI Excel eBook_excel_05e9a1b3be3a.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Credit Risk Modeling (Wiley)_excel_53864614ffc8.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Econometric Analysis of Cross Section and Panel Data (Wooldridge)_econometria_67153ec3d85c.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Econometric Analysis of Cross Section and Panel Data_econometria_67153ec3d85c.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Econometric Analysis_econometria_e0997fa6a00c.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Excel 2019-365 Curso Practico Paso a Paso_excel_6d76161ef391.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Excel for Scientists and Engineers (Wiley)_excel_958659eae064.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Fundamentals of causal inference using R (Brumback)_econometria_3429fcb41b87.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Introduccion a la econometria-Wooldridge_econometria_fa12c986f504.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Introduction to Econometrics with R (Hanck et al.)_econometria_b27dec46bb0b.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Microsoft Excel 365 Bible_excel_0ba58249c1e5.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\MIT 14.382 Econometrics (Chernozhukov)_econometria_ff3f799c4117.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\MIT 14.384 Time Series Analysis (Mikusheva)_econometria_7f189b8f0552.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\MIT 14.387 Applied Econometrics (Angrist)_econometria_610670c8b243.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\Time Series Analysis with Applications in R (Cryer & Chan)_econometria_db6bab570859.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\checkpoints\VBA Excel Metodos Numericos_excel_3089572f66f5.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\page_index\An Introduction to Statistical Learning with R_95327275d5e6.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\page_index\An Introduction to Statistical Learning with R_f6afde33abcb.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\page_index\CFI-Excel-eBook_92f1ff3d9ef7.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\page_index\Econometric Analysis 5th_e0997fa6a00c.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\page_index\Econometric Analysis of Cross Section and Panel Data_67153ec3d85c.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\page_index\Introduccion a la econometria-Wooldridge_fa12c986f504.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\page_index\Using R for Introductory Econometrics by Florian Heiss_b27dec46bb0b.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\page_index\VBAExcel-MNumericos_4963f210ff35.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\page_index\Wiley - Advanced Modelling in Finance using Excel and VBA_6e1bbfc161fe.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\page_index\Wiley - Credit Risk Modeling using Excel and VBA_c494bbc70240.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\docs\ontologia\page_index\Wiley - Excel for scientists and engineers numerical methods_be40c06a8a66.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\examples\Benchmarks\benchmark_latencia.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\examples\Benchmarks\benchmark_latencia.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\examples\Excel\BONILLA\INSUMOS\Sharma-CreditScoring.pdf
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\examples\Excel\WOOLDRIDGE\WOOLDRIDGE.zip
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\examples\Julia\ejemplo_pca_cluster.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\examples\Julia\ejemplo_pca_cluster_libs.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\examples\Julia\excel-scripting.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\examples\Notebooks\excel_dashboard.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\examples\Notebooks\excel_data.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\examples\Python\ejemplo_pca_cluster.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\examples\Python\ejemplo_pca_cluster_sklearn.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\examples\R\excel-scripting.r
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\AGENT_INSTRUCTIONS.md
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\aliases.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\COMO_AGREGAR_FUNCIONES.md
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\dashboard_builder.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\data_studio.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\DS_Wooldridge_Benchmark.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\Ejemplo_J.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\Ejemplo_P.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\Ejemplo_R.r
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\functions.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\geo_visualization.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\J4XCL-AD-Descriptiva.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\J4XCL-AD-Descriptiva.Studio.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\J4XCL-CN-Conectividad.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\J4XCL-ML-Aprendizaje.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\J4XCL-ML-Avanzado.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\J4XCL-MT-Matematicas.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\J4XCL-OP-Optimizacion.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\J4XCL-RG-Lineal.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\J4XCL-UT-Paquetes.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\ml_classification.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\ml_regression.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\network_graph.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\package_manager.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-0-Interno-1.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-0-Interno-2.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-0-Interno-3.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-0-NevenX.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-0-UT-Ayuda.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-0-UT-InstalaPaqueterias.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-AD-ACP.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-AD-ACP.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-AD-ClusteringJerarquico.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-AD-D3.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-AD-Dashboard.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-AD-Esquisse.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-AD-KMediass.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-AD-KMediass.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-AD-Map.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-AD-NonParRolCor.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-AD-Pivot.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-AD-TextMining.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-BD-ObtieneDatos.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-DS-Wooldridge.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-DS-Wooldridge.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-FX-Aleatorios.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-FX-Calculos.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-GR-Graficacion.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-GR-Interactivos.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-GR-Mapa.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-GR-PlotlyView.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-GR-QuickPlot.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-MT-AlgebraLineal.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-2SLS.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-ArbolDecision.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-ArbolDecision.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-Binaria.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-DatosPanel.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-DatosPanel.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-Lineal.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-Lineal.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-Logistica.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-ML-Avanzado.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-Poisson.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-Poisson.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-SeriesTiempo.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-SeriesTiempo.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-SVM.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-SVM.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-Tobit.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-RG-Tobit.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-UT-Paquetes.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\R4XCL-UT-Pivote.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\RG_2SLS.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\RG_Davidson_MacKinnon.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\RG_Davidson_MacKinnon.Studio.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\RG_FGLS.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\RG_HECKIT.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\RG_Newey_West.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\RG_Newey_West.Studio.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\RG_RESET.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\RG_RESET.Studio.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\SIDECAR_FORMAT.md
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\ST_ECM.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\ST_ECM.Studio.R
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\ST_VAR.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\text_analysis.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\timeline_viewer.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\functions\TM_TextAnalysis.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\libreria\PYTHON\geo_visualization.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\ontology\econometria\graph.jsonl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\ontology\excel\backups\graph_20261013_141052.jsonl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\prompts\default.txt
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\prompts\ontology_extraction.txt
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\prompts\prompts_config.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\prompts\system.txt
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\build-julia-sysimage.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\catalog_loader.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\chart_handlers.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\check_init.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\datalab_handler.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\functions.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\functions_catalog.json
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\neven_http_server.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\ontology_wiki_enricher.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\pipe_client.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\precompile_julia.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\precompile_julia_simple.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\process_wooldridge.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\process_wooldridge_incremental.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\run-sysimage.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\skill_loader.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\startup.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\startup.r
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\startup_sysimage.jl
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\start_studio.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\startup\variable_pb2.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\chart-gallery.js
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\commands.html
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\datalab.js
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\laboratorio-econometria.html
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\manifest.xml
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\neven-studio-launcher.html
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\neven_http_server.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\plot-light.png
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\rag_engine.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\start_http_server.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\start_studio.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\taskpane.html
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\taskpane.js
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\variable_pb2.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\assets\icon-16.png
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\assets\icon-32.png
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\assets\icon-64.png
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\assets\icon-80.png
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\lang\en.js
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\lang\es.js
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\presentaciones\index.html
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\presentaciones\script.js
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\tests\conftest.py
+F:\ANTIGRAVITY\2026\NEVEN\src\Install\Dist\TaskPane\tests\test_pipe_client_properties.py

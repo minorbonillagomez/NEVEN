@@ -1,0 +1,586 @@
+language,filename,blank,comment,code,"github.com/AlDanial/cloc v 2.12  T=3.14 s (186.2 files/s 73729.3 lines/s)"
+JSON,docs\ontologia\excel\graph.jsonl,0,0,20022
+JSON,src\Install\ontology\econometria\graph.jsonl,0,0,19938
+JSON,src\Install\data\ontology\econometria\graph.jsonl,0,0,19913
+YAML,src\docs\ontologia\excel-functions\excel-functions-ontology.yaml,544,71,10388
+HTML,src\TaskPane\taskpane.html,884,233,7148
+C++,src\Core\src\basic_functions.cc,295,460,3853
+JavaScript,src\TaskPane\taskpane.js,684,585,3670
+Python,src\startup\neven_http_server.py,753,2204,2882
+PowerShell,src\Install\Install-NEVEN.ps1,254,303,2341
+Windows Module Definition,src\Core\src\rj2xcl.def,20,46,2108
+JavaScript,src\TaskPane\datalab.js,308,283,2087
+JavaScript,src\TaskPane\chart-gallery.js,228,193,1518
+Python,src\startup\creador_funciones.py,222,144,1481
+Windows Module Definition,src\ControlR\lib\R64.def,3,0,1379
+Windows Module Definition,src\ControlR\R.def,0,0,1378
+Python,src\ControlPython\startup\ontology_manager.py,380,423,1272
+JavaScript,src\CreadorPresentaciones\script.js,132,130,1262
+Python,src\ControlPython\startup\datalab_handler.py,146,203,976
+YAML,src\docs\ontologia\neven-core\neven-ontology-p2.yaml,97,29,875
+JavaScript,src\TaskPane\creador-funciones.js,25,63,860
+HTML,src\TaskPane\laboratorio-econometria.html,65,4,857
+Python,src\ControlPython\startup\sheet_analyzer.py,239,319,856
+C++,src\ControlR\src\rinterface_common.cc,244,96,839
+Python,src\ControlPython\startup\rag_engine.py,257,423,835
+Python,src\TaskPane\rag_engine.py,257,423,835
+Python,src\startup\rag_engine.py,257,423,835
+YAML,src\docs\ontologia\neven-core\neven-ontology-p4.yaml,88,27,831
+C++,src\ControlJulia\src\julia_interface.cc,309,228,812
+Text,src\ControlJulia\lib\libjulia.def.txt,9,0,747
+JavaScript,src\TaskPane\audiobook.js,148,91,743
+C++,src\Core\src\language_service.cc,150,95,733
+Windows Module Definition,src\ControlJulia\lib\libjulia.def,3,0,717
+Python,src\ControlPython\startup\ontology_engine.py,144,209,711
+HTML,src\docs\ontologia\econometrics\graph_visualization_3d.html,76,4,710
+Python,src\TaskPane\start_studio.py,220,404,693
+Python,src\ControlPython\startup\config_manager.py,168,119,676
+HTML,src\TaskPane\ontology-graph.html,73,0,646
+CSS,src\CreadorPresentaciones\styles.css,35,31,641
+JSON,src\docs\ontologia\econometrics\graph.jsonl,0,0,598
+PowerShell,src\Install\Set-InstallPermissions.ps1,70,236,597
+JavaScript,src\TaskPane\lang\en.js,37,76,593
+C++,src\Common\ViewerManager.cc,101,63,590
+Text,src\Install\license.txt,120,0,588
+YAML,src\docs\ontologia\neven-core\neven-ontology-p3.yaml,63,21,563
+Python,src\ControlPython\startup\excel_translations.py,45,86,555
+JSON,src\ControlPython\startup\functions_catalog.json,23,0,547
+HTML,src\docs\ontologia\econometrics\graph_visualization.html,55,0,539
+Markdown,src\docs\Docusaurus\10-ejemplos.md,192,0,538
+Markdown,src\docs\Docusaurus\11-diccionario-funciones.md,295,0,536
+C++,src\ControlR\src\controlr.cc,119,83,525
+Markdown,src\docs\Docusaurus\13-neven-studio.md,191,0,521
+C++,src\Common\ViewerWindow.cc,118,63,514
+JSON,src\Install\functions\R4XCL-DS-Wooldridge.json,1,0,492
+Python,src\startup\ontology_statlect_enricher.py,49,44,487
+C++,src\Core\src\rj2xcl.cc,128,99,485
+Julia,src\libreria\JULIA\J4XCL-ML-Avanzado.jl,49,53,485
+JavaScript,src\TaskPane\lang\es.js,29,68,481
+Python,src\startup\ontology_mathworld_enricher.py,51,42,481
+Markdown,src\docs\Docusaurus\22-evolucion-arquitectura.md,135,0,479
+YAML,src\docs\ontologia\neven-core\neven-ontology-p1.yaml,75,30,477
+C/C++ Header,src\Core\include\type_conversions.h,110,121,456
+Markdown,src\libreria\EJEMPLOS\Quarto\EJEMPLOS_USUARIO.md,161,0,449
+C++,src\ControlPython\src\control_python.cc,97,67,440
+JavaScript,src\TaskPane\sketch-charts.js,79,77,438
+CSS,src\TaskPane\taskpane.css,58,30,435
+C++,src\ControlJulia\src\control_julia.cc,138,86,431
+Julia,src\libreria\JULIA\J4XCL-ML-Aprendizaje.jl,61,83,420
+C++,src\Common\QuartoService.cc,95,72,415
+R,src\libreria\R\R4XCL-RG-ML-Avanzado.R,4,0,414
+Julia,src\libreria\JULIA\J4XCL-MT-Matematicas.jl,63,127,404
+Python,src\ControlPython\startup\package_manager_service.py,46,43,401
+Python,src\libreria\PYTHON\TM_TextAnalysis.Studio.py,57,63,395
+Windows Module Definition,src\ControlR\lib\RGraphApp64.def,3,0,386
+C++,src\ControlR\src\gdi_graphics_device.cc,176,63,386
+R,src\libreria\R\R4XCL-0-Interno-1.R,184,212,381
+PowerShell,src\Install\Repair-NEVENTaskPane.ps1,37,66,374
+HTML,src\CreadorPresentaciones\index.html,16,22,371
+R,src\libreria\R\R4XCL-0-NevenX.R,39,74,367
+R,src\libreria\R\DS_Wooldridge_Benchmark.Studio.R,35,27,356
+HTML,src\docs\ontologia\neven-core\graph_visualization.html,20,0,354
+C++,src\Core\src\com_object_map.cc,131,159,352
+R,src\libreria\R\R4XCL-MT-AlgebraLineal.R,0,31,337
+C++,src\Common\ContentPipeline.cc,77,53,333
+Markdown,src\docs\Docusaurus\05-funciones-r.md,132,0,318
+Python,src\TaskPane\pipe_client.py,106,234,317
+Python,src\startup\ontology_classification_enricher.py,26,29,316
+Markdown,src\docs\Docusaurus\03-arquitectura.md,101,0,312
+XML,src\Ribbon\RJ2XCLRibbon.vcxproj.xml,0,0,311
+C++,src\Common\NevenBackgroundConnector.cc,63,50,308
+JavaScript,src\TaskPane\visor.js,21,26,305
+C++,src\Common\Security\SandboxVerifier.cc,42,117,304
+C++,src\ControlPython\src\python_interface.cc,75,62,303
+Markdown,src\docs\Docusaurus\20-internacionalizacion.md,103,2,302
+C++,src\ControlR\src\r_engine_loader.cc,49,58,298
+Python,src\ControlPython\startup\buklo_manager.py,65,78,296
+Julia,src\libreria\JULIA\J4XCL-MT-AlgebraLineal.jl,4,50,293
+Markdown,src\docs\Docusaurus\15-rag-ontologia-metaheuristica.md,80,0,290
+JavaScript,src\TaskPane\ayuda.js,63,11,288
+Markdown,src\docs\Docusaurus\21-office-addin.md,107,6,288
+Python,src\libreria\PYTHON\ml_classification.py,51,76,284
+JavaScript,src\TaskPane\chart-classification.js,24,36,283
+C++,src\Common\PlutoManager.cc,70,39,282
+C/C++ Header,src\ControlR\include\loader\r_engine_loader.h,56,120,281
+R,src\libreria\R\R4XCL-0-Interno-2.R,20,0,279
+Python,src\libreria\PYTHON\data_studio.py,42,93,275
+R,src\libreria\R\R4XCL-AD-Dashboard.R,25,15,272
+C++,src\ControlR\src\console_graphics_device.cc,86,46,271
+Julia,src\libreria\JULIA\J4XCL-CN-Conectividad.jl,48,68,271
+Markdown,src\docs\Docusaurus\19-graficos-rapidos.md,98,0,265
+JavaScript,src\TaskPane\lang\i18n.js,60,112,261
+C++,src\Core\src\excel_api_functions.cc,66,54,258
+Python,src\startup\ontology_timeseries_enricher.py,25,24,258
+R,src\libreria\R\R4XCL-UT-Pivote.R,82,27,256
+Python,src\libreria\PYTHON\text_analysis.py,76,113,255
+Python,src\scripts\ontology\ontology\chart_ontology.py,81,97,251
+Julia,src\startup\startup.jl,52,86,248
+Julia,src\libreria\JULIA\J4XCL-OP-Optimizacion.jl,34,47,247
+R,src\libreria\R\R4XCL-0-Visor.R,15,24,247
+XML,src\Core\RJ2XCL.vcxproj.xml,0,0,245
+R,src\libreria\R\R4XCL-AD-D3.R,17,19,243
+Markdown,src\docs\Docusaurus\14-ontologias-excel-consultant.md,86,0,241
+Markdown,src\docs\Docusaurus\18-chart-gallery.md,95,0,238
+Julia,src\libreria\JULIA\J4XCL-Visor.jl,15,23,234
+Python,src\startup\ontology_causal_enricher.py,51,44,232
+C++,src\Common\DiscoveryService.cc,28,25,230
+Markdown,src\docs\Docusaurus\inicio-rapido.md,97,0,229
+R,src\libreria\R\GR_Barras.Studio.R,24,38,228
+Python,src\libreria\PYTHON\neven_algebra.py,0,16,222
+R,src\libreria\R\GR_EjemploAvanzado.Studio.R,25,30,220
+C++,src\Common\IPC\REPLBridge.cc,49,27,219
+HTML,src\CreadorPresentaciones\Demo.html,30,0,216
+Markdown,src\docs\RAG_GUIDE.md,56,0,216
+Python,src\startup\sandbox_guard.py,42,30,215
+Python,src\libreria\PYTHON\ml_regression.py,55,20,208
+C++,src\Common\NevenInitOrchestrator.cc,49,51,206
+Python,src\startup\ontology_orphan_enricher.py,43,47,206
+C/C++ Header,src\ControlR\src\r_api_shim_clean.h,34,58,201
+XML,src\ControlR\ControlR.vcxproj.xml,0,0,200
+C/C++ Header,src\Core\include\basic_functions.h,37,46,194
+Markdown,src\CreadorPresentaciones\PROMPT.md,29,1,194
+Markdown,src\docs\Docusaurus\16-python-ejemplos.md,85,0,194
+Julia,src\libreria\JULIA\functions.jl,23,71,192
+C++,src\Common\IPC\pipe.cc,53,42,190
+Protocol Buffers,src\PB\variable.proto,82,133,189
+Markdown,src\docs\Docusaurus\04-funciones-julia.md,71,0,189
+R,src\libreria\R\R4XCL-RG-SeriesTiempo.R,88,51,188
+C++,src\Common\PresentationBuilder.cc,41,25,187
+R,src\libreria\EJEMPLOS\R\excel-functions.r,77,212,187
+Julia,src\libreria\JULIA\J4XCL-AD-ACP.jl,1,19,187
+Python,src\libreria\PYTHON\ad_acp.py,0,47,186
+R,src\libreria\R\R4XCL-RG-SeriesTiempo.Studio.R,23,12,186
+Markdown,src\docs\Docusaurus\09-mantenimiento.md,53,0,185
+R,src\libreria\R\GR_Scatter.Studio.R,24,27,183
+R,src\libreria\R\R4XCL-RG-Econometria.R,5,35,183
+R,src\libreria\R\RG_2SLS.Studio.R,25,33,179
+JSON,src\Install\packages-manifest.json,0,0,175
+JavaScript,src\TaskPane\color-palettes.js,35,69,175
+C++,src\Common\CrashHandler.cc,51,27,174
+R,src\libreria\R\R4XCL-RG-2SLS.R,41,38,172
+R,src\libreria\R\R4XCL-RG-Lineal.Studio.R,20,18,171
+C/C++ Header,src\Core\include\excel_visibility.h,12,42,170
+JSON,src\Install\functions\R4XCL-AD-KMediass.json,0,0,170
+PowerShell,src\Install\Uninstall-NEVEN.ps1,26,46,169
+R,src\libreria\R\GR_SeriesTiempo.Studio.R,21,42,167
+C++,src\Common\NotebookLibrary.cc,27,31,166
+R,src\libreria\R\R4XCL-AD-ACP.R,46,58,166
+Python,src\startup\skill_loader.py,62,71,166
+Python,src\libreria\PYTHON\neven_visor.py,32,19,165
+C/C++ Header,src\Common\julia_env.h,21,36,164
+C++,src\ControlR\src\spreadsheet_graphics_device.cc,69,47,161
+C++,src\Core\src\rj2xcl_graphics.cc,49,18,160
+C++,src\Common\DiagnosticRouter.cc,36,28,159
+R,src\libreria\R\R4XCL-AD-KMediass.R,66,92,159
+C++,src\Common\PostMessageBridge.cc,31,27,158
+XML,src\ControlJulia\ControlJulia.vcxproj.xml,0,0,158
+R,src\libreria\R\GR_Mapa.Studio.R,22,27,158
+R,src\libreria\R\R4XCL-0-UT-InstalaPaqueterias.R,37,33,158
+Python,src\startup\ontology_knowledge_enricher.py,43,29,158
+XML,src\Core\RJ2XCL.vcxproj.filters.xml,0,0,156
+C++,src\Ribbon\ribbon_connect.cc,34,37,155
+Julia,src\libreria\JULIA\J4XCL-RG-Lineal.Studio.jl,28,34,155
+R,src\libreria\R\R4XCL-RG-Binaria.R,46,30,154
+Python,src\ControlPython\startup\catalog_loader.py,43,37,151
+R,src\libreria\R\R4XCL-AD-ACP.Studio.R,26,29,150
+R,src\libreria\R\UC_EjemploFactoMineR.Studio.R,21,39,150
+R,src\libreria\R\ST_ECM.Studio.R,19,32,149
+Python,src\startup\startup.py,71,83,148
+JSON,src\Install\functions\R4XCL-RG-Logistica.json,0,0,146
+C++,src\ControlPython\src\python_convert.cc,13,20,145
+JSON,src\Install\functions\R4XCL-RG-ArbolDecision.json,0,0,145
+Python,src\ControlPython\startup\ontology_enricher.py,40,24,142
+JSON,src\Install\functions\R4XCL-RG-SVM.json,0,0,142
+JSON,src\Install\functions\RG_HECKIT.json,0,0,142
+JSON,src\Install\functions\ST_ECM.json,0,0,142
+C++,src\Common\MenuService.cc,34,19,141
+CMake,src\ControlR\CMakeLists.txt,23,38,141
+R,src\libreria\R\R4XCL-RG-DatosPanel.R,64,24,140
+R,src\libreria\R\R4XCL-AD-Esquisse.R,17,14,139
+C/C++ Header,src\Common\ConfigService.h,38,115,134
+C++,src\Core\src\file_change_watcher.cc,49,36,134
+Markdown,src\docs\agent-context\COMO_AGREGAR_FUNCIONES.md,35,0,134
+Python,src\libreria\PYTHON\package_manager.py,24,24,134
+R,src\libreria\R\GR_Lineas.Studio.R,20,37,134
+JSON,src\Install\functions\R4XCL-AD-ACP.json,0,0,133
+R,src\libreria\R\GR_BoxPlot.Studio.R,18,34,133
+Markdown,src\CreadorPresentaciones\README.md,35,0,132
+JSON,src\Install\functions\ST_VAR.json,0,0,132
+R,src\libreria\R\R4XCL-RG-Tobit.Studio.R,20,13,132
+Markdown,src\Install\functions\COMO_AGREGAR_FUNCIONES.md,31,0,131
+JSON,src\Install\functions\R4XCL-RG-SeriesTiempo.json,0,0,131
+R,src\libreria\R\R4XCL-AD-NonParRolCor.R,10,25,131
+YAML,docs\ontologia\neven\schema.yaml,21,15,130
+R,src\libreria\R\R4XCL-AD-Map.R,14,18,129
+JSON,src\Install\functions\R4XCL-AD-ClusteringJerarquico.json,0,0,128
+Python,src\libreria\PYTHON\geo_visualization.py,39,153,128
+HTML,src\docs\Docusaurus\neven-docs.html,5,0,127
+HTML,src\docs\neven-docs.html,5,0,127
+R,src\libreria\R\RG_HECKIT.Studio.R,22,42,127
+Markdown,src\docs\Docusaurus\02-instalacion.md,40,0,126
+C++,src\Common\NotebookExporter.cc,41,25,125
+JSON,src\Install\functions\RG_RESET.json,0,0,125
+JSON,src\Install\functions\R4XCL-RG-Tobit.json,0,0,123
+Python,src\libreria\PYTHON\dashboard_builder.py,40,175,123
+Markdown,src\docs\Docusaurus\17-identidad-marca.md,48,0,122
+Python,src\docs\ontologia\neven-core\generate_visualization.py,46,370,122
+R,src\libreria\R\R4XCL-FX-Aleatorios.R,69,137,122
+Markdown,src\docs\agent-context\EXPANDIR_ONTOLOGIA.md,40,0,121
+R,src\libreria\R\GR_Correlaciones.Studio.R,20,34,121
+JSON,src\Install\functions\R4XCL-RG-Poisson.json,0,0,120
+JSON,src\Install\functions\RG_Davidson_MacKinnon.json,0,0,119
+Julia,src\libreria\JULIA\J4XCL-AD-Descriptiva.Studio.jl,19,23,119
+Markdown,src\docs\agent-context\INVARIANTES.md,57,0,117
+R,src\libreria\R\R4XCL-RG-Lineal.R,60,30,116
+R,src\startup\startup.r,11,29,116
+R,src\libreria\R\R4XCL-RG-DatosPanel.Studio.R,18,11,114
+C++,src\Common\NevenWatchdogTimer.cc,27,20,113
+Markdown,src\docs\Docusaurus\bert-vs-neven.md,36,0,113
+R,src\libreria\R\R4XCL-RG-Logistica.Studio.R,14,10,112
+JSON,docs\ontologia\neven\graph.jsonl,2,0,111
+C++,src\Common\ConfigService.cc,27,21,111
+C++,src\Common\NevenStartupConfig.cc,24,21,111
+C/C++ Header,src\Core\include\language_service.h,82,213,111
+JSON,src\Install\functions\RG_Newey_West.json,0,0,111
+JavaScript,src\TaskPane\html-sandbox.js,11,21,110
+JSON,src\Install\functions\RG_FGLS.json,0,0,108
+Markdown,src\docs\Docusaurus\12-simulacion-montecarlo.md,29,0,107
+Python,src\libreria\PYTHON\z_geo_live.py,20,22,107
+Markdown,src\libreria\EJEMPLOS\Benchmarks\INSTRUCCIONES_BENCHMARK.md,39,0,106
+R,src\libreria\R\R4XCL-RG-Poisson.Studio.R,14,10,106
+R,src\libreria\R\ST_VAR.Studio.R,17,29,105
+C/C++ Header,src\Common\StudioEndpoint.h,17,22,104
+C++,src\Core\src\LanguageManager.cc,15,9,104
+Markdown,src\docs\agent-context\ALIASES.md,0,0,104
+Python,src\libreria\PYTHON\timeline_viewer.py,25,75,104
+R,src\libreria\R\R4XCL-RG-ArbolDecision.Studio.R,13,8,104
+C++,src\Common\NevenProgressiveRegistrar.cc,23,25,102
+XML,src\ControlR\ControlR.vcxproj.filters.xml,0,0,101
+XML,src\TaskPane\manifest.xml,11,3,101
+Markdown,src\docs\agent-context\CHECKLIST_PRE_CAMBIOS.md,33,0,100
+Markdown,src\docs\Docusaurus\metricas-proyecto.md,28,0,99
+Markdown,src\docs\Docusaurus\07-webview2-ribbon.md,35,0,97
+C++,src\Common\Security\InputSanitizer.cc,28,31,96
+C++,src\Common\child_process_log.cc,22,12,96
+R,src\libreria\R\R4XCL-RG-Poisson.R,46,20,96
+R,src\libreria\R\RG_FGLS.Studio.R,15,29,96
+R,src\libreria\R\R4XCL-RG-SVM.Studio.R,13,4,95
+JSON,src\Install\functions\aliases.json,1,0,94
+Markdown,src\docs\ontologia\README.md,26,0,91
+Julia,src\libreria\JULIA\J4XCL-0-Contrato.jl,0,11,91
+Python,src\libreria\PYTHON\network_graph.py,29,81,91
+C++,src\Common\REPLManager.cc,31,19,90
+C++,src\Common\windows_api_functions.cc,36,24,90
+Markdown,src\docs\Docusaurus\06-pluto-quarto.md,29,0,89
+C/C++ Header,src\Core\include\excel_registration_text.h,11,22,88
+R,src\libreria\R\R4XCL-RG-ArbolDecision.R,44,49,88
+C++,src\Common\IPC\SafePipeHandle.cc,27,22,87
+Python,src\libreria\PYTHON\neven_contrato.py,0,12,87
+R,src\libreria\R\R4XCL-GR-QuickPlot.R,9,16,87
+R,src\libreria\R\R4XCL-RG-Tobit.R,47,25,87
+Markdown,docs\ontologia\neven\README.md,32,0,86
+Text,src\Install\prompts\analisis_forense_libro.txt,26,0,86
+R,src\libreria\R\GR_Histograma.Studio.R,17,30,86
+Python,src\libreria\PYTHON\quarto_functions.py,32,37,85
+C++,src\Common\AutoLoader.cc,18,11,84
+C/C++ Header,src\Core\include\rj2xcl.h,63,69,84
+Windows Resource File,src\Ribbon\RJ2XCLRibbon_utf8.rc,41,39,84
+Python,src\startup\test_rag_queries.py,23,11,84
+YAML,docs\ontologia\excel\schema.yaml,28,18,83
+C/C++ Header,src\ControlR\include\gdi_graphics_device.h,30,50,83
+Markdown,src\CreadorPresentaciones\VERSION.md,15,0,83
+Markdown,src\docs\Docusaurus\08-seguridad-testing.md,27,0,83
+R,src\startup\r_object_to_slots.R,17,62,83
+Python,src\libreria\PYTHON\bridge_excel_reader.py,25,27,82
+C++,src\Core\src\RibbonService.cc,23,10,81
+JSON,src\Install\neven-config.template.json,0,0,81
+R,src\libreria\R\R4XCL-AD-TextMining.R,35,29,81
+C++,src\Common\NevenStatusBarReporter.cc,20,25,80
+C/C++ Header,src\Common\ViewerWindow.h,46,75,80
+Text,src\Install\prompts\ontology_extraction_v2.txt,27,0,80
+Markdown,src\docs\Docusaurus\01-introduccion.md,24,0,79
+Python,src\libreria\PYTHON\bridge_send.py,25,37,79
+R,src\libreria\R\RG_Davidson_MacKinnon.Studio.R,17,29,79
+CMake,src\ControlPython\CMakeLists.txt,16,32,78
+JSON,src\Install\functions\R4XCL-RG-DatosPanel.json,0,0,78
+JSON,src\Install\functions\RG_2SLS.json,0,0,78
+PowerShell,src\TaskPane\Generate-Cert.ps1,14,23,78
+Julia,src\libreria\EJEMPLOS\Notebooks\excel_data.jl,25,55,77
+R,src\libreria\R\R4XCL-DS-Wooldridge.R,11,22,77
+Windows Resource File,src\Ribbon\RJ2XCLRibbon.rc,31,39,76
+R,src\libreria\R\UC_EjemploAvanzado.Studio.R,10,13,76
+XML,src\ControlJulia\ControlJulia.vcxproj.filters.xml,0,0,75
+JSON,src\Install\functions\MT_Descomposicion_Julia.json,0,0,74
+JSON,src\Install\functions\MT_Descomposicion_Python.json,0,0,74
+JSON,src\Install\functions\MT_Descomposicion_R.json,0,0,74
+JSON,src\Install\functions\UC_EjemploAvanzado.json,0,0,74
+R,src\libreria\R\R4XCL-ST-Multivariadas.R,2,16,74
+C/C++ Header,src\Common\ViewerManager.h,40,102,73
+JSON,src\ControlPython\startup\kg_function_map.json,11,0,73
+JSON,src\Install\functions\TM_TextAnalysis.json,0,0,73
+XML,src\Ribbon\RJ2XCLRibbon.vcxproj.filters.xml,0,0,73
+R,src\libreria\R\R4XCL-AD-ClusteringJerarquico.Studio.R,17,25,73
+XML,src\Addin\CustomUI.xml,9,4,72
+CMake,src\CMakeLists.txt,24,30,72
+JSON,src\Install\functions\DS_Wooldridge_Benchmark.json,0,0,72
+JSON,src\Install\functions\R4XCL-RG-Lineal.json,0,0,72
+XML,src\Ribbon\ribbon_ui.xml,9,4,72
+JavaScript,src\TaskPane\plotly-palette.js,10,27,72
+R,src\libreria\R\R4XCL-DS-Wooldridge.Studio.R,13,14,71
+CMake,src\Addin\CMakeLists.txt,11,17,70
+C++,src\Ribbon\ribbon.cc,12,24,70
+Python,src\libreria\EJEMPLOS\Benchmarks\benchmark_latencia.py,21,15,70
+R,src\libreria\R\R4XCL-GR-Graficacion.R,35,32,70
+Python,src\libreria\PYTHON\ai_functions.py,25,30,69
+R,src\libreria\R\RG_Newey_West.Studio.R,12,26,69
+JSON,docs\ontologia\algebra_lineal\graph.jsonl,1,0,68
+YAML,docs\ontologia\algebra_lineal\schema.yaml,8,2,68
+YAML,src\Install\ontology\algebra_lineal\schema.yaml,8,2,68
+R,src\libreria\EJEMPLOS\Benchmarks\benchmark_latencia.R,17,9,67
+Julia,src\libreria\JULIA\J4XCL-UT-Paquetes.jl,8,17,67
+R,src\libreria\R\R4XCL-NEVEN-pluto-read.R,11,28,67
+C++,src\Common\IPC\message_utilities.cc,10,19,66
+C++,src\Core\src\RaiiXlOper.cc,15,5,66
+Python,src\libreria\PYTHON\neven_linalg_functions.py,4,12,65
+C/C++ Header,src\Common\NevenStartupTypes.h,11,21,64
+C++,src\Core\src\REPLLanguageAccessorImpl.cc,13,22,64
+JSON,src\Install\data\ontology\domains.json,0,0,64
+C++,src\ControlR\src\rinterface_loop.cc,18,15,63
+C/C++ Header,src\Core\include\language_desc.h,12,24,63
+HTML,src\CreadorPresentaciones\preview.html,7,1,63
+C++,src\Common\LogService.cc,19,7,62
+CMake,src\ControlJulia\CMakeLists.txt,12,14,62
+JSON,src\Install\functions\MT_PropiedadesMatriz_Julia.json,0,0,62
+JSON,src\Install\functions\MT_PropiedadesMatriz_Python.json,0,0,62
+JSON,src\Install\functions\MT_PropiedadesMatriz_R.json,0,0,62
+Python,src\TaskPane\start_http_server.py,11,6,62
+R,src\libreria\R\R4XCL-UT-Paquetes.R,8,15,62
+R,src\libreria\R\RG_RESET.Studio.R,13,24,62
+C/C++ Header,src\Core\include\function_descriptor.h,23,51,61
+R,src\libreria\R\R4XCL-MT-Cholesky.R,0,8,61
+R,src\libreria\R\R4XCL-RG-SVM.R,31,20,61
+C++,src\Common\Security\SecurityService.cc,20,14,60
+C/C++ Header,src\Common\NevenBackgroundConnector.h,20,66,59
+C++,src\Core\src\FileWatchService.cc,13,9,59
+Python,src\Ribbon\images\gen_neven_icons.py,22,15,59
+C/C++ Header,src\Ribbon\stdafx.h,30,25,59
+Markdown,src\docs\agent-context\README.md,25,0,59
+R,src\libreria\R\R4XCL-0-UT-Ayuda.R,3,24,59
+PowerShell,src\ControlR\lib\RebuildLibs.ps1,29,24,58
+C++,src\ControlR\src\r_ge_stubs.cc,13,10,57
+C/C++ Header,src\ControlR\include\r_call_args.h,6,8,56
+CMake,src\Common\CMakeLists.txt,4,10,55
+C++,src\ControlR\src\convert.cc,19,36,55
+Julia,src\libreria\JULIA\NEVEN-export-data.jl,13,19,55
+C++,src\Common\EnvService.cc,13,6,54
+C/C++ Header,src\Common\string_utilities.h,14,56,54
+C/C++ Header,src\Core\include\com_object_map.h,38,123,54
+Julia,src\libreria\EJEMPLOS\Benchmarks\benchmark_latencia.jl,12,11,54
+C++,src\ControlJulia\src\Julia_Environment.cpp,23,31,53
+JSON,src\Install\functions\J4XCL-RG-Lineal.json,0,0,52
+JSON,src\Install\functions\MT_Interpolacion_Julia.json,0,0,52
+JSON,src\Install\functions\MT_Raices_Julia.json,0,0,52
+JSON,src\Install\functions\UC_EjemploFactoMineR.json,0,0,52
+CMake,src\Ribbon\CMakeLists.txt,10,9,52
+C/C++ Header,src\Common\DiagnosticRouter.h,28,67,50
+C/C++ Header,src\Common\UniqueHandle.h,17,48,50
+C++,src\ControlR\src\rinterface_win.cc,43,56,50
+YAML,src\docs\ontologia\econometrics\schema.yaml,9,0,50
+C/C++ Header,src\Common\NevenInitOrchestrator.h,22,78,49
+JSON,src\Install\ontology\algebra_lineal\graph.jsonl,0,0,49
+C/C++ Header,src\Common\IPC\REPLBridge.h,15,76,48
+C/C++ Header,src\Common\IPC\pipe.h,36,98,48
+JSON,src\Install\functions\MT_Taylor_Julia.json,0,0,48
+Julia,src\libreria\JULIA\J4XCL-0-Categorias.jl,0,14,48
+R,src\libreria\R\R4XCL-AD-KMediass.Studio.R,10,24,48
+Markdown,src\Common\README.md,9,0,47
+Julia,src\libreria\EJEMPLOS\Notebooks\excel_dashboard.jl,10,25,47
+R,src\libreria\R\R4XCL-AD-Pivot.R,8,10,47
+C/C++ Header,src\ControlR\include\controlr_common.h,28,25,45
+JSON,src\Install\functions\MT_Integral_Julia.json,0,0,45
+JSON,src\Install\functions\MT_ResolverSistema_Julia.json,0,0,45
+JSON,src\Install\functions\MT_ResolverSistema_Python.json,0,0,45
+JSON,src\Install\functions\MT_ResolverSistema_R.json,0,0,45
+R,src\libreria\R\R4XCL-GR-Interactivos.R,20,35,45
+C/C++ Header,src\Common\QuartoService.h,22,67,44
+C++,src\Common\engine_availability.cc,11,18,44
+R,src\libreria\R\R4XCL-GR-PlotlyView.R,9,7,44
+C/C++ Header,src\Common\result.h,18,13,43
+C/C++ Header,src\Common\PlutoManager.h,24,54,42
+JavaScript,src\TaskPane\neven-auth.js,4,6,42
+Python,src\libreria\EJEMPLOS\Python\quarto_functions.py,15,16,42
+JSON,src\Install\functions\MT_Derivada_Julia.json,0,0,41
+Python,src\TaskPane\neven_studio_server.py,9,10,41
+Julia,src\libreria\EJEMPLOS\Notebooks\multilang_pipeline.jl,5,32,41
+C++,src\Common\IPC\MessageValidator.cc,14,27,40
+C/C++ Header,src\Common\PresentationBuilder.h,23,29,40
+C/C++ Header,src\Common\REPLManager.h,24,70,40
+C/C++ Header,src\ControlR\include\controlr.h,24,74,40
+C/C++ Header,src\Core\include\LanguageManager.h,22,95,39
+Python,src\libreria\PYTHON\bridge_functions.py,13,34,39
+C++,src\Common\WindowManager.cc,11,4,38
+JSON,src\Install\functions\UC_EjemploBasico.json,0,0,38
+C/C++ Header,src\Common\NevenWatchdogTimer.h,18,47,37
+C++,src\Common\RuntimeLoader.cc,7,12,37
+C++,src\ControlR\src\r_version_compat.cc,8,62,37
+JSON,src\Install\functions\J4XCL-AD-Descriptiva.json,0,0,37
+C/C++ Header,src\ControlJulia\include\julia_interface.h,16,31,36
+CMake,src\Core\CMakeLists.txt,9,1,36
+Markdown,src\docs\Docusaurus\00-portada.md,13,0,36
+R,src\libreria\R\R4XCL-FX-Calculos.R,21,24,36
+C/C++ Header,src\Common\LogService.h,13,36,35
+C++,src\Common\NevenProgressiveRegisterExport.cc,10,16,35
+R,src\libreria\R\R4XCL-AD-ClusteringJerarquico.R,0,10,35
+C/C++ Header,src\Common\ContentPipeline.h,24,78,33
+C/C++ Header,src\Common\Security\InputSanitizer.h,13,57,33
+JSON,src\Install\neven-languages.json,0,0,33
+R,src\libreria\R\R4XCL-0-Interno-3.R,5,22,33
+YAML,src\Install\ontology\econometria\schema.yaml,5,2,32
+C/C++ Header,src\Common\IPC\message_utilities.h,19,60,31
+C/C++ Header,src\Common\NotebookLibrary.h,16,24,31
+C++,src\Core\src\language_desc.cc,10,19,31
+JavaScript,src\docs\Docusaurus\sidebars.js,1,1,31
+Julia,src\libreria\EJEMPLOS\Notebooks\diffeq_simulation.jl,4,17,31
+Julia,src\libreria\EJEMPLOS\Notebooks\montecarlo_risk.jl,4,20,31
+Markdown,src\libreria\PYTHON\README.md,11,0,31
+C/C++ Header,src\Common\NotebookExporter.h,12,19,30
+C/C++ Header,src\Common\user_button.h,8,24,30
+C/C++ Header,src\ControlJulia\include\julia_compat.h,14,33,30
+C++,src\ControlJulia\src\JuliaConversion.cpp,11,32,30
+Text,src\libreria\EJEMPLOS\Excel\BONILLA\INSUMOS\MLK-i-have-a-dream-speech.txt,16,0,30
+Text,src\libreria\EJEMPLOS\Excel\INSUMOS\MLK-i-have-a-dream-speech.txt,16,0,30
+R,src\libreria\R\UC_EjemploBasico.Studio.R,5,22,30
+C/C++ Header,src\Common\DiscoveryService.h,12,41,29
+C/C++ Header,src\Common\NevenProgressiveRegistrar.h,15,57,29
+C/C++ Header,src\Common\NevenStatusBarReporter.h,16,39,29
+C/C++ Header,src\Common\respawn_budget.h,11,30,29
+Markdown,src\ControlR\README.md,12,0,29
+C++,src\Core\src\GraphicsHandler.cc,9,5,29
+Julia,src\libreria\EJEMPLOS\Notebooks\linalg_decomposition.jl,5,21,29
+C++,src\Common\module_functions.cc,16,18,28
+C/C++ Header,src\Common\windows_api_functions.h,19,78,28
+Markdown,src\ControlJulia\README.md,10,0,28
+C/C++ Header,src\Core\include\file_change_watcher.h,20,51,28
+C/C++ Header,src\Core\include\stdafx.h,12,19,28
+Text,src\Install\prompts\creador_funciones.txt,5,0,28
+C/C++ Header,src\Common\Constants.h,31,110,27
+C++,src\Common\GCMonitor.cc,8,13,27
+C/C++ Header,src\Core\include\MockExcelBridge.h,10,14,27
+C/C++ Header,src\Core\include\RibbonService.h,13,28,27
+Julia,src\libreria\EJEMPLOS\Notebooks\jump_optimization.jl,4,19,27
+C/C++ Header,src\ControlPython\include\python_compat.h,8,26,26
+C/C++ Header,src\Core\include\RaiiXlOper.h,19,54,26
+C/C++ Header,src\Common\IPC\SafePipeHandle.h,15,95,25
+Windows Resource File,src\Core\RJ2XCL.rc,16,19,25
+C++,src\Core\src\xlcall_stubs.cc,9,11,25
+DOS Batch,src\Install\Uninstall-NEVEN.cmd,5,4,25
+Text,src\TaskPane\requirements.txt,7,0,25
+JavaScript,src\libreria\EJEMPLOS\Java\d3_barplot.js,2,1,25
+C/C++ Header,src\Common\child_process_log.h,15,56,24
+R,src\libreria\R\R4XCL-GR-Mapa.R,4,34,24
+C/C++ Header,src\Common\CrashHandler.h,10,24,23
+C/C++ Header,src\Common\SessionToken.h,3,5,23
+C++,src\Common\debug_functions.cc,7,18,23
+C/C++ Header,src\Common\debug_functions.h,8,41,23
+Markdown,src\Core\README.md,9,0,23
+JSON,src\Install\functions\MT_Cholesky_Julia.json,0,0,23
+JSON,src\Install\functions\MT_Cholesky_Python.json,0,0,23
+JSON,src\Install\functions\MT_Cholesky_R.json,0,0,23
+IDL,src\Ribbon\RJ2XCLRibbon.idl,3,0,23
+C/C++ Header,src\Ribbon\resource.h,1,6,23
+Julia,src\startup\run-sysimage.jl,5,1,23
+DOS Batch,src\Install\Install-NEVEN.cmd,4,3,22
+C/C++ Header,src\Core\include\CallbackDispatcher.h,9,21,21
+Julia,src\libreria\EJEMPLOS\Notebooks\turing_hierarchical.jl,3,19,21
+C/C++ Header,src\Common\WindowManager.h,12,17,20
+C/C++ Header,src\Common\engine_availability.h,10,42,20
+C/C++ Header,src\ControlR\include\R_Environment.h,12,25,20
+C/C++ Header,src\Core\include\FileWatchService.h,12,28,20
+Markdown,src\Ribbon\README.md,11,0,20
+R,src\libreria\R\R4XCL-BD-ObtieneDatos.R,15,23,20
+C/C++ Header,src\Common\EnvService.h,10,36,19
+C/C++ Header,src\ControlJulia\include\Julia_Environment.h,11,24,19
+C/C++ Header,src\ControlR\include\r_rownames.h,0,8,19
+C/C++ Header,src\Core\include\callback_info.h,8,27,19
+C++,src\Core\src\CallbackDispatcher.cc,6,6,19
+C++,src\Core\src\dllmain.cpp,6,18,19
+C/C++ Header,src\Common\PostMessageBridge.h,7,26,18
+C/C++ Header,src\ControlJulia\include\control_julia.h,5,18,18
+C/C++ Header,src\ControlPython\include\control_python.h,5,18,18
+C/C++ Header,src\Core\include\GraphicsHandler.h,9,8,18
+C++,src\Core\src\WinExcelBridge.cc,6,6,18
+Text,src\Install\prompts\interpretar_regresion.txt,5,0,18
+C/C++ Header,src\Common\IPC\MessageValidator.h,8,51,17
+C++,src\Core\src\COMHandler.cc,8,5,17
+Text,src\Install\prompts\comparar_modelos.txt,5,0,17
+Text,src\Install\prompts\detectar_outliers.txt,5,0,17
+Text,src\Install\prompts\evaluar_modelo.txt,5,0,17
+Text,src\Install\prompts\explicar_acp.txt,5,0,17
+Text,src\Install\prompts\interpretar_series.txt,5,0,17
+Text,src\Install\prompts\resumir_descriptiva.txt,5,0,17
+Julia,src\libreria\EJEMPLOS\Julia\julia-rich-output.jl,11,38,17
+Python,src\libreria\PYTHON\bridge_viewer.py,4,7,17
+C/C++ Header,src\Common\MenuService.h,10,23,16
+C/C++ Header,src\Common\REPLLanguageAccessor.h,12,27,16
+C/C++ Header,src\ControlJulia\include\julia_resolve.h,1,10,16
+C/C++ Header,src\Core\include\COMHandler.h,8,8,16
+C/C++ Header,src\Common\Security\SecurityService.h,8,16,15
+C/C++ Header,src\ControlJulia\include\JuliaConversion.h,8,21,15
+C/C++ Header,src\Core\include\ICallbackHandler.h,7,22,14
+C/C++ Header,src\Core\include\WinExcelBridge.h,7,9,14
+Python,src\libreria\PYTHON\Ejemplo_P.py,2,3,14
+C/C++ Header,src\ControlR\include\R_ext\Complex.h,4,4,13
+C++,src\Ribbon\dllmain.cpp,4,19,13
+C/C++ Header,src\Ribbon\resource_utf8.h,1,6,13
+Julia,src\libreria\EJEMPLOS\Julia\excel-scripting.jl,13,38,13
+Julia,src\libreria\EJEMPLOS\Notebooks\forecast_arima.jl,5,27,13
+Julia,src\libreria\EJEMPLOS\Notebooks\stats_regression.jl,5,27,13
+R,src\libreria\EJEMPLOS\R\excel-scripting.r,10,35,13
+C/C++ Header,src\Common\module_functions.h,9,27,12
+C/C++ Header,src\ControlPython\include\python_interface.h,11,63,12
+Julia,src\libreria\EJEMPLOS\Notebooks\lme4_mixed_models.jl,5,32,12
+Julia,src\libreria\EJEMPLOS\Notebooks\plm_panel_econometrics.jl,5,33,12
+Julia,src\libreria\EJEMPLOS\Notebooks\psych_factor_analysis.jl,5,32,12
+Julia,src\libreria\EJEMPLOS\Notebooks\rstanarm_bayes.jl,5,34,12
+Julia,src\libreria\EJEMPLOS\Notebooks\survival_analysis.jl,5,31,12
+C/C++ Header,src\Common\NevenStartupConfig.h,6,33,11
+PowerShell,src\ControlJulia\lib\rebuild-julia-lib.ps1,3,0,11
+C/C++ Header,src\Core\include\IExcelBridge.h,7,22,11
+JSON,src\docs\ontologia\econometrics\graph_ts_update.jsonl,0,0,11
+PowerShell,src\startup\build_sysimage.ps1,1,1,11
+C/C++ Header,src\Common\NevenProgressiveRegisterExport.h,8,36,10
+C++,src\Common\REPLLanguageAccessor.cc,6,6,10
+C/C++ Header,src\Common\child_log.h,6,13,10
+R,src\libreria\R\Ejemplo_R.r,2,2,10
+C/C++ Header,src\ControlR\include\spreadsheet_graphics_device.h,9,19,9
+C/C++ Header,src\Core\include\excel_com_type_libraries.h,7,26,9
+JSON,src\docs\ontologia\econometrics\graph_aer_update.jsonl,0,0,9
+Julia,src\startup\sysimage_init.jl,3,6,9
+C/C++ Header,src\ControlR\include\loader\r_version_compat.h,5,30,8
+C/C++ Header,src\Core\include\rj2xcl_graphics.h,5,18,8
+C/C++ Header,src\Core\include\rj2xcl_integration_constants.h,7,14,8
+C/C++ Header,src\Core\resource.h,1,6,8
+C/C++ Header,src\ControlR\include\console_graphics_device.h,7,18,7
+C/C++ Header,src\ControlR\include\convert.h,5,22,7
+Windows Module Definition,src\Ribbon\Ribbon.def,3,18,7
+HTML,src\TaskPane\neven-studio-launcher.html,0,0,7
+Julia,src\libreria\EJEMPLOS\Julia\functions.jl,5,6,6
+R,src\libreria\EJEMPLOS\R\functions.r,2,6,6
+R,src\libreria\R\R4XCL-0-Shared-WebView.R,1,10,6
+C/C++ Header,src\Common\process_exit_codes.h,6,8,5
+C/C++ Header,src\ControlPython\include\python_convert.h,2,12,5
+Text,src\libreria\EJEMPLOS\Excel\BONILLA\INSUMOS\SW.txt,0,0,5
+Text,src\libreria\EJEMPLOS\Excel\INSUMOS\SW.txt,0,0,5
+C/C++ Header,src\Core\include\excel_api_functions.h,5,36,4
+CMake,src\PB\CMakeLists.txt,2,0,4
+Bourne Shell,src\PB\build.sh,3,0,4
+Julia,src\libreria\JULIA\Ejemplo_J.jl,1,7,3
+C/C++ Header,src\ControlR\src\r_api_shim.h,0,1,2
+C/C++ Header,src\Core\include\rj2xcl_version.h,3,18,2
+C/C++ Header,src\Ribbon\targetver.h,3,3,2
+C++,src\ControlR\src\rcall_seh.cc,1,10,1
+C/C++ Header,src\Core\include\targetver.h,5,22,1
+C++,src\Ribbon\stdafx.cpp,1,18,1
+Julia,src\libreria\JULIA\R4XCL-0-NevenX.jl,0,4,1
+C/C++ Header,src\Ribbon\ribbon_connect.h,157,1316,0
+SUM,,21395,24612,185185

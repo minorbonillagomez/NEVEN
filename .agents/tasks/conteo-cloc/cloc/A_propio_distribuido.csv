@@ -1,0 +1,23 @@
+files,language,blank,comment,code,"github.com/AlDanial/cloc v 2.12  T=3.12 s (187.4 files/s 74206.3 lines/s)"
+60,JSON,39,0,65871
+58,Python,4699,7955,20526
+84,C++,4004,3445,17988
+11,YAML,946,217,13565
+19,JavaScript,1901,1876,13244
+12,HTML,1236,264,11165
+84,R,2053,2643,10765
+47,Markdown,2906,9,8377
+6,Windows Module Definition,32,64,5975
+109,C/C++ Header,1903,5700,4636
+39,Julia,563,1280,4032
+8,PowerShell,434,699,3639
+17,Text,261,0,1744
+11,XML,29,11,1564
+2,CSS,93,61,1076
+9,CMake,111,151,570
+1,Protocol Buffers,82,133,189
+3,Windows Resource File,88,97,185
+2,DOS Batch,9,7,47
+1,IDL,3,0,23
+1,Bourne Shell,3,0,4
+584,SUM,21395,24612,185185

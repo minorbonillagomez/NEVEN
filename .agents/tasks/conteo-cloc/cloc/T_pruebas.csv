@@ -1,0 +1,13 @@
+files,language,blank,comment,code,"github.com/AlDanial/cloc v 2.12  T=0.71 s (440.4 files/s 51574.2 lines/s)"
+76,Python,3341,1856,12850
+49,C++,1520,1717,6472
+140,CSV,0,0,2542
+22,R,228,257,2315
+6,JavaScript,74,43,1717
+10,Julia,17,82,913
+2,JSON,0,0,304
+2,CMake,15,8,142
+2,C/C++ Header,14,6,83
+2,Text,0,0,16
+1,INI,0,0,7
+312,SUM,5209,3969,27361
