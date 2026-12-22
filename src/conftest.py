@@ -16,6 +16,7 @@ for _p in (
     os.path.join(_SRC, "ControlPython", "startup"),
     os.path.join(_SRC, "libreria", "PYTHON"),
     os.path.join(_SRC, "startup"),  # B-08: copia unica de neven_http_server.py
+    os.path.join(_SRC, "tests"),  # imports entre tests (from test_creador_seguridad_f1 import ...) en modo importlib
 ):
     if _p not in sys.path:
         sys.path.insert(0, _p)
