@@ -253,7 +253,7 @@ async function caso(nombre, fn) {
     const p = M.crearPanel(cont, api, { document: documento });
     await assert.rejects(p.cargarPaquete(paqueteBueno()), /Inicie primero/);
     cont.boton('Crear función NEVEN').click(); await vaciarCola();
-    await assert.rejects(p.cargarPaquete(paqueteBueno({ proc: 'Otra' })), /no coincide/);
+    await assert.rejects(p.cargarPaquete(paqueteBueno({ proc: 'Otra' })), /se llama/);
     await assert.rejects(p.cargarPaquete(paqueteBueno({ motor: 'R' })), /no coincide/);
     assert.ok(!api.calls.some((c) => c[0] === 'stage'));
     await p.cargarPaquete(paqueteBueno());
@@ -658,42 +658,109 @@ async function caso(nombre, fn) {
     cont.boton('Preparar archivos de la última respuesta del agente').click(); await vaciarCola();
     assert.deepStrictEqual(api.calls.filter((c) => c[0] !== 'info' && c[0] !== 'iniciar').map((c) => c[0]), ['stage']);
   });
-  await caso('revision: paquete con otro nombre pide confirmacion y luego llama renombrar y stage, en ese orden', async () => {
+  // ---- wizard-name-authority: el nombre de la sesion manda ------------------------------------
+  const sinRenombrarNiStage = (api) => api.calls.filter((c) => c[0] === 'renombrar' || c[0] === 'stage').length;
+  await caso('nombre: un paquete con otro nombre se rechaza, no renombra ni prepara y ofrece pedirlo con el nombre vigente', async () => {
     const pq = paqueteBueno({ proc: 'Nueva', motor: 'R' });
-    const api = apiFalsa({ estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', archivos: conPaquete },
-      respuestas: { renombrar: (c) => ({ estado: estadoBase({ paso: 'archivos', proc: c.proc, motor: 'R', reescrituras: 1 }) }) } });
-    const cont = new Nodo('div');
-    const p = M.crearPanel(cont, api, { document: documento, avisar: () => {}, enviarAlChat: () => {} });
+    const { api, cont, chat, p } = bubbleEnPaso('prueba', { estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', archivos: conPaquete } });
     cont.boton('Crear función NEVEN').click(); await vaciarCola();
-    await assert.rejects(p.cargarPaquete(pq), (e) => e.code === 'requiere_confirmacion' && /no coincide/.test(e.message));
-    assert.strictEqual(api.calls.filter((c) => c[0] === 'renombrar' || c[0] === 'stage').length, 0);
-    // desde la tarjeta del chat
+    await assert.rejects(p.cargarPaquete(pq), (e) => e.code === 'nombre_distinto' && /se llama Derivar/.test(e.message));
+    assert.strictEqual(sinRenombrarNiStage(api), 0);
+    assert.strictEqual(p.estado().proc, 'Derivar');
+    assert.ok(cont.textContent.indexOf('trae el nombre Nueva') >= 0 && cont.textContent.indexOf('se llama Derivar') >= 0);
+    assert.strictEqual(cont.botones('Confirmar el cambio de nombre').length, 0, 'ya no hay confirmacion de renombre');
+    cont.boton('Pedir los archivos con el nombre Derivar').click(); await vaciarCola();
+    assert.strictEqual(chat.length, 1);
+    assert.ok(chat[0].indexOf('«Derivar»') >= 0 && chat[0].indexOf('Nueva') >= 0 && /cambios que acordamos/.test(chat[0]));
+    assert.strictEqual(sinRenombrarNiStage(api), 0);
+  });
+  await caso('nombre: desde la tarjeta del chat con otro nombre aparece Pedir los archivos con el nombre X y nada se renombra', async () => {
+    const pq = paqueteBueno({ proc: 'Nueva', motor: 'R' });
+    const { api, chat } = (() => {
+      const api = apiFalsa({ estado: { paso: 'verificacion', proc: 'Derivar', motor: 'R', archivos: conPaquete } });
+      const cont = new Nodo('div'); const chat = [];
+      M.crearPanel(cont, api, { document: documento, avisar: () => {}, enviarAlChat: (t) => chat.push(t) });
+      cont.boton('Crear función NEVEN').click();
+      return { api, chat };
+    })();
+    await vaciarCola();
     const raiz = new Nodo('div'); raiz.appendChild(tarjetaHtml(pq)); M.hidratarBloques(raiz, { document: documento });
     raiz.boton('Preparar archivos').click(); await vaciarCola();
-    assert.ok(raiz.textContent.indexOf('Confirme el cambio de nombre') >= 0);
-    assert.strictEqual(api.calls.filter((c) => c[0] === 'renombrar' || c[0] === 'stage').length, 0, 'sin confirmar no se hace nada');
-    raiz.boton('Confirmar el cambio de nombre y preparar').click(); await vaciarCola();
-    const orden = api.calls.filter((c) => c[0] === 'renombrar' || c[0] === 'stage');
-    assert.deepStrictEqual(orden.map((c) => c[0]), ['renombrar', 'stage']);
-    assert.strictEqual(orden[0][1].proc, 'Nueva');
-    assert.strictEqual(orden[1][1].archivos.length, 3);
-    assert.strictEqual(p.estado().proc, 'Nueva');
+    assert.ok(raiz.textContent.indexOf('se llama Derivar') >= 0);
+    assert.strictEqual(sinRenombrarNiStage(api), 0);
+    raiz.boton('Pedir los archivos con el nombre Derivar').click(); await vaciarCola();
+    assert.strictEqual(chat.length, 1);
+    assert.ok(chat[0].indexOf('Derivar') >= 0);
   });
-  await caso('revision: el boton del panel con otro nombre muestra la confirmacion y cancelar no llama al servidor', async () => {
-    const pq = paqueteBueno({ proc: 'Nueva', motor: 'R' });
-    const api = apiFalsa({ estado: { paso: 'verificacion', proc: 'Derivar', motor: 'R', archivos: conPaquete },
-      respuestas: { renombrar: (c) => ({ estado: estadoBase({ paso: 'archivos', proc: c.proc, motor: 'R', reescrituras: 1 }) }) } });
-    const cont = new Nodo('div');
-    M.crearPanel(cont, api, { document: documento, avisar: () => {}, enviarAlChat: () => {}, ultimaRespuesta: () => textoConBloque(pq) });
+  await caso('nombre: secuencia 92dee1e4 (sesion PruebaDerivar6, paquete PruebaDerivar4) se rechaza y con el nombre correcto se prepara', async () => {
+    const api = apiFalsa({ estado: { paso: 'archivos', proc: 'PruebaDerivar6', motor: 'R' } });
+    const cont = new Nodo('div'); const chat = [];
+    const p = M.crearPanel(cont, api, { document: documento, avisar: () => {}, enviarAlChat: (t) => chat.push(t) });
     cont.boton('Crear función NEVEN').click(); await vaciarCola();
-    cont.boton('Preparar archivos de la última respuesta del agente').click(); await vaciarCola();
-    assert.ok(cont.textContent.indexOf('Se liberará Derivar') >= 0 && cont.textContent.indexOf('Nueva') >= 0);
-    cont.boton('Cancelar').click(); await vaciarCola();
-    assert.strictEqual(cont.botones('Confirmar el cambio de nombre y preparar').length, 0);
-    assert.strictEqual(api.calls.filter((c) => c[0] === 'renombrar' || c[0] === 'stage').length, 0);
-    cont.boton('Preparar archivos de la última respuesta del agente').click(); await vaciarCola();
-    cont.boton('Confirmar el cambio de nombre y preparar').click(); await vaciarCola();
-    assert.deepStrictEqual(api.calls.filter((c) => c[0] === 'renombrar' || c[0] === 'stage').map((c) => c[0]), ['renombrar', 'stage']);
+    const viejo = paqueteBueno({ proc: 'PruebaDerivar4', motor: 'R' });
+    await assert.rejects(p.cargarPaquete(viejo), (e) => e.code === 'nombre_distinto');
+    assert.strictEqual(sinRenombrarNiStage(api), 0);
+    assert.strictEqual(p.estado().proc, 'PruebaDerivar6');
+    cont.boton('Pedir los archivos con el nombre PruebaDerivar6').click(); await vaciarCola();
+    assert.ok(chat[0].indexOf('PruebaDerivar6') >= 0 && chat[0].indexOf('PruebaDerivar4') >= 0);
+    const bueno = paqueteBueno({ proc: 'PruebaDerivar6', motor: 'R' });
+    await p.cargarPaquete(bueno); await vaciarCola();
+    assert.deepStrictEqual(api.calls.filter((c) => c[0] === 'stage' || c[0] === 'renombrar').map((c) => c[0]), ['stage']);
+    assert.strictEqual(cont.textContent.indexOf('trae el nombre PruebaDerivar4'), -1, 'el aviso se limpia al preparar');
+  });
+  await caso('nombre: el servidor rechaza los nombres de archivo (nombre_no_permitido) y se ofrece pedirlos con el nombre vigente', async () => {
+    const api = apiFalsa({ estado: { paso: 'archivos', proc: 'Derivar', motor: 'R' } });
+    const original = api.post.bind(api);
+    api.post = (a, c) => (a === 'stage'
+      ? (api.calls.push([a, c]), Promise.reject(Object.assign(new Error('Esta sesión se llama Derivar: los archivos deben llamarse exactamente x'), { code: 'nombre_no_permitido' })))
+      : original(a, c));
+    const cont = new Nodo('div'); const chat = [];
+    const p = M.crearPanel(cont, api, { document: documento, avisar: () => {}, enviarAlChat: (t) => chat.push(t) });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    await assert.rejects(p.cargarPaquete(paqueteBueno({ proc: 'Derivar', motor: 'R' })), (e) => e.code === 'nombre_no_permitido');
+    await vaciarCola();
+    cont.boton('Pedir los archivos con el nombre Derivar').click(); await vaciarCola();
+    assert.strictEqual(chat.length, 1);
+  });
+  await caso('identico: stage que devuelve los mismos archivos se informa y ofrece pedir que apliquen los cambios', async () => {
+    const pq = paqueteBueno({ proc: 'Derivar', motor: 'R' });
+    const api = apiFalsa({ estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', archivos: conPaquete },
+      respuestas: { stage: () => ({ estado: estadoBase({ paso: 'prueba', proc: 'Derivar', motor: 'R', archivos: conPaquete, stage_identico: true }) }) } });
+    const cont = new Nodo('div'); const chat = [];
+    const p = M.crearPanel(cont, api, { document: documento, avisar: () => {}, enviarAlChat: (t) => chat.push(t) });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    const r = await p.cargarPaquete(pq); await vaciarCola();
+    assert.strictEqual(r.identico, true);
+    assert.ok(/mismos archivos/.test(r.mensaje));
+    assert.ok(cont.textContent.indexOf('devolvió los mismos archivos') >= 0);
+    cont.boton('Pedir que aplique los cambios').click(); await vaciarCola();
+    assert.ok(chat[0].indexOf('idénticos') >= 0 && chat[0].indexOf('Derivar') >= 0);
+  });
+  await caso('identico: un stage distinto no muestra el aviso de identico', async () => {
+    const { cont, p } = bubbleEnPaso('archivos', { estado: { paso: 'archivos', proc: 'Derivar', motor: 'R' } });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    const r = await p.cargarPaquete(paqueteBueno({ proc: 'Derivar', motor: 'R' })); await vaciarCola();
+    assert.strictEqual(r.identico, false);
+    assert.strictEqual(cont.textContent.indexOf('mismos archivos'), -1);
+  });
+  await caso('prueba fallida: la salida de la prueba de referencia se ve en el panel y se ofrece como correccion prellenada', async () => {
+    const falla = { paso: 'prueba', proc: 'PruebaDerivar4', rc: 1, salida: 'Error: la derivada de x^2 dio 3 y se esperaba 2x', agotado: false, iteracion: 2 };
+    const { cont, chat } = bubbleEnPaso('archivos', { estado: { paso: 'archivos', proc: 'PruebaDerivar5', motor: 'R', archivos: conPaquete, ultima_falla: falla } });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    assert.ok(cont.textContent.indexOf('Última prueba de referencia fallida') >= 0);
+    assert.ok(cont.textContent.indexOf('la derivada de x^2 dio 3') >= 0);
+    const ta = cont.todos().filter((n) => n.tag === 'textarea' && n.attrs.placeholder === 'Qué quiere corregir (opcional)')[0];
+    assert.ok(ta && ta.value.indexOf('la derivada de x^2 dio 3') >= 0, 'la correccion llega prellenada');
+    cont.boton('Pedir corrección con esta salida').click(); await vaciarCola();
+    assert.ok(chat[0].indexOf('la derivada de x^2 dio 3') >= 0 && chat[0].indexOf('PruebaDerivar5') >= 0);
+  });
+  await caso('prueba fallida: con la salida vigente no se repite el bloque', async () => {
+    const falla = { paso: 'prueba', proc: 'Derivar', rc: 1, salida: 'boom', agotado: false, iteracion: 1 };
+    const { cont } = bubbleEnPaso('prueba', { estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', archivos: conPaquete, ultima_falla: falla,
+      salidas: { prueba: { rc: 1, salida: 'boom', tiempo_s: 1, agotado: false } } } });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    assert.strictEqual(cont.textContent.indexOf('Última prueba de referencia fallida'), -1);
+    assert.ok(cont.textContent.indexOf('boom') >= 0);
   });
   await caso('revision: un motor distinto se sigue rechazando sin llamar al servidor', async () => {
     const { api, cont, p } = bubbleEnPaso('prueba', { estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', archivos: conPaquete } });

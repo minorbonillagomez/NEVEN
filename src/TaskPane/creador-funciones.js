@@ -167,7 +167,7 @@
     var estado = h(d, 'div', { cls: 'neven-creador-estado' });
     var boton = h(d, 'button', { texto: 'Preparar archivos', cls: 'btn btn-secondary' });
     var confirmar = null;
-    function preparar(confirmoRenombre) {
+    function preparar() {
       var alPreparar = (opts && opts.onPreparar) ||
         (panelActivo && function (p, o) { return panelActivo.cargarPaquete(p, o); });
       if (!alPreparar) {
@@ -176,7 +176,7 @@
       }
       boton.disabled = true;
       if (confirmar) { confirmar.disabled = true; }
-      Promise.resolve(alPreparar(paquete, { confirmoRenombre: !!confirmoRenombre })).then(function (r) {
+      Promise.resolve(alPreparar(paquete, {})).then(function (r) {
         estado.textContent = (r && r.mensaje) || 'Listo.';
         boton.disabled = false;
         if (confirmar && confirmar.parentNode) { confirmar.parentNode.removeChild(confirmar); }
@@ -184,17 +184,20 @@
       }, function (e) {
         estado.textContent = (e && e.message) || 'No se pudo preparar.';
         boton.disabled = false;
-        if (e && e.code === 'requiere_confirmacion' && !confirmar) {
-          // el paquete trae otro nombre: se libera el anterior solo si el usuario lo confirma aqui
-          confirmar = h(d, 'button', { texto: 'Confirmar el cambio de nombre y preparar', cls: 'btn btn-secondary' });
-          confirmar.addEventListener('click', function () { preparar(true); });
+        if (e && (e.code === 'nombre_distinto' || e.code === 'nombre_no_permitido') && e.esperado && !confirmar) {
+          // el paquete trae otro nombre: la sesion no se renombra; se ofrece pedirlo de nuevo con el nombre vigente
+          confirmar = h(d, 'button', { texto: 'Pedir los archivos con el nombre ' + e.esperado, cls: 'btn btn-secondary' });
+          confirmar.addEventListener('click', function () {
+            var f = (opts && opts.onPedirNombre) || (panelActivo && function () { return panelActivo.pedirArchivosConNombre(); });
+            if (f) { f(e.esperado, e.propuesto); }
+          });
           if (boton.parentNode) { boton.parentNode.appendChild(confirmar); }
         } else if (confirmar) {
           confirmar.disabled = false;
         }
       });
     }
-    boton.addEventListener('click', function () { preparar(false); });
+    boton.addEventListener('click', function () { preparar(); });
     return h(d, 'div', { cls: 'neven-creador-tarjeta' }, [
       h(d, 'div', { cls: 'neven-creador-titulo', texto: 'Función propuesta por el agente: ' + paquete.proc }),
       h(d, 'div', { texto: 'Motor: ' + paquete.motor }),
@@ -232,7 +235,7 @@
     opts = opts || {};
     var d = doc(opts);
     var S = { fase: 'inicio', info: null, trabajando: null, estado: null, error: '', salida: {}, vistos: null, paquete: null,
-              ocupado: false, modal: null, aviso: '', nota: '', revision: false, confirmaRenombre: null,
+              ocupado: false, modal: null, aviso: '', nota: '', revision: false, nombreRechazado: null,
               confirmaVolver: null, borradorNuevo: '' };
     var self = {};
 
@@ -242,7 +245,7 @@
     /** Lo que el panel recuerda de un diseno que ya no vale (se llama tras renombrar o volver). */
     function olvidarDiseno(destino) {
       S.vistos = null; S.informe = null; S.preview = null; S.rechazo = null; S.modal = null; S.revision = false;
-      S.confirmaRenombre = null; S.confirmaVolver = null; S.conversion = null; delete S.salida.prueba; delete S.salida.verificacion;
+      S.nombreRechazado = null; S.confirmaVolver = null; S.conversion = null; delete S.salida.prueba; delete S.salida.verificacion;
       if (destino === 'nombre') { S.libre = false; delete S.salida.nombre; }
       if (destino === 'nombre' || destino === 'librerias') { S.evaluado = false; delete S.salida.entorno; }
     }
@@ -339,23 +342,56 @@
         return;
       }
       seguro(self.cargarPaquete(p).then(function (r) { avisar((r && r.mensaje) || 'Archivos preparados.'); },
-        function (e) {
-          if (e && e.code === 'requiere_confirmacion') { S.confirmaRenombre = p; S.nota = ''; render(); return; }
-          avisar((e && e.message) || 'No se pudo preparar.');
-        }));
+        function (e) { avisar((e && e.message) || 'No se pudo preparar.'); }));
     }
-    function confirmacionRenombre() {
-      var p = S.confirmaRenombre;
-      if (!p || !S.estado) { return null; }
-      return h(d, 'div', { cls: 'neven-creador-aviso neven-creador-confirma-renombre' }, [
-        h(d, 'div', { texto: 'La respuesta del agente trae el nombre ' + p.proc + ' y esta sesión usa ' + S.estado.proc +
-          '. Se liberará ' + S.estado.proc + ' (sus archivos preparados se reemplazan; no se toca la carpeta functions) y se usará ' + p.proc + '.' }),
-        boton('Confirmar el cambio de nombre y preparar', function () {
-          S.confirmaRenombre = null;
-          seguro(self.cargarPaquete(p, { confirmoRenombre: true }).then(function (r) { avisar((r && r.mensaje) || 'Archivos preparados.'); },
-            function (e) { avisar((e && e.message) || 'No se pudo preparar.'); }));
+    /** El nombre de la sesion manda: un paquete con otro nombre se rechaza y se ofrece pedirlo de nuevo con el nombre vigente. */
+    function textoPedirConNombre(nombre, recibido) {
+      return 'Entrega de nuevo los tres archivos con el nombre «' + nombre + '»: el campo proc del bloque y los nombres de archivo ' +
+        'deben usar exactamente ' + nombre + (recibido && recibido !== nombre ? ' (el paquete anterior traía ' + recibido + ', que no vale)' : '') +
+        '. La sesión no cambia de nombre. Aplica todos los cambios que acordamos después de la versión anterior; no copies el paquete viejo.';
+    }
+    function avisoNombre() {
+      var r = S.nombreRechazado;
+      if (!r || !S.estado || !S.estado.proc) { return null; }
+      return h(d, 'div', { cls: 'neven-creador-aviso neven-creador-nombre-rechazado' }, [
+        h(d, 'div', { texto: 'El paquete del agente trae el nombre ' + (r.propuesto || '(otro)') + ' y esta sesión se llama ' + S.estado.proc +
+          '. El nombre de la sesión no se cambia por lo que traiga el paquete; no se preparó nada.' }),
+        boton('Pedir los archivos con el nombre ' + S.estado.proc, function () {
+          pedirAlAgente(textoPedirConNombre(S.estado.proc, r.propuesto));
         }),
-        boton('Cancelar', function () { S.confirmaRenombre = null; render(); })
+        boton('Descartar el aviso', function () { S.nombreRechazado = null; render(); })
+      ]);
+    }
+    /** El agente devolvio byte a byte los archivos ya preparados: el servidor no cambio nada ni gasto una correccion. */
+    function avisoIdentico() {
+      if (!S.estado || !S.estado.stage_identico) { return null; }
+      return h(d, 'div', { cls: 'neven-creador-aviso neven-creador-identico' }, [
+        h(d, 'div', { texto: 'El agente devolvió los mismos archivos que ya estaban preparados (' + S.estado.proc +
+          '): no cambió nada y no se gastó una corrección. Pídale que aplique los cambios acordados.' }),
+        boton('Pedir que aplique los cambios', function () {
+          pedirAlAgente('Los archivos que devolviste son idénticos a los ya preparados (' + S.estado.proc + '): no aplicaste ningún cambio. ' +
+            'Entrega los tres archivos completos con el nombre ' + S.estado.proc + ' y con todos los cambios que acordamos.');
+        })
+      ]);
+    }
+    var MAX_FALLA = 1500;
+    function textoFalla(f) {
+      var s = String(f.salida || '');
+      if (s.length > MAX_FALLA) { s = s.slice(0, MAX_FALLA) + '\n[...recortado...]'; }
+      return (f.paso === 'prueba' ? 'La prueba de referencia' : 'El verificador') + ' falló (código de salida ' + f.rc + ') con esta salida:\n' + s +
+        '\nCorrige la causa y entrega los tres archivos completos con el nombre ' + (S.estado && S.estado.proc) + '.';
+    }
+    /** Salida de la ultima prueba o verificacion fallida, aunque el paquete se haya vuelto a preparar o renombrado. */
+    function bloqueFalla() {
+      var f = S.estado && S.estado.ultima_falla;
+      if (!f) { return null; }
+      var vigente = S.estado.salidas && S.estado.salidas[f.paso];
+      if (vigente && vigente.rc === f.rc) { return null; }    // ya se ve en su propio bloque de salida
+      return h(d, 'div', { cls: 'neven-creador-salida neven-creador-falla' }, [
+        h(d, 'div', { texto: (f.paso === 'prueba' ? 'Última prueba de referencia fallida' : 'Último verificador fallido') +
+          ' (código de salida ' + f.rc + (f.proc ? ', paquete ' + f.proc : '') + ')' }),
+        h(d, 'pre', { texto: f.salida || '' }),
+        boton('Pedir corrección con esta salida', function () { pedirAlAgente(textoFalla(f)); })
       ]);
     }
     function huerfanas() { return (S.estado && S.estado.huerfanas) || []; }
@@ -591,11 +627,13 @@
             pedirAlAgente(textoCorreccionRechazo(S.rechazo));
           }, e.iteracion >= maxIter(), 'Se alcanzó el tope de ' + maxIter() + ' correcciones. Use «Cambiar nombre o librería» o cancele y empiece de nuevo.'));
         }
+        agregar(cont, bloqueFalla());
         cont.appendChild(correccion());
         cont.appendChild(bloqueRevision());
       } else if (paso === 'prueba') {
         cont.appendChild(boton('Ejecutar prueba…', function () { abrirModalPrueba(); }));
         agregar(cont, salida('Prueba de referencia', e.salidas && e.salidas.prueba));
+        agregar(cont, bloqueFalla());
         cont.appendChild(ap('prueba'));
         cont.appendChild(correccion());
         cont.appendChild(bloqueRevision());
@@ -604,6 +642,7 @@
           seguro(llamar('verify', {}).then(function (r) { S.informe = r && r.informe; render(); }));
         }));
         agregar(cont, salida('Verificador', e.salidas && e.salidas.verificacion));
+        agregar(cont, bloqueFalla());
         cont.appendChild(ap('verificacion'));
         cont.appendChild(correccion());
         cont.appendChild(bloqueRevision());
@@ -629,7 +668,9 @@
     function correccion() {
       var e = S.estado;
       var tope = e.iteracion >= maxIter();
-      var nota = h(d, 'textarea', { rows: 2, placeholder: 'Qué quiere corregir (opcional)', value: '' });
+      var f = e.ultima_falla;
+      // con una prueba o verificacion fallida la correccion llega prellenada con su salida
+      var nota = h(d, 'textarea', { rows: 2, placeholder: 'Qué quiere corregir (opcional)', value: f ? textoFalla(f) : '' });
       return h(d, 'div', { cls: 'neven-creador-correccion' }, [
         tope ? aviso(maxReescrituras() - (e.reescrituras || 0) > 0
           ? 'Se alcanzó el tope de ' + maxIter() + ' correcciones de este diseño. Use «Cambiar nombre o librería» para reescribir (quedan ' +
@@ -752,7 +793,7 @@
       if (S.ocupado) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-aviso', texto: 'Esperando la respuesta del servidor' + detalleEspera() + '…' })); }
       if (S.nota) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-aviso', texto: S.nota })); }
       if (S.fase === 'activo') {
-        agregar(raiz, confirmacionRenombre()); agregar(raiz, confirmacionVolver()); agregar(raiz, avisoHuerfanas());
+        agregar(raiz, avisoNombre()); agregar(raiz, avisoIdentico()); agregar(raiz, confirmacionVolver()); agregar(raiz, avisoHuerfanas());
       }
       if (S.fase === 'inicio') {
         raiz.appendChild(aviso('El agente nunca decide ni instala por su cuenta: usted aprueba cada paso con un clic.'));
@@ -802,7 +843,7 @@
       S.estado = null; S.fase = 'inicio'; S.vistos = null; S.salida = {}; S.modal = null;
       S.preview = null; S.instalado = null; S.revertido = false; S.confirmaRollback = false;
       S.error = ''; S.rechazo = null; S.ocupado = false; S.nota = ''; S.libre = false; S.evaluado = false;
-      S.revision = false; S.confirmaRenombre = null; S.confirmaVolver = null; S.borradorNuevo = ''; S.conversion = null;
+      S.revision = false; S.nombreRechazado = null; S.confirmaVolver = null; S.borradorNuevo = ''; S.conversion = null;
       if (opts.alCambiar) { opts.alCambiar(null); }
       render();
       var f = opts.avisar || root.showToast;
@@ -814,6 +855,10 @@
     };
     self.sesion = function () { return S.estado ? S.estado.sesion : null; };
     self.pedirArchivos = function () { pedirAlAgente(PEDIR_ARCHIVOS); };
+    self.pedirArchivosConNombre = function () {
+      if (!S.estado || !S.estado.proc) { return; }
+      pedirAlAgente(textoPedirConNombre(S.estado.proc, S.nombreRechazado && S.nombreRechazado.propuesto));
+    };
     self.estado = function () { return S.estado; };
     self.cargarPaquete = function (p, o) {
       o = o || {};
@@ -825,25 +870,33 @@
         return Promise.reject(new Error('El motor de la propuesta no coincide con el aprobado (' + S.estado.motor +
           '). Para cambiar de motor use «Cambiar nombre o librería» y «Volver a Firma y motor».'));
       }
-      var cambia = !!S.estado.proc && p.proc !== S.estado.proc;
-      if (cambia && !o.confirmoRenombre) {
-        var ex = new Error('El nombre de la propuesta (' + p.proc + ') no coincide con el aprobado (' + S.estado.proc +
-          '). Confirme el cambio de nombre: se liberará ' + S.estado.proc + ' y se usará ' + p.proc + '.');
-        ex.code = 'requiere_confirmacion';
+      if (!!S.estado.proc && p.proc !== S.estado.proc) {
+        // El nombre de la sesion es autoritativo: nunca se renombra por lo que traiga el paquete.
+        var ex = new Error('El paquete del agente trae el nombre ' + p.proc + ' y esta sesión se llama ' + S.estado.proc +
+          '. No se cambió el nombre ni se preparó nada. Pulse «Pedir los archivos con el nombre ' + S.estado.proc + '».');
+        ex.code = 'nombre_distinto'; ex.esperado = S.estado.proc; ex.propuesto = p.proc;
+        S.nombreRechazado = { propuesto: p.proc };
+        S.nota = ex.message; render();
         return Promise.reject(ex);
       }
       S.vistos = null;
-      var previo = cambia ? llamar('renombrar', { proc: p.proc }) : Promise.resolve(null);
-      return previo.then(function () {
-        if (cambia) { olvidarDiseno('archivos'); }
-        return llamar('stage', { archivos: p.archivos });
-      }).then(function () {
+      return llamar('stage', { archivos: p.archivos }).then(function (r) {
         S.rechazo = null;
         S.revision = false;
+        S.nombreRechazado = null;
         var sobran = huerfanas();
-        return { mensaje: 'Archivos preparados en la carpeta de preparación. Revíselos en el panel.' +
-                          (sobran.length ? ' ' + textoHuerfanas(sobran) : '') };
+        var igual = !!(r && r.estado && r.estado.stage_identico);
+        S.nota = ''; render();
+        return { identico: igual,
+                 mensaje: (igual
+                   ? 'El agente devolvió los mismos archivos que ya estaban preparados: no cambió nada y no se gastó una corrección. Pídale que aplique los cambios acordados.'
+                   : 'Archivos preparados en la carpeta de preparación. Revíselos en el panel.') +
+                   (sobran.length ? ' ' + textoHuerfanas(sobran) : '') };
       }, function (e) {
+        if (e && e.code === 'nombre_no_permitido' && S.estado && S.estado.proc) {
+          S.nombreRechazado = { propuesto: p.proc };
+          e.esperado = S.estado.proc; e.propuesto = p.proc;
+        }
         // El servidor no guardo nada: se dice por que, en el panel y en el toast, y se ofrece pedir la correccion.
         var motivo = (e && e.message) || 'El servidor no aceptó los archivos.';
         var firma = huella(p);

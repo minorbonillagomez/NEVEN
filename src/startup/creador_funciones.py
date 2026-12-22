@@ -147,6 +147,9 @@ ANEXO_MODO_PANEL = (
     "- Nunca digas que escribiste, creaste o guardaste archivos ni indiques rutas donde estarían. "
     "Los archivos existen solo cuando el usuario pulsa «Preparar archivos» en la tarjeta del chat y "
     "el servidor los guarda en su carpeta de preparación.\n"
+    "- Si el usuario pregunta dónde están los archivos: existen solo después de «Preparar archivos», en "
+    "%USERPROFILE%\\NEVEN-funciones\\<nombre>\\, y el panel lo confirma; en C:\\NEVEN\\functions solo aparecen en el "
+    "último paso, cuando el usuario instala. Nunca digas que están «en functions» ni «en el disco» por tu cuenta.\n"
     "- Cuando el paso actual sea archivos, tu respuesta contiene un bloque neven-funcion-paquete con "
     "JSON válido y exactamente tres archivos (código, sidecar y prueba), sin preguntar antes si el "
     "usuario quiere que se preparen.\n"
@@ -405,6 +408,9 @@ class Sesion:
         self.carpeta = None
         self.huerfanas = []       # carpetas viejas de esta sesion que no se pudieron borrar
         self.conversion = None    # propuesta de 'Convertir a ASCII' pendiente de aprobar
+        self.ultima_falla = None  # ultima prueba/verificacion fallida {paso, proc, rc, salida}: sobrevive al restage
+        self.nombres_previos = []  # nombres que esta sesion ya descarto (el modelo puede seguir copiandolos)
+        self.stage_identico = False  # el ultimo stage devolvio exactamente los archivos ya preparados
         self.lock = threading.RLock()
 
 
@@ -466,6 +472,26 @@ def _resumen_salida(o):
             "agotado": o.get("agotado", False)}
 
 
+def _recortar_salida(t, limite=4000):
+    t = t if isinstance(t, str) else str(t)
+    return t if len(t) <= limite else t[:limite] + "\n[...recortado...]"
+
+
+def _recordar_falla(s, paso, out):
+    """Guarda la salida de la ultima prueba/verificacion fallida. Un exito del mismo paso la borra."""
+    if out.get("rc") == 0:
+        if s.ultima_falla and s.ultima_falla.get("paso") == paso:
+            s.ultima_falla = None
+        return
+    s.ultima_falla = {"paso": paso, "proc": s.proc, "rc": out.get("rc"),
+                      "salida": _recortar_salida(out.get("salida", "")),
+                      "agotado": bool(out.get("agotado", False)), "iteracion": s.iteraciones}
+
+
+def _salida_de_falla(f):
+    return "rc=%s\n%s" % (f.get("rc"), f.get("salida", ""))
+
+
 def vista(s):
     """Estado que se devuelve al cliente (lo que el servidor sabe, no lo que dijo el modelo)."""
     return {
@@ -475,6 +501,8 @@ def vista(s):
         "max_reescrituras": MAX_REESCRITURAS, "nube": s.nube, "carpeta": s.carpeta,
         "archivos": dict(s.hashes), "huerfanas": list(s.huerfanas), "instalada": getattr(s, "instalada", None),
         "salidas": {k: _resumen_salida(v) for k, v in s.salidas.items()},
+        "ultima_falla": dict(s.ultima_falla) if s.ultima_falla else None,
+        "stage_identico": bool(s.stage_identico), "nombres_previos": list(s.nombres_previos),
     }
 
 
@@ -928,9 +956,17 @@ def _descartar_paquete(s, cfg):
     s.mostrado = {}
     s.conversion = None
     s.carpeta = None
+    s.stage_identico = False
     for k in ("prueba", "verificacion"):
         s.salidas.pop(k, None)
     return liberada
+
+
+def _descartar_nombre(s, proc):
+    """Recuerda un nombre que la sesion dejo: el prompt se lo dice al modelo para que no lo reutilice."""
+    if proc and proc not in s.nombres_previos:
+        s.nombres_previos.append(proc)
+    s.stage_identico = False
 
 
 def _exigir_reescritura(s):
@@ -972,6 +1008,7 @@ def volver(s, destino, cfg):
             s.salidas.pop("entorno", None)
         if destino == "nombre":
             s.salidas.pop("nombre", None)
+            _descartar_nombre(s, s.proc)
             s.proc = None
             s.proc_libre = False
         if destino in ("nombre", "librerias", "firma"):
@@ -1006,6 +1043,7 @@ def renombrar(s, proc, cfg):
         viejo = s.proc
         con_paquete = bool(s.hashes)
         _descartar_paquete(s, cfg)
+        _descartar_nombre(s, viejo)
         s.proc = proc
         s.proc_libre = True
         s.salidas["nombre"] = out
@@ -1034,7 +1072,11 @@ def _mapear_archivos(s, archivos):
         por_nombre[a["nombre"]] = a.get("contenido")
     if set(por_nombre) != set(esp.values()):
         raise CreadorError(400, "nombre_no_permitido",
-                           "Los nombres deben ser exactamente: %s." % ", ".join(sorted(esp.values())))
+                           "Esta sesión se llama %s: los archivos deben llamarse exactamente %s. El servidor "
+                           "no cambia el nombre de la sesión por lo que traiga el paquete."
+                           % (s.proc, ", ".join(sorted(esp.values()))),
+                           {"proc_esperado": s.proc, "nombres": sorted(esp.values()),
+                            "recibidos": sorted(n for n in por_nombre if isinstance(n, str))[:6]})
     return esp, por_nombre
 
 def stage(s, archivos, cfg):
@@ -1060,6 +1102,19 @@ def stage(s, archivos, cfg):
         for clave, nombre in esp.items():
             listos[nombre] = _preparar_contenido(clave, nombre, por_nombre[nombre], s.proc, s.motor)
         carpeta = _carpeta_sesion(s, cfg, True)
+        nuevos = {n: sha256_bytes(d) for n, d in listos.items()}
+        if s.hashes and nuevos == s.hashes:
+            try:
+                _exigir_disco_igual(s, cfg)
+                identico = True
+            except CreadorError:
+                identico = False
+            if identico:
+                # El agente devolvio byte a byte lo ya preparado: no cambia nada ni gasta una correccion.
+                s.stage_identico = True
+                _log.info("[Creador] stage sesion=%s proc=%s IDENTICO a lo preparado (sin cambios, iteracion=%d) hashes=%s",
+                          str(s.id)[:8], s.proc, s.iteraciones, {n: h[:8] for n, h in nuevos.items()})
+                return dict(s.hashes)
         rc = os.path.realpath(carpeta)
         hashes = {}
         for nombre, datos in listos.items():
@@ -1078,10 +1133,11 @@ def stage(s, archivos, cfg):
         s.hashes = hashes
         s.mostrado = {}
         s.conversion = None
+        s.stage_identico = False
         s.iteraciones += 1
-        _log.info("[Creador] stage sesion=%s proc=%s reestage=%s iteracion=%d paso_previo=%s reemplaza=%s",
+        _log.info("[Creador] stage sesion=%s proc=%s reestage=%s iteracion=%d paso_previo=%s reemplaza=%s nuevos=%s",
                   str(s.id)[:8], s.proc, "si" if previo else "no", s.iteraciones, paso_previo,
-                  {n: h[:8] for n, h in previo.items()} or "-")
+                  {n: h[:8] for n, h in previo.items()} or "-", {n: h[:8] for n, h in hashes.items()})
         # el codigo cambio: lo posterior queda sin efecto y se vuelve a aprobar
         s.salidas.pop("prueba", None)
         s.salidas.pop("verificacion", None)
@@ -1204,6 +1260,7 @@ def verificar(s, cfg):
         out = _correr(args, tempfile.gettempdir(), TIMEOUT_VERIFICADOR_S)
         out["hashes"] = dict(s.hashes)
         s.salidas["verificacion"] = out
+        _recordar_falla(s, "verificacion", out)
         return out
 
 
@@ -1262,6 +1319,7 @@ def probar(s, confirmo_codigo, sha256, home, cfg):
             shutil.rmtree(tmp, ignore_errors=True)
         out["hashes"] = dict(s.hashes)
         s.salidas["prueba"] = out
+        _recordar_falla(s, "prueba", out)
         return out
 
 
@@ -1599,6 +1657,17 @@ def revertir(cfg, id_instalacion, confirmo):
 # Aprobacion por paso (solo el usuario, por clic)
 # ---------------------------------------------------------------------------
 
+def _motivo_no_ok(s, clave, titulo):
+    """Mensaje de un 409 *_no_ok: dice si se ejecuto sobre este codigo y trae la salida del servidor."""
+    o = s.salidas.get(clave)
+    if not o:
+        return "%s no se ejecutó sobre este código: ejecútela antes de aprobar." % titulo
+    if o.get("hashes") != s.hashes:
+        return "%s se ejecutó sobre otro código; ejecútela de nuevo." % titulo
+    cola = _recortar_salida((o.get("salida", "") or "").strip(), 1500)
+    return "%s falló (código de salida %s). Salida:\n%s" % (titulo, o.get("rc"), cola or "(sin salida)")
+
+
 def _salida_ok(s, clave, cfg):
     o = s.salidas.get(clave)
     if not o or o.get("rc") != 0 or o.get("hashes") != s.hashes:
@@ -1637,12 +1706,13 @@ def aprobar(s, paso, datos, cfg):
             _exigir_disco_igual(s, cfg)
         elif paso == "prueba":
             if not _salida_ok(s, "prueba", cfg):
-                raise CreadorError(409, "prueba_no_ok", "La prueba no terminó con éxito sobre este código.")
+                raise CreadorError(409, "prueba_no_ok", _motivo_no_ok(s, "prueba", "La prueba de referencia"),
+                                   {"salida": _resumen_salida(s.salidas.get("prueba"))})
             _exigir_disco_igual(s, cfg)
         elif paso == "verificacion":
             if not _salida_ok(s, "verificacion", cfg):
-                raise CreadorError(409, "verificacion_no_ok",
-                                   "El verificador no terminó con éxito sobre este código.")
+                raise CreadorError(409, "verificacion_no_ok", _motivo_no_ok(s, "verificacion", "El verificador"),
+                                   {"salida": _resumen_salida(s.salidas.get("verificacion"))})
             _exigir_disco_igual(s, cfg)
         s.aprobados.append(paso)
         s.paso = PASOS[PASOS.index(paso) + 1]
@@ -1686,6 +1756,40 @@ def _codigo_de_sesion(s, cfg):
     return "\n\n".join(partes)
 
 
+def _resumen_archivos(s):
+    """Una linea por archivo preparado: nombre, tamano, lineas y huella corta (lo que el servidor guardo)."""
+    if not (s.hashes and s.carpeta):
+        return ""
+    lineas = []
+    for nombre, h in s.hashes.items():
+        try:
+            with open(os.path.join(s.carpeta, nombre), "rb") as f:
+                b = f.read()
+            lineas.append("- %s: %d bytes, %d líneas, sha256 %s" % (nombre, len(b), b.count(b"\n") + 1, h[:8]))
+        except OSError:
+            lineas.append("- %s: sha256 %s (no se pudo leer)" % (nombre, h[:8]))
+    return "\n".join(lineas)
+
+
+def _seccion_nombre(s):
+    """Nombre vigente, nombres descartados y reglas de nombre: manda sobre lo que muestre la conversacion."""
+    L = ["## NOMBRE VIGENTE (lo informa el servidor; manda sobre la conversación)"]
+    L.append("nombre_vigente: %s" % (s.proc or "(sin elegir)"))
+    if s.proc and s.motor in MOTORES:
+        L.append("archivos_exactos: %s" % ", ".join(sorted(nombres_esperados(s.proc, s.motor).values())))
+    if s.nombres_previos:
+        L.append("nombres_descartados_en_esta_sesion: %s" % ", ".join(s.nombres_previos))
+    L.append("- En el campo proc del bloque y en los tres nombres de archivo usa EXACTAMENTE el nombre vigente. "
+             "El servidor rechaza cualquier otro nombre y no renombra la sesión: el nombre lo decide el usuario.")
+    L.append("- Si en la conversación aparece un paquete anterior con otro nombre (o con este), es una versión vieja. "
+             "No lo copies: rehaz el paquete con el nombre vigente y aplica TODOS los cambios que el usuario pidió "
+             "o acordó después. Devolver los mismos archivos sin esos cambios no sirve y el panel lo avisa.")
+    if s.stage_identico:
+        L.append("- AVISO: el último paquete que devolviste era idéntico, byte a byte, al ya preparado. "
+                 "No cambió nada: aplica ahora los cambios pedidos.")
+    return "\n".join(L)
+
+
 def componer_prompt_creacion(s, prompts_dir, context="", cfg=None):
     """Prompt de sistema del modo creacion. Lee solo estado del servidor, nunca del cliente."""
     import skill_loader  # type: ignore
@@ -1709,6 +1813,10 @@ def componer_prompt_creacion(s, prompts_dir, context="", cfg=None):
         "reescrituras_usadas: %d de %d" % (s.reescrituras, MAX_REESCRITURAS),
     ]
     partes.append("## ESTADO DEL FLUJO (lo informa el servidor)\n" + "\n".join(estado))
+    partes.append(_seccion_nombre(s))
+    if s.pedido or s.firma:
+        partes.append("## PEDIDO Y FIRMA APROBADOS\n" + delimitar_no_confiable(
+            "pedido_y_firma", "pedido: %s\nfirma: %s" % (s.pedido or "-", s.firma or "-")))
     salidas = []
     for clave in ("nombre", "entorno", "prueba", "verificacion"):
         o = s.salidas.get(clave)
@@ -1717,8 +1825,16 @@ def componer_prompt_creacion(s, prompts_dir, context="", cfg=None):
                                                   "rc=%s\n%s" % (o.get("rc"), o.get("salida", ""))))
     if salidas:
         partes.append("## SALIDAS DEL SERVIDOR\n" + "\n\n".join(salidas))
+    f = s.ultima_falla
+    if f:
+        partes.append("## ÚLTIMA FALLA DE %s (paquete %s, salida del servidor)\n%s\nCorrige la causa de esta falla "
+                      "y entrega el paquete completo." % (
+                          "LA PRUEBA DE REFERENCIA" if f.get("paso") == "prueba" else "LA VERIFICACIÓN",
+                          f.get("proc") or "-", delimitar_no_confiable("salida_falla_" + str(f.get("paso")),
+                                                                         _salida_de_falla(f))))
     codigo = _codigo_de_sesion(s, cfg)
     if codigo:
+        partes.append("## RESUMEN DE LOS ARCHIVOS PREPARADOS (iteración %d)\n%s" % (s.iteraciones, _resumen_archivos(s)))
         partes.append("## ARCHIVOS PREPARADOS\n" + delimitar_no_confiable("codigo_de_sesion", codigo))
     if context:
         partes.append("## CONTEXTO COMPARTIDO POR EL USUARIO\n" + delimitar_no_confiable("celdas", context))

@@ -6,7 +6,7 @@
   <title>NEVEN Studio</title>
   <script src="neven-auth.js"></script>
   <script src="html-sandbox.js?v=20260926"></script>
-<script src="creador-funciones.js?v=20261221fixes"></script>
+<script src="creador-funciones.js?v=20261222nombre"></script>
   <link rel="stylesheet" href="taskpane.css?v=20260925113746">
   <!-- Office.js para integracion con Excel -->
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
@@ -5815,9 +5815,16 @@ function initAITab() {
       NEVENCreador.crearApi(function (u, o) { return fetch(u, o); }, API),
       { enviarAlChat: function (texto) { _aiAddMessage('user', texto); _aiCallLLM({}); },
         avisar: function (t) { if (typeof showToast === 'function') { showToast(t); } },
+        // Cada sesion de Crear funcion arranca su propia conversacion: el historial de la sesion anterior
+        // (con paquetes de otro nombre) ya no se envia al modelo ni se ofrece en "Preparar de la ultima respuesta".
+        alCambiar: function (estado) {
+          var sid = estado ? estado.sesion : null;
+          if (sid && sid !== _aiState.creadorSesion) { _aiState.creadorDesde = _aiState.messages.length; }
+          _aiState.creadorSesion = sid;
+        },
         ultimoMotivo: function () { return _aiState.motivoUltima || ''; },
         ultimaRespuesta: function () {
-          for (var i = _aiState.messages.length - 1; i >= 0; i--) {
+          for (var i = _aiState.messages.length - 1; i >= (_aiState.creadorDesde || 0); i--) {
             if (_aiState.messages[i].role === 'assistant') { return _aiState.messages[i].content; }
           }
           return '';
@@ -6274,6 +6281,10 @@ function _aiCallLLM(extra) {
     messages: _aiState.messages.slice(),  // copia del historial
     context:  _aiState.context,
   };
+  // Con una sesion de Crear funcion activa solo viaja la conversacion de ESA sesion.
+  if (window._aiCreadorPanel && window._aiCreadorPanel.sesion() && _aiState.creadorDesde) {
+    payload.messages = _aiState.messages.slice(Math.min(_aiState.creadorDesde, _aiState.messages.length));
+  }
   if (extra.prompt_id) { payload.prompt_id = extra.prompt_id; }
   if (extra.agent_id) { payload.agent_id = extra.agent_id; }
   // Modo creacion: solo con una sesion del servidor ya iniciada (y aceptada, si el perfil es de nube)
@@ -6666,6 +6677,7 @@ function _showRagSourcesPopup(sources) {
 
 function _aiClear() {
   _aiState.messages   = [];
+  _aiState.creadorDesde = 0;
   _aiState.tokenAccum = 0;
   _aiState.context    = '';
   document.getElementById('ai-chat-history').innerHTML = '';
