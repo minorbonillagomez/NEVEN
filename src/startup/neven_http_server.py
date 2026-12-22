@@ -2974,6 +2974,9 @@ class NEVENHandler(BaseHTTPRequestHandler):
         elif accion == "renombrar":
             C.renombrar(s, body.get("proc"), _config)
             self._send_json({"status": "ok", "libre": s.proc_libre, "estado": C.vista(s)})
+        elif accion == "limpiar":
+            C.limpiar_huerfanas(s, _config)
+            self._send_json({"status": "ok", "estado": C.vista(s)})
         elif accion == "volver":
             C.volver(s, body.get("a"), _config)
             self._send_json({"status": "ok", "estado": C.vista(s)})
@@ -3002,7 +3005,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
             self._send_json({"status": "ok", "ok": out.get("rc") == 0, "resultado": C._resumen_salida(out),
                              "estado": C.vista(s)})
         elif accion == "cancelar":
-            C.cancelar(s)
+            C.cancelar(s, _config)
             self._send_json({"status": "ok"})
         else:
             raise C.CreadorError(404, "ruta_desconocida", "Ruta desconocida.")

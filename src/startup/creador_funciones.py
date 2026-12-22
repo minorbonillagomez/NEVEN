@@ -370,6 +370,7 @@ class Sesion:
         self.mostrado = {}        # nombre -> sha256 de lo que el cliente pidio ver
         self.salidas = {}         # paso -> {rc, salida, tiempo_s, agotado, hashes}
         self.carpeta = None
+        self.huerfanas = []       # carpetas viejas de esta sesion que no se pudieron borrar
         self.lock = threading.RLock()
 
 
@@ -409,9 +410,14 @@ def iniciar(nube, acepta_nube):
     return s
 
 
-def cancelar(s):
+def cancelar(s, cfg=None):
     with _SESIONES_LOCK:
         SESIONES.pop(s.id, None)
+    if cfg is not None and s.huerfanas:
+        try:
+            limpiar_huerfanas(s, cfg)   # ultimo intento con las carpetas viejas de esta sesion
+        except Exception:
+            _log.warning("[Creador] no se pudo limpiar al cancelar", exc_info=True)
 
 
 def reiniciar_sesiones():
@@ -433,7 +439,7 @@ def vista(s):
         "proc": s.proc, "motor": s.motor, "iteracion": s.iteraciones,
         "max_iteraciones": MAX_ITERACIONES, "reescrituras": s.reescrituras,
         "max_reescrituras": MAX_REESCRITURAS, "nube": s.nube, "carpeta": s.carpeta,
-        "archivos": dict(s.hashes), "instalada": getattr(s, "instalada", None),
+        "archivos": dict(s.hashes), "huerfanas": list(s.huerfanas), "instalada": getattr(s, "instalada", None),
         "salidas": {k: _resumen_salida(v) for k, v in s.salidas.items()},
     }
 
@@ -628,40 +634,103 @@ def _preparar_contenido(clave, nombre, contenido, proc, motor):
     return datos
 
 
-def _liberar_staging(s, cfg):
-    """Borra la carpeta de preparacion PROPIA de la sesion (solo los archivos esperados y el marcador).
-    Nunca toca functions\\. Devuelve la ruta liberada o None. No sigue enlaces ni borra carpetas ajenas."""
-    if not s.proc:
-        return None
-    carpeta = os.path.join(staging_root(cfg), s.proc)
+def _marcar_huerfana(s, carpeta):
+    if carpeta not in s.huerfanas:
+        s.huerfanas.append(carpeta)
+
+
+def _borrar_carpeta_propia(s, cfg, carpeta, proc):
+    """Borra una carpeta de preparacion que lleva el marcador de ESTA sesion (solo los archivos esperados
+    de `proc` y el marcador). Devuelve 'liberada', 'nada' (no existe o no es de esta sesion) o 'fallo'
+    (es propia pero no se pudo quitar: queda registrada en s.huerfanas). Nunca toca functions\\ ni
+    carpetas sin marcador, ni sigue enlaces."""
     if not os.path.lexists(carpeta):
-        return None
+        if carpeta in s.huerfanas:
+            s.huerfanas.remove(carpeta)
+        return "nada"
     if _es_enlace(carpeta) or not os.path.isdir(carpeta) or _marcador_de(carpeta) != s.id:
         _log.warning("[Creador] staging no liberado (no es de esta sesion): %s", carpeta)
-        return None
+        return "nada"
     rr = os.path.realpath(staging_root(cfg))
     rc = os.path.realpath(carpeta)
     if os.path.commonpath([rr, rc]) != rr or rc == rr:
-        return None
-    nombres = set(s.hashes)
+        return "nada"
+    nombres = set(s.hashes) if proc == s.proc else set()
     for motor in MOTORES:
-        nombres.update(nombres_esperados(s.proc, motor).values())
-    nombres.add(MARCADOR)
+        nombres.update(nombres_esperados(proc, motor).values())
+    fallo = False
     for nombre in nombres:
         p = os.path.join(carpeta, nombre)
         if os.path.lexists(p) and not _es_enlace(p) and os.path.isfile(p):
             try:
                 os.remove(p)
             except OSError:
-                pass
+                fallo = True
     try:
+        restos = [n for n in os.listdir(carpeta) if n != MARCADOR]
+    except OSError:
+        restos = ["?"]
+    if fallo or restos:
+        # se conserva el marcador: la carpeta sigue siendo de esta sesion y se puede limpiar despues
+        _log.warning("[Creador] staging no liberado, quedan archivos (%s): %s", ", ".join(restos) or "-", carpeta)
+        _marcar_huerfana(s, carpeta)
+        return "fallo"
+    marca = os.path.join(carpeta, MARCADOR)
+    copia = None
+    try:
+        with open(marca, "rb") as f:
+            copia = f.read()
+        os.remove(marca)
         os.rmdir(carpeta)
     except OSError:
-        _log.warning("[Creador] staging con archivos ajenos, no se borra la carpeta: %s", carpeta)
-        return None
+        try:
+            if copia is not None and os.path.isdir(carpeta) and not os.path.lexists(marca):
+                with open(marca, "wb") as f:
+                    f.write(copia)
+        except OSError:
+            pass
+        _log.warning("[Creador] staging no se pudo borrar: %s", carpeta)
+        _marcar_huerfana(s, carpeta)
+        return "fallo"
+    if carpeta in s.huerfanas:
+        s.huerfanas.remove(carpeta)
     _log.info("[Creador] staging liberado %s", carpeta)
-    return carpeta
+    return "liberada"
 
+
+def _liberar_staging(s, cfg):
+    """Borra la carpeta de preparacion PROPIA de la sesion. Nunca toca functions\\. Devuelve la ruta
+    liberada o None (si no habia, no era propia o no se pudo: en ese caso queda en s.huerfanas)."""
+    if not s.proc:
+        return None
+    carpeta = os.path.join(staging_root(cfg), s.proc)
+    return carpeta if _borrar_carpeta_propia(s, cfg, carpeta, s.proc) == "liberada" else None
+
+
+def _huerfanas_propias(s, cfg):
+    """Carpetas de preparacion con el marcador de esta sesion que ya no usa (registradas o halladas)."""
+    root = staging_root(cfg)
+    actual = os.path.join(root, s.proc) if s.proc else None
+    halladas = [c for c in s.huerfanas if os.path.lexists(c)]
+    try:
+        for n in sorted(os.listdir(root)):
+            c = os.path.join(root, n)
+            if c not in halladas and not _es_enlace(c) and os.path.isdir(c) and _marcador_de(c) == s.id:
+                halladas.append(c)
+    except OSError:
+        pass
+    return [c for c in halladas if c != actual or not s.hashes]
+
+
+def limpiar_huerfanas(s, cfg):
+    """Reintenta borrar las carpetas viejas de esta sesion que no se pudieron liberar. Solo las que llevan
+    el marcador de la sesion. Devuelve la vista; s.huerfanas lista las que siguen sin poder borrarse."""
+    with s.lock:
+        for c in _huerfanas_propias(s, cfg):
+            _borrar_carpeta_propia(s, cfg, c, os.path.basename(c))
+        s.huerfanas = [c for c in s.huerfanas if os.path.lexists(c)]
+        _log.info("[Creador] limpiar sesion=%s pendientes=%d", str(s.id)[:8], len(s.huerfanas))
+        return vista(s)
 
 def _descartar_paquete(s, cfg):
     """Quita el paquete preparado (archivos, hashes y salidas) y su carpeta de preparacion propia."""
@@ -766,6 +835,8 @@ def stage(s, archivos, cfg):
             raise CreadorError(409, "paso_fuera_de_orden", "Primero apruebe nombre y firma.")
         if not s.proc or not s.proc_libre or s.motor not in MOTORES:
             raise CreadorError(409, "falta_nombre_o_motor", "Falta el nombre o el motor aprobados.")
+        if s.huerfanas:
+            limpiar_huerfanas(s, cfg)   # reintento: carpetas viejas propias que no se pudieron borrar
         if s.iteraciones >= MAX_ITERACIONES:
             if s.reescrituras < MAX_REESCRITURAS:
                 raise CreadorError(409, "tope_iteraciones",

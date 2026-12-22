@@ -198,7 +198,7 @@
     var d = doc(opts);
     var S = { fase: 'inicio', info: null, estado: null, error: '', salida: {}, vistos: null, paquete: null,
               ocupado: false, modal: null, aviso: '', nota: '', revision: false, confirmaRenombre: null,
-              borradorNuevo: '' };
+              confirmaVolver: null, borradorNuevo: '' };
     var self = {};
 
     function maxIter() { return (S.estado && S.estado.max_iteraciones) || (S.info && S.info.max_iteraciones) || 3; }
@@ -207,7 +207,7 @@
     /** Lo que el panel recuerda de un diseno que ya no vale (se llama tras renombrar o volver). */
     function olvidarDiseno(destino) {
       S.vistos = null; S.informe = null; S.preview = null; S.rechazo = null; S.modal = null; S.revision = false;
-      S.confirmaRenombre = null; delete S.salida.prueba; delete S.salida.verificacion;
+      S.confirmaRenombre = null; S.confirmaVolver = null; delete S.salida.prueba; delete S.salida.verificacion;
       if (destino === 'nombre') { S.libre = false; delete S.salida.nombre; }
       if (destino === 'nombre' || destino === 'librerias') { S.evaluado = false; delete S.salida.entorno; }
     }
@@ -298,13 +298,54 @@
         boton('Cancelar', function () { S.confirmaRenombre = null; render(); })
       ]);
     }
+    function huerfanas() { return (S.estado && S.estado.huerfanas) || []; }
+    /** Texto para el usuario cuando el servidor no pudo borrar la carpeta de preparación anterior. */
+    function textoHuerfanas(lista) {
+      return 'No se pudo borrar la carpeta de preparación anterior: ' + lista.join('; ') +
+        '. Ciérrela si está abierta en otro programa o revise si guarda archivos suyos, y pulse «Quitar carpetas sobrantes». No está en la carpeta functions.';
+    }
     /** Renombrar o volver atras: el servidor libera el nombre viejo y reemplaza los archivos de esta sesión. */
     function rehacer(accion, cuerpo, destino, mensaje) {
       return seguro(llamar(accion, cuerpo).then(function (r) {
         if (!r) { return; }
         olvidarDiseno(destino);
-        avisar(mensaje);
+        var sobran = huerfanas();
+        avisar(mensaje + (sobran.length ? ' ' + textoHuerfanas(sobran) : ''));
       }));
+    }
+    /** Volver a Nombre, Librerías o Firma con paquete preparado gasta una reescritura: se pide confirmar antes. */
+    function pedirVolver(accion, cuerpo, destino, mensaje) {
+      if (!hayPaquete()) { rehacer(accion, cuerpo, destino, mensaje); return; }
+      S.confirmaVolver = { accion: accion, cuerpo: cuerpo, destino: destino, mensaje: mensaje };
+      S.nota = ''; render();
+    }
+    function confirmacionVolver() {
+      var v = S.confirmaVolver;
+      if (!v || !S.estado) { return null; }
+      var quedan = maxReescrituras() - (S.estado.reescrituras || 0);
+      return h(d, 'div', { cls: 'neven-creador-aviso neven-creador-confirma-volver' }, [
+        h(d, 'div', { texto: 'Volver descarta los archivos preparados y consume 1 reescritura: quedan ' + quedan + ' de ' +
+          maxReescrituras() + ' y después de esta quedarán ' + Math.max(quedan - 1, 0) + '. Si no quiere cambiar nada, cancele.' }),
+        boton('Confirmar y volver', function () {
+          var x = S.confirmaVolver; S.confirmaVolver = null;
+          rehacer(x.accion, x.cuerpo, x.destino, x.mensaje);
+        }),
+        boton('Cancelar', function () { S.confirmaVolver = null; render(); })
+      ]);
+    }
+    function avisoHuerfanas() {
+      var sobran = huerfanas();
+      if (!sobran.length) { return null; }
+      return h(d, 'div', { cls: 'neven-creador-aviso neven-creador-huerfanas' }, [
+        h(d, 'div', { texto: textoHuerfanas(sobran) }),
+        boton('Quitar carpetas sobrantes', function () {
+          seguro(llamar('limpiar', {}).then(function (r) {
+            if (!r) { return; }
+            var quedan = huerfanas();
+            avisar(quedan.length ? 'Siguen sin poder borrarse: ' + quedan.join('; ') : 'Carpetas sobrantes quitadas.');
+          }));
+        })
+      ]);
     }
     function revision() {
       var e = S.estado;
@@ -331,13 +372,13 @@
           '). Pida al agente los archivos con el nombre nuevo y pulse «Preparar archivos».');
       }));
       cont.appendChild(boton('Volver a Librerías', function () {
-        rehacer('volver', { a: 'librerias' }, 'librerias', 'Volvió al paso Librerías: evalúe la librería nueva y apruebe de nuevo.');
+        pedirVolver('volver', { a: 'librerias' }, 'librerias', 'Volvió al paso Librerías: evalúe la librería nueva y apruebe de nuevo.');
       }));
       cont.appendChild(boton('Volver a Firma y motor', function () {
-        rehacer('volver', { a: 'firma' }, 'firma', 'Volvió al paso Firma y motor.');
+        pedirVolver('volver', { a: 'firma' }, 'firma', 'Volvió al paso Firma y motor.');
       }));
       cont.appendChild(boton('Volver al Nombre', function () {
-        rehacer('volver', { a: 'nombre' }, 'nombre', 'Volvió al paso Nombre: el nombre anterior quedó libre.');
+        pedirVolver('volver', { a: 'nombre' }, 'nombre', 'Volvió al paso Nombre: el nombre anterior quedó libre.');
       }));
       cont.appendChild(boton('Cancelar', function () { S.revision = false; render(); }));
       return cont;
@@ -579,7 +620,9 @@
       if (S.error) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-error', texto: S.error })); }
       if (S.ocupado) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-aviso', texto: 'Esperando la respuesta del servidor…' })); }
       if (S.nota) { raiz.appendChild(h(d, 'div', { cls: 'neven-creador-aviso', texto: S.nota })); }
-      if (S.fase === 'activo') { agregar(raiz, confirmacionRenombre()); }
+      if (S.fase === 'activo') {
+        agregar(raiz, confirmacionRenombre()); agregar(raiz, confirmacionVolver()); agregar(raiz, avisoHuerfanas());
+      }
       if (S.fase === 'inicio') {
         raiz.appendChild(aviso('El agente nunca decide ni instala por su cuenta: usted aprueba cada paso con un clic.'));
         raiz.appendChild(boton('Crear función NEVEN', function () { self.comenzar(); }));
@@ -628,7 +671,7 @@
       S.estado = null; S.fase = 'inicio'; S.vistos = null; S.salida = {}; S.modal = null;
       S.preview = null; S.instalado = null; S.revertido = false; S.confirmaRollback = false;
       S.error = ''; S.rechazo = null; S.ocupado = false; S.nota = ''; S.libre = false; S.evaluado = false;
-      S.revision = false; S.confirmaRenombre = null; S.borradorNuevo = '';
+      S.revision = false; S.confirmaRenombre = null; S.confirmaVolver = null; S.borradorNuevo = '';
       if (opts.alCambiar) { opts.alCambiar(null); }
       render();
       var f = opts.avisar || root.showToast;
@@ -666,7 +709,9 @@
       }).then(function () {
         S.rechazo = null;
         S.revision = false;
-        return { mensaje: 'Archivos preparados en la carpeta de preparación. Revíselos en el panel.' };
+        var sobran = huerfanas();
+        return { mensaje: 'Archivos preparados en la carpeta de preparación. Revíselos en el panel.' +
+                          (sobran.length ? ' ' + textoHuerfanas(sobran) : '') };
       }, function (e) {
         // El servidor no guardo nada: se dice por que, en el panel y en el toast, y se ofrece pedir la correccion.
         var motivo = (e && e.message) || 'El servidor no aceptó los archivos.';

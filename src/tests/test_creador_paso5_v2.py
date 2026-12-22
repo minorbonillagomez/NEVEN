@@ -73,7 +73,7 @@ def test_stage_crea_la_carpeta_de_preparacion_y_se_registra(creador_live, runner
     assert st == 200, js
     assert L["staging"].is_dir() and os.path.isfile(os.path.join(js["carpeta"], "usr_MiFuncion.py"))
     assert os.path.commonpath([str(L["staging"]), js["carpeta"]]) == str(L["staging"])
-    msgs = _mensajes(caplog, lambda ms: any(m.startswith("[Creador] stage sesion=") for m in ms))
+    msgs = _mensajes(caplog, lambda ms: any(m.startswith("[Creador] stage sesion=" + sid[:8] + " ok") for m in ms))
     assert any(m.startswith("[Creador] stage: 3 archivos en ") for m in msgs)
     assert any(m.startswith("[Creador] stage sesion=" + sid[:8] + " ok") for m in msgs)
 def test_aprobar_y_cancelar_dejan_rastro_sin_filtrar_el_id_completo(creador_live, runner_falso, caplog):

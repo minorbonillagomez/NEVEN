@@ -372,8 +372,74 @@ def test_liberar_staging_no_borra_archivos_que_no_son_de_la_sesion(creador_live,
     (carpeta / "notas_del_autor.txt").write_text("mis notas\n", encoding="utf-8")
     assert _post(L, "renombrar", sesion=sid, proc="Otra")[0] == 200
     assert (carpeta / "notas_del_autor.txt").is_file()
-    assert not (carpeta / "usr_MiFuncion.py").exists() and not (carpeta / C.MARCADOR).exists()
+    # los archivos propios se borran; el marcador se conserva y la carpeta se avisa como pendiente
+    assert not (carpeta / "usr_MiFuncion.py").exists() and (carpeta / C.MARCADOR).is_file()
+    assert C.vista(C.SESIONES[sid])["huerfanas"] == [str(carpeta)]
 
+
+# -- carpeta vieja que no se puede liberar (aviso y limpieza) -------------------------------------------
+def test_si_no_se_puede_borrar_la_carpeta_vieja_se_avisa_con_la_ruta_y_limpiar_la_quita(creador_live, runner_falso, monkeypatch):
+    L = creador_live
+    sid = L["avanzar"]("prueba")
+    carpeta = L["staging"] / "MiFuncion"
+    real_rmdir = os.rmdir
+
+    def rmdir_falla(p, *a, **k):
+        if os.path.normpath(str(p)) == os.path.normpath(str(carpeta)):
+            raise PermissionError("en uso")
+        return real_rmdir(p, *a, **k)
+    monkeypatch.setattr(os, "rmdir", rmdir_falla)
+    js = _ok(L, "renombrar", sid, proc="Otra")
+    assert js["estado"]["huerfanas"] == [str(carpeta)]           # la ruta llega al cliente
+    assert carpeta.is_dir() and (carpeta / C.MARCADOR).is_file()    # el marcador propio se conserva
+    assert not (carpeta / "usr_MiFuncion.py").exists()
+    monkeypatch.setattr(os, "rmdir", real_rmdir)
+    js = _ok(L, "limpiar", sid)
+    assert js["estado"]["huerfanas"] == [] and not carpeta.exists()
+
+
+def test_stage_y_cancelar_reintentan_la_limpieza_de_carpetas_propias(creador_live, runner_falso, monkeypatch):
+    L = creador_live
+    sid = L["avanzar"]("prueba")
+    carpeta = L["staging"] / "MiFuncion"
+    (carpeta / "notas.txt").write_text("mias\n", encoding="utf-8")
+    _ok(L, "renombrar", sid, proc="Otra")
+    assert C.vista(C.SESIONES[sid])["huerfanas"] == [str(carpeta)]
+    (carpeta / "notas.txt").unlink()                              # el autor libera la carpeta
+    st, js, _ = _stage(L, sid, proc="Otra")
+    assert st == 200 and js["estado"]["huerfanas"] == [] and not carpeta.exists()
+
+
+def test_limpiar_no_borra_carpetas_sin_marcador_ni_de_otra_sesion(creador_live, runner_falso):
+    L = creador_live
+    sid = L["avanzar"]("prueba")
+    s = C.SESIONES[sid]
+    sin_marca = L["staging"] / "SinMarca"
+    sin_marca.mkdir()
+    (sin_marca / "usr_SinMarca.py").write_text("x = 1\n", encoding="utf-8")
+    ajena = L["staging"] / "Ajena"
+    ajena.mkdir()
+    (ajena / C.MARCADOR).write_text(json.dumps({"sesion": "otra"}), encoding="utf-8")
+    s.huerfanas = [str(sin_marca), str(ajena)]                    # aunque algo las registrara por error
+    js = _ok(L, "limpiar", sid)
+    assert (sin_marca / "usr_SinMarca.py").is_file() and (ajena / C.MARCADOR).is_file()
+    assert js["estado"]["huerfanas"] == [str(sin_marca), str(ajena)] or js["estado"]["huerfanas"] == []
+    # y no escribe ni borra nada en functions
+    antes = _snap(L["functions"])
+    _ok(L, "limpiar", sid)
+    assert _snap(L["functions"]) == antes
+
+
+def test_limpiar_encuentra_carpetas_con_el_marcador_de_la_sesion_sin_registro(creador_live, runner_falso):
+    L = creador_live
+    sid = L["avanzar"]("prueba")
+    vieja = L["staging"] / "Vieja"
+    vieja.mkdir()
+    (vieja / C.MARCADOR).write_text(json.dumps({"sesion": sid}), encoding="utf-8")
+    (vieja / "usr_Vieja.py").write_text("x = 1\n", encoding="utf-8")
+    js = _ok(L, "limpiar", sid)
+    assert not vieja.exists() and js["estado"]["huerfanas"] == []
+    assert (L["staging"] / "MiFuncion" / "usr_MiFuncion.py").is_file()   # la preparacion actual no se toca
 
 # -- registro ------------------------------------------------------------------------------------------
 

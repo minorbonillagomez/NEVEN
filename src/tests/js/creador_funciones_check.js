@@ -657,6 +657,8 @@ async function caso(nombre, fn) {
       cont.boton('Crear función NEVEN').click(); await vaciarCola();
       cont.boton('Cambiar nombre o librería').click(); await vaciarCola();
       cont.boton(boton).click(); await vaciarCola();
+      assert.strictEqual(api.calls.filter((c) => c[0] === 'volver').length, 0, 'antes de confirmar no se llama');
+      cont.boton('Confirmar y volver').click(); await vaciarCola();
       const v = api.calls.filter((c) => c[0] === 'volver');
       assert.strictEqual(v.length, 1, boton); assert.strictEqual(v[0][1].a, destino);
       assert.ok(cont.textContent.indexOf('← paso actual') >= 0);
@@ -690,5 +692,45 @@ async function caso(nombre, fn) {
     assert.strictEqual(b.cont.botones('Renombrar').length, 0, 'sin reescrituras el formulario no se abre');
     assert.ok(b.cont.textContent.indexOf('tope de 3 reescrituras') >= 0);
   });
-  console.log('\n' + casos + ' casos OK');
+  await caso('revision: volver con paquete pide confirmar y dice cuantas reescrituras quedan; cancelar no gasta; sin paquete no pide', async () => {
+    const api = apiFalsa({ estado: { paso: 'verificacion', proc: 'Derivar', motor: 'R', reescrituras: 1, archivos: conPaquete } });
+    const cont = new Nodo('div');
+    M.crearPanel(cont, api, { document: documento, avisar: () => {}, enviarAlChat: () => {} });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    cont.boton('Cambiar nombre o librería').click(); await vaciarCola();
+    cont.boton('Volver a Librerías').click(); await vaciarCola();
+    assert.ok(cont.textContent.indexOf('consume 1 reescritura: quedan 2 de 3 y después de esta quedarán 1') >= 0);
+    cont.boton('Cancelar').click(); await vaciarCola();
+    assert.strictEqual(api.calls.filter((c) => c[0] === 'volver').length, 0);
+    assert.strictEqual(cont.textContent.indexOf('consume 1 reescritura'), -1);
+    const sin = apiFalsa({ estado: { paso: 'archivos', proc: 'Derivar', motor: 'R', archivos: {} },
+      respuestas: { volver: (c) => ({ estado: estadoBase({ paso: c.a, proc: 'Derivar', motor: null }) }) } });
+    const c2 = new Nodo('div');
+    M.crearPanel(c2, sin, { document: documento, avisar: () => {}, enviarAlChat: () => {} });
+    c2.boton('Crear función NEVEN').click(); await vaciarCola();
+    c2.boton('Cambiar nombre o librería').click(); await vaciarCola();
+    c2.boton('Volver a Librerías').click(); await vaciarCola();
+    assert.strictEqual(sin.calls.filter((c) => c[0] === 'volver').length, 1, 'sin paquete no cuesta y no pide confirmar');
+  });
+  await caso('revision: si el servidor no pudo borrar la carpeta vieja, el panel y el toast muestran la ruta y se ofrece quitarla', async () => {
+    const ruta = 'C:\\NEVEN\\staging\\Derivar';
+    const toasts2 = [];
+    const api = apiFalsa({ estado: { paso: 'prueba', proc: 'Derivar', motor: 'R', archivos: conPaquete },
+      respuestas: {
+        renombrar: () => ({ libre: true, estado: estadoBase({ paso: 'archivos', proc: 'Otra', motor: 'R', reescrituras: 1, huerfanas: [ruta] }) }),
+        limpiar: () => ({ estado: estadoBase({ paso: 'archivos', proc: 'Otra', motor: 'R', reescrituras: 1, huerfanas: [] }) })
+      } });
+    const cont = new Nodo('div');
+    M.crearPanel(cont, api, { document: documento, avisar: (t) => toasts2.push(t), enviarAlChat: () => {} });
+    cont.boton('Crear función NEVEN').click(); await vaciarCola();
+    cont.boton('Cambiar nombre o librería').click(); await vaciarCola();
+    cont.todos().filter((n) => n.tag === 'input' && n.attrs.placeholder === 'NuevoNombre')[0].value = 'Otra';
+    cont.boton('Renombrar').click(); await vaciarCola();
+    assert.ok(toasts2.some((t) => t.indexOf(ruta) >= 0 && t.indexOf('No se pudo borrar la carpeta de preparación anterior') >= 0));
+    assert.ok(cont.textContent.indexOf(ruta) >= 0);
+    cont.boton('Quitar carpetas sobrantes').click(); await vaciarCola();
+    assert.strictEqual(api.calls.filter((c) => c[0] === 'limpiar').length, 1);
+    assert.strictEqual(cont.botones('Quitar carpetas sobrantes').length, 0);
+    assert.ok(toasts2.some((t) => t.indexOf('Carpetas sobrantes quitadas') >= 0));
+  });  console.log('\n' + casos + ' casos OK');
 })().catch((e) => { console.error('FALLA:', e && e.stack || e); process.exit(1); });
