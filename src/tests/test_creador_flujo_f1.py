@@ -427,3 +427,66 @@ def test_runner_real_usa_lista_sin_shell(monkeypatch):
 def test_runner_real_corta_por_tiempo_limite(tmp_path):
     out = C._runner_real([C.sys.executable, "-c", "import time; time.sleep(30)"], cwd=str(tmp_path), timeout=1)
     assert out["agotado"] is True and out["rc"] == -1 and "tiempo límite" in out["salida"]
+
+
+# ── Inventario de librerias: log y salida del paso entorno ───────────────────
+def test_entorno_con_lista_vacia_devuelve_inventario_y_loguea_conteos(creador_live, runner_falso, caplog):
+    L = creador_live
+    sid = L["avanzar"]("librerias")
+    salida = {"motores": {
+        "R": {"ejecutable": "C:/R/bin/Rscript.exe", "paquetes": {}, "total": 2,
+              "inventario": [{"nombre": "MASS", "version": "7", "origen": "L"}, {"nombre": "car", "version": "3", "origen": "L"}]},
+        "J": {"ejecutable": "julia.exe", "paquetes": {}, "total": 1, "inventario": [{"nombre": "DataFrames"}]},
+        "P": {"ejecutable": "python.exe", "paquetes": {}, "total": 3, "inventario": [{"nombre": "numpy"}]}}}
+    runner_falso["respuestas"]["evaluar_entorno.py"] = {"rc": 0, "salida": json.dumps(salida), "tiempo_s": 0.1,
+                                                        "agotado": False}
+    with caplog.at_level("INFO", logger="NEVEN.HTTP"):
+        st, js, _ = _post(L, "entorno", sesion=sid, paquetes=[])
+    assert st == 200
+    args = runner_falso["llamadas"][-1]["args"]
+    assert "--paquetes" not in args  # lista vacia: el script lista el inventario igual
+    datos = json.loads(js["resultado"]["salida"])["motores"]
+    assert all(datos[k]["inventario"] for k in ("R", "J", "P"))
+    log = "\n".join(r.getMessage() for r in caplog.records)
+    assert "[Creador] entorno exes R=C:/R/bin/Rscript.exe P=python.exe J=julia.exe paquetes R=2 P=3 J=1" in log
+
+
+# ── Respuesta del agente: motivo del bloque invalido ─────────────────────────
+def _bloque(cuerpo, cierre="\n```"):
+    return "texto\n```neven-funcion-paquete\n" + cuerpo + cierre
+
+
+def _arch(n):
+    return [{"nombre": "f%d.R" % i, "contenido": "x"} for i in range(n)]
+
+
+FIXTURES_MOTIVO = [
+    ("sin_bloque", "solo prosa sin marca", ""),
+    ("ok", _bloque(json.dumps({"proc": "A", "archivos": _arch(3)})), ""),
+    ("invalido", _bloque('{"proc": "A", "archivos": [{"nombre": "a", "contenido": "linea\nreal"}]}'), "json_invalido"),
+    ("invalido", "```neven-funcion-paquete\n" + json.dumps({"proc": "A", "archivos": _arch(3)})[:60], "sin_cierre"),
+    ("invalido", _bloque(json.dumps({"proc": "A", "archivos": _arch(2)})), "numero_archivos(n=2)"),
+    ("invalido", _bloque(json.dumps({"proc": "A", "archivos": _arch(4)})), "numero_archivos(n=4)"),
+    ("invalido", _bloque(json.dumps({"archivos": _arch(3)})), "falta_proc"),
+    ("invalido", _bloque('{"proc": "A", "archivos": [{"nombre": "a.R", "contenido": "```r\nx\n```"}, {}, {}]}'),
+     "fence_interno"),
+]
+
+
+@pytest.mark.parametrize("estado,texto,motivo", FIXTURES_MOTIVO)
+def test_analizar_respuesta_detalle_da_estado_y_motivo(estado, texto, motivo):
+    e, m = C.analizar_respuesta_detalle(texto)
+    assert e == estado
+    assert m.startswith(motivo) if motivo else m == ""
+    assert C.analizar_respuesta(texto) == estado  # el contrato anterior se conserva
+
+
+def test_chat_devuelve_y_loguea_el_motivo_del_bloque_invalido(creador_live, fake_llm, runner_falso, caplog):
+    L = creador_live
+    sid = L["avanzar"]("archivos")
+    fake_llm["reply"] = _bloque(json.dumps({"proc": "MiFuncion", "archivos": _arch(2)}))
+    with caplog.at_level("INFO", logger="NEVEN.HTTP"):
+        st, js, _ = _chat(L, creador_sesion=sid)
+    assert st == 200
+    assert "bloque_paquete" not in js["creador"] and js["creador"]["motivo"] == "numero_archivos(n=2)"
+    assert "bloque_paquete=invalido motivo=numero_archivos(n=2)" in "\n".join(r.getMessage() for r in caplog.records)

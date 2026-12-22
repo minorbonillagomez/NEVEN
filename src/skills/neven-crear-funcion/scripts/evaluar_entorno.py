@@ -42,6 +42,13 @@ except Exception:  # pragma: no cover - respaldo si falta el vendor
 NOMBRE_R = re.compile(r"^[A-Za-z][A-Za-z0-9.]*$")
 NOMBRE_JL = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 NOMBRE_PY = re.compile(r"^[A-Za-z_][A-Za-z0-9_.\-]*$")  # nombre de modulo o de distribucion pip
+MAX_INVENTARIO = 2000  # tope de paquetes listados por motor; si hay mas se informa truncado
+def cerrar_inventario(info, filas):
+    """filas: [(nombre, version, origen)]. Deja inventario ordenado, total real y bandera truncado."""
+    filas = sorted(set(filas), key=lambda f: (f[0].lower(), f[2]))
+    info["total"] = len(filas)
+    info["truncado"] = len(filas) > MAX_INVENTARIO
+    info["inventario"] = [{"nombre": n, "version": v or None, "origen": o} for n, v, o in filas[:MAX_INVENTARIO]]
 
 
 def leer_config(base):
@@ -98,19 +105,28 @@ def buscar_r(base, cfg):
 
 
 def evaluar_r(exe, paquetes):
-    info = {"ejecutable": exe, "version": None, "bibliotecas": [], "paquetes": {}}
+    info = {"ejecutable": exe, "version": None, "bibliotecas": [], "paquetes": {}, "inventario": [], "total": 0,
+            "truncado": False}
     if not exe:
         return info
     codigo = ("cat('VERSION', R.version.string, '\\n'); for (l in .libPaths()) cat('LIB', l, '\\n'); "
               "for (p in commandArgs(TRUE)) { ok <- requireNamespace(p, quietly = TRUE); "
-              "cat('PKG', p, ok, if (ok) as.character(packageVersion(p)) else '-', '\\n') }")
-    rc, out, err = ejecutar([exe, "--vanilla", "-e", codigo] + paquetes)
+              "cat('PKG', p, ok, if (ok) as.character(packageVersion(p)) else '-', '\\n') }; "
+              "ip <- installed.packages(lib.loc = .libPaths())[, c('Package', 'Version', 'LibPath'), drop = FALSE]; "
+              "for (i in seq_len(nrow(ip))) cat('INV\\t', ip[i, 1], '\\t', ip[i, 2], '\\t', ip[i, 3], '\\n', sep = '')")
+    # Sin --vanilla: implica --no-environ y omite R_LIBS_USER, el usuario no veria sus paquetes (ControlR no lo usa).
+    rc, out, err = ejecutar([exe, "--no-save", "--no-restore", "-e", codigo] + paquetes)
     if rc != 0:
         info["error"] = (err or out)[-400:]
         return info
+    filas = []
     for ln in out.splitlines():
         t = ln.split(" ")
-        if ln.startswith("VERSION "):
+        if ln.startswith("INV\t"):
+            f = ln.rstrip("\r").split("\t")
+            if len(f) >= 4 and f[1]:
+                filas.append((f[1], f[2], f[3]))
+        elif ln.startswith("VERSION "):
             info["version"] = ln[8:].strip()
         elif ln.startswith("LIB "):
             info["bibliotecas"].append(ln[4:].strip())
@@ -120,6 +136,7 @@ def evaluar_r(exe, paquetes):
                                       "permitido": True,
                                       "regla": "R: sin library() en el nivel superior (CF-08); usar requireNamespace dentro de la funcion",
                                       "instalar": "=R.Instalar(\"%s\") con confirmacion del usuario (CRAN)" % t[1]}
+    cerrar_inventario(info, filas)
     return info
 
 
@@ -169,13 +186,28 @@ for p in ARGS
     estado = std ? "stdlib" : !isempty(mods) ? "imagen" : id !== nothing ? "instalado" : "ausente"
     println("P\t", p, "\t", estado, "\t", ver)
 end
+# Inventario de solo lectura: entorno activo (Pkg.dependencies) y stdlib; no instala nada.
+try
+    import Pkg
+    for (_, d) in Pkg.dependencies()
+        d.name === nothing || println("I\t", d.name, "\t", d.version === nothing ? "" : string(d.version), "\tentorno")
+    end
+catch e
+    println("E\t", sprint(showerror, e))
+end
+try
+    for n in readdir(Sys.STDLIB)
+        isdir(joinpath(Sys.STDLIB, n)) && println("I\t", n, "\t", VERSION, "\tstdlib")
+    end
+catch
+end
 '''
 
 
 def evaluar_julia(exe, base, paquetes):
     sysimage = os.path.join(base, "neven_julia.dll")
     info = {"ejecutable": exe, "sysimage": sysimage if os.path.isfile(sysimage) else None, "version": None,
-            "paquetes": {}, "permitidos_nivel_superior": JL_PERMITIDOS}
+            "paquetes": {}, "permitidos_nivel_superior": JL_PERMITIDOS, "inventario": [], "total": 0, "truncado": False}
     if not exe:
         return info
     cmd = [exe] + (["-J", info["sysimage"]] if info["sysimage"] else []) + ["-e", CODIGO_JULIA] + paquetes
@@ -183,10 +215,15 @@ def evaluar_julia(exe, base, paquetes):
     if rc != 0:
         info["error"] = (err or out)[-400:]
         return info
+    filas = []
     for ln in out.splitlines():
         t = ln.rstrip("\r").split("\t")
         if t[0] == "V" and len(t) > 1:
             info["version"] = t[1].strip()
+        elif t[0] == "I" and len(t) > 3 and t[1]:
+            filas.append((t[1], t[2].strip(), t[3].strip()))
+        elif t[0] == "E" and len(t) > 1:
+            info["aviso_inventario"] = t[1][-300:]
         elif t[0] == "P" and len(t) > 2:
             nombre = t[1]
             estado = JL_INTEGRADOS.get(nombre, t[2].strip())
@@ -198,6 +235,7 @@ def evaluar_julia(exe, base, paquetes):
             info["paquetes"][nombre] = {"estado": estado, "version": ver, "instalado": estado != "ausente",
                                         "permitido_nivel_superior": estado in ("imagen", "stdlib"),
                                         "regla": REGLA_JULIA[estado]}
+    cerrar_inventario(info, filas)
     return info
 
 
@@ -228,7 +266,8 @@ def buscar_python(cfg):
 
 
 def evaluar_python(exe, resuelto, paquetes):
-    info = {"ejecutable": exe, "resuelto_como_el_motor": resuelto, "version": None, "paquetes": {}}
+    info = {"ejecutable": exe, "resuelto_como_el_motor": resuelto, "version": None, "paquetes": {}, "inventario": [],
+            "total": 0, "truncado": False}
     codigo = ("import sys, importlib.util, importlib.metadata as m\n"
               "print('V\\t' + sys.version.split()[0])\n"
               "for p in sys.argv[1:]:\n"
@@ -236,21 +275,30 @@ def evaluar_python(exe, resuelto, paquetes):
               "    except Exception: ok = False\n"
               "    try: v = m.version(p)\n"
               "    except Exception: v = ''\n"
-              "    print('P\\t%s\\t%s\\t%s' % (p, ok, v))\n")
+              "    print('P\\t%s\\t%s\\t%s' % (p, ok, v))\n"
+              "for d in m.distributions():\n"
+              "    try: n = d.metadata['Name']\n"
+              "    except Exception: n = None\n"
+              "    q = getattr(d, '_path', None)\n"
+              "    if n: print('I\\t%s\\t%s\\t%s' % (n, d.version or '', str(q.parent) if q else ''))\n")
     rc, out, err = ejecutar([exe, "-c", codigo] + paquetes)
     if rc != 0:
         info["error"] = (err or out)[-400:]
         return info
+    filas = []
     for ln in out.splitlines():
-        t = ln.split("\t")
+        t = ln.rstrip("\r").split("\t")
         if t[0] == "V" and len(t) > 1:
             info["version"] = t[1].strip()
+        elif t[0] == "I" and len(t) > 3 and t[1]:
+            filas.append((t[1], t[2].strip(), t[3].strip()))
         elif t[0] == "P" and len(t) > 2:
             ok = t[2] == "True"
             info["paquetes"][t[1]] = {"instalado": ok, "version": (t[3] or None) if len(t) > 3 else None,
                                       "permitido": True,
                                       "regla": "Python: importar dentro de la funcion o con try/except; la funcion no puede fallar la carga del archivo",
                                       "instalar": "=P.Instalar(\"%s\") con confirmacion del usuario (PyPI)" % t[1]}
+    cerrar_inventario(info, filas)
     return info
 
 

@@ -2879,10 +2879,11 @@ class NEVENHandler(BaseHTTPRequestHandler):
             return
 
         bloque = None
+        motivo = ""
         if ses_crea is not None:
-            bloque = _creador.analizar_respuesta(reply)
-            _log.info("[Creador] respuesta del agente: sesion=%s paso=%s chars=%d bloque_paquete=%s",
-                      str(ses_crea.id)[:8], ses_crea.paso, len(reply), bloque)
+            bloque, motivo = _creador.analizar_respuesta_detalle(reply)
+            _log.info("[Creador] respuesta del agente: sesion=%s paso=%s chars=%d bloque_paquete=%s motivo=%s",
+                      str(ses_crea.id)[:8], ses_crea.paso, len(reply), bloque, motivo or "-")
         self._send_json({
             "status":      "ok",
             "reply":       reply,
@@ -2892,7 +2893,8 @@ class NEVENHandler(BaseHTTPRequestHandler):
             "rag_domains": rag_domains if rag_context else [],
             "rag_sources": rag_sources if rag_context else [],
             **({"creador": {"paso": ses_crea.paso, "iteracion": ses_crea.iteraciones,
-                            "max_iteraciones": _creador.MAX_ITERACIONES}}
+                            "max_iteraciones": _creador.MAX_ITERACIONES,
+                            **({"motivo": motivo} if motivo else {})}}
                if ses_crea is not None else {}),
         })
 

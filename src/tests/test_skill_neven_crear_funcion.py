@@ -663,5 +663,62 @@ class TestPaquetesJulia(unittest.TestCase):
         self.assertEqual(res["errores"], [])
         self.assertNotIn("CF-15", res["lint"])
 
+class TestInventarioEntorno(unittest.TestCase):
+    """El inventario se lista siempre, con o sin --paquetes (antes 'paquetes' salia {} con la caja vacia)."""
+
+    def _con_ejecutar(self, ee, salida, fn):
+        comandos = []
+        original = ee.ejecutar
+        ee.ejecutar = lambda cmd, timeout=120: (comandos.append(cmd), (0, salida, ""))[1]
+        try:
+            return fn(), comandos
+        finally:
+            ee.ejecutar = original
+
+    def test_r_lista_inventario_sin_paquetes_pedidos_y_sin_vanilla(self):
+        import evaluar_entorno as ee
+        salida = ("VERSION R version 4.6.1\nLIB C:/u/win-library/4.6 \nLIB C:/R/library \n"
+                  "INV\tMASS\t7.3-65\tC:/R/library\nINV\tabind\t1.4-8\tC:/u/win-library/4.6\n")
+        info, cmds = self._con_ejecutar(ee, salida, lambda: ee.evaluar_r("Rscript.exe", []))
+        self.assertEqual(info["paquetes"], {})
+        self.assertEqual(info["total"], 2)
+        self.assertFalse(info["truncado"])
+        self.assertEqual([i["nombre"] for i in info["inventario"]], ["abind", "MASS"])
+        self.assertEqual(info["inventario"][1], {"nombre": "MASS", "version": "7.3-65", "origen": "C:/R/library"})
+        self.assertNotIn("--vanilla", cmds[0])  # --vanilla oculta R_LIBS_USER
+        self.assertIn("installed.packages", cmds[0][-1])
+
+    def test_python_y_julia_listan_inventario_sin_paquetes_pedidos(self):
+        import evaluar_entorno as ee
+        py, cmds = self._con_ejecutar(ee, "V\t3.12.10\nI\tnumpy\t2.0.0\tC:/py/site-packages\n",
+                                      lambda: ee.evaluar_python("python.exe", True, []))
+        self.assertEqual(py["total"], 1)
+        self.assertEqual(py["inventario"][0]["nombre"], "numpy")
+        self.assertIn("m.distributions()", cmds[0][2])
+        jl, cmds = self._con_ejecutar(
+            ee, "V\t1.12.6\nI\tDataFrames\t1.7.0\tentorno\nI\tDates\t1.12.6\tstdlib\nE\tfalla Pkg\n",
+            lambda: ee.evaluar_julia("julia.exe", tempfile.gettempdir(), []))
+        self.assertEqual(jl["total"], 2)
+        self.assertEqual({i["origen"] for i in jl["inventario"]}, {"entorno", "stdlib"})
+        self.assertEqual(jl["aviso_inventario"], "falla Pkg")
+        self.assertNotIn("Pkg.add", cmds[0][-1])
+        self.assertEqual(jl["paquetes"], {})
+
+    def test_inventario_con_tope_informa_truncado(self):
+        import evaluar_entorno as ee
+        filas = "".join("INV\tp%d\t1.0\tL\n" % i for i in range(ee.MAX_INVENTARIO + 5))
+        info, _ = self._con_ejecutar(ee, filas, lambda: ee.evaluar_r("Rscript.exe", []))
+        self.assertTrue(info["truncado"])
+        self.assertEqual(info["total"], ee.MAX_INVENTARIO + 5)
+        self.assertEqual(len(info["inventario"]), ee.MAX_INVENTARIO)
+
+    def test_paquetes_pedidos_siguen_en_paquetes(self):
+        import evaluar_entorno as ee
+        salida = "VERSION R x\nPKG MASS TRUE 7.3 \nINV\tMASS\t7.3\tL\n"
+        info, _ = self._con_ejecutar(ee, salida, lambda: ee.evaluar_r("Rscript.exe", ["MASS"]))
+        self.assertTrue(info["paquetes"]["MASS"]["instalado"])
+        self.assertEqual(info["total"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

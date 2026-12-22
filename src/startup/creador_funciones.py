@@ -159,19 +159,55 @@ ANEXO_MODO_PANEL = (
     "ningún carácter supera el código 127. El sidecar JSON puede llevar UTF-8 directo; los .py y .jl también."
 )
 _BLOQUE_PAQUETE_RE = re.compile(r"```[ \t]*neven-funcion-paquete[ \t]*\r?\n([\s\S]*?)```")
-def analizar_respuesta(texto):
-    """Clasifica una respuesta del agente: 'ok', 'invalido' (bloque roto) o 'sin_bloque'."""
+def analizar_respuesta_detalle(texto):
+    """Clasifica una respuesta del agente: (estado, motivo).
+
+    estado: 'ok', 'invalido' (bloque roto) o 'sin_bloque'. motivo vacio salvo en 'invalido':
+    json_invalido(pos N), sin_cierre, numero_archivos(n=N), falta_proc, fence_interno.
+    """
     if not isinstance(texto, str) or "neven-funcion-paquete" not in texto:
-        return "sin_bloque"
+        return "sin_bloque", ""
+    motivos = []
     for m in _BLOQUE_PAQUETE_RE.finditer(texto):
         try:
             p = json.loads(m.group(1))
-        except ValueError:
+        except ValueError as e:
+            pos = getattr(e, "pos", None)
+            motivos.append("json_invalido(pos %s)" % pos if pos is not None else "json_invalido")
             continue
-        if (isinstance(p, dict) and isinstance(p.get("proc"), str) and isinstance(p.get("archivos"), list)
-                and len(p["archivos"]) == 3):
-            return "ok"
-    return "invalido"
+        if not isinstance(p, dict) or not isinstance(p.get("proc"), str) or not p.get("proc"):
+            motivos.append("falta_proc")
+            continue
+        if not isinstance(p.get("archivos"), list) or len(p["archivos"]) != 3:
+            n = len(p["archivos"]) if isinstance(p.get("archivos"), list) else 0
+            motivos.append("numero_archivos(n=%d)" % n)
+            continue
+        return "ok", ""
+    if not motivos:
+        # Hay marca pero ningun bloque cerrado: se corto la respuesta (limite de tokens) o falta el cierre.
+        return "invalido", "sin_cierre"
+    # Un JSON roto justo en el primer ``` interno de un archivo indica un fence dentro del contenido.
+    if motivos[0].startswith("json_invalido") and _fence_interno(texto):
+        return "invalido", "fence_interno"
+    return "invalido", motivos[0]
+
+
+def _fence_interno(texto):
+    """True si el bloque neven-funcion-paquete se cierra antes de tiempo por un ``` dentro del contenido."""
+    ini = re.search(r"```[ \t]*neven-funcion-paquete[ \t]*\r?\n", texto)
+    if not ini:
+        return False
+    resto = texto[ini.end():]
+    cierre = resto.find("```")
+    if cierre < 0:
+        return False
+    # Cierre legitimo: el JSON termina con } justo antes del fence. Si no, el fence esta dentro de una cadena.
+    return not resto[:cierre].rstrip().endswith("}")
+
+
+def analizar_respuesta(texto):
+    """Clasifica una respuesta del agente: 'ok', 'invalido' (bloque roto) o 'sin_bloque'."""
+    return analizar_respuesta_detalle(texto)[0]
 class CreadorError(Exception):
     def __init__(self, status, code, message, detalle=None):
         Exception.__init__(self, message)
@@ -517,6 +553,22 @@ def comprobar_nombre(s, proc, cfg):
         return out
 
 
+def _registrar_entorno(s, out):
+    """Log: ejecutables usados y paquetes listados por motor (no altera la salida)."""
+    exes, cuentas = {}, {}
+    try:
+        motores = json.loads((out or {}).get("salida", "") or "{}").get("motores", {})
+        for k in ("R", "P", "J"):
+            m = motores.get(k) or {}
+            exes[k] = m.get("ejecutable") or "-"
+            cuentas[k] = m.get("total", "-") if not m.get("error") else "error"
+    except (ValueError, AttributeError, TypeError):
+        pass
+    _log.info("[Creador] entorno exes R=%s P=%s J=%s paquetes R=%s P=%s J=%s sesion=%s", exes.get("R", "-"),
+              exes.get("P", "-"), exes.get("J", "-"), cuentas.get("R", "-"), cuentas.get("P", "-"),
+              cuentas.get("J", "-"), str(s.id)[:8])
+
+
 def evaluar_entorno(s, paquetes, cfg):
     with s.lock:
         _exigir_paso(s, "librerias")
@@ -528,6 +580,7 @@ def evaluar_entorno(s, paquetes, cfg):
         out = _correr(args, tempfile.gettempdir(), 120)
         s.paquetes = paq
         s.salidas["entorno"] = out
+        _registrar_entorno(s, out)
         return out
 
 
