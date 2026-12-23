@@ -42,6 +42,8 @@ import shutil
 import time
 import threading
 import logging
+import contextlib
+import socket as _socket
 from http.server import HTTPServer, ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, unquote, parse_qs
 from urllib.parse import parse_qs as _parse_qs  # do_GET importa parse_qs localmente
@@ -812,17 +814,156 @@ class RateLimiter:
 _rate_limiter = RateLimiter(max_requests=300, window_sec=60)
 
 # --- Concurrencia del servidor ---------------------------------------------------------------
-# El servidor atiende cada conexion en su propio hilo (ThreadingHTTPServer), pero casi todo el
-# estado del handler NO es seguro entre hilos: los PipeClient a ControlR/Julia/Python (una pipe, una
-# conversacion), _excel_context_pending, _bridge_buffer, _invalidated_pipe_langs, el dict
-# pipe_client_factory y el servicio de paquetes. Por eso cada ruta toma _ESTADO_LOCK y se
-# atiende de a una, igual que antes con un solo hilo. Solo salen del candado las rutas que no tocan
-# ese estado: /health y /api/ai/chat (llama al LLM hasta 180 s; sus datos propios usan locks:
-# sesiones del creador con s.lock, RateLimiter con su lock). Asi un chat lento ya no deja sin
-# respuesta a /health ni al resto del panel. Ver informe.md (auditoria de estado compartido).
+# El servidor atiende cada conexion en su propio hilo (_StudioServer, ThreadingHTTPServer con
+# tope de hilos). El estado compartido se protege con un registro de locks por recurso
+# (_LOCKS_RECURSO) que siempre se toman en el orden fijo de _RANGO_LOCK (sin interbloqueos):
+#   estado    candado global: toda ruta que NO este en la tabla _RUTAS_RECURSOS lo toma (se atiende
+#             de a una, como antes). Es el valor por defecto seguro para rutas sin auditar.
+#   creador   instalacion/reversion de funciones del creador (escriben en la carpeta de funciones)
+#   config    neven-config.json, perfiles, prompts, graficos del usuario, scripts guardados
+#   rag       motor RAG y ontologias (el motor no es seguro entre hilos)
+#   pkg       servicio de paquetes
+#   bridge    archivos del bridge Excel <-> Studio
+#   audiobook proceso del servidor de audiolibros
+#   engine:*  una pipe nombrada por motor: una sola conversacion a la vez
+# Las rutas de la tabla no toman 'estado': solo sus recursos. Lo que una ruta toca fuera de su
+# tupla debe tener su propio lock (RateLimiter, _db_lock, s.lock del creador, etc.).
+# Ver informe.md (inventario de estado compartido).
 _ESTADO_LOCK = threading.RLock()
-_RUTAS_CONCURRENTES = frozenset({'health', 'api/ai/chat'})
-_ESPERA_CANDADO_S = 300
+_ESPERA_CANDADO_S = 300          # espera maxima por el candado global (como antes)
+_ESPERA_RECURSO_S = 60           # espera maxima por un lock de recurso (config, rag, pkg...)
+_ESPERA_MOTOR_EXTRA_S = 30       # margen sobre timeout_ms al esperar el turno de un motor
+_ESPERA_MOTOR_CORTA_S = 30       # rutas cortas (lista de funciones, paquetes)
+_ESPERA_RAG_CHAT_S = 15          # el chat espera el turno del RAG; si no llega, responde sin contexto RAG
+
+_LOCKS_RECURSO = {
+    'estado': _ESTADO_LOCK,
+    'creador': threading.RLock(),
+    'config': threading.RLock(),
+    'rag': threading.RLock(),
+    'pkg': threading.RLock(),
+    'bridge': threading.RLock(),
+    'audiobook': threading.RLock(),
+    'engine:r': threading.RLock(),
+    'engine:python': threading.RLock(),
+    'engine:julia': threading.RLock(),
+}
+_RANGO_LOCK = {n: i for i, n in enumerate(_LOCKS_RECURSO)}   # orden de insercion = orden de toma
+_META_PIPES_LOCK = threading.RLock()   # factory de pipes, _invalidated_pipe_langs, _discovered_pipes
+_DB_INIT_LOCK = threading.Lock()
+_RAG_INIT_LOCK = threading.Lock()
+
+# Rutas auditadas: recursos que toma cada una (() = ninguno; usan solo locks propios).
+_RUTAS_RECURSOS = {
+    'health': (),
+    'api/ai/chat': (),                 # llama al LLM hasta 180 s: no toma nada durante la llamada
+    'api/ai/context': (), 'api/ai/context/pending': (),          # _excel_context_lock
+    'api/show-taskpane': (), 'api/show-taskpane/poll': (),       # _show_taskpane_lock
+    'api/creador/info': (),
+    'api/creador/install': ('creador',), 'api/creador/rollback': ('creador',),
+    'api/r': (), 'api/python': (), 'api/julia': (), 'api/rpivot': (),   # lock del motor dentro
+    'api/functions': (), 'api/datalab/run': (),                          # lock del motor dentro
+    'api/load': (), 'api/load_file': (), 'api/query': (),                # _db_lock dentro
+    'api/analyze': (), 'api/groupby': (),
+    'api/ai/config': ('config',), 'api/engines': ('config',), 'api/engines/config': ('config',),
+    'api/save_script': ('config',),
+    'api/bridge/push': ('bridge',), 'api/bridge/write': ('bridge',),
+    'api/bridge/pull': ('bridge',), 'api/bridge/status': ('bridge',),
+    'api/audiobook/start': ('audiobook',), 'api/audiobook/status': ('audiobook',),
+}
+_PREFIJOS_RECURSOS = (
+    ('api/creador/', ()),              # sesiones con _SESIONES_LOCK y s.lock; sin pipes ni DB
+    ('api/config/', ('config',)),
+    ('api/user-charts', ('config',)), ('api/charts', ('config',)),
+    ('api/rag/', ('rag',)),
+    ('api/ontology/', ('config', 'rag')),
+    ('api/packages/', ('pkg',)),
+)
+
+
+class _Ocupado(Exception):
+    """No hubo turno para un recurso dentro del plazo (se responde 503, nunca se cuelga)."""
+
+    def __init__(self, recurso):
+        super().__init__(f"recurso ocupado: {recurso}")
+        self.recurso = recurso
+
+
+@contextlib.contextmanager
+def _tomar(nombres, espera_s):
+    """Toma los locks de recurso *nombres* en el orden global fijo, con plazo total *espera_s*.
+
+    Lanza _Ocupado si vence el plazo (los ya tomados se sueltan). Los locks son reentrantes."""
+    orden = sorted(set(nombres), key=lambda n: _RANGO_LOCK[n])
+    limite = time.monotonic() + max(0.0, float(espera_s))
+    tomados = []
+    try:
+        for n in orden:
+            if not _LOCKS_RECURSO[n].acquire(timeout=max(0.0, limite - time.monotonic())):
+                raise _Ocupado(n)
+            tomados.append(n)
+        yield
+    finally:
+        for n in reversed(tomados):
+            _LOCKS_RECURSO[n].release()
+
+
+def _recursos_de_ruta(ruta):
+    """Recursos de una ruta, o None si no esta auditada (entonces toma el candado global)."""
+    if ruta in _RUTAS_RECURSOS:
+        return _RUTAS_RECURSOS[ruta]
+    for prefijo, recursos in _PREFIJOS_RECURSOS:
+        if ruta.startswith(prefijo):
+            return recursos
+    if not ruta.startswith('api/'):
+        return ()          # archivos estaticos de solo lectura
+    return None
+
+
+def _espera_motor(timeout_ms=None):
+    """Segundos a esperar el turno de un motor: timeout_ms del script (60 s por defecto) + margen."""
+    try:
+        seg = float(timeout_ms) / 1000.0 if timeout_ms is not None else 60.0
+    except (TypeError, ValueError):
+        seg = 60.0
+    return min(max(seg, 1.0), 600.0) + _ESPERA_MOTOR_EXTRA_S
+
+
+class _ClienteSerializado:
+    """Proxy de un PipeClient: cada llamada toma el lock de su motor (para hilos de fondo)."""
+
+    def __init__(self, cliente, lang):
+        self._cliente = cliente
+        self._lang = lang
+
+    def __getattr__(self, nombre):
+        attr = getattr(self._cliente, nombre)
+        if not callable(attr):
+            return attr
+
+        def _llamar(*args, **kwargs):
+            with _tomar([f"engine:{self._lang}"], _ESPERA_MOTOR_CORTA_S):
+                return attr(*args, **kwargs)
+        return _llamar
+
+
+def _escribir_atomico(ruta, texto):
+    """Escribe *texto* (UTF-8 sin BOM) en *ruta* de forma atomica: archivo temporal + os.replace."""
+    tmp = f"{ruta}.{os.getpid()}.{threading.get_ident()}.tmp"
+    try:
+        with open(tmp, 'w', encoding='utf-8', newline='') as f:
+            f.write(texto)
+        os.replace(tmp, ruta)
+    except BaseException:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def _json_atomico(ruta, datos, **kw):
+    _escribir_atomico(ruta, json.dumps(datos, **kw))
 
 
 # ─── DuckDB Engine ────────────────────────────────────────────────────────────
@@ -835,9 +976,17 @@ def _get_db():
     """Get or create the DuckDB in-memory connection."""
     global _db
     if _db is None:
-        import duckdb
-        _db = duckdb.connect(database=':memory:')
+        with _DB_INIT_LOCK:
+            if _db is None:
+                import duckdb
+                _db = duckdb.connect(database=':memory:')
     return _db
+
+
+def _rag_engine_seguro():
+    """_get_rag_engine() con la creacion perezosa (~5 s la primera vez) protegida contra dos hilos."""
+    with _RAG_INIT_LOCK:
+        return _get_rag_engine()
 
 
 def load_data(columns, types, rows):
@@ -1033,6 +1182,18 @@ def _ruta_dentro_de(base, ruta):
 
 
 class NEVENHandler(BaseHTTPRequestHandler):
+    # Un cliente que no envia nada no puede retener un hilo mas de 30 s (lectura/escritura del socket).
+    timeout = 30
+
+    def setup(self):
+        # El handshake TLS se hace aqui, en el hilo de la conexion, y no en accept(): un cliente
+        # que conecta y calla no puede bloquear el bucle de aceptacion. Los chequeos de
+        # Host/Origin/token corren despues, en do_GET/do_POST, igual que antes.
+        sock = self.request
+        if isinstance(sock, ssl.SSLSocket):
+            sock.settimeout(_TIMEOUT_HANDSHAKE_S)
+            sock.do_handshake()
+        super().setup()
     """HTTP handler for NEVEN Task Pane server."""
 
     def log_message(self, format, *args):
@@ -1040,6 +1201,13 @@ class NEVENHandler(BaseHTTPRequestHandler):
         pass
 
     def _get_pipe_client(self, lang: str, reconnect: bool = False):
+        """Devuelve el PipeClient de *lang* (ver _get_pipe_client_impl). Atomico respecto de
+        la factory, _invalidated_pipe_langs y _discovered_pipes. La conversacion con la pipe se
+        serializa aparte con el lock engine:<lang> (_tomar)."""
+        with _META_PIPES_LOCK:
+            return NEVENHandler._get_pipe_client_impl(self, lang, reconnect)   # self puede ser None (pruebas)
+
+    def _get_pipe_client_impl(self, lang: str, reconnect: bool = False):
         """Return a PipeClient for *lang* by calling the injected factory.
         With ``reconnect=True`` the cached client is discarded and the pipe is
         discovered again (``neven_<lang>`` first, then ``RJ2XCL2-PIPE-<L>-<pid>``),
@@ -1171,20 +1339,23 @@ class NEVENHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def _con_candado(self, atender):
-        """Ejecuta atender() de a una ruta por vez, salvo las de _RUTAS_CONCURRENTES."""
+        """Ejecuta atender() tomando los recursos de su ruta (_RUTAS_RECURSOS) o, si la ruta no esta
+        auditada, el candado global. Sin turno a tiempo responde 503 en vez de colgarse."""
         ruta = unquote(urlparse(self.path).path).lstrip('/')
-        if ruta in _RUTAS_CONCURRENTES:
-            atender()
-            return
-        if not _ESTADO_LOCK.acquire(timeout=_ESPERA_CANDADO_S):
-            _log.error("Peticion %s %s sin turno tras %d s: otra peticion sigue en curso", self.command, ruta,
-                       _ESPERA_CANDADO_S)
-            self._send_error_json("El servidor sigue ocupado con otra peticion. Intente de nuevo.", 503)
-            return
+        recursos = _recursos_de_ruta(ruta)
+        if recursos is None:
+            recursos, espera = ('estado',), _ESPERA_CANDADO_S
+        else:
+            espera = _ESPERA_RECURSO_S
         try:
-            atender()
-        finally:
-            _ESTADO_LOCK.release()
+            with _tomar(recursos, espera):
+                atender()
+        except _Ocupado as exc:
+            _log.error("Peticion %s %s sin turno (recurso %s)", self.command, ruta, exc.recurso)
+            self._send_json({"status": "error", "code": "motor_ocupado" if exc.recurso.startswith("engine:")
+                             else "servidor_ocupado",
+                             "message": "El servidor sigue ocupado con otra peticion. Intente de nuevo."},
+                            503)
 
     def do_GET(self):
         self._con_candado(self._atender_get)
@@ -1720,11 +1891,14 @@ class NEVENHandler(BaseHTTPRequestHandler):
             if not _DATALAB_AVAILABLE:
                 self._send_error_json("DataLab no disponible", 503)
                 return
-            result = _datalab_handler.handle_run(
-                body, _config,
-                _get_db(), _db_lock,
-                self._get_pipe_client
-            )
+            _lang_dl = str(body.get("language", "r")).strip().lower() if isinstance(body, dict) else "r"
+            _rec_dl = [f"engine:{_lang_dl}"] if _lang_dl in ("r", "python", "julia") else []
+            with _tomar(_rec_dl, _espera_motor(None)):
+                result = _datalab_handler.handle_run(
+                    body, _config,
+                    _get_db(), _db_lock,
+                    self._get_pipe_client
+                )
             status_code = 200 if result.get("status") == "ok" else 400
             self._send_json(result, status_code)
         elif path == 'api/db_connect':
@@ -2437,8 +2611,16 @@ class NEVENHandler(BaseHTTPRequestHandler):
         if not os.path.isfile(config_path):
             config_path = r"C:\NEVEN\neven-config.json"
         try:
-            with open(config_path, "r", encoding="utf-8") as _f:
-                full_cfg = json.load(_f)
+            try:
+                # lectura coherente con las rutas que reescriben la configuracion; si una
+                # operacion larga (ontologias) la tiene tomada, el chat lee igual (los guardados
+                # propios son atomicos) en vez de esperar.
+                with _tomar(['config'], 2):
+                    with open(config_path, "r", encoding="utf-8") as _f:
+                        full_cfg = json.load(_f)
+            except _Ocupado:
+                with open(config_path, "r", encoding="utf-8") as _f:
+                    full_cfg = json.load(_f)
         except Exception as exc:
             self._send_error_json(f"No se pudo leer neven-config.json: {exc}", 503)
             return None
@@ -2615,10 +2797,10 @@ class NEVENHandler(BaseHTTPRequestHandler):
                     last_question = user_messages[-1].get("content", "")[:500]  # Limitar a 500 chars
                     
                     # Obtener idiomas disponibles y expandir query con traducciones
-                    # El motor RAG lo comparten otras rutas que corren bajo _ESTADO_LOCK: se consulta con el mismo candado
+                    # El motor RAG lo comparten otras rutas: se consulta con el lock 'rag'
                     # (solo la consulta; la llamada al LLM, que es lo lento, queda fuera).
-                    with _ESTADO_LOCK:
-                        engine = _get_rag_engine()
+                    with _tomar(['rag'], _ESPERA_RAG_CHAT_S):
+                        engine = _rag_engine_seguro()
                         available_languages = engine.get_available_languages()
                         query_for_rag = engine.translate_query_for_languages(
                             last_question, 
@@ -3973,12 +4155,10 @@ class NEVENHandler(BaseHTTPRequestHandler):
         
         # Guardar código
         code_file = os.path.join(user_charts_dir, f"{chart_id}.js")
-        with open(code_file, 'w', encoding='utf-8') as f:
-            f.write(code)
+        _escribir_atomico(code_file, code)
         
         # Guardar index
-        with open(index_file, 'w', encoding='utf-8') as f:
-            json.dump(index, f, indent=2, ensure_ascii=False)
+        _json_atomico(index_file, index, indent=2, ensure_ascii=False)
         
         self._send_json({
             "status": "ok",
@@ -4028,8 +4208,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
             os.remove(code_file)
         
         # Guardar index actualizado
-        with open(index_file, 'w', encoding='utf-8') as f:
-            json.dump(index, f, indent=2, ensure_ascii=False)
+        _json_atomico(index_file, index, indent=2, ensure_ascii=False)
         
         self._send_json({
             "status": "ok",
@@ -4666,7 +4845,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
             return
         
         try:
-            engine = _get_rag_engine()
+            engine = _rag_engine_seguro()
             docs = engine.list_documents()
             self._send_json({
                 "status": "ok",
@@ -4683,7 +4862,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
             return
         
         try:
-            engine = _get_rag_engine()
+            engine = _rag_engine_seguro()
             stats = engine.get_stats()
             self._send_json({
                 "status": "ok",
@@ -4712,7 +4891,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
             parsed = urlparse(self.path)
             params = parse_qs(parsed.query)
             
-            engine = _get_rag_engine()
+            engine = _rag_engine_seguro()
             
             entity_id = params.get('entity_id', [None])[0]
             depth = min(int(params.get('depth', [1])[0]), 3)  # Max depth 3
@@ -4937,7 +5116,7 @@ else:
             return
         
         try:
-            engine = _get_rag_engine()
+            engine = _rag_engine_seguro()
             doc_id = engine.add_document(file_path, domain=domain, metadata=metadata)
             self._send_json({
                 "status": "ok",
@@ -4963,7 +5142,7 @@ else:
             return
         
         try:
-            engine = _get_rag_engine()
+            engine = _rag_engine_seguro()
             doc_id = engine.add_text(text, doc_name, domain=domain, metadata=metadata)
             self._send_json({
                 "status": "ok",
@@ -4990,7 +5169,7 @@ else:
             return
         
         try:
-            engine = _get_rag_engine()
+            engine = _rag_engine_seguro()
             
             # DEBUG: Log estado del engine a stderr
             sys.stderr.write(f"[RAG-DEBUG] Engine entidades: {len(engine.ontology_entities)}\n")
@@ -5036,7 +5215,7 @@ else:
             return
         
         try:
-            engine = _get_rag_engine()
+            engine = _rag_engine_seguro()
             success = engine.delete_document(doc_id)
             if success:
                 self._send_json({
@@ -5226,8 +5405,7 @@ else:
                              "message": "Clave de bridge invalida."}, 400)
             return
         data = {"columns": columns, "rows": rows, "timestamp": time.time(), "source": "excel"}
-        with open(filepath, 'w', encoding='utf-8') as f:
-            json.dump(data, f)
+        _json_atomico(filepath, data)
         self._send_json({"status": "ok", "key": key, "rows_pushed": len(rows)})
 
     def _handle_bridge_write(self, body):
@@ -5250,14 +5428,19 @@ else:
                              "message": "Clave de bridge invalida."}, 400)
             return
         payload = {"data": data, "timestamp": time.time(), "source": "taskpane"}
-        with open(filepath, 'w', encoding='utf-8') as f:
-            json.dump(payload, f)
+        _json_atomico(filepath, payload)
         self._send_json({"status": "ok", "key": key})
 
     # ── Script endpoint placeholders ─────────────────────────────────────────
     # Full implementations are added in tasks 6.2, 7.1, 7.2, and 7.3.
 
     def _handle_script(self, lang: str, body: dict):
+        """Serializa la conversacion con el motor *lang*: una pipe no admite dos a la vez."""
+        timeout_ms = body.get("timeout_ms") if isinstance(body, dict) else None
+        with _tomar([f"engine:{lang}"], _espera_motor(timeout_ms)):
+            self._handle_script_impl(lang, body)
+
+    def _handle_script_impl(self, lang: str, body: dict):
         """POST /api/{r,python,julia} — execute code via PipeClient.
 
         Validates the request body, retrieves the PipeClient for *lang*,
@@ -5420,6 +5603,10 @@ else:
             })
 
     def _handle_rpivot(self, body: dict):
+        with _tomar(["engine:r"], _espera_motor(None)):
+            self._handle_rpivot_impl(body)
+
+    def _handle_rpivot_impl(self, body: dict):
         """POST /api/rpivot — generate RPivot HTML via R.
 
         1. Parse optional ``max_rows`` (default 10,000).
@@ -5641,8 +5828,7 @@ else:
             config['preferences']['auto_start_engines'] = auto_start
 
             # Save config (UTF-8 sin BOM, INV-INS-04)
-            with open(config_path, 'w', encoding='utf-8') as f:
-                json.dump(config, f, indent=4, ensure_ascii=False)
+            _json_atomico(config_path, config, indent=4, ensure_ascii=False)
 
             # Informar, nunca instalar: un motor habilitado que no esta en
             # este equipo se devuelve como warning con su enlace oficial.
@@ -5705,12 +5891,13 @@ else:
         languages = {}
         for lang in ("r", "python", "julia"):
             try:
-                client = self._get_pipe_client(lang)
-                var = client.send_function_call(
-                    "list-functions",
-                    [],
-                    target=_system_target,
-                )
+                with _tomar([f"engine:{lang}"], _ESPERA_MOTOR_CORTA_S):
+                    client = self._get_pipe_client(lang)
+                    var = client.send_function_call(
+                        "list-functions",
+                        [],
+                        target=_system_target,
+                    )
                 result = variable_to_python(var)
             except (KeyError, PipeClientError):
                 languages[lang] = []
@@ -5760,6 +5947,65 @@ _bridge_buffer = {}
 
 # ─── Server Startup ───────────────────────────────────────────────────────────
 
+_MAX_HANDLERS = 32          # hilos de conexion simultaneos
+_TIMEOUT_HANDSHAKE_S = 10   # plazo del handshake TLS por conexion
+
+
+class _StudioServer(ThreadingHTTPServer):
+    """ThreadingHTTPServer con hilos daemon, cola de escucha 64 y tope de _MAX_HANDLERS conexiones
+    atendidas a la vez. Superado el tope la conexion se cierra de inmediato (503 si es HTTP plano)."""
+    daemon_threads = True
+    request_queue_size = 64
+
+    def __init__(self, direccion, handler):
+        self.max_handlers = _MAX_HANDLERS
+        self._cupo = threading.BoundedSemaphore(self.max_handlers)
+        self._ultimo_aviso = 0.0
+        super().__init__(direccion, handler)
+
+    def process_request(self, request, client_address):
+        if not self._cupo.acquire(blocking=False):
+            self._rechazar(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self._cupo.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._cupo.release()
+
+    def _rechazar(self, request):
+        ahora = time.monotonic()
+        if ahora - self._ultimo_aviso > 10:
+            self._ultimo_aviso = ahora
+            _log.warning("Servidor al tope (%d conexiones): conexion rechazada", self.max_handlers)
+        try:
+            if not isinstance(request, ssl.SSLSocket):
+                request.settimeout(0.2)
+                request.sendall(b"HTTP/1.1 503 Service Unavailable\r\nRetry-After: 1\r\n"
+                                b"Content-Length: 0\r\nConnection: close\r\n\r\n")
+                request.shutdown(_socket.SHUT_WR)
+                try:
+                    request.recv(65536)   # vacia la peticion: cerrar con datos sin leer envia RST y borra el 503
+                except OSError:
+                    pass
+        except OSError:
+            pass
+        self.shutdown_request(request)
+
+    def handle_error(self, request, client_address):
+        exc = sys.exc_info()[1]
+        if isinstance(exc, (OSError, ssl.SSLError)):   # handshake fallido, cliente caido, timeout
+            _log.debug("Conexion de %s terminada: %s", client_address, exc)
+            return
+        super().handle_error(request, client_address)
+
+
 def start_server(config=None):
     """Start the HTTP server on a daemon thread. Returns (thread, port) or None.
 
@@ -5788,7 +6034,7 @@ def start_server(config=None):
     server = None
     for port in ports:
         try:
-            server = ThreadingHTTPServer(('127.0.0.1', port), NEVENHandler)
+            server = _StudioServer(('127.0.0.1', port), NEVENHandler)
             _server_port = port
             _log.info(f"Bound to localhost:{port}")
             break
@@ -5800,19 +6046,27 @@ def start_server(config=None):
         return None
 
     # HTTPS setup (if cert available)
+    tls_activo = False
     cert_path = _config.get("certPath", "")
     key_path = _config.get("keyPath", "")
     if cert_path and key_path and os.path.isfile(cert_path) and os.path.isfile(key_path):
         try:
             ssl_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             ssl_context.load_cert_chain(certfile=cert_path, keyfile=key_path)
-            server.socket = ssl_context.wrap_socket(server.socket, server_side=True)
+            server.socket = ssl_context.wrap_socket(server.socket, server_side=True,
+                                                    do_handshake_on_connect=False)
+            tls_activo = True
             _log.info(f"HTTPS enabled (cert: {cert_path})")
         except Exception as e:
             _log.warning(f"HTTPS setup failed: {e} — running HTTP only")
     else:
         _log.info("No cert configured — running HTTP (Task Pane may require HTTPS)")
 
+    _log.info("Server mode: threaded (ThreadingHTTPServer, daemon threads), max_handlers=%d, "
+              "socket_timeout=%ds, tls_handshake_timeout=%ds, engine_lock_wait=timeout_ms+%ds, "
+              "resource_lock_wait=%ds, state_lock_wait=%ds, tls=%s",
+              server.max_handlers, NEVENHandler.timeout, _TIMEOUT_HANDSHAKE_S, _ESPERA_MOTOR_EXTRA_S,
+              _ESPERA_RECURSO_S, _ESPERA_CANDADO_S, "on" if tls_activo else "off")
     _server_instance = server
     _init_session_token()
 
@@ -5822,8 +6076,9 @@ def start_server(config=None):
         try:
             factory = _config.get("pipe_client_factory", {})
             def _get_pipe_for_pkg(lang: str):
-                if lang in factory:
-                    return factory[lang]()
+                with _META_PIPES_LOCK:
+                    if lang in factory:
+                        return _ClienteSerializado(factory[lang](), lang)
                 raise KeyError(f"No factory for {lang}")
             _pkg_service = _init_pkg_service(_get_pipe_for_pkg)
             _PKG_SERVICE_AVAILABLE = True
