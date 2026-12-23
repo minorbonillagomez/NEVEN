@@ -136,7 +136,7 @@ def load_catalog(force_reload: bool = False) -> dict:
     return _catalog_cache
 
 
-def build_catalog_prompt_section() -> str:
+def build_catalog_prompt_section(creador_habilitado: bool = False) -> str:
     """
     Genera el texto del catálogo para inyectar en el system prompt del agente.
     Formato compacto para no saturar el contexto del LLM.
@@ -196,7 +196,9 @@ def build_catalog_prompt_section() -> str:
         "",
         "1. ¿El problema se resuelve con una función Studio existente? → `neven-run` con function_id exacto",
         "2. ¿O con una función XLL con TipoOutput diferente? → indica `=R.FUNCION(rangos, TipoOutput=N)` con rangos reales",
-        "3. ¿No existe la función? No propongas crearla ni instalar paquetes: indícale al usuario que puede usar el botón \"Crear función NEVEN\" de la pestaña Data IA (cada paso lo aprueba él)",
+        "3. ¿No existe la función? No propongas crearla ni instalar paquetes"
+        + (": indícale al usuario que puede usar el botón \"Crear función NEVEN\" de la pestaña Data IA (cada paso lo aprueba él)"
+           if creador_habilitado else ": la creación de funciones nuevas no está disponible en Studio"),
         "",
         "Cuando sugieras una fórmula Excel, usa las columnas reales del contexto. Ejemplo:",
         "`=NEVEN.r(\"MR_Lineal\", lwage, educ+exper+tenure, TipoOutput=7)`",

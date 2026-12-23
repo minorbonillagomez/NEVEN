@@ -76,6 +76,42 @@ function Sync-Dir {
     Write-Host "  synced dir: $(Split-Path $Src -Leaf)/ ($count files)" -ForegroundColor Gray
 }
 
+# SKILLS que se entregan al usuario para su propio agente de IA (Agent Skills): se copian completos a
+# Dist\skills\<nombre>, sin cache de Python ni artefactos de prueba. El destino se vacia antes para que un
+# archivo retirado del SKILL no siga viajando en el instalador.
+$distSkills        = @('neven-crear-funcion')
+$skillExcludeDirs  = @('__pycache__', '.pytest_cache', 'tests')
+$skillExcludeFiles = @('*.pyc', '*.pyo', 'test_*', 'conftest.py', '*.orig', '*.bak', '*.log', '*.tmp')
+function Sync-Skill {
+    param([string]$Name)
+    $src = Join-Path $repoRoot "skills\$Name"
+    $dst = Join-Path $distDir "skills\$Name"
+    if (-not (Test-Path (Join-Path $src 'SKILL.md'))) {
+        throw "SKILL no encontrado en el repo (falta SKILL.md): $src"
+    }
+    if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
+    New-Item -ItemType Directory -Path $dst -Force | Out-Null
+    $count = 0
+    Get-ChildItem $src -Recurse -File | ForEach-Object {
+        $rel   = $_.FullName.Substring($src.Length).TrimStart('\')
+        $parts = $rel.Split('\')
+        $skip  = $false
+        if ($parts.Length -gt 1) {
+            foreach ($d in $parts[0..($parts.Length - 2)]) {
+                if ($skillExcludeDirs -contains $d) { $skip = $true }
+            }
+        }
+        foreach ($p in $skillExcludeFiles) { if ($_.Name -like $p) { $skip = $true } }
+        if (-not $skip) {
+            $dstFile = Join-Path $dst $rel
+            $dstFileDir = Split-Path $dstFile -Parent
+            if (-not (Test-Path $dstFileDir)) { New-Item -ItemType Directory -Path $dstFileDir -Force | Out-Null }
+            [System.IO.File]::Copy($_.FullName, $dstFile, $true)
+            $count++
+        }
+    }
+    Write-Host "  synced skill: skills/$Name/ ($count files)" -ForegroundColor Gray
+}
 # ────────────────────────────────────────────────────────────────────────────
 #  1. Sincronizar archivos del repo a Dist/
 # ────────────────────────────────────────────────────────────────────────────
@@ -122,6 +158,8 @@ if (-not $SkipSync) {
     # -- PDFs de referencia de paquetes R (R.Referencias) --
     Sync-Dir  (Join-Path $repoRoot 'libreria\DOCUMENTACION\R')      (Join-Path $distDir 'libreria\DOCUMENTACION\R')
 
+    # -- SKILLS para el agente de IA del usuario (<home>\skills\<nombre>) --
+    foreach ($skill in $distSkills) { Sync-Skill $skill }
     Write-Host "Sincronizacion completada." -ForegroundColor Green
 } else {
     Write-Host "`n[SkipSync] Usando Dist/ tal como esta." -ForegroundColor Yellow

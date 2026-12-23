@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed (congelar-creador-skill-dist)
+- **Asistente «Crear funcion NEVEN» de Studio congelado** con el interruptor `TaskPane.creadorFunciones` de
+  `neven-config.json` (default `false`; la plantilla lo trae). Congelado: `/api/creador/*` y el chat con
+  `creador_sesion` responden 403 `creador_deshabilitado`, el panel y las tarjetas no se crean, y los prompts
+  (chat general, catalogo de funciones, consultor Excel) dejan de ofrecer crear funciones. Ontologias, RAG y chat
+  general no cambian. Con `true` (y Studio reiniciado) todo funciona como antes; el codigo y las pruebas se conservan.
+- **SKILL para el agente del usuario**: los instaladores (`Sync-Dist.ps1`, `Build-Setup.ps1`, `NEVEN-Setup.nsi`,
+  `Install-NEVEN.ps1`) copian `skills/neven-crear-funcion` a `<NEVEN home>\skills\neven-crear-funcion`, con la guia
+  `COMO_USAR_CON_TU_AGENTE.md`. El desinstalador retira solo esa carpeta.
 ### Added (agente de Studio: crear funciones con el SKILL neven-crear-funcion)
 - **Modo creacion** en la pestana Data IA («Crear funcion NEVEN»): ocho pasos, cada uno aprobado por el usuario con un
   clic; el estado vive en el servidor (`creador_funciones.py`, `/api/creador/*`). El SKILL entra completo y por paso

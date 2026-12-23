@@ -173,7 +173,15 @@ Documents\NEVEN\
 
 ---
 
-## 10. Soporte
+## 10. Crear funciones nuevas con su propio agente de IA
+
+NEVEN Studio ya no trae el asistente "Crear función NEVEN" en la pestaña Data IA. En su lugar, el instalador copia a `C:\NEVEN\skills\neven-crear-funcion\` un SKILL en formato Agent Skills que usted puede agregar al agente de IA que ya utiliza (Claude, Kiro u otro compatible). El agente le ayuda a escribir la función, la prueba con un valor de referencia que usted aprueba y solo agrega archivos propios `usr_*` a `C:\NEVEN\functions` cuando usted lo autoriza.
+
+Pasos y requisitos en `C:\NEVEN\skills\neven-crear-funcion\COMO_USAR_CON_TU_AGENTE.md`.
+
+---
+
+## 11. Soporte
 
 - **Documentación completa:** Botón "Documentación" en la pestaña NEVEN del Ribbon
 - **Diccionario de funciones:** Botón "Diccionario" — 95 funciones con ejemplos

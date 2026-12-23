@@ -110,7 +110,7 @@ def creador_live(creador_srv_mod, tmp_path, monkeypatch):
     cfg = srv.DEFAULT_CONFIG.copy()
     cfg.update({"port": port, "fallbackPort": _free_port(), "staticDir": str(static_dir),
                 "functionsDir": str(functions_dir), "tokenFile": str(token_file),
-                "stagingRoot": str(staging),
+                "stagingRoot": str(staging), "creadorFunciones": True,
                 "pipe_client_factory": {"python": FakePipe, "r": FakePipe, "julia": FakePipe}})
     srv._rate_limiter.requests.clear()
     result = srv.start_server(cfg)

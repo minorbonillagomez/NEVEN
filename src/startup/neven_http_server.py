@@ -616,6 +616,25 @@ def _full_config_path():
     return os.path.join(os.path.dirname(static_dir), "neven-config.json")
 
 
+#: Interruptor del asistente "Crear funcion NEVEN": TaskPane.creadorFunciones en neven-config.json.
+CREADOR_FEATURE_KEY = "creadorFunciones"
+
+
+def _creador_habilitado():
+    """True solo si TaskPane.creadorFunciones es el booleano true (congelado por defecto).
+
+    Una clave presente en el _config del servidor manda (pruebas, start_studio); si no esta, se lee la seccion
+    TaskPane de neven-config.json. Falta, null, texto u otro valor dejan el asistente congelado."""
+    if CREADOR_FEATURE_KEY in _config:
+        return _config[CREADOR_FEATURE_KEY] is True
+    try:
+        with open(_full_config_path(), "r", encoding="utf-8-sig") as fh:
+            section = json.load(fh).get("TaskPane")
+        return isinstance(section, dict) and section.get(CREADOR_FEATURE_KEY) is True
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def _audiobook_config():
     """Seccion Audiobook de neven-config.json ({} si falta o no se puede leer)."""
     path = _full_config_path()
@@ -765,6 +784,8 @@ DEFAULT_CONFIG = {
     # (task 4.3) or by unit tests.  When absent, all Script endpoints return 503.
     "pipe_client_factory": {},
     "functions_dir": r"C:\NEVEN\functions",  # Directorio de sidecar JSONs
+    # creadorFunciones no va aqui a proposito: sin la clave se lee TaskPane.creadorFunciones de neven-config.json
+    # (default false = asistente "Crear funcion NEVEN" congelado).
 }
 
 
@@ -1201,6 +1222,10 @@ class NEVENHandler(BaseHTTPRequestHandler):
 
         if path == 'api/functions':
             self._handle_functions()
+            return
+
+        if path == 'api/features':
+            self._send_json({"status": "ok", CREADOR_FEATURE_KEY: _creador_habilitado()})
             return
 
         if path == 'api/creador/info':
@@ -2548,6 +2573,9 @@ class NEVENHandler(BaseHTTPRequestHandler):
         # ── Modo creacion (SKILL neven-crear-funcion): solo con una sesion del servidor ──
         ses_crea = None
         if body.get("creador_sesion") is not None:
+            if not _creador_habilitado():
+                self._send_creador_deshabilitado()
+                return
             try:
                 ses_crea = _creador.obtener(body.get("creador_sesion"))
             except _creador.CreadorError as e:
@@ -2568,7 +2596,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
         # Carga el catálogo de funciones para que el agente pueda sugerir análisis concretos
         try:
             from catalog_loader import build_catalog_prompt_section
-            catalog_section = build_catalog_prompt_section()
+            catalog_section = build_catalog_prompt_section(creador_habilitado=_creador_habilitado())
         except Exception:
             catalog_section = ""
 
@@ -2671,6 +2699,7 @@ class NEVENHandler(BaseHTTPRequestHandler):
             "NUNCA uses \\(...\\) ni \\[...\\] ni ninguna otra notación LaTeX."
         )
 
+        _creador_on = _creador_habilitado()
         _run_hint = (
             "Cuando sugieras un nuevo análisis o corrección metodológica, "
             "incluye la fórmula Excel exacta con convención NevenX v4: "
@@ -2682,14 +2711,18 @@ class NEVENHandler(BaseHTTPRequestHandler):
             "Pos6=Filtro, Pos7=Constante, Pos8+=rangos libres (ej: instrumentos Z). "
             "\n\n"
             "No crees funciones ni instales paquetes por tu cuenta ni las propongas como "
-            "acciones automaticas. Si el usuario quiere una funcion propia, indicale que "
-            "use el boton \"Crear funcion NEVEN\" de la pestana Data IA: alli cada paso "
-            "lo aprueba el usuario."
+            "acciones automaticas. "
+            + ("Si el usuario quiere una funcion propia, indicale que "
+               "use el boton \"Crear funcion NEVEN\" de la pestana Data IA: alli cada paso "
+               "lo aprueba el usuario."
+               if _creador_on else
+               "La creacion de funciones nuevas no esta disponible en Studio: no ofrezcas "
+               "crearlas ni menciones un boton para hacerlo.")
         )
 
         try:
             _skill_linea = (_build_skill_catalog_line(_creador.SKILL_NOMBRE)
-                            if _SKILL_LOADER_AVAILABLE and _build_skill_catalog_line else "")
+                            if _creador_on and _SKILL_LOADER_AVAILABLE and _build_skill_catalog_line else "")
         except Exception:
             _skill_linea = ""
 
@@ -2939,8 +2972,17 @@ class NEVENHandler(BaseHTTPRequestHandler):
     # ── Creador de funciones (SKILL neven-crear-funcion) ──────────────────────
     # Handlers delgados: toda la logica y las validaciones viven en creador_funciones.
 
+    def _send_creador_deshabilitado(self):
+        """403 uniforme cuando el asistente esta congelado; no toca sesiones, disco ni el modelo."""
+        self._send_json({"status": "error", "code": "creador_deshabilitado",
+                         "message": "El asistente Crear funcion NEVEN esta deshabilitado. Para activarlo ponga "
+                                    "TaskPane.creadorFunciones=true en neven-config.json y reinicie Studio."}, 403)
+
     def _handle_creador_info(self):
         """GET /api/creador/info - estado del perfil de IA (sin claves) y pasos del flujo."""
+        if not _creador_habilitado():
+            self._send_creador_deshabilitado()
+            return
         if _creador is None:
             self._send_error_json("Creador de funciones no disponible.", 503)
             return
@@ -2951,6 +2993,9 @@ class NEVENHandler(BaseHTTPRequestHandler):
         self._send_json(dict({"status": "ok"}, **_creador.info(nube, aj["provider"], aj["model"])))
 
     def _handle_creador(self, accion, body):
+        if not _creador_habilitado():
+            self._send_creador_deshabilitado()
+            return
         if _creador is None:
             self._send_error_json("Creador de funciones no disponible.", 503)
             return

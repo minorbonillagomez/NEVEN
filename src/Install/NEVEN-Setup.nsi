@@ -165,6 +165,11 @@ permissions_probe_done:
     
     SetOutPath "$INSTDIR\libreria"
     File /r "Dist\libreria\*.*"
+    ; SKILL para el agente de IA del usuario (formato Agent Skills), junto con su guia
+    ; COMO_USAR_CON_TU_AGENTE.md. Solo la carpeta de este SKILL: otras carpetas de $INSTDIR\skills
+    ; son del usuario y ni se tocan aqui ni las retira el desinstalador.
+    SetOutPath "$INSTDIR\skills\neven-crear-funcion"
+    File /r /x "__pycache__" /x "*.pyc" /x "*.pyo" /x "tests" /x "test_*" /x "conftest.py" "Dist\skills\neven-crear-funcion\*.*"
     
     ; Create additional directories
     CreateDirectory "$INSTDIR\graphics"
@@ -378,6 +383,9 @@ taskpane_unregister_done:
     RMDir /r "$INSTDIR\ontology"
     RMDir /r "$INSTDIR\prompts"
     RMDir /r "$INSTDIR\libreria"
+    ; Solo el SKILL que instalo NEVEN; skills\ se quita unicamente si queda vacia (puede tener skills del usuario).
+    RMDir /r "$INSTDIR\skills\neven-crear-funcion"
+    RMDir "$INSTDIR\skills"
     RMDir "$INSTDIR\catalog"
     RMDir /r "$INSTDIR\temp"
     RMDir /r "$INSTDIR\logs"

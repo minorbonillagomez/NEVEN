@@ -13,6 +13,8 @@
 .PARAMETER DistDir
     Directorio de distribucion. Default: .\Dist
 
+.PARAMETER SkillsSource
+    Carpeta del repo con los SKILLS que se distribuyen al usuario. Default: ..\skills
 .PARAMETER Force
     Sobrescribe archivos existentes sin preguntar.
 
@@ -23,6 +25,7 @@
 param(
     [string]$SourceDir = 'C:\NEVEN',
     [string]$DistDir = (Join-Path $PSScriptRoot 'Dist'),
+    [string]$SkillsSource = (Join-Path $PSScriptRoot '..\skills'),
     [switch]$Force
 )
 
@@ -79,6 +82,13 @@ $ExcludePatterns = @(
     '*.pid'
 )
 
+# SKILLS para el agente de IA del usuario (formato Agent Skills): vienen del repo, no de C:\NEVEN,
+# y se instalan en <home>\skills\<nombre>. Solo estos nombres se distribuyen.
+$Skills = @(
+    'neven-crear-funcion'
+)
+# Lo que nunca viaja en un SKILL: cache de Python, artefactos de prueba y basura de editor.
+$SkillExcludePatterns = $ExcludePatterns + @('*.pyc', '*.pyo', 'tests', 'test_*', 'conftest.py', '*.orig', '.DS_Store', 'Thumbs.db')
 # ============================================================
 #  Funciones
 # ============================================================
@@ -224,6 +234,17 @@ foreach ($stale in @('TaskPane\manifest.xml')) {
     if (Test-Path $stalePath) { Remove-Item $stalePath -Force; Write-Status "Descartada copia vieja: $stale" 'INFO' }
 }
 
+# SKILLS (carpeta skills\ del repo -> Dist\skills\<nombre>)
+Write-Host ""
+Write-Host "  === SKILLS ===" -ForegroundColor Yellow
+foreach ($skill in $Skills) {
+    $src = Join-Path $SkillsSource $skill
+    if (-not (Test-Path (Join-Path $src 'SKILL.md'))) {
+        Write-Status "skills\$skill - NO EXISTE en el repo (falta SKILL.md)" 'ERROR'
+        exit 1
+    }
+    Copy-DirectoryFiltered -Source $src -Dest (Join-Path $DistDir "skills\$skill") -Exclude $SkillExcludePatterns
+}
 # Resumen
 Write-Host ""
 Write-Host "  === RESUMEN ===" -ForegroundColor Yellow

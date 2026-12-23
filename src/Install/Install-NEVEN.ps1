@@ -2670,6 +2670,36 @@ if (Test-Path $srcLibreria) {
     Write-Log 'libreria/ not found alongside installer - skipping function deployment' -Level WARN
 }
 
+# Deploy the SKILLS meant for the user's own AI agent (Agent Skills format) -> <InstallDir>\skills\<name>.
+# Only NEVEN-owned folders are replaced; any other folder under skills\ belongs to the user.
+foreach ($skillName in @('neven-crear-funcion')) {
+    $srcSkill = Join-Path $PSScriptRoot "skills\$skillName"
+    $dstSkill = Join-Path $choices.InstallDir "skills\$skillName"
+    if (Test-Path (Join-Path $srcSkill 'SKILL.md')) {
+        try {
+            if (Test-Path $dstSkill) { Remove-Item $dstSkill -Recurse -Force }
+            $skillFiles = @(Get-ChildItem $srcSkill -Recurse -File | Where-Object {
+                $rel = $_.FullName.Substring($srcSkill.Length).TrimStart('\')
+                ($rel -notmatch '(^|\\)(__pycache__|\.pytest_cache|tests)(\\|$)') -and ($_.Name -notmatch '\.(pyc|pyo)$') -and ($_.Name -notlike 'test_*')
+            })
+            foreach ($f in $skillFiles) {
+                $rel = $f.FullName.Substring($srcSkill.Length).TrimStart('\')
+                $dstFile = Join-Path $dstSkill $rel
+                $dstDir = Split-Path $dstFile -Parent
+                if (-not (Test-Path $dstDir)) { New-Item -Path $dstDir -ItemType Directory -Force | Out-Null }
+                [System.IO.File]::Copy($f.FullName, $dstFile, $true)
+            }
+            Write-Log "Deployed SKILL $skillName ($($skillFiles.Count) files) to skills/$skillName"
+            Write-Host "   [OK] SKILL $skillName deployed (see COMO_USAR_CON_TU_AGENTE.md)" -ForegroundColor Green
+        } catch {
+            Write-Log "Failed to deploy SKILL ${skillName}: $_" -Level ERROR
+            $script:HasWarnings = $true
+        }
+    } else {
+        Write-Log "skills/$skillName not found alongside installer - skipping SKILL deployment" -Level WARN
+    }
+}
+
 # Deploy examples
 $srcEjemplos = Join-Path $PSScriptRoot 'ejemplos'
 if (Test-Path $srcEjemplos) {

@@ -460,12 +460,27 @@ _CHART_KEYWORDS = {
 _CHART_GENERIC_PATTERN = r"gráfico|grafico|gráfica|grafica|chart|visualiza|dibuja|muestra|plot|representa"
 
 
+# Capacidad "crear funciones": solo se ofrece con TaskPane.creadorFunciones=true (congelada por defecto)
+_CAPACIDAD_CREAR_FUNCIONES = (
+    "5. **Creación de funciones**: Cuando Excel nativo no puede resolver algo, "
+    "puedes crear funciones R/Julia/Python para NEVEN.\n")
+
+
+def _creador_funciones_habilitado() -> bool:
+    section = _config.get("TaskPane") if isinstance(_config, dict) else None
+    return isinstance(section, dict) and section.get("creadorFunciones") is True
+
+
 def _build_excel_consultant_prompt(context: str) -> str:
     """
     Construye el system prompt para el modo Consultor Excel.
     Recibe el análisis estructural de la hoja de cálculo.
     """
-    return _EXCEL_CONSULTANT_PROMPT.format(context=context)
+    prompt = _EXCEL_CONSULTANT_PROMPT.format(context=context)
+    if not _creador_funciones_habilitado():
+        prompt = prompt.replace(_CAPACIDAD_CREAR_FUNCIONES, "").replace(
+            "6. **Expansión de conocimiento**", "5. **Expansión de conocimiento**")
+    return prompt
 
 
 def _build_chart_prompt(

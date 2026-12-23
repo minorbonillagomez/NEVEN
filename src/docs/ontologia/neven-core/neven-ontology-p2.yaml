@@ -445,6 +445,21 @@ componentes:
         como_verificar: >
           python -m pytest tests/test_creador_inyeccion_f1.py tests/test_creador_flujo_f1.py tests/test_creador_seguridad_f1.py tests/test_creador_revision.py -q
 
+      - id: INV-SB-13
+        descripcion: >
+          INTERRUPTOR DEL CREADOR DE FUNCIONES (congelar-creador). TaskPane.creadorFunciones de
+          neven-config.json (default false; solo el booleano true lo enciende) decide si el asistente
+          Crear funcion NEVEN existe. neven_http_server._creador_habilitado() lo lee (primero la clave
+          del _config del servidor, si no la seccion TaskPane del archivo). Congelado: todo
+          POST /api/creador/*, GET /api/creador/info y el chat con creador_sesion responden 403
+          creador_deshabilitado sin crear sesiones, escribir en disco ni llamar al modelo; GET
+          /api/features informa el estado; taskpane.html no crea el panel ni hidrata tarjetas; el prompt
+          del chat general, catalog_loader y el consultor Excel de AgentService dejan de ofrecer crear
+          funciones. Las ontologias, el RAG y el chat general no dependen del interruptor. Todo el
+          codigo y las pruebas del creador se conservan; con true el comportamiento es el de siempre.
+        como_verificar: >
+          python -m pytest tests/test_creador_congelado.py -q
+
     deploy:
       metodo: >
         [System.IO.File]::Copy() para copiar sin recodificar.

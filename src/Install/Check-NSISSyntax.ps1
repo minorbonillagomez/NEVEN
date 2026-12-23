@@ -55,7 +55,8 @@ $distFiles = @(
     'ControlPython.exe', 'neven-config.json', 'neven-languages.json',
     'packages-manifest.json', 'NEVEN Studio.vbs', 'manifest.xml'
 )
-$distDirs = @('functions', 'startup', 'TaskPane', 'docs', 'examples', 'ontology', 'prompts', 'libreria')
+$distDirs = @('functions', 'startup', 'TaskPane', 'docs', 'examples', 'ontology', 'prompts', 'libreria',
+              'skills\neven-crear-funcion')
 
 try {
     New-Item -ItemType Directory -Path $dist -Force | Out-Null

@@ -817,7 +817,7 @@
     </div>
 
     <!-- Crear funcion NEVEN (SKILL neven-crear-funcion): cada paso lo aprueba el usuario -->
-    <div class="card" id="ai-creador-card">
+    <div class="card" id="ai-creador-card" style="display:none">
       <div id="ai-creador-panel"></div>
     </div>
     <!-- Historial de chat -->
@@ -5809,6 +5809,10 @@ function initAITab() {
   document.getElementById('ai-analyze-sheet-btn').addEventListener('click', _aiAnalyzeSheet);
   document.getElementById('ai-analyze-workbook-btn').addEventListener('click', _aiAnalyzeWorkbook);
   document.getElementById('ai-clear-btn').addEventListener('click', _aiClear);
+  // Interruptor TaskPane.creadorFunciones (neven-config.json, default false = congelado): el panel y sus tarjetas
+  // solo existen si el servidor lo habilita. Las funciones del chat que usan _aiCreadorPanel ya lo tratan como opcional.
+  window._aiCreadorHabilitado = false;
+  var _aiCreadorIniciar = function () {
   if (window.NEVENCreador && !window._aiCreadorPanel) {
     window._aiCreadorPanel = NEVENCreador.crearPanel(
       document.getElementById('ai-creador-panel'),
@@ -5829,7 +5833,13 @@ function initAITab() {
           }
           return '';
         } });
+    window._aiCreadorHabilitado = true;
+    document.getElementById('ai-creador-card').style.display = '';
   }
+  };
+  fetch(API + '/api/features').then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (f) { if (f && f.creadorFunciones === true) { _aiCreadorIniciar(); } })
+    .catch(function () { /* sin respuesta: el asistente sigue congelado */ });
   document.getElementById('ai-export-chat-btn').addEventListener('click', _aiExportChat);
   document.getElementById('btn-ai-expand')?.addEventListener('click', _aiOpenInNewWindow);
   document.getElementById('ai-clear-context').addEventListener('click', function() {
@@ -6384,7 +6394,7 @@ function _aiAddMessage(role, content, ragSources) {
       : content.replace(/\n/g, '<br>');
     
     // Bloques neven-funcion-paquete -> tarjeta con textContent (el modelo solo propone)
-    if (window.NEVENCreador) {
+    if (window.NEVENCreador && window._aiCreadorHabilitado) {
       NEVENCreador.hidratarBloques(bubble);
       // Sin tarjeta pero con bloque valido en el texto: la agrega; sin bloque en el paso de archivos: avisa por que
       NEVENCreador.revisarRespuesta(bubble, content, { motivo: _aiState.motivoUltima || '' });

@@ -59,7 +59,8 @@
     "staticDir": "C:\\NEVEN\\taskpane",
     "viewersDir": "C:\\NEVEN\\workspace",
     "queryTimeoutSec": 30,
-    "maxPayloadMB": 50
+    "maxPayloadMB": 50,
+    "creadorFunciones": false
   },
   "Audiobook": {
     "port": 5557

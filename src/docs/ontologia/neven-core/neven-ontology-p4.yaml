@@ -670,6 +670,18 @@ componentes:
           powershell -NoProfile -File C:/NEVEN/Repair-NEVENTaskPane.ps1 -DryRun
           # exit 0 sin cambios pendientes; exit 1 si la verificacion falla; -Apply aplica con copia de seguridad
 
+      - id: INV-INS-07
+        descripcion: >
+          SKILL PARA EL AGENTE DEL USUARIO. El instalador entrega src/skills/neven-crear-funcion a
+          <NEVEN home>/skills/neven-crear-funcion (Sync-Dist.ps1 y Build-Setup.ps1 lo copian a
+          Dist/skills; NEVEN-Setup.nsi e Install-NEVEN.ps1 lo instalan) con su guia
+          COMO_USAR_CON_TU_AGENTE.md, sin __pycache__, *.pyc ni artefactos de prueba. El
+          desinstalador quita solo esa carpeta y skills/ solo si queda vacia: otras carpetas de
+          skills/ son del usuario (p. ej. las que lee skill_loader). Check-NSISSyntax.ps1 cubre la
+          ruta.
+        como_verificar: >
+          python -m pytest src/tests/test_skill_distribucion.py src/tests/test_skill_neven_crear_funcion.py -q
+
     errores:
       - sintoma: "NEVEN Studio no aparece en Insertar > Complementos o falta la pestana NEVEN"
         causa: >

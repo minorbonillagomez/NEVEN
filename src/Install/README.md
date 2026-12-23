@@ -87,8 +87,22 @@ Dist/
 │   ├── JULIA/
 │   └── PYTHON/
 ├── prompts/                 # Templates IA
+├── skills/                  # SKILLS para el agente de IA del usuario (Agent Skills)
+│   └── neven-crear-funcion/ # SKILL.md, references/, assets/, scripts/ y COMO_USAR_CON_TU_AGENTE.md
 └── notebooks/               # Notebooks Pluto
 ```
+
+## SKILL para el agente de IA del usuario
+
+El asistente "Crear función NEVEN" de Studio está congelado (`TaskPane.creadorFunciones=false` en
+`neven-config.json`, plantilla incluida). La creación de funciones se ofrece como un SKILL en formato
+Agent Skills que el usuario agrega a su propio agente. La fuente es `src/skills/neven-crear-funcion/`:
+
+- `Sync-Dist.ps1` y `Build-Setup.ps1` la copian a `Dist/skills/neven-crear-funcion/` (el destino se vacía
+  antes; no viajan `__pycache__`, `*.pyc` ni artefactos de prueba).
+- `NEVEN-Setup.nsi` e `Install-NEVEN.ps1` la dejan en `<carpeta de NEVEN>\skills\neven-crear-funcion\`.
+  El desinstalador retira solo esa carpeta, y `skills\` únicamente si queda vacía.
+- La guía para el usuario es `COMO_USAR_CON_TU_AGENTE.md`, dentro del SKILL.
 
 ## Registro de NEVEN Studio en Office
 
