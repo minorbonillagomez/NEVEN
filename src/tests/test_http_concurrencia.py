@@ -75,7 +75,7 @@ def test_las_rutas_del_creador_no_esperan_al_chat(creador_live, llm_lento):
 
 
 def test_las_rutas_con_estado_compartido_siguen_de_a_una(creador_live, monkeypatch):
-    """Las rutas que no son /health ni chat nunca se ejecutan a la vez (candado global)."""
+    """Las rutas sin auditar (fuera de _RUTAS_RECURSOS) nunca se ejecutan a la vez (candado global)."""
     L = creador_live
     srv = L["srv"]
     dentro = {"ahora": 0, "maximo": 0}
@@ -89,8 +89,8 @@ def test_las_rutas_con_estado_compartido_siguen_de_a_una(creador_live, monkeypat
         with candado:
             dentro["ahora"] -= 1
         self._send_json({"status": "ok", "functions": []})
-    monkeypatch.setattr(srv.NEVENHandler, "_handle_functions", lenta)
-    hilos = [threading.Thread(target=lambda: L["req"]("GET", "/api/functions", token_ok=False), daemon=True)
+    monkeypatch.setattr(srv.NEVENHandler, "_handle_ayuda_funciones", lenta)
+    hilos = [threading.Thread(target=lambda: L["req"]("GET", "/api/ayuda/funciones", token_ok=False), daemon=True)
              for _ in range(4)]
     for h in hilos:
         h.start()
@@ -106,7 +106,7 @@ def test_la_peticion_sin_turno_recibe_503_y_no_cuelga(creador_live, monkeypatch)
     srv._ESTADO_LOCK.acquire()          # simula otra peticion en curso (este hilo es distinto del servidor)
     try:
         t0 = time.time()
-        st, js, _ = L["req"]("GET", "/api/functions", token_ok=False)
+        st, js, _ = L["req"]("GET", "/api/ayuda/funciones", token_ok=False)
         assert st == 503 and time.time() - t0 < 5
         st, js, _ = L["req"]("GET", "/health", token_ok=False)   # /health no usa el candado
         assert st == 200
@@ -121,5 +121,6 @@ def test_el_servidor_usa_hilos():
     src = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "startup", "neven_http_server.py"))
     with open(src, "r", encoding="utf-8") as f:
         texto = f.read()
-    assert "ThreadingHTTPServer(('127.0.0.1', port), NEVENHandler)" in texto
-    assert "_RUTAS_CONCURRENTES = frozenset({'health', 'api/ai/chat'})" in texto
+    assert "_StudioServer(('127.0.0.1', port), NEVENHandler)" in texto
+    assert "class _StudioServer(ThreadingHTTPServer)" in texto
+    assert "'api/ai/chat': ()," in texto
