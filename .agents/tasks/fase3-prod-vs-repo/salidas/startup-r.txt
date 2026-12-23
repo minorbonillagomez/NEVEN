@@ -1,0 +1,13 @@
+startup.r: repositorio frente a produccion (sin decidir cual prevalece)
+copias de startup.r versionadas en el repo: .agents/tasks/graficos-visor/deploy/files/startup/startup.r, src/startup/startup.r
+repo : src/startup/startup.r  7585 bytes  mtime 2026-12-15 15:03  ultimo commit 2026-12-15 10:28  SHA256 70B63327F1B831AC98D6934F69C541168BC4ECFC28217B64C6AF564AB695F8F2  BOM False
+prod : startup\startup.r  6025 bytes  mtime 2026-12-02 19:29  SHA256 16E57F2C737C8CD6B4880E0BD75B23268E1FBE41802A3ADC835C8CEF213E9CD8  BOM False
+el contenido de produccion NO coincide con ninguna version del historial (todas las ramas)
+prod con fin de linea: CRLF/CR; repo: CRLF/CR
+diff (ignorando fin de linea; "-" = solo repo, "+" = solo produccion): 1 file changed, 15 insertions(+), 48 deletions(-)
+numstat (+prod / -repo): 15	48	{repo => prod}/startup.r
+bloques de diferencia: 2
+  @@ -13,58 +13,23 @@ if (dir.exists(user_lib) && !user_lib %in% .libPaths()) {
+  @@ -84,9 +49,11 @@ NEVEN$list.functions <- function() {
+copia en prod: startup\startup.r.backup  3980 bytes  mtime 2026-08-03 15:31  SHA256 5E68D60AE34A08FA63B8A84EC4B65ED6068EDA34187224571257C1C5644396A2
+copia en prod: startup\startup.r.full_backup  4460 bytes  mtime 2026-08-06 21:16  SHA256 A2CFAF24A3BDCED121485B2F321749DD9BA045EBF0E34A1917A35FC92CA4A118

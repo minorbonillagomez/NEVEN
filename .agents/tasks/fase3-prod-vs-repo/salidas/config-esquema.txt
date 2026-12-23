@@ -1,0 +1,50 @@
+neven-config.json: claves de produccion frente a src/Install/neven-config.template.json (solo nombres de clave, sin valores)
+claves plantilla: 58; claves produccion: 57; comunes: 45
+--- solo en la plantilla (faltan en produccion):
+  AI.enabled
+  AI.provider
+  AI.apiKey
+  AI.model
+  AI.endpoint
+  AI.apiVersion
+  AI.maxTokens
+  AI.temperature
+  AI.timeout
+  AI.promptsDirectory
+  TaskPane.creadorFunciones
+  Audiobook.port
+  auto_load_xll
+--- solo en produccion (no estan en la plantilla):
+  version
+  active_ai_profile
+  active_db_connection
+  ai_profiles[]
+  db_connections[]
+  prompts.active_system
+  prompts.prompts_directory
+  prompts.custom_prompts[]
+  preferences.language
+  preferences.theme
+  preferences.log_level
+  preferences.auto_start_engines[]
+
+neven-sim-config.json (produccion; no hay plantilla en el repo): claves
+  NEVEN-SIM.version
+  NEVEN-SIM.description
+  NEVEN-SIM.simulation.defaultIterations
+  NEVEN-SIM.simulation.maxIterations
+  NEVEN-SIM.simulation.minIterations
+  NEVEN-SIM.simulation.defaultSeed
+  NEVEN-SIM.simulation.timeoutSeconds
+  NEVEN-SIM.fitting.minDataPoints
+  NEVEN-SIM.fitting.candidateDistributions[]
+  NEVEN-SIM.fitting.requiredRPackages[]
+  NEVEN-SIM.fitting.optionalRPackages[]
+  NEVEN-SIM.sensitivity.method
+  NEVEN-SIM.sensitivity.minIterationsForSensitivity
+  NEVEN-SIM.workspace.htmlFile
+  NEVEN-SIM.workspace.plotlyVersion
+  NEVEN-SIM.workspace.theme
+  NEVEN-SIM.julia.requiredPackages[]
+  NEVEN-SIM.julia.optionalPackages[]
+  NEVEN-SIM.julia.moduleFile

@@ -1,0 +1,30 @@
+Metadatos de version (fichero:linea  texto)
+src/Install/NEVEN-Setup.nsi:21  !define VERSION "3.2.0"
+src/Install/NEVEN-Setup.nsi:25  VIProductVersion "${VERSION}.0"
+src/Install/NEVEN-Setup.nsi:29  VIAddVersionKey "FileVersion" "${VERSION}"
+src/Install/NEVEN-Setup.nsi:30  VIAddVersionKey "ProductVersion" "${VERSION}"
+src/TaskPane/manifest.xml:9  <Version>3.1.0.0</Version>
+src/AgentService/manifest.xml:26  <Version>1.0.0.0</Version>
+src/CMakeLists.txt:2  project(NEVEN VERSION 2.0.0 LANGUAGES CXX)
+src/Ribbon/RJ2XCLRibbon.rc:61  FILEVERSION 1,0,0,1
+src/Ribbon/RJ2XCLRibbon.rc:62  PRODUCTVERSION 1,0,0,1
+src/Ribbon/RJ2XCLRibbon.rc:79  VALUE "FileVersion", "1.0.0.1"
+src/Ribbon/RJ2XCLRibbon.rc:84  VALUE "ProductVersion", "1.0.0.1"
+src/NEVEN-SIM/NEVEN-SIM.rc:7  FILEVERSION     1,0,0,0
+src/NEVEN-SIM/NEVEN-SIM.rc:8  PRODUCTVERSION  1,0,0,0
+src/NEVEN-SIM/NEVEN-SIM.rc:21  VALUE "FileVersion",      "1.0.0.0"
+src/NEVEN-SIM/NEVEN-SIM.rc:26  VALUE "ProductVersion",   "1.0.0.0"
+src/Install/Build-Setup.ps1:26  [string]$ZipName  = 'NEVEN-v2.0-Setup.zip',
+src/Install/Build-Setup.ps1:30  Set-StrictMode -Version Latest
+src/Install/Build-Installers.ps1:32  -version "3.2.0.0" `
+src/Install/Build-Installers.ps1:45  -version "3.2.0.0" `
+PROD:manifest.xml  <Version>3.1.0.0</Version>
+
+FileVersion de los binarios de produccion:
+  NEVEN64.xll: 
+  NEVENRibbon.dll: 1.0.0.1
+  ControlR.exe: 
+  ControlJulia.exe: 
+  ControlPython.exe: 
+  NEVEN-SIM.xll: 1.0.0.0
+ZIP local no versionado: src/Install/NEVEN-v3.2-Setup.zip (23227703 bytes, 2026-10-09 08:45)

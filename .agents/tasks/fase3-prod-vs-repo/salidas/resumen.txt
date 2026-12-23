@@ -1,0 +1,140 @@
+Comparar-Produccion.ps1 | repo F:\ANTIGRAVITY\2026\NEVEN (master, HEAD e5764dc) | produccion C:\NEVEN | 2026-12-22 22:55:19 -06:00
+ficheros de produccion analizados: 911; binarios aparte: 6; ficheros del repo con regla y ausentes en prod (clase f): 57
+
+Conteo por clase:
+  a: 654
+  b: 23
+  c: 1
+  d: 23
+  e: 22
+  f: 57
+  g: 178
+
+Clase f por fuerza de la regla:
+  fuerte: 52
+  debil: 5
+
+Clase por carpeta (primer nivel de produccion):
+carpeta             a     b     c     d     e     f     g
+(raiz)              4     0     1     0     4     3    13
+AgentService        0     0     0     0     0     0     7
+Audiobook           0     0     0     0     0     0    31
+catalog             0     0     0     0     0     0     1
+data                0     0     0     0     0     2     3
+docs              331     0     0    10     0    34    36
+examples           67     0     0     6     3     0     6
+functions         129    17     0     2     5     0     2
+libreria           21     0     0     0     1    12     0
+ontology            9     0     0     0     1     0     5
+prompts            10     0     0     0     0     0     5
+scripts             0     0     0     0     0     0    12
+skills             31     0     0     0     0     1    13
+startup            26     3     0     4     2     4    13
+taskpane           26     3     0     1     6     1     8
+tools               0     0     0     0     0     0    23
+
+Riesgo por clase:
+  a, ninguno: 654
+  b, ninguno: 23
+  c, bajo: 1
+  d, medio: 23
+  e, alto: 18
+  e, medio: 4
+  f, bajo: 5
+  f, medio: 52
+  g, alto: 29
+  g, bajo: 53
+  g, medio: 96
+
+Ejemplos por clase (hasta 6):
+[a]
+  manifest.xml  <- src/TaskPane/manifest.xml  | 
+  neven-languages.json  <- src/Install/neven-languages.json  | 
+  packages-manifest.json  <- src/Install/packages-manifest.json  | 
+  Uninstall-NEVEN.cmd  <- src/Install/Uninstall-NEVEN.cmd  | 
+  taskpane/audiobook.js  <- src/TaskPane/audiobook.js  | 
+  taskpane/ayuda.js  <- src/TaskPane/ayuda.js  | 
+[b]
+  taskpane/html-sandbox.js  <- src/TaskPane/html-sandbox.js  | solo fin de linea
+  taskpane/plotly-palette.js  <- src/TaskPane/plotly-palette.js  | solo fin de linea
+  taskpane/visor.js  <- src/TaskPane/visor.js  | solo fin de linea
+  startup/buklo_manager.py  <- src/ControlPython/startup/buklo_manager.py  | solo fin de linea
+  startup/kg_function_map.json  <- src/ControlPython/startup/kg_function_map.json  | solo fin de linea
+  startup/ontology_engine.py  <- src/ControlPython/startup/ontology_engine.py  | solo fin de linea
+[c]
+  neven-config.json  <- src/Install/neven-config.template.json  | configuracion por maquina; plantilla en el repo (esquema en config-esquema.txt)
+[d]
+  taskpane/taskpane.html  <- src/TaskPane/taskpane.html  | prod = version anterior del repo (be6aef1 2026-12-22 13:03 src/TaskPane/taskpane.html [master]); HEAD es posterior
+  startup/catalog_loader.py  <- src/ControlPython/startup/catalog_loader.py  | prod = version anterior del repo (b0a108e 2026-12-18 22:23 src/ControlPython/startup/catalog_loader.py [master]); HEAD es posterior
+  startup/neven_http_server.py  <- src/startup/neven_http_server.py  | prod = version anterior del repo (f80fa3c 2026-12-22 11:03 src/startup/neven_http_server.py [master]); HEAD es posterior
+  startup/run-sysimage.jl  <- src/startup/run-sysimage.jl  | prod = version anterior del repo (3762ec4 2026-10-11 21:17 src/startup/run-sysimage.jl [master]); HEAD es posterior
+  startup/start_studio.py  <- src/TaskPane/start_studio.py  | prod = version anterior del repo (3762ec4 2026-10-11 21:17 src/TaskPane/start_studio.py [master]); HEAD es posterior
+  functions/COMO_AGREGAR_FUNCIONES.md  <- src/Install/functions/COMO_AGREGAR_FUNCIONES.md  | prod = version anterior del repo (3762ec4 2026-10-11 21:17 src/docs/agent-context/COMO_AGREGAR_FUNCIONES.md [master]); HEAD es posterior
+[e]
+  NEVEN Studio.vbs  <-   | sin fuente versionada: Dist\ esta en .gitignore y se rellena desde C:\NEVEN
+  neven-docs.html  <- src/docs/neven-docs.html  | contenido solo en ramas no integradas a master (origin/archive/pre-reorg-2026-09-29, origin/main); master no lo tiene
+  NEVEN_studio.ico  <-   | sin fuente versionada: Dist\ esta en .gitignore y se rellena desde C:\NEVEN
+  Uninstall-NEVEN.ps1  <- src/Install/Uninstall-NEVEN.ps1  | contenido sin historial en el repo ni manifest: editado en produccion o copiado desde fuera; ultimo commit del repo (2026-12-21 10:27) posterior a la fecha de prod (2026-07-13 18:53)
+  taskpane/neven-studio-launcher.html  <- src/TaskPane/neven-studio-launcher.html  | contenido sin historial en el repo ni manifest: editado en produccion o copiado desde fuera; ultimo commit del repo (2026-10-11 21:17) posterior a la fecha de prod (2026-07-28 17:17)
+  taskpane/rag_engine.py  <- src/TaskPane/rag_engine.py  | contenido sin historial en el repo ni manifest: editado en produccion o copiado desde fuera; ultimo commit del repo (2026-10-12 09:55) posterior a la fecha de prod (2026-10-04 12:45)
+[f]
+  docs/Docusaurus/00-portada.md  <- src/docs/Docusaurus/00-portada.md  | en repo, instalado por regla, ausente en produccion
+  docs/Docusaurus/01-introduccion.md  <- src/docs/Docusaurus/01-introduccion.md  | en repo, instalado por regla, ausente en produccion
+  docs/Docusaurus/02-instalacion.md  <- src/docs/Docusaurus/02-instalacion.md  | en repo, instalado por regla, ausente en produccion
+  docs/Docusaurus/03-arquitectura.md  <- src/docs/Docusaurus/03-arquitectura.md  | en repo, instalado por regla, ausente en produccion
+  docs/Docusaurus/04-funciones-julia.md  <- src/docs/Docusaurus/04-funciones-julia.md  | en repo, instalado por regla, ausente en produccion
+  docs/Docusaurus/05-funciones-r.md  <- src/docs/Docusaurus/05-funciones-r.md  | en repo, instalado por regla, ausente en produccion
+[g]
+  build_err.txt  <-   | sin equivalente en el repo ni en su historial
+  build_out.txt  <-   | sin equivalente en el repo ni en su historial
+  fix_dash.py  <-   | sin equivalente en el repo ni en su historial; mismo nombre en el repo con otro contenido: src/scripts/fix_dash.py
+  fix_encoding.py  <-   | sin equivalente en el repo ni en su historial; mismo nombre en el repo con otro contenido: src/scripts/fix_encoding.py
+  manifest-ai.xml  <-   | sin equivalente en el repo ni en su historial
+  neven-sim-config.json  <- src/NEVEN-SIM/neven-sim-config.json  | contenido identico (LF) a src/NEVEN-SIM/neven-sim-config.json del repo, pero ninguna regla lo instala aqui
+
+Excluidos (datos de ejecucion, usuario, copias):
+  base de datos de ejecucion: 3 ficheros, 28074118 bytes
+  cache de pruebas: 473 ficheros, 298110 bytes
+  cache de Python: 39 ficheros, 1159279 bytes
+  cache WebView2: 784 ficheros, 118710331 bytes
+  cache/estado por maquina: 2 ficheros, 5909 bytes
+  certificados: 4 ficheros, 6770 bytes
+  clon externo (anyplot, gitlink): 10376 ficheros, 79846031 bytes
+  copia de seguridad: 3 ficheros, 7660629 bytes
+  copia de seguridad (.bak): 4 ficheros, 3843670 bytes
+  copia de seguridad (_backup/_OLD): 3 ficheros, 1139221124 bytes
+  copias de seguridad (carpetas backups): 18 ficheros, 5683039 bytes
+  copias de seguridad de despliegues: 3 ficheros, 26703 bytes
+  crashes: 1 ficheros, 1702798 bytes
+  datos de usuario (output): 8 ficheros, 5350720 bytes
+  datos de usuario (projects): 0 ficheros, 0 bytes
+  datos de usuario (uploads): 4 ficheros, 5343596 bytes
+  datos de usuario (user-charts): 1 ficheros, 47 bytes
+  entorno virtual marker (tools\marker-venv): 44618 ficheros, 1257524707 bytes
+  estado del visor en ejecucion: 2 ficheros, 3476 bytes
+  funcion de usuario (usr_*/UC_*/probar_*), sin regla de instalador: 4 ficheros, 25462 bytes
+  graficos generados: 0 ficheros, 0 bytes
+  log/pid/temporal: 13 ficheros, 9553147 bytes
+  logs: 0 ficheros, 0 bytes
+  modelos descargados: 5 ficheros, 463558031 bytes
+  notebooks de usuario: 0 ficheros, 0 bytes
+  repositorio git anidado (presentaciones): 46 ficheros, 84784 bytes
+  resultados de usuario (data): 4 ficheros, 74334301 bytes
+  temp: 55 ficheros, 304152 bytes
+  workspace (HTML generados): 21 ficheros, 137230987 bytes
+
+Binarios:
+  NEVEN64.xll  2635264 bytes  2026-12-18 15:36  sha256 1D338980FC4F  build igual: 18 copia(s); p.ej. F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\fix-referencias-lint-pluto\deploy\files\NEVEN64.xll (2026-12-18 16:19)  | binario anterior al ultimo commit de su fuente C++ (8d989e6 2026-12-18 16:16)
+  NEVENRibbon.dll  397312 bytes  2026-11-26 12:36  sha256 C99F62501A8B  build igual: ninguno  | binario anterior al ultimo commit de su fuente C++ (8d989e6 2026-12-18 16:16)
+  ControlR.exe  1570304 bytes  2026-12-02 12:11  sha256 A0A82FE7A427  build igual: 1 copia(s); p.ej. F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\sin-rownames\deploy\files\ControlR.exe (2026-12-02 12:11)  | binario anterior al ultimo commit de su fuente C++ (8d989e6 2026-12-18 16:16)
+  ControlJulia.exe  1341952 bytes  2026-12-17 12:31  sha256 73B0A2397C00  build igual: 2 copia(s); p.ej. F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\integracion-previo-pluto\deploy\files\ControlJulia.exe (2026-12-17 12:31)  | binario anterior al ultimo commit de su fuente C++ (8d989e6 2026-12-18 16:16)
+  ControlPython.exe  1277440 bytes  2026-11-29 17:18  sha256 84AD4742B115  build igual: 1 copia(s); p.ej. F:\ANTIGRAVITY\2026\NEVEN\.agents\tasks\controlpython-2d\deploy\files\ControlPython.exe (2026-11-29 17:18)  | binario anterior al ultimo commit de su fuente C++ (8d989e6 2026-12-18 16:16)
+  NEVEN-SIM.xll  440832 bytes  2026-07-16 14:50  sha256 4829FF3DC76B  build igual: ninguno  | binario anterior al ultimo commit de su fuente C++ (8d989e6 2026-12-18 16:16)
+
+Versiones: 230 lineas con v3.2/2.0 (ver versiones.csv)
+Menciones de 4.4.1: 312 lineas (ver r-version.txt, r-menciones-441.csv)
+Ficheros de bloqueo de Office (~$) versionados en el repo: 3
+  src/libreria/EJEMPLOS/Excel/BONILLA/~$R4XL-RegresionLineal.xlsx
+  src/libreria/EJEMPLOS/Excel/BONILLA/~$R4XL-SVM.xlsx
+  src/libreria/EJEMPLOS/Excel/BONILLA/~$R4XL-SeriesDeTiempo.xlsx
+Ficheros de produccion en rutas de libreria\R|JULIA|Python que existen en el repo pero no en prod (clase f, Fuerza fuerte, carpeta libreria): 12

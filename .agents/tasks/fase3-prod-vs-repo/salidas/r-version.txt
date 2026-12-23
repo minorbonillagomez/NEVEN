@@ -1,0 +1,295 @@
+R medido (sin ejecutar R):
+  C:\Program Files\R\R-4.6.1: library\base\DESCRIPTION -> Version: 4.6.1 / Built: R 4.6.1; ; 2026-06-24 08:20:51 UTC; windows
+  carpeta instalada: C:\Program Files\R\R-4.4.1  R.dll FileVersion 4.4.1  (2024-06-14)
+  carpeta instalada: C:\Program Files\R\R-4.6.1  R.dll FileVersion 4.6.1  (2026-06-24)
+  neven-config.json: "r",
+  neven-config.json: "R": {
+
+menciones de 4.4.1 por ambito:
+  prod: 14 lineas en 6 ficheros
+  repo:.agents (historial de tareas): 32 lineas en 21 ficheros
+  repo:.kiro: 89 lineas en 17 ficheros
+  repo:codigo/instalador: 23 lineas en 18 ficheros
+  repo:docs: 154 lineas en 54 ficheros
+
+detalle (fichero:linea  texto), sin repo:.agents:
+.kiro/contexto/CHAT_ARCHIVO_2026.md:5830  \text{R 4.4.1} \quad \text{(Estadistica)} \\
+.kiro/contexto/CHAT_ARCHIVO_2026.md:5893  R 4.4.1 &nbsp;&nbsp; (Estadistica)<br>
+.kiro/contexto/CHAT_ARCHIVO_2026.md:7146  - Tabla de motores (R 4.4.1, Julia 1.12.6, Python 3.12)
+.kiro/contexto/CHAT_ARCHIVO_2026.md:7871  | Fase 1 | Ene 2026 | CMake, Protobuf 21.12, R 4.4.1, Julia 1.12.6 |
+.kiro/contexto/CHAT_LARGO.md:6396  | R/Julia/Python versions | 4.4.1/1.12.6/3.13 | Match | OK |
+.kiro/contexto/archivo/2026-08-historico.md:57  - **Proyecto:** NEVEN — Add-in XLL de C++17 para Excel con R 4.4.1 y Julia 1.12.6 embebidos
+.kiro/contexto/archivo/2026-08-historico.md:1664  - `ControlR.exe` enlaza contra `R64.lib` + `RGraphApp64.lib` de R 4.4.1 específico
+.kiro/contexto/archivo/2026-08-historico.md:1698  - [ ] Plan de pruebas (cómo verificar que funciona igual con R 4.4.1 antes de probar 4.6.1)
+.kiro/contexto/archivo/2026-08-historico.md:1791  | TASK-R-06 | Test R 4.4.1 paridad funcional | ⏳ (pendiente compilación) |
+.kiro/contexto/archivo/2026-08-historico.md:1825  3. **TASK-R-06** — Verificar paridad funcional con R 4.4.1
+.kiro/contexto/archivo/2026-08-historico.md:1886  | TASK-R-06: Test R 4.4.1 paridad funcional | ⏳ requiere NEVEN+Excel |
+.kiro/contexto/archivo/2026-08-historico.md:1990  | TASK-R-06: Test R 4.4.1 paridad | ⏳ | BLOQUEADO: crash en RLoop después de R_DefParams |
+.kiro/contexto/archivo/2026-08-historico.md:1995  2. Comparar layout de `REngineStartParams` vs `structRstart` real de R 4.4.1
+.kiro/contexto/archivo/2026-08-historico.md:2015  Nuestro `REngineStartParams` tenía el layout incorrecto. Pusimos `rhome` en offset 0, pero el `structRstart` real de R 4.4.1 tiene docenas de campos *antes* de `rhome`:
+.kiro/contexto/archivo/2026-08-historico.md:2025  // CORRECTO (structRstart real de R 4.4.1):
+.kiro/contexto/archivo/2026-08-historico.md:2042  - `REngineStartParams` reescrito con el layout exacto de R 4.4.1 `structRstart`
+.kiro/contexto/archivo/2026-08-historico.md:2112  | TASK-R-06: Test R 4.4.1 paridad funcional | ⚠️ | RLoop corre (Debug), Release pendiente de desplegar el fix del struct |
+.kiro/contexto/archivo/2026-08-historico.md:2174  ### [61] TASK-R-06 COMPLETADA — RLoop corriendo con R 4.4.1 (commit 2b65ee6)
+.kiro/contexto/archivo/2026-08-historico.md:2178  El struct `REngineStartParams` fue corregido para coincidir exactamente con el `structRstart` real de R 4.4.1. El campo `rhome` estaba en offset 0 pero en el struct real está en offset 88 (después de 
+.kiro/contexto/archivo/2026-08-historico.md:2197  | TASK-R-06: Test R 4.4.1 paridad funcional | ✅ RLoop activo |
+.kiro/contexto/archivo/2026-08-historico.md:2381  #### Opción D — Volver al modelo de enlace estático para R 4.4.1 + dynamic solo para versiones futuras
+.kiro/contexto/archivo/2026-08-historico.md:2382  - Para R 4.4.1 actual, revertir a `R64.lib` (estático) → cero riesgo de crash
+.kiro/contexto/archivo/2026-08-historico.md:2385  - **Ventaja:** NEVEN funciona HOY con R 4.4.1; el dynamic loading se valida con la siguiente versión
+.kiro/contexto/archivo/2026-08-historico.md:2389  - Objetivo inmediato: NEVEN funciona con R 4.4.1 sin fossilización
+.kiro/contexto/archivo/2026-08-historico.md:2418  3. **Opción A+D (estrategia acordada)**: si B falla → revertir R 4.4.1 a enlace estático + mantener loader para versiones futuras
+.kiro/contexto/archivo/2026-08-historico.md:2447  - El struct tenía `rhome` en offset 0, pero el `structRstart` real de R 4.4.1 tiene `rhome` en offset 88
+.kiro/contexto/archivo/2026-08-historico.md:2458  - Layout exacto del `structRstart` real de R 4.4.1 (verificado con `C:\Program Files\R\R-4.4.1\include\R_ext\RStartup.h`)
+.kiro/contexto/archivo/2026-08-historico.md:2465  - Elimina el bug de llamar a `LoadLibraryA("RGraphApp64.dll")` que no existe en R 4.4.1
+.kiro/contexto/archivo/2026-08-historico.md:2541  2. Regenerar `R64.lib` y `RGraphApp64.lib` con `lib.exe /def:` (R 4.4.1 no distribuye `.lib`)
+.kiro/contexto/archivo/2026-08-historico.md:2555  **NEVEN está funcional** con R 4.4.1. El objetivo de esta sesión (eliminar dependencia de versión fija de R) queda diferido.
+.kiro/contexto/archivo/2026-08-historico.md:3004  ControlR.exe está enlazado contra R 4.4.1, pero R 4.6.1 funciona perfectamente. Windows encuentra la `R.dll` más nueva en el PATH automáticamente. Esto confirma que la compatibilidad dinámica de R ya 
+.kiro/contexto/archivo/2026-08-historico.md:3128  **Síntoma:** Al actualizar R 4.4.1 → 4.6.1, los paquetes instalados en la librería antigua no están disponibles en la nueva. DataLab falla con `"no hay paquete llamado 'jsonlite'"` y similares.
+.kiro/contexto/archivo/2026-08-historico.md:3408  # 2. Rutas fijas conocidas (R 4.6.1, 4.5.0, 4.4.1)
+.kiro/contexto/archivo/2026-08-historico.md:3465  **Decisión:** Guardar stash nuevamente. ControlR v2.3 (estático, funcional con R 4.4.1-4.6.1) sigue en producción. v2.4 requiere refactorización del CMakeLists y separación de TUs (translation units).
+.kiro/contexto/archivo/2026-08-historico.md:3569  **Causa real (no el Filtro):** `library(PerformanceAnalytics)` era la **primera línea** de `AD_ACP.C`. ControlR.exe no accede a la librería de usuario de R (`%APPDATA%\Local\R\win-library\4.4`), y PA 
+.kiro/contexto/archivo/2026-08-historico.md:3807  3. Si el build pasa, **probar ControlR.exe** con R 4.4.1 y R 4.6.1 para verificar que la carga dinámica funciona
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:941  - **Proyecto:** NEVEN — Add-in XLL de C++17 para Excel con R 4.4.1 y Julia 1.12.6 embebidos
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:2548  - `ControlR.exe` enlaza contra `R64.lib` + `RGraphApp64.lib` de R 4.4.1 específico
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:2582  - [ ] Plan de pruebas (cómo verificar que funciona igual con R 4.4.1 antes de probar 4.6.1)
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:2675  | TASK-R-06 | Test R 4.4.1 paridad funcional | ⏳ (pendiente compilación) |
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:2709  3. **TASK-R-06** — Verificar paridad funcional con R 4.4.1
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:2770  | TASK-R-06: Test R 4.4.1 paridad funcional | ⏳ requiere NEVEN+Excel |
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:2874  | TASK-R-06: Test R 4.4.1 paridad | ⏳ | BLOQUEADO: crash en RLoop después de R_DefParams |
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:2879  2. Comparar layout de `REngineStartParams` vs `structRstart` real de R 4.4.1
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:2899  Nuestro `REngineStartParams` tenía el layout incorrecto. Pusimos `rhome` en offset 0, pero el `structRstart` real de R 4.4.1 tiene docenas de campos *antes* de `rhome`:
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:2909  // CORRECTO (structRstart real de R 4.4.1):
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:2926  - `REngineStartParams` reescrito con el layout exacto de R 4.4.1 `structRstart`
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:2996  | TASK-R-06: Test R 4.4.1 paridad funcional | ⚠️ | RLoop corre (Debug), Release pendiente de desplegar el fix del struct |
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3058  ### [61] TASK-R-06 COMPLETADA — RLoop corriendo con R 4.4.1 (commit 2b65ee6)
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3062  El struct `REngineStartParams` fue corregido para coincidir exactamente con el `structRstart` real de R 4.4.1. El campo `rhome` estaba en offset 0 pero en el struct real está en offset 88 (después de 
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3081  | TASK-R-06: Test R 4.4.1 paridad funcional | ✅ RLoop activo |
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3265  #### Opción D — Volver al modelo de enlace estático para R 4.4.1 + dynamic solo para versiones futuras
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3266  - Para R 4.4.1 actual, revertir a `R64.lib` (estático) → cero riesgo de crash
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3269  - **Ventaja:** NEVEN funciona HOY con R 4.4.1; el dynamic loading se valida con la siguiente versión
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3273  - Objetivo inmediato: NEVEN funciona con R 4.4.1 sin fossilización
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3302  3. **Opción A+D (estrategia acordada)**: si B falla → revertir R 4.4.1 a enlace estático + mantener loader para versiones futuras
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3331  - El struct tenía `rhome` en offset 0, pero el `structRstart` real de R 4.4.1 tiene `rhome` en offset 88
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3342  - Layout exacto del `structRstart` real de R 4.4.1 (verificado con `C:\Program Files\R\R-4.4.1\include\R_ext\RStartup.h`)
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3349  - Elimina el bug de llamar a `LoadLibraryA("RGraphApp64.dll")` que no existe en R 4.4.1
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3425  2. Regenerar `R64.lib` y `RGraphApp64.lib` con `lib.exe /def:` (R 4.4.1 no distribuye `.lib`)
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3439  **NEVEN está funcional** con R 4.4.1. El objetivo de esta sesión (eliminar dependencia de versión fija de R) queda diferido.
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:3888  ControlR.exe está enlazado contra R 4.4.1, pero R 4.6.1 funciona perfectamente. Windows encuentra la `R.dll` más nueva en el PATH automáticamente. Esto confirma que la compatibilidad dinámica de R ya 
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:4012  **Síntoma:** Al actualizar R 4.4.1 → 4.6.1, los paquetes instalados en la librería antigua no están disponibles en la nueva. DataLab falla con `"no hay paquete llamado 'jsonlite'"` y similares.
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:4292  # 2. Rutas fijas conocidas (R 4.6.1, 4.5.0, 4.4.1)
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:4349  **Decisión:** Guardar stash nuevamente. ControlR v2.3 (estático, funcional con R 4.4.1-4.6.1) sigue en producción. v2.4 requiere refactorización del CMakeLists y separación de TUs (translation units).
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:4453  **Causa real (no el Filtro):** `library(PerformanceAnalytics)` era la **primera línea** de `AD_ACP.C`. ControlR.exe no accede a la librería de usuario de R (`%APPDATA%\Local\R\win-library\4.4`), y PA 
+.kiro/contexto/archivo/CHAT-backup-20260924-163444.md:4691  3. Si el build pasa, **probar ControlR.exe** con R 4.4.1 y R 4.6.1 para verificar que la carga dinámica funciona
+.kiro/skills/rj2xcl-docs/SKILL.md:18  - **ControlR.exe** — Separate process embedding R 4.4.1, communicates via Named Pipes + Protobuf
+.kiro/skills/rj2xcl-docs/SKILL.md:37  - R headers: Real R 4.4.1 headers with custom `Complex.h` for MSVC compatibility
+.kiro/specs/ai-integration/requirements.md:5  NEVEN is a C++17 Excel XLL add-in that integrates R 4.4.1, Julia 1.12.6, and Python 3.13 as scripting engines. Users execute statistical functions like `=R.MR_Lineal(Y, X, 1)` and get numerical result
+.kiro/specs/code-audit/requirements.md:5  Este documento especifica los requerimientos para una auditoría integral del código fuente del proyecto NEVEN, un add-in XLL de C++17 para Microsoft Excel que integra R 4.4.1, Julia 1.12.6 y Python 3.
+.kiro/specs/neven-data-lab/design.md:46  | Runtime analítico | R 4.4.1 en ControlR.exe | `AD_KMedias.Studio.R`, `r_object_to_slots.R` |
+.kiro/specs/neven-datalab-gr-family/design.md:41  │  ControlR.exe (R 4.4.1 embebido)                                │
+.kiro/specs/neven-installer/design.md:131  # Returns object with Found=$true/$false, Path=R_Home, Version="4.4.1", Adequate=$true if >= 4.4.1
+.kiro/specs/neven-installer/design.md:438  "R": { "home": "C:\\Program Files\\R\\R-4.4.1" },
+.kiro/specs/neven-installer/design.md:513  [2025-01-15 14:30:23] INFO  R 4.4.1 found at C:\Program Files\R\R-4.4.1
+.kiro/specs/neven-installer/requirements.md:5  NEVEN is a C++17 Excel XLL add-in that integrates R 4.4.1, Julia 1.12.6, and Python 3.13 as scripting engines. Currently, installation requires manually copying files, installing runtimes, registering
+.kiro/specs/neven-installer/requirements.md:18  - **R_Home**: The root directory of the R installation (e.g., `C:\Program Files\R\R-4.4.1\`).
+.kiro/specs/neven-installer/requirements.md:37  5. WHEN R is detected with a version equal to or greater than 4.4.1, THE Installer SHALL display R status as "Found" with a green indicator.
+.kiro/specs/neven-installer/requirements.md:38  6. WHEN R is detected with a version lower than 4.4.1, THE Installer SHALL display R status as "Found (version too old)" with a yellow indicator and recommend upgrading.
+.kiro/specs/neven-installer/requirements.md:51  1. WHEN R is not detected or the detected version is below 4.4.1, THE Installer SHALL display the download URL `https://cran.r-project.org/bin/windows/base/` and brief installation instructions.
+.kiro/specs/neven-installer/tasks.md:28  - `Find-R`: search registry (`HKLM:\SOFTWARE\R-core\R`), PATH (`Rscript.exe`), filesystem (`C:\Program Files\R\R-*`); extract version via `Rscript.exe --version`; return `[PSCustomObject]@{ Found; Pat
+.kiro/specs/neven-package-manager/design.md:10  instala R 4.6.x sobre R 4.4.1, los paquetes de la biblioteca anterior no migran automáticamente.
+.kiro/specs/neven-package-manager/requirements.md:9  de un motor (p.ej. R 4.4.1 → 4.6.1), los paquetes instalados en la ruta antigua **no migran**,
+.kiro/specs/neven-studio-standalone/tasks.md:254  | R      | ✅ | `"R version 4.4.1 (2024-06-14 ucrt)"` |
+.kiro/specs/neven-studio-standalone/tasks.md:262  | 2 | R home con espacios se truncaba | `C:\Program Files\R\R-4.4.1` se partía en argv parser de ControlR | `_short_path()` convierte a 8.3 (`C:\PROGRA~1\R\R-44~1.1`) |
+.kiro/specs/security-remediation/design.md:5  This design addresses the comprehensive security remediation of the NEVEN project, a C++17 XLL add-in for Microsoft Excel integrating R 4.4.1 and Julia 1.12.6. The remediation covers 36 findings from 
+.kiro/steering/neven-project-context.md:5  NEVEN es un add-in XLL de C++17 para Microsoft Excel que integra R 4.4.1 y Julia 1.12.6 como motores de scripting embebidos. Permite ejecutar funciones estadísticas, modelos de ML y visualizaciones in
+.kiro/steering/neven-project-context.md:45  - R 4.4.1, Julia 1.12.6, Quarto 1.9.18
+MIGRACION.md:156  | R | 4.4.1 | ControlR |
+README.md:29  | `ControlR.exe` | Embeds R 4.4.1 |
+README.md:130  | `ControlR.exe` | Embebe R 4.4.1 |
+src/CONTRIBUTING.md:21  NEVEN is a C++17 Excel add-in that bridges Microsoft Excel with the R (4.4.1) and Julia (1.12.6) programming languages. It enables 50+ statistical functions, interactive graphics (Plotly, D3.js, Sanke
+src/CONTRIBUTING.md:28  - **ControlR.exe:** Embedded R 4.4.1 runtime, communicates via Named Pipes + Protobuf
+src/ControlPython/startup/datalab_handler.py:675  r"C:\Program Files\R\R-4.4.1\bin\Rscript.exe",
+src/ControlPython/startup/package_manager_service.py:225  r"C:\Program Files\R\R-4.4.1\bin\Rscript.exe",
+src/ControlPython/startup/package_manager_service.py:226  r"C:\Program Files\R\R-4.4.1\bin\x64\Rscript.exe",
+src/ControlR/CMakeLists.txt:7  #   cmake .. -A x64 -DR_HOME="C:/Program Files/R/R-4.4.1"
+src/ControlR/include/R_ext/Complex.h:2  * MSVC-compatible Rcomplex for R 4.4.1
+src/ControlR/include/loader/r_engine_loader.h:98  // ─── structRstart — exact layout from R 4.4.1 R_ext/RStartup.h ──────────────
+src/ControlR/include/loader/r_engine_loader.h:104  //   C:\Program Files\R\R-4.4.1\include\R_ext\RStartup.h
+src/ControlR/src/r_engine_loader.cc:268  //   R 4.4.1+: Rgraphapp.dll  (lowercase, no "64")
+src/Include/R_ext/Complex.h:4  /* R 4.4.1 compatible Rcomplex for MSVC */
+src/Install/Install-NEVEN.ps1:423  Write-Host "   [!!] R $($RInfo.Version) (need >= 4.4.1)  $($RInfo.Path)" -ForegroundColor Yellow
+src/Install/Install-NEVEN.ps1:441  Write-Host "   [!!] R $($RInfo.Version) detected but version is below 4.4.1" -ForegroundColor Yellow
+src/README.md:31  | **Multi-language** | R 4.4.1, Julia 1.12.6, Python 3.10+ running simultaneously from Excel |
+src/README.md:91  │ R 4.4.1 │  │Jl 1.12.6│  │Py 3.10+  │
+src/README.md:111  | R | 4.4.1+ | For ControlR.exe |
+src/README.md:243  | **R** | 4.4.1+ (required for statistical functions) |
+src/REBUILD_CHECKLIST.md:7  - [x] R 4.4.1
+src/Releases/README.md:10  - Requisitos: Windows 10+ 64-bit, Excel 2016+, R 4.4.1+
+src/Ribbon/ribbon_connect.h:581  "C:\\Program Files\\R\\R-4.4.1\\bin\\x64\\Rgui.exe",
+src/TaskPane/start_studio.py:528  3. Default: ``C:\\Program Files\\R\\R-4.4.1``
+src/TaskPane/start_studio.py:548  return _short_path(r"C:\Program Files\R\R-4.4.1")
+src/TaskPane/taskpane.html:1018  <span id="ayuda-motores">R 4.4.1 | Julia 1.12.6 | Python 3.12</span>
+src/build_studio_fix.txt:27  -- ControlR: Using R_HOME = C:/Program Files/R/R-4.4.1
+src/docs/ANTES_DE_INICIAR.md:15  | **R** | Sí (recomendado) | [https://cran.r-project.org](https://cran.r-project.org) | Versión 4.4.1 o superior. Instale desde CRAN. |
+src/docs/Arquitectura/Arquitectura.md:84  Excel (XLL)  <--──Named Pipe (Protobuf)──-->  ControlR.exe      <---->  R 4.4.1
+src/docs/Arquitectura/Arquitectura.md:380  │       │                       R 4.4.1       Julia 1.12.6             │
+src/docs/Arquitectura/Dependencias_Instalacion.md:28  ### R 4.4.1+
+src/docs/Arquitectura/Dependencias_Instalacion.md:33  | **Instalador** | `R-4.4.1-win.exe` (~80 MB) |
+src/docs/Arquitectura/Dependencias_Instalacion.md:34  | **Ruta típica** | `C:\Program Files\R\R-4.4.1\` |
+src/docs/Arquitectura/Dependencias_Instalacion.md:248  $r_home = "C:\Program Files\R\R-4.4.1"
+src/docs/Arquitectura/Dependencias_Instalacion.md:250  Write-Host "ERROR: R 4.4.1 no encontrado. Instale desde https://cran.r-project.org"
+src/docs/Arquitectura/Reporte_de_arquitectura.md:73  │  ↕ R 4.4.1  │  │  ↕ Julia 1.12 │
+src/docs/Contexto/Bert_vs_RJ2XCL_arquitectura.md:13  | **Lenguajes** | R 3.4.x, Julia 0.6.2 (obsoletos) | R 4.4.1, Julia 1.12.6, Python 3.13 |
+src/docs/Contexto/Bert_vs_RJ2XCL_arquitectura.md:40  Excel <───> XLL <───> ControlR.exe (R 4.4.1)
+src/docs/Contexto/Bert_vs_RJ2XCL_arquitectura.md:88  | Versión R soportada | 3.4-3.5 | **4.4.1+** | NEVEN: 6 versiones más reciente |
+src/docs/Contexto/Bert_vs_RJ2XCL_arquitectura.md:197  | Lenguajes | 2 (obsoletos) → 3 (actuales) | R 4.4.1, Julia 1.12.6, Python 3.13 |
+src/docs/Contexto/Contexto_v1.md:10  **NEVEN** es un add-in XLL de alto rendimiento para Microsoft Excel que integra los lenguajes **R 4.4.1** y **Julia 1.12.6** como motores de scripting embebidos. Permite ejecutar funciones estadística
+src/docs/Contexto/Contexto_v1.md:96  │ R 4.4.1│        │Julia 1.12│
+src/docs/Contexto/Contexto_v1.md:264  - R 4.4.1+ (solo para ControlR.exe; no requerido para tests)
+src/docs/Contexto/Contexto_v1.md:270  cmake .. -A x64 -DR_HOME="C:\Program Files\R\R-4.4.1"
+src/docs/Contexto/Contexto_v1.md:378  | R | 4.4.1+ | Motor estadístico |
+src/docs/Contexto/Contexto_v1.md:400  4. **ReadConsole firma**: R 4.4.1 cambió `char*` → `unsigned char*`
+src/docs/Contexto/Descripcion.md:5  **NEVEN** es un **add-in XLL de C++17 para Microsoft Excel** que integra **R 4.4.1**, **Julia 1.12.6** y **Python 3.13** como motores de scripting embebidos. Permite ejecutar funciones estadísticas, m
+src/docs/Contexto/Descripcion.md:39  | ControlR.exe | Ejecutable | Proceso hijo R 4.4.1 |
+src/docs/Contexto/Descripcion.md:83  │   (R 4.4.1)  │       │ (Julia 1.12) │       │ (Python 3.13)│
+src/docs/Contexto/Descripcion.md:222  | R | 4.4.1+ |
+src/docs/Contexto/Diccionario_Funciones.md:62  - **R 4.4.1** — Estadística, econometría, visualización
+src/docs/Contexto/Guia_inicio_rapido.md:14  | R | Sí | 4.4.1+ | https://cran.r-project.org |
+src/docs/Contexto/Manual_de_mantenimiento.md:32  │ R 4.4.1│ │Julia   │ │ Python 3.13 │
+src/docs/Contexto/Manual_de_mantenimiento.md:62  - R 4.4.1+ instalado en `C:\Program Files\R\R-4.4.1`
+src/docs/Contexto/Manual_de_mantenimiento.md:201  powershell -ExecutionPolicy Bypass -File .\scripts\rebuild-r-libs.ps1 -RHome "C:\Program Files\R\R-4.4.1"
+src/docs/Contexto/Manual_de_mantenimiento.md:275  - Si persiste, verificar que R está en el PATH: `set PATH=C:\Program Files\R\R-4.4.1\bin\x64;%PATH%`
+src/docs/Contexto/Manual_de_mantenimiento.md:431  3. **Complex.h para MSVC** (`ControlR/include/R_ext/Complex.h`): R 4.4.1 usa `double _Complex` que MSVC no soporta. El fix define `Rcomplex` como struct simple
+src/docs/Contexto/Manual_de_mantenimiento.md:433  4. **ReadConsole firma** (`rinterface_win.cc`, `controlr.cc`, `controlr.h`): R 4.4.1 cambió `char*` a `unsigned char*`
+src/docs/Contexto/Manual_de_mantenimiento.md:456  [INFO] Discovered R version 4.4.1          <-- R encontrado
+src/docs/Contexto/Manual_de_primeros_pasos.md:13  | R | 4.4.1+ | https://cran.r-project.org |
+src/docs/Contexto/Metricas_de_proyecto.md:30  | ControlR.exe | Ejecutable | Proceso hijo R 4.4.1 |
+src/docs/Contexto/Metricas_de_proyecto.md:179  | RJ2XCL v1.0 | Enero 2026 | Fork de BERT, R 4.4.1 + Julia 1.12.6 |
+src/docs/Depuracion/Diseño_v2.4_Dynamic_Engine_Loading.md:16  3. Corregir incompatibilidades de API (ocurrió con R 4.4.1 y Julia 1.12.6)
+src/docs/Depuracion/Diseño_v2.4_Dynamic_Engine_Loading.md:65  | `R_ReadConsole` | **Alto** | Firma cambió `char*` → `unsigned char*` en R 4.4.1 |
+src/docs/Depuracion/Diseño_v2.4_Dynamic_Engine_Loading.md:243  6. **Test:** compilar con R 4.4.1 instalado, verificar `=NEVEN.r("1+1") = 2`
+src/docs/Depuracion/Diseño_v2.4_Dynamic_Engine_Loading.md:244  7. **Test extra:** instalar R 4.6.1 junto a 4.4.1, apuntar config a 4.6.1, verificar sin recompilar
+src/docs/Depuracion/Diseño_v2.4_Dynamic_Engine_Loading.md:257  - `=NEVEN.r("1+1") = 2` con R 4.4.1 y R 4.6.1
+src/docs/Depuracion/Especificación de Requerimientos de Software (SRS)_ Funciones Econométricas Avanzadas para NEVEN.md:9  Se requiere la implementación de las siguientes familias de funciones econométricas. Cada método debe ser validado contra los resultados de referencia del paquete wooldridge en R 4.4.1.| Familia | Mét
+src/docs/Depuracion/Especificación de Requerimientos de Software (SRS)_ Funciones Econométricas Avanzadas para NEVEN.md:50  2. **Capa 2 (ControlR.exe):**  Recepción via  **Named Pipes**  y despacho al motor R 4.4.1.
+src/docs/Depuracion/PRD_ Suite de Pruebas Wooldridge Benchmark para NEVEN Data Lab.md:5  NEVEN v2.2 mandata la  **Wooldridge Benchmark Suite**  como el portal no negociable para la auditoría econométrica de grado de producción. En un ecosistema donde la integridad de los datos es suprema,
+src/docs/Depuracion/PRD_ Suite de Pruebas Wooldridge Benchmark para NEVEN Data Lab.md:53  La validación de datos se realizará exclusivamente contra los binarios integrados de R 4.4.1 y Julia 1.12.6.
+src/docs/Depuracion/Plan Estratégico de Remediación y Optimización_ NEVEN v2.2+.md:66  **Nota importante:** R 4.6.1 funciona con ControlR.exe compilado para R 4.4.1. Windows resuelve `R.dll` dinámicamente por PATH — confirma que v2.4 dynamic loading probablemente ya funciona con el fix 
+src/docs/Depuracion/Plan Estratégico de Remediación y Optimización_ NEVEN v2.2+.md:108  | TASK-R-06 | Test R 4.4.1 paridad funcional | ⚠️ Bloqueado por crash (resuelto en v2.3?) |
+src/docs/Depuracion/Playbook de Negocio_ Plataforma NEVEN.md:207  | R en Excel | R 3.4 ❌ | ❌ | ❌ | ❌ | ✅ R 4.4.1 |
+src/docs/Depuracion/TASKS_v2.4_Dynamic_Engine_Loading.md:35  **Criterio de éxito:** `REngineLoader::Load("C:/Program Files/R/R-4.4.1")` retorna true y todos los punteros quedan resueltos.
+src/docs/Depuracion/TASKS_v2.4_Dynamic_Engine_Loading.md:47  **Criterio de éxito:** El mismo binario ControlR.exe funciona con R 4.4.1 Y con R 4.6.1 sin recompilar.
+src/docs/Depuracion/TASKS_v2.4_Dynamic_Engine_Loading.md:80  ### TASK-R-06 — Test R 4.4.1: verificar paridad funcional
+src/docs/Depuracion/TASKS_v2.4_Dynamic_Engine_Loading.md:97  1. Instalar R 4.6.1 en paralelo (sin desinstalar 4.4.1)
+src/docs/Depuracion/TASKS_v2.4_Dynamic_Engine_Loading.md:102  **Criterio de éxito:** Todo funciona con R 4.6.1 usando el mismo binario que con R 4.4.1.
+src/docs/Docusaurus/01-introduccion.md:38  | NEVEN v1.0 | Ene 2026 | Fork de BERT, R 4.4.1 + Julia 1.12.6 |
+src/docs/Docusaurus/01-introduccion.md:47  |  R 4.4.1 · Julia 1.12 · Quarto · Pluto.jl                 |
+src/docs/Docusaurus/02-instalacion.md:16  | R | 4.4.1 | [cran.r-project.org](https://cran.r-project.org) |
+src/docs/Docusaurus/03-arquitectura.md:69  | **R 4.4.1** | `ControlR.exe` | C API embebido | Estadistica, ML, graficos |
+src/docs/Docusaurus/09-mantenimiento.md:15  - R 4.4.1+ y Julia 1.12.6+ instalados
+src/docs/Docusaurus/11-diccionario-funciones.md:20  - **R 4.4.1** — Estadística, econometría, visualización
+src/docs/Docusaurus/13-neven-studio.md:478  Motores: R 4.4.1 | Julia 1.12.6 | Python 3.12
+src/docs/Docusaurus/17-identidad-marca.md:104  | **R** | 4.4.1 | Estadística, econometría, visualización |
+src/docs/Docusaurus/22-evolucion-arquitectura.md:175  | R | 3.4.x | **4.4.1** |
+src/docs/Docusaurus/22-evolucion-arquitectura.md:193  Excel ←──→ XLL ←──→ ControlR.exe (R 4.4.1)
+src/docs/Docusaurus/22-evolucion-arquitectura.md:273  Excel ←──→ XLL ←──→ ControlR.exe (R 4.4.1)
+src/docs/Docusaurus/22-evolucion-arquitectura.md:475  | **R** | 3.4.x | 4.4.1 |
+src/docs/Docusaurus/22-evolucion-arquitectura.md:536  │    (R 4.4.1)    │  │  (Julia 1.12.6) │  │  (Python 3.13)  │
+src/docs/Docusaurus/bert-vs-neven.md:19  | **Lenguajes** | R 3.4.x, Julia 0.6.2 | R 4.4.1, Julia 1.12.6, Python 3.13 |
+src/docs/Docusaurus/bert-vs-neven.md:45  Excel ←──→ XLL ←──→ ControlR.exe (R 4.4.1)
+src/docs/Docusaurus/inicio-rapido.md:21  | R | Sí | 4.4.1+ | https://cran.r-project.org |
+src/docs/Docusaurus/metricas-proyecto.md:36  | ControlR.exe | Ejecutable | Proceso hijo R 4.4.1 |
+src/docs/Estado/Estado_de_Arquitectura.md:108  │    (R 4.4.1)    │  │  (Julia 1.12.6) │  │  (Python 3.13)  │
+src/docs/Estado/Estado_de_las_cosas.md:75  El problema es que ControlR necesita linkear contra `R64.lib` y `RGraphApp64.lib` (en `ControlR/lib/`). Estas libs fueron generadas a partir de una versión anterior de R (probablemente R 3.5.x) usando
+src/docs/Estado/Estado_de_las_cosas.md:77  Además, ControlR usa headers de R reales (no mocks) como `Rinternals.h`, `Rembedded.h`, etc. que deben apuntar a los headers de R 4.4.1 instalado.
+src/docs/Estado/Estado_de_las_cosas.md:156  | Versión de R soportada | 3.4.x / 3.5.0 | ✅ **R 4.4.1** | Eliminada restricción de versión |
+src/docs/Estado/Estado_de_las_cosas.md:166  - ~~ControlR.exe compila con R 4.4.1~~ ✅
+src/docs/Estado/Estado_de_las_cosas.md:182  - ~~Soporte R 4.4.1~~ ✅
+src/docs/Estado/Estado_de_las_cosas.md:206  1.  **R y Julia instalados**: R 4.4.1 en `C:\Program Files\R\R-4.4.1`, Julia 1.12.6 en `%LOCALAPPDATA%\Programs\Julia-1.12.6`
+src/docs/Estado/Estado_de_las_cosas.md:221  | R 4.4.1 desde Excel | ✅ Funcionando |
+src/docs/Estado/Estado_de_las_cosas.md:267  11. **Creado `scripts/rebuild-r-libs.ps1`** — script para regenerar R64.lib y RGraphApp64.lib desde R 4.4.1.
+src/docs/Estado/Estado_de_las_cosas.md:275  15. **Corregida incompatibilidad de headers R 4.4.1 con MSVC** — El `structRstart` del mock tenía un layout completamente diferente al real de R 4.4.1 (faltaban campos `vsize`, `nsize`, `max_vsize`, `
+src/docs/Estado/Estado_de_las_cosas.md:277  16. **Creado `ControlR/include/R_ext/Complex.h`** — R 4.4.1 usa `double _Complex` (C99) que MSVC no soporta en C++. Se creó un header compatible que define `Rcomplex` como struct simple `{double r; do
+src/docs/Estado/Estado_de_las_cosas.md:279  17. **Corregida firma de `R_ReadConsole`** — R 4.4.1 cambió el segundo parámetro de `char*` a `unsigned char*`. Actualizado en `rinterface_win.cc`, `controlr.cc` y `controlr.h`.
+src/docs/Estado/Estado_de_las_cosas.md:304  ### Diferencia Clave: R 3.5 vs R 4.4.1
+src/docs/Estado/Estado_de_las_cosas.md:308  - R 4.4.1 también cambió la firma de `ReadConsole`: `char*` --> `unsigned char*`
+src/docs/Estado/Estado_de_las_cosas.md:309  - R 4.4.1 `structRstart` tiene campos adicionales: `vsize`, `nsize`, `max_vsize`, `max_nsize`, `ppsize`, `NoRenviron:16`, `RstartVersion:16`, `nconnections`, `EmitEmbeddedUTF8`, `CleanUp`, `ClearerrCo
+src/docs/Estado/Estado_de_las_cosas.md:310  - R 4.4.1 recomienda usar `R_DefParamsEx(Rstart, RSTART_VERSION)` en lugar de `R_DefParams(Rstart)`
+src/docs/Estado/Estado_de_las_cosas.md:355  - ControlR.exe arranca R 4.4.1 correctamente ✅
+src/docs/Estado/Estado_de_las_cosas.md:430  | R 4.4.1 desde Excel                        | ✅ Funcionando             |
+src/docs/Estado/Estado_de_las_cosas.md:529  | R 4.4.1 desde Excel | ✅ ~90 procedimientos |
+src/docs/Estado/Estado_de_las_cosas.md:651  | R 4.4.1 desde Excel | ✅ ~90 procedimientos |
+src/docs/Estado/Estado_de_las_cosas.md:878  | R 4.4.1 desde Excel | ✅ ~90 procedimientos |
+src/docs/Estado/Estado_del_arte.md:22  | NEVEN v1.0 | Ene-Mar 2026 | Fork de BERT, R 4.4.1 + Julia 1.12.6 |
+src/docs/Estado/Estado_del_arte.md:39  | **R** | 4.4.1 | Estadistica, econometria, graficos | ~90 procedimientos en 9 modulos |
+src/docs/Estado/Estado_del_arte.md:63  Excel (XLL) <---- Named Pipe (Protobuf) ----> ControlR.exe <----> R 4.4.1
+src/docs/Estado/Estado_del_arte.md:336  | R | 4.4.1+ | Motor estadistico |
+src/docs/Estado/Evolucion_de_Arquitectura.md:68  - **R actualizado** a 4.4.1
+src/docs/Estado/Evolucion_de_Arquitectura.md:73  Excel ←──→ XLL ←──→ ControlR.exe (R 4.4.1)
+src/docs/Estado/Evolucion_de_Arquitectura.md:84  | R | 3.4.x | 4.4.1 |
+src/docs/Estado/Evolucion_de_Arquitectura.md:110  Excel ←──→ XLL ←──→ ControlR.exe (R 4.4.1)
+src/docs/Estado/Evolucion_de_Arquitectura.md:265  │   (R 4.4.1)  │       │ (Julia 1.12) │       │ (Python 3.13)│
+src/docs/Evaluaciones/Evaluacion_OWASP.md:193  | R | 4.4.1+ | No (runtime) | 4.5.x | Bajo — usuario controla |
+src/docs/Evaluaciones/Evaluacion_doctoral.md:13  NEVEN es un add-in XLL de C++17 para Microsoft Excel que integra R 4.4.1, Julia 1.12.6 y Python 3.13 como motores de scripting embebidos. Permite ejecutar funciones estadisticas, modelos de machine le
+src/docs/Evaluaciones/Evaluacion_doctoral.md:44  - R actualizado de 3.4.x a 4.4.1 (requirio resolver incompatibilidades de API)
+src/docs/Evaluaciones/Evaluacion_doctoral.md:100  Lograr compatibilidad con R 4.4.1 y Julia 1.12.6 fue un esfuerzo tecnico significativo:
+src/docs/Evaluaciones/Evaluacion_doctoral.md:101  - R 4.4.1: `double _Complex` incompatible con MSVC, firma de `R_ReadConsole` cambiada, `structRstart` con campos adicionales
+src/docs/Evaluaciones/Evaluacion_doctoral.md:183  | Relacion con BERT | NEVEN toma la idea de comunicar Excel con R via procesos aislados | BERT era un prototipo con R 3.4 y Julia 0.6 (nunca funcional). NEVEN reimplementa el concepto correctamente: R
+src/docs/Evaluaciones/Evaluacion_doctoral.md:212  | R en Excel | R 3.4.x | R 4.4.1 | Actualizacion con fixes de API |
+src/docs/Evaluaciones/Evaluacion_doctoral.md:252  | R 4.4.1 | |Julia 1.12| |Python 3.13 |
+src/docs/Evaluaciones/Evaluacion_objetiva.md:196  ### F-06: Compatibilidad con R 4.4.1 y Julia 1.12.6
+src/docs/INFORME_AUDITORIA.md:609  | R | 4.4.1 | Motor estadístico |
+src/docs/Latex/NEVEN_Paper.tex:51  NEVEN es un sistema de cómputo científico políglota que integra R 4.4.1, Julia 1.12.6 y Python 3.12 como motores de scripting embebidos dentro de Microsoft Excel, utilizando una arquitectura de cuatro
+src/docs/Latex/NEVEN_Paper.tex:110  \item \textbf{Capa de Motores:} Procesos hijo independientes --- ControlR.exe (R 4.4.1), ControlJulia.exe (Julia 1.12.6), y ControlPython.exe (Python 3.12 via Stable ABI) --- que ejecutan código y ret
+src/docs/Latex/NEVEN_Paper.tex:150  ControlR.exe & C++ + R 4.4.1 & Motor R con embedding via R API \\
+src/docs/Latex/RJ2XCL_Paper.tex:99  \item \textbf{Capa de Motores:} Procesos hijo independientes --- ControlR.exe (R 4.4.1) y ControlJulia.exe (Julia 1.12.6) --- que ejecutan código y retornan resultados serializados.
+src/docs/Latex/RJ2XCL_Paper.tex:111  ControlR.exe & C++ + R 4.4.1 & Motor R con embedding via R API \\
+src/docs/Mantenimiento/TROUBLESHOOTING.md:61  - Verificar que R 4.4.1+ y Julia 1.12.6+ estan instalados
+src/docs/NEVEN-BOOK.md:41  NEVEN es una plataforma multilenguaje para análisis de datos que integra R 4.4.1, Julia 1.12.6 y Python 3.13 en dos contextos:
+src/docs/NEVEN-BOOK.md:47  NEVEN es la evolución de BERT (Basic Excel R Toolkit, Structured Data LLC, 2017-2018), modernizado para R 4.4.1 y Julia 1.12.6, con seguridad, testing y visualización interactiva vía WebView2.
+src/docs/NEVEN-BOOK.md:510  ### 7.2 Compatibilidad con R 4.4.1
+src/docs/NEVEN-BOOK.md:512  R 4.4.1 introdujo cambios de API incompatibles con BERT/versiones anteriores:
+src/docs/NEVEN-BOOK.md:515  - **`R_ReadConsole`**: la firma cambió de `char*` a `unsigned char*` en R 4.4.1. Actualizado en `rinterface_win.cc`.
+src/docs/NEVEN-BOOK.md:516  - **`structRstart`**: tiene campos adicionales en R 4.4.1 (`vsize`, `nsize`, `EmitEmbeddedUTF8`, etc.). Si se usa el struct viejo, `R_DefParams()` escribe fuera de límites y crashea. Fix: usar los hea
+src/docs/NEVEN-BOOK.md:523  3.  Default: `C:\Program Files\R\R-4.4.1`
+src/docs/NEVEN-BOOK.md:1530  Usa `dumpbin` + `lib` para generar las librerías de importación desde las DLLs de R 4.4.1.
+src/docs/NEVEN-BOOK.md:1615  | R                | 4.4.1+         | cran.r-project.org            |
+src/docs/NEVEN-BOOK.md:1933  │  │  │ R 4.4.1      │  │ Julia 1.12.6  │  │ Python 3.13   │  │       │
+src/docs/Requerimientos/Requerimiento_estadistica_excel_v1.md:35  | 1 | `stats`        | Estadística base                 | R base (4.4.1) |
+src/docs/Requerimientos/Requerimiento_estadistica_excel_v1.md:276  | RNF-05 | Instalación     | Instalador único que incluye R 4.4.1 y todas las dependencias                           |
+src/docs/Requerimientos/Requerimiento_estadistica_excel_v1.md:303  │    plumber API (R 4.4.1)  │
+src/docs/Requerimientos/Requerimiento_estadistica_excel_v1.md:334  - **R 4.4.1** con los 10 paquetes instalados y sus dependencias transitivas.
+src/docs/Requerimientos/Requerimiento_estadistica_excel_v2.md:90  │   │   LinearAlgebra      │  │   (R 4.4.1 embebido)      │     │
+src/docs/Requerimientos/Requerimiento_estadistica_excel_v2.md:483  | RNF-10 | Instalación     | Instalador único: R 4.4.1 + Julia 1.10+ + todas las dependencias + WebView2 + Add-in            |
+src/docs/Requerimientos/Requerimiento_estadistica_excel_v2.md:525  - **R 4.4.1** con paquetes: `stats`, `lme4`, `survival`, `forecast`, `psych`, `car`, `Hmisc`, `rstanarm`, `plm`, `r2d3` y dependencias transitivas.
+src/docs/__combined.md:8  \text{Excel} \xrightarrow{\text{Named Pipes}} \begin{cases} \text{R 4.4.1} & \text{(Estadistica)} \\ \text{Julia 1.12.6} & \text{(Matematica / ML)} \end{cases} \xrightarrow{\text{WebView2}} \text{Visu
+src/docs/__combined.md:73  | NEVEN v1.0 | Ene 2026 | Fork de BERT, R 4.4.1 + Julia 1.12.6 |
+src/docs/__combined.md:84  |  | R 4.4.1  |  |Julia 1.12|  | Quarto   |  |Pluto.jl|   |
+src/docs/__combined.md:117  | R | 4.4.1 | [cran.r-project.org](https://cran.r-project.org) |
+src/docs/__combined.md:1273  - R 4.4.1+ y Julia 1.12.6+ instalados
+src/docs/__combined.md:3798  **Resultado esperado:** "NEVEN v1.0 — R 4.4.1, Julia 1.12.6"
+src/docs/audit/03_exclusiones.md:50  | `ControlR/lib/R64.exp` | .exp | BINARIO | Archivo de exportación generado por el linker para R 4.4.1 |
+src/docs/audit/09_arquitectura.md:167  - `Ribbon/ribbon_connect.h` caso `ShowRTerminal`: hardcodea rutas de R (`"C:\\Program Files\\R\\R-4.4.1\\bin\\x64\\Rgui.exe"`).
+src/docs/audit/11_codigo_muerto_scripts.md:176  - **Descripción:** La función `UT_INSTALACION_LOCAL` instala paquetes desde archivos .tar.gz locales con versiones muy antiguas (2017-2018). Las versiones hardcoded son incompatibles con R 4.4.1. Adem
+src/docs/audit/11_codigo_muerto_scripts.md:177  - **Evidencia:** Versiones como `dplyr_0.7.4` (2017), `devtools_1.13.5` (2018) son incompatibles con R 4.4.1. El repositorio CRAN snapshot `2018-03-15` en `UT_INSTALACION_WEB` también es obsoleto.
+src/libreria/R/R4XCL-0-UT-InstalaPaqueterias.R:16  # CM-BAJ-014: Función reescrita v2.3 — versiones 2017-2018 incompatibles con R 4.4.1
+src/ribbon_build.txt:27  -- ControlR: Using R_HOME = C:/Program Files/R/R-4.4.1
+src/ribbon_build2.txt:27  -- ControlR: Using R_HOME = C:/Program Files/R/R-4.4.1
+src/ribbon_build3.txt:27  -- ControlR: Using R_HOME = C:/Program Files/R/R-4.4.1
+src/scripts/build-all.ps1:12  #   .\scripts\build-all.ps1 -RHome "C:\Program Files\R\R-4.4.1"
+src/scripts/rebuild-r-libs.ps1:9  #   .\scripts\rebuild-r-libs.ps1 -RHome "C:\Program Files\R\R-4.4.1"
+src/tests/python_reactivation_preservation_pbt.cc:199  "R": { "home": "C:/R/R-4.4.1", "minMajor": 3, "minMinor": 5, "maxMajor": 99 },
+src/tests/python_reactivation_preservation_pbt.cc:210  EXPECT_EQ(r_config["home"].string_value(), "C:/R/R-4.4.1");
+PROD:docs/__combined.md:8  \text{Excel} \xrightarrow{\text{Named Pipes}} \begin{cases} \text{R 4.4.1} & \text{(Estadistica)} \\ \text{Julia 1.12.6} & \text{(Matematica / ML)} \end{cases} \xrightarrow{\text{WebView2}} \text{Visu
+PROD:docs/__combined.md:73  | NEVEN v1.0 | Ene 2026 | Fork de BERT, R 4.4.1 + Julia 1.12.6 |
+PROD:docs/__combined.md:84  |  | R 4.4.1  |  |Julia 1.12|  | Quarto   |  |Pluto.jl|   |
+PROD:docs/__combined.md:117  | R | 4.4.1 | [cran.r-project.org](https://cran.r-project.org) |
+PROD:docs/__combined.md:1275  - R 4.4.1+ y Julia 1.12.6+ instalados
+PROD:docs/__combined.md:3800  **Resultado esperado:** "NEVEN v1.0 — R 4.4.1, Julia 1.12.6"
+PROD:startup/datalab_handler.py:675  r"C:\Program Files\R\R-4.4.1\bin\Rscript.exe",
+PROD:startup/package_manager_service.py:225  r"C:\Program Files\R\R-4.4.1\bin\Rscript.exe",
+PROD:startup/package_manager_service.py:226  r"C:\Program Files\R\R-4.4.1\bin\x64\Rscript.exe",
+PROD:startup/start_studio.py:466  3. Default: ``C:\\Program Files\\R\\R-4.4.1``
+PROD:startup/start_studio.py:486  return _short_path(r"C:\Program Files\R\R-4.4.1")
+PROD:taskpane/start_studio.py:528  3. Default: ``C:\\Program Files\\R\\R-4.4.1``
+PROD:taskpane/start_studio.py:548  return _short_path(r"C:\Program Files\R\R-4.4.1")
+PROD:taskpane/taskpane.html:1018  <span id="ayuda-motores">R 4.4.1 | Julia 1.12.6 | Python 3.12</span>
