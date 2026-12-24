@@ -1,6 +1,6 @@
-# NEVEN v3.2 — Guía de Inicio Rápido
+# NEVEN v2.0 — Guía de Inicio Rápido
 
-**Versión:** 3.2 | **Plataforma:** Windows 10/11 (64-bit) | **Excel:** 2016, 2019 o Microsoft 365
+**Versión:** 2.0 | **Plataforma:** Windows 10/11 (64-bit) | **Excel:** 2016, 2019 o Microsoft 365
 
 ---
 
@@ -11,7 +11,7 @@
 | Componente | Requerido | Versión mínima | Descarga |
 |:---|:---|:---|:---|
 | Microsoft Excel | Sí (64-bit) | 2016+ | Ya instalado |
-| R | Sí | 4.4.1+ | https://cran.r-project.org |
+| R | Sí | 4.4 o superior (medido con 4.6.1) | https://cran.r-project.org |
 | Python | Sí | 3.10+ | https://python.org |
 | Julia | Opcional | 1.12.6+ | https://julialang.org |
 | Quarto | Opcional | 1.9.18+ | https://quarto.org |
@@ -315,5 +315,5 @@ Para problemas complejos: `docs/TROUBLESHOOTING.md`
 
 ---
 
-*NEVEN v3.2 — BukloLAB*
+*NEVEN v2.0 — BukloLAB*
 *"La caléndula que no se marchita"*

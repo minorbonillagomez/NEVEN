@@ -1,4 +1,4 @@
-# Análisis Comparativo: BERT Toolkit vs NEVEN v3.2
+# Análisis Comparativo: BERT Toolkit vs NEVEN v2.0
 
 **Fecha**: Agosto 2026
 **BukloLAB — Tesis de Maestría, Universidad de Costa Rica**
@@ -7,7 +7,7 @@
 
 ## 1. Visión General
 
-| Aspecto | BERT Toolkit (Original) | NEVEN v3.2 |
+| Aspecto | BERT Toolkit (Original) | NEVEN v2.0 |
 |:---|:---|:---|
 | **Concepto** | Conector básico Excel-R-Julia | Plataforma analítica integral con IA |
 | **Lenguajes** | R 3.4.x, Julia 0.6.2 (obsoletos) | R 4.4.1, Julia 1.12.6, Python 3.13 |
@@ -35,7 +35,7 @@ Excel <───> XLL <───> ControlR.exe (R 3.4)
 - Configuración hardcoded
 - Sin health monitoring
 
-### NEVEN v3.2
+### NEVEN v2.0
 ```
 Excel <───> XLL <───> ControlR.exe (R 4.4.1)
           │           ControlJulia.exe (Julia 1.12.6)
@@ -63,7 +63,7 @@ Excel <───> XLL <───> ControlR.exe (R 4.4.1)
 
 ## 3. Comparación Funcional Detallada
 
-| Funcionalidad | BERT | NEVEN v3.2 | Ventaja |
+| Funcionalidad | BERT | NEVEN v2.0 | Ventaja |
 |:---|:---:|:---:|:---|
 | `=R.Func(rango)` | ✅ | ✅ | Paridad |
 | `=J.Func(rango)` | ✅ | ✅ | Paridad |
@@ -91,7 +91,7 @@ Excel <───> XLL <───> ControlR.exe (R 4.4.1)
 
 ---
 
-## 4. Innovaciones Exclusivas de NEVEN v3.2
+## 4. Innovaciones Exclusivas de NEVEN v2.0
 
 ### 4.1 NEVEN Studio (TaskPane)
 
@@ -161,7 +161,7 @@ Módulo XLL separado con 114 tests para simulación estocástica.
 
 ## 5. Calidad de Código
 
-| Métrica | BERT | NEVEN v3.2 |
+| Métrica | BERT | NEVEN v2.0 |
 |:---|:---|:---|
 | TODOs/FIXMEs | 20+ | **0** |
 | Debug artifacts | Múltiples | **0** en XLL |
@@ -175,7 +175,7 @@ Módulo XLL separado con 114 tests para simulación estocástica.
 
 ## 6. Rendimiento
 
-| Aspecto | BERT | NEVEN v3.2 |
+| Aspecto | BERT | NEVEN v2.0 |
 |:---|:---|:---|
 | Arranque R | ~2s | ~2s (paridad) |
 | Arranque Julia | ~5 min (JIT) | **~3 s** hasta poder usar, sin imagen |
@@ -189,9 +189,9 @@ Módulo XLL separado con 114 tests para simulación estocástica.
 
 ## 7. Conclusión
 
-BERT fue una prueba de concepto innovadora. NEVEN v3.2 es una plataforma analítica completa:
+BERT fue una prueba de concepto innovadora. NEVEN v2.0 es una plataforma analítica completa:
 
-| Dimensión | BERT → NEVEN v3.2 | Mejora |
+| Dimensión | BERT → NEVEN v2.0 | Mejora |
 |:---|:---|:---|
 | Funcionalidad | Básica → Completa | WebView2, Pluto, Quarto, Studio, RAG, SQL |
 | Lenguajes | 2 (obsoletos) → 3 (actuales) | R 4.4.1, Julia 1.12.6, Python 3.13 |

@@ -7,7 +7,7 @@ sidebar_position: 22
 
 # Capítulo 22: De BERT a NEVEN — Evolución Arquitectónica 2017-2026
 
-Este capítulo documenta la transformación completa desde BERT Toolkit (2017) hasta NEVEN v3.2 (2026). No fue una evolución incremental — fue una reconstrucción sobre principios de C++ moderno, orquestación desacoplada y seguridad de memoria.
+Este capítulo documenta la transformación completa desde BERT Toolkit (2017) hasta NEVEN v2.0 (2026). No fue una evolución incremental — fue una reconstrucción sobre principios de C++ moderno, orquestación desacoplada y seguridad de memoria.
 
 ---
 
@@ -16,7 +16,7 @@ Este capítulo documenta la transformación completa desde BERT Toolkit (2017) h
 ```
 2017        2023        Ene 2026    Abr 2026    May 2026    Jul 2026    Ago 2026
   │           │            │           │           │           │           │
-BERT ──────► R4XCL ─────► v1.0 ─────► v2.0 ─────► v2.5 ─────► v3.0 ─────► v3.2
+BERT ──────► R4XCL ─────► v1.0 ─────► v2.0 ─────► v2.5 ─────► v3.0 ─────► v2.0
   │           │            │           │           │           │           │
 Solo R    R moderno    +Julia     +WebView2   +Python    +Studio      +SIM
 monolito  CMake        Protobuf   Pluto       reactivado DuckDB       342 tests
@@ -467,9 +467,9 @@ Soporte para consultas en ES, EN, PT, FR con traducción automática de término
 
 ---
 
-## 22.8 Comparación Final: BERT vs NEVEN v3.2
+## 22.8 Comparación Final: BERT vs NEVEN v2.0
 
-| Dimensión | BERT (2017) | NEVEN v3.2 (2026) |
+| Dimensión | BERT (2017) | NEVEN v2.0 (2026) |
 |-----------|-------------|-------------------|
 | **Lenguajes** | 2 (obsoletos) | 3 (actuales) |
 | **R** | 3.4.x | 4.4.1 |
@@ -510,7 +510,7 @@ Soporte para consultas en ES, EN, PT, FR con traducción automática de término
 
 ---
 
-## 22.10 Arquitectura Final v3.2
+## 22.10 Arquitectura Final v2.0
 
 ```
 ┌───────────────────────────────────────────────────────────────────┐
@@ -602,7 +602,7 @@ Soporte para consultas en ES, EN, PT, FR con traducción automática de término
 
 ## 22.12 Reconocimientos
 
-NEVEN reconoce a **BERT Toolkit** y a **SDLLC** como la inspiración original del proyecto. Los patrones establecidos por BERT (prefijo `R.`, atributos de metadatos, Protobuf para IPC) siguen presentes en NEVEN v3.2.
+NEVEN reconoce a **BERT Toolkit** y a **SDLLC** como la inspiración original del proyecto. Los patrones establecidos por BERT (prefijo `R.`, atributos de metadatos, Protobuf para IPC) siguen presentes en NEVEN v2.0.
 
 :::tip Evolución, no revolución
 NEVEN no es un parche de BERT — es una reinvención completa que supera al original en +5.7 puntos (de ~4/10 a 9.71/10). Pero sin BERT, NEVEN no existiría.
@@ -610,5 +610,5 @@ NEVEN no es un parche de BERT — es una reinvención completa que supera al ori
 
 ---
 
-*NEVEN v3.2 — BukloLAB — Evolución arquitectónica 2017-2026*
+*NEVEN v2.0 — BukloLAB — Evolución arquitectónica 2017-2026*
 *Tesis de Maestría, Universidad de Costa Rica*

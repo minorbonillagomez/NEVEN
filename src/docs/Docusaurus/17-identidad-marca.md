@@ -7,7 +7,7 @@ sidebar_position: 17
 
 # NEVEN: Evolución e Identidad de Marca
 
-**Versión:** NEVEN v3.2  
+**Versión:** NEVEN v2.0  
 **Última actualización:** 2026-08-19
 
 ## De R4XCL/RJ2XCL a NEVEN
@@ -77,7 +77,7 @@ La simetría comunica que el software es equilibrado, lógico y confiable — cu
 
 ---
 
-## NEVEN v3.2: El Estado Actual
+## NEVEN v2.0: El Estado Actual
 
 ### Arquitectura de 4 Capas
 
@@ -101,7 +101,7 @@ La simetría comunica que el software es equilibrado, lógico y confiable — cu
 
 | Motor | Versión | Especialidad |
 |-------|---------|--------------|
-| **R** | 4.4.1 | Estadística, econometría, visualización |
+| **R** | 4.4 o superior (medido con 4.6.1) | Estadística, econometría, visualización |
 | **Julia** | 1.12.6 | Cálculo numérico, optimización, ML |
 | **Python** | 3.12 | AI/LLM, automatización, conectividad |
 
@@ -154,7 +154,7 @@ Aunque la marca externa es **NEVEN**, el código interno mantiene los prefijos h
 
 ## Conclusión
 
-**NEVEN** es el punto de encuentro donde la ciencia de datos y la agilidad de los negocios convergen. Con v3.2, ha evolucionado de un simple add-in de Excel a una plataforma completa de análisis que integra:
+**NEVEN** es el punto de encuentro donde la ciencia de datos y la agilidad de los negocios convergen. Con v2.0, ha evolucionado de un simple add-in de Excel a una plataforma completa de análisis que integra:
 
 - Tres motores de scripting (R, Julia, Python)
 - Interfaz standalone (NEVEN Studio)
@@ -165,6 +165,6 @@ El nombre **NEVEN** —invicto, inmarchitable— refleja la resiliencia del proy
 
 ---
 
-*NEVEN v3.2 — Add-in XLL políglota para Microsoft Excel*  
+*NEVEN v2.0 — Add-in XLL políglota para Microsoft Excel*  
 *BukloLAB — Tesis de Maestría, Universidad de Costa Rica*  
 *Autor: Minor Bonilla Gómez ⟨v⟩*

@@ -1,7 +1,7 @@
 # Evolución de la Arquitectura de NEVEN
 
 **Documento consolidado de la evolución arquitectónica del proyecto**
-**Fecha:** Agosto 2026 | **Versión actual:** NEVEN v3.2
+**Fecha:** Agosto 2026 | **Versión actual:** NEVEN v2.0
 
 ---
 
@@ -16,7 +16,7 @@ Este documento traza la evolución de NEVEN desde su origen como BERT Toolkit (2
 ```
 2017        2023        Ene 2026    Abr 2026    May 2026    Jul 2026    Ago 2026
   │           │            │           │           │           │           │
-BERT ──────► R4XCL ─────► v1.0 ─────► v2.0 ─────► v2.5 ─────► v3.0 ─────► v3.2
+BERT ──────► R4XCL ─────► v1.0 ─────► v2.0 ─────► v2.5 ─────► v3.0 ─────► v2.0
   │           │            │           │           │           │           │
 Solo R    R moderno    +Julia     +WebView2   +Python    +Studio      +SIM
 monolito  CMake        Protobuf   Pluto       reactivado DuckDB       342 tests
@@ -207,7 +207,7 @@ Excel ←──→ XLL ←──→ ControlR.exe
 
 ## Fase 5: Consolidación (Agosto 2026)
 
-### NEVEN v3.2 — Estado actual
+### NEVEN v2.0 — Estado actual
 
 1. **NEVEN-SIM**: Módulo de Simulación Monte Carlo (XLL separado)
 
@@ -223,7 +223,7 @@ Excel ←──→ XLL ←──→ ControlR.exe
 
 ### Métricas finales
 
-| Métrica | BERT (2017) | NEVEN v3.2 (2026) |
+| Métrica | BERT (2017) | NEVEN v2.0 (2026) |
 |---------|-------------|-------------------|
 | Lenguajes | 2 (obsoletos) | 3 (actuales) |
 | Tests | 0 | 342 |
@@ -236,7 +236,7 @@ Excel ←──→ XLL ←──→ ControlR.exe
 
 ---
 
-## Arquitectura Final v3.2
+## Arquitectura Final v2.0
 
 ```
 ┌───────────────────────────────────────────────────────────────────┐
@@ -327,4 +327,4 @@ Excel ←──→ XLL ←──→ ControlR.exe
 
 ---
 
-*NEVEN v3.2 — BukloLAB — Evolución arquitectónica 2017-2026*
+*NEVEN v2.0 — BukloLAB — Evolución arquitectónica 2017-2026*

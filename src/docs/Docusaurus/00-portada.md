@@ -1,11 +1,11 @@
 ---
 id: portada
-title: NEVEN v3.2
+title: NEVEN v2.0
 sidebar_label: Portada
 sidebar_position: 0
 ---
 
-# NEVEN v3.2
+# NEVEN v2.0
 
 ## Sistema Multilenguaje para el Analisis de Datos en Microsoft Excel
 
@@ -17,7 +17,7 @@ sidebar_position: 0
 
 NEVEN transforma Microsoft Excel en una plataforma de ciencia de datos. Permite al usuario ejecutar funciones de **R**, **Julia** y **Python** directamente desde celdas de Excel, visualizar resultados interactivos con **WebView2**, trabajar con notebooks reactivos de **Pluto.jl**, y generar reportes profesionales con **Quarto** -- todo sin salir de Excel.
 
-### Novedades en v3.2
+### Novedades en v2.0
 
 - **Python integrado** como tercer motor de scripting
 - **NEVEN Studio** con Data Lab, Run Script, y asistente IA

@@ -1,4 +1,4 @@
-# NEVEN v3.2 — Métricas del Proyecto
+# NEVEN v2.0 — Métricas del Proyecto
 
 **Fecha de actualización:** Agosto 2026
 **BukloLAB — Tesis de Maestría, Universidad de Costa Rica**
@@ -197,4 +197,4 @@ Archivos de test: 28+ (.cc)
 
 ---
 
-*NEVEN v3.2 — BukloLAB — Tesis de Maestría, Universidad de Costa Rica*
+*NEVEN v2.0 — BukloLAB — Tesis de Maestría, Universidad de Costa Rica*

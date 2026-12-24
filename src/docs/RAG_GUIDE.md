@@ -268,5 +268,5 @@ pymupdf                             # Fallback para PDFs
 
 ---
 
-*NEVEN v3.2 — RAG con Ontología como Metaheurística*
+*NEVEN v2.0 — RAG con Ontología como Metaheurística*
 *Agosto 2026*

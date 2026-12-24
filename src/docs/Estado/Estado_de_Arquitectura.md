@@ -1,13 +1,13 @@
-# Estado de Arquitectura: NEVEN v3.2
+# Estado de Arquitectura: NEVEN v2.0
 
 **Reporte Arquitectónico Actual**
-**Fecha:** Agosto 2026 | **Versión:** 3.2 | **Score:** 9.71/10
+**Fecha:** Agosto 2026 | **Versión:** 2.0 | **Score:** 9.71/10
 
 ---
 
 ## Resumen Ejecutivo
 
-NEVEN v3.2 representa el estado de madurez industrial del proyecto. La arquitectura actual permite escalabilidad (nuevos lenguajes), mantenibilidad (desacoplamiento total) y extensibilidad (NEVEN Studio con 7 tabs).
+NEVEN v2.0 representa el estado de madurez industrial del proyecto. La arquitectura actual permite escalabilidad (nuevos lenguajes), mantenibilidad (desacoplamiento total) y extensibilidad (NEVEN Studio con 7 tabs).
 
 ---
 
@@ -311,7 +311,7 @@ download.file(), source() con URLs, eval(parse(text=...))
 
 ## Estado: Aprobado para Producción
 
-La arquitectura de NEVEN v3.2 cumple con todos los criterios de calidad industrial:
+La arquitectura de NEVEN v2.0 cumple con todos los criterios de calidad industrial:
 
 - ✅ Determinismo (Result<T,E>)
 - ✅ Seguridad de memoria (RAII)
@@ -333,4 +333,4 @@ La arquitectura de NEVEN v3.2 cumple con todos los criterios de calidad industri
 
 ---
 
-*NEVEN v3.2 — BukloLAB — Estado arquitectónico actual*
+*NEVEN v2.0 — BukloLAB — Estado arquitectónico actual*

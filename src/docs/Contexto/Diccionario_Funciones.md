@@ -1,7 +1,7 @@
 # Diccionario de Funciones NEVEN
 
 **Última actualización:** 2026-08-19  
-**Versión:** NEVEN v3.2  
+**Versión:** NEVEN v2.0  
 **Total de funciones documentadas:** 200+ (R: 90+ procedimientos, Julia: 61 procedimientos, Python/Sistema: 50+ endpoints)
 
 ---
@@ -57,7 +57,7 @@
 
 ## Introducción
 
-Este diccionario cataloga todas las funciones disponibles en NEVEN v3.2 para el usuario de Excel. NEVEN es un add-in XLL políglota que integra tres motores de scripting:
+Este diccionario cataloga todas las funciones disponibles en NEVEN v2.0 para el usuario de Excel. NEVEN es un add-in XLL políglota que integra tres motores de scripting:
 
 - **R 4.4.1** — Estadística, econometría, visualización
 - **Julia 1.12.6** — Cálculo numérico, optimización, machine learning
@@ -230,7 +230,7 @@ Para funciones que generan visualizaciones HTML, use el visor: `=NEVEN.v(R.funci
 
 ---
 
-#### MR_2SLS (Nuevo en v3.2)
+#### MR_2SLS (Nuevo en v2.0)
 
 **Nombre Excel:** `=R.MR_2SLS(SetDatosY, SetDatosX, Instrumentos, TipoOutput)`
 
@@ -376,7 +376,7 @@ En J.ACP y P.ACP las salidas 3 y 12 devuelven `#NEVEN! ... requiere el visor de 
 
 ---
 
-#### TM_TextAnalysis (Nuevo en v3.2)
+#### TM_TextAnalysis (Nuevo en v2.0)
 
 **Nombre Excel:** `=R.TM_TextAnalysis(SetDatosTexto, Idioma, TipoOutput)`
 
@@ -531,7 +531,7 @@ En J.ACP y P.ACP las salidas 3 y 12 devuelven `#NEVEN! ... requiere el visor de 
 
 ---
 
-#### Gráficos Studio (Nuevo en v3.2)
+#### Gráficos Studio (Nuevo en v2.0)
 
 Las siguientes funciones están disponibles en NEVEN Studio para generación de gráficos interactivos:
 
@@ -931,7 +931,7 @@ Las funciones del sistema se invocan con el prefijo `=NEVEN.`.
 
 ---
 
-#### NEVEN.py() (Nuevo en v3.2)
+#### NEVEN.py() (Nuevo en v2.0)
 
 **Nombre Excel:** `=NEVEN.py(expresion)`
 
@@ -1341,5 +1341,5 @@ Para agregar una nueva función al diccionario, copie esta plantilla:
 
 ---
 
-*Documento generado para NEVEN v3.2 — Add-in XLL políglota para Microsoft Excel*  
+*Documento generado para NEVEN v2.0 — Add-in XLL políglota para Microsoft Excel*  
 *BukloLAB — Tesis de Maestría, Universidad de Costa Rica*

@@ -26,7 +26,7 @@ language does not bring Excel down.
 | Component | Role |
 |---|---|
 | `NEVEN64.xll` | Main add-in loaded by Excel. Registers the functions and orchestrates the rest |
-| `ControlR.exe` | Embeds R 4.4.1 |
+| `ControlR.exe` | Embeds R 4.4 or newer (measured with 4.6.1) |
 | `ControlJulia.exe` | Embeds Julia 1.12.6 |
 | `ControlPython.exe` | Embeds Python 3.13 (Stable ABI) |
 | `NEVENRibbon.dll` | Native Excel ribbon tab (COM add-in) |
@@ -127,7 +127,7 @@ Excel.
 | Componente | Qué hace |
 |---|---|
 | `NEVEN64.xll` | Add-in principal que Excel carga. Registra las funciones y orquesta el resto |
-| `ControlR.exe` | Embebe R 4.4.1 |
+| `ControlR.exe` | Embebe R 4.4 o superior (medido con 4.6.1) |
 | `ControlJulia.exe` | Embebe Julia 1.12.6 |
 | `ControlPython.exe` | Embebe Python 3.13 (Stable ABI) |
 | `NEVENRibbon.dll` | Pestaña nativa en la cinta de Excel (COM add-in) |

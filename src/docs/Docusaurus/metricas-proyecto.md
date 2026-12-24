@@ -5,7 +5,7 @@ sidebar_label: Métricas
 sidebar_position: 20
 ---
 
-# NEVEN v3.2 — Métricas del Proyecto
+# NEVEN v2.0 — Métricas del Proyecto
 
 **Fecha de actualización:** Agosto 2026
 
@@ -124,4 +124,4 @@ sidebar_position: 20
 
 ---
 
-*NEVEN v3.2 — BukloLAB*
+*NEVEN v2.0 — BukloLAB*

@@ -1,4 +1,4 @@
-# Estado del Arte — NEVEN v3.2
+# Estado del Arte — NEVEN v2.0
 
 **Fecha**: 19 de agosto de 2026
 **BukloLAB**
@@ -214,7 +214,7 @@ Funciones accesibles desde la pestaña Data Lab de NEVEN Studio. Cada función t
 | Julio 2026 | 9.5 | NEVEN Studio Standalone, Data Lab V1, AI integration |
 | **Agosto 2026** | **9.71** | **RAG Engine, 342 tests, 200+ UDFs, 17 capítulos documentación** |
 
-### Dimensiones Actuales (v3.2)
+### Dimensiones Actuales (v2.0)
 
 | Dimension | Nota | Detalle |
 |:---|:---:|:---|
@@ -333,7 +333,7 @@ C:\NEVEN\
 
 | Componente | Version | Proposito |
 |:---|:---|:---|
-| R | 4.4.1+ | Motor estadistico |
+| R | 4.4 o superior (medido con 4.6.1) | Motor estadistico |
 | Julia | 1.12.6+ | Motor matematico/ML |
 | Quarto | 1.9.18+ | Reportes (requiere junction C:\Quarto) |
 | Pandoc | 3.6+ | Conversion de documentos (incluido con Quarto) |
@@ -408,5 +408,5 @@ Secciones eliminadas en la reorganizacion de mayo 2026:
 
 ------------------------------------------------------------------------
 
-*NEVEN v3.2 — De 4.3 a 9.71. 342 tests. 200+ UDFs. RAG Engine. R + Julia + Python + Quarto.*
+*NEVEN v2.0 — De 4.3 a 9.71. 342 tests. 200+ UDFs. RAG Engine. R + Julia + Python + Quarto.*
 *BukloLAB — Team Vikingos — SKÅL!*

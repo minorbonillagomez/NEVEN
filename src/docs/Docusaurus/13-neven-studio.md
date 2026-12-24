@@ -475,7 +475,7 @@ Muestra información del sistema:
 
 ```
 NEVEN v2.3
-Motores: R 4.4.1 | Julia 1.12.6 | Python 3.12
+Motores: R 4.4 o superior (medido con 4.6.1) | Julia 1.12.6 | Python 3.12
 Autor: Minor Bonilla Gómez
 Universidad de Costa Rica — Tesis de Maestría
 Licencia: GPL v3 (core) / Comercial (Studio)

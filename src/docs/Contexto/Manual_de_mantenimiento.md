@@ -59,7 +59,7 @@
 ### Requisitos
 - Visual Studio 2022 (con "Desarrollo de escritorio con C++")
 - CMake 3.15+ (incluido con VS 2022)
-- R 4.4.1+ instalado en `C:\Program Files\R\R-4.4.1`
+- R 4.4 o superior (medido con 4.6.1) instalado en `C:\Program Files\R\R-4.4.1`
 - Conexión a internet (primera compilación descarga Protobuf y GoogleTest)
 
 ### Pasos de compilación
@@ -1609,7 +1609,7 @@ Copy-Item "ControlPython\startup\excel_translations.py" "C:\NEVEN\startup\excel_
 
 ### Visión general
 
-NEVEN v3.2 representa la versión más completa del proyecto, con las siguientes métricas:
+NEVEN v2.0 representa la versión más completa del proyecto, con las siguientes métricas:
 
 | Métrica | Valor |
 |:---|:---|
@@ -1731,7 +1731,7 @@ Siempre sincronizar ambas:
 | Ollama (local) | `http://localhost:11434/v1/chat/completions` | No |
 | LM Studio (local) | `http://localhost:1234/v1/chat/completions` | No |
 
-### Troubleshooting v3.2
+### Troubleshooting v2.0
 
 | Problema | Causa | Solución |
 |:---|:---|:---|
@@ -1741,7 +1741,7 @@ Siempre sincronizar ambas:
 | Dos servidores en puerto 5555 | Procesos duplicados | `netstat -ano \| findstr :5555` y matar duplicados |
 | BOM en neven-config.json | PowerShell UTF8 con BOM | Usar `[System.IO.File]::WriteAllText()` sin BOM |
 
-### Deploy completo v3.2
+### Deploy completo v2.0
 
 ```powershell
 # Detener procesos

@@ -58,7 +58,7 @@ regsvr32 "C:\NEVEN\NEVENRibbon.dll"
 **3b. R o Julia no conectaron:**
 - Revisar `C:\NEVEN\neven.log` buscando "Connected 0 language service(s)"
 - Verificar que ControlR.exe y ControlJulia.exe existen en `C:\NEVEN\`
-- Verificar que R 4.4.1+ y Julia 1.12.6+ estan instalados
+- Verificar que R 4.4 o superior (medido con 4.6.1) y Julia 1.12.6+ estan instalados
 
 **3c. Las funciones de usuario no se cargaron:**
 - Ejecutar en VBA: `Application.Run "RJ_UpdateFunctions"`

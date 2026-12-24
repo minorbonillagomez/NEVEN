@@ -25,7 +25,7 @@ Este documento lista TODOS los componentes que deben instalarse para que NEVEN f
 
 ## 2. Runtimes de Lenguaje (instalación separada)
 
-### R 4.4.1+
+### R 4.4 o superior (medido con 4.6.1)
 
 | Detalle | Valor |
 |:---|:---|

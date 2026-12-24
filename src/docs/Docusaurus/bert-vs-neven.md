@@ -5,15 +5,15 @@ sidebar_label: BERT vs NEVEN
 sidebar_position: 21
 ---
 
-# Análisis Comparativo: BERT Toolkit vs NEVEN v3.2
+# Análisis Comparativo: BERT Toolkit vs NEVEN v2.0
 
-Este documento compara el BERT Toolkit original (2017) con NEVEN v3.2 (2026), mostrando la evolución de un conector básico a una plataforma analítica completa.
+Este documento compara el BERT Toolkit original (2017) con NEVEN v2.0 (2026), mostrando la evolución de un conector básico a una plataforma analítica completa.
 
 ---
 
 ## 1. Visión General
 
-| Aspecto | BERT Toolkit | NEVEN v3.2 |
+| Aspecto | BERT Toolkit | NEVEN v2.0 |
 |:---|:---|:---|
 | **Concepto** | Conector básico Excel-R-Julia | Plataforma analítica con IA |
 | **Lenguajes** | R 3.4.x, Julia 0.6.2 | R 4.4.1, Julia 1.12.6, Python 3.13 |
@@ -39,7 +39,7 @@ Excel ←──→ XLL ←──→ ControlR.exe (R 3.4)
 - Sin servicios modulares
 - Configuración hardcoded
 
-### NEVEN v3.2
+### NEVEN v2.0
 
 ```
 Excel ←──→ XLL ←──→ ControlR.exe (R 4.4.1)
@@ -66,7 +66,7 @@ Excel ←──→ XLL ←──→ ControlR.exe (R 4.4.1)
 
 ## 3. Comparación Funcional
 
-| Funcionalidad | BERT | NEVEN v3.2 |
+| Funcionalidad | BERT | NEVEN v2.0 |
 |:---|:---:|:---:|
 | Funciones R | ~20 | **~120** |
 | Funciones Julia | ~5 | **~75** |
@@ -81,7 +81,7 @@ Excel ←──→ XLL ←──→ ControlR.exe (R 4.4.1)
 
 ---
 
-## 4. Innovaciones de NEVEN v3.2
+## 4. Innovaciones de NEVEN v2.0
 
 ### NEVEN Studio
 
@@ -111,7 +111,7 @@ Panel lateral con 7 tabs:
 
 ## 5. Calidad de Código
 
-| Métrica | BERT | NEVEN v3.2 |
+| Métrica | BERT | NEVEN v2.0 |
 |:---|:---|:---|
 | TODOs/FIXMEs | 20+ | **0** |
 | Memory leaks | Sí | **Corregidos** |
@@ -122,7 +122,7 @@ Panel lateral con 7 tabs:
 
 ## 6. Rendimiento
 
-| Aspecto | BERT | NEVEN v3.2 |
+| Aspecto | BERT | NEVEN v2.0 |
 |:---|:---|:---|
 | Arranque Julia | ~5 min | **~3 s** hasta poder usar, sin imagen |
 | Arranque Python | N/A | **<1s** |
@@ -132,7 +132,7 @@ Panel lateral con 7 tabs:
 
 ## 7. Conclusión
 
-| Dimensión | BERT → NEVEN v3.2 |
+| Dimensión | BERT → NEVEN v2.0 |
 |:---|:---|
 | Funcionalidad | Básica → Completa |
 | Lenguajes | 2 obsoletos → 3 actuales |

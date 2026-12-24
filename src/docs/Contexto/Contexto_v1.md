@@ -375,7 +375,7 @@ C:\NEVEN\
 
 | Componente | Versión | Propósito |
 |:---|:---|:---|
-| R | 4.4.1+ | Motor estadístico |
+| R | 4.4 o superior (medido con 4.6.1) | Motor estadístico |
 | Julia | 1.12.6+ | Motor matemático/ML |
 | Quarto | 1.9.18+ | Reportes (requiere junction `C:\Quarto`) |
 | Pandoc | 3.6+ | Conversión de documentos (incluido con Quarto) |

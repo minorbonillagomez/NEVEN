@@ -1,6 +1,6 @@
 # NEVEN Installer — Directorio de Instalación
 
-Este directorio contiene todo lo necesario para construir y distribuir el instalador de NEVEN v3.2.
+Este directorio contiene todo lo necesario para construir y distribuir el instalador de NEVEN v2.0.
 
 ## Contenido
 
@@ -15,8 +15,12 @@ Este directorio contiene todo lo necesario para construir y distribuir el instal
 | `Set-InstallPermissions.ps1` | Endurece y audita los permisos del directorio instalado (`-AuditOnly`, `-Probe`) |
 | `Repair-NEVENTaskPane.ps1` | Registra, repara y quita NEVEN Studio en Office (`-DryRun` por defecto, `-Apply`, `-Uninstall`) |
 | `Build-Installers.ps1` | Genera los .exe a partir de los .ps1 |
+| `Build-Setup.ps1` | Puebla `Dist/` desde el repo y la compilación, verifica los binarios por SHA-256, escribe `Dist/install-manifest.json` y genera el ZIP |
+| `Test-CleanInstall.ps1` | Auditoría de solo lectura de una instalación (ver `LEEME-CleanInstall.md`) |
+| `assets/` | `NEVEN Studio.vbs`, `NEVEN_studio.ico` y las imágenes del asistente, versionados |
+| `Sync-Dist.ps1` | Obsoleto: copia desde `C:\NEVEN`, no desde el repo. No lo use para empaquetar |
 | `Dist/` | Artefactos compilados para distribución |
-| `neven-config.json` | Plantilla de configuración por defecto |
+| `neven-config.template.json` | Plantilla de configuración por defecto (`Build-Setup.ps1` la copia a `Dist/neven-config.json`); incluye `NEVEN.logLevel` (`info`), `logMaxBytes` y `logMaxFiles` |
 | `neven-languages.json` | Plantilla de rutas de lenguajes |
 | `packages-manifest.json` | Manifiesto de paquetes R/Julia/Python |
 | `functions/` | Sidecars JSON de funciones |
@@ -34,11 +38,20 @@ Este directorio contiene todo lo necesario para construir y distribuir el instal
 ### Paso 1: Compilar el proyecto principal
 ```powershell
 # Desde la raíz del repositorio NEVEN/
-cmake --build build --config Release
+cmake -S src -B src\Build -A x64 -DCMAKE_BUILD_TYPE=Release
+cmake --build src\Build --config Release --parallel
 ```
 
 ### Paso 2: Crear el directorio Dist
-El directorio `Dist/` debe contener:
+```powershell
+.\Build-Setup.ps1 -SkipZip          # puebla Dist/, verifica binarios y escribe install-manifest.json
+.\Build-Setup.ps1                   # lo mismo y genera NEVEN-v2.0-Setup.zip
+.\Build-Setup.ps1 -IncludeSim       # añade NEVEN-SIM.xll (sección opcional del instalador)
+.\Build-Setup.ps1 -VerifyOnly       # solo compara los binarios de Dist/ con la compilación (exit 1 si difieren)
+```n
+Los binarios se copian de `-BuildDir` (por defecto `src\Build`), nunca de `C:\NEVEN`. NEVEN-SIM no viaja salvo con `-IncludeSim`.
+
+El directorio `Dist/` queda con:
 - Binarios: `NEVEN64.xll`, `ControlR.exe`, `ControlJulia.exe`, `ControlPython.exe`, `NEVENRibbon.dll`
 - Configs: `neven-config.json`, `neven-languages.json`
 - Carpetas: `startup/`, `taskpane/`, `examples/`, `docs/`, `functions/`, `libreria/`, `prompts/`
@@ -167,5 +180,5 @@ NEVEN no requiere la imagen de Julia (`neven_julia.dll`): el instalador no la ge
 - Fuente de las cifras: `.agents/tasks/pluto-etapa0/mediciones.md`.
 
 ---
-*NEVEN v3.2 — Universidad de Costa Rica — Minor Bonilla Gómez*
+*NEVEN v2.0 — Universidad de Costa Rica — Minor Bonilla Gómez*
 *Setiembre 2026*

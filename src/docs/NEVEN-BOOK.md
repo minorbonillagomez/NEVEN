@@ -1612,7 +1612,7 @@ class MockEngineBackend : public IEngineBackend {
 
 | Componente       | Versión mínima | Descarga                      |
 |:-----------------|:---------------|:------------------------------|
-| R                | 4.4.1+         | cran.r-project.org            |
+| R                | 4.4 o superior (medido con 4.6.1) | cran.r-project.org            |
 | Julia            | 1.12.6+        | julialang.org                 |
 | Python           | 3.10+          | python.org                    |
 | WebView2 Runtime | Cualquiera     | Preinstalado en Windows 10/11 |

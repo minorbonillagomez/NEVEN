@@ -1,4 +1,4 @@
-﻿# Descripción del Proyecto: NEVEN v3.2
+﻿# Descripción del Proyecto: NEVEN v2.0
 
 ## Resumen Ejecutivo
 
@@ -23,7 +23,7 @@
 
 | Métrica | Valor |
 |---------|-------|
-| Versión | 3.2 |
+| Versión | 2.0 |
 | Tests | 342 (228 Core + 114 NEVEN-SIM) |
 | UDFs | 200+ |
 | Score de calidad | 9.71/10 |
@@ -48,7 +48,7 @@
 
 ## Arquitectura del Sistema
 
-### Diagrama de Componentes v3.2
+### Diagrama de Componentes v2.0
 
 ```
 ┌───────────────────────────────────────────────────────────────────┐
@@ -219,7 +219,7 @@ Archivos del servidor HTTP y frontend de NEVEN Studio.
 
 | Componente | Versión |
 |------------|---------|
-| R | 4.4.1+ |
+| R | 4.4 o superior (medido con 4.6.1) |
 | Julia | 1.12.6+ |
 | Python | 3.10+ |
 | Excel | 2016+ (64-bit) |
@@ -335,4 +335,4 @@ GNU General Public License v3.0 (GPLv3)
 
 ---
 
-*NEVEN v3.2 — BukloLAB — Tesis de Maestría, Universidad de Costa Rica*
+*NEVEN v2.0 — BukloLAB — Tesis de Maestría, Universidad de Costa Rica*

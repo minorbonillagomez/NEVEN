@@ -8,14 +8,14 @@ sidebar_position: 11
 # Diccionario de Funciones NEVEN
 
 **Última actualización:** 2026-08-19  
-**Versión:** NEVEN v3.2  
+**Versión:** NEVEN v2.0  
 **Total de funciones documentadas:** 200+ (R: 90+ procedimientos, Julia: 61 procedimientos, Python/Sistema: 50+ endpoints)
 
 ---
 
 ## Introducción
 
-Este diccionario cataloga todas las funciones disponibles en NEVEN v3.2 para el usuario de Excel. NEVEN es un add-in XLL políglota que integra tres motores de scripting:
+Este diccionario cataloga todas las funciones disponibles en NEVEN v2.0 para el usuario de Excel. NEVEN es un add-in XLL políglota que integra tres motores de scripting:
 
 - **R 4.4.1** — Estadística, econometría, visualización
 - **Julia 1.12.6** — Cálculo numérico, optimización, machine learning
@@ -827,5 +827,5 @@ El servidor HTTP de NEVEN (puerto 5555) expone endpoints para NEVEN Studio y aut
 
 ---
 
-*Documento generado para NEVEN v3.2 — Add-in XLL políglota para Microsoft Excel*  
+*Documento generado para NEVEN v2.0 — Add-in XLL políglota para Microsoft Excel*  
 *BukloLAB — Tesis de Maestría, Universidad de Costa Rica*

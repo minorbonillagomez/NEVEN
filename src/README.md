@@ -28,7 +28,7 @@ Minor Bonilla-Gomez
 
 | Feature | Description |
 |---|---|
-| **Multi-language** | R 4.4.1, Julia 1.12.6, Python 3.10+ running simultaneously from Excel |
+| **Multi-language** | R 4.4 or newer (measured with 4.6.1), Julia 1.12.6, Python 3.10+ running simultaneously from Excel |
 | **95+ Functions** | Complete R4XCL statistical library (regression, ACP, SVM, time series, panel data, text mining) |
 | **Interactive Graphics** | Plotly, D3.js, Sankey, dashboards → HTML with zoom, hover, tooltips via WebView2 |
 | **Pluto Notebooks** | Reactive Julia notebooks with Excel↔Julia↔Pluto data pipeline |
@@ -108,7 +108,7 @@ Use in Excel: `=R.MiSuma(A1, B1)` — appears in Function Wizard with descriptio
 |---|---|---|
 | Visual Studio | 2022 | C++ Desktop Development workload |
 | CMake | 3.15+ | Included with VS 2022 |
-| R | 4.4.1+ | For ControlR.exe |
+| R | 4.4 or newer (measured with 4.6.1) | For ControlR.exe |
 | Julia | 1.12.6+ | For ControlJulia.exe (optional) |
 | Python | 3.10+ | For ControlPython.exe (optional) |
 
@@ -240,7 +240,7 @@ Full documentation is in `docs/`:
 |---|---|
 | **OS** | Windows 10+ (64-bit) |
 | **Excel** | 2013, 2016, 2019, or Microsoft 365 (64-bit recommended) |
-| **R** | 4.4.1+ (required for statistical functions) |
+| **R** | 4.4 or newer, measured with 4.6.1 (required for statistical functions) |
 | **Julia** | 1.12.6+ (optional — math/ML) |
 | **Python** | 3.10+ (optional — AI functions) |
 

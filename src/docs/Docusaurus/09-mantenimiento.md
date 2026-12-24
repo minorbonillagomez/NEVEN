@@ -12,7 +12,7 @@ sidebar_position: 9
 ### Requisitos
 - Visual Studio 2022 (con "Desarrollo de escritorio con C++")
 - CMake 3.15+ (incluido con VS 2022)
-- R 4.4.1+ y Julia 1.12.6+ instalados
+- R 4.4 o superior (medido con 4.6.1) y Julia 1.12.6+ instalados
 
 ### Comandos de build
 

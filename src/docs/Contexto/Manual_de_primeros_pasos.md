@@ -1,4 +1,4 @@
-# NEVEN v3.2: Manual de Primeros Pasos
+# NEVEN v2.0: Manual de Primeros Pasos
 
 **BukloLAB — Tesis de Maestría, Universidad de Costa Rica**
 
@@ -10,7 +10,7 @@
 |:---|:---|:---|
 | Windows | 10/11 (64 bits) | — |
 | Microsoft Excel | 2016+ o Microsoft 365 (64-bit) | — |
-| R | 4.4.1+ | https://cran.r-project.org |
+| R | 4.4 o superior (medido con 4.6.1) | https://cran.r-project.org |
 | Python | 3.10+ | https://python.org |
 | Julia | 1.12.6+ (opcional) | https://julialang.org |
 | Quarto | 1.9.18+ (opcional) | https://quarto.org |
@@ -397,5 +397,5 @@ Ver la carpeta `Ejemplos/` del proyecto con subcarpetas organizadas por lenguaje
 
 ---
 
-*NEVEN v3.2 — BukloLAB*
+*NEVEN v2.0 — BukloLAB*
 *"La caléndula que no se marchita"*

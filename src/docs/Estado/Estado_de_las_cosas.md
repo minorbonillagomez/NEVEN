@@ -1,9 +1,9 @@
-﻿# Estado de las Cosas — NEVEN 3.2
+﻿# Estado de las Cosas — NEVEN 2.0
 
 ## Análisis Profundo y Ruta de Acción
 
 **Fecha**: 19 de agosto de 2026\
-**Contexto**: Bitácora histórica del desarrollo de NEVEN desde abril 2026 hasta la versión 3.2 actual.
+**Contexto**: Bitácora histórica del desarrollo de NEVEN desde abril 2026 hasta la versión 2.0 actual.
 
 ------------------------------------------------------------------------
 
@@ -858,7 +858,7 @@ Sistema de conocimiento estructurado con 300+ entidades técnicas:
 | __pycache__ con código viejo | Siempre limpiar después de actualizar .py |
 | BOM en JSON | PowerShell `Set-Content -Encoding UTF8` agrega BOM → usar `[System.IO.File]::WriteAllText()` |
 
-### Métricas actuales (v3.2)
+### Métricas actuales (v2.0)
 
 | Métrica | Valor |
 |:---|:---|

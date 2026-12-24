@@ -4,7 +4,7 @@ title: "Capitulo 10 - Ejemplos Completos"
 sidebar_label: 10. Ejemplos
 sidebar_position: 10
 ---
-# NEVEN v3.2 — Guia de Ejemplos para el Usuario
+# NEVEN v2.0 — Guia de Ejemplos para el Usuario
 
 **BukloLAB**
 
@@ -614,7 +614,7 @@ Para usarlos: `=NEVEN.pluto.start()` → `=NEVEN.notebook.open("nombre")`
 
 ------------------------------------------------------------------------
 
-*NEVEN v3.2 — BukloLAB*
+*NEVEN v2.0 — BukloLAB*
 
 ------------------------------------------------------------------------
 
@@ -727,4 +727,4 @@ Ver: `C:\NEVEN\functions\COMO_AGREGAR_FUNCIONES.md`
 
 ------------------------------------------------------------------------
 
-*NEVEN v3.2 — BukloLAB*
+*NEVEN v2.0 — BukloLAB*
