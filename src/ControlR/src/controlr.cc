@@ -692,6 +692,17 @@ int main(int argc, char** argv) {
     }
   }
 
+  // Keep .Rhistory out of the working directory (C:\NEVEN\functions): R reads R_HISTFILE at exit.
+  {
+    char temp_dir[MAX_PATH] = {};
+    DWORD temp_len = GetTempPathA(MAX_PATH, temp_dir);
+    if (temp_len > 0 && temp_len < MAX_PATH) {
+      std::string histfile = std::string(temp_dir) + "neven_Rhistory";
+      SetEnvironmentVariableA("R_HISTFILE", histfile.c_str());
+      CHILD_LOG("set R_HISTFILE: %s", histfile.c_str());
+    }
+  }
+
   // we need a non-const block for the thread function. 
   // it just gets used once, and immediately
 

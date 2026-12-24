@@ -12,6 +12,9 @@
 #include "json11/json11.hpp"
 #include "result.h"
 #include "windows_api_functions.h"
+#include "LogService.h"
+#include <cstdint>
+#include <cctype>
 
 namespace rj2xcl {
 
@@ -75,6 +78,48 @@ namespace rj2xcl {
             int val = config_["NEVEN"]["maxRetries"].int_value();
             if (val <= 0 || val > 10) return 2;
             return val;
+        }
+
+        /** @brief Parses NEVEN.logLevel text; returns INFO for empty or unknown values. */
+        static LogLevel ParseLogLevel(const std::string& text) {
+            std::string s;
+            for (char c : text) s.push_back((char)tolower((unsigned char)c));
+            if (s == "debug") return LogLevel::DEBUG_LVL;
+            if (s == "warning" || s == "warn") return LogLevel::WARNING_LVL;
+            if (s == "error") return LogLevel::ERROR_LVL;
+            return LogLevel::INFO_LVL;
+        }
+
+        /** @brief Clamps NEVEN.logMaxBytes to 64 KB..1 GB; 0 or out of range gives the 10 MB default. */
+        static uint64_t ClampLogMaxBytes(int val) {
+            if (val <= 0) return 10485760u;
+            if (val < 65536) return 65536u;
+            if (val > 1073741824) return 1073741824u;
+            return (uint64_t)val;
+        }
+
+        /** @brief Clamps NEVEN.logMaxFiles to 1..20; 0 or negative gives the default 3. */
+        static int ClampLogMaxFiles(int val) {
+            if (val <= 0) return 3;
+            if (val > 20) return 20;
+            return val;
+        }
+
+        /**
+         * @brief Returns NEVEN.logLevel (info|debug|warning|error). Defaults to info.
+         */
+        LogLevel GetLogLevel() const {
+            return ParseLogLevel(config_["NEVEN"]["logLevel"].string_value());
+        }
+
+        /** @brief Returns NEVEN.logMaxBytes (default 10485760, clamped 64 KB..1 GB). */
+        uint64_t GetLogMaxBytes() const {
+            return ClampLogMaxBytes(config_["NEVEN"]["logMaxBytes"].int_value());
+        }
+
+        /** @brief Returns NEVEN.logMaxFiles (default 3, clamped 1..20). */
+        int GetLogMaxFiles() const {
+            return ClampLogMaxFiles(config_["NEVEN"]["logMaxFiles"].int_value());
         }
 
         /**

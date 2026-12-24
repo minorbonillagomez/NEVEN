@@ -58,6 +58,7 @@ set(SRC_FILES
 
 list(APPEND SRC_FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/../Common/LogService.cc"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../Common/log_rotation.cc"
     "${CMAKE_CURRENT_SOURCE_DIR}/../Common/IPC/MessageValidator.cc"
     "${CMAKE_CURRENT_SOURCE_DIR}/../Common/IPC/SafePipeHandle.cc"
 )

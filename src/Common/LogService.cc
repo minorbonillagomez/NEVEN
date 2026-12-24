@@ -5,6 +5,7 @@
  */
 
 #include "LogService.h"
+#include "log_rotation.h"
 #include <windows.h>
 #include <cstdio>
 #include <cstdarg>
@@ -32,10 +33,27 @@ namespace rj2xcl {
 
         log_file_path_ = log_file_path;
         if (!log_file_path_.empty()) {
+            RotateLogFilesIfLarger(log_file_path_, max_bytes_, max_files_);
+            current_bytes_ = LogFileSize(log_file_path_);
             log_file_.open(log_file_path_, std::ios::app);
         }
 
         initialized_ = true;
+    }
+
+    void LogService::Close() {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (log_file_.is_open()) log_file_.close();
+        log_file_.clear();
+        initialized_ = false;
+        current_bytes_ = 0;
+    }
+
+    void LogService::Configure(LogLevel level, uint64_t max_bytes, int max_files) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        level_filter_ = level;
+        if (max_bytes > 0) max_bytes_ = max_bytes;
+        if (max_files > 0) max_files_ = max_files;
     }
 
     void LogService::Log(LogLevel level, const std::string& message) {
@@ -58,8 +76,18 @@ namespace rj2xcl {
 
         // 2. Output to file
         if (log_file_.is_open()) {
-            log_file_ << formal_message;
-            log_file_.flush();
+            if (current_bytes_ + formal_message.size() > max_bytes_ && current_bytes_ > 0) {
+                log_file_.close();
+                RotateLogFiles(log_file_path_, max_files_);
+                log_file_.clear();
+                log_file_.open(log_file_path_, std::ios::app);
+                current_bytes_ = 0;
+            }
+            if (log_file_.is_open()) {
+                log_file_ << formal_message;
+                log_file_.flush();
+                current_bytes_ += formal_message.size();
+            }
         }
     }
 

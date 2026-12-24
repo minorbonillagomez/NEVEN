@@ -6,6 +6,7 @@
  */
 
 #include "child_process_log.h"
+#include "log_rotation.h"
 
 #include <cstdio>
 #include <cstdarg>
@@ -22,6 +23,7 @@ namespace rj2xcl {
 
 // Static member definitions
 FILE* ChildProcessLog::log_file_ = nullptr;
+bool ChildProcessLog::debug_enabled_ = false;
 std::string ChildProcessLog::log_path_;
 
 bool ChildProcessLog::Initialize(const std::string& process_name) {
@@ -42,6 +44,14 @@ bool ChildProcessLog::Initialize(const std::string& process_name) {
     }
 
     log_path_ = std::string(temp_path) + "control" + process_name + ".log";
+
+    // Keep the previous run: control<name>.log -> .1 -> .2 -> .3 (CREATE_ALWAYS below would erase it)
+    RotateLogFiles(log_path_, 3);
+
+    // INFO by default; NEVEN_LOG_LEVEL=DEBUG (set by the parent or the user) turns Debug() on
+    char level_buf[16] = {};
+    DWORD level_len = GetEnvironmentVariableA("NEVEN_LOG_LEVEL", level_buf, sizeof(level_buf));
+    debug_enabled_ = (level_len > 0 && level_len < sizeof(level_buf) && _stricmp(level_buf, "DEBUG") == 0);
 
     // Open with shared read access so the log can be read while the process runs
     HANDLE hFile = CreateFileA(
@@ -106,6 +116,7 @@ void ChildProcessLog::Error(const char* fmt, ...) {
 }
 
 void ChildProcessLog::Debug(const char* fmt, ...) {
+    if (!debug_enabled_) return;
     va_list args;
     va_start(args, fmt);
     WriteTagged("[DEBUG] ", fmt, args);

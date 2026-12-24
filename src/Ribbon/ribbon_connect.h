@@ -293,7 +293,7 @@ typedef enum {
   GetEnablePythonPressed,
   GetEnablePythonLabel,
 
-  // NEVEN v3.2 Iniciar/Detener servidor HTTP
+  // NEVEN v2.0 Iniciar/Detener servidor HTTP
   OnStartServerCommand,
   OnStopServerCommand,
 

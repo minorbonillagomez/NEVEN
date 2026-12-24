@@ -356,6 +356,12 @@ void RJ2XCL_Engine::Init() {
 
   auto& config_service = rj2xcl::ConfigService::Instance();
   config_service.Initialize();
+  {
+    // INFO by default, DEBUG only by config; rotation 10 MB x 3 by default. Children read NEVEN_LOG_LEVEL.
+    const auto log_level = config_service.GetLogLevel();
+    rj2xcl::LogService::Instance().Configure(log_level, config_service.GetLogMaxBytes(), config_service.GetLogMaxFiles());
+    if (log_level == rj2xcl::LogLevel::DEBUG_LVL) SetEnvironmentVariableA("NEVEN_LOG_LEVEL", "DEBUG");
+  }
 
   // Register REPL language accessor for REPLBridge
   rj2xcl::RegisterREPLLanguageAccessor();

@@ -11,6 +11,7 @@ set(COMMON_SOURCES
     WindowManager.cc
     debug_functions.cc
     LogService.cc
+    log_rotation.cc
     DiscoveryService.cc
     engine_availability.cc
     EnvService.cc

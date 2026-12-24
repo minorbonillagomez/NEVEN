@@ -1466,7 +1466,7 @@ extern "C" __declspec(dllexport) LPXLOPER12 WINAPI RJ_About_Dialog() {
     rslt.val.num = 1;
 
     std::string msg =
-        "NEvƎИ v3.2\n"
+        "NEvƎИ v2.0\n"
         "Open Source Polyglot Infrastructure for Excel\n\n"
         "La historia completa del proyecto se encuentra\n"
         "en la pestana Ayuda de NEVEN Studio.\n\n"

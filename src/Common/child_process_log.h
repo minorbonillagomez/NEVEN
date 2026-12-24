@@ -80,6 +80,7 @@ private:
     static void WriteTagged(const char* tag, const char* fmt, va_list args);
 
     static FILE* log_file_;
+    static bool debug_enabled_;
     static std::string log_path_;
 };
 

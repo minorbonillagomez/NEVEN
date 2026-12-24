@@ -18,6 +18,7 @@
 #include <mutex>
 #include <fstream>
 #include <memory>
+#include <cstdint>
 
 namespace rj2xcl {
 
@@ -60,8 +61,22 @@ namespace rj2xcl {
          */
         void Log(LogLevel level, const char* fmt, ...);
 
+        /**
+         * @brief Sets the level filter and the rotation policy (callable before or after Initialize).
+         * @param level Messages below this level are dropped (default INFO).
+         * @param max_bytes Rotate when the live file reaches this size.
+         * @param max_files Number of backups kept (neven.log.1 .. neven.log.N).
+         */
+        void Configure(LogLevel level, uint64_t max_bytes, int max_files);
+
+        /** @brief Closes the file and allows Initialize() to run again (tests, orderly shutdown). */
+        void Close();
+
+        /** @brief Current level filter. */
+        LogLevel level() const { return level_filter_; }
+
     private:
-        LogService() : initialized_(false), level_filter_(LogLevel::DEBUG_LVL) {}
+        LogService() : initialized_(false), level_filter_(LogLevel::INFO_LVL) {}
         ~LogService();
         LogService(const LogService&) = delete;
         LogService& operator=(const LogService&) = delete;
@@ -70,6 +85,9 @@ namespace rj2xcl {
         
         bool initialized_;
         LogLevel level_filter_;
+        uint64_t max_bytes_ = 10u * 1024u * 1024u;
+        int max_files_ = 3;
+        uint64_t current_bytes_ = 0;
         std::string log_file_path_;
         std::ofstream log_file_;
         std::mutex mutex_;
