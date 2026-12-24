@@ -1,8 +1,14 @@
 <#
 .SYNOPSIS
-    Sincroniza los componentes de produccion (C:\NEVEN) al directorio Dist para empaquetado.
+    OBSOLETO como ruta de empaquetado: copia desde la PRODUCCION (C:\NEVEN) al directorio Dist.
 
 .DESCRIPTION
+    ADVERTENCIA: este script toma los binarios, la configuracion y los scripts de C:\NEVEN, que
+    pueden diferir del repositorio (hay ficheros editados a mano en produccion). Un instalador
+    armado asi no es reproducible desde el repo. Para empaquetar use Build-Setup.ps1, que
+    copia los binarios de la compilacion (-BuildDir), los verifica con SHA-256 y escribe
+    install-manifest.json. Ningun script del repo llama a Sync-Dist.ps1.
+
     Copia todos los archivos necesarios para el instalador desde la instalacion de
     desarrollo en C:\NEVEN al directorio Dist\. Excluye la imagen opcional de Julia (neven_julia.dll, no se distribuye) y
     archivos de log/temporales.
@@ -30,6 +36,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+Write-Warning 'Sync-Dist.ps1 copia desde la PRODUCCION (C:\NEVEN), no desde el repositorio ni desde la compilacion. Para empaquetar use Build-Setup.ps1.'
 
 # ============================================================
 #  Configuracion de componentes

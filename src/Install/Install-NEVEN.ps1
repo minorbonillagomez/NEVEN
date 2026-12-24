@@ -420,7 +420,7 @@ function Show-PreflightSummary {
         Write-Host "   [OK] R $($RInfo.Version)  $($RInfo.Path)" -ForegroundColor Green
     } else {
         if ($RInfo.Found) {
-            Write-Host "   [!!] R $($RInfo.Version) (need >= 4.4.1)  $($RInfo.Path)" -ForegroundColor Yellow
+            Write-Host "   [!!] R $($RInfo.Version) (need R 4.4 or newer; measured with 4.6.1)  $($RInfo.Path)" -ForegroundColor Yellow
         } else {
             Write-Host '   [!!] R not found (optional - R functions)' -ForegroundColor Yellow
         }
@@ -438,7 +438,7 @@ function Show-PreflightSummary {
                 if ($RInfo.Found -and $RInfo.Adequate) {
                     Write-Host "   [OK] R $($RInfo.Version) detected at $($RInfo.Path)" -ForegroundColor Green
                 } elseif ($RInfo.Found) {
-                    Write-Host "   [!!] R $($RInfo.Version) detected but version is below 4.4.1" -ForegroundColor Yellow
+                    Write-Host "   [!!] R $($RInfo.Version) detected but version is below 4.4 (R 4.4 or newer; measured with 4.6.1)" -ForegroundColor Yellow
                 } else {
                     Write-Host '   [XX] R still not detected. You can install it later.' -ForegroundColor Yellow
                 }
@@ -1013,7 +1013,7 @@ function New-QuartoJunction {
 }
 
 # ============================================================
-#  Phase 4b: Task Pane Deployment (NEVEN v3.2)
+#  Phase 4b: Task Pane Deployment (NEVEN v2.0)
 # ============================================================
 
 # B-08: neven_http_server.py has a single copy, startup\. Older installs also carry
@@ -2408,7 +2408,7 @@ function Confirm-PermissionRisk {
 
 Write-Host ''
 Write-Host '  ============================================' -ForegroundColor Cyan
-Write-Host '   NEVEN Installer v3.2' -ForegroundColor Cyan
+Write-Host '   NEVEN Installer v2.0' -ForegroundColor Cyan
 Write-Host '   R, Julia & Python to Excel' -ForegroundColor Cyan
 Write-Host '  ============================================' -ForegroundColor Cyan
 Write-Host ''
@@ -2607,7 +2607,7 @@ New-QuartoJunction
 
 # --- Phase 4b: Task Pane Deployment ---
 Write-Host ''
-Write-Host '  Phase 4b: Deploying Task Pane (NEVEN Studio v3.2)...' -ForegroundColor White
+Write-Host '  Phase 4b: Deploying Task Pane (NEVEN Studio v2.0)...' -ForegroundColor White
 Install-TaskPane -TargetDir $choices.InstallDir -SourceDir $DistDir
 Register-TaskPaneManifest -TargetDir $choices.InstallDir
 

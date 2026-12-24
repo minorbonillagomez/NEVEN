@@ -14,9 +14,29 @@
     La carpeta Dist/ esta en .gitignore. Este script la mantiene sincronizada
     con los archivos trackeados en git antes de empacar el ZIP.
 
+    Los binarios (NEVEN64.xll, ControlR/Julia/Python.exe y NEVENRibbon.dll) NO se toman de
+    C:\NEVEN: se copian de la compilacion del repo (-BuildDir) y Test-DistBinaries comprueba
+    que el SHA-256 de cada uno en Dist/ coincide con el de la salida de compilacion. Si no
+    coincide, el script termina con codigo 1 y no genera el ZIP.
+    Al final escribe Dist\install-manifest.json (ruta relativa + SHA-256 de cada fichero), que
+    Test-CleanInstall.ps1 usa para auditar una instalacion.
+.PARAMETER BuildDir
+    Directorio de compilacion de CMake (por defecto src\Build). Debe contener Dist\ y las
+    carpetas Core\Release, ControlR\Release, ControlJulia\Release, ControlPython\Release
+    y Ribbon\Release.
+.PARAMETER IncludeSim
+    Incluye NEVEN-SIM.xll (y neven-sim-config.json) en Dist/. Sin este modificador el
+    instalador no lleva NEVEN-SIM.
+.PARAMETER DistDir
+    Directorio Dist a poblar. Por defecto Install\Dist.
+.PARAMETER VerifyOnly
+    Solo ejecuta Test-DistBinaries sobre el Dist existente y termina (codigo 0 o 1).
+.PARAMETER SkipZip
+    Pobla Dist, verifica los binarios y escribe el manifiesto, pero no genera el ZIP.
 .EXAMPLE
     .\Build-Setup.ps1
-
+.EXAMPLE
+    .\Build-Setup.ps1 -BuildDir F:\build -IncludeSim -SkipZip
 .NOTES
     IMPORTANTE: Usar [System.IO.File]::Copy() en vez de Copy-Item para
     preservar la codificacion UTF-8 sin BOM en archivos R y Python.
@@ -24,14 +44,20 @@
 
 param(
     [string]$ZipName  = 'NEVEN-v2.0-Setup.zip',
-    [switch]$SkipSync = $false
+    [switch]$SkipSync = $false,
+    [string]$BuildDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'Build'),
+    [switch]$IncludeSim = $false,
+    [string]$DistDir = (Join-Path $PSScriptRoot 'Dist'),
+    [switch]$VerifyOnly = $false,
+    [switch]$SkipZip = $false
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $scriptDir  = $PSScriptRoot
-$distDir    = Join-Path $scriptDir 'Dist'
+$distDir    = [System.IO.Path]::GetFullPath($DistDir)
+$BuildDir   = [System.IO.Path]::GetFullPath($BuildDir)
 $repoRoot   = Split-Path $scriptDir -Parent  # NEVEN/
 $zipPath    = Join-Path $scriptDir $ZipName
 
@@ -112,6 +138,101 @@ function Sync-Skill {
     }
     Write-Host "  synced skill: skills/$Name/ ($count files)" -ForegroundColor Gray
 }
+# Binarios que vienen de la compilacion del repo. Copy: de donde se copia a Dist\ (las copias de
+# <BuildDir>\Dist las deja el CMake de Addin). Verify: la salida de compilacion contra la que se
+# compara el SHA-256 de lo que quedo en Dist\.
+function Get-BinarySpecs {
+    $specs = @(
+        @{ Name = 'NEVEN64.xll';       Copy = 'Dist\NEVEN64.xll';               Verify = 'Core\Release\NEVEN64.dll' },
+        @{ Name = 'ControlR.exe';      Copy = 'Dist\ControlR.exe';              Verify = 'ControlR\Release\ControlR.exe' },
+        @{ Name = 'ControlJulia.exe';  Copy = 'Dist\ControlJulia.exe';          Verify = 'ControlJulia\Release\ControlJulia.exe' },
+        @{ Name = 'ControlPython.exe'; Copy = 'Dist\ControlPython.exe';         Verify = 'ControlPython\Release\ControlPython.exe' },
+        @{ Name = 'NEVENRibbon.dll';   Copy = 'Ribbon\Release\NEVENRibbon.dll'; Verify = 'Ribbon\Release\NEVENRibbon.dll' }
+    )
+    if ($IncludeSim) {
+        $specs += @{ Name = 'NEVEN-SIM.xll'; Copy = 'NEVEN-SIM\Release\NEVEN-SIM.xll'; Verify = 'NEVEN-SIM\Release\NEVEN-SIM.xll' }
+    }
+    return $specs
+}
+function Sync-Binaries {
+    Write-Host "  binarios desde la compilacion: $BuildDir" -ForegroundColor Gray
+    foreach ($s in (Get-BinarySpecs)) {
+        $src = Join-Path $BuildDir $s.Copy
+        if (-not (Test-Path $src)) {
+            throw "Falta el binario compilado '$($s.Name)': $src. Compile el repo (cmake --build <BuildDir> --config Release)."
+        }
+        [System.IO.File]::Copy($src, (Join-Path $distDir $s.Name), $true)
+        Write-Host "  binary: $($s.Name)" -ForegroundColor Gray
+    }
+    if (-not $IncludeSim) {
+        # Un Dist anterior puede traer NEVEN-SIM: sin -IncludeSim no viaja en el instalador.
+        foreach ($n in @('NEVEN-SIM.xll', 'neven-sim-config.json')) {
+            $p = Join-Path $distDir $n
+            if (Test-Path $p) { Remove-Item $p -Force; Write-Host "  removed (sin -IncludeSim): Dist\$n" -ForegroundColor Gray }
+        }
+    }
+}
+function Get-FileSha256 {
+    param([string]$Path)
+    return (Get-FileHash -Algorithm SHA256 -LiteralPath $Path).Hash
+}
+# Devuelve el numero de binarios de Dist\ que no coinciden con la salida de compilacion.
+function Test-DistBinaries {
+    Write-Host "`nVerificando binarios de Dist/ contra la compilacion ($BuildDir)..." -ForegroundColor Cyan
+    $failures = 0
+    foreach ($s in (Get-BinarySpecs)) {
+        $dst = Join-Path $distDir $s.Name
+        $ref = Join-Path $BuildDir $s.Verify
+        if (-not (Test-Path $ref)) { Write-Host "  FAIL $($s.Name): no existe la salida de compilacion $ref" -ForegroundColor Red; $failures++; continue }
+        if (-not (Test-Path $dst)) { Write-Host "  FAIL $($s.Name): no esta en Dist\" -ForegroundColor Red; $failures++; continue }
+        $hd = Get-FileSha256 $dst
+        $hr = Get-FileSha256 $ref
+        if ($hd -ne $hr) {
+            Write-Host "  FAIL $($s.Name): Dist $hd <> compilacion $hr" -ForegroundColor Red
+            $failures++
+        } else {
+            Write-Host "  OK   $($s.Name) $hd" -ForegroundColor Gray
+        }
+    }
+    return $failures
+}
+# Dist\install-manifest.json: ruta relativa (con \ y el nombre de carpeta tal como lo instala el .nsi)
+# y SHA-256 de cada fichero que el instalador copia a la carpeta de instalacion.
+# 'mutable': el instalador lo modifica despues de copiarlo (neven-config.json recibe la deteccion de motores).
+# 'optional': puede no estar (NEVEN-SIM).
+function Write-InstallManifest {
+    $skipNames = @('install-manifest.json', 'header.bmp', 'wizard.bmp')
+    $dirCase   = @{ 'taskpane' = 'TaskPane' }
+    $entries = @()
+    Get-ChildItem $distDir -Recurse -File | Sort-Object FullName | ForEach-Object {
+        $rel = $_.FullName.Substring($distDir.Length).TrimStart('\')
+        if ($skipNames -contains $rel) { return }
+        $parts = $rel.Split('\')
+        if ($parts.Length -gt 1 -and $dirCase.ContainsKey($parts[0].ToLowerInvariant())) { $parts[0] = $dirCase[$parts[0].ToLowerInvariant()] }
+        $entry = [ordered]@{ path = ($parts -join '\'); sha256 = (Get-FileSha256 $_.FullName); size = $_.Length }
+        if ($rel -eq 'neven-config.json') { $entry['mutable'] = $true }
+        if ($rel -in @('NEVEN-SIM.xll', 'neven-sim-config.json')) { $entry['optional'] = $true }
+        $entries += $entry
+    }
+    $manifest = [ordered]@{
+        product = 'NEVEN'
+        version = '2.0.0'
+        generated = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+        includesSim = [bool]$IncludeSim
+        files = $entries
+    }
+    $json = $manifest | ConvertTo-Json -Depth 5
+    [System.IO.File]::WriteAllText((Join-Path $distDir 'install-manifest.json'), $json, (New-Object System.Text.UTF8Encoding($false)))
+    Write-Host "  install-manifest.json: $($entries.Count) ficheros" -ForegroundColor Gray
+}
+
+if ($VerifyOnly) {
+    $bad = Test-DistBinaries
+    if ($bad -gt 0) { Write-Host "`nFALLO: $bad binario(s) de Dist/ no coinciden con la compilacion." -ForegroundColor Red; exit 1 }
+    Write-Host "`nOK: los binarios de Dist/ coinciden con la compilacion." -ForegroundColor Green
+    exit 0
+}
+if (-not (Test-Path $distDir)) { New-Item -ItemType Directory -Path $distDir -Force | Out-Null }
 # ────────────────────────────────────────────────────────────────────────────
 #  1. Sincronizar archivos del repo a Dist/
 # ────────────────────────────────────────────────────────────────────────────
@@ -125,6 +246,29 @@ if (-not $SkipSync) {
     # Copia unica del servidor HTTP: se escribe despues de los Sync-Dir para que gane siempre.
     Sync-File (Join-Path $repoRoot 'startup\neven_http_server.py') (Join-Path $distDir 'startup\neven_http_server.py')
 
+    # -- scripts de inicio de los motores (startup.r va con su .sha256, INV-SR-*) --
+    foreach ($n in @('startup.r', 'startup.r.sha256', 'startup.py', 'startup.jl', 'startup.jl.sha256')) {
+        Sync-File (Join-Path $repoRoot "startup\$n") (Join-Path $distDir "startup\$n")
+    }
+    # -- ficheros versionados del instalador: icono, lanzador, imagenes del asistente --
+    foreach ($n in @('NEVEN Studio.vbs', 'NEVEN_studio.ico', 'header.bmp', 'wizard.bmp')) {
+        Sync-File (Join-Path $repoRoot "Install\assets\$n") (Join-Path $distDir $n)
+    }
+    # -- configuracion: plantilla -> neven-config.json, idiomas y paquetes del repo --
+    Sync-File (Join-Path $repoRoot 'Install\neven-config.template.json') (Join-Path $distDir 'neven-config.json')
+    Sync-File (Join-Path $repoRoot 'Install\neven-languages.json')       (Join-Path $distDir 'neven-languages.json')
+    Sync-File (Join-Path $repoRoot 'Install\packages-manifest.json')     (Join-Path $distDir 'packages-manifest.json')
+    # -- ontologias y prompts del instalador --
+    Sync-Dir  (Join-Path $repoRoot 'Install\ontology')                   (Join-Path $distDir 'ontology')
+    Sync-Dir  (Join-Path $repoRoot 'Install\prompts')                    (Join-Path $distDir 'prompts')
+    # -- ejemplos (Dist\examples; el instalador los copia a <home>\examples) --
+    Sync-Dir  (Join-Path $repoRoot 'libreria\EJEMPLOS')                (Join-Path $distDir 'examples')
+    # -- binarios de la compilacion (nunca de C:\NEVEN) --
+    Sync-Binaries
+    # -- NEVEN-SIM: solo con -IncludeSim --
+    if ($IncludeSim) {
+        Sync-File (Join-Path $repoRoot 'NEVEN-SIM\neven-sim-config.json') (Join-Path $distDir 'neven-sim-config.json')
+    }
     # -- taskpane (HTML, JS, CSS) --
     Sync-File (Join-Path $repoRoot 'TaskPane\taskpane.html')        (Join-Path $distDir 'taskpane\taskpane.html')
     Sync-Dir  (Join-Path $repoRoot 'TaskPane')                      (Join-Path $distDir 'taskpane') '*.js'
@@ -166,9 +310,20 @@ if (-not $SkipSync) {
 }
 
 # ────────────────────────────────────────────────────────────────────────────
-#  2. Generar ZIP
+#  2. Verificar binarios, escribir el manifiesto y generar ZIP
 # ────────────────────────────────────────────────────────────────────────────
 
+$badBinaries = Test-DistBinaries
+if ($badBinaries -gt 0) {
+    Write-Host "`nFALLO: $badBinaries binario(s) de Dist/ no coinciden con la compilacion. No se genera el ZIP." -ForegroundColor Red
+    exit 1
+}
+Write-Host "`nEscribiendo install-manifest.json..." -ForegroundColor Cyan
+Write-InstallManifest
+if ($SkipZip) {
+    Write-Host "`n[SkipZip] Dist/ listo, sin ZIP." -ForegroundColor Yellow
+    exit 0
+}
 Write-Host "`nGenerando $ZipName..." -ForegroundColor Cyan
 
 if (Test-Path $zipPath) {

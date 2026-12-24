@@ -18,7 +18,7 @@ RequestExecutionLevel admin
 Unicode True
 
 ; Version Information
-!define VERSION "3.2.0"
+!define VERSION "2.0.0"
 !define PUBLISHER "Minor Bonilla Gomez"
 !define WEBSITE "https://github.com/NEVEN-Project"
 
@@ -62,6 +62,11 @@ VIAddVersionKey "LegalCopyright" "Copyright (C) 2026 ${PUBLISHER}"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "license.rtf"
 !insertmacro MUI_PAGE_DIRECTORY
+; NEVEN-SIM es opcional: solo se compila (y solo aparece la pagina de componentes) si
+; Build-Setup.ps1 -IncludeSim dejo Dist\NEVEN-SIM.xll.
+!if /FileExists "Dist\NEVEN-SIM.xll"
+!insertmacro MUI_PAGE_COMPONENTS
+!endif
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 
@@ -119,6 +124,8 @@ permissions_probe_done:
     File "Dist\neven-config.json"
     File "Dist\neven-languages.json"
     File "Dist\packages-manifest.json"
+    ; Lista de ficheros con su SHA-256 (generada por Build-Setup.ps1) y el script que la usa.
+    File "Dist\install-manifest.json"
     File "Dist\NEVEN_studio.ico"
     File "Dist\NEVEN Studio.vbs"
 
@@ -140,6 +147,9 @@ permissions_probe_done:
     ;   Repair-NEVENTaskPane.ps1 -DryRun   (muestra que cambiaria)
     ;   Repair-NEVENTaskPane.ps1 -Apply    (lo aplica, con copia de seguridad)
     File "Repair-NEVENTaskPane.ps1"
+    ; Auditoria de solo lectura de la instalacion (ver LEEME-CleanInstall.md):
+    ;   Test-CleanInstall.ps1 -InstallDir C:\NEVEN
+    File "Test-CleanInstall.ps1"
     
     ; Directories
     SetOutPath "$INSTDIR\functions"
@@ -261,6 +271,18 @@ permissions_done:
 
 SectionEnd
 
+; NEVEN-SIM (simulacion Monte Carlo) es un XLL aparte y opcional: aparece sin marcar. Solo se
+; compila si Dist\NEVEN-SIM.xll existe. Va despues de la seccion principal, que ya endurecio los
+; permisos de $INSTDIR: el fichero nuevo hereda esa ACL.
+!if /FileExists "Dist\NEVEN-SIM.xll"
+Section /o "NEVEN-SIM (opcional)" SecSim
+    SetOutPath "$INSTDIR"
+    File "Dist\NEVEN-SIM.xll"
+    File /nonfatal "Dist\neven-sim-config.json"
+    DetailPrint "NEVEN-SIM copiado a $INSTDIR. Para cargarlo: Excel > Archivo > Opciones > Complementos > Ir > Examinar > NEVEN-SIM.xll"
+SectionEnd
+!endif
+
 Section "Registro COM Ribbon" SecRibbon
     SectionIn RO
     
@@ -367,6 +389,10 @@ taskpane_unregister_done:
     Delete "$INSTDIR\neven-config.json"
     Delete "$INSTDIR\neven-languages.json"
     Delete "$INSTDIR\packages-manifest.json"
+    Delete "$INSTDIR\install-manifest.json"
+    Delete "$INSTDIR\Test-CleanInstall.ps1"
+    Delete "$INSTDIR\NEVEN-SIM.xll"
+    Delete "$INSTDIR\neven-sim-config.json"
     Delete "$INSTDIR\NEVEN_studio.ico"
     Delete "$INSTDIR\NEVEN Studio.vbs"
     Delete "$INSTDIR\Install-NEVEN.ps1"

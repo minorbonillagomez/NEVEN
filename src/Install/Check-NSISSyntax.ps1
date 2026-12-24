@@ -53,8 +53,10 @@ $dist    = Join-Path $workDir 'Dist'
 $distFiles = @(
     'NEVEN64.xll', 'NEVENRibbon.dll', 'ControlR.exe', 'ControlJulia.exe',
     'ControlPython.exe', 'neven-config.json', 'neven-languages.json',
-    'packages-manifest.json', 'NEVEN Studio.vbs', 'manifest.xml'
+    'packages-manifest.json', 'NEVEN Studio.vbs', 'manifest.xml', 'install-manifest.json'
 )
+# Ficheros de la seccion opcional NEVEN-SIM: se compila una vez con ellos y otra sin ellos.
+$simFiles = @('NEVEN-SIM.xll', 'neven-sim-config.json')
 $distDirs = @('functions', 'startup', 'TaskPane', 'docs', 'examples', 'ontology', 'prompts', 'libreria',
               'skills\neven-crear-funcion')
 
@@ -64,9 +66,10 @@ try {
     Copy-Item (Join-Path $scriptDir 'Install-NEVEN.ps1') $workDir
     Copy-Item (Join-Path $scriptDir 'Set-InstallPermissions.ps1') $workDir
     Copy-Item (Join-Path $scriptDir 'Repair-NEVENTaskPane.ps1') $workDir
+    Copy-Item (Join-Path $scriptDir 'Test-CleanInstall.ps1') $workDir
     Copy-Item (Join-Path $scriptDir 'license.rtf') $workDir
 
-    foreach ($f in $distFiles) { Set-Content -Path (Join-Path $dist $f) -Value 'placeholder' }
+    foreach ($f in ($distFiles + $simFiles)) { Set-Content -Path (Join-Path $dist $f) -Value 'placeholder' }
     foreach ($d in $distDirs) {
         $sub = Join-Path $dist $d
         New-Item -ItemType Directory -Path $sub -Force | Out-Null
@@ -86,22 +89,30 @@ try {
     $icon.Dispose()
     $bmp.Dispose()
 
-    Push-Location $workDir
-    try {
-        $output = & $makensis /V2 'NEVEN-Setup.nsi' 2>&1 | Out-String
-        $code = $LASTEXITCODE
-    } finally {
-        Pop-Location
+    # Dos compilaciones: con la seccion opcional NEVEN-SIM (Dist\NEVEN-SIM.xll presente) y sin ella.
+    $final = 0
+    foreach ($withSim in @($true, $false)) {
+        if (-not $withSim) {
+            foreach ($f in $simFiles) { Remove-Item (Join-Path $dist $f) -Force }
+        }
+        $label = if ($withSim) { 'con NEVEN-SIM' } else { 'sin NEVEN-SIM' }
+        Push-Location $workDir
+        try {
+            $output = & $makensis /V2 'NEVEN-Setup.nsi' 2>&1 | Out-String
+            $code = $LASTEXITCODE
+        } finally {
+            Pop-Location
+        }
+        if ($code -eq 0) {
+            Write-Host "OK ($label): makensis compilo NEVEN-Setup.nsi completo (codigo 0) en $workDir"
+            if ($output.Trim()) { Write-Host $output.Trim() }
+        } else {
+            Write-Host "FAIL ($label): makensis devolvio $code" -ForegroundColor Red
+            Write-Host $output
+            if ($final -eq 0) { $final = $code }
+        }
     }
-
-    if ($code -eq 0) {
-        Write-Host "OK: makensis compilo NEVEN-Setup.nsi completo (codigo 0) en $workDir"
-        if ($output.Trim()) { Write-Host $output.Trim() }
-    } else {
-        Write-Host "FAIL: makensis devolvio $code" -ForegroundColor Red
-        Write-Host $output
-    }
-    exit $code
+    exit $final
 } finally {
     if ($KeepWorkDir) {
         Write-Host "Directorio de trabajo conservado: $workDir"

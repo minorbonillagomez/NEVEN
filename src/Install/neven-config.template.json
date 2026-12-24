@@ -1,8 +1,27 @@
 {
+  "version": "2.0",
+  "active_ai_profile": null,
+  "active_db_connection": null,
+  "ai_profiles": [],
+  "db_connections": [],
+  "prompts": {
+    "active_system": "default",
+    "prompts_directory": "C:\\NEVEN\\prompts",
+    "custom_prompts": []
+  },
+  "preferences": {
+    "language": "es",
+    "theme": "system",
+    "log_level": "info",
+    "auto_start_engines": ["python"]
+  },
   "NEVEN": {
     "functionsDirectory": "C:\\NEVEN\\functions",
     "graphicsDirectory": "C:\\NEVEN\\graphics",
     "logFile": "C:\\NEVEN\\neven.log",
+    "logLevel": "info",
+    "logMaxBytes": 10485760,
+    "logMaxFiles": 3,
     "openConsole": false,
     "useJobObject": true,
     "callTimeoutMs": 600000,
