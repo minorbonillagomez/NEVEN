@@ -57,11 +57,13 @@ except ModuleNotFoundError:
 try:
     import win32file  # type: ignore[import]
     import win32api   # type: ignore[import]
+    import win32pipe  # type: ignore[import]
     import pywintypes  # type: ignore[import]
     _WIN32_BACKEND = "pywin32"
 except ImportError:
     win32file = None  # type: ignore[assignment]
     win32api = None   # type: ignore[assignment]
+    win32pipe = None  # type: ignore[assignment]
     pywintypes = None  # type: ignore[assignment]
     _WIN32_BACKEND = "ctypes"
 
@@ -252,22 +254,39 @@ class PipeClient:
     # ------------------------------------------------------------------
 
     def _connect_pywin32(self) -> Any:
-        """Open the pipe using pywin32's ``CreateFile``."""
-        try:
-            handle = win32file.CreateFile(
-                self._pipe_name,
-                win32file.GENERIC_READ | win32file.GENERIC_WRITE,
-                0,           # no sharing
-                None,        # default security
-                win32file.OPEN_EXISTING,
-                0,           # normal attributes (synchronous I/O)
-                None,
-            )
-        except pywintypes.error as exc:
-            raise OSError(
-                f"Cannot open named pipe {self._pipe_name!r}: {exc}"
-            ) from exc
-        return handle
+        """Open the pipe using pywin32's ``CreateFile``.
+        
+        If all pipe instances are busy (error 231), retries a few times
+        with a small delay to give ControlR time to create new instances.
+        """
+        import time
+        max_retries = 5
+        retry_delay = 0.5  # seconds
+        
+        last_exc = None
+        for attempt in range(max_retries):
+            try:
+                handle = win32file.CreateFile(
+                    self._pipe_name,
+                    win32file.GENERIC_READ | win32file.GENERIC_WRITE,
+                    0,           # no sharing
+                    None,        # default security
+                    win32file.OPEN_EXISTING,
+                    0,           # normal attributes (synchronous I/O)
+                    None,
+                )
+                return handle
+            except pywintypes.error as exc:
+                last_exc = exc
+                # Error 231 = All pipe instances are busy
+                if exc.winerror == 231 and attempt < max_retries - 1:
+                    time.sleep(retry_delay)
+                    continue
+                raise OSError(
+                    f"Cannot open named pipe {self._pipe_name!r}: {exc}"
+                ) from exc
+        
+        raise OSError(f"Cannot open named pipe {self._pipe_name!r}: {last_exc}")
 
     def _connect_ctypes(self) -> Any:
         """Open the pipe using the ctypes Win32 fallback."""
