@@ -1411,103 +1411,18 @@ function Write-JuliaFirstUseNotice {
     Write-Host '   - NEVEN no requiere la imagen de Julia (neven_julia.dll, ~1 GiB en disco y ~770 MB' -ForegroundColor Cyan
     Write-Host '     mas de memoria en reposo). Es una optimizacion opcional y avanzada.' -ForegroundColor Cyan
 }
-function Install-JuliaPackages {
-    [OutputType([bool])]
-    param([Parameter(Mandatory)][string]$JuliaExePath)
-
-    if (-not (Test-Path $JuliaExePath)) {
-        Write-Log "julia.exe not found at $JuliaExePath" -Level ERROR
-        return $false
-    }
-
-    Write-Log 'Installing Julia packages...'
+# NEVEN no instala paquetes de Julia. Solo informa que paquetes hacen falta y como instalarlos.
+function Write-JuliaPackagesNotice {
+    Write-Log 'NEVEN does not install Julia packages (user action). NEVEN-SIM needs Distributions; the Julia Chart Gallery needs CairoMakie, Colors and ColorSchemes.'
+    Write-Host '  Julia: NEVEN no instala paquetes de Julia.' -ForegroundColor Cyan
+    Write-Host '    - NEVEN-SIM necesita Distributions.' -ForegroundColor Cyan
+    Write-Host '    - La Galeria de graficos en Julia necesita CairoMakie, Colors y ColorSchemes.' -ForegroundColor Cyan
+    Write-Host '    Para instalarlos usted mismo (con Excel cerrado):' -ForegroundColor Cyan
+    Write-Host '      julia -e "import Pkg; Pkg.add([\"Distributions\",\"CairoMakie\",\"Colors\",\"ColorSchemes\"])"' -ForegroundColor White
+    Write-Host '    =J.Librerias() muestra lo que ya esta instalado.' -ForegroundColor Cyan
+    Write-Log 'To install them yourself: julia -e "import Pkg; Pkg.add([\"Distributions\",\"CairoMakie\",\"Colors\",\"ColorSchemes\"])"  (=J.Librerias() lists what is installed)'
     Write-JuliaFirstUseNotice
-    Write-Host '  Installing Julia packages...' -ForegroundColor Cyan
-
-    # Julia packages: stdlib (no install) + Distributions for NEVEN-SIM + Chart Gallery
-    # LinearAlgebra, Statistics, DelimitedFiles, Dates, Random are all stdlib
-    # Distributions.jl is needed for Monte Carlo simulation
-    # CairoMakie, Colors, ColorSchemes are needed for Chart Gallery (anyplot)
-    
-    Write-Host '  Installing Julia packages for NEVEN-SIM and Chart Gallery...' -ForegroundColor White
-    
-    # Install Distributions.jl for NEVEN-SIM
-    Write-Host '    [1/4] Distributions.jl (Monte Carlo)...' -ForegroundColor White
-    try {
-        $juliaCmd = 'import Pkg; Pkg.add("Distributions"); println("DIST_OK")'
-        $output = & $JuliaExePath -e $juliaCmd 2>&1 | Out-String
-        if ($output -match 'DIST_OK') {
-            Write-Log 'Julia Distributions.jl installed'
-            Write-Host '    [OK] Distributions.jl installed' -ForegroundColor Green
-        }
-    } catch {
-        Write-Log "Julia Distributions install failed: $_" -Level WARN
-        Write-Host '    Distributions.jl failed. Install manually: =J.Instalar("Distributions")' -ForegroundColor Yellow
-    }
-    
-    # Install CairoMakie for Chart Gallery (anyplot)
-    Write-Host '    [2/4] CairoMakie (Chart Gallery)...' -ForegroundColor White
-    try {
-        $juliaCmd = 'import Pkg; Pkg.add("CairoMakie"); println("MAKIE_OK")'
-        $output = & $JuliaExePath -e $juliaCmd 2>&1 | Out-String
-        if ($output -match 'MAKIE_OK') {
-            Write-Log 'Julia CairoMakie installed'
-            Write-Host '    [OK] CairoMakie installed' -ForegroundColor Green
-        }
-    } catch {
-        Write-Log "Julia CairoMakie install failed: $_" -Level WARN
-        Write-Host '    CairoMakie failed. Chart Gallery Julia charts will not work.' -ForegroundColor Yellow
-        $script:HasWarnings = $true
-    }
-    
-    # Install Colors for Chart Gallery
-    Write-Host '    [3/4] Colors (Chart Gallery)...' -ForegroundColor White
-    try {
-        $juliaCmd = 'import Pkg; Pkg.add("Colors"); println("COLORS_OK")'
-        $output = & $JuliaExePath -e $juliaCmd 2>&1 | Out-String
-        if ($output -match 'COLORS_OK') {
-            Write-Log 'Julia Colors installed'
-            Write-Host '    [OK] Colors installed' -ForegroundColor Green
-        }
-    } catch {
-        Write-Log "Julia Colors install failed: $_" -Level WARN
-        $script:HasWarnings = $true
-    }
-    
-    # Install ColorSchemes for Chart Gallery
-    Write-Host '    [4/4] ColorSchemes (Chart Gallery)...' -ForegroundColor White
-    try {
-        $juliaCmd = 'import Pkg; Pkg.add("ColorSchemes"); println("SCHEMES_OK")'
-        $output = & $JuliaExePath -e $juliaCmd 2>&1 | Out-String
-        if ($output -match 'SCHEMES_OK') {
-            Write-Log 'Julia ColorSchemes installed'
-            Write-Host '    [OK] ColorSchemes installed' -ForegroundColor Green
-        }
-    } catch {
-        Write-Log "Julia ColorSchemes install failed: $_" -Level WARN
-        $script:HasWarnings = $true
-    }
-    
-    $juliaCmd = 'using LinearAlgebra; using Statistics; using DelimitedFiles; using Dates; using Random; println("JULIA_PKGS_OK")'
-
-    Write-Host '  Verifying Julia standard library modules...' -ForegroundColor White
-    try {
-        $output = & $JuliaExePath -e $juliaCmd 2>&1 | Out-String
-        if ($output -match 'JULIA_PKGS_OK') {
-            Write-Log 'Julia standard library modules verified (LinearAlgebra, Statistics, DelimitedFiles, Dates, Random)'
-            Write-Host '  Julia standard libraries verified.' -ForegroundColor Green
-        } else {
-            Write-Log "Julia package verification returned unexpected output: $output" -Level WARN
-            $script:HasWarnings = $true
-        }
-    } catch {
-        Write-Log "Julia package verification failed: $_" -Level WARN
-        $script:HasWarnings = $true
-    }
-
-    return $true
 }
-
 function Install-PythonPackages {
     [OutputType([bool])]
     param([Parameter(Mandatory)][string]$PythonExePath)
@@ -2754,17 +2669,11 @@ if ($choices.InstallRPackages -and $rInfo.Found) {
     }
 }
 
-# Julia packages (stdlib verification)
+# Julia packages: NEVEN no los instala; solo se informa al usuario.
 if ($juliaInfo.Found -and $juliaInfo.Adequate) {
-    $juliaExe = Join-Path $juliaInfo.Path 'bin\julia.exe'
-    if (-not (Test-Path $juliaExe)) {
-        $juliaExe = (Get-Command julia -ErrorAction SilentlyContinue).Source
-    }
-    if ($juliaExe -and (Test-Path $juliaExe)) {
-        Install-JuliaPackages -JuliaExePath $juliaExe
-    }
+    Write-JuliaPackagesNotice
 } else {
-    Write-Log 'Julia not available - skipping Julia package verification'
+    Write-Log 'Julia not available - no Julia package notice'
 }
 
 # Python packages (openai for AI functions)

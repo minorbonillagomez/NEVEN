@@ -1,6 +1,6 @@
 # Evaluar las librerías antes de escribir la función
 
-Este paso va **antes de escribir código**. Se hace con `scripts/evaluar_entorno.py` (solo lectura, sin red). Fuente de las restricciones: CF-08 del contrato (`src/docs/CONTRATO_FUNCIONES.md`, sección 9) y los instaladores de NEVEN `R.Instalar`, `P.Instalar` y `J.Instalar` (`C:\NEVEN\functions\R4XCL-UT-Paquetes.R`, `package_manager.py`, `J4XCL-UT-Paquetes.jl`). CF-15 es una regla de la biblioteca de NEVEN y no limita las funciones del usuario: el SKILL evalúa la disponibilidad de cada paquete de Julia, usa carga perezosa y deja la instalación al usuario.
+Este paso va **antes de escribir código**. Se hace con `scripts/evaluar_entorno.py` (solo lectura, sin red). Fuente de las restricciones: CF-08 del contrato (`src/docs/CONTRATO_FUNCIONES.md`, sección 9) y los instaladores de NEVEN `R.Instalar` y `P.Instalar` (`C:\NEVEN\functions\R4XCL-UT-Paquetes.R`, `package_manager.py`). CF-15 es una regla de la biblioteca de NEVEN y no limita las funciones del usuario: el SKILL evalúa la disponibilidad de cada paquete de Julia, usa carga perezosa y deja la instalación al usuario.
 
 ## Procedimiento
 
@@ -37,7 +37,7 @@ Tras instalar, repetir `evaluar_entorno.py` para confirmar que el paquete aparec
 
 ## Julia: instala el usuario, no el SKILL
 
-NEVEN contempla la instalación de paquetes de R y Python (`R.Instalar`, `P.Instalar`) y no la de Julia. El SKILL **no instala paquetes de Julia, ni ejecuta `Pkg.add`, ni propone `J.Instalar` como vía del agente**: cada usuario resuelve la instalación en su propio Julia y asume su responsabilidad. El agente solo informa, en la conversación:
+NEVEN contempla la instalación de paquetes de R y Python (`R.Instalar`, `P.Instalar`) y no la de Julia. El SKILL **no instala paquetes de Julia, ni ejecuta `Pkg.add`**: cada usuario resuelve la instalación en su propio Julia y asume su responsabilidad. El agente solo informa, en la conversación:
 
 1. El paquete que falta y para qué lo necesita la función.
 2. El comando, para ejecutar con Excel cerrado y el mismo Julia que usa NEVEN:
@@ -45,7 +45,7 @@ NEVEN contempla la instalación de paquetes de R y Python (`R.Instalar`, `P.Inst
 3. Cuánto suele tardar y ocupar. Para `DifferentialEquations` u `OrdinaryDiffEq`, medido en la máquina de desarrollo: 10 a 14 minutos de descarga y precompilación, unos 1 GB en disco, y 35 a 44 s la primera vez que se carga (5 a 6 s en cada arranque posterior si se cargara en el nivel superior; por eso se usa carga perezosa). Un paquete pequeño tarda mucho menos.
 4. Que la instalación y sus consecuencias son del usuario. Solo con la imagen opcional presente, un paquete que exija otra versión de alguno de los que trae la imagen lo rechaza `Pkg` con `package in sysimage!`; sin imagen no hay ese límite.
 
-`=J.Instalar("Paquete")` existe en NEVEN. El agente puede mencionarlo como opción del usuario, solo para paquetes pequeños (la llamada de celda tiene un límite de 600 s y Excel queda bloqueado mientras instala), y no lo ejecuta ni lo da como camino principal. Tras instalar, el usuario puede comprobar con `=J.Verificar("Paquete")` y el agente puede repetir `evaluar_entorno.py`.
+
 
 ## Dependencias que no se piden al usuario
 

@@ -3988,7 +3988,7 @@ NEVEN-SIM es un modulo de simulacion estocastica que extiende NEVEN con capacida
 5. En Excel: Archivo → Opciones → Complementos → Examinar → `C:\NEVEN\NEVEN-SIM.xll`
 6. Instalar dependencias:
    - `=R.instalar("fitdistrplus jsonlite")`
-   - `=J.Instalar("Distributions")`
+   - NEVEN no instala paquetes de Julia: en una consola, con Excel cerrado, `julia -e "import Pkg; Pkg.add([\"Distributions\"])"` (`=J.Librerias()` muestra lo instalado)
 
 ## 12.3 Uso Rapido
 

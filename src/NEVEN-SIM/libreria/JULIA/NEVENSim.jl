@@ -5,7 +5,7 @@
 # Provides distribution sampling, Monte Carlo simulation, and sensitivity analysis.
 # Loaded by NEVEN-SIM.xll into the Julia runtime managed by NEVEN base.
 #
-# Required packages: Distributions.jl (install via =J.Instalar("Distributions"))
+# Required packages: Distributions.jl (NEVEN does not install Julia packages: julia -e "import Pkg; Pkg.add(\"Distributions\")")
 # Optional packages: Copulas.jl (Phase 2)
 #
 # Copyright (c) 2026 NEVEN Project — GPL v3

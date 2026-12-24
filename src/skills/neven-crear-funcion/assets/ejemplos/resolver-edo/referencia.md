@@ -21,7 +21,7 @@ Función creada siguiendo `SKILL.md` paso a paso. Todo lo que sigue es salida re
 | Optim | Julia | `ausente` | No hace falta |
 | LinearAlgebra, Statistics | Julia (biblioteca estándar) | `stdlib` | No hacen falta: el integrador usa solo la base |
 
-Decisión: **integrador propio** Dormand-Prince 5(4) con paso adaptativo, sin `using` de ningún paquete. No es una prohibición: CF-15 es una regla del repositorio de NEVEN y no limita las funciones del usuario, que puede instalar `OrdinaryDiffEq` en su Julia. El integrador propio se elige para que cualquier lector reproduzca la función sin instalar nada. Si el usuario prefiere `OrdinaryDiffEq`, el flujo es: evaluar (`ausente`), avisarle del comando, el tiempo y el espacio, y que la instalación es suya; la función carga el paquete de forma perezosa (`Base.identify_package`, `Base.require`, `Base.invokelatest`) y, si falta, devuelve el mensaje de paquete faltante. El SKILL no instala ni ejecuta `J.Instalar`.
+Decisión: **integrador propio** Dormand-Prince 5(4) con paso adaptativo, sin `using` de ningún paquete. No es una prohibición: CF-15 es una regla del repositorio de NEVEN y no limita las funciones del usuario, que puede instalar `OrdinaryDiffEq` en su Julia. El integrador propio se elige para que cualquier lector reproduzca la función sin instalar nada. Si el usuario prefiere `OrdinaryDiffEq`, el flujo es: evaluar (`ausente`), avisarle del comando, el tiempo y el espacio, y que la instalación es suya; la función carga el paquete de forma perezosa (`Base.identify_package`, `Base.require`, `Base.invokelatest`) y, si falta, devuelve el mensaje de paquete faltante. El SKILL no instala paquetes de Julia.
 
 ## Paso 4. Firma
 
