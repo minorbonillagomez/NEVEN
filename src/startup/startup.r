@@ -13,19 +13,18 @@ if (dir.exists(user_lib) && !user_lib %in% .libPaths()) {
 
 # ══════════════════════════════════════════════════════════════════════════════
 # Pre-cargar librerías de anyplot para evitar cold start en Chart Gallery
+# DESHABILITADO: La pre-carga bloqueaba el startup
 # ══════════════════════════════════════════════════════════════════════════════
-# Estas librerías se usan en la mayoría de gráficos R de anyplot
-.neven_preload <- function() {
-  libs <- c("ggplot2", "ragg", "dplyr", "scales")
-  for (lib in libs) {
-    tryCatch(
-      suppressPackageStartupMessages(library(lib, character.only = TRUE, quietly = TRUE)),
-      error = function(e) message("NEVEN: Could not preload ", lib)
-    )
-  }
-}
-.neven_preload()
-
+# .neven_preload <- function() {
+#   libs <- c("ggplot2", "ragg", "dplyr", "scales")
+#   for (lib in libs) {
+#     tryCatch(
+#       suppressPackageStartupMessages(library(lib, character.only = TRUE, quietly = TRUE)),
+#       error = function(e) message("NEVEN: Could not preload ", lib)
+#     )
+#   }
+# }
+# .neven_preload()
 NEVEN <- new.env(parent = globalenv())
 
 NEVEN$install.application.pointer <- function(p) { assign("application.pointer", p, envir = NEVEN); invisible(NULL) }

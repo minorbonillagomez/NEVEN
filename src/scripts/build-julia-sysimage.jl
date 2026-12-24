@@ -21,10 +21,11 @@ pre-compiled.
 
 using Pkg
 
-# Ensure PackageCompiler is available
+# PackageCompiler must be installed by the user (this script never installs packages)
 if !haskey(Pkg.project().dependencies, "PackageCompiler")
-    println("Installing PackageCompiler.jl...")
-    Pkg.add("PackageCompiler")
+    println(stderr, "PackageCompiler.jl is not installed. Install it yourself with:")
+    println(stderr, "  julia -e \"import Pkg; Pkg.add(\\\"PackageCompiler\\\")\"")
+    exit(2)
 end
 
 using PackageCompiler

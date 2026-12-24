@@ -52,7 +52,11 @@ from urllib.parse import parse_qs as _parse_qs  # do_GET importa parse_qs localm
 # Logging Configuration
 # ═══════════════════════════════════════════════════════════════════════════════
 _log = logging.getLogger("NEVEN.HTTP")
-_log.setLevel(logging.DEBUG)
+# Default INFO; set NEVEN_LOG_LEVEL=DEBUG to opt in to verbose logging.
+_LOG_LEVEL = getattr(logging, os.environ.get("NEVEN_LOG_LEVEL", "INFO").strip().upper(), logging.INFO)
+if not isinstance(_LOG_LEVEL, int):
+    _LOG_LEVEL = logging.INFO
+_log.setLevel(_LOG_LEVEL)
 
 # Console handler with format
 if not _log.handlers:
@@ -63,15 +67,15 @@ if not _log.handlers:
     ))
     _log.addHandler(_console)
 
-    # File handler (optional, rotates at 5MB)
+    # File handler (optional, rotates at 10MB x 3 backups)
     _log_dir = os.environ.get("NEVEN_LOG_DIR", r"C:\NEVEN")
     _log_file = os.path.join(_log_dir, "neven_http.log")
     try:
         from logging.handlers import RotatingFileHandler
         _file_handler = RotatingFileHandler(
-            _log_file, maxBytes=5*1024*1024, backupCount=3, encoding="utf-8"
+            _log_file, maxBytes=10*1024*1024, backupCount=3, encoding="utf-8"
         )
-        _file_handler.setLevel(logging.DEBUG)
+        _file_handler.setLevel(_LOG_LEVEL)
         _file_handler.setFormatter(logging.Formatter(
             "%(asctime)s [%(levelname)s] %(message)s"
         ))
