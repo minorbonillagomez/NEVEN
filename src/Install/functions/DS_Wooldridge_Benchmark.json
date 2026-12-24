@@ -3,7 +3,7 @@
     "family":  "DS",
     "family_label":  "Datasets",
     "name":  "Wooldridge Benchmark Suite",
-    "description":  "PASO 1: Seleccione el ejemplo y ejecute SIN asignar columnas â€” el dataset se carga automaticamente. PASO 2: Asigne Y y X con las columnas del dataset y ejecute de nuevo para ver su estimacion junto al del libro.",
+    "description":  "PASO 1: Seleccione el ejemplo y ejecute SIN asignar columnas — el dataset se carga automaticamente. PASO 2: Asigne Y y X con las columnas del dataset y ejecute de nuevo para ver su estimacion junto al del libro.",
     "wikipedia_url":  "https://www.cengage.com/c/introductory-econometrics-a-modern-approach-7e-wooldridge",
     "languages":  [
                       "r"
@@ -12,7 +12,7 @@
     "file":  "DS_Wooldridge_Benchmark.Studio.R",
     "variable_roles":  {
                            "Y":  {
-                                     "label":  "Variable dependiente â€” asigne despues de cargar el dataset",
+                                     "label":  "Variable dependiente — asigne despues de cargar el dataset",
                                      "types":  [
                                                    "numeric"
                                                ],
@@ -20,7 +20,7 @@
                                      "required":  false
                                  },
                            "X":  {
-                                     "label":  "Variables independientes â€” asigne despues de cargar el dataset",
+                                     "label":  "Variables independientes — asigne despues de cargar el dataset",
                                      "types":  [
                                                    "numeric"
                                                ],

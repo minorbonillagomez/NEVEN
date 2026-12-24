@@ -1,9 +1,9 @@
 {
     "id":  "J_AD_Descriptiva",
     "family":  "AD",
-    "family_label":  "AnÃ¡lisis de Datos",
-    "name":  "EstadÃ­sticas Descriptivas",
-    "description":  "Calcula estadÃ­sticas descriptivas completas (media, mediana, desv. estÃ¡ndar, cuartiles, asimetrÃ­a, curtosis) y matriz de correlaciones para columnas numÃ©ricas. Implementado nativamente en Julia sin dependencias externas.",
+    "family_label":  "Análisis de Datos",
+    "name":  "Estadísticas Descriptivas",
+    "description":  "Calcula estadísticas descriptivas completas (media, mediana, desv. estándar, cuartiles, asimetría, curtosis) y matriz de correlaciones para columnas numéricas. Implementado nativamente en Julia sin dependencias externas.",
     "languages":  [
                       "julia"
                   ],
