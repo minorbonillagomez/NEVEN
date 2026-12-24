@@ -248,6 +248,23 @@ class PresentationEditor {
       if (ov) ov.style.display = 'none';
     });
 
+    // Fullscreen preview
+    const btnFullscreen = document.getElementById('btn-fullscreen-preview');
+    if (btnFullscreen) {
+      btnFullscreen.addEventListener('click', () => {
+        const iframe = this.el.previewFrame;
+        if (iframe) {
+          if (iframe.requestFullscreen) {
+            iframe.requestFullscreen();
+          } else if (iframe.webkitRequestFullscreen) {
+            iframe.webkitRequestFullscreen();
+          } else if (iframe.msRequestFullscreen) {
+            iframe.msRequestFullscreen();
+          }
+        }
+      });
+    }
+
     // Blackboard
     this.el.btnCloseBlackboard.addEventListener('click', () => this._closeModal(this.el.modalBlackboard));
     this.el.btnCancelBlackboard.addEventListener('click', () => this._closeModal(this.el.modalBlackboard));
