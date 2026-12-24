@@ -1,7 +1,20 @@
 <!DOCTYPE html>
 <html>
-<head><meta charset="UTF-8"><title>NEVEN Studio</title></head>
-<body style="margin:0;background:#1a1a1a;">
-<script>window.location.href='http://localhost:5555/taskpane.html';</script>
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval'; connect-src *;">
+<title>NEVEN Studio</title>
+<style>
+body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1a1a1a;}
+#msg{color:#a8e600;font-family:Segoe UI,sans-serif;text-align:center;padding-top:40vh;font-size:14px;}
+</style>
+</head>
+<body>
+<div id="msg">Cargando NEVEN Studio...</div>
+<script>
+setTimeout(function(){
+  window.location.replace('https://localhost:5555/taskpane.html?v=4.2');
+}, 100);
+</script>
 </body>
 </html>
