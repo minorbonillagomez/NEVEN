@@ -156,6 +156,9 @@ protected:
   /** @brief True while ReconnectChild runs; Calls nested in Initialize() never reconnect again. */
   bool reconnecting_ = false;
 
+  /** @brief Set first thing in Shutdown(): no child is (re)launched while Excel closes. */
+  std::atomic<bool> shutting_down_{false};
+
   /** @brief Tick (NowMs) of the last child launch, used by the startup watchdog. */
   ULONGLONG child_launch_tick_ = 0;
 
@@ -347,6 +350,9 @@ public:
 
   /** @brief Gracefully shuts down the child process and releases resources. */
   virtual void Shutdown();
+
+  /** @brief True once Shutdown() has started; Connect/ReconnectChild/Call never relaunch the child. */
+  bool shutting_down() const { return shutting_down_.load(); }
 
   /** @brief Runs the callback thread loop for XLL callback communication. */
   virtual void RunCallbackThread();

@@ -402,6 +402,11 @@ bool LanguageService::ProcessExitCode(DWORD *exit_code) {
 
 void LanguageService::Connect(HANDLE job_handle) {
 
+  if (shutting_down_) {
+    RJ2XCL_LOG_INFO("Connect: %s ignored, shutting down", language_descriptor_.name_.c_str());
+    return;
+  }
+
   // A child that is still inside the startup window is never replaced: a second child would
   // fight for the same pipe names. Only the pipe wait below is repeated for it.
   const bool reuse_running_child = ChildStillRunning() &&
@@ -581,6 +586,8 @@ bool LanguageService::ValidFile(const std::string &file) {
 
 void LanguageService::Shutdown() {
 
+  shutting_down_ = true;   // before anything else: the shutdown call below must never relaunch the child
+
   if (connected_) {
     RJ2XCLBuffers::CallResponse call;
     RJ2XCLBuffers::CallResponse rsp;
@@ -642,6 +649,12 @@ void LanguageService::MarkUnavailable(const char *reason) {
 bool LanguageService::ReconnectChild(RJ2XCLBuffers::CallResponse &response) {
   const std::string &name = language_descriptor_.name_;
 
+  if (shutting_down_) {
+    RJ2XCL_LOG_INFO("%s relaunch skipped, shutting down", name.c_str());
+    response.set_err(name + " shutting down");
+    return false;
+  }
+
   if (reconnecting_) {
     response.set_err(name + " reconnect already in progress");
     return false;
@@ -702,7 +715,7 @@ void LanguageService::Call(RJ2XCLBuffers::CallResponse &response, RJ2XCLBuffers:
 
   // A call made while reloading or while ReconnectChild is running (Initialize() calls Call())
   // never reconnects again: that nesting is what made the relaunch unbounded.
-  bool reconnected = reloading_ || reconnecting_;
+  bool reconnected = reloading_ || reconnecting_ || shutting_down_;
   int retry_count = 0;
   const int MAX_RETRIES = rj2xcl::ConfigService::Instance().GetMaxRetries();
 

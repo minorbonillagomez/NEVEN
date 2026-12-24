@@ -232,4 +232,41 @@ TEST_F(RespawnLoopTest, SlowButAliveChildIsNeverReplacedInsideTheStartupWindow) 
     EXPECT_EQ(svc.launches.load(), 1);
 }
 
+TEST_F(RespawnLoopTest, ShutdownNeverRelaunchesTheChild) {
+    // Excel closing: the child is gone, Shutdown() sends "shutdown" through Call(), the pipe is broken.
+    DyingChildService svc(cb_info_, map_);
+    svc.Connect(nullptr);
+    ASSERT_TRUE(svc.connected());
+    ASSERT_EQ(svc.launches.load(), 1);
+    Sleep(400);   // the child has died by now: the pipe is broken when Shutdown() writes to it
+    svc.Shutdown();
+    EXPECT_EQ(svc.launches.load(), 1);
+    EXPECT_TRUE(svc.backoffs.empty());
+    EXPECT_FALSE(svc.connected());
+}
+
+TEST_F(RespawnLoopTest, CallAndConnectAfterShutdownNeverLaunch) {
+    DyingChildService svc(cb_info_, map_);
+    svc.Connect(nullptr);
+    Sleep(400);
+    svc.Shutdown();
+    for (int i = 0; i < 3; ++i) {
+        RJ2XCLBuffers::CallResponse call = Ping(), response;
+        svc.Call(response, call);
+        EXPECT_TRUE(response.has_err());
+    }
+    svc.Connect(nullptr);
+    EXPECT_EQ(svc.launches.load(), 1);
+    EXPECT_TRUE(svc.backoffs.empty());
+}
+
+TEST_F(RespawnLoopTest, WithoutShutdownABrokenPipeStillRelaunches) {
+    // Guard for fix-julia-respawn-loop: the shutdown rule must not disable normal recovery.
+    DyingChildService svc(cb_info_, map_);
+    svc.Connect(nullptr);
+    ASSERT_TRUE(svc.connected());
+    svc.Initialize();
+    EXPECT_GE(svc.launches.load(), 2);
+    EXPECT_FALSE(svc.backoffs.empty());
+}
 }  // namespace rj2xcl
