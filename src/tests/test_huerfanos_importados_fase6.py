@@ -41,3 +41,12 @@ def test_build_setup_copia_a_startup_los_dos_ficheros_que_startup_r_y_pluto_nece
     for origen, destino in (("libreria\\R\\R4XCL-NEVEN-pluto-read.R", "startup\\R4XCL-NEVEN-pluto-read.R"), ("libreria\\JULIA\\NEVEN-export-data.jl", "startup\\NEVEN-export-data.jl")):
         assert origen in build and destino in build, destino
         assert (SRC / origen.replace("\\", os.sep)).is_file(), origen
+
+def test_iconos_que_pide_el_manifiesto_estan_en_el_repo_y_build_setup_los_copia():
+    manifest = (SRC / "TaskPane" / "manifest.xml").read_text(encoding="utf-8")
+    iconos = set(re.findall(r"/assets/(icon-\d+\.png)", manifest))
+    assert iconos == {"icon-16.png", "icon-32.png", "icon-64.png", "icon-80.png"}, iconos
+    for n in iconos:
+        assert (SRC / "TaskPane" / "assets" / n).read_bytes()[:4] == b"\x89PNG", n
+    build = (SRC / "Install" / "Build-Setup.ps1").read_text(encoding="utf-8-sig")
+    assert "TaskPane\\assets" in build and "taskpane\\assets" in build

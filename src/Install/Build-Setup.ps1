@@ -262,6 +262,8 @@ if (-not $SkipSync) {
     Sync-File (Join-Path $repoRoot 'TaskPane\taskpane.html')        (Join-Path $distDir 'taskpane\taskpane.html')
     Sync-Dir  (Join-Path $repoRoot 'TaskPane')                      (Join-Path $distDir 'taskpane') '*.js'
     Sync-Dir  (Join-Path $repoRoot 'TaskPane')                      (Join-Path $distDir 'taskpane') '*.css'
+    # Iconos del boton del Ribbon (manifest.xml los pide en https://localhost:5555/assets/icon-*.png)
+    Sync-Dir  (Join-Path $repoRoot 'TaskPane\assets')               (Join-Path $distDir 'taskpane\assets') '*.png'
 
     # -- manifiesto unico de NEVEN Studio: TaskPane\manifest.xml (repo) -> Dist\manifest.xml --
     Sync-File (Join-Path $repoRoot 'TaskPane\manifest.xml')         (Join-Path $distDir 'manifest.xml')
