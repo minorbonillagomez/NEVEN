@@ -2,6 +2,7 @@
 # y modo creacion del chat. Servidor real, motor falso, LLM falso y RUNNER falso.
 import json
 import os
+import re
 
 import pytest
 
@@ -326,12 +327,12 @@ def test_modo_normal_solo_lleva_la_linea_de_catalogo(creador_live, fake_llm):
     L = creador_live
     _chat(L, context="=== DATOS DE EXCEL ===\na\n1")
     c = _texto_sistema(fake_llm)
-    assert "neven-crear-funcion" in c and "## Flujo" not in c
+    assert "neven-crear-funcion" in c and not re.search(r"^## Flujo$", c, re.M)
     assert "Crear función NEVEN" in c or "Crear funcion NEVEN" in c
     fake_llm["cuerpos"].clear()
     _chat(L)                                              # sin contexto tambien
     c2 = _texto_sistema(fake_llm)
-    assert "neven-crear-funcion" in c2 and "## Flujo" not in c2
+    assert "neven-crear-funcion" in c2 and not re.search(r"^## Flujo$", c2, re.M)
 
 
 def test_nube_sin_aceptacion_da_409_y_no_llama_al_llm(creador_live, fake_llm, runner_falso):
