@@ -6,6 +6,7 @@ sidebar_position: 12
 ---
 
 # Capitulo 12: Simulacion Monte Carlo (NEVEN-SIM)
+> **Estado: congelado (decision del autor, 24-12).** El codigo se conserva en src/NEVEN-SIM, pero el instalador no ofrece NEVEN-SIM y no se despliega con NEVEN. Este capitulo describe el diseno, no una funcion disponible hoy.
 
 ## 12.1 Introduccion
 

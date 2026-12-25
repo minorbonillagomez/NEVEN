@@ -24,9 +24,6 @@
     Directorio de compilacion de CMake (por defecto src\Build). Debe contener Dist\ y las
     carpetas Core\Release, ControlR\Release, ControlJulia\Release, ControlPython\Release
     y Ribbon\Release.
-.PARAMETER IncludeSim
-    Incluye NEVEN-SIM.xll (y neven-sim-config.json) en Dist/. Sin este modificador el
-    instalador no lleva NEVEN-SIM.
 .PARAMETER DistDir
     Directorio Dist a poblar. Por defecto Install\Dist.
 .PARAMETER VerifyOnly
@@ -36,8 +33,10 @@
 .EXAMPLE
     .\Build-Setup.ps1
 .EXAMPLE
-    .\Build-Setup.ps1 -BuildDir F:\build -IncludeSim -SkipZip
+    .\Build-Setup.ps1 -BuildDir F:\build -SkipZip
 .NOTES
+    NEVEN-SIM esta congelado (decision del autor, 24-12): el instalador no lo ofrece ni lo incluye. El codigo
+    de src\NEVEN-SIM se conserva y se compila solo con -DBUILD_NEVEN_SIM=ON, fuera del instalador.
     IMPORTANTE: Usar [System.IO.File]::Copy() en vez de Copy-Item para
     preservar la codificacion UTF-8 sin BOM en archivos R y Python.
 #>
@@ -46,7 +45,6 @@ param(
     [string]$ZipName  = 'NEVEN-v2.0-Setup.zip',
     [switch]$SkipSync = $false,
     [string]$BuildDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'Build'),
-    [switch]$IncludeSim = $false,
     [string]$DistDir = (Join-Path $PSScriptRoot 'Dist'),
     [switch]$VerifyOnly = $false,
     [switch]$SkipZip = $false
@@ -149,9 +147,6 @@ function Get-BinarySpecs {
         @{ Name = 'ControlPython.exe'; Copy = 'Dist\ControlPython.exe';         Verify = 'ControlPython\Release\ControlPython.exe' },
         @{ Name = 'NEVENRibbon.dll';   Copy = 'Ribbon\Release\NEVENRibbon.dll'; Verify = 'Ribbon\Release\NEVENRibbon.dll' }
     )
-    if ($IncludeSim) {
-        $specs += @{ Name = 'NEVEN-SIM.xll'; Copy = 'NEVEN-SIM\Release\NEVEN-SIM.xll'; Verify = 'NEVEN-SIM\Release\NEVEN-SIM.xll' }
-    }
     return $specs
 }
 function Sync-Binaries {
@@ -164,12 +159,10 @@ function Sync-Binaries {
         [System.IO.File]::Copy($src, (Join-Path $distDir $s.Name), $true)
         Write-Host "  binary: $($s.Name)" -ForegroundColor Gray
     }
-    if (-not $IncludeSim) {
-        # Un Dist anterior puede traer NEVEN-SIM: sin -IncludeSim no viaja en el instalador.
-        foreach ($n in @('NEVEN-SIM.xll', 'neven-sim-config.json')) {
-            $p = Join-Path $distDir $n
-            if (Test-Path $p) { Remove-Item $p -Force; Write-Host "  removed (sin -IncludeSim): Dist\$n" -ForegroundColor Gray }
-        }
+    # NEVEN-SIM esta congelado (decision del autor, 24-12): no viaja en el instalador. Un Dist anterior puede traerlo.
+    foreach ($n in @('NEVEN-SIM.xll', 'neven-sim-config.json')) {
+        $p = Join-Path $distDir $n
+        if (Test-Path $p) { Remove-Item $p -Force; Write-Host "  removed (NEVEN-SIM congelado): Dist\$n" -ForegroundColor Gray }
     }
 }
 function Get-FileSha256 {
@@ -199,7 +192,6 @@ function Test-DistBinaries {
 # Dist\install-manifest.json: ruta relativa (con \ y el nombre de carpeta tal como lo instala el .nsi)
 # y SHA-256 de cada fichero que el instalador copia a la carpeta de instalacion.
 # 'mutable': el instalador lo modifica despues de copiarlo (neven-config.json recibe la deteccion de motores).
-# 'optional': puede no estar (NEVEN-SIM).
 function Write-InstallManifest {
     $skipNames = @('install-manifest.json', 'header.bmp', 'wizard.bmp')
     $dirCase   = @{ 'taskpane' = 'TaskPane' }
@@ -211,14 +203,12 @@ function Write-InstallManifest {
         if ($parts.Length -gt 1 -and $dirCase.ContainsKey($parts[0].ToLowerInvariant())) { $parts[0] = $dirCase[$parts[0].ToLowerInvariant()] }
         $entry = [ordered]@{ path = ($parts -join '\'); sha256 = (Get-FileSha256 $_.FullName); size = $_.Length }
         if ($rel -eq 'neven-config.json') { $entry['mutable'] = $true }
-        if ($rel -in @('NEVEN-SIM.xll', 'neven-sim-config.json')) { $entry['optional'] = $true }
         $entries += $entry
     }
     $manifest = [ordered]@{
         product = 'NEVEN'
         version = '2.0.0'
         generated = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
-        includesSim = [bool]$IncludeSim
         files = $entries
     }
     $json = $manifest | ConvertTo-Json -Depth 5
@@ -265,10 +255,6 @@ if (-not $SkipSync) {
     Sync-Dir  (Join-Path $repoRoot 'libreria\EJEMPLOS')                (Join-Path $distDir 'examples')
     # -- binarios de la compilacion (nunca de C:\NEVEN) --
     Sync-Binaries
-    # -- NEVEN-SIM: solo con -IncludeSim --
-    if ($IncludeSim) {
-        Sync-File (Join-Path $repoRoot 'NEVEN-SIM\neven-sim-config.json') (Join-Path $distDir 'neven-sim-config.json')
-    }
     # -- taskpane (HTML, JS, CSS) --
     Sync-File (Join-Path $repoRoot 'TaskPane\taskpane.html')        (Join-Path $distDir 'taskpane\taskpane.html')
     Sync-Dir  (Join-Path $repoRoot 'TaskPane')                      (Join-Path $distDir 'taskpane') '*.js'

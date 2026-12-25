@@ -46,10 +46,9 @@ cmake --build src\Build --config Release --parallel
 ```powershell
 .\Build-Setup.ps1 -SkipZip          # puebla Dist/, verifica binarios y escribe install-manifest.json
 .\Build-Setup.ps1                   # lo mismo y genera NEVEN-v2.0-Setup.zip
-.\Build-Setup.ps1 -IncludeSim       # añade NEVEN-SIM.xll (sección opcional del instalador)
 .\Build-Setup.ps1 -VerifyOnly       # solo compara los binarios de Dist/ con la compilación (exit 1 si difieren)
 ```n
-Los binarios se copian de `-BuildDir` (por defecto `src\Build`), nunca de `C:\NEVEN`. NEVEN-SIM no viaja salvo con `-IncludeSim`.
+Los binarios se copian de `-BuildDir` (por defecto `src\Build`), nunca de `C:\NEVEN`. NEVEN-SIM está congelado (decisión del autor, 24-12): el instalador no lo ofrece y `Build-Setup.ps1` ya no tiene `-IncludeSim`. Su código sigue en `src\NEVEN-SIM`.
 
 El directorio `Dist/` queda con:
 - Binarios: `NEVEN64.xll`, `ControlR.exe`, `ControlJulia.exe`, `ControlPython.exe`, `NEVENRibbon.dll`

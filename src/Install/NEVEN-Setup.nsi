@@ -62,11 +62,7 @@ VIAddVersionKey "LegalCopyright" "Copyright (C) 2026 ${PUBLISHER}"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "license.rtf"
 !insertmacro MUI_PAGE_DIRECTORY
-; NEVEN-SIM es opcional: solo se compila (y solo aparece la pagina de componentes) si
-; Build-Setup.ps1 -IncludeSim dejo Dist\NEVEN-SIM.xll.
-!if /FileExists "Dist\NEVEN-SIM.xll"
-!insertmacro MUI_PAGE_COMPONENTS
-!endif
+; NEVEN-SIM esta congelado (decision del autor, 24-12): el instalador no lo ofrece, no hay pagina de componentes.
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 
@@ -271,17 +267,8 @@ permissions_done:
 
 SectionEnd
 
-; NEVEN-SIM (simulacion Monte Carlo) es un XLL aparte y opcional: aparece sin marcar. Solo se
-; compila si Dist\NEVEN-SIM.xll existe. Va despues de la seccion principal, que ya endurecio los
-; permisos de $INSTDIR: el fichero nuevo hereda esa ACL.
-!if /FileExists "Dist\NEVEN-SIM.xll"
-Section /o "NEVEN-SIM (opcional)" SecSim
-    SetOutPath "$INSTDIR"
-    File "Dist\NEVEN-SIM.xll"
-    File /nonfatal "Dist\neven-sim-config.json"
-    DetailPrint "NEVEN-SIM copiado a $INSTDIR. Para cargarlo: Excel > Archivo > Opciones > Complementos > Ir > Examinar > NEVEN-SIM.xll"
-SectionEnd
-!endif
+; NEVEN-SIM (simulacion Monte Carlo) esta congelado: su codigo se conserva en src\NEVEN-SIM pero no se ofrece ni se instala.
+; Las lineas Delete de NEVEN-SIM.xll en la desinstalacion se conservan para limpiar instalaciones anteriores.
 
 Section "Registro COM Ribbon" SecRibbon
     SectionIn RO

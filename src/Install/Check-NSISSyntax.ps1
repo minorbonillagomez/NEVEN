@@ -55,8 +55,6 @@ $distFiles = @(
     'ControlPython.exe', 'neven-config.json', 'neven-languages.json',
     'packages-manifest.json', 'NEVEN Studio.vbs', 'manifest.xml', 'install-manifest.json'
 )
-# Ficheros de la seccion opcional NEVEN-SIM: se compila una vez con ellos y otra sin ellos.
-$simFiles = @('NEVEN-SIM.xll', 'neven-sim-config.json')
 $distDirs = @('functions', 'startup', 'TaskPane', 'docs', 'examples', 'ontology', 'prompts', 'libreria',
               'skills\neven-crear-funcion')
 
@@ -69,7 +67,7 @@ try {
     Copy-Item (Join-Path $scriptDir 'Test-CleanInstall.ps1') $workDir
     Copy-Item (Join-Path $scriptDir 'license.rtf') $workDir
 
-    foreach ($f in ($distFiles + $simFiles)) { Set-Content -Path (Join-Path $dist $f) -Value 'placeholder' }
+    foreach ($f in $distFiles) { Set-Content -Path (Join-Path $dist $f) -Value 'placeholder' }
     foreach ($d in $distDirs) {
         $sub = Join-Path $dist $d
         New-Item -ItemType Directory -Path $sub -Force | Out-Null
@@ -89,13 +87,9 @@ try {
     $icon.Dispose()
     $bmp.Dispose()
 
-    # Dos compilaciones: con la seccion opcional NEVEN-SIM (Dist\NEVEN-SIM.xll presente) y sin ella.
+    # Una compilacion: NEVEN-SIM esta congelado y el instalador no lo ofrece.
     $final = 0
-    foreach ($withSim in @($true, $false)) {
-        if (-not $withSim) {
-            foreach ($f in $simFiles) { Remove-Item (Join-Path $dist $f) -Force }
-        }
-        $label = if ($withSim) { 'con NEVEN-SIM' } else { 'sin NEVEN-SIM' }
+    foreach ($label in @('sin NEVEN-SIM')) {
         Push-Location $workDir
         try {
             $output = & $makensis /V2 'NEVEN-Setup.nsi' 2>&1 | Out-String
