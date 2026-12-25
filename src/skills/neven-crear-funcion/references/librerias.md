@@ -37,7 +37,7 @@ Tras instalar, repetir `evaluar_entorno.py` para confirmar que el paquete aparec
 
 ## Julia: instala el usuario, no el SKILL
 
-NEVEN contempla la instalación de paquetes de R y Python (`R.Instalar`, `P.Instalar`) y no la de Julia. El SKILL **no instala paquetes de Julia, ni ejecuta `Pkg.add`**: cada usuario resuelve la instalación en su propio Julia y asume su responsabilidad. El agente solo informa, en la conversación:
+NEVEN contempla la instalación de paquetes de R y Python (`R.Instalar`, `P.Instalar`) y no la de Julia. El SKILL **no instala paquetes de Julia, ni ejecuta `Pkg.add`**: cada usuario resuelve la instalación en su propio Julia y asume su responsabilidad. `=J.Instalar("Paquete")` existe en NEVEN como acción explícita del usuario desde una celda (igual que `R.Instalar` y `P.Instalar`): el SKILL y el agente nunca la ejecutan ni la invocan; solo pueden mencionarla como opción. El agente solo informa, en la conversación:
 
 1. El paquete que falta y para qué lo necesita la función.
 2. El comando, para ejecutar con Excel cerrado y el mismo Julia que usa NEVEN:
