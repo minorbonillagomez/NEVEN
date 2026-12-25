@@ -240,6 +240,9 @@ if (-not $SkipSync) {
     foreach ($n in @('startup.r', 'startup.r.sha256', 'startup.py', 'startup.jl', 'startup.jl.sha256')) {
         Sync-File (Join-Path $repoRoot "startup\$n") (Join-Path $distDir "startup\$n")
     }
+    # -- startup\ tambien lleva dos ficheros que viven en libreria\ (una sola copia en el repo): startup.r los carga con source() y los notebooks de Pluto los incluyen --
+    Sync-File (Join-Path $repoRoot 'libreria\R\R4XCL-NEVEN-pluto-read.R') (Join-Path $distDir 'startup\R4XCL-NEVEN-pluto-read.R')
+    Sync-File (Join-Path $repoRoot 'libreria\JULIA\NEVEN-export-data.jl')  (Join-Path $distDir 'startup\NEVEN-export-data.jl')
     # -- ficheros versionados del instalador: icono, lanzador, imagenes del asistente --
     foreach ($n in @('NEVEN Studio.vbs', 'NEVEN_studio.ico', 'header.bmp', 'wizard.bmp')) {
         Sync-File (Join-Path $repoRoot "Install\assets\$n") (Join-Path $distDir $n)

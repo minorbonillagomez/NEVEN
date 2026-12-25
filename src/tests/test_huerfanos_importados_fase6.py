@@ -33,3 +33,11 @@ def test_skills_que_carga_skill_loader_existen_en_el_repo():
         skill = SRC / "skills" / nombre / "SKILL.md"
         assert skill.is_file(), nombre
         assert re.search(r"^name: %s$" % re.escape(nombre), skill.read_text(encoding="utf-8"), re.M), nombre
+def test_build_setup_copia_a_startup_los_dos_ficheros_que_startup_r_y_pluto_necesitan():
+    """startup.r hace source() de startup\R4XCL-NEVEN-pluto-read.R sin proteccion; ninguna regla lo ponia en Dist\startup."""
+    build = (SRC / "Install" / "Build-Setup.ps1").read_text(encoding="utf-8-sig")
+    startup_r = (SRC / "startup" / "startup.r").read_text(encoding="utf-8", errors="replace")
+    assert "R4XCL-NEVEN-pluto-read.R" in startup_r
+    for origen, destino in (("libreria\\R\\R4XCL-NEVEN-pluto-read.R", "startup\\R4XCL-NEVEN-pluto-read.R"), ("libreria\\JULIA\\NEVEN-export-data.jl", "startup\\NEVEN-export-data.jl")):
+        assert origen in build and destino in build, destino
+        assert (SRC / origen.replace("\\", os.sep)).is_file(), origen
