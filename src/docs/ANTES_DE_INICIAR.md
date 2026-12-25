@@ -93,7 +93,7 @@ Algunos antivirus pueden marcar los procesos hijo de NEVEN como sospechosos porq
 
 ## 5. Paquetes R necesarios
 
-Las funciones estadísticas de NEVEN dependen de paquetes R que deben estar instalados. El instalador intenta instalarlos automáticamente, pero si alguna función retorna un error de paquete faltante:
+Las funciones estadísticas de NEVEN dependen de paquetes R que deben estar instalados. El instalador no los instala (NEVEN no instala paquetes): al final muestra la lista y el comando. Si una función retorna un error de paquete faltante, el mensaje nombra el paquete; instálelo desde una celda con `=R.Instalar("paquete")` o así:
 
 Abra R directamente (no desde Excel) y ejecute:
 

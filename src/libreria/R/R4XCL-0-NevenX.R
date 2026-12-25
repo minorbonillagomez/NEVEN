@@ -63,6 +63,12 @@
   }, error = function(e) default)
 }
 
+.nevenx_msg_paquete <- function(msg) {
+  # Si el error es un paquete faltante, agrega el nombre y el comando (NEVEN no instala paquetes).
+  m <- regmatches(msg, regexec("(?:no package called|no hay paquete llamado)[^A-Za-z0-9.]+([A-Za-z][A-Za-z0-9.]*)", msg, perl = TRUE))[[1]]
+  if (length(m) < 2) return(msg)
+  paste0(msg, " | Falta el paquete '", m[2], "'. Ejecute en una celda: =R.Instalar(\"", m[2], "\")")
+}
 .nevenx_load_sidecar <- function(proceso) {
   neven_home <- Sys.getenv("NEVEN_HOME", "C:/NEVEN")
   fn_dir <- file.path(neven_home, "functions")
@@ -400,7 +406,7 @@
     resultado <- tryCatch(
       .nevenx_ayuda(proceso, sidecar, libre_map),
       error = function(e) data.frame(
-        R4XCL_Error = paste0("NevenX ayuda: ", conditionMessage(e))
+        R4XCL_Error = paste0("NevenX ayuda: ", .nevenx_msg_paquete(conditionMessage(e)))
       )
     )
     return(resultado)
@@ -464,7 +470,7 @@
   tryCatch(
     do.call(fn, args),
     error = function(e) data.frame(
-      R4XCL_Error = paste0("NevenX ['", proceso, "']: ", conditionMessage(e))
+      R4XCL_Error = paste0("NevenX ['", proceso, "']: ", .nevenx_msg_paquete(conditionMessage(e)))
     )
   )
 }

@@ -6,10 +6,10 @@
     Single-script installer for NEVEN (R, Julia, and Python to Excel).
     Executes six sequential phases:
       1. Pre-flight checks (OS, PowerShell, language runtimes, Excel)
-      2. User choices (install dir, R packages, shortcut)
+      2. User choices (install dir, shortcut)
       3. File deployment (binaries, configs, startup scripts, examples)
       4. Registration (XLL, Ribbon COM, Quarto junction)
-      5. User setup (directories, example files, R packages, shortcut)
+      5. User setup (directories, example files, shortcut)
       6. Verification and uninstaller generation
 
     Requires Windows 10+ (64-bit) and PowerShell 5.1+.
@@ -539,14 +539,12 @@ function Get-UserChoices {
     $choices = [PSCustomObject]@{
         InstallDir       = $InstallDir
         ContinueWithoutR = $false
-        InstallRPackages = $false
         CreateShortcut   = $true
         IsUpdate         = $false
     }
 
     if ($Silent) {
         if (-not ($RInfo.Found -or $JuliaInfo.Found -or $PythonInfo.Found)) { $choices.ContinueWithoutR = $true }
-        if ($RInfo.Found -and $RInfo.Adequate) { $choices.InstallRPackages = $true }
         if ($ExistingInstall.Found) { $choices.IsUpdate = $true }
         return $choices
     }
@@ -573,11 +571,6 @@ function Get-UserChoices {
         Write-Log 'User chose to continue without any engine' -Level WARN
     }
 
-    # 3. R found - install packages?
-    if ($RInfo.Found -and $RInfo.Adequate) {
-        $answer = Read-Host '  Install R packages (statistical libraries)? (y/n) [y]'
-        if ($answer -ne 'n') { $choices.InstallRPackages = $true }
-    }
 
     # 4. Desktop shortcut
     $answer = Read-Host '  Create desktop shortcut for NEVEN? (y/n) [y]'
@@ -1295,110 +1288,31 @@ function Copy-ExampleFiles {
     }
 }
 
-function Install-RPackages {
-    [OutputType([bool])]
-    param([Parameter(Mandatory)][string]$RscriptPath)
-
-    if (-not (Test-Path $RscriptPath)) {
-        Write-Log "Rscript.exe not found at $RscriptPath" -Level ERROR
-        return $false
-    }
-
-    Write-Log 'Installing R packages (this may take several minutes)...'
-    Write-Host '  Installing R packages - this may take several minutes...' -ForegroundColor Cyan
-
-    # Batch 1: Core statistical and econometric packages
-    $batch1 = @('stargazer','svDialogs','lmtest','sandwich','margins','plm',
-                'rpart','rpart.plot','PerformanceAnalytics','tseries','mFilter',
-                'e1071','wooldridge','lme4','survival','psych','car','Hmisc','forecast',
-                'ResourceSelection','VGAM','usdm','cluster','dummies','writexl')
-    $batch1Str = ($batch1 | ForEach-Object { "'$_'" }) -join ','
-    $batch1Cmd = "install.packages(c($batch1Str), repos='https://cloud.r-project.org', quiet=TRUE)"
-
-    Write-Host '  [1/4] Installing core statistical packages...' -ForegroundColor White
-    Write-Log "R batch 1 (core): $($batch1.Count) packages"
-    try {
-        & $RscriptPath -e $batch1Cmd 2>&1 | ForEach-Object { Write-Log "  R: $_" }
-        Write-Log 'R batch 1 completed'
-    } catch {
-        Write-Log "R batch 1 failed: $_" -Level ERROR
-        $script:HasWarnings = $true
-    }
-
-    # Batch 2: Visualization and interactive packages
-    # Includes anyplot libraries: ggplot2, ragg, dplyr, scales, tidyr, tibble
-    $batch2 = @('plotly','htmlwidgets','ggplot2','corrplot','rpivotTable',
-                'highcharter','magrittr','rworldmap','RColorBrewer',
-                'ragg','dplyr','scales','tidyr','tibble')
-    $batch2Str = ($batch2 | ForEach-Object { "'$_'" }) -join ','
-    $batch2Cmd = "install.packages(c($batch2Str), repos='https://cloud.r-project.org', quiet=TRUE)"
-
-    Write-Host '  [2/4] Installing visualization packages (includes Chart Gallery support)...' -ForegroundColor White
-    Write-Log "R batch 2 (visualization): $($batch2.Count) packages"
-    try {
-        & $RscriptPath -e $batch2Cmd 2>&1 | ForEach-Object { Write-Log "  R: $_" }
-        Write-Log 'R batch 2 completed'
-    } catch {
-        Write-Log "R batch 2 failed: $_" -Level ERROR
-        $script:HasWarnings = $true
-    }
-
-    # Batch 3: Text mining and data manipulation packages
-    $batch3 = @('jsonlite','tm','SnowballC','wordcloud','fs','tcltk2',
-                'NonParRolCor','gtools','pracma','doParallel')
-    $batch3Str = ($batch3 | ForEach-Object { "'$_'" }) -join ','
-    $batch3Cmd = "install.packages(c($batch3Str), repos='https://cloud.r-project.org', quiet=TRUE)"
-
-    Write-Host '  [3/4] Installing text mining and utility packages...' -ForegroundColor White
-    Write-Log "R batch 3 (text/utility): $($batch3.Count) packages"
-    try {
-        & $RscriptPath -e $batch3Cmd 2>&1 | ForEach-Object { Write-Log "  R: $_" }
-        Write-Log 'R batch 3 completed'
-    } catch {
-        Write-Log "R batch 3 failed: $_" -Level ERROR
-        $script:HasWarnings = $true
-    }
-
-    # Batch 4: Machine Learning and Simulation packages (NEW)
-    $batch4 = @('randomForest','class','gbm','nnet','fitdistrplus','jsonlite')
-    $batch4Str = ($batch4 | ForEach-Object { "'$_'" }) -join ','
-    $batch4Cmd = "install.packages(c($batch4Str), repos='https://cloud.r-project.org', quiet=TRUE)"
-
-    Write-Host '  [4/5] Installing ML and simulation packages...' -ForegroundColor White
-    Write-Log "R batch 4 (ML/SIM): $($batch4.Count) packages"
-    try {
-        & $RscriptPath -e $batch4Cmd 2>&1 | ForEach-Object { Write-Log "  R: $_" }
-        Write-Log 'R batch 4 completed'
-    } catch {
-        Write-Log "R batch 4 failed: $_" -Level ERROR
-        $script:HasWarnings = $true
-    }
-
-    # Batch 5: Verification - check all packages loaded correctly
-    $allPkgs = $batch1 + $batch2 + $batch3 + $batch4
-    $allPkgStr = ($allPkgs | ForEach-Object { "'$_'" }) -join ','
-    $verifyCmd = "pkgs <- c($allPkgStr); missing <- pkgs[!sapply(pkgs, requireNamespace, quietly=TRUE)]; if(length(missing)>0) cat('MISSING:', paste(missing, collapse=', ')) else cat('ALL_OK')"
-
-    Write-Host '  [5/5] Verifying package installation...' -ForegroundColor White
-    Write-Log 'Verifying R packages...'
-    try {
-        $output = & $RscriptPath -e $verifyCmd 2>&1 | Out-String
-        if ($output -match 'ALL_OK') {
-            Write-Log "All $($allPkgs.Count) R packages verified successfully"
-            Write-Host "  All $($allPkgs.Count) R packages installed successfully." -ForegroundColor Green
-        } else {
-            Write-Log "Some R packages may be missing: $output" -Level WARN
-            Write-Host "  Some packages may need manual installation. See install.log." -ForegroundColor Yellow
-            $script:HasWarnings = $true
-        }
-    } catch {
-        Write-Log "R verification failed: $_" -Level WARN
-        $script:HasWarnings = $true
-    }
-
-    return $true
+# NEVEN no instala paquetes de R. Solo informa que paquetes usan las funciones R y como instalarlos.
+function Get-RPackageList {
+    @('stargazer','svDialogs','lmtest','sandwich','margins','plm',
+      'rpart','rpart.plot','PerformanceAnalytics','tseries','mFilter',
+      'e1071','wooldridge','lme4','survival','psych','car','Hmisc','forecast',
+      'ResourceSelection','VGAM','usdm','cluster','dummies','writexl',
+      'plotly','htmlwidgets','ggplot2','corrplot','rpivotTable',
+      'highcharter','magrittr','rworldmap','RColorBrewer',
+      'ragg','dplyr','scales','tidyr','tibble',
+      'jsonlite','tm','SnowballC','wordcloud','fs','tcltk2',
+      'NonParRolCor','gtools','pracma','doParallel',
+      'randomForest','class','gbm','nnet','fitdistrplus')
 }
-
+function Write-RPackagesNotice {
+    $pkgs = Get-RPackageList
+    $pkgStr = ($pkgs | ForEach-Object { "'$_'" }) -join ','
+    Write-Log "NEVEN does not install R packages (user action). The R functions use up to $($pkgs.Count) packages: $($pkgs -join ', ')"
+    Write-Host '  R: NEVEN no instala paquetes de R. Cada funcion usa solo los que necesita; si falta uno,' -ForegroundColor Cyan
+    Write-Host '     la celda muestra el nombre del paquete y el comando. Para instalar uno desde Excel:' -ForegroundColor Cyan
+    Write-Host '       =R.Instalar("plotly")        (varios: =R.Instalar("plotly dplyr"))' -ForegroundColor White
+    Write-Host '     Para instalar todos de una vez desde una consola (con Excel cerrado):' -ForegroundColor Cyan
+    Write-Host "       Rscript -e `"install.packages(c($pkgStr), repos='https://cloud.r-project.org')`"" -ForegroundColor White
+    Write-Host '     =R.Paquetes() lista lo instalado; Install\packages-manifest.json indica que funcion usa cada paquete.' -ForegroundColor Cyan
+    Write-Log "To install them yourself: Rscript -e `"install.packages(c($pkgStr), repos='https://cloud.r-project.org')`"  (or =R.Instalar(`"pkg`") from a cell)"
+}
 function Write-JuliaFirstUseNotice {
     Write-Host '   AVISO sobre Julia: costo de la PRIMERA vez' -ForegroundColor Cyan
     Write-Host '   - Funciones J.* de NEVEN: la primera llamada tarda 5-6 s, con o sin imagen' -ForegroundColor Cyan
@@ -1413,62 +1327,35 @@ function Write-JuliaFirstUseNotice {
 }
 # NEVEN no instala paquetes de Julia. Solo informa que paquetes hacen falta y como instalarlos.
 function Write-JuliaPackagesNotice {
-    Write-Log 'NEVEN does not install Julia packages (user action). NEVEN-SIM needs Distributions; the Julia Chart Gallery needs CairoMakie, Colors and ColorSchemes.'
+    Write-Log 'NEVEN does not install Julia packages (user action). The Julia Chart Gallery needs CairoMakie, Colors and ColorSchemes.'
     Write-Host '  Julia: NEVEN no instala paquetes de Julia.' -ForegroundColor Cyan
-    Write-Host '    - NEVEN-SIM necesita Distributions.' -ForegroundColor Cyan
     Write-Host '    - La Galeria de graficos en Julia necesita CairoMakie, Colors y ColorSchemes.' -ForegroundColor Cyan
     Write-Host '    Para instalarlos usted mismo (con Excel cerrado):' -ForegroundColor Cyan
-    Write-Host '      julia -e "import Pkg; Pkg.add([\"Distributions\",\"CairoMakie\",\"Colors\",\"ColorSchemes\"])"' -ForegroundColor White
+    Write-Host '      julia -e "import Pkg; Pkg.add([\"CairoMakie\",\"Colors\",\"ColorSchemes\"])"' -ForegroundColor White
     Write-Host '    =J.Librerias() muestra lo que ya esta instalado.' -ForegroundColor Cyan
-    Write-Log 'To install them yourself: julia -e "import Pkg; Pkg.add([\"Distributions\",\"CairoMakie\",\"Colors\",\"ColorSchemes\"])"  (=J.Librerias() lists what is installed)'
+    Write-Log 'To install them yourself: julia -e "import Pkg; Pkg.add([\"CairoMakie\",\"Colors\",\"ColorSchemes\"])"  (=J.Librerias() lists what is installed)'
     Write-JuliaFirstUseNotice
 }
-function Install-PythonPackages {
-    [OutputType([bool])]
-    param([Parameter(Mandatory)][string]$PythonExePath)
-
-    if (-not (Test-Path $PythonExePath)) {
-        Write-Log "python.exe not found at $PythonExePath" -Level ERROR
-        return $false
-    }
-
-    Write-Log 'Installing Python packages...'
-    Write-Host '  Installing Python packages...' -ForegroundColor Cyan
-
-    # Python packages used by NEVEN ML, RAG engine, and utility functions
-    # Core ML/utilities
-    $pipPkgsCore = @('scikit-learn','numpy','PyPDF2','python-docx','folium','duckdb')
-    # RAG Engine
-    $pipPkgsRAG = @('fastembed','pyyaml','pdfplumber','pymupdf','httpx','openai')
-    # MarkItDown with ALL offline document formats:
-    #   - PDF (pdfminer-six, pdfplumber)
-    #   - DOCX (mammoth)
-    #   - PPTX (python-pptx)
-    #   - XLSX (openpyxl, pandas)
-    #   - XLS legacy (xlrd)
-    #   - EPUB (ebooklib)
-    #   - HTML, CSV, JSON, XML, TXT, MD, ZIP (built-in, no deps)
-    $pipPkgsMarkItDown = @('markitdown[pdf,docx,xlsx,pptx,xls]','ebooklib')
-    # Chart Gallery (anyplot) visualization libraries
-    $pipPkgsChartGallery = @('matplotlib','plotly','seaborn','pandas','Pillow','scipy','altair')
-    
-    $pipPkgs = $pipPkgsCore + $pipPkgsRAG + $pipPkgsMarkItDown + $pipPkgsChartGallery
-
-    Write-Host '  Installing pip packages (ML + RAG + MarkItDown)...' -ForegroundColor White
-    Write-Log "Python packages to install: $($pipPkgs -join ', ')"
-    try {
-        & $PythonExePath -m pip install --quiet --upgrade $pipPkgs 2>&1 | ForEach-Object { Write-Log "  pip: $_" }
-        Write-Log 'Python packages installed'
-        Write-Host '  Python packages installed.' -ForegroundColor Green
-    } catch {
-        Write-Log "Python pip install failed: $_" -Level WARN
-        Write-Host '  Python package installation failed. You can install manually: pip install openai' -ForegroundColor Yellow
-        $script:HasWarnings = $true
-    }
-
-    return $true
+# NEVEN no instala paquetes de Python. Solo informa que paquetes usan las funciones P.* y como instalarlos.
+function Get-PythonPackageList {
+    @('scikit-learn','numpy','PyPDF2','python-docx','folium','duckdb',
+      'fastembed','pyyaml','pdfplumber','pymupdf','httpx','openai',
+      'markitdown[pdf,docx,xlsx,pptx,xls]','ebooklib',
+      'matplotlib','plotly','seaborn','pandas','Pillow','scipy','altair')
 }
-
+function Write-PythonPackagesNotice {
+    param([Parameter(Mandatory)][string]$PythonExePath)
+    $pkgs = Get-PythonPackageList
+    $pipStr = ($pkgs | ForEach-Object { if ($_ -match '\[') { "`"$_`"" } else { $_ } }) -join ' '
+    Write-Log "NEVEN does not install Python packages (user action). The Python functions and Studio use: $($pkgs -join ', ')"
+    Write-Host '  Python: NEVEN no instala paquetes de Python. Cada funcion usa solo los que necesita; si falta' -ForegroundColor Cyan
+    Write-Host '     uno, la celda muestra el nombre del paquete y el comando. Para instalar uno desde Excel:' -ForegroundColor Cyan
+    Write-Host '       =P.Instalar("scikit-learn")  (varios separados por espacio)' -ForegroundColor White
+    Write-Host '     Para instalar todos de una vez desde una consola:' -ForegroundColor Cyan
+    Write-Host "       `"$PythonExePath`" -m pip install $pipStr" -ForegroundColor White
+    Write-Host '     =P.Paquetes() lista lo instalado.' -ForegroundColor Cyan
+    Write-Log "To install them yourself: `"$PythonExePath`" -m pip install $pipStr  (or =P.Instalar(`"pkg`") from a cell)"
+}
 # ============================================================
 #  LM Studio Detection and Setup
 # ============================================================
@@ -2457,26 +2344,18 @@ else                   { Write-Log 'Python not found' -Level WARN }
 if ($lmStudioInfo.Found) { Write-Log "LM Studio $($lmStudioInfo.Version) at $($lmStudioInfo.Path)" }
 else                      { Write-Log 'LM Studio not found (AI Assistant optional)' -Level WARN }
 
-# Ensure pip is available (required for =P.instalar() to work)
+# pip: solo se comprueba. NEVEN no instala nada en el Python del usuario (=P.Instalar necesita pip).
 if ($pythonInfo.Found -and $pythonInfo.Path) {
     $pythonExe = Join-Path $pythonInfo.Path 'python.exe'
     $pipCheck = & $pythonExe -m pip --version 2>&1
     if ($LASTEXITCODE -ne 0) {
-        Write-Host '  Installing pip (required for package management)...' -ForegroundColor Yellow
-        & $pythonExe -m ensurepip --upgrade 2>$null
-        if ($LASTEXITCODE -eq 0) {
-            Write-Log 'pip installed successfully via ensurepip'
-            Write-Host '  [OK] pip installed' -ForegroundColor Green
-        } else {
-            Write-Log 'Failed to install pip via ensurepip' -Level WARN
-            Write-Host '  [!!] Could not install pip automatically. Run: python -m ensurepip --upgrade' -ForegroundColor Yellow
-        }
+        Write-Log 'pip not available in the detected Python' -Level WARN
+        Write-Host '  [!!] pip no esta disponible en este Python (=P.Instalar lo necesita). Para habilitarlo, ejecute usted:' -ForegroundColor Yellow
+        Write-Host "       `"$pythonExe`" -m ensurepip --upgrade" -ForegroundColor White
     } else {
         Write-Log "pip already available: $($pipCheck.ToString().Trim())"
     }
-}
-
-# --- Phase 3: File Deployment ---
+}# --- Phase 3: File Deployment ---
 Write-Host ''
 Write-Host '  Phase 3: Deploying files...' -ForegroundColor White
 $deployOk = Install-NEVENFiles -TargetDir $choices.InstallDir -SourceDir $DistDir -IsUpdate $choices.IsUpdate
@@ -2658,17 +2537,12 @@ if (Test-Path $srcPromptsDir) {
     Write-Log 'Prompts source directory not found - skipping AI prompt deployment' -Level WARN
 }
 
-if ($choices.InstallRPackages -and $rInfo.Found) {
-    $rscriptExe = Join-Path $rInfo.Path 'bin\Rscript.exe'
-    Install-RPackages -RscriptPath $rscriptExe
+# R packages: NEVEN no los instala; solo se informa al usuario.
+if ($rInfo.Found) {
+    Write-RPackagesNotice
 } else {
-    if (-not $rInfo.Found) {
-        Write-Log 'R not available - skipping R package installation'
-    } else {
-        Write-Log 'R package installation skipped by user'
-    }
+    Write-Log 'R not available - no R package notice'
 }
-
 # Julia packages: NEVEN no los instala; solo se informa al usuario.
 if ($juliaInfo.Found -and $juliaInfo.Adequate) {
     Write-JuliaPackagesNotice
@@ -2676,19 +2550,18 @@ if ($juliaInfo.Found -and $juliaInfo.Adequate) {
     Write-Log 'Julia not available - no Julia package notice'
 }
 
-# Python packages (openai for AI functions)
+# Python packages: NEVEN no los instala; solo se informa al usuario.
 if ($pythonInfo.Found -and $pythonInfo.Adequate) {
     $pythonExe = Join-Path $pythonInfo.Path 'python.exe'
     if (-not (Test-Path $pythonExe)) {
         $pythonExe = (Get-Command python -ErrorAction SilentlyContinue).Source
     }
     if ($pythonExe -and (Test-Path $pythonExe)) {
-        Install-PythonPackages -PythonExePath $pythonExe
+        Write-PythonPackagesNotice -PythonExePath $pythonExe
     }
 } else {
-    Write-Log 'Python not available - skipping Python package installation'
+    Write-Log 'Python not available - no Python package notice'
 }
-
 if ($choices.CreateShortcut) {
     New-DesktopShortcut -XllPath $xllPath
     New-StudioShortcut  -InstallDir $choices.InstallDir

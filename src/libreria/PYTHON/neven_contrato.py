@@ -16,12 +16,21 @@ def _err(motor, proc, mensaje):
     """Texto de error de entrada (D5): una linea, maximo 300 caracteres."""
     s = " ".join("#NEVEN! {}.{}: {}".format(motor, proc, mensaje).split())
     return s if len(s) <= 300 else s[:297] + "..."
+_PIP_NOMBRES = {"sklearn": "scikit-learn", "PIL": "Pillow", "fitz": "pymupdf", "docx": "python-docx", "yaml": "pyyaml", "PyPDF2": "PyPDF2"}
+def _falta_paquete(motor, proc, e):
+    """Modulo ausente: el mensaje nombra el paquete y el comando (NEVEN no instala paquetes)."""
+    modulo = (getattr(e, "name", None) or str(e)).split(".")[0]
+    pip = _PIP_NOMBRES.get(modulo, modulo)
+    return _err(motor, proc, "falta el paquete '{}'. Ejecute en una celda: =P.Instalar(\"{}\")".format(pip, pip))
 def _ejecutar(motor, proc, f):
     """Ejecuta f(): un error de entrada vuelve como texto; otro fallo vuelve como 'error interno' y va completo a stderr."""
     try:
         return f()
     except NevenError as e:
         return _err(motor, proc, str(e))
+    except ModuleNotFoundError as e:
+        print("NEVEN {}.{}: {}".format(motor, proc, traceback.format_exc()), file=sys.stderr)
+        return _falta_paquete(motor, proc, e)
     except Exception as e:
         print("NEVEN {}.{}: {}".format(motor, proc, traceback.format_exc()), file=sys.stderr)
         primera = (str(e).splitlines() or [type(e).__name__])[0]

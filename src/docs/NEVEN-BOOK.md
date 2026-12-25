@@ -1625,7 +1625,7 @@ class MockEngineBackend : public IEngineBackend {
 Install-NEVEN.exe
 ```
 
-El instalador hace: 1. Detecta R, Julia, Python y Excel automáticamente 2. Pregunta directorio de instalación (default: `C:\NEVEN\`) 3. Copia binarios y configs 4. Registra XLL en Excel: `%APPDATA%\Microsoft\AddIns\NEVEN64.xll` 5. Registra Ribbon COM: `regsvr32 NEVENRibbon.dll` 6. Crea `%USERPROFILE%\Documents\NEVEN\functions\` con ejemplos 7. Instala paquetes R necesarios: `install.packages(c("jsonlite","plotly","ggplot2","stargazer",...))` 8. Verifica: `=NEVEN.r("1+1")` → 2
+El instalador hace: 1. Detecta R, Julia, Python y Excel automáticamente 2. Pregunta directorio de instalación (default: `C:\NEVEN\`) 3. Copia binarios y configs 4. Registra XLL en Excel: `%APPDATA%\Microsoft\AddIns\NEVEN64.xll` 5. Registra Ribbon COM: `regsvr32 NEVENRibbon.dll` 6. Crea `%USERPROFILE%\Documents\NEVEN\functions\` con ejemplos 7. Muestra los paquetes de R y Python que usan las funciones y los comandos para instalarlos (`=R.Instalar("pkg")`, `=P.Instalar("pkg")`); NEVEN no instala paquetes 8. Verifica: `=NEVEN.r("1+1")` → 2
 
 ### 22.3 Despliegue manual de archivos editados
 
