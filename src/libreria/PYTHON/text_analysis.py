@@ -51,11 +51,7 @@ def _extract_pdf(path):
     try:
         import PyPDF2
     except ImportError:
-        # Intentar instalar
-        python_exe = _get_python_exe()
-        subprocess.run([python_exe, "-m", "pip", "install", "PyPDF2", "--quiet"],
-                       capture_output=True, timeout=60)
-        import PyPDF2
+        raise ImportError("falta el paquete 'PyPDF2'. Ejecute en una celda: =P.Instalar(\"PyPDF2\")")
 
     text = ""
     with open(path, "rb") as f:
@@ -72,10 +68,7 @@ def _extract_docx(path):
     try:
         import docx
     except ImportError:
-        python_exe = _get_python_exe()
-        subprocess.run([python_exe, "-m", "pip", "install", "python-docx", "--quiet"],
-                       capture_output=True, timeout=60)
-        import docx
+        raise ImportError("falta el paquete 'python-docx'. Ejecute en una celda: =P.Instalar(\"python-docx\")")
 
     doc = docx.Document(path)
     text = "\n".join([p.text for p in doc.paragraphs if p.text.strip()])
@@ -121,7 +114,7 @@ def _get_text(input_data):
 def LeerPDF(ruta):
     """Extrae texto completo de un archivo PDF.
     
-    Retorna el texto como string. Instala PyPDF2 automÃ¡ticamente si es necesario.
+    Retorna el texto como string. Requiere PyPDF2; si falta, devuelve el comando =P.Instalar.
     """
     path = str(ruta).strip().strip('"')
     if not os.path.isfile(path):
@@ -138,7 +131,7 @@ def LeerPDF(ruta):
 def LeerDOCX(ruta):
     """Extrae texto completo de un archivo DOCX.
     
-    Retorna el texto como string. Instala python-docx automÃ¡ticamente si es necesario.
+    Retorna el texto como string. Requiere python-docx; si falta, devuelve el comando =P.Instalar.
     """
     path = str(ruta).strip().strip('"')
     if not os.path.isfile(path):

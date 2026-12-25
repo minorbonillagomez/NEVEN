@@ -65,3 +65,17 @@ def test_el_aviso_da_los_comandos_del_usuario():
     text = (INSTALL_DIR / "Install-NEVEN.ps1").read_text(encoding="utf-8", errors="replace")
     assert '=R.Instalar(' in text and '=P.Instalar(' in text
     assert "Rscript -e" in text and "-m pip install" in text
+
+def test_libreria_python_no_instala_paquetes_salvo_package_manager():
+    """Las funciones P.* no pueden hacer pip install por su cuenta: devuelven el comando =P.Instalar.
+    Solo package_manager.py (implementacion de P.Instalar, accion del usuario) puede invocar pip install."""
+    pydir = INSTALL_DIR.parent / "libreria" / "PYTHON"
+    files = [p for p in pydir.glob("*.py") if p.name != "package_manager.py"]
+    assert files
+    bad = []
+    pat = re.compile(r"""["']pip["']\s*,\s*["']install["']|\bpip3?\s+install\b.*subprocess|-m\s+pip\s+install""", re.I)
+    for p in files:
+        for n, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            if pat.search(line) and not line.lstrip().startswith("#"):
+                bad.append(f"{p.name}:{n}: {line.strip()}")
+    assert not bad, "pip install fuera de package_manager.py:\n" + "\n".join(bad)
