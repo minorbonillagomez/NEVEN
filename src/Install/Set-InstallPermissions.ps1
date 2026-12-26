@@ -94,6 +94,9 @@ $script:DataDirs = @(
     @{ Path = 'crashes';       Reason = 'volcados del CrashHandler' }
     @{ Path = 'user-charts';   Reason = 'graficos que el usuario guarda desde Studio' }
     @{ Path = 'bridge';        Reason = 'canal de ficheros entre el TaskPane y el XLL' }
+    @{ Path = 'uploads';       Reason = 'el servidor de audiolibros guarda aqui los archivos que sube el usuario (create_app)' }
+    @{ Path = 'output';        Reason = 'el servidor de audiolibros escribe aqui los M4B, el markdown y la carpeta temp' }
+    @{ Path = 'models';        Reason = 'Piper descarga aqui los modelos de voz (.onnx) la primera vez' }
 )
 
 # Ficheros de la clase datos. Reciben (RX,W) y no (M): escribirlos es abrirlos en
@@ -105,6 +108,7 @@ $script:DataFiles = @(
     @{ Path = 'install.log';                Reason = '-ConfigureOnly reabre el log de la instalacion' }
     @{ Path = 'packages-status-cache.json'; Reason = 'cache de estado de paquetes del package_manager_service' }
     @{ Path = 'neven.log';                  Reason = 'log del package_manager_service' }
+    @{ Path = 'audiobook-server.log';       Reason = '_handle_audiobook_start abre este log con open(...,wb) en la raiz (NEVEN_LOG_DIR por defecto C:\NEVEN); no es opcional' }
 )
 
 # Lo que sigue expuesto despues de endurecer. Se imprime siempre, porque la
@@ -577,6 +581,7 @@ function New-DataClassPath {
     $seeds = @(
         @{ Path = 'packages-status-cache.json'; Content = '{}' }
         @{ Path = 'neven.log';                  Content = '' }
+        @{ Path = 'audiobook-server.log';       Content = '' }
     )
     foreach ($seed in $seeds) {
         $path = Join-Path $Root $seed.Path

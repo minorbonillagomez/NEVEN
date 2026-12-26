@@ -1,80 +1,76 @@
-# NEVEM Studio 🎧
+# NEVEN Audiobook
 
-**Generador de Audiolibros Local** - Convierte EPUB y PDF a M4B con síntesis de voz neural.
+Generador de audiolibros de NEVEN Studio. Convierte EPUB y PDF a M4B con capítulos navegables y portada, usando síntesis de voz. Studio arranca este servidor desde el botón Audiobook.
 
-## ✨ Características
+## Características
 
-- 📖 Parseo inteligente de EPUB y PDF con detección de capítulos
-- 🎤 TTS local usando voces de Windows (Sabina, Raul, David, Zira)
-- 📦 Empaquetado M4B con capítulos navegables y portada
-- 🔒 100% offline - sin dependencias de nube
-- ⚡ Procesamiento paralelo por capítulos
+- Parseo de EPUB y PDF con detección de capítulos.
+- Voces de Windows (SAPI) sin conexión: Sabina, Raúl, David, Zira u otras que tenga instaladas.
+- Empaquetado M4B con capítulos navegables y portada.
+- Procesamiento por capítulos.
 
-## 🚀 Uso Rápido
+## Qué usa Internet y qué no
 
-```batch
-# Convertir un EPUB
-run.bat mi_libro.epub
+- Las voces de Windows (SAPI) funcionan sin conexión.
+- Edge TTS usa el servicio en la nube de Microsoft.
+- Piper descarga su modelo de voz de Hugging Face la primera vez que se usa.
+- Argos Translate descarga sus modelos de traducción.
+- DeepL es un servicio en la nube y necesita su clave.
 
-# Convertir un PDF a una carpeta específica
-run.bat documento.pdf C:\Mis_Audiolibros
-```
+## Dependencias
 
-## 📁 Estructura del Proyecto
+NEVEN no instala estos paquetes. Los instala el usuario con su Python.
 
-```
-NEVEM_STUDIO/
-├── src/
-│   ├── parser/        # Parsers EPUB y PDF
-│   ├── tts/           # Motor TTS (Windows SAPI)
-│   ├── muxer/         # FFmpeg wrapper para M4B
-│   ├── server/        # Servidor HTTP + QR (próximamente)
-│   ├── gui/           # Interfaz gráfica (próximamente)
-│   └── pipeline.py    # Orquestador principal
-├── models/            # Modelos TTS adicionales (Piper, Kokoro)
-├── output/            # Audiolibros generados
-├── temp/              # Archivos temporales
-├── venv/              # Entorno virtual Python
-└── run.bat            # Script de ejecución
-```
-
-## 🔧 Dependencias
-
-- **Python 3.12+**
-- **FFmpeg** (instalado vía `winget install FFmpeg`)
-- **Windows 11** con voces TTS instaladas
-
-### Paquetes Python
+Obligatorios (Python 3.12):
 
 ```
-ebooklib      # Parser EPUB
-PyMuPDF       # Parser PDF
-pyttsx3       # Windows SAPI TTS
-flask         # Servidor HTTP
-qrcode        # Generador de QR
-Pillow        # Procesamiento de imágenes
+flask ebooklib lxml PyMuPDF markitdown pyttsx3 edge-tts
 ```
 
-## 🎯 Roadmap
+Opcionales, según la función:
 
-- [x] Parser EPUB con extracción de capítulos
-- [x] Parser PDF con detección heurística
-- [x] Motor TTS con Windows SAPI
-- [x] Muxer FFmpeg para M4B
-- [x] Pipeline CLI funcional
-- [ ] Integración Piper TTS (voces neurales)
-- [ ] Servidor HTTP con código QR
-- [ ] GUI con PySide6/Tauri
-- [ ] App Android (Nevem Player)
+```
+qrcode         # código QR para descargar el M4B desde el teléfono
+piper-tts      # voz neural sin conexión
+argostranslate # traducción sin conexión
+deepl          # traducción con el servicio DeepL
+marker-pdf     # OCR y PDF complejos (pesado)
+```
 
-## 📱 Companion App
+Comando para una consola (el usuario lo ejecuta):
 
-**Nevem Player** (Android) - Reproductor de audiolibros M4B con:
-- Navegación por capítulos nativos
-- Auto-rewind inteligente
-- Sleep timer con shake-to-reset
-- Biblioteca visual con portadas verticales
+```
+python -m pip install flask ebooklib lxml PyMuPDF markitdown pyttsx3 edge-tts
+```
+
+Desde Excel: `=P.Instalar("flask ebooklib lxml PyMuPDF markitdown pyttsx3 edge-tts")`.
+
+Además:
+
+- **FFmpeg**, obligatorio para generar el M4B: `winget install Gyan.FFmpeg`. El servidor lo busca en el PATH y en la carpeta de paquetes de WinGet.
+- **Voces de Windows** instaladas (Windows 11).
+
+`requirements.txt` documenta la misma lista; ningún instalador de NEVEN lo ejecuta.
+
+## Estructura
+
+```
+Audiobook/
+├── neven_audiobook_server.py  # servidor Flask que Studio arranca
+├── pipeline.py                # orquestador principal
+├── api/                       # rutas HTTP
+├── parsers/                   # EPUB, PDF, Markdown, Marker
+├── tts/                       # motores de voz (Windows, Edge, Piper)
+├── translator/                # traducción (Argos, DeepL)
+├── muxer/                     # FFmpeg para el M4B
+└── server/                    # servidor HTTP anterior
+```
+
+Carpetas de trabajo que crea el servidor junto a `Audiobook\`: `uploads`, `output` y `models`.
+
+## Aplicación complementaria
+
+**Nevem Player** (Android) reproduce audiolibros M4B con navegación por capítulos nativos, retroceso automático, temporizador de sueño y biblioteca visual con portadas.
 
 ---
-
 *Parte del ecosistema NEVEN*

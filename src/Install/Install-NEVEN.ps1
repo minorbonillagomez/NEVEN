@@ -1356,6 +1356,32 @@ function Write-PythonPackagesNotice {
     Write-Host '     =P.Paquetes() lista lo instalado.' -ForegroundColor Cyan
     Write-Log "To install them yourself: `"$PythonExePath`" -m pip install $pipStr  (or =P.Instalar(`"pkg`") from a cell)"
 }
+# NEVEN no instala nada para el Audiobook (boton de Studio). Solo dice que necesita y como lo instala el usuario.
+function Write-AudiobookNotice {
+    param([Parameter(Mandatory)][string]$PythonExePath)
+    $required = 'flask ebooklib lxml PyMuPDF markitdown pyttsx3 edge-tts'
+    $optional = 'qrcode piper-tts argostranslate deepl marker-pdf'
+    Write-Log "NEVEN does not install Audiobook dependencies (user action). Required Python packages: $required. Optional: $optional, PyYAML (Chart Gallery). FFmpeg is required for M4B."
+    Write-Host '  Audiobook: NEVEN no instala sus dependencias. El boton Audiobook de Studio necesita estos paquetes de Python:' -ForegroundColor Cyan
+    Write-Host "       $required" -ForegroundColor White
+    Write-Host '     Opcionales segun la funcion: qrcode (codigo QR), piper-tts (voz sin conexion), argostranslate y deepl' -ForegroundColor Cyan
+    Write-Host '     (traduccion), marker-pdf (OCR de PDF, pesado) y PyYAML (Galeria de graficos).' -ForegroundColor Cyan
+    Write-Host '     Desde una consola:' -ForegroundColor Cyan
+    Write-Host "       `"$PythonExePath`" -m pip install $required" -ForegroundColor White
+    Write-Host "       `"$PythonExePath`" -m pip install $optional pyyaml" -ForegroundColor White
+    Write-Host '     Desde Excel:  =P.Instalar("flask ebooklib lxml PyMuPDF markitdown pyttsx3 edge-tts")' -ForegroundColor White
+    Write-Host '     Para generar el M4B hace falta FFmpeg; lo instala el usuario:  winget install Gyan.FFmpeg' -ForegroundColor Cyan
+    $ffmpeg = Get-Command ffmpeg -ErrorAction SilentlyContinue
+    if ($ffmpeg) {
+        Write-Host "     FFmpeg detectado: $($ffmpeg.Source)" -ForegroundColor Green
+        Write-Log "FFmpeg detected: $($ffmpeg.Source)"
+    } else {
+        Write-Host '     FFmpeg no se detecto en el PATH (el Audiobook lo busca tambien en la carpeta de WinGet).' -ForegroundColor Yellow
+        Write-Log 'FFmpeg not detected in PATH' -Level WARN
+    }
+    Write-Host '     Usan Internet: edge-tts, la descarga de la voz de Piper (Hugging Face) y los modelos de Argos.' -ForegroundColor Cyan
+    Write-Log "To install them yourself: `"$PythonExePath`" -m pip install $required  (or =P.Instalar(`"$required`") from a cell)"
+}
 # ============================================================
 #  LM Studio Detection and Setup
 # ============================================================
@@ -2494,6 +2520,32 @@ foreach ($skillName in @('neven-crear-funcion')) {
     }
 }
 
+# Deploy the Audiobook server (Studio starts it from <InstallDir>\Audiobook). No packages are installed here.
+$srcAudiobook = Join-Path $PSScriptRoot 'Audiobook'
+$dstAudiobook = Join-Path $choices.InstallDir 'Audiobook'
+if (Test-Path (Join-Path $srcAudiobook 'neven_audiobook_server.py')) {
+    try {
+        if (Test-Path $dstAudiobook) { Remove-Item $dstAudiobook -Recurse -Force }
+        $audiobookFiles = @(Get-ChildItem $srcAudiobook -Recurse -File | Where-Object {
+            $rel = $_.FullName.Substring($srcAudiobook.Length).TrimStart('\')
+            ($rel -notmatch '(^|\\)(__pycache__|\.pytest_cache|tests)(\\|$)') -and ($_.Name -notmatch '\.(pyc|pyo|bat)$')
+        })
+        foreach ($f in $audiobookFiles) {
+            $rel = $f.FullName.Substring($srcAudiobook.Length).TrimStart('\')
+            $dstFile = Join-Path $dstAudiobook $rel
+            $dstDir = Split-Path $dstFile -Parent
+            if (-not (Test-Path $dstDir)) { New-Item -Path $dstDir -ItemType Directory -Force | Out-Null }
+            [System.IO.File]::Copy($f.FullName, $dstFile, $true)
+        }
+        Write-Log "Deployed Audiobook ($($audiobookFiles.Count) files) to Audiobook"
+        Write-Host '   [OK] Audiobook deployed' -ForegroundColor Green
+    } catch {
+        Write-Log "Failed to deploy Audiobook: $_" -Level ERROR
+        $script:HasWarnings = $true
+    }
+} else {
+    Write-Log 'Audiobook/ not found alongside installer - skipping Audiobook deployment' -Level WARN
+}
 # Deploy examples
 $srcEjemplos = Join-Path $PSScriptRoot 'ejemplos'
 if (Test-Path $srcEjemplos) {
@@ -2558,9 +2610,11 @@ if ($pythonInfo.Found -and $pythonInfo.Adequate) {
     }
     if ($pythonExe -and (Test-Path $pythonExe)) {
         Write-PythonPackagesNotice -PythonExePath $pythonExe
+        Write-AudiobookNotice -PythonExePath $pythonExe
     }
 } else {
     Write-Log 'Python not available - no Python package notice'
+    Write-Log 'Python not available - no Audiobook notice'
 }
 if ($choices.CreateShortcut) {
     New-DesktopShortcut -XllPath $xllPath

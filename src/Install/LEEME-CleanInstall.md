@@ -29,8 +29,9 @@ El código de salida es el número de fallos (0 = todo bien). Con `-ReportPath` 
    powershell -NoProfile -ExecutionPolicy Bypass -File C:\NEVEN\Test-CleanInstall.ps1 -ReportPath "$env:USERPROFILE\neven-informe.txt"
    ```
 
-5. Abra Excel y compruebe a mano que aparece la pestaña NEVEN y que una fórmula `=NEVEN.r()` de la carpeta de ejemplos devuelve resultado (si R está instalado).
-6. Guarde el informe. Cada línea `FAIL` indica qué falta; las líneas `WARN` son avisos.
+5. Abra NEVEN Studio > Audiobook > Iniciar. En una instalación limpia, sin los paquetes de Python del Audiobook, debe aparecer el mensaje con la lista de paquetes que faltan y el comando para instalarlos (NEVEN no los instala). Instálelos y repita: el servidor debe pasar a "running". Sin FFmpeg el M4B no se genera: `winget install Gyan.FFmpeg`.
+6. Abra Excel y compruebe a mano que aparece la pestaña NEVEN y que una fórmula `=NEVEN.r()` de la carpeta de ejemplos devuelve resultado (si R está instalado).
+7. Guarde el informe. Cada línea `FAIL` indica qué falta; las líneas `WARN` son avisos.
 
 ## Opción B: máquina virtual
 

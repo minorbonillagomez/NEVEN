@@ -116,6 +116,20 @@ Agent Skills que el usuario agrega a su propio agente. La fuente es `src/skills/
   El desinstalador retira solo esa carpeta, y `skills\` únicamente si queda vacía.
 - La guía para el usuario es `COMO_USAR_CON_TU_AGENTE.md`, dentro del SKILL.
 
+## Audiobook
+El servidor de audiolibros que Studio arranca desde el botón Audiobook vive en `src/Audiobook/`.
+- `Build-Setup.ps1` y `Sync-Dist.ps1` lo copian a `Dist/Audiobook/` sin los `.bat` (scripts de desarrollo),
+  `main_server.py`, `start_server.py`, `__pycache__` ni pruebas. `Build-Setup.ps1 -ContentOnly -DistDir <carpeta>`
+  muestra qué viajaría sin compilar nada.
+- `NEVEN-Setup.nsi` e `Install-NEVEN.ps1` lo dejan en `<carpeta de NEVEN>\Audiobook\`. El desinstalador quita esa
+  carpeta y `audiobook-server.log`. Conserva `uploads`, `output` y `models`, que son datos del usuario.
+- `Set-InstallPermissions.ps1` incluye `uploads`, `output`, `models` y `audiobook-server.log` en la clase datos,
+  porque el servidor los escribe sin elevar.
+- NEVEN no instala sus paquetes ni FFmpeg. El instalador imprime la lista y el comando que el usuario ejecuta:
+  `python -m pip install flask ebooklib lxml PyMuPDF markitdown pyttsx3 edge-tts` (o `=P.Instalar("...")` desde una
+  celda) y `winget install Gyan.FFmpeg`. Opcionales: qrcode, piper-tts, argostranslate, deepl, marker-pdf.
+- Si falta el servidor o un paquete, Studio lo dice al pulsar Iniciar (`audiobook_not_installed` y
+  `audiobook_missing_packages`) en lugar de fallar sin explicación.
 ## Registro de NEVEN Studio en Office
 
 `src/TaskPane/manifest.xml` es el único manifiesto de NEVEN Studio. `Build-Setup.ps1` y

@@ -718,6 +718,41 @@ def _audiobook_log_tail(max_lines=10):
     return "\n".join(lines[-max_lines:])
 
 
+# Paquetes de Python que el servidor de audiolibros importa al arrancar: (modulo de import, nombre en pip).
+# Se comprobo que `import api.routes` falla si falta cualquiera de ellos. Los opcionales (qrcode, piper,
+# argostranslate, deepl, marker) se importan solo al usarse y no estan aqui.
+_AUDIOBOOK_REQUIRED_MODULES = [
+    ("flask", "flask"),
+    ("ebooklib", "ebooklib"),
+    ("lxml", "lxml"),
+    ("fitz", "PyMuPDF"),
+    ("markitdown", "markitdown"),
+    ("pyttsx3", "pyttsx3"),
+    ("edge_tts", "edge-tts"),
+]
+def _audiobook_missing_packages():
+    """Nombres pip de los paquetes obligatorios que faltan en el interprete (sys.executable) que lanzara el hijo."""
+    import importlib.util
+    missing = []
+    for module, pip_name in _AUDIOBOOK_REQUIRED_MODULES:
+        try:
+            found = importlib.util.find_spec(module) is not None
+        except (ImportError, ValueError):
+            found = False
+        if not found:
+            missing.append(pip_name)
+    return missing
+def _audiobook_server_path():
+    audiobook_dir = _config.get("audiobookDir", r"C:\NEVEN\Audiobook")
+    return audiobook_dir, os.path.join(audiobook_dir, "neven_audiobook_server.py")
+def _audiobook_not_installed_message(audiobook_server):
+    return (f"El servidor de audiolibros no esta instalado: falta {audiobook_server}. "
+            "Reinstale NEVEN o copie la carpeta Audiobook a esa ruta.")
+def _audiobook_missing_packages_message(missing):
+    names = " ".join(missing)
+    return (f"Faltan paquetes de Python para el audiolibro: {', '.join(missing)}. "
+            f"Ejecute en una celda: =P.Instalar(\"{names}\") o en una consola: "
+            f"\"{sys.executable}\" -m pip install {names}")
 def _audiobook_state():
     """Estado en vivo del servidor de audiolibros: (state, port, detail)."""
     port = _audiobook_port()
@@ -3326,6 +3361,14 @@ class NEVENHandler(BaseHTTPRequestHandler):
     def _handle_audiobook_status(self):
         """GET /api/audiobook/status — estado en vivo del servidor de audiolibros."""
         state, port, detail = _audiobook_state()
+        if state == "not_running":
+            _, audiobook_server = _audiobook_server_path()
+            if not os.path.exists(audiobook_server):
+                state, detail = "not_installed", _audiobook_not_installed_message(audiobook_server)
+            else:
+                missing = _audiobook_missing_packages()
+                if missing:
+                    state, detail = "missing_packages", _audiobook_missing_packages_message(missing)
         self._send_json({"state": state, "port": port, "detail": detail})
 
     def _handle_audiobook_start(self):
@@ -3337,11 +3380,19 @@ class NEVENHandler(BaseHTTPRequestHandler):
         """
         global _audiobook_proc, _audiobook_log_path
         import subprocess
-        audiobook_dir = _config.get("audiobookDir", r"C:\NEVEN\Audiobook")
-        audiobook_server = os.path.join(audiobook_dir, "neven_audiobook_server.py")
+        audiobook_dir, audiobook_server = _audiobook_server_path()
         if not os.path.exists(audiobook_server):
             _log.error(f"Audiobook server not found: {audiobook_server}")
-            self._send_error_json(f"Servidor no encontrado: {audiobook_server}", 404)
+            self._send_json({
+                "status": "error", "code": "audiobook_not_installed",
+                "message": _audiobook_not_installed_message(audiobook_server)}, 404)
+            return
+        missing = _audiobook_missing_packages()
+        if missing:
+            _log.warning(f"Audiobook server not started, missing Python packages: {', '.join(missing)}")
+            self._send_json({
+                "status": "error", "code": "audiobook_missing_packages", "missing": missing,
+                "message": _audiobook_missing_packages_message(missing)}, 409)
             return
         port = _audiobook_port()
         kind, health = _audiobook_probe(port)

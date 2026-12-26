@@ -56,7 +56,7 @@ $distFiles = @(
     'packages-manifest.json', 'NEVEN Studio.vbs', 'manifest.xml', 'install-manifest.json'
 )
 $distDirs = @('functions', 'startup', 'TaskPane', 'docs', 'examples', 'ontology', 'prompts', 'libreria',
-              'skills\neven-crear-funcion')
+              'skills\neven-crear-funcion', 'Audiobook')
 
 try {
     New-Item -ItemType Directory -Path $dist -Force | Out-Null
@@ -74,6 +74,7 @@ try {
         Set-Content -Path (Join-Path $sub 'placeholder.txt') -Value 'placeholder'
     }
 
+    Set-Content -Path (Join-Path $dist 'Audiobook\neven_audiobook_server.py') -Value 'placeholder'
     # Un icono y dos BMP reales: makensis valida el formato al compilar.
     Add-Type -AssemblyName System.Drawing
     $bmp = New-Object System.Drawing.Bitmap 32, 32

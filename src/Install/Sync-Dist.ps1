@@ -21,6 +21,9 @@
 
 .PARAMETER SkillsSource
     Carpeta del repo con los SKILLS que se distribuyen al usuario. Default: ..\skills
+.PARAMETER AudiobookSource
+    Carpeta del repo con el servidor de audiolibros (Audiobook). Default: ..\Audiobook. Se copia a Dist\Audiobook
+    sin .bat, main_server.py, start_server.py, cache ni pruebas. Si no existe solo se avisa.
 .PARAMETER Force
     Sobrescribe archivos existentes sin preguntar.
 
@@ -32,6 +35,7 @@ param(
     [string]$SourceDir = 'C:\NEVEN',
     [string]$DistDir = (Join-Path $PSScriptRoot 'Dist'),
     [string]$SkillsSource = (Join-Path $PSScriptRoot '..\skills'),
+    [string]$AudiobookSource = (Join-Path $PSScriptRoot '..\Audiobook'),
     [switch]$Force
 )
 
@@ -251,6 +255,15 @@ foreach ($skill in $Skills) {
         exit 1
     }
     Copy-DirectoryFiltered -Source $src -Dest (Join-Path $DistDir "skills\$skill") -Exclude $SkillExcludePatterns
+}
+# AUDIOBOOK (carpeta Audiobook del repo -> Dist\Audiobook): servidor que Studio arranca
+Write-Host ""
+Write-Host "  === AUDIOBOOK ===" -ForegroundColor Yellow
+if (Test-Path (Join-Path $AudiobookSource 'neven_audiobook_server.py')) {
+    $AudiobookExcludePatterns = $ExcludePatterns + @('*.pyc', '*.pyo', '*.bat', 'tests', 'test_*', 'conftest.py', 'main_server.py', 'start_server.py')
+    Copy-DirectoryFiltered -Source ([System.IO.Path]::GetFullPath($AudiobookSource)) -Dest (Join-Path $DistDir 'Audiobook') -Exclude $AudiobookExcludePatterns
+} else {
+    Write-Status "Audiobook - NO EXISTE en el repo (falta neven_audiobook_server.py): $AudiobookSource" 'WARN'
 }
 # Resumen
 Write-Host ""

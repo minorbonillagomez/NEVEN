@@ -30,6 +30,10 @@
     Solo ejecuta Test-DistBinaries sobre el Dist existente y termina (codigo 0 o 1).
 .PARAMETER SkipZip
     Pobla Dist, verifica los binarios y escribe el manifiesto, pero no genera el ZIP.
+.PARAMETER ContentOnly
+    Sincroniza solo el contenido del repo a -DistDir: no copia binarios, no los verifica, no escribe
+    install-manifest.json ni genera el ZIP. Imprime el conteo de ficheros por carpeta de primer nivel de Dist
+    y termina con codigo 0. Sirve para listar lo que viajaria sin compilar.
 .EXAMPLE
     .\Build-Setup.ps1
 .EXAMPLE
@@ -47,7 +51,8 @@ param(
     [string]$BuildDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'Build'),
     [string]$DistDir = (Join-Path $PSScriptRoot 'Dist'),
     [switch]$VerifyOnly = $false,
-    [switch]$SkipZip = $false
+    [switch]$SkipZip = $false,
+    [switch]$ContentOnly = $false
 )
 
 Set-StrictMode -Version Latest
@@ -135,6 +140,39 @@ function Sync-Skill {
         }
     }
     Write-Host "  synced skill: skills/$Name/ ($count files)" -ForegroundColor Gray
+}
+# AUDIOBOOK: servidor de audiolibros que Studio arranca (<home>\Audiobook). Se copia sin los .bat (scripts de
+# desarrollo con rutas personales), sin el servidor anterior (main_server.py, start_server.py), sin cache ni pruebas.
+$audiobookExcludeDirs  = @('__pycache__', '.pytest_cache', 'tests')
+$audiobookExcludeFiles = @('*.bat', '*.pyc', '*.pyo', 'test_*', 'conftest.py', 'main_server.py', 'start_server.py', '*.orig', '*.bak', '*.log', '*.tmp')
+function Sync-Audiobook {
+    $src = Join-Path $repoRoot 'Audiobook'
+    $dst = Join-Path $distDir 'Audiobook'
+    if (-not (Test-Path (Join-Path $src 'neven_audiobook_server.py'))) {
+        throw "Audiobook no encontrado en el repo (falta neven_audiobook_server.py): $src"
+    }
+    if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
+    New-Item -ItemType Directory -Path $dst -Force | Out-Null
+    $count = 0
+    Get-ChildItem $src -Recurse -File | ForEach-Object {
+        $rel   = $_.FullName.Substring($src.Length).TrimStart('\')
+        $parts = $rel.Split('\')
+        $skip  = $false
+        if ($parts.Length -gt 1) {
+            foreach ($d in $parts[0..($parts.Length - 2)]) {
+                if ($audiobookExcludeDirs -contains $d) { $skip = $true }
+            }
+        }
+        foreach ($p in $audiobookExcludeFiles) { if ($_.Name -like $p) { $skip = $true } }
+        if (-not $skip) {
+            $dstFile = Join-Path $dst $rel
+            $dstFileDir = Split-Path $dstFile -Parent
+            if (-not (Test-Path $dstFileDir)) { New-Item -ItemType Directory -Path $dstFileDir -Force | Out-Null }
+            [System.IO.File]::Copy($_.FullName, $dstFile, $true)
+            $count++
+        }
+    }
+    Write-Host "  synced Audiobook: $count files" -ForegroundColor Gray
 }
 # Binarios que vienen de la compilacion del repo. Copy: de donde se copia a Dist\ (las copias de
 # <BuildDir>\Dist las deja el CMake de Addin). Verify: la salida de compilacion contra la que se
@@ -256,8 +294,8 @@ if (-not $SkipSync) {
     Sync-Dir  (Join-Path $repoRoot 'Install\prompts')                    (Join-Path $distDir 'prompts')
     # -- ejemplos (Dist\examples; el instalador los copia a <home>\examples) --
     Sync-Dir  (Join-Path $repoRoot 'libreria\EJEMPLOS')                (Join-Path $distDir 'examples')
-    # -- binarios de la compilacion (nunca de C:\NEVEN) --
-    Sync-Binaries
+    # -- binarios de la compilacion (nunca de C:\NEVEN); -ContentOnly no los toca --
+    if (-not $ContentOnly) { Sync-Binaries }
     # -- taskpane (HTML, JS, CSS) --
     Sync-File (Join-Path $repoRoot 'TaskPane\taskpane.html')        (Join-Path $distDir 'taskpane\taskpane.html')
     Sync-Dir  (Join-Path $repoRoot 'TaskPane')                      (Join-Path $distDir 'taskpane') '*.js'
@@ -295,6 +333,8 @@ if (-not $SkipSync) {
 
     # -- SKILLS para el agente de IA del usuario (<home>\skills\<nombre>) --
     foreach ($skill in $distSkills) { Sync-Skill $skill }
+    # -- servidor de audiolibros (<home>\Audiobook) --
+    Sync-Audiobook
     Write-Host "Sincronizacion completada." -ForegroundColor Green
 } else {
     Write-Host "`n[SkipSync] Usando Dist/ tal como esta." -ForegroundColor Yellow
@@ -303,6 +343,18 @@ if (-not $SkipSync) {
 # ────────────────────────────────────────────────────────────────────────────
 #  2. Verificar binarios, escribir el manifiesto y generar ZIP
 # ────────────────────────────────────────────────────────────────────────────
+
+if ($ContentOnly) {
+    Write-Host "`nContenido de Dist/ ($distDir), ficheros por carpeta:" -ForegroundColor Cyan
+    foreach ($d in (Get-ChildItem $distDir -Directory | Sort-Object Name)) {
+        $n = @(Get-ChildItem $d.FullName -Recurse -File).Count
+        Write-Host ("  {0,-14} {1,5}" -f $d.Name, $n)
+    }
+    $rootFiles = @(Get-ChildItem $distDir -File).Count
+    Write-Host ("  {0,-14} {1,5}" -f '(raiz)', $rootFiles)
+    Write-Host "`n[ContentOnly] Sin binarios, sin manifiesto, sin ZIP." -ForegroundColor Yellow
+    exit 0
+}
 
 $badBinaries = Test-DistBinaries
 if ($badBinaries -gt 0) {

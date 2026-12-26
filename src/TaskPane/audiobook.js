@@ -177,8 +177,9 @@
     }
     state.serverOnline = false;
     dot.style.background = '#e74c3c';
-    // Si el servidor principal conoce el motivo (puerto ocupado, fallo al arrancar), se muestra.
-    if (status && status.detail && (status.state === 'port_in_use' || status.state === 'failed')) {
+    // Si el servidor principal conoce el motivo (puerto ocupado, fallo al arrancar, falta el servidor o un paquete), se muestra.
+    if (status && status.detail && (status.state === 'port_in_use' || status.state === 'failed' ||
+        status.state === 'not_installed' || status.state === 'missing_packages')) {
       text.textContent = status.detail.split('\n')[0];
       text.title = status.detail;
     } else {

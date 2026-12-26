@@ -318,6 +318,8 @@ def studio(work, tmp_path):
     (static_dir / "taskpane.html").write_text("<html><head></head><body>x</body></html>", encoding="utf-8")
     token = root / "session.token"
     srv = _load_main_server("srv_prod01_" + tmp_path.name)
+    # El preflight de paquetes depende del Python de la maquina: estos tests no lo ejercen.
+    srv._audiobook_missing_packages = lambda: []
     port, fallback = _free_port(), _free_port()
     cfg = srv.DEFAULT_CONFIG.copy()
     cfg.update({"port": port, "fallbackPort": fallback, "staticDir": str(static_dir),
@@ -446,7 +448,8 @@ def test_start_reports_a_failed_launch_with_reason_and_exit_code(studio):
 def test_start_without_the_audiobook_script_is_a_visible_404(studio):
     studio["srv"]._config["audiobookDir"] = str(studio["root"] / "no-existe")
     status, _, raw = _studio(studio, "POST", "/api/audiobook/start", {})
-    assert status == 404 and "no encontrado" in _json(raw)["message"]
+    assert status == 404 and _json(raw)["code"] == "audiobook_not_installed"
+    assert "no-existe" in _json(raw)["message"]
 
 
 # ── 4. Autenticacion con servidor real ────────────────────────────────────────

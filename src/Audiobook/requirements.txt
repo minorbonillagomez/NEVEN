@@ -1,11 +1,19 @@
 ﻿# NEVEN Audiobook - Dependencias Python
+# Documentacion: ningun instalador de NEVEN ejecuta este fichero. El usuario instala lo que necesite.
+# FFmpeg (winget install Gyan.FFmpeg) tambien es obligatorio para generar el M4B.
+
+# Obligatorios
+flask>=3.0.0
 ebooklib>=0.18
+lxml
 PyMuPDF>=1.24.0
+markitdown
 pyttsx3>=2.90
 edge-tts>=6.1.0
-flask>=3.0.0
-flask-cors>=4.0.0
-qrcode>=7.4
-Pillow>=10.0.0
-deep-translator>=1.11.0
-argostranslate>=1.9.0
+
+# Opcionales
+# qrcode>=7.4          # codigo QR de descarga
+# piper-tts            # voz neural sin conexion
+# argostranslate>=1.9.0  # traduccion sin conexion
+# deepl                # traduccion con DeepL
+# marker-pdf           # OCR y PDF complejos (pesado)

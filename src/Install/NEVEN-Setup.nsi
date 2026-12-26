@@ -176,6 +176,11 @@ permissions_probe_done:
     ; son del usuario y ni se tocan aqui ni las retira el desinstalador.
     SetOutPath "$INSTDIR\skills\neven-crear-funcion"
     File /r /x "__pycache__" /x "*.pyc" /x "*.pyo" /x "tests" /x "test_*" /x "conftest.py" "Dist\skills\neven-crear-funcion\*.*"
+    ; Servidor de audiolibros que Studio arranca (boton Audiobook). El instalador no instala sus paquetes de
+    ; Python ni FFmpeg. Sus carpetas de trabajo (uploads, output, models) las crea el servidor o
+    ; Set-InstallPermissions.ps1; no viajan aqui.
+    SetOutPath "$INSTDIR\Audiobook"
+    File /r /x "__pycache__" /x "*.pyc" /x "*.pyo" /x "tests" /x "*.bat" "Dist\Audiobook\*.*"
     
     ; Create additional directories
     CreateDirectory "$INSTDIR\graphics"
@@ -399,11 +404,13 @@ taskpane_unregister_done:
     ; Solo el SKILL que instalo NEVEN; skills\ se quita unicamente si queda vacia (puede tener skills del usuario).
     RMDir /r "$INSTDIR\skills\neven-crear-funcion"
     RMDir "$INSTDIR\skills"
+    RMDir /r "$INSTDIR\Audiobook"
+    Delete "$INSTDIR\audiobook-server.log"
     RMDir "$INSTDIR\catalog"
     RMDir /r "$INSTDIR\temp"
     RMDir /r "$INSTDIR\logs"
     
-    ; Keep user directories (functions, graphics, notebooks) - let user delete manually
+    ; Keep user directories (functions, graphics, notebooks, uploads, output, models) - let user delete manually
     
     ; Try to remove install dir (will fail if user files exist - that's OK)
     RMDir "$INSTDIR"

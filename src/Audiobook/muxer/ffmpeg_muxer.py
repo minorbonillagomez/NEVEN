@@ -52,8 +52,6 @@ class FFmpegMuxer:
             # Intentar rutas comunes en Windows
             home = os.path.expanduser("~")
             common_paths = [
-                # WinGet installation
-                os.path.join(home, r"AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffmpeg.exe"),
                 # Buscar en WinGet packages dinámicamente
                 *self._find_winget_ffmpeg(),
                 r"C:\ffmpeg\bin\ffmpeg.exe",
@@ -64,7 +62,7 @@ class FFmpegMuxer:
                 if path and os.path.exists(path):
                     self.ffmpeg_path = path
                     return
-            raise RuntimeError("FFmpeg no encontrado. Instálalo con: winget install FFmpeg")
+            raise RuntimeError("FFmpeg no encontrado. Instálalo con: winget install Gyan.FFmpeg")
     
     def _find_winget_ffmpeg(self) -> list[str]:
         """Busca FFmpeg en los paquetes de WinGet"""
