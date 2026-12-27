@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     NEVEN Installer - Automates the full deployment of the NEVEN Excel add-in.
 

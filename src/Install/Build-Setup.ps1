@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Sincroniza archivos del repositorio a Dist/ y genera NEVEN-v2.0-Setup.zip.
 
