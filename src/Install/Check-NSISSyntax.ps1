@@ -56,7 +56,9 @@ $distFiles = @(
     'packages-manifest.json', 'NEVEN Studio.vbs', 'manifest.xml', 'install-manifest.json'
 )
 $distDirs = @('functions', 'startup', 'TaskPane', 'docs', 'examples', 'ontology', 'prompts', 'libreria',
-              'skills\neven-crear-funcion', 'Audiobook')
+              'skills\neven-crear-funcion', 'skills\citation-verification', 'skills\econometria',
+              'skills\excel-consultant', 'skills\statistical-analysis', 'skills\unslop-academic',
+              'scripts\ontology', 'Audiobook')
 
 try {
     New-Item -ItemType Directory -Path $dist -Force | Out-Null

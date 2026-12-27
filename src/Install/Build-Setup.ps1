@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Sincroniza archivos del repositorio a Dist/ y genera NEVEN-v2.0-Setup.zip.
 
@@ -108,7 +108,7 @@ function Sync-Dir {
 # SKILLS que se entregan al usuario para su propio agente de IA (Agent Skills): se copian completos a
 # Dist\skills\<nombre>, sin cache de Python ni artefactos de prueba. El destino se vacia antes para que un
 # archivo retirado del SKILL no siga viajando en el instalador.
-$distSkills        = @('neven-crear-funcion')
+$distSkills        = @('neven-crear-funcion','citation-verification','econometria','excel-consultant','statistical-analysis','unslop-academic')
 $skillExcludeDirs  = @('__pycache__', '.pytest_cache', 'tests')
 $skillExcludeFiles = @('*.pyc', '*.pyo', 'test_*', 'conftest.py', '*.orig', '*.bak', '*.log', '*.tmp')
 function Sync-Skill {
@@ -140,6 +140,26 @@ function Sync-Skill {
         }
     }
     Write-Host "  synced skill: skills/$Name/ ($count files)" -ForegroundColor Gray
+}
+# ONTOLOGIA DE GRAFICOS: Studio importa chart_handlers desde <home>\scripts\ontology (carpeta plana, ver
+# neven_http_server.py). Solo viajan los 4 modulos que /api/charts necesita; el resto de scripts\ontology
+# (add_book.py, process_wiley_*.py, convert_charts_to_jsonl.py...) son herramientas de desarrollo.
+# Los YAML de docs\ontologia\graficos viajan con el Sync-Dir recursivo de docs\ontologia.
+$chartOntologyFiles = @('chart_handlers.py', 'chart_ontology.py', 'convert_anyplot.py', '__init__.py')
+function Sync-ChartOntology {
+    $src = Join-Path $repoRoot 'scripts\ontology\ontology'
+    $dst = Join-Path $distDir 'scripts\ontology'
+    foreach ($f in $chartOntologyFiles) {
+        if (-not (Test-Path (Join-Path $src $f))) {
+            throw "Ontologia de graficos: falta $f en el repo: $src"
+        }
+    }
+    if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
+    New-Item -ItemType Directory -Path $dst -Force | Out-Null
+    foreach ($f in $chartOntologyFiles) {
+        [System.IO.File]::Copy((Join-Path $src $f), (Join-Path $dst $f), $true)
+    }
+    Write-Host "  synced chart ontology: scripts/ontology/ ($($chartOntologyFiles.Count) files)" -ForegroundColor Gray
 }
 # AUDIOBOOK: servidor de audiolibros que Studio arranca (<home>\Audiobook). Se copia sin los .bat (scripts de
 # desarrollo con rutas personales), sin el servidor anterior (main_server.py, start_server.py), sin cache ni pruebas.
@@ -333,6 +353,8 @@ if (-not $SkipSync) {
 
     # -- SKILLS para el agente de IA del usuario (<home>\skills\<nombre>) --
     foreach ($skill in $distSkills) { Sync-Skill $skill }
+    # -- modulos de la Galeria de graficos (<home>\scripts\ontology) --
+    Sync-ChartOntology
     # -- servidor de audiolibros (<home>\Audiobook) --
     Sync-Audiobook
     Write-Host "Sincronizacion completada." -ForegroundColor Green

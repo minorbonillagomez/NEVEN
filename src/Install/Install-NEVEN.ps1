@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     NEVEN Installer - Automates the full deployment of the NEVEN Excel add-in.
 
@@ -2492,7 +2492,7 @@ if (Test-Path $srcLibreria) {
 
 # Deploy the SKILLS meant for the user's own AI agent (Agent Skills format) -> <InstallDir>\skills\<name>.
 # Only NEVEN-owned folders are replaced; any other folder under skills\ belongs to the user.
-foreach ($skillName in @('neven-crear-funcion')) {
+foreach ($skillName in @('neven-crear-funcion','citation-verification','econometria','excel-consultant','statistical-analysis','unslop-academic')) {
     $srcSkill = Join-Path $PSScriptRoot "skills\$skillName"
     $dstSkill = Join-Path $choices.InstallDir "skills\$skillName"
     if (Test-Path (Join-Path $srcSkill 'SKILL.md')) {
@@ -2510,7 +2510,11 @@ foreach ($skillName in @('neven-crear-funcion')) {
                 [System.IO.File]::Copy($f.FullName, $dstFile, $true)
             }
             Write-Log "Deployed SKILL $skillName ($($skillFiles.Count) files) to skills/$skillName"
-            Write-Host "   [OK] SKILL $skillName deployed (see COMO_USAR_CON_TU_AGENTE.md)" -ForegroundColor Green
+            if ($skillName -eq 'neven-crear-funcion') {
+                Write-Host "   [OK] SKILL $skillName deployed (see COMO_USAR_CON_TU_AGENTE.md)" -ForegroundColor Green
+            } else {
+                Write-Host "   [OK] SKILL $skillName deployed (used by Studio)" -ForegroundColor Green
+            }
         } catch {
             Write-Log "Failed to deploy SKILL ${skillName}: $_" -Level ERROR
             $script:HasWarnings = $true
@@ -2520,6 +2524,27 @@ foreach ($skillName in @('neven-crear-funcion')) {
     }
 }
 
+# Deploy the Chart Gallery modules (Studio imports chart_handlers from <InstallDir>\scripts\ontology). The YAML
+# files come with docs\ontologia\graficos. No packages are installed here (the Gallery needs PyYAML, user action).
+$srcChartOnt = Join-Path $PSScriptRoot 'scripts\ontology'
+$dstChartOnt = Join-Path $choices.InstallDir 'scripts\ontology'
+if (Test-Path (Join-Path $srcChartOnt 'chart_handlers.py')) {
+    try {
+        if (Test-Path $dstChartOnt) { Remove-Item $dstChartOnt -Recurse -Force }
+        New-Item -Path $dstChartOnt -ItemType Directory -Force | Out-Null
+        $chartFiles = @(Get-ChildItem $srcChartOnt -File)
+        foreach ($f in $chartFiles) {
+            [System.IO.File]::Copy($f.FullName, (Join-Path $dstChartOnt $f.Name), $true)
+        }
+        Write-Log "Deployed Chart Gallery modules ($($chartFiles.Count) files) to scripts/ontology"
+        Write-Host '   [OK] Chart Gallery modules deployed (scripts\ontology)' -ForegroundColor Green
+    } catch {
+        Write-Log "Failed to deploy Chart Gallery modules: $_" -Level ERROR
+        $script:HasWarnings = $true
+    }
+} else {
+    Write-Log 'scripts/ontology not found alongside installer - skipping Chart Gallery modules' -Level WARN
+}
 # Deploy the Audiobook server (Studio starts it from <InstallDir>\Audiobook). No packages are installed here.
 $srcAudiobook = Join-Path $PSScriptRoot 'Audiobook'
 $dstAudiobook = Join-Path $choices.InstallDir 'Audiobook'

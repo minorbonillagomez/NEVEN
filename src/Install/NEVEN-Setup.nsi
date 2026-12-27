@@ -171,11 +171,25 @@ permissions_probe_done:
     
     SetOutPath "$INSTDIR\libreria"
     File /r "Dist\libreria\*.*"
-    ; SKILL para el agente de IA del usuario (formato Agent Skills), junto con su guia
-    ; COMO_USAR_CON_TU_AGENTE.md. Solo la carpeta de este SKILL: otras carpetas de $INSTDIR\skills
-    ; son del usuario y ni se tocan aqui ni las retira el desinstalador.
+    ; SKILLS de NEVEN (formato Agent Skills). neven-crear-funcion es para el agente del usuario e incluye su guia
+    ; COMO_USAR_CON_TU_AGENTE.md; los otros 5 los usan el Profesor de Economia y el Excel Consultant de Studio.
+    ; Solo las carpetas de estos SKILLS: otras carpetas de $INSTDIR\skills son del usuario y ni se tocan aqui
+    ; ni las retira el desinstalador.
     SetOutPath "$INSTDIR\skills\neven-crear-funcion"
     File /r /x "__pycache__" /x "*.pyc" /x "*.pyo" /x "tests" /x "test_*" /x "conftest.py" "Dist\skills\neven-crear-funcion\*.*"
+    SetOutPath "$INSTDIR\skills\citation-verification"
+    File /r /x "__pycache__" /x "*.pyc" /x "*.pyo" /x "tests" /x "test_*" /x "conftest.py" "Dist\skills\citation-verification\*.*"
+    SetOutPath "$INSTDIR\skills\econometria"
+    File /r /x "__pycache__" /x "*.pyc" /x "*.pyo" /x "tests" /x "test_*" /x "conftest.py" "Dist\skills\econometria\*.*"
+    SetOutPath "$INSTDIR\skills\excel-consultant"
+    File /r /x "__pycache__" /x "*.pyc" /x "*.pyo" /x "tests" /x "test_*" /x "conftest.py" "Dist\skills\excel-consultant\*.*"
+    SetOutPath "$INSTDIR\skills\statistical-analysis"
+    File /r /x "__pycache__" /x "*.pyc" /x "*.pyo" /x "tests" /x "test_*" /x "conftest.py" "Dist\skills\statistical-analysis\*.*"
+    SetOutPath "$INSTDIR\skills\unslop-academic"
+    File /r /x "__pycache__" /x "*.pyc" /x "*.pyo" /x "tests" /x "test_*" /x "conftest.py" "Dist\skills\unslop-academic\*.*"
+    ; Modulos de la Galeria de graficos que importa Studio (/api/charts). Los YAML viajan dentro de docs\ontologia.
+    SetOutPath "$INSTDIR\scripts\ontology"
+    File /r "Dist\scripts\ontology\*.*"
     ; Servidor de audiolibros que Studio arranca (boton Audiobook). El instalador no instala sus paquetes de
     ; Python ni FFmpeg. Sus carpetas de trabajo (uploads, output, models) las crea el servidor o
     ; Set-InstallPermissions.ps1; no viajan aqui.
@@ -401,9 +415,16 @@ taskpane_unregister_done:
     RMDir /r "$INSTDIR\ontology"
     RMDir /r "$INSTDIR\prompts"
     RMDir /r "$INSTDIR\libreria"
-    ; Solo el SKILL que instalo NEVEN; skills\ se quita unicamente si queda vacia (puede tener skills del usuario).
+    ; Solo los SKILLS que instalo NEVEN; skills\ se quita unicamente si queda vacia (puede tener skills del usuario).
     RMDir /r "$INSTDIR\skills\neven-crear-funcion"
+    RMDir /r "$INSTDIR\skills\citation-verification"
+    RMDir /r "$INSTDIR\skills\econometria"
+    RMDir /r "$INSTDIR\skills\excel-consultant"
+    RMDir /r "$INSTDIR\skills\statistical-analysis"
+    RMDir /r "$INSTDIR\skills\unslop-academic"
     RMDir "$INSTDIR\skills"
+    RMDir /r "$INSTDIR\scripts\ontology"
+    RMDir "$INSTDIR\scripts"
     RMDir /r "$INSTDIR\Audiobook"
     Delete "$INSTDIR\audiobook-server.log"
     RMDir "$INSTDIR\catalog"

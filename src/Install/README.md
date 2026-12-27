@@ -100,7 +100,10 @@ Dist/
 │   └── PYTHON/
 ├── prompts/                 # Templates IA
 ├── skills/                  # SKILLS para el agente de IA del usuario (Agent Skills)
-│   └── neven-crear-funcion/ # SKILL.md, references/, assets/, scripts/ y COMO_USAR_CON_TU_AGENTE.md
+│   ├── neven-crear-funcion/ # SKILL.md, references/, assets/, scripts/ y COMO_USAR_CON_TU_AGENTE.md
+│   ├── citation-verification/, econometria/, excel-consultant/,
+│   └── statistical-analysis/, unslop-academic/   # SKILLS que usa Studio (Profesor de Economía, Excel Consultant)
+├── scripts/ontology/        # chart_handlers.py, chart_ontology.py, convert_anyplot.py, __init__.py (Galería de gráficos)
 └── notebooks/               # Notebooks Pluto
 ```
 
@@ -115,6 +118,15 @@ Agent Skills que el usuario agrega a su propio agente. La fuente es `src/skills/
 - `NEVEN-Setup.nsi` e `Install-NEVEN.ps1` la dejan en `<carpeta de NEVEN>\skills\neven-crear-funcion\`.
   El desinstalador retira solo esa carpeta, y `skills\` únicamente si queda vacía.
 - La guía para el usuario es `COMO_USAR_CON_TU_AGENTE.md`, dentro del SKILL.
+- Otros 5 skills (`citation-verification`, `econometria`, `excel-consultant`, `statistical-analysis`,
+  `unslop-academic`) los usa Studio y viajan de la misma forma; el desinstalador retira cada uno por nombre.
+
+## Galería de gráficos
+
+`/api/charts/*` y la Galería de gráficos de Studio necesitan `scripts\ontology` (4 módulos: `chart_handlers.py`,
+`chart_ontology.py`, `convert_anyplot.py`, `__init__.py`; vienen de `src/scripts/ontology/ontology/`),
+`docs\ontologia\graficos` (326 YAML, de `src/docs/ontologia/graficos/`) y PyYAML, que NEVEN no instala:
+`=P.Instalar("pyyaml")`. Sin PyYAML, `/api/charts` responde una lista vacía con el motivo en `warning`.
 
 ## Audiobook
 El servidor de audiolibros que Studio arranca desde el botón Audiobook vive en `src/Audiobook/`.

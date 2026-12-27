@@ -216,8 +216,10 @@ try:
         sys.path.insert(0, _SCRIPTS_ONTOLOGY)
     from chart_handlers import handle_charts_request as _handle_charts_request  # type: ignore
     _CHART_ONTOLOGY_AVAILABLE = True
-except ImportError:
+    _CHART_ONTOLOGY_ERROR = ""
+except ImportError as _e_chart:
     _CHART_ONTOLOGY_AVAILABLE = False
+    _CHART_ONTOLOGY_ERROR = str(_e_chart)
     _handle_charts_request = None
 
 
@@ -4041,11 +4043,16 @@ class NEVENHandler(BaseHTTPRequestHandler):
             GET /api/charts/{id}/code      → Obtiene código de implementación
         """
         if not _CHART_ONTOLOGY_AVAILABLE:
+            warning = "chart_handlers not available"
+            if _CHART_ONTOLOGY_ERROR:
+                warning += ": " + _CHART_ONTOLOGY_ERROR
+                if "yaml" in _CHART_ONTOLOGY_ERROR.lower():
+                    warning += ' Ejecute en una celda: =P.Instalar("pyyaml")'
             self._send_json({
                 "status": "ok",
                 "charts": [],
                 "total": 0,
-                "warning": "chart_handlers not available"
+                "warning": warning
             })
             return
         

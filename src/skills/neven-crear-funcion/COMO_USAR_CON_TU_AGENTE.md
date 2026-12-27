@@ -18,6 +18,8 @@ C:\NEVEN\skills\neven-crear-funcion\
 
 Si instalaste NEVEN en otra carpeta, es `<carpeta de NEVEN>\skills\neven-crear-funcion`. La carpeta contiene `SKILL.md` (las instrucciones del agente), `references\`, `assets\` y `scripts\`. Copia o referencia la carpeta completa, no solo `SKILL.md`.
 
+Nota: en `C:\NEVEN\skills` también se instalan otros 5 skills que usan el Profesor de Economía y el Excel Consultant de Studio (`citation-verification`, `econometria`, `excel-consultant`, `statistical-analysis` y `unslop-academic`). No son para editar ni para agregar a tu agente.
+
 ## Requisitos
 
 - NEVEN instalado en la misma máquina donde corre tu agente. El agente lee el estado real de tu instalación (carpeta `functions`, motores detectados) y escribe archivos en tu equipo.

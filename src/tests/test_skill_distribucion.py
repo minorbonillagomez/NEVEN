@@ -95,3 +95,19 @@ def test_sync_dist_copia_el_skill_sin_cache_ni_pruebas(tmp_path):
     assert copiados == _distribuibles()
     assert "SKILL.md" in copiados and "COMO_USAR_CON_TU_AGENTE.md" in copiados
     assert not any("__pycache__" in a or a.endswith(".pyc") or "test" in os.path.basename(a) for a in copiados)
+
+_SEIS = ("neven-crear-funcion", "citation-verification", "econometria", "excel-consultant",
+         "statistical-analysis", "unslop-academic")
+
+
+@pytest.mark.parametrize("nombre", _SEIS)
+def test_los_seis_skills_estan_en_todos_los_instaladores(nombre):
+    assert nombre in _leer(_INSTALL, "Build-Setup.ps1").split("$distSkills", 2)[1].split("\n", 1)[0]
+    sync = _leer(_INSTALL, "Sync-Dist.ps1")
+    assert nombre in sync.split("$Skills = @(", 1)[1].split(")", 1)[0]
+    assert nombre in _leer(_INSTALL, "Install-NEVEN.ps1")
+    nsi = _leer(_INSTALL, "NEVEN-Setup.nsi")
+    assert 'SetOutPath "$INSTDIR\\skills\\%s"' % nombre in nsi
+    assert 'RMDir /r "$INSTDIR\\skills\\%s"' % nombre in nsi
+    assert len([l for l in nsi.splitlines() if "Dist\\skills\\%s\\" % nombre in l]) == 1
+    assert 'RMDir /r "$INSTDIR\\skills"' not in nsi

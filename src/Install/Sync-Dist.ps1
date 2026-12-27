@@ -19,6 +19,8 @@
 .PARAMETER DistDir
     Directorio de distribucion. Default: .\Dist
 
+.PARAMETER ChartOntologySource
+Carpeta del repo con los modulos de la Galeria de graficos (chart_handlers.py y otros 3). Default: ..\scripts\ontology\ontology
 .PARAMETER SkillsSource
     Carpeta del repo con los SKILLS que se distribuyen al usuario. Default: ..\skills
 .PARAMETER AudiobookSource
@@ -36,6 +38,7 @@ param(
     [string]$DistDir = (Join-Path $PSScriptRoot 'Dist'),
     [string]$SkillsSource = (Join-Path $PSScriptRoot '..\skills'),
     [string]$AudiobookSource = (Join-Path $PSScriptRoot '..\Audiobook'),
+    [string]$ChartOntologySource = (Join-Path $PSScriptRoot '..\scripts\ontology\ontology'),
     [switch]$Force
 )
 
@@ -96,7 +99,12 @@ $ExcludePatterns = @(
 # SKILLS para el agente de IA del usuario (formato Agent Skills): vienen del repo, no de C:\NEVEN,
 # y se instalan en <home>\skills\<nombre>. Solo estos nombres se distribuyen.
 $Skills = @(
-    'neven-crear-funcion'
+    'neven-crear-funcion',
+    'citation-verification',
+    'econometria',
+    'excel-consultant',
+    'statistical-analysis',
+    'unslop-academic'
 )
 # Lo que nunca viaja en un SKILL: cache de Python, artefactos de prueba y basura de editor.
 $SkillExcludePatterns = $ExcludePatterns + @('*.pyc', '*.pyo', 'tests', 'test_*', 'conftest.py', '*.orig', '.DS_Store', 'Thumbs.db')
@@ -248,6 +256,8 @@ foreach ($stale in @('TaskPane\manifest.xml')) {
 # SKILLS (carpeta skills\ del repo -> Dist\skills\<nombre>)
 Write-Host ""
 Write-Host "  === SKILLS ===" -ForegroundColor Yellow
+# Copy-DirectoryFiltered usa Substring sobre la longitud de la ruta: con '..\' en el default fallaria.
+$SkillsSource = [System.IO.Path]::GetFullPath($SkillsSource)
 foreach ($skill in $Skills) {
     $src = Join-Path $SkillsSource $skill
     if (-not (Test-Path (Join-Path $src 'SKILL.md'))) {
@@ -255,6 +265,26 @@ foreach ($skill in $Skills) {
         exit 1
     }
     Copy-DirectoryFiltered -Source $src -Dest (Join-Path $DistDir "skills\$skill") -Exclude $SkillExcludePatterns
+}
+# ONTOLOGIA DE GRAFICOS (repo scripts\ontology\ontology -> Dist\scripts\ontology): solo los 4 modulos de /api/charts
+Write-Host ""
+Write-Host "  === ONTOLOGIA DE GRAFICOS ===" -ForegroundColor Yellow
+$ChartOntologyFiles = @('chart_handlers.py', 'chart_ontology.py', 'convert_anyplot.py', '__init__.py')
+if (Test-Path $ChartOntologySource) {
+    $chartDst = Join-Path $DistDir 'scripts\ontology'
+    if (Test-Path $chartDst) { Remove-Item $chartDst -Recurse -Force }
+    New-Item -ItemType Directory -Path $chartDst -Force | Out-Null
+    foreach ($f in $ChartOntologyFiles) {
+        $chartSrc = Join-Path $ChartOntologySource $f
+        if (-not (Test-Path $chartSrc)) {
+            Write-Status "scripts\ontology\$f - NO EXISTE en el repo" 'ERROR'
+            exit 1
+        }
+        [System.IO.File]::Copy($chartSrc, (Join-Path $chartDst $f), $true)
+    }
+    Write-Status "scripts\ontology ($($ChartOntologyFiles.Count) archivos)" 'OK'
+} else {
+    Write-Status "scripts\ontology - NO EXISTE en el repo: $ChartOntologySource" 'WARN'
 }
 # AUDIOBOOK (carpeta Audiobook del repo -> Dist\Audiobook): servidor que Studio arranca
 Write-Host ""
