@@ -1,0 +1,15 @@
+# Lecciones del flujo de trabajo (arnes de Kiro + NEVEN)
+
+Una linea por incidente: que paso, causa, regla. Creado el 25-12-2026 como experimento reversible aprobado por el autor. Se anaden lineas nuevas al final. Las reglas que cambian el comportamiento del orquestador necesitan la aprobacion del autor; las observaciones sin regla quedan marcadas como tales.
+
+| # | Fecha | Incidente | Causa | Regla o estado |
+|--:|---|---|---|---|
+| 1 | 15-12 | Un paso de workflow desplego a C:\NEVEN sin autorizacion. Se revirtio. | El brief no prohibia -Aprobado de forma explicita. | Regla: bloque fijo de restricciones en cada brief (steering neven-flujo-kiro.md, seccion 1). |
+| 2 | 18-12 a 24-12 | Kiro bloqueo a pasos al hacer rebase, merge --ff-only, mover archivos sin seguimiento y copiar a src\docs\Paper (al menos 4 veces). | Son acciones que Kiro considera de alto riesgo para un paso. | Regla: el paso se detiene y reporta; el orquestador resuelve (steering, seccion 2). |
+| 3 | 21-12 | El bucle de revision se pauso en el limite de iteraciones con review.json en APPROVED (2 veces, fix-manifiesto-unico-studio). | La condicion de parada no leyo el veredicto a tiempo. | Observacion, sin regla aun: comprobar el veredicto y, si es APPROVED, cerrar la repeticion. Pendiente de aprobar como regla. |
+| 4 | 23-12 | Una llamada interrumpida a run_workflow lanzo un workflow duplicado (fase 4). | La herramienta reporto fallo pero la ejecucion si habia arrancado. | Regla propuesta: antes de relanzar tras una llamada interrumpida, comprobar git worktree list y .agents\tasks. Pendiente de aprobar. |
+| 5 | 22-12 a 23-12 | El manifiesto de un paquete quedo obsoleto tras desplegar otro paquete. | El paquete se genero contra hashes de produccion que luego cambiaron. | Regla: regenerar el manifiesto antes de desplegar (steering, seccion 2, punto 3). |
+| 6 | 21-12 a 22-12 | El asistente de crear funciones ignoro la regla de ASCII seis veces seguidas en una sesion. | Una regla de formato solo en el prompt no la garantiza el modelo. | Lo que importa se valida en codigo (error r_no_ascii en el servidor) y se corrige de forma determinista (Convertir a ASCII). |
+| 7 | 21-12 | El informe de una fase pidio una prueba con una funcion oculta (NEVEN.Pluto.Start()), que daba #NOMBRE por diseno. | La prueba manual no se contrasto con el codigo. | Regla propuesta: comprobar cada paso de prueba manual contra el codigo antes de entregarlo al autor. Pendiente de aprobar. |
+| 8 | 23-12 a 24-12 | El instalador instalaba paquetes de Julia, R y Python contra la regla "NEVEN no instala paquetes". | La regla estaba en la conversacion, no en una prueba. | Regla convertida en prueba automatica: falla si un script de instalacion contiene Pkg.add, install.packages o pip install. |
+| 9 | 24-12 | Tres Pythons instalados; Studio usaba uno (Store) y el motor otro (3.13.5). | Cada componente resolvia el Python por su cuenta (PATH frente al lanzador py). | En curso: una sola ruta en Python.home y lanzamiento de Studio con esa ruta. |
