@@ -75,7 +75,7 @@ function Test-Autorizacion([string]$archivo, [string]$task, [string]$hashManifes
   return $null
 }
 # Un rollback real solo restaura un backup que ESTE script creo: dentro de backupBase, NEVEN_backup_*, y con una linea DESPLEGADO
-# en deploy-log.txt del mismo destino y del mismo manifest. Devuelve $null si es valido; si no, el motivo.
+# (DESPLEGANDO al crear el backup, DESPLEGADO al terminar) en deploy-log.txt del mismo destino y del mismo manifest. Devuelve $null si es valido; si no, el motivo.
 function Test-BackupPropio([string]$bk) {
   $full = [IO.Path]::GetFullPath($bk).TrimEnd('\')
   $padre = (Split-Path $full -Parent).TrimEnd('\')
@@ -84,7 +84,7 @@ function Test-BackupPropio([string]$bk) {
   $log = Join-Path $script:AuthDirEfectivo 'deploy-log.txt'
   if (-not (Test-Path -LiteralPath $log)) { return "no hay registro de despliegues ($log): ese backup no lo creo este script" }
   foreach ($l in [IO.File]::ReadAllLines($log)) {
-    if ($l -match '\| DESPLEGADO \| tarea=(\S+) \| destino=(.+?) \| manifest ([0-9A-Fa-f]{64}) \| archivos: \d+ \| backup (.+)$') {
+    if ($l -match '\| DESPLEGA(?:DO|NDO) \| tarea=(\S+) \| destino=(.+?) \| manifest ([0-9A-Fa-f]{64}) \| archivos: \d+ \| backup (.+)$') {
       if ($Matches[2] -ieq $root -and $Matches[3] -ieq $mHash -and ([IO.Path]::GetFullPath($Matches[4].Trim()).TrimEnd('\')) -ieq $full) { return $null }
     }
   }
@@ -129,7 +129,7 @@ if ($root -ine $prodManifest) {
 $backupBase = $(if ($esProd) { $ProdBackupBase } else { (Split-Path $root -Parent) + '\' })
 # 0. Autorizacion (solo despliegue real; el rollback real se registra pero no la exige: nunca se bloquea una emergencia)
 if (-not $DryRun -and -not $Rollback) {
-  if ($task -notmatch '^[A-Za-z0-9._-]+$') {
+  if ($task -notmatch '^[A-Za-z0-9._-]+\z') {
     Write-RegistroDeploy "RECHAZADO | tarea='$task' | manifest $mHash | el manifiesto no declara un nombre de tarea valido (campo task)"
     Fail "El manifiesto no declara un nombre de tarea valido (campo task). Regenerar con New-Manifest.ps1 -Task <nombre>." 3
   }
@@ -215,6 +215,16 @@ foreach ($f in $todos) {
   if ($f.destination -imatch '\\startup\\startup\.r' -and $f.item -ne 'startup-r') { Fail "startup.r solo puede ir en el item startup-r: $($f.destination)" }
   if ($f.action -ne 'replace' -and $f.action -ne 'copy') { Fail "Accion desconocida '$($f.action)': $($f.destination)" }
   if (($f.action -eq 'replace') -ne ($null -ne $f.destSha256Current)) { Fail "Accion y hash previo incoherentes en el manifiesto: $($f.destination). Regenerar con New-Manifest.ps1." }
+}
+# En una raiz de prueba ningun directorio entre la raiz y el destino puede ser junction o enlace simbolico (si no, la escritura saldria de la raiz).
+if (-not $esProd) {
+  foreach ($f in $todos) {
+    $d = Split-Path $f.destination -Parent
+    while ($d -and $d.Length -gt $root.Length) {
+      if ((Test-Path -LiteralPath $d) -and (([IO.File]::GetAttributes($d) -band [IO.FileAttributes]::ReparsePoint) -ne 0)) { Fail "Raiz de prueba con junction o enlace simbolico en el camino del destino: $d" 3 }
+      $d = Split-Path $d -Parent
+    }
+  }
 }
 $cambiosProd = @()
 if ($Rollback) {
@@ -317,6 +327,8 @@ if (-not $DryRun) {
     if ((Sha $bf) -ne $f.destSha256Current) { Fail "Backup infiel: $bf. No se ha copiado nada a produccion." }
   }
   [IO.File]::WriteAllText($lastFile, $bk, (New-Object System.Text.UTF8Encoding($false)))
+  # Rastro del backup desde que existe: si el despliegue falla a medias, el rollback real sigue siendo posible (Test-BackupPropio acepta DESPLEGANDO).
+  Write-RegistroDeploy "DESPLEGANDO | tarea=$task | destino=$root | manifest $mHash | archivos: $($sel.Count) | backup $bk"
   Write-Host "Backup verificado en $bk" -ForegroundColor Green
 } else { Write-Host "[backup] carpeta que se crearia: $bk" }
 # 7. Copia byte a byte; cada destino se verifica por hash

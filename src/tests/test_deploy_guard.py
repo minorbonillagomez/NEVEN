@@ -483,3 +483,42 @@ def test_codificacion_de_los_archivos():
     assert NEWMAN.read_bytes()[:3] != b"\xef\xbb\xbf"
     assert AUTORIZAR.read_bytes()[:3] != b"\xef\xbb\xbf"
     (TEMPLATE / "LEEME.md").read_bytes().decode("utf-8")
+
+
+def test_rollback_real_tras_un_despliegue_que_falla_a_medias(env):
+    env.authorize()
+    (env.dest / "skills" / "b.md.neven-tmp").mkdir()  # el temporal de b.md no se puede crear: a.md ya esta copiado
+    rc, out = env.deploy("-Aprobado", "-Items", "skills")
+    assert rc == 1 and "Copia fallida" in out, out
+    assert env.read("skills/a.md") == b"nuevo a\n", "el fallo es parcial"
+    assert "DESPLEGANDO" in env.log() and "DESPLEGADO |" not in env.log()
+    rc, out = env.deploy("-Rollback", "-Aprobado", "-Items", "skills")
+    assert rc == 0 and "Rollback verificado" in out, out
+    assert env.read("skills/a.md") == env.old_a and env.read("skills/b.md") is None
+
+
+def test_raiz_de_prueba_con_junction_en_un_subdirectorio_se_rechaza(env):
+    fuera = env.base / "fuera"
+    fuera.mkdir()
+    shutil.rmtree(env.dest / "skills")
+    r = subprocess.run(["cmd", "/c", "mklink", "/J", str(env.dest / "skills"), str(fuera)], capture_output=True)
+    if r.returncode != 0:
+        pytest.skip("no se pudo crear el junction")
+    try:
+        env.authorize()
+        for flags in (["-DryRun"], ["-Aprobado"]):
+            rc, out = env.deploy(*flags, "-Items", "skills")
+            assert rc == 3 and "junction" in out, out
+        assert not list(fuera.iterdir()), "nada se escribio a traves del junction"
+        assert env.ok_file().exists()
+    finally:
+        subprocess.run(["cmd", "/c", "rmdir", str(env.dest / "skills")], capture_output=True)
+
+
+def test_nombre_de_tarea_con_salto_de_linea_final_se_rechaza(env):
+    env.manifest_data["task"] = "tarea\n"
+    env.write_manifest()
+    rc, out = env.deploy("-Aprobado", "-Items", "skills")
+    assert rc == 3 and "nombre de tarea" in out, out
+    rc, out = ps(["-File", str(AUTORIZAR), "-Task", "tarea\n", "-Manifest", str(env.manifest), "-AuthDir", str(env.auth)])
+    assert rc != 0

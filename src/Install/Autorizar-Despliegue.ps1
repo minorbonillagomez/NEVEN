@@ -14,7 +14,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 function Fail($m) { Write-Host "ERROR: $m" -ForegroundColor Red; exit 1 }
-if ($Task -notmatch '^[A-Za-z0-9._-]+$') { Fail "Nombre de tarea no valido '$Task' (letras, numeros, punto, guion y guion bajo)." }
+if ($Task -notmatch '^[A-Za-z0-9._-]+\z') { Fail "Nombre de tarea no valido '$Task' (letras, numeros, punto, guion y guion bajo)." }
 $ok = Join-Path $AuthDir "deploy-$Task.ok"
 if ($Revocar) {
   if (Test-Path -LiteralPath $ok) { Remove-Item -LiteralPath $ok -Force; Write-Host "Autorizacion revocada: $ok" } else { Write-Host "No habia autorizacion pendiente para $Task." }
