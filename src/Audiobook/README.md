@@ -66,7 +66,7 @@ Audiobook/
 └── server/                    # servidor HTTP anterior
 ```
 
-Carpetas de trabajo que crea el servidor junto a `Audiobook\`: `uploads`, `output` y `models`.
+Carpetas de trabajo que crea el servidor bajo `Audiobooks\`, junto a `Audiobook\`: `Audiobooks\uploads`, `Audiobooks\output` y `Audiobooks\models`. En el primer arranque mueve a ellas los `uploads`, `output` y `models` de versiones anteriores (solo si la carpeta nueva esta vacia; de `models` solo los modelos de Piper). Los M4B y los Markdown que genera quedan en `Audiobooks\output`; la interfaz muestra la ruta completa.
 
 ## Aplicación complementaria
 

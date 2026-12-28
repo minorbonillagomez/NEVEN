@@ -94,9 +94,18 @@ $script:DataDirs = @(
     @{ Path = 'crashes';       Reason = 'volcados del CrashHandler' }
     @{ Path = 'user-charts';   Reason = 'graficos que el usuario guarda desde Studio' }
     @{ Path = 'bridge';        Reason = 'canal de ficheros entre el TaskPane y el XLL' }
-    @{ Path = 'uploads';       Reason = 'el servidor de audiolibros guarda aqui los archivos que sube el usuario (create_app)' }
-    @{ Path = 'output';        Reason = 'el servidor de audiolibros escribe aqui los M4B, el markdown y la carpeta temp' }
-    @{ Path = 'models';        Reason = 'Piper descarga aqui los modelos de voz (.onnx) la primera vez' }
+    @{ Path = 'Audiobooks';                  Reason = 'carpeta madre de los datos del servidor de audiolibros; lo que se cree debajo hereda la escritura' }
+    @{ Path = 'Audiobooks\uploads';          Reason = 'el servidor de audiolibros guarda aqui los archivos que sube el usuario (create_app)' }
+    @{ Path = 'Audiobooks\output';           Reason = 'el servidor de audiolibros escribe aqui los M4B, el markdown y la carpeta temp' }
+    @{ Path = 'Audiobooks\models';           Reason = 'Piper descarga aqui los modelos de voz (.onnx) la primera vez' }
+)
+# Carpetas de datos de versiones anteriores (uploads, output, models directamente en la raiz). Siguen en la clase
+# datos mientras existan: el servidor las mueve a Audiobooks\ en su primer arranque y mover una carpeta exige
+# borrarla de su sitio. No se crean (New-DataClassPath solo recorre DataDirs) ni se informan.
+$script:LegacyDataDirs = @(
+    @{ Path = 'uploads';       Reason = 'datos del Audiobook de versiones anteriores; el servidor los mueve a Audiobooks\uploads' }
+    @{ Path = 'output';        Reason = 'datos del Audiobook de versiones anteriores; el servidor los mueve a Audiobooks\output' }
+    @{ Path = 'models';        Reason = 'modelos de Piper de versiones anteriores; el servidor los mueve a Audiobooks\models' }
 )
 
 # Ficheros de la clase datos. Reciben (RX,W) y no (M): escribirlos es abrirlos en
@@ -272,7 +281,7 @@ function Get-PathPolicy {
             Reason = 'la raiz admite crear subdirectorios (os.makedirs de tiempo de ejecucion), no anadir ficheros'
         }
     }
-    foreach ($entry in $script:DataDirs) {
+    foreach ($entry in ($script:DataDirs + $script:LegacyDataDirs)) {
         if ($Relative -eq $entry.Path -or $Relative -like ($entry.Path + '\*')) {
             return [pscustomobject]@{
                 Class = 'data'; AllowedMask = $script:WriteMask; Reason = $entry.Reason
@@ -377,7 +386,7 @@ function Get-DataBaseline {
     $inheritFile = if ($rootExists) { Measure-InheritedBroadWrite -Path $Root -ForFile } else { $rootMask }
 
     $paths = @{}
-    foreach ($entry in $script:DataDirs) {
+    foreach ($entry in ($script:DataDirs + $script:LegacyDataDirs)) {
         $path = Join-Path $Root $entry.Path
         $paths[$entry.Path] = if (Test-Path -LiteralPath $path) { Measure-BroadWrite -Path $path } else { $inheritDir }
     }
@@ -641,7 +650,7 @@ function Set-DataClassAcl {
         [Parameter(Mandatory)]$Baseline
     )
     foreach ($item in @(
-            @{ Entries = $script:DataDirs;  Kind = 'dir' }
+            @{ Entries = ($script:DataDirs + $script:LegacyDataDirs); Kind = 'dir' }
             @{ Entries = $script:DataFiles; Kind = 'file' }
         )) {
         foreach ($entry in $item.Entries) {

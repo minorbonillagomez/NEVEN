@@ -13,6 +13,7 @@ from flask import Flask, send_file, render_template_string, send_from_directory,
 from werkzeug.utils import secure_filename
 import qrcode
 import uuid
+import data_paths
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -112,8 +113,8 @@ class NevemServer:
         
         # Set folders
         base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        self.upload_folder = upload_folder or os.path.join(base_dir, "uploads")
-        self.output_folder = output_folder or os.path.join(base_dir, "output")
+        self.upload_folder = upload_folder or data_paths.uploads_dir(base_dir)
+        self.output_folder = output_folder or data_paths.output_dir(base_dir)
         
         os.makedirs(self.upload_folder, exist_ok=True)
         os.makedirs(self.output_folder, exist_ok=True)

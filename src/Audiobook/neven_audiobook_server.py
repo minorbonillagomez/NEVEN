@@ -30,6 +30,7 @@ from werkzeug.serving import ThreadedWSGIServer
 import neven_local_auth as _auth
 from urllib.parse import quote
 from muxer.ffmpeg_muxer import AUDIOBOOK_EXTENSIONS
+import data_paths
 
 # Configuración por defecto
 DEFAULT_PORT = 5557
@@ -135,13 +136,20 @@ def create_app(upload_folder: str = None, output_folder: str = None,
     app.config['LAN'] = bool(lan)
     app.config['STUDIO_PORT'] = next(iter(studio_ports)) if len(studio_ports) == 1 else None
 
-    # Carpetas por defecto
+    # Carpetas por defecto: Audiobooks/uploads, Audiobooks/output y Audiobooks/models bajo la carpeta de
+    # instalacion (antes uploads, output y models directamente en ella). Solo se migran las que usan su
+    # ruta por defecto.
     base_dir = os.path.dirname(SCRIPT_DIR)
-    upload_folder = upload_folder or os.path.join(base_dir, "uploads")
-    output_folder = output_folder or os.path.join(base_dir, "output")
-    
+    legacy = [name for name, given in ((data_paths.UPLOADS_NAME, upload_folder),
+                                       (data_paths.OUTPUT_NAME, output_folder)) if not given]
+    legacy.append(data_paths.MODELS_NAME)
+    data_paths.migrate_legacy(base_dir, names=legacy)
+    upload_folder = upload_folder or data_paths.uploads_dir(base_dir)
+    output_folder = output_folder or data_paths.output_dir(base_dir)
+
     os.makedirs(upload_folder, exist_ok=True)
     os.makedirs(output_folder, exist_ok=True)
+    os.makedirs(data_paths.models_dir(base_dir), exist_ok=True)
     
     # Guardar configuración en app
     app.config['UPLOAD_FOLDER'] = upload_folder

@@ -10,6 +10,7 @@ import urllib.request
 from typing import Optional, Callable
 from pathlib import Path
 
+import data_paths
 from .base import TTSEngine, TTSVoice
 
 # Configuración de modelos disponibles
@@ -45,7 +46,7 @@ class PiperTTS(TTSEngine):
     """Motor TTS usando Piper (ONNX, 100% offline)"""
     
     def __init__(self, models_dir: Optional[str] = None, default_voice: str = "es_MX-claude-high"):
-        self.models_dir = models_dir or os.path.join(os.path.dirname(__file__), "..", "..", "models")
+        self.models_dir = models_dir or data_paths.models_dir()
         os.makedirs(self.models_dir, exist_ok=True)
         
         self._voices: list[TTSVoice] = []

@@ -71,6 +71,8 @@ def test_nsis_instala_y_desinstala_el_audiobook_sin_borrar_datos_del_usuario():
     assert 'Delete "$INSTDIR\\audiobook-server.log"' in nsi
     for datos in ("uploads", "output", "models"):
         assert f'RMDir /r "$INSTDIR\\{datos}"' not in nsi
+        assert f'RMDir /r "$INSTDIR\\Audiobooks\\{datos}"' not in nsi
+    assert 'RMDir /r "$INSTDIR\\Audiobooks"' not in nsi
     assert 'RMDir /r "$INSTDIR\\skills"' not in nsi
 
 
@@ -95,7 +97,9 @@ def test_instalador_copia_el_audiobook_y_avisa_de_los_paquetes_sin_instalar_nada
 def test_permisos_declaran_las_rutas_de_trabajo_del_audiobook():
     texto = _leer(_INSTALL, "Set-InstallPermissions.ps1")
     dirs = texto[texto.index("$script:DataDirs = @("): texto.index("$script:DataFiles = @(")]
-    for carpeta in ("uploads", "output", "models"):
+    for carpeta in ("Audiobooks", "Audiobooks\\uploads", "Audiobooks\\output", "Audiobooks\\models"):
+        assert re.search(r"Path = '%s'" % re.escape(carpeta), dirs), carpeta
+    for carpeta in ("uploads", "output", "models"):  # versiones anteriores: LegacyDataDirs, solo para migrar
         assert re.search(r"Path = '%s'" % carpeta, dirs), carpeta
     files = texto[texto.index("$script:DataFiles = @("):]
     files = files[: files.index("\n)\n")]

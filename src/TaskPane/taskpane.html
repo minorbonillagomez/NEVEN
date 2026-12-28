@@ -1231,6 +1231,14 @@
       <p style="font-size:9px;color:var(--text-muted);margin-bottom:8px;font-style:italic">
         Descarga el archivo, revisalo en tu editor favorito, corrige errores y luego subelo en el Paso 2.
       </p>
+      <div id="audiobook-md-path-row" style="display:none;margin-bottom:8px">
+        <div style="font-size:9px;color:var(--text-muted)">Archivo Markdown guardado en:</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <code id="audiobook-md-path" style="flex:1;min-width:120px;font-size:10px;color:var(--text-primary);word-break:break-all;user-select:text"></code>
+          <button class="btn btn-secondary" id="btn-audiobook-copy-draft" title="Copiar la ruta completa al portapapeles">Copiar ruta</button>
+          <button class="btn btn-secondary" id="btn-audiobook-open-draft" title="Abrir la carpeta y seleccionar el archivo">Abrir carpeta</button>
+        </div>
+      </div>
       <div class="controls">
         <button class="btn btn-primary" id="btn-audiobook-download-md">
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1400,6 +1408,22 @@
           <div id="audiobook-result-author" style="font-size:10px;color:var(--text-secondary)"></div>
           <div id="audiobook-result-chapters" style="font-size:9px;color:var(--text-muted);margin-top:4px"></div>
           <div id="audiobook-result-duration" style="font-size:9px;color:var(--text-muted)"></div>
+        </div>
+      </div>
+      <div id="audiobook-result-m4b-row" style="display:none;margin-bottom:8px">
+        <div style="font-size:9px;color:var(--text-muted)">Audiolibro guardado en:</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <code id="audiobook-result-m4b-path" style="flex:1;min-width:120px;font-size:10px;color:var(--text-primary);word-break:break-all;user-select:text"></code>
+          <button class="btn btn-secondary" id="btn-audiobook-copy-m4b" title="Copiar la ruta completa al portapapeles">Copiar ruta</button>
+          <button class="btn btn-secondary" id="btn-audiobook-open-m4b" title="Abrir la carpeta y seleccionar el archivo">Abrir carpeta</button>
+        </div>
+      </div>
+      <div id="audiobook-result-md-row" style="display:none;margin-bottom:8px">
+        <div style="font-size:9px;color:var(--text-muted)">Markdown guardado en:</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <code id="audiobook-result-md-path" style="flex:1;min-width:120px;font-size:10px;color:var(--text-primary);word-break:break-all;user-select:text"></code>
+          <button class="btn btn-secondary" id="btn-audiobook-copy-md" title="Copiar la ruta completa al portapapeles">Copiar ruta</button>
+          <button class="btn btn-secondary" id="btn-audiobook-open-md" title="Abrir la carpeta y seleccionar el archivo">Abrir carpeta</button>
         </div>
       </div>
       <div class="controls">
@@ -6990,7 +7014,7 @@ function _aiOpenInNewWindow() {
 <script src="ayuda.js?v=20260819202000"></script>
 
 <!-- Audiobook / Audiolibros - Generador de M4B -->
-<script src="audiobook.js?v=20260819"></script>
+<script src="audiobook.js?v=20261228"></script>
 
 <!-- Visor de graficos (D11): usa buildSlotElement de datalab.js -->
 <script src="visor.js?v=20261203quitar"></script>

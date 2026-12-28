@@ -26,6 +26,31 @@ from translator import UnifiedTranslator, TranslationEngine, SUPPORTED_LANGUAGES
 jobs = {}  # job_id -> {status, progress, stage, result, error}
 
 
+def _existing_file(path):
+    """La ruta si es un archivo que existe; None si no (no se informa de archivos que no se produjeron)."""
+    if isinstance(path, str) and path and os.path.isfile(path):
+        return path
+    return None
+
+
+def _inside(base, target):
+    """Ruta real de target si cae dentro de base (commonpath sobre rutas reales); None si no."""
+    if not isinstance(target, str) or not target.strip():
+        return None
+    real_base = os.path.realpath(base)
+    real = os.path.realpath(os.path.join(real_base, target))
+    try:
+        return real if os.path.commonpath([real_base, real]) == real_base else None
+    except ValueError:  # otra unidad
+        return None
+
+
+def _launch_explorer(path):
+    """Abre el Explorador de Windows con el archivo seleccionado (sin shell; las rutas de Windows no llevan comillas)."""
+    import subprocess
+    subprocess.Popen('explorer.exe /select,"%s"' % path)
+
+
 def create_api_blueprint(upload_folder: str, output_folder: str) -> Blueprint:
     """Crea el blueprint de la API"""
     
@@ -372,8 +397,9 @@ def create_api_blueprint(upload_folder: str, output_folder: str) -> Blueprint:
                     jobs[job_id]['status'] = 'completed'
                     jobs[job_id]['progress'] = 100
                     jobs[job_id]['result'] = {
-                        'output_path': result.output_path,
-                        'markdown_path': result.markdown_path,
+                        'output_path': _existing_file(result.output_path),
+                        'markdown_path': _existing_file(result.markdown_path),
+                        'output_folder': output_folder,
                         'title': result.title,
                         'author': result.author,
                         'chapters': result.chapters_count,
@@ -1047,8 +1073,9 @@ def create_api_blueprint(upload_folder: str, output_folder: str) -> Blueprint:
                     jobs[job_id]['progress'] = 100
                     jobs[job_id]['stage'] = 'Completado'
                     jobs[job_id]['result'] = {
-                        'output_path': output_path,
-                        'markdown_path': md_path,
+                        'output_path': _existing_file(output_path),
+                        'markdown_path': _existing_file(md_path),
+                        'output_folder': output_folder,
                         'title': title,
                         'author': author,
                         'chapters': len(chapter_audio_files),
@@ -1070,6 +1097,29 @@ def create_api_blueprint(upload_folder: str, output_folder: str) -> Blueprint:
         
         return jsonify({'job_id': job_id, 'status': 'pending'})
     
+    @api.route('/open-folder', methods=['POST'])
+    def open_folder():
+        """Abre el Explorador en la carpeta de un archivo generado (lo deja seleccionado).
+
+        Solo acepta archivos que existen dentro de la carpeta de salida.
+        """
+        data = request.get_json(silent=True) or {}
+        target = data.get('path')
+        if not isinstance(target, str) or not target.strip():
+            return jsonify({'error': 'path is required'}), 400
+        resolved = _inside(output_folder, target)
+        if resolved is None or '"' in resolved:
+            return jsonify({'error': 'Acceso no permitido'}), 403
+        if not os.path.isfile(resolved):
+            return jsonify({'error': 'Archivo no encontrado', 'requested': target}), 404
+        if os.name != 'nt':
+            return jsonify({'error': 'Abrir carpetas solo esta disponible en Windows'}), 501
+        try:
+            _launch_explorer(resolved)
+        except OSError as e:
+            return jsonify({'error': f'No se pudo abrir el Explorador: {e}'}), 500
+        return jsonify({'success': True, 'path': resolved, 'folder': os.path.dirname(resolved)})
+
     @api.route('/drafts', methods=['GET'])
     def list_drafts():
         """Lista los archivos Markdown disponibles para edición"""

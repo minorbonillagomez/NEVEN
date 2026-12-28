@@ -1239,8 +1239,12 @@ function Initialize-UserDirectories {
     $graphicsDir  = Join-Path $nevenUserDir 'graphics'
     $promptsDir   = Join-Path $nevenUserDir 'prompts'
     $notebooksDir = Join-Path $nevenUserDir 'notebooks'
-
-    foreach ($dir in @($functionsDir, $graphicsDir, $promptsDir, $notebooksDir)) {
+    # Datos del Audiobook: carpeta madre Audiobooks con uploads, output y models (Set-InstallPermissions.ps1 las declara
+    # en DataDirs y las crea antes de endurecer; el servidor las crea tambien si faltan)
+    $audiobooksDir = Join-Path $nevenUserDir 'Audiobooks'
+    foreach ($dir in @($functionsDir, $graphicsDir, $promptsDir, $notebooksDir, $audiobooksDir,
+                       (Join-Path $audiobooksDir 'uploads'), (Join-Path $audiobooksDir 'output'),
+                       (Join-Path $audiobooksDir 'models'))) {
         if (Test-Path $dir) {
             Write-Log "Directory already present: $dir"
         } else {

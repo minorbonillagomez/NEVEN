@@ -35,7 +35,19 @@
     // General
     conversionInProgress: false,
     lastResult: null,
-    pollInterval: null
+    pollInterval: null,
+    // Rutas completas de lo que dejo el servidor (draft = Markdown del Paso 1; m4b y md = resultado)
+    paths: { draft: null, m4b: null, md: null }
+  };
+
+  // Filas de la interfaz que muestran una ruta, con sus botones Copiar ruta y Abrir carpeta
+  const PATH_SLOTS = {
+    draft: { row: 'audiobook-md-path-row', text: 'audiobook-md-path',
+             copy: 'btn-audiobook-copy-draft', open: 'btn-audiobook-open-draft' },
+    m4b:   { row: 'audiobook-result-m4b-row', text: 'audiobook-result-m4b-path',
+             copy: 'btn-audiobook-copy-m4b', open: 'btn-audiobook-open-m4b' },
+    md:    { row: 'audiobook-result-md-row', text: 'audiobook-result-md-path',
+             copy: 'btn-audiobook-copy-md', open: 'btn-audiobook-open-md' }
   };
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -47,6 +59,55 @@
       window.showToast(message, duration);
     } else {
       console.log('[Audiobook]', message);
+    }
+  }
+
+  // Muestra la ruta completa de un archivo producido (o oculta la fila si el servidor no informo ninguno)
+  function setPath(slot, filePath) {
+    const s = PATH_SLOTS[slot];
+    const value = (typeof filePath === 'string' && filePath) ? filePath : null;
+    state.paths[slot] = value;
+    document.getElementById(s.row).style.display = value ? 'block' : 'none';
+    const text = document.getElementById(s.text);
+    text.textContent = value || '';
+    text.title = value || '';
+  }
+
+  async function copyPath(slot) {
+    const value = state.paths[slot];
+    if (!value) {
+      showToast('No hay ruta para copiar');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(value);
+      showToast('Ruta copiada: ' + value, 4000);
+    } catch (error) {
+      showToast('No se pudo copiar al portapapeles. Ruta: ' + value, 8000);
+    }
+  }
+
+  async function openFolder(slot) {
+    const value = state.paths[slot];
+    if (!value) {
+      showToast('No hay carpeta para abrir');
+      return;
+    }
+    try {
+      const response = await abFetch(`${AUDIOBOOK_API_BASE}/api/open-folder`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: value })
+      });
+      let data = {};
+      try { data = await response.json(); } catch (e) { /* cuerpo no JSON */ }
+      if (!response.ok) {
+        showToast('No se pudo abrir la carpeta: ' + (data.error || ('HTTP ' + response.status)), 6000);
+        return;
+      }
+      showToast('Carpeta abierta: ' + (data.folder || value), 4000);
+    } catch (error) {
+      showToast('No se pudo abrir la carpeta: ' + (error && error.message ? error.message : error), 6000);
     }
   }
 
@@ -411,6 +472,7 @@
       // Guardar resultado
       state.extractedMdPath = extractData.markdown_path;
       state.extractedMdFilename = extractData.markdown_filename;
+      setPath('draft', extractData.markdown_path);
       
       // Mostrar resultado
       document.getElementById('audiobook-md-filename').textContent = extractData.markdown_filename;
@@ -686,6 +748,9 @@
     document.getElementById('audiobook-result-duration').textContent = 
       'Duracion: ' + formatDuration(result.duration_seconds || result.duration);
     
+    // Rutas de lo que dejo el servidor (solo las que informa y existen)
+    setPath('m4b', result.output_path);
+    setPath('md', result.markdown_path);
     // Construir URL de descarga
     if (result.output_path) {
       const filename = result.output_path.split(/[/\\]/).pop();
@@ -824,7 +889,10 @@
     state.selectedMdFile = null;
     state.selectedMdContent = null;
     state.lastResult = null;
-    
+    setPath('draft', null);
+    setPath('m4b', null);
+    setPath('md', null);
+
     // Limpiar UI
     document.getElementById('audiobook-pdf-filename').textContent = '';
     document.getElementById('audiobook-file-picker-pdf').value = '';
@@ -909,6 +977,13 @@
       newBtn.addEventListener('click', newAudiobook);
     }
     
+    // Rutas de los archivos: Copiar ruta y Abrir carpeta
+    Object.keys(PATH_SLOTS).forEach(function(slot) {
+      const copyBtn = document.getElementById(PATH_SLOTS[slot].copy);
+      const openBtn = document.getElementById(PATH_SLOTS[slot].open);
+      if (copyBtn) copyBtn.addEventListener('click', () => copyPath(slot));
+      if (openBtn) openBtn.addEventListener('click', () => openFolder(slot));
+    });
     // Servidor
     const startServerBtn = document.getElementById('btn-audiobook-start-server');
     if (startServerBtn) {
@@ -970,6 +1045,9 @@
     showQR: showQR,
     showResult: showResult,
     downloadM4B: downloadM4B,
+    setPath: setPath,
+    copyPath: copyPath,
+    openFolder: openFolder,
     getState: () => ({ ...state })
   };
 
