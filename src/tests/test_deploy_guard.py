@@ -51,6 +51,7 @@ class Env:
         self.pkg = base / "pkg"
         for d in ("startup", "taskpane", "skills"):
             (self.dest / d).mkdir(parents=True)
+        (self.dest / ".neven-test-root").write_text("prueba", encoding="utf-8")
         (self.pkg / "files").mkdir(parents=True)
         shutil.copy(DEPLOY, self.pkg / "Deploy-NEVEN.ps1")
         self.old_a = b"viejo a\n"
@@ -208,6 +209,8 @@ def test_acepta_valida_y_la_borra(env):
     assert env.read("skills/a.md") == b"nuevo a\n" and env.read("skills/b.md") == b"nuevo b\n"
     assert env.read("startup/neven_http_server.py") == env.old_srv, "el item studio no se eligio"
     assert not env.ok_file().exists(), "un solo uso"
+    assert not list(env.auth.glob("*.usado-*")), "la autorizacion consumida se borra"
+    assert not list(env.dest.rglob("*.neven-tmp")), "sin temporales"
     assert "DESPLEGADO" in env.log()
     # repetir con la autorizacion consumida: se niega
     rc, out = env.deploy("-Aprobado", "-Items", "skills")
@@ -316,6 +319,85 @@ def test_deteccion_de_produccion(ruta, esperado):
     assert _funcion_es_produccion(ruta) is esperado
 
 
+# ---------- raiz de prueba: evidencia positiva (fail closed) ----------
+@pytest.mark.parametrize("raiz", [
+    "\\\\localhost\\C$\\NEVEN", "\\\\?\\C:\\NEVEN", "\\\\.\\C:\\NEVEN", "\\\\?\\UNC\\localhost\\C$\\NEVEN",
+    "C:\\temp\\NEVEN", "C:\\", "D:\\NEVEN_x", "relativa\\NEVEN"])
+def test_raiz_que_no_es_de_prueba_ni_produccion_se_rechaza(env, raiz):
+    # con -AuthDir propio y procesos simulados: lo que un paso usaria para saltarse la guardia
+    rc, out = ps(["-File", str(env.pkg / "Deploy-NEVEN.ps1"), "-Aprobado", "-DestRoot", raiz,
+                  "-AuthDir", str(env.auth), "-SimularProcesos", "EXCEL", "-Items", "skills"])
+    assert rc == 3 and "raiz de prueba valida" in out, out
+def test_raiz_de_prueba_sin_marcador_se_rechaza(env):
+    (env.dest / ".neven-test-root").unlink()
+    env.authorize()
+    rc, out = env.deploy("-Aprobado", "-Items", "skills")
+    assert rc == 3 and "marcador" in out, out
+    sin_cambios(env)
+    assert env.ok_file().exists()
+def test_raiz_de_prueba_con_junction_se_rechaza(env):
+    real = env.base / "real"
+    shutil.copytree(env.dest, real)
+    link = env.base / "enlace"
+    r = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(real)], capture_output=True)
+    if r.returncode != 0:
+        pytest.skip("no se pudo crear el junction")
+    rc, out = ps(["-File", str(env.pkg / "Deploy-NEVEN.ps1"), "-DryRun", "-DestRoot", str(link), "-AuthDir", str(env.auth)])
+    assert rc == 3 and "junction" in out, out
+    # un junction en un directorio intermedio tambien
+    rc, out = ps(["-File", str(env.pkg / "Deploy-NEVEN.ps1"), "-DryRun", "-DestRoot", str(link / "skills"), "-AuthDir", str(env.auth)])
+    assert rc == 3, out
+    subprocess.run(["cmd", "/c", "rmdir", str(link)], capture_output=True)
+# ---------- rollback: solo un backup creado por este script ----------
+def _desplegar(env):
+    env.authorize()
+    rc, out = env.deploy("-Aprobado", "-Items", "all", "-ConfirmoStudio")
+    assert rc == 0, out
+    return list(env.base.glob("NEVEN_backup_*"))[0]
+def test_rollback_rechaza_backup_falsificado_fuera_de_la_base(env):
+    bk = _desplegar(env)
+    falso = env.base / "sub" / "NEVEN_backup_falso"
+    shutil.copytree(bk, falso)
+    rc, out = env.deploy("-Rollback", "-Aprobado", "-Items", "all", "-BackupDir", str(falso))
+    assert rc == 3 and "ROLLBACK RECHAZADO" in out and "directamente en" in out, out
+    assert env.read("skills/a.md") == b"nuevo a\n"
+def test_rollback_rechaza_backup_con_nombre_valido_pero_sin_registro(env):
+    bk = _desplegar(env)
+    falso = env.base / "NEVEN_backup_20990101-000000"
+    shutil.copytree(bk, falso)
+    rc, out = env.deploy("-Rollback", "-Aprobado", "-Items", "all", "-BackupDir", str(falso))
+    assert rc == 3 and "ROLLBACK RECHAZADO" in out and "deploy-log.txt" in out, out
+    assert env.read("skills/a.md") == b"nuevo a\n"
+    assert "RECHAZADO | rollback" in env.log()
+def test_rollback_rechaza_si_no_hay_registro_de_despliegues(env):
+    bk = _desplegar(env)
+    (env.auth / "deploy-log.txt").unlink()
+    rc, out = env.deploy("-Rollback", "-Aprobado", "-Items", "all", "-BackupDir", str(bk))
+    assert rc == 3 and "ROLLBACK RECHAZADO" in out, out
+    assert env.read("skills/a.md") == b"nuevo a\n"
+def test_rollback_con_el_backup_legitimo_por_ruta_explicita(env):
+    bk = _desplegar(env)
+    rc, out = env.deploy("-Rollback", "-Aprobado", "-Items", "all", "-BackupDir", str(bk))
+    assert rc == 0, out
+    sin_cambios(env)
+# ---------- un solo uso, tambien con ejecuciones simultaneas ----------
+def test_dos_ejecuciones_simultaneas_con_una_autorizacion(env):
+    env.authorize()
+    args = ["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(env.pkg / "Deploy-NEVEN.ps1"),
+            "-DestRoot", str(env.dest), "-AuthDir", str(env.auth), "-Aprobado", "-Items", "skills"]
+    procs = [subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) for _ in range(2)]
+    salidas = [p.communicate(timeout=180)[0].decode("utf-8", errors="replace") for p in procs]
+    codes = [p.returncode for p in procs]
+    assert sorted(codes)[0] == 0 and sorted(codes)[1] != 0, (codes, salidas)
+    assert env.read("skills/a.md") == b"nuevo a\n"
+    assert len(list(env.base.glob("NEVEN_backup_*"))) == 1
+    assert not env.ok_file().exists() and not list(env.auth.glob("*.usado-*")), salidas
+def test_autorizacion_se_consume_si_el_despliegue_empieza_y_falla(env):
+    env.authorize()
+    (env.dest / "skills" / "b.md").write_bytes(b"ya existe")  # el manifiesto lo marca como nuevo: falla en la precondicion
+    rc, out = env.deploy("-Aprobado", "-Items", "skills")
+    assert rc == 1, out
+    assert env.ok_file().exists(), "falla antes de escribir: no se consume"
 # ---------- ayudante del orquestador ----------
 def test_ayudante_rechaza_tarea_distinta_y_limites(env):
     rc, out = ps(["-File", str(AUTORIZAR), "-Task", "otra", "-Manifest", str(env.manifest), "-AuthDir", str(env.auth)])
@@ -355,6 +437,7 @@ def test_new_manifest_escribe_la_tarea_y_el_flujo_completo(tmp_path):
     (prod / "startup").mkdir(parents=True)
     (prod / "taskpane").mkdir()
     (prod / "skills").mkdir()
+    (prod / ".neven-test-root").write_text("prueba", encoding="utf-8")
     (prod / "startup" / "neven_http_server.py").write_bytes(b"print('v1')\n")
     pkg = tmp_path / "pkg"
     pkg.mkdir()

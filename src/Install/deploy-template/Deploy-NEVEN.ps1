@@ -2,7 +2,8 @@
   [switch]$DryRun, [switch]$Aprobado, [switch]$Rollback, [switch]$ConfirmoStudio,
   [string]$Items = 'required',
   [string]$Manifest = "$PSScriptRoot\manifest.json", [string]$BackupDir = '',
-  # Raiz de destino. Por defecto la produccion. Cualquier otra raiz (ni C:\NEVEN ni nada dentro) es un destino de PRUEBA.
+  # Raiz de destino. Por defecto la produccion. Otra raiz solo vale como destino de PRUEBA si cumple TODO: unidad local (ni UNC ni \\?\),
+  # dentro de %TEMP%, sin junctions y con el archivo .neven-test-root en la raiz. Si no, se rechaza (codigo 3).
   [string]$DestRoot = 'C:\NEVEN',
   # Solo destinos de prueba: carpeta de autorizaciones y procesos simulados (EXCEL, ControlR, studio, audiobook). En produccion se rechazan.
   [string]$AuthDir = '', [string]$SimularProcesos = ''
@@ -15,15 +16,17 @@
 # Uso: Deploy-NEVEN.ps1 -DryRun [-Items all]                      (no modifica nada; nunca exige autorizacion)
 #      Deploy-NEVEN.ps1 -Aprobado [-Items ...] [-ConfirmoStudio]  (real: exige autorizacion del orquestador, Excel y motores cerrados)
 #      Deploy-NEVEN.ps1 -Rollback -DryRun                         (lista lo que restauraria)
-#      Deploy-NEVEN.ps1 -Rollback -Aprobado [-BackupDir ...]      (restaura desde el backup; NO exige autorizacion, queda registrado)
+#      Deploy-NEVEN.ps1 -Rollback -Aprobado [-BackupDir ...]      (restaura SOLO un backup creado por este script (deploy-log.txt); no exige autorizacion, queda registrado)
 # AUTORIZACION: -Aprobado (despliegue real) solo corre si existe <AuthDir>\deploy-<tarea>.ok con el SHA-256 de ESTE manifest.json, sin caducar.
-#   Produccion: AuthDir fijo C:\NEVEN_autorizaciones; lo crea solo el orquestador con src\Install\Autorizar-Despliegue.ps1. Se borra tras un despliegue correcto.
+#   Produccion: AuthDir fijo C:\NEVEN_autorizaciones; lo crea solo el orquestador con src\Install\Autorizar-Despliegue.ps1. Se consume (renombra, atomico) justo antes de escribir y se borra tras un despliegue correcto.
 #   Los pasos de un workflow NUNCA lo crean ni lo ejecutan. Ver LEEME.md.
 # El script NUNCA detiene procesos. Excel abierto o motores Control* vivos bloquean el modo real si hay binarios (.exe/.dll/.xll/startup.r).
 $ErrorActionPreference = 'Stop'
 $ProdRoot = 'C:\NEVEN'
 $ProdAuthDir = 'C:\NEVEN_autorizaciones'
 $MaxVidaAutorizacionMin = 60
+$ProdBackupBase = 'C:\'
+$TestSentinel = '.neven-test-root'
 function Fail($m, [int]$code = 1) { Write-Host "ERROR: $m" -ForegroundColor Red; exit $code }
 function Sha($p) { (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash }
 function Sha-Bytes([byte[]]$b) { ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($b))) -replace '-', '' }
@@ -31,6 +34,27 @@ function Sha-Bytes([byte[]]$b) { ([BitConverter]::ToString([Security.Cryptograph
 function Test-EsProduccion([string]$ruta) {
   $n = [IO.Path]::GetFullPath($ruta).TrimEnd('\')
   return ($n -ieq $ProdRoot -or $n.StartsWith($ProdRoot + '\', [StringComparison]::OrdinalIgnoreCase))
+}
+# Una raiz distinta de C:\NEVEN solo es de prueba por evidencia POSITIVA; si falta algo se rechaza (nunca se infiere "prueba" por no coincidir con C:\NEVEN).
+# Devuelve $null si es una raiz de prueba valida; si no, el motivo.
+function Test-RaizDePrueba([string]$ruta) {
+  if ($ruta -notmatch '^[A-Za-z]:\\[^\\?*<>|"]') { return 'no es una ruta local de unidad (UNC, \\?\ y \\.\ no valen)' }
+  $n = [IO.Path]::GetFullPath($ruta).TrimEnd('\')
+  $bases = @()
+  foreach ($c in @($env:TEMP, $env:TMP, [IO.Path]::GetTempPath())) {
+    if ($c -and $c -match '^[A-Za-z]:\\') { $b = [IO.Path]::GetFullPath($c).TrimEnd('\'); if ($b.Length -gt 3 -and ($bases -notcontains $b)) { $bases += $b } }
+  }
+  $base = $bases | Where-Object { $n.StartsWith($_ + '\', [StringComparison]::OrdinalIgnoreCase) } | Select-Object -First 1
+  if (-not $base) { return 'no esta dentro de la carpeta temporal del usuario (%TEMP%)' }
+  if (($ProdRoot + '\').StartsWith($base + '\', [StringComparison]::OrdinalIgnoreCase)) { return 'la carpeta temporal indicada contiene la produccion' }
+  if (-not (Test-Path -LiteralPath $n -PathType Container)) { return 'la carpeta no existe' }
+  $d = $n
+  while ($d -and $d.Length -gt $base.Length) {
+    if (([IO.File]::GetAttributes($d) -band [IO.FileAttributes]::ReparsePoint) -ne 0) { return "contiene un junction o enlace simbolico: $d" }
+    $d = Split-Path $d -Parent
+  }
+  if (-not (Test-Path -LiteralPath (Join-Path $n $TestSentinel) -PathType Leaf)) { return "falta el archivo marcador $TestSentinel en la raiz" }
+  return $null
 }
 function ConvertTo-UtcDate($v) {
   if ($v -is [DateTime]) { return $v.ToUniversalTime() }
@@ -49,6 +73,22 @@ function Test-Autorizacion([string]$archivo, [string]$task, [string]$hashManifes
   if ($creada -gt $ahora.AddMinutes(2)) { return 'La autorizacion tiene fecha de creacion futura.' }
   if (($caduca - $creada).TotalMinutes -gt $MaxVidaAutorizacionMin) { return "La autorizacion dura mas de $MaxVidaAutorizacionMin minutos; no es una autorizacion valida." }
   return $null
+}
+# Un rollback real solo restaura un backup que ESTE script creo: dentro de backupBase, NEVEN_backup_*, y con una linea DESPLEGADO
+# en deploy-log.txt del mismo destino y del mismo manifest. Devuelve $null si es valido; si no, el motivo.
+function Test-BackupPropio([string]$bk) {
+  $full = [IO.Path]::GetFullPath($bk).TrimEnd('\')
+  $padre = (Split-Path $full -Parent).TrimEnd('\')
+  if ($padre -ine $backupBase.TrimEnd('\')) { return "el backup no esta directamente en $backupBase" }
+  if ((Split-Path $full -Leaf) -notlike 'NEVEN_backup_*') { return 'el nombre del backup no es NEVEN_backup_*' }
+  $log = Join-Path $script:AuthDirEfectivo 'deploy-log.txt'
+  if (-not (Test-Path -LiteralPath $log)) { return "no hay registro de despliegues ($log): ese backup no lo creo este script" }
+  foreach ($l in [IO.File]::ReadAllLines($log)) {
+    if ($l -match '\| DESPLEGADO \| tarea=(\S+) \| destino=(.+?) \| manifest ([0-9A-Fa-f]{64}) \| archivos: \d+ \| backup (.+)$') {
+      if ($Matches[2] -ieq $root -and $Matches[3] -ieq $mHash -and ([IO.Path]::GetFullPath($Matches[4].Trim()).TrimEnd('\')) -ieq $full) { return $null }
+    }
+  }
+  return 'ningun despliegue registrado de este manifiesto y destino creo ese backup (deploy-log.txt)'
 }
 function Write-RegistroDeploy([string]$linea) {
   try {
@@ -71,6 +111,8 @@ if ($esProd) {
   if ($AuthDir -or $SimularProcesos) { Fail '-AuthDir y -SimularProcesos solo existen para pruebas con -DestRoot distinto de C:\NEVEN.' 3 }
   $script:AuthDirEfectivo = $ProdAuthDir
 } else {
+  $motivoRaiz = Test-RaizDePrueba $root
+  if ($motivoRaiz) { Fail "-DestRoot '$DestRoot' no es produccion ni una raiz de prueba valida: $motivoRaiz." 3 }
   $script:AuthDirEfectivo = $(if ($AuthDir) { $AuthDir } else { Join-Path (Split-Path $root -Parent) 'NEVEN_autorizaciones_prueba' })
 }
 $task = [string]$m.task
@@ -84,7 +126,7 @@ if ($root -ine $prodManifest) {
     $f.destination = $root + $f.destination.Substring($prodManifest.Length)
   }
 }
-$backupBase = $(if ($esProd) { [string]$m.backupBase } else { (Split-Path $root -Parent) + '\' })
+$backupBase = $(if ($esProd) { $ProdBackupBase } else { (Split-Path $root -Parent) + '\' })
 # 0. Autorizacion (solo despliegue real; el rollback real se registra pero no la exige: nunca se bloquea una emergencia)
 if (-not $DryRun -and -not $Rollback) {
   if ($task -notmatch '^[A-Za-z0-9._-]+$') {
@@ -97,6 +139,7 @@ if (-not $DryRun -and -not $Rollback) {
     Write-RegistroDeploy "RECHAZADO | tarea=$task | manifest $mHash | $motivo"
     Fail "DESPLIEGUE NO AUTORIZADO. $motivo`nSolo el orquestador autoriza: Autorizar-Despliegue.ps1 -Task $task -Manifest <ruta>. Los pasos de un workflow no autorizan ni despliegan." 3
   }
+  $script:okPath = $ok
   Write-Host "Autorizacion valida: $ok (manifest $mHash)" -ForegroundColor Green
 }
 if (-not $DryRun -and $Rollback) { Write-RegistroDeploy "ROLLBACK-REAL inicio | tarea=$task | destino=$root | manifest $mHash | sin autorizacion por diseno" }
@@ -184,6 +227,13 @@ if ($Rollback) {
     if ($DryRun) { Write-Host "AVISO: no hay backup todavia (se crea en el despliegue real): $bk" -ForegroundColor Yellow; $bk = $null } else { Fail "No existe el backup '$bk'. Indique -BackupDir." }
   }
   if ($bk) {
+    if (-not $DryRun) {
+      $motivoBk = Test-BackupPropio $bk
+      if ($motivoBk) {
+        Write-RegistroDeploy "RECHAZADO | rollback | tarea=$task | destino=$root | manifest $mHash | backup $bk | $motivoBk"
+        Fail "ROLLBACK RECHAZADO: $motivoBk. Solo se restaura un backup creado por este script (use el que indica last-backup.txt o la linea DESPLEGADO de deploy-log.txt)." 3
+      }
+    }
     if (-not (Test-Path -LiteralPath "$bk\manifest.json")) { Fail "El backup no tiene manifest.json: $bk" }
     if ((Sha "$bk\manifest.json") -ne $mHash) { Fail "El manifest.json del backup no coincide con el manifiesto indicado: $bk" }
   }
@@ -249,6 +299,12 @@ foreach ($c in 'startup', 'taskpane') { if (-not (Test-Path -LiteralPath "$root\
 # 6. Backup de cada archivo reemplazado + manifiesto
 foreach ($f in $sel) { if ($f.action -eq 'replace') { Write-Host "[backup] $($f.destination) -> $bk\$($f.relative)" } }
 if (-not $DryRun) {
+  # Un solo uso, atomico: la autorizacion se renombra justo antes de escribir nada. Si otra ejecucion ya la tomo, esta se detiene sin copiar.
+  $script:okUsado = "$($script:okPath).usado-$([Guid]::NewGuid().ToString('N'))"
+  try { [IO.File]::Move($script:okPath, $script:okUsado) } catch {
+    Write-RegistroDeploy "RECHAZADO | tarea=$task | manifest $mHash | la autorizacion ya la consumio otra ejecucion"
+    Fail "La autorizacion ya fue consumida por otra ejecucion ($($_.Exception.Message)). No se ha copiado nada." 3
+  }
   [IO.Directory]::CreateDirectory($bk) | Out-Null
   [IO.File]::Copy($Manifest, "$bk\manifest.json", $false)
   if ((Sha "$bk\manifest.json") -ne $mHash) { Fail "El manifest.json cambio mientras se desplegaba (hash distinto al autorizado). No se ha copiado nada a produccion." }
@@ -268,10 +324,19 @@ foreach ($f in $todos) {
   if ($elegidos -notcontains $f.item) { Write-Host "[omitido:$($f.item)] $($f.destination)"; continue }
   Write-Host "[$($f.action):$($f.item)] $($f.source) -> $($f.destination)"
   if ($DryRun) { continue }
+  # El origen se lee UNA vez: se comprueba el hash de esos bytes y se escriben esos mismos bytes (a un temporal y luego Replace/Move),
+  # de modo que un origen modificado tras la precomprobacion se detecta ANTES de escribir ese destino.
+  $tmpDest = $f.destination + '.neven-tmp'
   try {
+    $bytes = [IO.File]::ReadAllBytes($f.source)
+    if ((Sha-Bytes $bytes) -ne $f.sourceSha256) { Fail "El origen cambio durante el despliegue (hash distinto al manifiesto): $($f.source). Este destino no se escribio. Si ya se copiaron otros, ejecute -Rollback -Aprobado." }
     [IO.Directory]::CreateDirectory((Split-Path $f.destination -Parent)) | Out-Null
-    [IO.File]::Copy($f.source, $f.destination, ($f.action -eq 'replace'))
-  } catch { Fail "Copia fallida $($f.destination): $($_.Exception.Message). Ejecute -Rollback -Aprobado." }
+    [IO.File]::WriteAllBytes($tmpDest, $bytes)
+    if ($f.action -eq 'replace') { [IO.File]::Replace($tmpDest, $f.destination, [NullString]::Value) } else { [IO.File]::Move($tmpDest, $f.destination) }
+  } catch {
+    if (Test-Path -LiteralPath $tmpDest) { Remove-Item -LiteralPath $tmpDest -Force -ErrorAction SilentlyContinue }
+    Fail "Copia fallida $($f.destination): $($_.Exception.Message). Ejecute -Rollback -Aprobado."
+  }
   if ((Sha $f.destination) -ne $f.sourceSha256) { Fail "Hash de destino distinto tras copiar: $($f.destination). Ejecute -Rollback -Aprobado." }
 }
 # 8. __pycache__ de Studio (solo ese directorio)
@@ -279,9 +344,10 @@ Write-Host "[pycache] se limpia $root\startup\__pycache__"
 if (-not $DryRun -and (Test-Path -LiteralPath "$root\startup\__pycache__")) { Remove-Item -LiteralPath "$root\startup\__pycache__" -Recurse -Force }
 if ($DryRun) { Write-Host 'DRY RUN completado: sin errores.' -ForegroundColor Yellow }
 else {
-  # Autorizacion de un solo uso: se consume tras un despliegue verificado (si algo fallo antes, queda hasta que caduque)
-  $okFile = Join-Path $script:AuthDirEfectivo "deploy-$task.ok"
-  try { Remove-Item -LiteralPath $okFile -Force -ErrorAction Stop } catch { Write-Host "AVISO: no se pudo borrar la autorizacion $okFile : $($_.Exception.Message)" -ForegroundColor Yellow }
+  # La autorizacion ya se consumio (renombrada) antes de escribir; aqui se elimina el resto. Si el despliegue fallo a medias, se pide autorizar de nuevo.
+  for ($i = 1; $i -le 5 -and (Test-Path -LiteralPath $script:okUsado); $i++) {
+    try { Remove-Item -LiteralPath $script:okUsado -Force -ErrorAction Stop } catch { if ($i -eq 5) { Write-Host "AVISO: no se pudo borrar $($script:okUsado) (no vale como autorizacion): $($_.Exception.Message)" -ForegroundColor Yellow } else { Start-Sleep -Milliseconds 300 } }
+  }
   Write-RegistroDeploy "DESPLEGADO | tarea=$task | destino=$root | manifest $mHash | archivos: $($sel.Count) | backup $bk"
   Write-Host 'Despliegue verificado por hash. La autorizacion se consumio (un solo uso). FALTA: abrir Excel (carga manifest.xml y las funciones nuevas; si el complemento NEVEN Studio no aparece, ejecutar Repair-NEVENTaskPane.ps1 -DryRun y revisar) y, si se desplego studio, reiniciar Studio y recargar el TaskPane (Ctrl+F5). Para deshacer: Deploy-NEVEN.ps1 -Rollback -Aprobado.' -ForegroundColor Green
   if ($studio.Count -gt 0) { Write-Host 'Studio sigue vivo con el codigo anterior en memoria.' -ForegroundColor Yellow }
