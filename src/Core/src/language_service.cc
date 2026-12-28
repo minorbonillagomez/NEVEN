@@ -459,8 +459,10 @@ void LanguageService::Connect(HANDLE job_handle) {
         }
 
         DWORD err = GetLastError();
-        RJ2XCL_LOG_ERR("err opening pipe [2]: %d", err);
+        // The child needs a moment to create its pipe: each failed attempt is expected, only the exhausted retries are an error.
+        RJ2XCL_LOG_DEBUG("err opening pipe [2]: %d (attempt %d)", err, errs + 1);
         if (errs++ > 30) {
+          RJ2XCL_LOG_ERR("err opening pipe [2]: %d after %d attempts, Pipe: %s", err, errs, full_name.c_str());
           health_status_ = HealthStatus::Unavailable;
           break;
         }
