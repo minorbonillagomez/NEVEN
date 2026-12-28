@@ -1,18 +1,26 @@
 # validate-before-run.ps1
 # Hook PreToolUse: valida comandos de alto riesgo usando la ontologia de NEVEN.
-# Ontologia: F:\ANTIGRAVITY\2026\NEVEN\NEVEN\docs\ontologia\neven-core\neven-ontology-p1.yaml
+# Ontologia: <raiz del repo>\src\docs\ontologia\neven-core\neven-ontology-p1.yaml (P1: INV-RIBBON-*, INV-SR-*, INV-CORE-*)
 # Recibe JSON por stdin. Retorna decision "ask" con analisis tecnico especifico.
 
+# Falla abierto: ante cualquier error propio o entrada ausente termina con exit 0 (no bloquea).
 param()
+$ErrorActionPreference = "Stop"
+trap { exit 0 }
+# Raiz del repo = carpeta que contiene .kiro (este script esta en <raiz>\.kiro\hooks)
+$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 $inputJson = $input | Out-String
 try { $ctx = $inputJson | ConvertFrom-Json } catch { exit 0 }
 
 $command = ""
 $toolName = $ctx.toolName
-if ($toolName -eq "execute_pwsh") { $command = $ctx.toolInput.command }
+if (-not $toolName) { $toolName = $ctx.tool_name }
+$toolInput = $ctx.toolInput
+if (-not $toolInput) { $toolInput = $ctx.tool_input }
+if ($toolName -eq "execute_pwsh") { $command = $toolInput.command }
 elseif ($toolName -eq "control_pwsh_process") {
-    $command = $ctx.toolInput.command
+    $command = $toolInput.command
     if (-not $command) { exit 0 }
 }
 if (-not $command) { exit 0 }
@@ -24,9 +32,9 @@ $isHighRisk = $false
 # REGLA-01: Compilacion del Ribbon
 if ($command -match "NEVENRibbon\.vcxproj|MSBuild.*Ribbon") {
     $isHighRisk = $true
-    $analysis += "REGLA-01 — Compilacion Ribbon:"
+    $analysis += "REGLA-01 - Compilacion Ribbon:"
     # Verificar balance de llaves en ribbon_connect.h
-    $hFile = "F:\ANTIGRAVITY\2026\NEVEN\NEVEN\Ribbon\ribbon_connect.h"
+    $hFile = Join-Path $repoRoot "src\Ribbon\ribbon_connect.h"
     if (Test-Path $hFile) {
         $content = Get-Content $hFile -Raw
         $open  = ([regex]::Matches($content, '\{')).Count
@@ -38,8 +46,8 @@ if ($command -match "NEVENRibbon\.vcxproj|MSBuild.*Ribbon") {
         }
     }
     # Verificar que XML es valido
-    $xmlFile = "F:\ANTIGRAVITY\2026\NEVEN\NEVEN\Ribbon\ribbon_ui.xml"
-    if (Test-Path $xmlFile) {
+    $xmlFile = Join-Path $repoRoot "src\Ribbon\ribbon_ui.xml"
+    if ((Test-Path $xmlFile) -and (Test-Path $hFile)) {
         try {
             [xml](Get-Content $xmlFile) | Out-Null
             $analysis += "  OK: ribbon_ui.xml es XML valido"
@@ -65,9 +73,9 @@ if ($command -match "NEVENRibbon\.vcxproj|MSBuild.*Ribbon") {
 }
 
 # REGLA-02: Deploy de archivo .R
-if ($command -match "C:\\\\NEVEN\\\\.*\.R\b|C:/NEVEN/.*\.R\b") {
+if ($command -match "C:\\{1,2}NEVEN\\{1,2}.*\.R\b|C:/NEVEN/.*\.R\b") {
     $isHighRisk = $true
-    $analysis += "REGLA-02 — Deploy de archivo .R:"
+    $analysis += "REGLA-02 - Deploy de archivo .R:"
     # Extraer ruta del archivo fuente del comando
     $srcMatch = [regex]::Match($command, '"?([A-Z]:[^"]+\.R)"?')
     if ($srcMatch.Success) {
@@ -92,7 +100,7 @@ if ($command -match "C:\\\\NEVEN\\\\.*\.R\b|C:/NEVEN/.*\.R\b") {
                 $lines = Get-Content $srcFile
                 $libLines = $lines | Where-Object { $_ -match "^library\(" }
                 if ($libLines) {
-                    $analysis += "  ERROR INV-SR-02: library() en nivel top-level encontrado — usar requireNamespace()"
+                    $analysis += "  ERROR INV-SR-02: library() en nivel top-level encontrado - usar requireNamespace()"
                 } else {
                     $analysis += "  OK INV-SR-02: Sin library() en nivel top-level"
                 }
@@ -104,9 +112,9 @@ if ($command -match "C:\\\\NEVEN\\\\.*\.R\b|C:/NEVEN/.*\.R\b") {
 # REGLA-03: Sysimage Julia / PackageCompiler
 if ($command -match "PackageCompiler|create_sysimage|build-julia-sysimage|run-sysimage") {
     $isHighRisk = $true
-    $analysis += "REGLA-03 — Sysimage Julia:"
+    $analysis += "REGLA-03 - Sysimage Julia:"
     # Verificar que el precompile script existe y corre
-    $precompileFile = "C:\NEVEN\startup\precompile_julia_simple.jl"
+    $precompileFile = "C:\NEVEN\startup\precompile_julia.jl"  # lo genera src\scripts\build-julia-sysimage.jl
     if (Test-Path $precompileFile) {
         $analysis += "  OK: Precompile script existe: $precompileFile"
         $analysis += "  PENDIENTE: Verificar que el script corre: julia '$precompileFile'"
@@ -120,20 +128,20 @@ if ($command -match "PackageCompiler|create_sysimage|build-julia-sysimage|run-sy
 # REGLA-04: Deploy DLL + regsvr32
 if ($command -match "regsvr32|NEVENRibbon\.dll") {
     $isHighRisk = $true
-    $analysis += "REGLA-04 — Deploy NEVENRibbon.dll:"
+    $analysis += "REGLA-04 - Deploy NEVENRibbon.dll:"
     # Verificar Excel cerrado
     $excel = Get-Process EXCEL -ErrorAction SilentlyContinue
     if ($excel) {
-        $analysis += "  ERROR: Excel esta abierto (PID: $($excel.Id)) — cerrar antes de desplegar"
+        $analysis += "  ERROR: Excel esta abierto (PID: $($excel.Id)) - cerrar antes de desplegar"
     } else {
         $analysis += "  OK: Excel cerrado"
     }
     # Verificar DLL reciente
-    $dllDist = "F:\ANTIGRAVITY\2026\NEVEN\NEVEN\Build\Dist\NEVENRibbon.dll"
+    $dllDist = Join-Path $repoRoot "src\Build\Dist\NEVENRibbon.dll"
     if (Test-Path $dllDist) {
         $age = (Get-Date) - (Get-Item $dllDist).LastWriteTime
         if ($age.TotalHours -gt 1) {
-            $analysis += "  WARN: DLL tiene $([int]$age.TotalMinutes) minutos — verificar que es el build correcto"
+            $analysis += "  WARN: DLL tiene $([int]$age.TotalMinutes) minutos - verificar que es el build correcto"
         } else {
             $analysis += "  OK: DLL reciente ($([int]$age.TotalMinutes) minutos)"
         }
@@ -143,7 +151,7 @@ if ($command -match "regsvr32|NEVENRibbon\.dll") {
 # REGLA-05: Modificacion de rj2xcl.cc / basic_functions.cc
 if ($command -match "rj2xcl\.cc|basic_functions\.cc|rj2xcl\.def") {
     $isHighRisk = $true
-    $analysis += "REGLA-05 — Modificacion del Core XLL:"
+    $analysis += "REGLA-05 - Modificacion del Core XLL:"
     $analysis += "  VERIFICAR: RegisterFunctions() no se llama fuera de Init() (INV-CORE-01)"
     $analysis += "  VERIFICAR: Si se agrego funcion nueva, esta en rj2xcl.def"
 }
@@ -168,7 +176,7 @@ if (-not $isHighRisk) {
 if (-not $isHighRisk) { exit 0 }
 
 # Construir razon de confirmacion
-$reasonLines = @("Validacion NEVEN — revisa antes de proceder:", "")
+$reasonLines = @("Validacion NEVEN - revisa antes de proceder:", "")
 $reasonLines += $analysis
 $reasonLines += ""
 $reasonLines += "Comando: $($command.Substring(0, [Math]::Min(300, $command.Length)))$(if ($command.Length -gt 300) { '...' })"
