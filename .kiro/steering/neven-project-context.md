@@ -2,7 +2,7 @@
 
 ## Qué es NEVEN
 
-NEVEN es un add-in XLL de C++17 para Microsoft Excel que integra R 4.4.1 y Julia 1.12.6 como motores de scripting embebidos. Permite ejecutar funciones estadísticas, modelos de ML y visualizaciones interactivas desde celdas de Excel. Es una tesis de maestría de Minor Bonilla Gómez en la Universidad de Costa Rica.
+NEVEN es un add-in XLL de C++17 para Microsoft Excel que integra R 4.6.1, Julia 1.12.6 y Python 3.12 como motores de scripting embebidos. Permite ejecutar funciones estadísticas, modelos de ML y visualizaciones interactivas desde celdas de Excel. Es una tesis de maestría de Minor Bonilla Gómez en la Universidad de Costa Rica.
 
 ## Arquitectura
 
@@ -27,7 +27,7 @@ NEVEN es un add-in XLL de C++17 para Microsoft Excel que integra R 4.4.1 y Julia
 - `Addin/` → empaquetado XLL
 - `OfficeTypes/` → type libraries COM pre-generadas
 - `Include/` → mock headers de R, Julia, Excel SDK
-- `tests/` → 342 tests con GTest v1.14.0
+- `tests/` → 536 casos de ctest con GTest v1.14.0 (diciembre 2026), mas pytest y testthat
 - `startup/` → scripts de inicio R, Julia y Python
 - `libreria/R/` → funciones R de la librería R4XCL (~90 procedimientos, 32 archivos .R)
 - `libreria/JULIA/` → funciones Julia (functions.jl + 4 módulos J4XCL)
@@ -42,7 +42,7 @@ NEVEN es un add-in XLL de C++17 para Microsoft Excel que integra R 4.4.1 y Julia
 - WebView2 SDK
 - Named Pipes de Windows para IPC
 - COM automation para Excel
-- R 4.4.1, Julia 1.12.6, Quarto 1.9.18
+- R 4.6.1, Julia 1.12.6, Python 3.12.10 (python.org), Quarto 1.9.18
 
 ## Convenciones de código
 
@@ -70,7 +70,7 @@ La documentación completa está en `NEVEN/docs/`:
 - Los nombres visibles al usuario usan `NEVEN` (ej: `=NEVEN.r()`, `neven-config.json`)
 - Python está completamente integrado (ON por defecto) — usa Stable ABI (python3.dll)
 - **NEVEN-SIM** es un XLL separado para simulación Monte Carlo (BUILD_NEVEN_SIM=ON)
-- La sysimage de Julia (`neven_julia.dll`, ~415MB) elimina el cold start de minutos
+- La sysimage de Julia (`neven_julia.dll`, ~1 GiB) es OPCIONAL desde el 18-12-2026: sin ella el primer uso de cada paquete compila una sola vez; hoy esta renombrada a `neven_julia_OLD.dll`
 - El directorio de producción es `C:\NEVEN\`
 - Los tests corren sin Excel, R ni Julia gracias a mock headers y MockExcelBridge
 
@@ -170,7 +170,7 @@ Esta regla aplica a todo: funciones JS, endpoints Python, parsers, renderers, es
 
 ### Cuándo actualizar CHAT.md
 
-- **Cada hora** durante sesiones de trabajo activas
+- Al cerrar cada hito (el autor pidio no escribir cada hora, 27-11-2026; CHAT.md fue semilla de la retrospectiva del 26-12, no memoria continua)
 - **Al completar cualquier hito** — fix, feature, decisión arquitectural
 - **Antes de cerrar sesión** — resumen del día + pendientes
 - **Al inicio de sesión** — revisar CHAT.md antes de empezar para retomar el contexto
