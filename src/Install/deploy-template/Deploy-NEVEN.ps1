@@ -1,6 +1,6 @@
 ﻿param(
   [switch]$DryRun, [switch]$Aprobado, [switch]$Rollback, [switch]$ConfirmoStudio,
-  [string]$Items = 'required',
+  [string]$Items = '',
   [string]$Manifest = "$PSScriptRoot\manifest.json", [string]$BackupDir = '',
   # Raiz de destino. Por defecto la produccion. Otra raiz solo vale como destino de PRUEBA si cumple TODO: unidad local (ni UNC ni \\?\),
   # dentro de %TEMP%, sin junctions y con el archivo .neven-test-root en la raiz. Si no, se rechaza (codigo 3).
@@ -13,7 +13,9 @@
 # Cada archivo reemplazado se respalda antes en <backupBase>\NEVEN_backup_<fecha>\ (misma ruta relativa).
 # Copia con [System.IO.File]::Copy; $true solo para destinos 'replace' registrados en el manifiesto, $false para 'copy'.
 # NUNCA toca neven-config.json ni aliases.json ni startup.r (salvo el item startup-r).
-# Uso: Deploy-NEVEN.ps1 -DryRun [-Items all]                      (no modifica nada; nunca exige autorizacion)
+# Items: sin -Items se eligen TODOS los items del manifiesto (obligatorios y no obligatorios; salvo itemsFueraDeAll, que solo se piden por nombre). -Items a,b elige esos mas los obligatorios; -Items all = igual que el default; -Items required = solo los obligatorios.
+#      El rollback ignora -Items: siempre cubre todos los archivos del manifiesto.
+# Uso: Deploy-NEVEN.ps1 -DryRun [-Items ...]                      (no modifica nada; nunca exige autorizacion)
 #      Deploy-NEVEN.ps1 -Aprobado [-Items ...] [-ConfirmoStudio]  (real: exige autorizacion del orquestador, Excel y motores cerrados)
 #      Deploy-NEVEN.ps1 -Rollback -DryRun                         (lista lo que restauraria)
 #      Deploy-NEVEN.ps1 -Rollback -Aprobado [-BackupDir ...]      (restaura SOLO un backup creado por este script (deploy-log.txt); no exige autorizacion, queda registrado)
@@ -145,7 +147,9 @@ if (-not $DryRun -and -not $Rollback) {
 if (-not $DryRun -and $Rollback) { Write-RegistroDeploy "ROLLBACK-REAL inicio | tarea=$task | destino=$root | manifest $mHash | sin autorizacion por diseno" }
 # Seleccion de items
 $elegidos = @($m.requiredItems)
-if ($Items -eq 'all') { $elegidos = @($m.items | Where-Object { @($m.itemsFueraDeAll) -notcontains $_ }) }
+$itemsModo = $Items
+if (-not $Items.Trim()) { $itemsModo = '(por defecto: todos)' }
+if (-not $Items.Trim() -or $Items -eq 'all') { $elegidos = @($m.items | Where-Object { @($m.itemsFueraDeAll) -notcontains $_ }) }
 elseif ($Items -ne 'required') {
   foreach ($i in ($Items -split ',')) {
     $i = $i.Trim(); if (-not $i) { continue }
@@ -158,8 +162,8 @@ $sel = @($todos | Where-Object { $elegidos -contains $_.item })
 Write-Host ('Items elegidos: ' + ($elegidos -join ', ') + "  ($($sel.Count) de $($todos.Count) archivos)")
 # Un despliegue real que no elige ningun archivo no hace nada: se rechaza ANTES de consumir la autorizacion y de crear el backup.
 if (-not $DryRun -and -not $Rollback -and $sel.Count -eq 0) {
-  Write-RegistroDeploy "RECHAZADO | tarea=$task | manifest $mHash | 0 de $($todos.Count) archivos elegidos (-Items '$Items'); items del manifiesto: $(@($m.items) -join ', ')"
-  Fail "No se eligio ningun archivo (0 de $($todos.Count)) con -Items '$Items'. No se consumio la autorizacion ni se creo backup. Indique -Items con alguno de: $(@($m.items) -join ', ') (o all)." 2
+  Write-RegistroDeploy "RECHAZADO | tarea=$task | manifest $mHash | 0 de $($todos.Count) archivos elegidos (-Items '$itemsModo'); items del manifiesto: $(@($m.items) -join ', ')"
+  Fail "No se eligio ningun archivo (0 de $($todos.Count)) con -Items '$itemsModo'. No se consumio la autorizacion ni se creo backup. Indique -Items con alguno de: $(@($m.items) -join ', ')." 2
 }
 # 1. Excel y motores: bloqueantes en modo real si se tocan binarios o startup.r
 $bloquea = @($sel | Where-Object { $_.destination -imatch '\.(exe|dll|xll)$' -or $_.destination -imatch '\\startup\.r(\.sha256)?$' -or $_.destination -imatch '\\manifest\.xml$' -or $_.destination -imatch '\\functions\\' -or @('audiobook', 'studio', 'ontologia') -contains $_.item })
@@ -315,8 +319,12 @@ foreach ($c in 'startup', 'taskpane') { if (-not (Test-Path -LiteralPath "$root\
 foreach ($f in $sel) { if ($f.action -eq 'replace') { Write-Host "[backup] $($f.destination) -> $bk\$($f.relative)" } }
 if (-not $DryRun) {
   # Un solo uso, atomico: la autorizacion se renombra justo antes de escribir nada. Si otra ejecucion ya la tomo, esta se detiene sin copiar.
-  $script:okUsado = "$($script:okPath).usado-$([Guid]::NewGuid().ToString('N'))"
-  try { [IO.File]::Move($script:okPath, $script:okUsado) } catch {
+  # El nombre destino es DETERMINISTA (hash del contenido de la autorizacion): dos ejecuciones compiten por el mismo nombre y Move falla para la segunda.
+  # Con un nombre aleatorio por ejecucion, en NTFS ambas renombraban con exito (la segunda movia el archivo ya renombrado; 16 de 40 pruebas) y la exclusion solo dependia del backup.
+  try {
+    $script:okUsado = "$($script:okPath).usado-$(Sha $script:okPath)"
+    [IO.File]::Move($script:okPath, $script:okUsado)
+  } catch {
     Write-RegistroDeploy "RECHAZADO | tarea=$task | manifest $mHash | la autorizacion ya la consumio otra ejecucion"
     Fail "La autorizacion ya fue consumida por otra ejecucion ($($_.Exception.Message)). No se ha copiado nada." 3
   }

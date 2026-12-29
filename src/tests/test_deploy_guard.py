@@ -399,10 +399,10 @@ def test_autorizacion_se_consume_si_el_despliegue_empieza_y_falla(env):
     assert rc == 1, out
     assert env.ok_file().exists(), "falla antes de escribir: no se consume"
 def test_cero_archivos_elegidos_falla_sin_consumir_la_autorizacion(env):
-    # Caso real: manifiesto sin requiredItems y -Aprobado sin -Items elegia 0 de N y decia "verificado por hash".
+    # Caso real: manifiesto sin requiredItems y -Aprobado elegia 0 de N y decia "verificado por hash". Ahora el default es "todos"; -Items required reproduce el caso.
     env.authorize()
     antes = {r: env.read(r) for r in ("skills/a.md", "skills/b.md", "startup/neven_http_server.py")}
-    rc, out = env.deploy("-Aprobado", "-ConfirmoStudio")
+    rc, out = env.deploy("-Aprobado", "-Items", "required", "-ConfirmoStudio")
     assert rc == 2, out
     assert "0 de 3" in out and "No se consumio la autorizacion" in out, out
     assert "verificado por hash" not in out, out
@@ -415,6 +415,49 @@ def test_cero_archivos_elegidos_falla_sin_consumir_la_autorizacion(env):
     assert rc == 0, out
     assert "Archivos copiados: 2 de 3" in out and "omitido [studio]" in out, out
     assert not env.ok_file().exists()
+def test_sin_items_el_dryrun_elige_todos_los_items(env):
+    rc, out = env.deploy("-DryRun")
+    assert rc == 0, out
+    assert "3 de 3 archivos" in out and "skills, studio" in out, out
+    assert "[omitido:" not in out, out
+    sin_cambios(env)
+
+
+def test_sin_items_el_despliegue_real_copia_todos_incluidos_no_obligatorios(env):
+    env.authorize()
+    rc, out = env.deploy("-Aprobado", "-ConfirmoStudio")
+    assert rc == 0, out
+    assert env.read("skills/a.md") == b"nuevo a\n" and env.read("skills/b.md") == b"nuevo b\n"
+    assert env.read("startup/neven_http_server.py") == b"servidor nuevo\n"
+    assert "Archivos copiados: 3 de 3 del manifiesto. Omitidos: 0" in out, out
+    assert not env.ok_file().exists() and not list(env.auth.glob("*.usado-*"))
+
+
+def test_items_explicito_mantiene_obligatorios_mas_los_pedidos(env):
+    env.manifest_data["requiredItems"] = ["skills"]
+    env.write_manifest()
+    rc, out = env.deploy("-DryRun", "-Items", "required")
+    assert rc == 0 and "2 de 3 archivos" in out, out
+    rc, out = env.deploy("-DryRun", "-Items", "studio")
+    assert rc == 0 and "3 de 3 archivos" in out, out
+
+
+def test_sin_items_no_elige_los_items_fuera_de_all(env):
+    env.manifest_data["itemsFueraDeAll"] = ["studio"]
+    env.write_manifest()
+    rc, out = env.deploy("-DryRun")
+    assert rc == 0 and "2 de 3 archivos" in out and "[omitido:studio]" in out, out
+    rc, out = env.deploy("-DryRun", "-Items", "studio")
+    assert rc == 0 and "1 de 3 archivos" in out, out
+
+
+def test_rollback_sin_items_cubre_todo_el_manifiesto(env):
+    env.authorize()
+    assert env.deploy("-Aprobado", "-ConfirmoStudio")[0] == 0
+    rc, out = env.deploy("-Rollback", "-Aprobado")
+    assert rc == 0, out
+    sin_cambios(env)
+
 # ---------- ayudante del orquestador ----------
 def test_ayudante_rechaza_tarea_distinta_y_limites(env):
     rc, out = ps(["-File", str(AUTORIZAR), "-Task", "otra", "-Manifest", str(env.manifest), "-AuthDir", str(env.auth)])
