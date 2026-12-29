@@ -105,3 +105,14 @@ def test_warning_de_charts_incluye_la_causa_y_el_comando():
     srv = _leer(_SRC, "startup", "neven_http_server.py")
     assert "_CHART_ONTOLOGY_ERROR = str(_e_chart)" in srv
     assert 'chart_handlers not available' in srv and '=P.Instalar("pyyaml")' in srv
+
+def test_dist_incluye_el_aviso_mit_de_anyplot(dist):
+    origen = os.path.join(_SRC, "docs", "ontologia", "graficos", "LICENSE-anyplot")
+    copia = dist / "docs" / "ontologia" / "graficos" / "LICENSE-anyplot"
+    assert copia.is_file()
+    with open(origen, "rb") as fh:
+        esperado = fh.read()
+    assert copia.read_bytes() == esperado
+    texto = esperado.decode("utf-8")
+    assert "Copyright (c) 2025-2026 Markus Neusinger" in texto
+    assert "Permission is hereby granted, free of charge" in texto
