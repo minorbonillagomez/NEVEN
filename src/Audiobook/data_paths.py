@@ -86,6 +86,19 @@ def _is_empty_or_absent(path):
     return os.path.isdir(path) and not any(os.scandir(path))
 
 
+def _only_empty_dirs(path):
+    """True si path es una carpeta sin ficheros (solo subcarpetas vacias, como las crea el instalador)."""
+    if not os.path.isdir(path):
+        return False
+    return not any(files for _, _, files in os.walk(path))
+
+
+def _prune_empty_dirs(path):
+    """Retira path y sus subcarpetas vacias (de abajo hacia arriba); rmdir falla si algo no esta vacio."""
+    for folder, _, _ in os.walk(path, topdown=False):
+        os.rmdir(folder)
+
+
 def _has_entries(path):
     return os.path.isdir(path) and any(os.scandir(path))
 
@@ -147,6 +160,8 @@ def _migrate_intermediate(base, log):
     try:
         if not _has_entries(old):
             return r
+        if _only_empty_dirs(new):
+            _prune_empty_dirs(new)
         if not _is_empty_or_absent(new):
             r["action"] = "target_not_empty"
             r["detail"] = "ambas carpetas tienen contenido; no se mueve nada"

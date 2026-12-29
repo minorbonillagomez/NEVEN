@@ -396,3 +396,13 @@ def test_intermediate_audiobooks_folder_is_not_merged_when_both_have_content(dp,
     assert (tmp_path / "Audiobook-Outputs" / "output" / "nuevo.m4b").read_bytes() == b"NEW"
     assert not (tmp_path / "Audiobook-Outputs" / "output" / "viejo.m4b").exists()
     assert any(r["name"] == "Audiobooks" and r["action"] == "target_not_empty" for r in res)
+
+
+def test_intermediate_audiobooks_folder_is_moved_when_new_has_only_empty_subfolders(dp, tmp_path):
+    _legacy(tmp_path / "Audiobooks", "output", {"x.m4b": b"1"})
+    for sub in ("uploads", "output", "models"):
+        (tmp_path / "Audiobook-Outputs" / sub).mkdir(parents=True)
+    res = dp.migrate_legacy(str(tmp_path))
+    assert (tmp_path / "Audiobook-Outputs" / "output" / "x.m4b").read_bytes() == b"1"
+    assert not (tmp_path / "Audiobooks").exists()
+    assert any(r["name"] == "Audiobooks" and r["action"] in ("renamed", "copied") for r in res)
