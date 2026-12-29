@@ -46,3 +46,11 @@ Campos obligatorios de cada brief: base (rama y hash), objetivo, hechos verifica
 ## 5. Lecciones
 
 `.kiro/contexto/LECCIONES.md` guarda una linea por incidente (causa y regla que lo evita). Antes de lanzar un workflow sobre un area con incidentes previos, el orquestador lee las lecciones relevantes. Tras un incidente nuevo, propone la linea al autor. Ningun agente edita este archivo de steering por su cuenta. `CHAT.md` y su historial no se cargan como contexto de los pasos; la retrospectiva del 26-12 fue una lectura unica.
+
+## 6. Guardia deploy.ok (aprobada por el autor el 28-12-2026)
+
+- Todo paquete de despliegue nuevo se crea a partir de `src\Install\deploy-template\` (`Deploy-NEVEN.ps1`, `New-Manifest.ps1`, `LEEME.md`). Los paquetes anteriores a la plantilla siguen como estaban.
+- Secuencia del orquestador para un despliegue real: el autor dice "Cerrado Excel" -> regenerar el manifiesto (`New-Manifest.ps1`) contra produccion actual -> `-DryRun` -> `src\Install\Autorizar-Despliegue.ps1 -Task <tarea> -Manifest <ruta\manifest.json>` -> `Deploy-NEVEN.ps1 -Aprobado [-Items ...]` -> verificar los hashes de TODOS los destinos del manifiesto.
+- La autorizacion vive en `C:\NEVEN_autorizaciones\deploy-<tarea>.ok`, vale para ese manifiesto exacto, caduca (30 min por defecto) y es de un solo uso. Si el despliegue no ocurre, revocarla con `-Revocar`.
+- Los pasos de un workflow NUNCA ejecutan `Autorizar-Despliegue.ps1` ni crean ese archivo por otra via.
+- Limites conocidos: autorizacion al portador, no ligada a items ni al hash del script; `%TEMP%` no se revisa como junction; pwsh 7 sin probar.
