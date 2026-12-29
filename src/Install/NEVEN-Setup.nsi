@@ -191,7 +191,7 @@ permissions_probe_done:
     SetOutPath "$INSTDIR\scripts\ontology"
     File /r "Dist\scripts\ontology\*.*"
     ; Servidor de audiolibros que Studio arranca (boton Audiobook). El instalador no instala sus paquetes de
-    ; Python ni FFmpeg. Sus carpetas de trabajo (Audiobooks\uploads, Audiobooks\output, Audiobooks\models) las
+    ; Python ni FFmpeg. Sus carpetas de trabajo (Audiobook-Outputs\uploads, Audiobook-Outputs\output, Audiobook-Outputs\models) las
     ; crea Set-InstallPermissions.ps1 (DataDirs) o el servidor; sus datos no viajan aqui.
     SetOutPath "$INSTDIR\Audiobook"
     File /r /x "__pycache__" /x "*.pyc" /x "*.pyo" /x "tests" /x "*.bat" "Dist\Audiobook\*.*"
@@ -199,10 +199,10 @@ permissions_probe_done:
     ; Create additional directories
     CreateDirectory "$INSTDIR\graphics"
     CreateDirectory "$INSTDIR\notebooks"
-    CreateDirectory "$INSTDIR\Audiobooks"
-    CreateDirectory "$INSTDIR\Audiobooks\uploads"
-    CreateDirectory "$INSTDIR\Audiobooks\output"
-    CreateDirectory "$INSTDIR\Audiobooks\models"
+    CreateDirectory "$INSTDIR\Audiobook-Outputs"
+    CreateDirectory "$INSTDIR\Audiobook-Outputs\uploads"
+    CreateDirectory "$INSTDIR\Audiobook-Outputs\output"
+    CreateDirectory "$INSTDIR\Audiobook-Outputs\models"
     CreateDirectory "$INSTDIR\logs"
     CreateDirectory "$INSTDIR\temp"
     
@@ -436,11 +436,11 @@ taskpane_unregister_done:
     RMDir /r "$INSTDIR\logs"
     
     ; Datos del Audiobook: RMDir sin /r solo quita las carpetas vacias; si hay audiolibros, subidas o modelos se conservan
-    RMDir "$INSTDIR\Audiobooks\uploads"
-    RMDir "$INSTDIR\Audiobooks\output"
-    RMDir "$INSTDIR\Audiobooks\models"
-    RMDir "$INSTDIR\Audiobooks"
-    ; Keep user directories (functions, graphics, notebooks, Audiobooks, y uploads, output, models de versiones anteriores) - let user delete manually
+    RMDir "$INSTDIR\Audiobook-Outputs\uploads"
+    RMDir "$INSTDIR\Audiobook-Outputs\output"
+    RMDir "$INSTDIR\Audiobook-Outputs\models"
+    RMDir "$INSTDIR\Audiobook-Outputs"
+    ; Keep user directories (functions, graphics, notebooks, Audiobook-Outputs, y uploads, output, models de versiones anteriores) - let user delete manually
     
     ; Try to remove install dir (will fail if user files exist - that's OK)
     RMDir "$INSTDIR"

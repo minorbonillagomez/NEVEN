@@ -136,7 +136,7 @@ def create_app(upload_folder: str = None, output_folder: str = None,
     app.config['LAN'] = bool(lan)
     app.config['STUDIO_PORT'] = next(iter(studio_ports)) if len(studio_ports) == 1 else None
 
-    # Carpetas por defecto: Audiobooks/uploads, Audiobooks/output y Audiobooks/models bajo la carpeta de
+    # Carpetas por defecto: Audiobook-Outputs/uploads, Audiobook-Outputs/output y Audiobook-Outputs/models bajo la carpeta de
     # instalacion (antes uploads, output y models directamente en ella). Solo se migran las que usan su
     # ruta por defecto.
     base_dir = os.path.dirname(SCRIPT_DIR)

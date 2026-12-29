@@ -490,7 +490,7 @@ def test_protected_endpoints_reject_requests_without_the_secret(ab, token_file, 
 
 
 def test_rejected_requests_execute_nothing(ab, token_file):
-    uploads = ab.root / "Audiobooks" / "uploads"
+    uploads = ab.root / "Audiobook-Outputs" / "uploads"
     before = sorted(p.name for p in uploads.glob("*")) if uploads.exists() else []
     for method, path in PROTECTED:
         _request(ab.port, method, path, {"api_key": SENTINEL_KEY} if method != "GET" else None)

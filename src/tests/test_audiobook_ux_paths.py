@@ -1,7 +1,7 @@
 # NEVEN - Audiobook UX (D13 y D15 del checklist limpio, 28-12-2026):
 #   D13  la interfaz muestra la ruta completa de cada archivo que deja el servidor (M4B, Markdown) con
 #        Copiar ruta y Abrir carpeta; el servidor solo informa de archivos que existen.
-#   D15  las carpetas de datos viven bajo Audiobooks\ (uploads, output, models), el instalador las declara
+#   D15  las carpetas de datos viven bajo Audiobook-Outputs\ (uploads, output, models), el instalador las declara
 #        y el servidor migra una sola vez, sin perder datos, las carpetas antiguas.
 # Los servidores se ejercitan en subprocesos sobre una copia temporal de src\Audiobook: nada se escribe
 # fuera de directorios temporales y no se toca C:\NEVEN.
@@ -81,7 +81,7 @@ def _run_app(install, **kw):
 
 def test_default_folders_are_created_under_audiobooks_and_writable(install):
     res, _ = _run_app(install)
-    root = install / "Audiobooks"
+    root = install / "Audiobook-Outputs"
     assert pathlib.Path(res["upload"]) == root / "uploads"
     assert pathlib.Path(res["output"]) == root / "output"
     for name in ("uploads", "output", "models"):
@@ -102,12 +102,12 @@ def test_explicit_folders_are_honoured_and_not_migrated(install, tmp_path):
     res, out = _run_app(install, output=str(custom))
     assert pathlib.Path(res["output"]) == custom and custom.is_dir()
     assert (legacy / "viejo.m4b").read_bytes() == b"datos", "una salida explicita no migra la antigua"
-    assert not (install / "Audiobooks" / "output").exists()
+    assert not (install / "Audiobook-Outputs" / "output").exists()
     assert "Migracion" not in out
 
 
 def test_piper_default_models_dir_is_under_audiobooks(dp):
-    assert dp.models_dir("X:\\NEVEN") == os.path.join("X:\\NEVEN", "Audiobooks", "models")
+    assert dp.models_dir("X:\\NEVEN") == os.path.join("X:\\NEVEN", "Audiobook-Outputs", "models")
     piper = _text(_AUDIOBOOK / "tts" / "piper_tts.py")
     assert "data_paths.models_dir()" in piper and '"..", "..", "models"' not in piper
     for legacy in ('os.path.join(base_dir, "uploads")', 'os.path.join(base_dir, "output")'):
@@ -135,27 +135,27 @@ def test_migration_moves_everything_when_new_is_absent(dp, tmp_path):
     assert [r["action"] for r in res] == ["renamed", "renamed"]
     for n in ("uploads", "output"):
         assert not (tmp_path / n).exists()
-        assert _files(tmp_path / "Audiobooks" / n) == before[n]
+        assert _files(tmp_path / "Audiobook-Outputs" / n) == before[n]
     assert len(msgs) == 2 and all("Migracion" in m for m in msgs)
 
 
 def test_migration_uses_an_existing_empty_new_folder(dp, tmp_path):
     _legacy(tmp_path, "uploads", {"a.pdf": b"A"})
-    (tmp_path / "Audiobooks" / "uploads").mkdir(parents=True)
+    (tmp_path / "Audiobook-Outputs" / "uploads").mkdir(parents=True)
     res = dp.migrate_legacy(str(tmp_path), names=("uploads",), log=lambda m: None)
     assert res[0]["action"] == "renamed"
-    assert (tmp_path / "Audiobooks" / "uploads" / "a.pdf").read_bytes() == b"A"
+    assert (tmp_path / "Audiobook-Outputs" / "uploads" / "a.pdf").read_bytes() == b"A"
 
 
 def test_migration_never_overwrites_a_non_empty_new_folder(dp, tmp_path):
     _legacy(tmp_path, "output", {"viejo.m4b": b"OLD"})
-    _legacy(tmp_path / "Audiobooks", "output", {"nuevo.m4b": b"NEW"})
+    _legacy(tmp_path / "Audiobook-Outputs", "output", {"nuevo.m4b": b"NEW"})
     msgs = []
     res = dp.migrate_legacy(str(tmp_path), names=("output",), log=msgs.append)
     assert res[0]["action"] == "target_not_empty"
     assert (tmp_path / "output" / "viejo.m4b").read_bytes() == b"OLD"
-    assert (tmp_path / "Audiobooks" / "output" / "nuevo.m4b").read_bytes() == b"NEW"
-    assert not (tmp_path / "Audiobooks" / "output" / "viejo.m4b").exists()
+    assert (tmp_path / "Audiobook-Outputs" / "output" / "nuevo.m4b").read_bytes() == b"NEW"
+    assert not (tmp_path / "Audiobook-Outputs" / "output" / "viejo.m4b").exists()
     assert msgs and "no se mueve nada" in msgs[0]
 
 
@@ -163,12 +163,12 @@ def test_migration_ignores_missing_or_empty_legacy_and_is_idempotent(dp, tmp_pat
     (tmp_path / "uploads").mkdir()
     res = dp.migrate_legacy(str(tmp_path), log=lambda m: None)
     assert {r["action"] for r in res} == {"none"}
-    assert (tmp_path / "uploads").is_dir() and not (tmp_path / "Audiobooks").exists()
+    assert (tmp_path / "uploads").is_dir() and not (tmp_path / "Audiobook-Outputs").exists()
     _legacy(tmp_path, "output", {"a.m4b": b"1"})
     dp.migrate_legacy(str(tmp_path), log=lambda m: None)
     again = dp.migrate_legacy(str(tmp_path), log=lambda m: None)
     assert {r["action"] for r in again} == {"none"}
-    assert (tmp_path / "Audiobooks" / "output" / "a.m4b").read_bytes() == b"1"
+    assert (tmp_path / "Audiobook-Outputs" / "output" / "a.m4b").read_bytes() == b"1"
 
 
 def test_migration_of_models_moves_only_piper_files(dp, tmp_path):
@@ -176,7 +176,7 @@ def test_migration_of_models_moves_only_piper_files(dp, tmp_path):
                                  "distilbart-summarizer/model.safetensors": b"OTRO", "notas.txt": b"x"})
     res = dp.migrate_legacy(str(tmp_path), names=("models",), log=lambda m: None)
     assert res[0]["action"] == "moved_files"
-    new = tmp_path / "Audiobooks" / "models"
+    new = tmp_path / "Audiobook-Outputs" / "models"
     assert sorted(p.name for p in new.iterdir()) == ["es_MX-claude-high.onnx", "es_MX-claude-high.onnx.json"]
     old = tmp_path / "models"
     assert (old / "distilbart-summarizer" / "model.safetensors").read_bytes() == b"OTRO"
@@ -185,7 +185,7 @@ def test_migration_of_models_moves_only_piper_files(dp, tmp_path):
     other = tmp_path / "otro"
     _legacy(other, "models", {"distilbart-summarizer/model.safetensors": b"OTRO"})
     res = dp.migrate_legacy(str(other), names=("models",), log=lambda m: None)
-    assert res[0]["action"] == "none" and not (other / "Audiobooks").exists()
+    assert res[0]["action"] == "none" and not (other / "Audiobook-Outputs").exists()
 
 
 def test_migration_copy_fallback_verifies_before_deleting(dp, tmp_path, monkeypatch):
@@ -202,9 +202,9 @@ def test_migration_copy_fallback_verifies_before_deleting(dp, tmp_path, monkeypa
     monkeypatch.setattr(dp.os, "rename", rename)
     res = dp.migrate_legacy(str(tmp_path), names=("output",), log=lambda m: None)
     assert res[0]["action"] == "copied"
-    assert _files(tmp_path / "Audiobooks" / "output") == before
+    assert _files(tmp_path / "Audiobook-Outputs" / "output") == before
     assert not (tmp_path / "output").exists()
-    assert not (tmp_path / "Audiobooks" / "output.migrating").exists()
+    assert not (tmp_path / "Audiobook-Outputs" / "output.migrating").exists()
 
 
 def test_migration_keeps_the_original_when_the_copy_does_not_match(dp, tmp_path, monkeypatch):
@@ -222,8 +222,8 @@ def test_migration_keeps_the_original_when_the_copy_does_not_match(dp, tmp_path,
     res = dp.migrate_legacy(str(tmp_path), names=("output",), log=msgs.append)
     assert res[0]["action"] == "failed"
     assert _files(tmp_path / "output") == before, "el original no se toca"
-    assert not (tmp_path / "Audiobooks" / "output").exists()
-    assert not (tmp_path / "Audiobooks" / "output.migrating").exists()
+    assert not (tmp_path / "Audiobook-Outputs" / "output").exists()
+    assert not (tmp_path / "Audiobook-Outputs" / "output.migrating").exists()
     assert any("ERROR" in m for m in msgs)
 
 
@@ -233,7 +233,7 @@ def test_server_migrates_the_old_folders_on_first_start(install):
     _legacy(install, "models", {"es_ES-davefx-medium.onnx": b"O" * 64})
     before = {n: _files(install / n) for n in ("uploads", "output")}
     res, out = _run_app(install)
-    root = install / "Audiobooks"
+    root = install / "Audiobook-Outputs"
     for n in ("uploads", "output"):
         assert _files(root / n) == before[n]
         assert not (install / n).exists()
@@ -274,11 +274,11 @@ def test_open_folder_endpoint_only_opens_existing_files_inside_output(install, t
     pytest.importorskip("flask")
     if os.name != "nt":
         pytest.skip("el Explorador solo existe en Windows")
-    out_dir = install / "Audiobooks" / "output"
+    out_dir = install / "Audiobook-Outputs" / "output"
     out_dir.mkdir(parents=True)
     book = out_dir / "Libro con espacios.m4b"
     book.write_bytes(b"M4B")
-    sibling = install / "Audiobooks" / "output_x"
+    sibling = install / "Audiobook-Outputs" / "output_x"
     sibling.mkdir()
     (sibling / "evil.m4b").write_bytes(b"E")
     secret = install / "secret.txt"
@@ -347,7 +347,7 @@ def test_taskpane_shows_paths_with_copy_and_open_folder():
 def test_permissions_declare_the_new_folders_and_keep_the_old_ones_for_migration():
     text = _text(_INSTALL / "Set-InstallPermissions.ps1")
     dirs = text[text.index("$script:DataDirs = @("): text.index("$script:LegacyDataDirs = @(")]
-    for rel in ("Audiobooks", "Audiobooks\\uploads", "Audiobooks\\output", "Audiobooks\\models"):
+    for rel in ("Audiobook-Outputs", "Audiobook-Outputs\\uploads", "Audiobook-Outputs\\output", "Audiobook-Outputs\\models"):
         assert re.search(r"Path = '%s'" % re.escape(rel), dirs), rel
     for old in ("uploads", "output", "models"):
         assert not re.search(r"Path = '%s'" % old, dirs), old
@@ -362,20 +362,37 @@ def test_permissions_declare_the_new_folders_and_keep_the_old_ones_for_migration
 
 def test_installers_create_the_new_folders_and_the_uninstaller_keeps_the_data():
     nsi = _text(_INSTALL / "NEVEN-Setup.nsi")
-    for rel in ("Audiobooks", "Audiobooks\\uploads", "Audiobooks\\output", "Audiobooks\\models"):
+    for rel in ("Audiobook-Outputs", "Audiobook-Outputs\\uploads", "Audiobook-Outputs\\output", "Audiobook-Outputs\\models"):
         assert 'CreateDirectory "$INSTDIR\\%s"' % rel in nsi, rel
         assert 'RMDir "$INSTDIR\\%s"' % rel in nsi, rel
         assert 'RMDir /r "$INSTDIR\\%s"' % rel not in nsi, rel
     for old in ("uploads", "output", "models"):
         assert 'RMDir /r "$INSTDIR\\%s"' % old not in nsi
-    assert 'RMDir /r "$INSTDIR\\Audiobooks"' not in nsi
+    assert 'RMDir /r "$INSTDIR\\Audiobook-Outputs"' not in nsi
     ps = _text(_INSTALL / "Install-NEVEN.ps1")
     body = ps[ps.index("function Initialize-UserDirectories"): ps.index("function Copy-ExampleFiles")]
-    for name in ("'Audiobooks'", "'uploads'", "'output'", "'models'"):
+    for name in ("'Audiobook-Outputs'", "'uploads'", "'output'", "'models'"):
         assert name in body, name
 
 
 def test_build_and_sync_do_not_ship_user_data_folders():
     for name in ("Build-Setup.ps1", "Sync-Dist.ps1"):
         text = _text(_INSTALL / name)
-        assert not re.search(r"['\\]Audiobooks['\\]", text), name  # solo existe la carpeta de codigo Audiobook
+        assert not re.search(r"['\\]Audiobook-Outputs['\\]", text), name  # solo existe la carpeta de codigo Audiobook
+
+def test_intermediate_audiobooks_folder_is_moved_when_new_absent(dp, tmp_path):
+    _legacy(tmp_path / "Audiobooks", "output", {"a.m4b": b"1"})
+    res = dp.migrate_legacy(str(tmp_path))
+    assert (tmp_path / "Audiobook-Outputs" / "output" / "a.m4b").read_bytes() == b"1"
+    assert not (tmp_path / "Audiobooks").exists()
+    assert any(r["name"] == "Audiobooks" and r["action"] in ("renamed", "copied") for r in res)
+
+
+def test_intermediate_audiobooks_folder_is_not_merged_when_both_have_content(dp, tmp_path):
+    _legacy(tmp_path / "Audiobooks", "output", {"viejo.m4b": b"OLD"})
+    _legacy(tmp_path / "Audiobook-Outputs", "output", {"nuevo.m4b": b"NEW"})
+    res = dp.migrate_legacy(str(tmp_path))
+    assert (tmp_path / "Audiobooks" / "output" / "viejo.m4b").read_bytes() == b"OLD"
+    assert (tmp_path / "Audiobook-Outputs" / "output" / "nuevo.m4b").read_bytes() == b"NEW"
+    assert not (tmp_path / "Audiobook-Outputs" / "output" / "viejo.m4b").exists()
+    assert any(r["name"] == "Audiobooks" and r["action"] == "target_not_empty" for r in res)

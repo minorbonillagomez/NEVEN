@@ -3,9 +3,9 @@ NEVEN Audiobook - carpetas de datos.
 
 Las carpetas de trabajo del servidor viven bajo una carpeta madre junto a Audiobook\:
 
-    <instalacion>\Audiobooks\uploads   archivos que sube el usuario
-    <instalacion>\Audiobooks\output    M4B y Markdown que genera el servidor
-    <instalacion>\Audiobooks\models    modelos de voz de Piper
+    <instalacion>\Audiobook-Outputs\uploads   archivos que sube el usuario
+    <instalacion>\Audiobook-Outputs\output    M4B y Markdown que genera el servidor
+    <instalacion>\Audiobook-Outputs\models    modelos de voz de Piper
 
 Hasta la version anterior eran <instalacion>\uploads, \output y \models. La migracion
 (migrate_legacy) las mueve una sola vez, sin sobrescribir ni borrar nada sin copia verificada.
@@ -14,7 +14,9 @@ import hashlib
 import os
 import shutil
 
-DATA_DIR_NAME = "Audiobooks"
+DATA_DIR_NAME = "Audiobook-Outputs"
+# Nombre intermedio (commit dcfd5c2): pudo crearse en alguna maquina; solo lo usa la migracion.
+INTERMEDIATE_DIR_NAME = "Audiobooks"
 UPLOADS_NAME = "uploads"
 OUTPUT_NAME = "output"
 MODELS_NAME = "models"
@@ -134,8 +136,33 @@ def _move_files(old, new, names, log):
     return moved
 
 
+def _migrate_intermediate(base, log):
+    r"""Si existe <base>\Audiobooks (nombre intermedio) y no existe (o esta vacia) <base>\Audiobook-Outputs,
+    la mueve entera. Con ambas con contenido no toca nada. Punto abierto del autor: politica no decidida."""
+    old = os.path.join(base, INTERMEDIATE_DIR_NAME)
+    new = data_root(base)
+    r = {"name": INTERMEDIATE_DIR_NAME, "action": "none", "old": old, "new": new, "detail": ""}
+    if os.path.normcase(os.path.abspath(old)) == os.path.normcase(os.path.abspath(new)):
+        return r
+    try:
+        if not _has_entries(old):
+            return r
+        if not _is_empty_or_absent(new):
+            r["action"] = "target_not_empty"
+            r["detail"] = "ambas carpetas tienen contenido; no se mueve nada"
+            _say(log, f"AVISO: {old} y {new} tienen contenido; no se mueve nada. Revise y mueva a mano lo que falte.")
+            return r
+        r["action"] = _move_dir(old, new, log)
+        _say(log, f"{old} -> {new} ({r['action']})")
+    except OSError as e:
+        r["action"] = "failed"
+        r["detail"] = str(e)
+        _say(log, f"ERROR en {old}: {e}. Los datos siguen en {old}; muevalos a mano a {new}")
+    return r
+
+
 def migrate_legacy(base_dir=None, names=SUBDIRS, log=None):
-    r"""Migracion unica de <base>\uploads|output|models a <base>\Audiobooks\...
+    r"""Migracion unica de <base>\uploads|output|models a <base>\Audiobook-Outputs\...
 
     Mueve solo si la carpeta nueva esta vacia (o no existe) y la antigua tiene contenido.
     Nunca sobrescribe. Un error en una carpeta se registra y no impide arrancar el servidor.
@@ -144,6 +171,7 @@ def migrate_legacy(base_dir=None, names=SUBDIRS, log=None):
     """
     base = base_dir or install_dir()
     results = []
+    intermediate = _migrate_intermediate(base, log)
     for name in names:
         old = os.path.join(base, name)
         new = os.path.join(data_root(base), name)
@@ -179,4 +207,6 @@ def migrate_legacy(base_dir=None, names=SUBDIRS, log=None):
             r["action"] = "failed"
             r["detail"] = str(e)
             _say(log, f"ERROR en {old}: {e}. Los datos siguen en {old}; muevalos a mano a {new}")
+    if intermediate["action"] != "none":
+        results.append(intermediate)
     return results

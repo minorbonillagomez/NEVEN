@@ -72,9 +72,9 @@ function makeEnv(opts) {
   return { api: sandbox.NEVENAudiobook, log: log, el: element };
 }
 
-const M4B = 'C:\\NEVEN\\Audiobooks\\output\\Libro de prueba.m4b';
-const MD = 'C:\\NEVEN\\Audiobooks\\output\\Libro de prueba.md';
-const DRAFT = 'C:\\NEVEN\\Audiobooks\\output\\abc12345_Libro_draft.md';
+const M4B = 'C:\\NEVEN\\Audiobook-Outputs\\output\\Libro de prueba.m4b';
+const MD = 'C:\\NEVEN\\Audiobook-Outputs\\output\\Libro de prueba.md';
+const DRAFT = 'C:\\NEVEN\\Audiobook-Outputs\\output\\abc12345_Libro_draft.md';
 
 function result(extra) {
   return Object.assign({ output_path: M4B, markdown_path: MD, title: 'T', author: 'A', chapters: 2, duration_seconds: 10 }, extra || {});
@@ -123,7 +123,7 @@ async function caseCopyFailureShowsPath() {
 
 async function caseOpenFolder() {
   const env = makeEnv({ fetchImpl: async () => ({ ok: true, status: 200,
-    json: async () => ({ success: true, folder: 'C:\\NEVEN\\Audiobooks\\output' }) }) });
+    json: async () => ({ success: true, folder: 'C:\\NEVEN\\Audiobook-Outputs\\output' }) }) });
   env.api.showResult(result());
   await env.api.openFolder('m4b');
   const f = env.log.fetches.filter(x => x.url.indexOf('/api/open-folder') > 0);
@@ -132,7 +132,7 @@ async function caseOpenFolder() {
   assert.strictEqual(f[0].method, 'POST');
   assert.strictEqual(f[0].token, 'TOKEN-DE-PRUEBA', 'lleva X-NEVEN-Token');
   assert.deepStrictEqual(f[0].body, { path: M4B });
-  assert.ok(env.log.toasts.some(m => m.indexOf('Carpeta abierta') === 0 && m.indexOf('Audiobooks\\output') > 0), String(env.log.toasts));
+  assert.ok(env.log.toasts.some(m => m.indexOf('Carpeta abierta') === 0 && m.indexOf('Audiobook-Outputs\\output') > 0), String(env.log.toasts));
   console.log('ok  Abrir carpeta: POST /api/open-folder con la ruta y el secreto');
 }
 

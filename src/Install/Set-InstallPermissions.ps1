@@ -94,18 +94,18 @@ $script:DataDirs = @(
     @{ Path = 'crashes';       Reason = 'volcados del CrashHandler' }
     @{ Path = 'user-charts';   Reason = 'graficos que el usuario guarda desde Studio' }
     @{ Path = 'bridge';        Reason = 'canal de ficheros entre el TaskPane y el XLL' }
-    @{ Path = 'Audiobooks';                  Reason = 'carpeta madre de los datos del servidor de audiolibros; lo que se cree debajo hereda la escritura' }
-    @{ Path = 'Audiobooks\uploads';          Reason = 'el servidor de audiolibros guarda aqui los archivos que sube el usuario (create_app)' }
-    @{ Path = 'Audiobooks\output';           Reason = 'el servidor de audiolibros escribe aqui los M4B, el markdown y la carpeta temp' }
-    @{ Path = 'Audiobooks\models';           Reason = 'Piper descarga aqui los modelos de voz (.onnx) la primera vez' }
+    @{ Path = 'Audiobook-Outputs';                  Reason = 'carpeta madre de los datos del servidor de audiolibros; lo que se cree debajo hereda la escritura' }
+    @{ Path = 'Audiobook-Outputs\uploads';          Reason = 'el servidor de audiolibros guarda aqui los archivos que sube el usuario (create_app)' }
+    @{ Path = 'Audiobook-Outputs\output';           Reason = 'el servidor de audiolibros escribe aqui los M4B, el markdown y la carpeta temp' }
+    @{ Path = 'Audiobook-Outputs\models';           Reason = 'Piper descarga aqui los modelos de voz (.onnx) la primera vez' }
 )
 # Carpetas de datos de versiones anteriores (uploads, output, models directamente en la raiz). Siguen en la clase
-# datos mientras existan: el servidor las mueve a Audiobooks\ en su primer arranque y mover una carpeta exige
+# datos mientras existan: el servidor las mueve a Audiobook-Outputs\ en su primer arranque y mover una carpeta exige
 # borrarla de su sitio. No se crean (New-DataClassPath solo recorre DataDirs) ni se informan.
 $script:LegacyDataDirs = @(
-    @{ Path = 'uploads';       Reason = 'datos del Audiobook de versiones anteriores; el servidor los mueve a Audiobooks\uploads' }
-    @{ Path = 'output';        Reason = 'datos del Audiobook de versiones anteriores; el servidor los mueve a Audiobooks\output' }
-    @{ Path = 'models';        Reason = 'modelos de Piper de versiones anteriores; el servidor los mueve a Audiobooks\models' }
+    @{ Path = 'uploads';       Reason = 'datos del Audiobook de versiones anteriores; el servidor los mueve a Audiobook-Outputs\uploads' }
+    @{ Path = 'output';        Reason = 'datos del Audiobook de versiones anteriores; el servidor los mueve a Audiobook-Outputs\output' }
+    @{ Path = 'models';        Reason = 'modelos de Piper de versiones anteriores; el servidor los mueve a Audiobook-Outputs\models' }
 )
 
 # Ficheros de la clase datos. Reciben (RX,W) y no (M): escribirlos es abrirlos en

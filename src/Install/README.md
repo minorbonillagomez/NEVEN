@@ -134,8 +134,8 @@ El servidor de audiolibros que Studio arranca desde el botón Audiobook vive en 
   `main_server.py`, `start_server.py`, `__pycache__` ni pruebas. `Build-Setup.ps1 -ContentOnly -DistDir <carpeta>`
   muestra qué viajaría sin compilar nada.
 - `NEVEN-Setup.nsi` e `Install-NEVEN.ps1` lo dejan en `<carpeta de NEVEN>\Audiobook\`. El desinstalador quita esa
-  carpeta y `audiobook-server.log`. Conserva `Audiobooks\uploads`, `Audiobooks\output` y `Audiobooks\models` (y los `uploads`, `output` y `models` de versiones anteriores), que son datos del usuario; solo quita las carpetas que queden vacias.
-- `Set-InstallPermissions.ps1` incluye `Audiobooks`, `Audiobooks\uploads`, `Audiobooks\output`, `Audiobooks\models` y `audiobook-server.log` en la clase datos (los `uploads`, `output` y `models` antiguos siguen en la clase datos mientras existan, para que el servidor pueda moverlos),
+  carpeta y `audiobook-server.log`. Conserva `Audiobook-Outputs\uploads`, `Audiobook-Outputs\output` y `Audiobook-Outputs\models` (y los `uploads`, `output` y `models` de versiones anteriores), que son datos del usuario; solo quita las carpetas que queden vacias.
+- `Set-InstallPermissions.ps1` incluye `Audiobook-Outputs`, `Audiobook-Outputs\uploads`, `Audiobook-Outputs\output`, `Audiobook-Outputs\models` y `audiobook-server.log` en la clase datos (los `uploads`, `output` y `models` antiguos siguen en la clase datos mientras existan, para que el servidor pueda moverlos),
   porque el servidor los escribe sin elevar.
 - NEVEN no instala sus paquetes ni FFmpeg. El instalador imprime la lista y el comando que el usuario ejecuta:
   `python -m pip install flask ebooklib lxml PyMuPDF markitdown pyttsx3 edge-tts` (o `=P.Instalar("...")` desde una
