@@ -398,6 +398,23 @@ def test_autorizacion_se_consume_si_el_despliegue_empieza_y_falla(env):
     rc, out = env.deploy("-Aprobado", "-Items", "skills")
     assert rc == 1, out
     assert env.ok_file().exists(), "falla antes de escribir: no se consume"
+def test_cero_archivos_elegidos_falla_sin_consumir_la_autorizacion(env):
+    # Caso real: manifiesto sin requiredItems y -Aprobado sin -Items elegia 0 de N y decia "verificado por hash".
+    env.authorize()
+    antes = {r: env.read(r) for r in ("skills/a.md", "skills/b.md", "startup/neven_http_server.py")}
+    rc, out = env.deploy("-Aprobado", "-ConfirmoStudio")
+    assert rc == 2, out
+    assert "0 de 3" in out and "No se consumio la autorizacion" in out, out
+    assert "verificado por hash" not in out, out
+    assert env.ok_file().exists() and not list(env.auth.glob("*.usado-*")), "la autorizacion no debe consumirse"
+    assert not list(env.base.glob("NEVEN_backup_*")), "no debe crearse backup"
+    assert {r: env.read(r) for r in antes} == antes
+    assert "RECHAZADO" in env.log() and "DESPLEGANDO" not in env.log()
+    # la misma autorizacion sigue sirviendo con -Items y el resumen cuenta copiados frente al total
+    rc, out = env.deploy("-Aprobado", "-Items", "skills")
+    assert rc == 0, out
+    assert "Archivos copiados: 2 de 3" in out and "omitido [studio]" in out, out
+    assert not env.ok_file().exists()
 # ---------- ayudante del orquestador ----------
 def test_ayudante_rechaza_tarea_distinta_y_limites(env):
     rc, out = ps(["-File", str(AUTORIZAR), "-Task", "otra", "-Manifest", str(env.manifest), "-AuthDir", str(env.auth)])

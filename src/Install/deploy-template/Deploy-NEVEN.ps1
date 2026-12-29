@@ -156,6 +156,11 @@ elseif ($Items -ne 'required') {
 $todos = @($m.files)
 $sel = @($todos | Where-Object { $elegidos -contains $_.item })
 Write-Host ('Items elegidos: ' + ($elegidos -join ', ') + "  ($($sel.Count) de $($todos.Count) archivos)")
+# Un despliegue real que no elige ningun archivo no hace nada: se rechaza ANTES de consumir la autorizacion y de crear el backup.
+if (-not $DryRun -and -not $Rollback -and $sel.Count -eq 0) {
+  Write-RegistroDeploy "RECHAZADO | tarea=$task | manifest $mHash | 0 de $($todos.Count) archivos elegidos (-Items '$Items'); items del manifiesto: $(@($m.items) -join ', ')"
+  Fail "No se eligio ningun archivo (0 de $($todos.Count)) con -Items '$Items'. No se consumio la autorizacion ni se creo backup. Indique -Items con alguno de: $(@($m.items) -join ', ') (o all)." 2
+}
 # 1. Excel y motores: bloqueantes en modo real si se tocan binarios o startup.r
 $bloquea = @($sel | Where-Object { $_.destination -imatch '\.(exe|dll|xll)$' -or $_.destination -imatch '\\startup\.r(\.sha256)?$' -or $_.destination -imatch '\\manifest\.xml$' -or $_.destination -imatch '\\functions\\' -or @('audiobook', 'studio', 'ontologia') -contains $_.item })
 $excel = @(); $motores = @(); $studio = @(); $audio = @()
@@ -361,6 +366,9 @@ else {
     try { Remove-Item -LiteralPath $script:okUsado -Force -ErrorAction Stop } catch { if ($i -eq 5) { Write-Host "AVISO: no se pudo borrar $($script:okUsado) (no vale como autorizacion): $($_.Exception.Message)" -ForegroundColor Yellow } else { Start-Sleep -Milliseconds 300 } }
   }
   Write-RegistroDeploy "DESPLEGADO | tarea=$task | destino=$root | manifest $mHash | archivos: $($sel.Count) | backup $bk"
+  $omitidos = @($todos | Where-Object { $elegidos -notcontains $_.item })
+  Write-Host "Archivos copiados: $($sel.Count) de $($todos.Count) del manifiesto. Omitidos: $($omitidos.Count)" -ForegroundColor Green
+  foreach ($o in $omitidos) { Write-Host "  omitido [$($o.item)] $($o.destination)" -ForegroundColor Yellow }
   Write-Host 'Despliegue verificado por hash. La autorizacion se consumio (un solo uso). FALTA: abrir Excel (carga manifest.xml y las funciones nuevas; si el complemento NEVEN Studio no aparece, ejecutar Repair-NEVENTaskPane.ps1 -DryRun y revisar) y, si se desplego studio, reiniciar Studio y recargar el TaskPane (Ctrl+F5). Para deshacer: Deploy-NEVEN.ps1 -Rollback -Aprobado.' -ForegroundColor Green
   if ($studio.Count -gt 0) { Write-Host 'Studio sigue vivo con el codigo anterior en memoria.' -ForegroundColor Yellow }
 }
