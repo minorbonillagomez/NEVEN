@@ -1,7 +1,7 @@
 # ═══════════════════════════════════════════════════════════════════════════════
 # NEVEN Data Lab — Tests familia GR (Gráficos)
 # Cubre: GR_Barras, GR_Lineas, GR_SeriesTiempo, GR_Histograma,
-#        GR_Correlaciones, GR_EjemploBasico, GR_EjemploAvanzado, GR_BoxPlot
+#        GR_Correlaciones, GR_Scatter, GR_EjemploAvanzado, GR_BoxPlot
 # ═══════════════════════════════════════════════════════════════════════════════
 
 library(testthat)
@@ -52,9 +52,9 @@ expect_gr_slot <- function(result, fn_name) {
 .load_or_skip <- function(fn_name, filename) {
   if (!exists(fn_name, mode = "function")) {
     tryCatch(.neven_source_fn(filename),
-             error = function(e) skip(paste("No se pudo cargar", fn_name, ":", e$message)))
+             error = function(e) stop(paste("No se pudo cargar", fn_name, ":", e$message)))
   }
-  if (!exists(fn_name, mode = "function")) skip(paste("Función", fn_name, "no encontrada"))
+  if (!exists(fn_name, mode = "function")) stop(paste("Función", fn_name, "no encontrada"))
 }
 
 # ── Datos sintéticos ──────────────────────────────────────────────────────────
@@ -84,21 +84,23 @@ test_that("GR_Barras — slot html con datos básicos (X categórico, Y numéric
   .load_or_skip("GR_Barras.Studio", "GR_Barras.Studio.R")
   skip_if_not_installed("jsonlite")
   result <- tryCatch(
-    GR_Barras.Studio(datos_gr[, c("Grupo","Y")]),
+    GR_Barras.Studio(data_X = datos_gr[, "Grupo", drop = FALSE],
+                     data_Y = datos_gr[, "Y", drop = FALSE]),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("GR_Barras:", result$message))
+  if (inherits(result, "error")) stop(paste("GR_Barras:", result$message))
   expect_gr_slot(result, "GR_Barras")
 })
 
 test_that("GR_Barras — funciona en modo apilado (Modo=3)", {
-  skip_if(!exists("GR_Barras.Studio", mode = "function"), "Función no cargada")
+  expect_true(exists("GR_Barras.Studio", mode = "function"))
   skip_if_not_installed("jsonlite")
   result <- tryCatch(
-    GR_Barras.Studio(datos_gr[, c("Grupo","Y","Y2")], Modo = 3L),
+    GR_Barras.Studio(data_X = datos_gr[, "Grupo", drop = FALSE],
+                     data_Y = datos_gr[, c("Y","Y2")], Modo = 3L),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("GR_Barras modo apilado:", result$message))
+  if (inherits(result, "error")) stop(paste("GR_Barras modo apilado:", result$message))
   expect_gr_slot(result, "GR_Barras-apilado")
 })
 
@@ -110,22 +112,23 @@ test_that("GR_Lineas — slot html con Y numérico (sin X)", {
   .load_or_skip("GR_Lineas.Studio", "GR_Lineas.Studio.R")
   skip_if_not_installed("jsonlite")
   result <- tryCatch(
-    GR_Lineas.Studio(datos_gr[, "Y", drop = FALSE]),
+    GR_Lineas.Studio(data_X = data.frame(obs = seq_len(n)),
+                     data_Y = datos_gr[, "Y", drop = FALSE]),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("GR_Lineas:", result$message))
+  if (inherits(result, "error")) stop(paste("GR_Lineas:", result$message))
   expect_gr_slot(result, "GR_Lineas")
 })
 
 test_that("GR_Lineas — funciona con X e Y explícitos", {
-  skip_if(!exists("GR_Lineas.Studio", mode = "function"), "Función no cargada")
+  expect_true(exists("GR_Lineas.Studio", mode = "function"))
   skip_if_not_installed("jsonlite")
   result <- tryCatch(
-    GR_Lineas.Studio(datos_ts[, "valor", drop = FALSE],
-                     data_X = datos_ts[, "fecha", drop = FALSE]),
+    GR_Lineas.Studio(data_X = datos_ts[, "fecha", drop = FALSE],
+                     data_Y = datos_ts[, "valor", drop = FALSE]),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("GR_Lineas con X:", result$message))
+  if (inherits(result, "error")) stop(paste("GR_Lineas con X:", result$message))
   expect_gr_slot(result, "GR_Lineas-con-X")
 })
 
@@ -137,10 +140,11 @@ test_that("GR_SeriesTiempo — slot html con serie numérica", {
   .load_or_skip("GR_SeriesTiempo.Studio", "GR_SeriesTiempo.Studio.R")
   skip_if_not_installed("jsonlite")
   result <- tryCatch(
-    GR_SeriesTiempo.Studio(datos_ts[, "valor", drop = FALSE]),
+    GR_SeriesTiempo.Studio(data_X = datos_ts[, "fecha", drop = FALSE],
+                           data_Y = datos_ts[, "valor", drop = FALSE]),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("GR_SeriesTiempo:", result$message))
+  if (inherits(result, "error")) stop(paste("GR_SeriesTiempo:", result$message))
   expect_gr_slot(result, "GR_SeriesTiempo")
 })
 
@@ -155,7 +159,7 @@ test_that("GR_Histograma — slot html con columna numérica", {
     GR_Histograma.Studio(datos_gr[, "Y", drop = FALSE]),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("GR_Histograma:", result$message))
+  if (inherits(result, "error")) stop(paste("GR_Histograma:", result$message))
   expect_gr_slot(result, "GR_Histograma")
 })
 
@@ -170,23 +174,24 @@ test_that("GR_Correlaciones — slot html con ≥2 columnas numéricas", {
     GR_Correlaciones.Studio(datos_gr[, c("X","Y","Y2")]),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("GR_Correlaciones:", result$message))
+  if (inherits(result, "error")) stop(paste("GR_Correlaciones:", result$message))
   expect_gr_slot(result, "GR_Correlaciones")
 })
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# GR_EjemploBasico (scatter mínimo)
+# GR_Scatter (dispersión mínima; sustituye a GR_EjemploBasico, retirada a TaskPane/deprecated)
 # ═══════════════════════════════════════════════════════════════════════════════
 
-test_that("GR_EjemploBasico — slot html con X e Y numéricos", {
-  .load_or_skip("GR_EjemploBasico.Studio", "GR_EjemploBasico.Studio.R")
+test_that("GR_Scatter — slot html con X e Y numéricos", {
+  .load_or_skip("GR_Scatter.Studio", "GR_Scatter.Studio.R")
   skip_if_not_installed("jsonlite")
   result <- tryCatch(
-    GR_EjemploBasico.Studio(datos_gr[, c("X","Y")]),
+    GR_Scatter.Studio(data_X = datos_gr[, "X", drop = FALSE],
+                     data_Y = datos_gr[, "Y", drop = FALSE]),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("GR_EjemploBasico:", result$message))
-  expect_gr_slot(result, "GR_EjemploBasico")
+  if (inherits(result, "error")) stop(paste("GR_Scatter:", result$message))
+  expect_gr_slot(result, "GR_Scatter")
 })
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -197,21 +202,27 @@ test_that("GR_EjemploAvanzado — slot html con color numérico continuo", {
   .load_or_skip("GR_EjemploAvanzado.Studio", "GR_EjemploAvanzado.Studio.R")
   skip_if_not_installed("jsonlite")
   result <- tryCatch(
-    GR_EjemploAvanzado.Studio(datos_gr[, c("X","Y","Tam","Y2")]),
+    GR_EjemploAvanzado.Studio(data_X = datos_gr[, "X", drop = FALSE],
+                            data_Y = datos_gr[, "Y", drop = FALSE],
+                            data_Color = datos_gr[, "Y2", drop = FALSE],
+                            data_Tamano = datos_gr[, "Tam", drop = FALSE]),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("GR_EjemploAvanzado continuo:", result$message))
+  if (inherits(result, "error")) stop(paste("GR_EjemploAvanzado continuo:", result$message))
   expect_gr_slot(result, "GR_EjemploAvanzado-continuo")
 })
 
 test_that("GR_EjemploAvanzado — slot html con color categórico", {
-  skip_if(!exists("GR_EjemploAvanzado.Studio", mode = "function"), "Función no cargada")
+  expect_true(exists("GR_EjemploAvanzado.Studio", mode = "function"))
   skip_if_not_installed("jsonlite")
   result <- tryCatch(
-    GR_EjemploAvanzado.Studio(datos_gr[, c("X","Y","Tam","Grupo")]),
+    GR_EjemploAvanzado.Studio(data_X = datos_gr[, "X", drop = FALSE],
+                            data_Y = datos_gr[, "Y", drop = FALSE],
+                            data_Color = datos_gr[, "Grupo", drop = FALSE],
+                            data_Tamano = datos_gr[, "Tam", drop = FALSE]),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("GR_EjemploAvanzado categórico:", result$message))
+  if (inherits(result, "error")) stop(paste("GR_EjemploAvanzado categórico:", result$message))
   expect_gr_slot(result, "GR_EjemploAvanzado-categorico")
 })
 
@@ -223,20 +234,22 @@ test_that("GR_BoxPlot — slot html con Y numérico y grupo categórico", {
   .load_or_skip("GR_BoxPlot.Studio", "GR_BoxPlot.Studio.R")
   skip_if_not_installed("jsonlite")
   result <- tryCatch(
-    GR_BoxPlot.Studio(datos_gr[, c("Grupo","Y")]),
+    GR_BoxPlot.Studio(data_X = datos_gr[, "Grupo", drop = FALSE],
+                      data_Y = datos_gr[, "Y", drop = FALSE]),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("GR_BoxPlot:", result$message))
+  if (inherits(result, "error")) stop(paste("GR_BoxPlot:", result$message))
   expect_gr_slot(result, "GR_BoxPlot")
 })
 
 test_that("GR_BoxPlot — funciona sin columna de grupo (solo Y)", {
-  skip_if(!exists("GR_BoxPlot.Studio", mode = "function"), "Función no cargada")
+  expect_true(exists("GR_BoxPlot.Studio", mode = "function"))
   skip_if_not_installed("jsonlite")
   result <- tryCatch(
-    GR_BoxPlot.Studio(datos_gr[, "Y", drop = FALSE]),
+    GR_BoxPlot.Studio(data_X = data.frame(g = rep("todos", n)),
+                      data_Y = datos_gr[, "Y", drop = FALSE]),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("GR_BoxPlot sin grupo:", result$message))
+  if (inherits(result, "error")) stop(paste("GR_BoxPlot sin grupo:", result$message))
   expect_gr_slot(result, "GR_BoxPlot-sin-grupo")
 })

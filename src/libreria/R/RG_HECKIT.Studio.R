@@ -66,7 +66,12 @@ RG_HECKIT.Studio <- function(data_Y_obs,
     data_X_outcome
   )
   if (has_sel_vars) df <- cbind(df, data_X_selection)
-  df <- df[complete.cases(df), ]
+  # El resultado Y es NA por definicion cuando S = 0 (no seleccionado): solo se
+  # exige Y completo en las filas seleccionadas; el resto de columnas, siempre.
+  otras_cols <- setdiff(names(df), y_col)
+  filas_ok <- complete.cases(df[, otras_cols, drop = FALSE]) &
+              (is.na(df[[s_col]]) | df[[s_col]] %in% c(0, FALSE) | !is.na(df[[y_col]]))
+  df <- df[filas_ok, ]
   n  <- nrow(df)
 
   # Asegurar que S sea 0/1

@@ -78,32 +78,34 @@ data_tob_Y <- data.frame(Y = pmax(0, latente))  # censurado en 0
 test_that("RG_DatosPanel — produce slots válidos", {
   if (!exists("RG_DatosPanel.Studio", mode = "function")) {
     tryCatch(.neven_source_fn("R4XCL-RG-DatosPanel.Studio.R"),
-             error = function(e) skip(e$message))
+             error = function(e) stop(e$message))
   }
-  skip_if(!exists("RG_DatosPanel.Studio", mode = "function"), "Función no encontrada")
+  expect_true(exists("RG_DatosPanel.Studio", mode = "function"))
   skip_if_not_installed("plm")
   data_Y_pan <- data.frame(Y = data_panel$Y)
   data_X_pan <- data_panel[, c("X1","X2","entidad","periodo")]
   result <- tryCatch(
-    RG_DatosPanel.Studio(data_Y_pan, data_X_pan,
-                          id_col = "entidad", time_col = "periodo"),
+    RG_DatosPanel.Studio(data_Y_pan, data_X_pan[, c("X1","X2")],
+                       data_I = data_X_pan[, "entidad", drop = FALSE],
+                       data_T = data_X_pan[, "periodo", drop = FALSE]),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("RG_DatosPanel error:", result$message))
+  if (inherits(result, "error")) stop(paste("RG_DatosPanel error:", result$message))
   expect_valid_slots(result, "RG_DatosPanel", min_slots = 2L)
 })
 
 test_that("RG_DatosPanel — incluye tabla de coeficientes o test de Hausman", {
-  skip_if(!exists("RG_DatosPanel.Studio", mode = "function"), "Función no cargada")
+  expect_true(exists("RG_DatosPanel.Studio", mode = "function"))
   skip_if_not_installed("plm")
   data_Y_pan <- data.frame(Y = data_panel$Y)
   data_X_pan <- data_panel[, c("X1","X2","entidad","periodo")]
   result <- tryCatch(
-    RG_DatosPanel.Studio(data_Y_pan, data_X_pan,
-                          id_col = "entidad", time_col = "periodo"),
-    error = function(e) NULL
+    RG_DatosPanel.Studio(data_Y_pan, data_X_pan[, c("X1","X2")],
+                       data_I = data_X_pan[, "entidad", drop = FALSE],
+                       data_T = data_X_pan[, "periodo", drop = FALSE]),
+    error = function(e) e
   )
-  skip_if(is.null(result), "Función no corrió correctamente")
+  expect_false(inherits(result, "error"), info = "RG_DatosPanel debe correr sin error")
   expect_true(any(result$type == "table"),
     info = "RG_DatosPanel debe incluir tabla de resultados")
 })
@@ -115,20 +117,20 @@ test_that("RG_DatosPanel — incluye tabla de coeficientes o test de Hausman", {
 test_that("RG_SeriesTiempo — produce slots válidos", {
   if (!exists("RG_SeriesTiempo.Studio", mode = "function")) {
     tryCatch(.neven_source_fn("R4XCL-RG-SeriesTiempo.Studio.R"),
-             error = function(e) skip(e$message))
+             error = function(e) stop(e$message))
   }
-  skip_if(!exists("RG_SeriesTiempo.Studio", mode = "function"), "Función no encontrada")
+  expect_true(exists("RG_SeriesTiempo.Studio", mode = "function"))
   skip_if_not_installed("forecast")
   result <- tryCatch(
     RG_SeriesTiempo.Studio(data_ts_Y),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("RG_SeriesTiempo error:", result$message))
+  if (inherits(result, "error")) stop(paste("RG_SeriesTiempo error:", result$message))
   expect_valid_slots(result, "RG_SeriesTiempo", min_slots = 2L)
 })
 
 test_that("RG_SeriesTiempo — incluye tabla de pronóstico", {
-  skip_if(!exists("RG_SeriesTiempo.Studio", mode = "function"), "Función no cargada")
+  expect_true(exists("RG_SeriesTiempo.Studio", mode = "function"))
   skip_if_not_installed("forecast")
   result <- tryCatch(
     RG_SeriesTiempo.Studio(data_ts_Y),
@@ -146,15 +148,15 @@ test_that("RG_SeriesTiempo — incluye tabla de pronóstico", {
 test_that("RG_SVM — produce slots válidos (regresión)", {
   if (!exists("RG_SVM.Studio", mode = "function")) {
     tryCatch(.neven_source_fn("R4XCL-RG-SVM.Studio.R"),
-             error = function(e) skip(e$message))
+             error = function(e) stop(e$message))
   }
-  skip_if(!exists("RG_SVM.Studio", mode = "function"), "Función no encontrada")
+  expect_true(exists("RG_SVM.Studio", mode = "function"))
   skip_if_not_installed("e1071")
   result <- tryCatch(
     RG_SVM.Studio(data_svm_Y, data_svm_X),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("RG_SVM error:", result$message))
+  if (inherits(result, "error")) stop(paste("RG_SVM error:", result$message))
   expect_valid_slots(result, "RG_SVM", min_slots = 2L)
 })
 
@@ -165,20 +167,20 @@ test_that("RG_SVM — produce slots válidos (regresión)", {
 test_that("RG_Tobit — produce slots válidos con Y censurado", {
   if (!exists("RG_Tobit.Studio", mode = "function")) {
     tryCatch(.neven_source_fn("R4XCL-RG-Tobit.Studio.R"),
-             error = function(e) skip(e$message))
+             error = function(e) stop(e$message))
   }
-  skip_if(!exists("RG_Tobit.Studio", mode = "function"), "Función no encontrada")
+  expect_true(exists("RG_Tobit.Studio", mode = "function"))
   skip_if_not_installed("AER")
   result <- tryCatch(
     RG_Tobit.Studio(data_tob_Y, data_tob_X),
     error = function(e) e
   )
-  if (inherits(result, "error")) skip(paste("RG_Tobit error:", result$message))
+  if (inherits(result, "error")) stop(paste("RG_Tobit error:", result$message))
   expect_valid_slots(result, "RG_Tobit", min_slots = 2L)
 })
 
 test_that("RG_Tobit — incluye efectos marginales o coeficientes (tabla)", {
-  skip_if(!exists("RG_Tobit.Studio", mode = "function"), "Función no cargada")
+  expect_true(exists("RG_Tobit.Studio", mode = "function"))
   skip_if_not_installed("AER")
   result <- tryCatch(
     RG_Tobit.Studio(data_tob_Y, data_tob_X),
