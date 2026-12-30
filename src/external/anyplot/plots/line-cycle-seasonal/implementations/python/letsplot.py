@@ -1,0 +1,127 @@
+""" anyplot.ai
+line-cycle-seasonal: Cycle Plot (Seasonal Subseries)
+Library: letsplot 4.11.0 | Python 3.14.10
+Quality: 82/100 | Updated: 2026-12-05
+"""
+
+import os
+
+import numpy as np
+import pandas as pd
+from lets_plot import (
+    LetsPlot,
+    aes,
+    element_blank,
+    element_line,
+    element_rect,
+    element_text,
+    geom_line,
+    geom_segment,
+    geom_text,
+    ggplot,
+    ggsize,
+    labs,
+    scale_x_continuous,
+    theme,
+)
+from lets_plot.export import ggsave
+
+
+LetsPlot.setup_html()
+
+# Theme tokens
+THEME = os.getenv("ANYPLOT_THEME", "light")
+PAGE_BG = "#FAF8F1" if THEME == "light" else "#1A1A17"
+INK = "#1A1A17" if THEME == "light" else "#F0EFE8"
+INK_SOFT = "#4A4A44" if THEME == "light" else "#B8B7B0"
+INK_MUTED = "#6B6A63" if THEME == "light" else "#A8A79F"
+GRID_LINE = "#D8D6D0" if THEME == "light" else "#3A3A36"
+
+# Imprint palette: position 1 is always the first series
+IMPRINT_PALETTE = ["#009E73", "#C475FD", "#4467A3", "#BD8233", "#AE3030", "#2ABCCD", "#954477", "#99B314"]
+
+# Columns: set these to your table's column names
+SEASON = "Month"  # role: season
+CYCLE = "Year"  # role: cycle
+VALUE = "Temperature (°C)"  # role: value
+
+# Data: monthly mean temperature (°C) for a temperate European city, 1991–2020.
+# Replace this block with your own table, for example df = pd.read_csv("temperature.csv")
+np.random.seed(42)
+years = np.arange(1991, 2021)
+month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+# Seasonal baseline + gentle warming trend (0.045 °C/year, about 1.3 °C over 30 years)
+seasonal_base = np.array([-1.0, 1.2, 5.5, 10.8, 15.6, 19.4, 21.3, 20.9, 16.7, 11.2, 5.0, 0.8])
+warming = 0.045
+records = []
+for m_idx, month in enumerate(month_names):
+    for y_idx, year in enumerate(years):
+        temp = seasonal_base[m_idx] + warming * y_idx + np.random.normal(0, 0.7)
+        records.append({SEASON: month, CYCLE: year, VALUE: round(temp, 2)})
+df = pd.DataFrame(records)
+
+# Plot
+# x-positions: each season occupies its observations plus a 2-unit gap
+group_size = df.groupby(SEASON, sort=False)[CYCLE].transform("size")
+group_width = group_size.max() + 2
+season_idx = pd.factorize(df[SEASON])[0]
+df["x_pos"] = season_idx * group_width + df.groupby(SEASON, sort=False).cumcount()
+df["season_idx"] = season_idx
+
+# Per-season mean reference line endpoints
+means = df.groupby(SEASON, sort=False).agg(mean=(VALUE, "mean"), n=(CYCLE, "size"), idx=("season_idx", "first"))
+means = means.reset_index()
+means["x_start"] = means["idx"] * group_width - 0.5
+means["x_end"] = means["x_start"] + means["n"]
+means["x_center"] = (means["x_start"] + means["x_end"]) / 2
+means["label"] = means["mean"].round(1).astype(str) + "°C"
+span = df[VALUE].max() - df[VALUE].min()
+means["label_y"] = means["mean"] + 0.03 * span
+
+# Subtle vertical dividers between season groups
+n_seasons = len(means)
+divider_xs = [m * group_width - 1.0 for m in range(1, n_seasons)]
+y_lo = df[VALUE].min() - 0.06 * span
+y_hi = df[VALUE].max() + 0.06 * span
+dividers = pd.DataFrame({"x": divider_xs, "y": y_lo, "yend": y_hi})
+
+title = "line-cycle-seasonal · python · letsplot · anyplot.ai"
+
+anyplot_theme = theme(
+    plot_background=element_rect(fill=PAGE_BG, color=PAGE_BG),
+    panel_background=element_rect(fill=PAGE_BG, size=0),
+    panel_border=element_blank(),
+    panel_grid_major=element_line(color=GRID_LINE, size=0.25),
+    panel_grid_minor=element_blank(),
+    axis_title=element_text(color=INK, size=12),
+    axis_text=element_text(color=INK_SOFT, size=10),
+    axis_line=element_line(color=INK_SOFT),
+    plot_title=element_text(color=INK, size=16),
+    legend_position="none",
+)
+
+plot = (
+    ggplot()
+    # Subtle vertical dividers between season groups
+    + geom_segment(data=dividers, mapping=aes(x="x", xend="x", y="y", yend="yend"), color=INK_MUTED, size=0.4)
+    # Subseries: chronological line per season
+    + geom_line(data=df, mapping=aes(x="x_pos", y=VALUE, group=SEASON), color=IMPRINT_PALETTE[0], size=0.9)
+    # Seasonal mean reference lines (key visual for comparing seasons)
+    + geom_segment(data=means, mapping=aes(x="x_start", xend="x_end", y="mean", yend="mean"), color=INK, size=1.5)
+    # Mean value annotations
+    + geom_text(
+        data=means,
+        mapping=aes(x="x_center", y="label_y", label="label"),
+        color=INK_SOFT,
+        size=3.5,
+        vjust=0.5,
+        hjust=0.5,
+    )
+    + scale_x_continuous(breaks=means["x_center"].tolist(), labels=means[SEASON].tolist())
+    + labs(x=SEASON, y=VALUE, title=title)
+    + anyplot_theme
+    + ggsize(800, 450)
+)
+
+ggsave(plot, f"plot-{THEME}.png", path=".", scale=4)
+ggsave(plot, f"plot-{THEME}.html", path=".")

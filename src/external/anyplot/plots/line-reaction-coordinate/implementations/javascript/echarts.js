@@ -1,0 +1,157 @@
+// anyplot.ai
+// line-reaction-coordinate: Reaction Coordinate Energy Diagram
+// Library: echarts 6.1.0 | JavaScript 22.23.5
+// Quality: 87/100 | Updated: 2026-12-13
+
+const t = window.ANYPLOT_TOKENS;
+
+// Columns: set these to your data's column names
+const COORD = "Reaction coordinate (arbitrary units)"; // role: reaction_coordinate
+const ENERGY = "Potential energy (kJ/mol)"; // role: energy
+
+// Data: single-step exothermic reaction, reactants 50 -> transition state ~120 -> products 20 kJ/mol
+const N = 300;
+const data = Array.from({ length: N }, (_, i) => {
+  const x = i / (N - 1);
+  const sig = 1 / (1 + Math.exp(-15 * (x - 0.55)));
+  const baseline = 50 * (1 - sig) + 20 * sig;
+  const bump = 80 * Math.exp(-(((x - 0.5) / 0.13) ** 2));
+  return { [COORD]: x, [ENERGY]: baseline + bump };
+});
+
+// Plot: reads only data and the constants above
+const energies = data.map((d) => d[ENERGY]);
+const eReact = Math.round(energies[0]);
+const eProd = Math.round(energies[energies.length - 1]);
+const ePeak = Math.max(...energies);
+const dH = eProd - eReact;
+const dHText = `ΔH = ${dH < 0 ? "−" : "+"}${Math.abs(dH)} kJ/mol`;
+
+const EA_X = 0.28; // schematic x of the Ea arrow
+const DH_X = 0.8; // schematic x of the ΔH arrow
+const dashed = { type: "dashed", color: t.inkSoft, width: 1.5, opacity: 0.7 };
+const arrow = { type: "solid", color: t.inkSoft, width: 1.5 };
+
+const chart = echarts.init(document.getElementById("container"));
+
+chart.setOption({
+  animation: false,
+  color: t.palette,
+  backgroundColor: "transparent",
+  title: {
+    text: "line-reaction-coordinate · javascript · echarts · anyplot.ai",
+    left: "center",
+    top: 18,
+    textStyle: { color: t.ink, fontSize: 22, fontWeight: "500" },
+  },
+  grid: { left: 120, right: 80, top: 88, bottom: 80 },
+  xAxis: {
+    type: "value",
+    name: COORD,
+    nameLocation: "middle",
+    nameGap: 38,
+    nameTextStyle: { color: t.inkSoft, fontSize: 15 },
+    min: 0,
+    max: 1,
+    axisLabel: { show: false },
+    axisTick: { show: false },
+    axisLine: { lineStyle: { color: t.inkSoft } },
+    splitLine: { show: false },
+  },
+  yAxis: {
+    type: "value",
+    name: ENERGY,
+    nameLocation: "middle",
+    nameGap: 60,
+    nameTextStyle: { color: t.inkSoft, fontSize: 15 },
+    min: 0,
+    max: Math.ceil((ePeak * 7) / 60) * 10,
+    axisLabel: { color: t.inkSoft, fontSize: 14 },
+    axisLine: { lineStyle: { color: t.inkSoft } },
+    splitLine: { show: false },
+  },
+  series: [
+    {
+      type: "line",
+      data: data.map((d) => [d[COORD], d[ENERGY]]),
+      smooth: false,
+      symbol: "none",
+      lineStyle: { color: t.palette[0], width: 4 },
+      markLine: {
+        silent: true,
+        symbol: ["none", "none"],
+        label: { show: false },
+        data: [
+          [
+            { coord: [0.0, eReact], lineStyle: dashed },
+            { coord: [DH_X, eReact] },
+          ],
+          [
+            { coord: [0.68, eProd], lineStyle: dashed },
+            { coord: [1.0, eProd] },
+          ],
+          [
+            { coord: [EA_X, eReact], symbol: "arrow", symbolSize: 12, lineStyle: arrow },
+            { coord: [EA_X, ePeak], symbol: "arrow", symbolSize: 12 },
+          ],
+          [
+            { coord: [DH_X, eReact], symbol: "arrow", symbolSize: 12, lineStyle: arrow },
+            { coord: [DH_X, eProd], symbol: "arrow", symbolSize: 12 },
+          ],
+        ],
+      },
+    },
+  ],
+});
+
+// Pixel positions for annotation elements (CSS px on the 1600×900 mount)
+const toP = (xy) => chart.convertToPixel({ gridIndex: 0 }, xy);
+
+const [, yTs]    = toP([0, ePeak]);
+const [, yReact] = toP([0, eReact]);
+const [, yProd]  = toP([0, eProd]);
+const [eaX]      = toP([EA_X, 0]);
+const [dhX]      = toP([DH_X, 0]);
+const [tsX]      = toP([0.50, 0]);
+const [rX]       = toP([0.12, 0]);
+const [pX]       = toP([0.88, 0]);
+
+chart.setOption({
+  graphic: {
+    elements: [
+      // --- Species labels ---
+      {
+        type: "text",
+        x: rX,
+        y: yReact - 36,
+        style: { text: "Reactants", fill: t.ink, fontSize: 15, fontWeight: "bold", align: "center" },
+      },
+      {
+        type: "text",
+        x: tsX,
+        y: yTs - 44,
+        style: { text: "Transition State", fill: t.ink, fontSize: 15, fontWeight: "bold", align: "center" },
+      },
+      {
+        type: "text",
+        x: pX,
+        y: yProd - 36,
+        style: { text: "Products", fill: t.ink, fontSize: 15, fontWeight: "bold", align: "center" },
+      },
+
+      {
+        type: "text",
+        x: eaX + 10,
+        y: (yReact + yTs) / 2 - 10,
+        style: { text: "Eₐ", fill: t.inkSoft, fontSize: 15 },
+      },
+
+      {
+        type: "text",
+        x: dhX + 10,
+        y: (yProd + yReact) / 2 - 10,
+        style: { text: dHText, fill: t.inkSoft, fontSize: 14 },
+      },
+    ],
+  },
+});

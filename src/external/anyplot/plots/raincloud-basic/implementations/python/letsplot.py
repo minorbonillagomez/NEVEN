@@ -1,0 +1,121 @@
+""" anyplot.ai
+raincloud-basic: Basic Raincloud Plot
+Library: letsplot 4.11.0 | Python 3.14.11
+Quality: 86/100 | Updated: 2026-12-26
+"""
+
+import os
+
+import numpy as np
+import pandas as pd
+from lets_plot import (
+    LetsPlot,
+    aes,
+    element_blank,
+    element_line,
+    element_rect,
+    element_text,
+    geom_boxplot,
+    geom_jitter,
+    geom_violin,
+    ggplot,
+    ggsave,
+    ggsize,
+    labs,
+    position_nudge,
+    scale_color_manual,
+    scale_fill_manual,
+    scale_x_continuous,
+    scale_y_discrete,
+    theme,
+)
+
+
+LetsPlot.setup_html()
+
+# Theme tokens
+THEME = os.getenv("ANYPLOT_THEME", "light")
+PAGE_BG = "#FAF8F1" if THEME == "light" else "#1A1A17"
+ELEVATED_BG = "#FFFDF6" if THEME == "light" else "#242420"
+INK = "#1A1A17" if THEME == "light" else "#F0EFE8"
+INK_SOFT = "#4A4A44" if THEME == "light" else "#B8B7B0"
+RULE = "rgba(26,26,23,0.15)" if THEME == "light" else "rgba(240,239,232,0.15)"
+
+# Imprint palette (canonical order, first series always #009E73)
+IMPRINT_PALETTE = ["#009E73", "#C475FD", "#4467A3", "#BD8233", "#AE3030", "#2ABCCD", "#954477", "#99B314"]
+
+# Columns
+CONDITION = "Experimental Condition"  # role: category
+REACTION_TIME = "Reaction Time (ms)"  # role: value
+
+# Data: reaction times (ms) for three experimental conditions
+np.random.seed(42)
+incongruent = np.random.normal(450, 60, 80)
+congruent = np.random.normal(380, 50, 80)
+dual_task = np.concatenate([np.random.normal(300, 30, 50), np.random.normal(540, 35, 30)])
+df = pd.DataFrame(
+    {
+        CONDITION: ["Incongruent"] * len(incongruent) + ["Congruent"] * len(congruent) + ["Dual task"] * len(dual_task),
+        REACTION_TIME: np.concatenate([incongruent, congruent, dual_task]),
+    }
+)
+
+# Plot: first category at the top of the y axis
+cat_order = list(df[CONDITION].unique())[::-1]
+pad = 0.04 * (df[REACTION_TIME].max() - df[REACTION_TIME].min())  # a little air around the data
+x_low = np.floor((df[REACTION_TIME].min() - pad) / 25) * 25
+x_high = np.ceil((df[REACTION_TIME].max() + pad) / 25) * 25
+
+plot = (
+    ggplot(df, aes(x=REACTION_TIME, y=CONDITION, fill=CONDITION, color=CONDITION))
+    # Half-violin (cloud) nudged above the category baseline
+    + geom_violin(trim=True, show_half=1, size=0.8, alpha=0.7, position=position_nudge(x=0.13))
+    # Boxplot on the baseline
+    + geom_boxplot(
+        width=0.18,
+        outlier_size=0,
+        outlier_alpha=0,
+        fill=ELEVATED_BG,
+        color=INK,
+        size=0.8,
+        alpha=0.95,
+        show_legend=False,
+    )
+    # Rain: jittered points below the baseline
+    + geom_jitter(
+        width=0,
+        height=0.04,
+        size=2.5,
+        alpha=0.5,
+        shape=21,
+        stroke=0.3,
+        show_legend=False,
+        position=position_nudge(y=-0.22),
+    )
+    + scale_fill_manual(values=IMPRINT_PALETTE)
+    + scale_color_manual(values=IMPRINT_PALETTE)
+    + scale_y_discrete(limits=cat_order)
+    + scale_x_continuous(limits=[x_low, x_high])
+    + labs(title="raincloud-basic · python · letsplot · anyplot.ai")
+    + theme(
+        plot_background=element_rect(fill=PAGE_BG, color=PAGE_BG),
+        panel_background=element_rect(fill=PAGE_BG, color=PAGE_BG),
+        plot_title=element_text(size=18, face="bold", color=INK),
+        axis_title_x=element_text(size=12, color=INK, margin=[12, 0, 0, 0]),
+        axis_title_y=element_text(size=12, color=INK, margin=[0, 12, 0, 0]),
+        axis_text_x=element_text(size=10, color=INK_SOFT),
+        axis_text_y=element_text(size=12, color=INK, face="bold"),
+        axis_ticks=element_blank(),
+        axis_line_x=element_blank(),
+        axis_line_y=element_blank(),
+        legend_position="none",
+        panel_grid_major_y=element_blank(),
+        panel_grid_minor=element_blank(),
+        panel_grid_major_x=element_line(color=RULE, size=0.4),
+        plot_margin=[40, 40, 30, 20],
+    )
+    + ggsize(800, 450)
+)
+
+ggsave(plot, f"plot-{THEME}.png", path=".", scale=4)
+ggsave(plot, f"plot-{THEME}.html", path=".")

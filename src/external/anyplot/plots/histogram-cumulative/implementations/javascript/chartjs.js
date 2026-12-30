@@ -1,0 +1,143 @@
+// anyplot.ai
+// histogram-cumulative: Cumulative Histogram
+// Library: chartjs 4.6.1 | JavaScript 22.23.5
+// Quality: 86/100 | Updated: 2026-12-15
+
+const t = window.ANYPLOT_TOKENS;
+
+// Columns: set these to your data's column names
+const TIME = "Delivery Time (minutes)"; // role: numeric
+const SHARE_LABEL = "Cumulative Share of Deliveries";
+
+// Data: replace this block with your own records, one object per row.
+// Package delivery times (minutes), right-skewed, from a fixed-seed LCG.
+const makeLcg = (seed) => () => {
+  seed = (seed * 1664525 + 1013904223) % 4294967296;
+  return seed / 4294967296;
+};
+const rand = makeLcg(42);
+const randomNormal = (mean, stdDev) => {
+  const u1 = rand() || 1e-9;
+  const u2 = rand();
+  return mean + Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2) * stdDev;
+};
+const data = Array.from({ length: 400 }, () => ({
+  [TIME]: Math.max(5, Math.exp(randomNormal(Math.log(30), 0.35))),
+}));
+
+// Plot: reads only data and the constants above
+const deliveryTimes = data.map((d) => d[TIME]).filter((v) => v != null && Number.isFinite(v));
+const sampleCount = deliveryTimes.length;
+
+// Nearest-rank percentile helper on the raw (unbinned) sample.
+const sortedTimes = [...deliveryTimes].sort((a, b) => a - b);
+const percentile = (p) => sortedTimes[Math.min(sortedTimes.length - 1, Math.floor(p * sortedTimes.length))];
+const p90Value = percentile(0.9);
+
+// Uniform bins up to the sample maximum; each level is drawn across its own bin
+// edges on a linear minutes axis, at the running share up to its upper edge.
+const binWidth = 5;
+const binMax = Math.ceil(sortedTimes[sortedTimes.length - 1] / binWidth) * binWidth;
+const binCount = binMax / binWidth;
+const binCounts = new Array(binCount).fill(0);
+for (const value of deliveryTimes) {
+  binCounts[Math.min(binCount - 1, Math.floor(value / binWidth))] += 1;
+}
+
+let running = 0;
+const cumulativeProportion = binCounts.map((count) => {
+  running += count;
+  return running / sampleCount;
+});
+// stepped: "after" holds the level at an edge across the bin that ends there
+const stepPoints = [{ x: 0, y: 0 }, ...cumulativeProportion.map((y, i) => ({ x: (i + 1) * binWidth, y }))];
+
+// --- Mount -------------------------------------------------------------------
+const canvas = document.createElement("canvas");
+document.getElementById("container").appendChild(canvas);
+
+// --- Custom plugin: dashed p90 guide line + label ---------------------------
+// Drawn with the canvas 2D API directly against the chart's own scales — a
+// plain inline Chart.js plugin, not a community/annotation package.
+const p90MarkerPlugin = {
+  id: "p90Marker",
+  afterDraw(chart) {
+    const { ctx, chartArea, scales } = chart;
+    const x = scales.x.getPixelForValue(p90Value);
+    const nearRightEdge = x > chartArea.left + (chartArea.right - chartArea.left) * 0.85;
+
+    ctx.save();
+    ctx.strokeStyle = t.amber;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x, chartArea.top);
+    ctx.lineTo(x, chartArea.bottom);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = t.ink;
+    ctx.font = "600 14px sans-serif";
+    ctx.textAlign = nearRightEdge ? "right" : "left";
+    ctx.fillText(`p90 ≈ ${Math.round(p90Value)} min`, x + (nearRightEdge ? -8 : 8), chartArea.top + 18);
+    ctx.restore();
+  },
+};
+
+// --- Chart ---------------------------------------------------------------
+new Chart(canvas, {
+  type: "line",
+  data: {
+    datasets: [
+      {
+        label: "Cumulative proportion",
+        data: stepPoints,
+        borderColor: t.palette[0],
+        backgroundColor: `${t.palette[0]}26`,
+        borderWidth: 3,
+        pointRadius: 0,
+        pointHoverRadius: 0,
+        stepped: "after",
+        fill: "origin",
+      },
+    ],
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: false,
+    plugins: {
+      title: {
+        display: true,
+        text: "histogram-cumulative · javascript · chartjs · anyplot.ai",
+        color: t.ink,
+        font: { size: 22, weight: "500" },
+        padding: { bottom: 20 },
+      },
+      legend: { display: false },
+      tooltip: { enabled: false },
+    },
+    scales: {
+      x: {
+        type: "linear",
+        min: 0,
+        max: binMax,
+        ticks: { color: t.inkSoft, font: { size: 14 }, stepSize: 2 * binWidth },
+        grid: { display: false },
+        title: { display: true, text: TIME, color: t.ink, font: { size: 16 } },
+      },
+      y: {
+        min: 0,
+        max: 1,
+        ticks: {
+          color: t.inkSoft,
+          font: { size: 14 },
+          callback: (value) => `${Math.round(value * 100)}%`,
+        },
+        grid: { color: t.grid },
+        title: { display: true, text: SHARE_LABEL, color: t.ink, font: { size: 16 } },
+      },
+    },
+  },
+  plugins: [p90MarkerPlugin],
+});

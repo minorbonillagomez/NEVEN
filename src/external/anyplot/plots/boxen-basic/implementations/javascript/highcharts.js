@@ -1,0 +1,186 @@
+// anyplot.ai
+// boxen-basic: Basic Boxen Plot (Letter-Value Plot)
+// Library: highcharts 13.1.1 | JavaScript 22.23.5
+// Quality: 76/100 | Updated: 2026-12-14
+
+//# anyplot-orientation: landscape
+const t = window.ANYPLOT_TOKENS;
+
+// Constants
+// Letter values: successively narrower boxes covering wider tail coverage.
+const LEVELS = [
+  { depth: 0.25, width: 70, opacity: 1.0, label: "Quartiles (50%)" },
+  { depth: 0.125, width: 58, opacity: 0.85, label: "Eighths (75%)" },
+  { depth: 0.0625, width: 46, opacity: 0.7, label: "Sixteenths (87.5%)" },
+  { depth: 0.03125, width: 34, opacity: 0.57, label: "32nds (93.75%)" },
+  { depth: 0.015625, width: 22, opacity: 0.45, label: "64ths (96.9%)" },
+];
+
+// Columns: set these to your data's column names
+const ENDPOINT = "Endpoint"; // role: category
+const LATENCY = "Response Time (ms)"; // role: value
+
+// Data: replace this block with your own records, one object per request
+const data = (() => {
+  const rows = [];
+  let state = 20260901;
+  const uniform = () => {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+  const normal = () => {
+    const u1 = Math.max(uniform(), 1e-12);
+    return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * uniform());
+  };
+  const endpoints = [
+    { name: "Auth", mu: Math.log(80), sigma: 0.32 },
+    { name: "Search", mu: Math.log(150), sigma: 0.55 },
+    { name: "Checkout", mu: Math.log(220), sigma: 0.4 },
+    { name: "Recommend", mu: Math.log(95), sigma: 0.62 },
+  ];
+  for (const e of endpoints) {
+    for (let i = 0; i < 2000; i++) {
+      rows.push({ [ENDPOINT]: e.name, [LATENCY]: Math.exp(e.mu + e.sigma * normal()) });
+    }
+  }
+  return rows;
+})();
+
+// Plot: reads only data and the constants above
+function quantile(sorted, p) {
+  const idx = p * (sorted.length - 1);
+  const lo = Math.floor(idx);
+  const hi = Math.ceil(idx);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+}
+
+const categories = [...new Set(data.map((d) => d[ENDPOINT]))];
+const distributions = categories.map((name) =>
+  data
+    .filter((d) => d[ENDPOINT] === name && d[LATENCY] != null)
+    .map((d) => d[LATENCY])
+    .sort((a, b) => a - b),
+);
+
+const deepest = LEVELS[LEVELS.length - 1];
+const boxColor = t.palette[0];
+
+// One floating-column pair (invisible base + shaded box) per level, stacked per
+// category with grouping disabled so every level shares the category's x
+// position; the narrower widths layer on top into the nested silhouette.
+const boxSeries = [];
+LEVELS.forEach((level, levelIndex) => {
+  const lows = distributions.map((sorted) => quantile(sorted, level.depth));
+  const highs = distributions.map((sorted) => quantile(sorted, 1 - level.depth));
+  boxSeries.push({
+    type: "column",
+    name: `${level.label} base`,
+    data: lows,
+    stack: `level${levelIndex}`,
+    grouping: false,
+    pointPlacement: 0,
+    pointWidth: level.width,
+    color: "transparent",
+    borderWidth: 0,
+    enableMouseTracking: false,
+    showInLegend: false,
+  });
+  boxSeries.push({
+    type: "column",
+    name: level.label,
+    data: highs.map((h, i) => h - lows[i]),
+    stack: `level${levelIndex}`,
+    grouping: false,
+    pointPlacement: 0,
+    pointWidth: level.width,
+    color: Highcharts.color(boxColor).setOpacity(level.opacity).get("rgba"),
+    borderWidth: 1,
+    borderColor: t.pageBg,
+    borderRadius: 0,
+  });
+});
+
+// Outliers: every observation beyond the deepest letter value, spread
+// horizontally by a fixed low-discrepancy offset within its category
+const outlierPoints = [];
+distributions.forEach((sorted, categoryIndex) => {
+  const lowBound = quantile(sorted, deepest.depth);
+  const highBound = quantile(sorted, 1 - deepest.depth);
+  let k = 0;
+  sorted.forEach((value) => {
+    if (value < lowBound || value > highBound) {
+      k += 1;
+      outlierPoints.push({ x: categoryIndex + (((k * 0.6180339887) % 1) - 0.5) * 0.55, y: value });
+    }
+  });
+});
+
+const medianPoints = distributions.map((sorted, categoryIndex) => ({
+  x: categoryIndex,
+  y: quantile(sorted, 0.5),
+}));
+
+Highcharts.chart("container", {
+  chart: {
+    type: "column",
+    backgroundColor: "transparent",
+    animation: false,
+    style: { fontFamily: "inherit" },
+  },
+  credits: { enabled: false },
+  title: {
+    text: "boxen-basic · javascript · highcharts · anyplot.ai",
+    style: { color: t.ink, fontSize: "22px", fontWeight: "600" },
+  },
+  subtitle: {
+    text: `Simulated request latency · n = ${data.length.toLocaleString("en-US")} requests`,
+    style: { color: t.inkSoft, fontSize: "14px" },
+  },
+  xAxis: {
+    categories,
+    lineColor: t.inkSoft,
+    tickColor: t.inkSoft,
+    gridLineWidth: 0,
+    labels: { style: { color: t.inkSoft, fontSize: "14px" } },
+    title: { text: ENDPOINT, style: { color: t.inkSoft, fontSize: "16px" } },
+  },
+  yAxis: {
+    title: { text: LATENCY, style: { color: t.inkSoft, fontSize: "16px" } },
+    gridLineColor: t.grid,
+    lineColor: t.inkSoft,
+    tickColor: t.inkSoft,
+    labels: { style: { color: t.inkSoft, fontSize: "14px" } },
+  },
+  legend: {
+    itemStyle: { color: t.inkSoft, fontSize: "14px" },
+    itemHoverStyle: { color: t.ink },
+  },
+  plotOptions: {
+    series: { animation: false },
+    column: { pointPadding: 0, groupPadding: 0.3 },
+  },
+  series: [
+    ...boxSeries,
+    {
+      type: "scatter",
+      name: "Outliers",
+      data: outlierPoints,
+      color: Highcharts.color(t.inkSoft).setOpacity(0.75).get("rgba"),
+      marker: { radius: 4, lineWidth: 0 },
+      zIndex: LEVELS.length + 1,
+    },
+    {
+      type: "scatter",
+      name: "Median",
+      data: medianPoints,
+      color: t.ink,
+      marker: {
+        symbol: "diamond",
+        radius: 7,
+        lineWidth: 1,
+        lineColor: t.pageBg,
+      },
+      zIndex: LEVELS.length + 2,
+    },
+  ],
+});

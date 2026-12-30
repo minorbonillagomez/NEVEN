@@ -58,7 +58,7 @@ $distFiles = @(
 $distDirs = @('functions', 'startup', 'TaskPane', 'docs', 'examples', 'ontology', 'prompts', 'libreria',
               'skills\neven-crear-funcion', 'skills\citation-verification', 'skills\econometria',
               'skills\excel-consultant', 'skills\statistical-analysis', 'skills\unslop-academic',
-              'scripts\ontology', 'Audiobook')
+              'scripts\ontology', 'Audiobook', 'external\anyplot\plots')
 
 try {
     New-Item -ItemType Directory -Path $dist -Force | Out-Null
@@ -77,6 +77,8 @@ try {
     }
 
     Set-Content -Path (Join-Path $dist 'Audiobook\neven_audiobook_server.py') -Value 'placeholder'
+    # El .nsi incluye el aviso MIT de anyplot por su nombre, no por comodin.
+    Set-Content -Path (Join-Path $dist 'external\anyplot\LICENSE') -Value 'placeholder'
     # Un icono y dos BMP reales: makensis valida el formato al compilar.
     Add-Type -AssemblyName System.Drawing
     $bmp = New-Object System.Drawing.Bitmap 32, 32

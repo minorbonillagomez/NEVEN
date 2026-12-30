@@ -1,0 +1,289 @@
+""" anyplot.ai
+horizon-basic: Horizon Chart
+Library: bokeh 3.10.2 | Python 3.14.10
+Quality: 88/100 | Updated: 2026-12-03
+"""
+
+import os
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from bokeh.io import output_file, save
+from bokeh.layouts import column
+from bokeh.models import ColumnDataSource, CrosshairTool, HoverTool, Label, Range1d, Title
+from bokeh.plotting import figure
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+
+
+# Theme tokens (see prompts/default-style-guide.md)
+THEME = os.getenv("ANYPLOT_THEME", "light")
+PAGE_BG = "#FAF8F1" if THEME == "light" else "#1A1A17"
+ELEVATED_BG = "#FFFDF6" if THEME == "light" else "#242420"
+INK = "#1A1A17" if THEME == "light" else "#F0EFE8"
+INK_SOFT = "#4A4A44" if THEME == "light" else "#B8B7B0"
+
+# Imprint categorical palette (canonical order) — see prompts/default-style-guide.md
+IMPRINT_PALETTE = ["#009E73", "#C475FD", "#4467A3", "#BD8233", "#AE3030", "#2ABCCD", "#954477", "#99B314"]
+IMPRINT_BLUE = IMPRINT_PALETTE[2]  # positive-magnitude pole of the Imprint diverging ramp
+IMPRINT_RED = IMPRINT_PALETTE[4]  # negative-magnitude pole of the Imprint diverging ramp
+
+
+def _lerp_hex(c0, c1, t):
+    r0, g0, b0 = (int(c0[i : i + 2], 16) for i in (1, 3, 5))
+    r1, g1, b1 = (int(c1[i : i + 2], 16) for i in (1, 3, 5))
+    r, g, b = (int(round(a + (b - a) * t)) for a, b in ((r0, r1), (g0, g1), (b0, b1)))
+    return f"#{r:02X}{g:02X}{b:02X}"
+
+
+# Constants
+N_BANDS = 3  # number of positive/negative bands folded into each row
+
+# Columns: set these to your table's column names
+HOUR = "Hour of Day (0-24h)"  # role: date
+LOAD = "Load deviation"  # role: value
+SERVER = "Server"  # role: series
+
+# Data: replace this block with your own table, for example df = pd.read_csv("metrics.csv")
+np.random.seed(42)
+n_points = 200
+server_names = ["Web Server 1", "Web Server 2", "Database", "Cache Server", "API Gateway", "Load Balancer"]
+hours = np.linspace(0, 24, n_points)
+
+rows = []
+for i, name in enumerate(server_names):
+    base = np.sin(hours * np.pi / 6 + i * 0.5) * 20
+    noise = np.random.randn(n_points) * 10
+    trend = np.sin(hours * np.pi / 12) * 15 * (1 + i * 0.2)
+    spikes = np.zeros(n_points)
+    spike_locations = np.random.choice(n_points, size=5, replace=False)
+    spikes[spike_locations] = np.random.randn(5) * 30
+    rows.append(pd.DataFrame({HOUR: hours, LOAD: base + noise + trend + spikes, SERVER: name}))
+df = pd.concat(rows, ignore_index=True)
+
+# Plot
+# Canvas — hard rule (prompts/library/bokeh.md): landscape 3200x1800 exactly.
+chart_width = 3200
+total_height = 1800
+HEADER_HEIGHT = 340  # title, subtitle and legend row
+AXIS_EXTRA = 164  # extra height of the bottom row for the x-axis stack
+BASE_PANEL_HEIGHT = (total_height - HEADER_HEIGHT - AXIS_EXTRA) // df[SERVER].nunique()
+LAST_PANEL_HEIGHT = BASE_PANEL_HEIGHT + AXIS_EXTRA  # every row keeps the same data height
+
+# Imprint diverging ramp, sampled at 3 stops per pole (near-neutral -> saturated
+# pole) instead of hand-picked hex values — keeps the intensity bands on-brand
+# and perceptually ordered. Midpoint is the theme-adaptive plot background.
+_midpoint = PAGE_BG
+pos_colors = [_lerp_hex(_midpoint, IMPRINT_BLUE, t) for t in (0.45, 0.72, 1.0)]
+neg_colors = [_lerp_hex(_midpoint, IMPRINT_RED, t) for t in (0.45, 0.72, 1.0)]
+
+# Shared x-range instance: every panel below zooms/pans in lock-step, a
+# distinctly Bokeh feature (linked ranges) that a static-only library can't offer.
+x_min, x_max = df[HOUR].min(), df[HOUR].max()
+x_span = x_max - x_min
+x_range_shared = Range1d(x_min, x_max)
+
+# Order rows by peak volatility (most eventful server first)
+groups = sorted(
+    ((name, rows) for name, rows in df.groupby(SERVER, sort=False)),
+    key=lambda g: np.nanmax(np.abs(g[1][LOAD].to_numpy())),
+    reverse=True,
+)
+
+# One band size for every row, so a color stands for the same magnitude everywhere
+band_size = np.nanmax(np.abs(df[LOAD].to_numpy())) / N_BANDS
+
+# Create individual horizon plots
+plots = []
+
+for idx, (name, group) in enumerate(groups):
+    values = group[LOAD].to_numpy()
+    is_last = idx == len(groups) - 1
+
+    panel_height = LAST_PANEL_HEIGHT if is_last else BASE_PANEL_HEIGHT
+
+    # Create figure for this series
+    p = figure(
+        width=chart_width,
+        height=panel_height,
+        x_range=x_range_shared,
+        y_range=Range1d(0, band_size),
+        tools="",
+        toolbar_location=None,  # hard rule: default toolbar adds ~30-50px to the PNG
+        min_border_left=30,
+        min_border_right=30,
+        min_border_top=6,
+        min_border_bottom=170 if is_last else 6,
+    )
+
+    # Zebra-striped rows (alternating elevated background) give the stack a
+    # subtle rhythm and make it easier to trace a row across its full width.
+    row_bg = ELEVATED_BG if idx % 2 == 0 else PAGE_BG
+    p.background_fill_color = row_bg
+    p.border_fill_color = row_bg
+    p.outline_line_color = None
+
+    # Configure axes
+    if not is_last:
+        p.xaxis.visible = False
+    else:
+        p.xaxis.axis_label = HOUR
+        p.xaxis.axis_label_text_font_size = "42pt"
+        p.xaxis.major_label_text_font_size = "34pt"
+        p.xaxis.axis_label_text_color = INK
+        p.xaxis.major_label_text_color = INK_SOFT
+        p.xaxis.axis_line_color = INK_SOFT
+        p.xaxis.major_tick_line_color = INK_SOFT
+
+    p.yaxis.visible = False
+    p.grid.visible = False
+
+    # Add series name as label on the left
+    label = Label(
+        x=x_min + x_span * 0.0125,
+        y=band_size * 0.5,
+        text=name,
+        text_font_size="30pt",
+        text_font_style="bold",
+        text_align="left",
+        text_baseline="middle",
+        text_color=INK,
+    )
+    p.add_layout(label)
+
+    # Add customized HoverTool showing actual values and crosshair for better interactivity
+    hover = HoverTool(
+        tooltips=[(SERVER, f"@{{{SERVER}}}"), (HOUR, f"@{{{HOUR}}}{{0.1}}"), (LOAD, f"@{{{LOAD}}}{{0.1}}")],
+        mode="vline",
+    )
+    p.add_tools(hover)
+
+    # Add crosshair tool for precision reading
+    crosshair = CrosshairTool(dimensions="both", line_color=INK_SOFT, line_alpha=0.4)
+    p.add_tools(crosshair)
+
+    # Draw horizon bands (folded areas)
+    x = group[HOUR].to_numpy()
+    for band_idx in range(N_BANDS):
+        band_min = band_idx * band_size
+
+        # Positive values for this band
+        pos_vals = np.clip(values - band_min, 0, band_size)
+        pos_vals = np.where(values > band_min, pos_vals, 0)
+
+        # Negative values for this band (mirrored)
+        neg_vals = np.clip(-values - band_min, 0, band_size)
+        neg_vals = np.where(values < -band_min, neg_vals, 0)
+
+        # Create patches for positive band
+        if np.any(pos_vals > 0):
+            source_pos = ColumnDataSource(data={HOUR: x, "fold": pos_vals, LOAD: values, SERVER: [name] * len(x)})
+            p.varea(x=HOUR, y1=0, y2="fold", source=source_pos, fill_color=pos_colors[band_idx], fill_alpha=0.9)
+
+        # Create patches for negative band
+        if np.any(neg_vals > 0):
+            source_neg = ColumnDataSource(data={HOUR: x, "fold": neg_vals, LOAD: values, SERVER: [name] * len(x)})
+            p.varea(x=HOUR, y1=0, y2="fold", source=source_neg, fill_color=neg_colors[band_idx], fill_alpha=0.9)
+
+    plots.append(p)
+
+# Legend strip: one row per sign, swatch with its value range beside it
+legend_fig = figure(
+    width=chart_width,
+    height=HEADER_HEIGHT,
+    x_range=Range1d(0, chart_width),
+    y_range=Range1d(0, 1),
+    tools="",
+    toolbar_location=None,
+    min_border_left=0,
+    min_border_right=0,
+    min_border_top=10,
+    min_border_bottom=10,
+)
+legend_fig.xaxis.visible = False
+legend_fig.yaxis.visible = False
+legend_fig.grid.visible = False
+legend_fig.background_fill_color = PAGE_BG
+legend_fig.border_fill_color = PAGE_BG
+legend_fig.outline_line_color = None
+
+legend_fig.add_layout(
+    Title(
+        text="Server Metrics: Hourly Performance Across 24 Hours", text_font_size="50pt", align="center", text_color=INK
+    ),
+    "above",
+)
+legend_fig.add_layout(
+    Title(
+        text="horizon-basic · python · bokeh · anyplot.ai", text_font_size="24pt", align="center", text_color=INK_SOFT
+    ),
+    "above",
+)
+
+SWATCH = 64
+for heading, colors, sign, x0 in (
+    (f"{LOAD} above zero", pos_colors, "+", 120),
+    (f"{LOAD} below zero", neg_colors, "−", 1700),
+):
+    legend_fig.add_layout(
+        Label(
+            x=x0,
+            y=0.5,
+            text=heading,
+            text_font_size="30pt",
+            text_font_style="bold",
+            text_color=INK,
+            text_baseline="middle",
+        )
+    )
+    for i, color in enumerate(colors):
+        sx = x0 + 560 + i * 330
+        legend_fig.rect(x=sx + SWATCH / 2, y=0.5, width=SWATCH, height=0.5, fill_color=color, line_color=None)
+        legend_fig.add_layout(
+            Label(
+                x=sx + SWATCH + 14,
+                y=0.5,
+                text=f"{sign}{i * band_size:.0f}–{(i + 1) * band_size:.0f}",
+                text_font_size="30pt",
+                text_color=INK_SOFT,
+                text_baseline="middle",
+            )
+        )
+
+# Combine all plots vertically with legend at top
+layout = column(legend_fig, *plots)
+
+# Save as HTML (interactive)
+output_file(f"plot-{THEME}.html")
+save(layout)
+
+# Screenshot with headless Chrome for PNG
+W, H = chart_width, total_height
+opts = Options()
+for arg in (
+    "--headless=new",
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-gpu",
+    f"--window-size={W},{H}",
+    "--hide-scrollbars",
+):
+    opts.add_argument(arg)
+driver = webdriver.Chrome(options=opts)
+driver.set_window_size(W, H)
+driver.get(f"file://{Path(f'plot-{THEME}.html').resolve()}")
+# Headless Chrome's --window-size sets the OUTER window, which still reserves a
+# phantom title-bar height even headless — pin the viewport exactly via CDP so
+# the screenshot lands at exactly W x H.
+driver.execute_cdp_cmd(
+    "Emulation.setDeviceMetricsOverride", {"width": W, "height": H, "deviceScaleFactor": 1, "mobile": False}
+)
+# Paint the page in the theme colour so no light line shows along the canvas edge.
+driver.execute_script(
+    "document.documentElement.style.background = arguments[0]; document.body.style.background = arguments[0];", PAGE_BG
+)
+time.sleep(3)
+driver.save_screenshot(f"plot-{THEME}.png")
+driver.quit()

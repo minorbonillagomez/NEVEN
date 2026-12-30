@@ -1,0 +1,128 @@
+#' anyplot.ai
+#' barcode-code128: Code 128 Barcode
+#' Library: ggplot2 4.0.3 | R 4.6.1
+#' Quality: 84/100 | Updated: 2026-12-06
+
+library(ggplot2)
+library(ragg)
+
+# --- Theme tokens -----------------------------------------------------------
+THEME       <- Sys.getenv("ANYPLOT_THEME", "light")
+PAGE_BG     <- if (THEME == "light") "#FAF8F1" else "#1A1A17"
+INK         <- if (THEME == "light") "#1A1A17" else "#F0EFE8"
+INK_SOFT    <- if (THEME == "light") "#4A4A44" else "#B8B7B0"
+INK_MUTED   <- if (THEME == "light") "#6B6A63" else "#A8A79F"
+
+# --- Code 128 pattern table (values 0-105, then the stop symbol) ------------
+# Each string: widths in modules of bar-space-bar-space-bar-space (11 modules);
+# the stop symbol has 7 digits (13 modules)
+CODE128 <- c(
+  "212222","222122","222221","121223","121322","131222","122213","122312",
+  "132212","221213","221312","231212","112232","122132","122231","113222",
+  "123122","123221","223211","221132","221231","213212","223112","312131",
+  "311222","321122","321221","312212","322112","322211","212123","212321",
+  "232121","111323","131123","131321","112313","132113","132311","211313",
+  "231113","231311","112133","112331","132131","113123","113321","133121",
+  "313121","211331","231131","213113","213311","213131","311123","311321",
+  "331121","312113","312311","332111","314111","221411","431111","111224",
+  "111422","121124","121421","141122","141221","112214","112412","122114",
+  "122411","142112","142211","241211","221114","413111","241112","134111",
+  "111242","121142","121241","114212","124112","124211","411212","421112",
+  "421211","212141","214121","412121","111143","111341","131141","114113",
+  "114311","411113","411311","113141","114131","311141","411131","211412",
+  "211214","211232",
+  "2331112"
+)
+START_B       <- 104L  # Start B code value
+STOP_INDEX    <- 107L  # position of the stop symbol in CODE128
+QUIET_MODULES <- 10L   # quiet zone on each side, in modules
+
+# Columns: set these to your table's column names
+CONTENT <- "Content"  # role: content
+SUBSET  <- "Subset"   # role: subset
+
+# Data: replace this block with your own table, for example df <- read.csv("labels.csv", check.names = FALSE)
+df <- tibble::tibble(
+  !!CONTENT := "SPEC-LAB-2024-X789",
+  !!SUBSET  := "B"
+)
+
+# Plot: Subset B encoding of the content, drawn as bars
+label_text <- df[[CONTENT]][1]
+code_vals  <- utf8ToInt(label_text) - 32L
+check_val  <- (START_B + sum(seq_along(code_vals) * code_vals)) %% 103L
+patterns   <- c(CODE128[c(START_B, code_vals, check_val) + 1L], CODE128[STOP_INDEX])
+widths     <- as.integer(strsplit(paste(patterns, collapse = ""), "")[[1]])
+edge_end   <- QUIET_MODULES + cumsum(widths)
+is_bar     <- seq_along(widths) %% 2L == 1L  # bars sit at odd positions in every pattern
+bars <- data.frame(xmin = (edge_end - widths)[is_bar], xmax = edge_end[is_bar])
+total_w <- max(bars$xmax) + QUIET_MODULES
+x_pad   <- total_w * 0.05
+
+p <- ggplot(bars) +
+  annotate("rect", xmin = 0, xmax = total_w, ymin = 0, ymax = 1,
+           fill = "white", color = NA) +
+  geom_rect(
+    aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = 1),
+    fill = "black", color = NA
+  ) +
+  # Subtle frame around barcode to anchor it visually
+  annotate("rect", xmin = 0, xmax = total_w, ymin = 0, ymax = 1,
+           fill = NA, color = INK_SOFT, linewidth = 0.5) +
+  annotate(
+    "text",
+    x = total_w / 2, y = -0.26,
+    label    = label_text,
+    size     = 6.5,
+    family   = "mono",
+    color    = INK,
+    fontface = "plain"
+  ) +
+  annotate(
+    "text",
+    x = total_w / 2, y = 1.30,
+    label    = "Specimen Label — Healthcare Lab Tracking",
+    size     = 4.5,
+    color    = INK_SOFT,
+    fontface = "italic"
+  ) +
+  labs(
+    title   = "barcode-code128 · r · ggplot2 · anyplot.ai",
+    caption = "Code 128 Subset B · Mod-103 check digit · Quiet zones: 10× module width"
+  ) +
+  coord_cartesian(
+    xlim   = c(-x_pad, total_w + x_pad),
+    ylim   = c(-0.55, 1.50),
+    expand = FALSE,
+    clip   = "off"
+  ) +
+  theme_void() +
+  theme(
+    plot.background  = element_rect(fill = PAGE_BG, color = PAGE_BG),
+    panel.background = element_rect(fill = PAGE_BG, color = NA),
+    plot.title       = element_text(
+      color  = INK,
+      size   = 12,
+      hjust  = 0.5,
+      face   = "bold",
+      margin = margin(b = 10, t = 8)
+    ),
+    plot.caption     = element_text(
+      color  = INK_MUTED,
+      size   = 8,
+      hjust  = 0.5,
+      margin = margin(t = 6, b = 4)
+    ),
+    plot.margin = margin(30, 80, 20, 80)
+  )
+
+# --- Save -------------------------------------------------------------------
+ggsave(
+  filename = sprintf("plot-%s.png", THEME),
+  plot     = p,
+  device   = ragg::agg_png,
+  width    = 8,
+  height   = 4.5,
+  units    = "in",
+  dpi      = 400
+)

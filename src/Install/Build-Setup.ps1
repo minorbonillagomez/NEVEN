@@ -10,6 +10,7 @@
       - NEVEN/docs/Docusaurus/ (capitulos .md fuente)
       - NEVEN/libreria/        (funciones R, Julia, Python)
       - NEVEN/startup/         (scripts de inicio)
+      - NEVEN/external/anyplot/ (catalogo de graficos de la Galeria, con su aviso MIT)
 
     La carpeta Dist/ esta en .gitignore. Este script la mantiene sincronizada
     con los archivos trackeados en git antes de empacar el ZIP.
@@ -334,6 +335,8 @@ if (-not $SkipSync) {
     # -- docs (documentacion trackeada en git) --
     Sync-File (Join-Path $repoRoot 'docs\RAG_GUIDE.md')             (Join-Path $distDir 'docs\RAG_GUIDE.md')
     Sync-File (Join-Path $repoRoot 'docs\neven-docs.html')          (Join-Path $distDir 'docs\neven-docs.html')
+    # Aviso de terceros: nombra anyplot, su autor, su licencia MIT y la version del catalogo que viaja.
+    Sync-File (Join-Path $repoRoot 'docs\TERCEROS.md')              (Join-Path $distDir 'docs\TERCEROS.md')
 
     # -- Docusaurus markdown sources (para regenerar HTML si se desea) --
     Sync-Dir  (Join-Path $repoRoot 'docs\Docusaurus')               (Join-Path $distDir 'docs\Docusaurus') '*.md'
@@ -355,6 +358,9 @@ if (-not $SkipSync) {
     foreach ($skill in $distSkills) { Sync-Skill $skill }
     # -- modulos de la Galeria de graficos (<home>\scripts\ontology) --
     Sync-ChartOntology
+    # -- catalogo de graficos de anyplot (<home>\external\anyplot): implementaciones, specification.md y el
+    #    aviso MIT. Sin el, /api/charts/{id}/code no puede devolver codigo en una instalacion limpia. --
+    & (Join-Path $scriptDir 'Sync-ChartCatalog.ps1') -Dest $distDir
     # -- servidor de audiolibros (<home>\Audiobook) --
     Sync-Audiobook
     Write-Host "Sincronizacion completada." -ForegroundColor Green

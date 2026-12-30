@@ -26,6 +26,9 @@ Carpeta del repo con los modulos de la Galeria de graficos (chart_handlers.py y 
 .PARAMETER AudiobookSource
     Carpeta del repo con el servidor de audiolibros (Audiobook). Default: ..\Audiobook. Se copia a Dist\Audiobook
     sin .bat, main_server.py, start_server.py, cache ni pruebas. Si no existe solo se avisa.
+.PARAMETER ChartCatalogSource
+    Carpeta del repo con el catalogo de graficos de anyplot vendorizado. Default: ..\external\anyplot. Se copia a
+    Dist\external\anyplot con Sync-ChartCatalog.ps1 (implementaciones, specification.md y el aviso MIT).
 .PARAMETER Force
     Sobrescribe archivos existentes sin preguntar.
 
@@ -39,6 +42,7 @@ param(
     [string]$SkillsSource = (Join-Path $PSScriptRoot '..\skills'),
     [string]$AudiobookSource = (Join-Path $PSScriptRoot '..\Audiobook'),
     [string]$ChartOntologySource = (Join-Path $PSScriptRoot '..\scripts\ontology\ontology'),
+    [string]$ChartCatalogSource = (Join-Path $PSScriptRoot '..\external\anyplot'),
     [switch]$Force
 )
 
@@ -285,6 +289,17 @@ if (Test-Path $ChartOntologySource) {
     Write-Status "scripts\ontology ($($ChartOntologyFiles.Count) archivos)" 'OK'
 } else {
     Write-Status "scripts\ontology - NO EXISTE en el repo: $ChartOntologySource" 'WARN'
+}
+# CATALOGO DE GRAFICOS (repo external\anyplot -> Dist\external\anyplot): implementaciones, specification.md y
+# el aviso MIT. Viene del repositorio, no de C:\NEVEN. Sync-ChartCatalog.ps1 es la fuente unica de lo que viaja.
+Write-Host ""
+Write-Host "  === CATALOGO DE GRAFICOS (anyplot) ===" -ForegroundColor Yellow
+if (Test-Path (Join-Path $ChartCatalogSource 'plots')) {
+    & (Join-Path $PSScriptRoot 'Sync-ChartCatalog.ps1') -Source ([System.IO.Path]::GetFullPath($ChartCatalogSource)) -Dest $DistDir
+    if ($LASTEXITCODE) { exit 1 }
+    Write-Status "external\anyplot" 'OK'
+} else {
+    Write-Status "external\anyplot - NO EXISTE en el repo: $ChartCatalogSource" 'WARN'
 }
 # AUDIOBOOK (carpeta Audiobook del repo -> Dist\Audiobook): servidor que Studio arranca
 Write-Host ""

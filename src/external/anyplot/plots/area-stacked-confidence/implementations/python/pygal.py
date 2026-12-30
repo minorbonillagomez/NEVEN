@@ -1,0 +1,146 @@
+""" anyplot.ai
+area-stacked-confidence: Stacked Area Chart with Confidence Bands
+Library: pygal 3.1.3 | Python 3.14.10
+Quality: 84/100 | Updated: 2026-12-03
+"""
+
+import os
+
+import numpy as np
+import pandas as pd
+import pygal
+from pygal.style import Style
+
+
+# Theme tokens
+THEME = os.getenv("ANYPLOT_THEME", "light")
+PAGE_BG = "#FAF8F1" if THEME == "light" else "#1A1A17"
+INK = "#1A1A17" if THEME == "light" else "#F0EFE8"
+INK_SOFT = "#4A4A44" if THEME == "light" else "#B8B7B0"
+
+# Imprint palette: all eight positions, one per series in order
+IMPRINT_PALETTE = ["#009E73", "#C475FD", "#4467A3", "#BD8233", "#AE3030", "#2ABCCD", "#954477", "#99B314"]
+
+# Constants
+BAND_TINT = 0.45  # share of white mixed into a series color to get its lighter band shade
+BAND_OPACITY = 0.4  # semi-transparent bands keep the layers behind them visible
+LAYER_OPACITY = 0.85
+
+# Columns: set these to your table's column names
+QUARTER = "Quarter"  # role: x
+REVENUE = ["Cloud Services", "Hardware", "Consulting"]  # role: y
+LOWER = ["Cloud Services lower", "Hardware lower", "Consulting lower"]  # role: y_lower
+UPPER = ["Cloud Services upper", "Hardware upper", "Consulting upper"]  # role: y_upper
+UNIT = "Revenue ($M)"
+
+# Data: replace this block with your own table, for example df = pd.read_csv("forecast.csv")
+half_width = [
+    [8.0, 9.0, 8.5, 10.0, 9.5, 11.0, 10.5, 12.0],
+    [6.0, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0],
+    [12.0, 15.0, 18.0, 20.0, 22.0, 24.0, 25.0, 26.0],
+]
+revenue = [
+    [120.0, 125.0, 130.0, 140.0, 145.0, 150.0, 158.0, 165.0],
+    [80.0, 85.0, 88.0, 92.0, 95.0, 100.0, 105.0, 110.0],
+    [30.0, 40.0, 55.0, 70.0, 85.0, 95.0, 105.0, 115.0],
+]
+df = pd.DataFrame(
+    {
+        QUARTER: ["Q1'24", "Q2'24", "Q3'24", "Q4'24", "Q1'25", "Q2'25", "Q3'25", "Q4'25"],
+        **dict(zip(REVENUE, revenue, strict=True)),
+        **{c: np.array(v) - np.array(h) for c, v, h in zip(LOWER, revenue, half_width, strict=True)},
+        **{c: np.array(v) + np.array(h) for c, v, h in zip(UPPER, revenue, half_width, strict=True)},
+    }
+)
+
+# Plot: reads only df and the constants above
+# pygal cannot draw a gap inside a filled layer, so a missing value is bridged from its neighbors
+table = df.set_index(QUARTER).astype(float).interpolate(limit_direction="both")
+centers = table[REVENUE]
+below = table[LOWER].set_axis(REVENUE, axis=1)
+above = table[UPPER].set_axis(REVENUE, axis=1)
+products = list(REVENUE)
+quarters = table.index.tolist()
+x = list(range(len(quarters)))
+
+# Stacked edge of every series, and its band moved onto that edge
+edge = centers.cumsum(axis=1)
+band_low = edge - (centers - below)
+band_high = edge + (above - centers)
+top = np.nanmax(band_high.to_numpy())
+
+
+def polygon(upper, lower):
+    """Closed outline of the region between two edges: along the upper one, back along the lower one."""
+    return list(zip(x, upper, strict=True)) + list(zip(x[::-1], lower[::-1], strict=True))
+
+
+def mix(color, share, alpha):
+    """rgba() of a hex color with `share` of white mixed in, so a band is a lighter shade of its layer."""
+    r, g, b = (round(int(color[i : i + 2], 16) * (1 - share) + 255 * share) for i in (1, 3, 5))
+    return f"rgba({r},{g},{b},{alpha})"
+
+
+# Series in drawing order, back to front: layers (top series first), then bands, then the central edges.
+# pygal's Style hands out colors by series index, so the color list follows that order.
+n = len(products)
+order = list(range(n))[::-1]
+series_colors = (
+    [mix(IMPRINT_PALETTE[i], 0, LAYER_OPACITY) for i in order]
+    + [mix(IMPRINT_PALETTE[i], BAND_TINT, BAND_OPACITY) for i in order]
+    + [INK for _ in order]
+)
+
+custom_style = Style(
+    background=PAGE_BG,
+    plot_background=PAGE_BG,
+    foreground=INK,
+    foreground_strong=INK,
+    foreground_subtle=INK_SOFT,
+    guide_stroke_color=INK_SOFT,
+    major_guide_stroke_color=INK_SOFT,
+    colors=tuple(series_colors),
+    opacity="1",
+    opacity_hover="1",
+    title_font_size=66,
+    label_font_size=44,
+    major_label_font_size=44,
+    legend_font_size=40,
+    value_font_size=36,
+    stroke_width=4,
+)
+
+chart = pygal.XY(
+    fill=True,
+    width=3200,
+    height=1800,
+    style=custom_style,
+    title="area-stacked-confidence · python · pygal · anyplot.ai",
+    x_title=QUARTER,
+    y_title=UNIT,
+    show_dots=False,
+    show_x_guides=False,
+    show_y_guides=True,
+    legend_at_bottom=True,
+    legend_at_bottom_columns=n,
+    range=(0, top * 1.06),
+    xrange=(0, len(quarters) - 1),
+    x_labels=x,
+    x_value_formatter=lambda v: quarters[int(round(v))],
+    margin=60,
+    truncate_legend=-1,
+    legend_box_size=40,
+    stroke_style={"width": 0},
+)
+
+for i in order:
+    lower_edge = edge[products[i]] - centers[products[i]]
+    chart.add(products[i], polygon(edge[products[i]].tolist(), lower_edge.tolist()))
+for i in order:
+    chart.add(f"{products[i]} 90% interval", polygon(band_high[products[i]].tolist(), band_low[products[i]].tolist()))
+for i in order:
+    chart.add(None, list(zip(x, edge[products[i]].tolist(), strict=True)), fill=False, stroke_style={"width": 4})
+
+with open(f"plot-{THEME}.html", "wb") as f:
+    f.write(chart.render())
+chart.render_to_png(f"plot-{THEME}.png")

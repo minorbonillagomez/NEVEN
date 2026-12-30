@@ -1,0 +1,113 @@
+# anyplot.ai
+# area-stacked: Stacked Area Chart
+# Library: makie 0.24.16 | Julia 1.13.4
+# Quality: 82/100 | Updated: 2026-12-09
+
+using CairoMakie
+using Colors
+using DataFrames
+using Dates
+using Random
+
+# --- Theme tokens -------------------------------------------------------------
+const THEME    = get(ENV, "ANYPLOT_THEME", "light")
+const PAGE_BG  = THEME == "light" ? colorant"#FAF8F1" : colorant"#1A1A17"
+const INK      = THEME == "light" ? colorant"#1A1A17" : colorant"#F0EFE8"
+const INK_SOFT = THEME == "light" ? colorant"#4A4A44" : colorant"#B8B7B0"
+# Imprint palette
+const IMPRINT_PALETTE = [
+    colorant"#009E73", colorant"#C475FD", colorant"#4467A3", colorant"#BD8233",
+    colorant"#AE3030", colorant"#2ABCCD", colorant"#954477", colorant"#99B314",
+]
+
+# Columns: set these to your table's column names ---------------------------
+const MONTH  = "Month"                                                  # role: x
+const SERIES = ["Electronics", "Home Goods", "Apparel", "Sporting Goods"] # role: y
+const CATEGORY = "Product category"                                     # role: category
+const REVENUE = "Revenue (USD thousands)"                               # axis title
+
+# Data: replace this block with your own table, for example df = CSV.read("revenue.csv", DataFrame)
+# Monthly revenue ($ thousands) by product category, two years — largest series first
+Random.seed!(42)
+n_months = 24
+t = 1:n_months
+
+electronics = 42 .+ 0.9 .* t .+ 4 .* sin.(t ./ 3) .+ randn(n_months) .* 3
+home_goods  = 26 .+ 0.4 .* t .+ 3 .* sin.(t ./ 4 .+ 1) .+ randn(n_months) .* 2.5
+apparel     = 18 .+ 0.15 .* t .+ 5 .* sin.(t ./ 6 .+ 2) .+ randn(n_months) .* 2
+sporting    = 10 .+ 0.25 .* t .+ 2 .* sin.(t ./ 5) .+ randn(n_months) .* 1.5
+
+df = DataFrame(
+    MONTH => Date(2024, 1, 1) .+ Month.(0:n_months-1),
+    SERIES[1] => max.(electronics, 5),
+    SERIES[2] => max.(home_goods, 4),
+    SERIES[3] => max.(apparel, 3),
+    SERIES[4] => max.(sporting, 2),
+)
+
+# Plot: reads only df and the constants above
+fig = Figure(
+    size            = (1600, 900),
+    fontsize        = 14,
+    backgroundcolor = PAGE_BG,
+)
+
+# Months become positions 1..n; every third month gets a tick label
+order   = sortperm(df[!, MONTH])
+dates   = df[order, MONTH]
+x       = 1:length(dates)
+groups  = SERIES
+tick_at = 1:3:length(dates)
+
+ax = Axis(
+    fig[1, 1];
+    title               = "area-stacked · julia · makie · anyplot.ai",
+    titlesize           = 32,
+    titlecolor          = INK,
+    xlabel              = MONTH,
+    ylabel              = REVENUE,
+    xlabelsize          = 18,
+    ylabelsize          = 18,
+    xlabelcolor         = INK,
+    ylabelcolor         = INK,
+    xticklabelsize      = 14,
+    yticklabelsize      = 14,
+    xticklabelcolor     = INK_SOFT,
+    yticklabelcolor     = INK_SOFT,
+    xtickcolor          = INK_SOFT,
+    ytickcolor          = INK_SOFT,
+    backgroundcolor     = PAGE_BG,
+    topspinevisible     = false,
+    rightspinevisible   = false,
+    leftspinecolor      = INK_SOFT,
+    bottomspinecolor    = INK_SOFT,
+    xgridvisible        = false,
+    ygridcolor          = RGBAf(INK.r, INK.g, INK.b, 0.15),
+    xticks              = (collect(tick_at), Dates.format.(dates[tick_at], "u yyyy")),
+    xticklabelrotation  = pi / 6,
+)
+
+# Stack: each layer starts where the one below ends
+lower = zeros(length(dates))
+tops = Vector{Vector{Float64}}()
+for (i, g) in enumerate(groups)
+    layer = coalesce.(df[order, g], 0.0)
+    upper = lower .+ layer
+    poly!(ax, Point2f.(vcat(x, reverse(x)), vcat(upper, reverse(lower)));
+          color = (IMPRINT_PALETTE[i], 0.85), strokewidth = 0)
+    push!(tops, upper)
+    global lower = upper
+end
+for (i, upper) in enumerate(tops)
+    lines!(ax, x, upper; color = IMPRINT_PALETTE[i], linewidth = 2.5)
+end
+
+ylims!(ax, 0, maximum(skipmissing(lower)) * 1.15)
+xlims!(ax, first(x), last(x))
+
+legend_elements = [PolyElement(color = (IMPRINT_PALETTE[i], 0.85)) for i in eachindex(groups)]
+axislegend(ax, legend_elements, groups, CATEGORY; position = :lt, labelcolor = INK_SOFT,
+           labelsize = 16, titlesize = 16, titlecolor = INK, framevisible = false)
+
+# Save
+save("plot-$(THEME).png", fig; px_per_unit = 2)

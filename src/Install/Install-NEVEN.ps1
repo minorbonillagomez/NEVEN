@@ -2549,6 +2549,37 @@ if (Test-Path (Join-Path $srcChartOnt 'chart_handlers.py')) {
 } else {
     Write-Log 'scripts/ontology not found alongside installer - skipping Chart Gallery modules' -Level WARN
 }
+# Deploy the anyplot chart catalog (Studio reads the code of each chart from <InstallDir>\external\anyplot,
+# endpoint /api/charts/{id}/code). The MIT notice must accompany the code, so if LICENSE is missing nothing is
+# copied. The quality reports (plots\<id>\metadata) are not part of the payload.
+$srcCatalog = Join-Path $PSScriptRoot 'external\anyplot'
+$dstCatalog = Join-Path $choices.InstallDir 'external\anyplot'
+if (Test-Path (Join-Path $srcCatalog 'plots')) {
+    if (-not (Test-Path (Join-Path $srcCatalog 'LICENSE'))) {
+        Write-Log 'anyplot chart catalog has no LICENSE alongside it - not deployed (the MIT notice must travel with the code)' -Level ERROR
+        $script:HasWarnings = $true
+    } else {
+        try {
+            if (Test-Path $dstCatalog) { Remove-Item $dstCatalog -Recurse -Force }
+            New-Item -Path $dstCatalog -ItemType Directory -Force | Out-Null
+            $catalogFiles = @(Get-ChildItem $srcCatalog -Recurse -File)
+            foreach ($f in $catalogFiles) {
+                $rel = $f.FullName.Substring($srcCatalog.Length).TrimStart('\')
+                $dstFile = Join-Path $dstCatalog $rel
+                $dstFileDir = Split-Path $dstFile -Parent
+                if (-not (Test-Path $dstFileDir)) { New-Item -Path $dstFileDir -ItemType Directory -Force | Out-Null }
+                [System.IO.File]::Copy($f.FullName, $dstFile, $true)
+            }
+            Write-Log "Deployed anyplot chart catalog ($($catalogFiles.Count) files) to external/anyplot"
+            Write-Host '   [OK] Chart catalog deployed (external\anyplot, MIT notice included)' -ForegroundColor Green
+        } catch {
+            Write-Log "Failed to deploy the anyplot chart catalog: $_" -Level ERROR
+            $script:HasWarnings = $true
+        }
+    }
+} else {
+    Write-Log 'external/anyplot not found alongside installer - skipping the chart catalog' -Level WARN
+}
 # Deploy the Audiobook server (Studio starts it from <InstallDir>\Audiobook). No packages are installed here.
 $srcAudiobook = Join-Path $PSScriptRoot 'Audiobook'
 $dstAudiobook = Join-Path $choices.InstallDir 'Audiobook'

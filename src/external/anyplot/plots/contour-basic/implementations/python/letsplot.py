@@ -1,0 +1,91 @@
+""" anyplot.ai
+contour-basic: Basic Contour Plot
+Library: letsplot 4.11.0 | Python 3.14.10
+Quality: 84/100 | Updated: 2026-12-02
+"""
+
+import os
+
+import numpy as np
+import pandas as pd
+from lets_plot import (
+    LetsPlot,
+    aes,
+    element_blank,
+    element_line,
+    element_rect,
+    element_text,
+    geom_contour,
+    geom_contourf,
+    ggplot,
+    ggsize,
+    labs,
+    layer_tooltips,
+    scale_fill_gradient2,
+    theme,
+    theme_minimal,
+)
+from lets_plot.export import ggsave
+
+
+LetsPlot.setup_html()
+
+# Theme tokens
+THEME = os.getenv("ANYPLOT_THEME", "light")
+PAGE_BG = "#FAF8F1" if THEME == "light" else "#1A1A17"
+ELEVATED_BG = "#FFFDF6" if THEME == "light" else "#242420"
+INK = "#1A1A17" if THEME == "light" else "#F0EFE8"
+INK_SOFT = "#4A4A44" if THEME == "light" else "#B8B7B0"
+GRID = "rgba(26,26,23,0.15)" if THEME == "light" else "rgba(240,239,232,0.15)"
+
+# Imprint diverging ramp for fields: the midpoint is the page color
+DIV_MID_FIELDS = PAGE_BG
+
+# Constants
+N_LEVELS = 12
+
+X_COORD = "Easting (km)"  # role: x
+Y_COORD = "Northing (km)"  # role: y
+HEIGHT = "Elevation (km)"  # role: z
+
+# Data: terrain elevation with two hills and a hollow on a regular grid
+grid = np.linspace(-3, 3, 80)
+X, Y = np.meshgrid(grid, grid)
+Z = (
+    np.exp(-((X - 1) ** 2 + (Y - 1) ** 2))
+    + 0.7 * np.exp(-((X + 1) ** 2 + (Y + 1) ** 2))
+    - 0.3 * np.exp(-(X**2 + (Y - 1.5) ** 2) / 0.5)
+)
+df = pd.DataFrame({X_COORD: X.flatten(), Y_COORD: Y.flatten(), HEIGHT: Z.flatten()})
+
+# Plot
+title = "contour-basic · python · letsplot · anyplot.ai"
+
+plot = (
+    ggplot(df.dropna(), aes(x=X_COORD, y=Y_COORD, z=HEIGHT))
+    + geom_contourf(aes(fill="..level.."), bins=N_LEVELS, tooltips=layer_tooltips().line("Elevation (km): @..level.."))
+    + geom_contour(color=INK, size=0.4, alpha=0.35, bins=N_LEVELS)
+    + scale_fill_gradient2(low="#AE3030", mid=DIV_MID_FIELDS, high="#4467A3", midpoint=0, name=HEIGHT)
+    + labs(title=title)
+    + theme_minimal()
+    + theme(
+        plot_background=element_rect(fill=PAGE_BG, color=PAGE_BG),
+        panel_background=element_rect(fill=PAGE_BG, size=0),
+        panel_border=element_blank(),
+        panel_grid_major=element_line(color=GRID, size=0.3),
+        panel_grid_minor=element_blank(),
+        axis_line=element_line(color=INK_SOFT, size=0.5),
+        axis_ticks=element_line(color=INK_SOFT),
+        axis_title=element_text(size=12, color=INK),
+        axis_text=element_text(size=10, color=INK_SOFT),
+        plot_title=element_text(size=16, color=INK),
+        legend_background=element_rect(fill=ELEVATED_BG, color=INK_SOFT),
+        legend_text=element_text(size=10, color=INK_SOFT),
+        legend_title=element_text(size=12, color=INK),
+    )
+    + ggsize(800, 450)
+)
+
+# Save
+ggsave(plot, f"plot-{THEME}.png", path=".", scale=4)
+ggsave(plot, f"plot-{THEME}.html", path=".")

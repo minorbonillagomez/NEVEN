@@ -1,1 +1,5 @@
 libreria/DOCUMENTACION/R/*.pdf binary
+# Catalogo de anyplot vendorizado y su aviso MIT: se distribuyen byte a byte como
+# los publica el upstream, asi que git no debe convertir sus fines de linea.
+external/anyplot/** -text
+docs/ontologia/graficos/LICENSE-anyplot -text

@@ -1,0 +1,122 @@
+// anyplot.ai
+// line-multi: Multi-Line Comparison Plot
+// Library: muix 9.18.1 | JavaScript 22.23.5
+// Quality: 86/100 | Updated: 2026-12-12
+
+import { LineChart } from "@mui/x-charts/LineChart";
+
+const t = window.ANYPLOT_TOKENS;
+
+// Constants
+const X_PAD_SHARE = 0.03; // share of the x range added on both sides so the end markers stay whole
+const Y_PAD_SHARE = 0.06; // share of the value range added below and above the data
+const Y_TITLE = "Average temperature (°C)"; // axis title, unit included
+
+// Columns: set these to your data's column names
+const MONTH = "Month"; // role: x
+const CITIES = ["Reykjavik", "Berlin", "Dubai", "Singapore"]; // role: y
+
+// Data: replace this block with your own records, one object per row
+// Monthly mean temperatures of four cities in distinct climate zones.
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const TEMPS = [
+  [0, 1, 2, 5, 8, 11, 13, 13, 10, 6, 3, 1],
+  [1, 2, 6, 11, 16, 19, 21, 21, 16, 11, 6, 2],
+  [19, 20, 24, 29, 34, 36, 38, 38, 35, 31, 25, 21],
+  [27, 27, 28, 28, 28, 28, 28, 28, 27, 27, 27, 27],
+];
+const data = MONTH_NAMES.map((month, i) => ({
+  [MONTH]: month,
+  ...Object.fromEntries(CITIES.map((city, c) => [city, TEMPS[c][i]])),
+}));
+
+// Plot: reads only data and the constants above
+// Months keep their order of appearance and sit on an index axis, so the axis can pad past the end markers.
+const months = data.map((d) => d[MONTH]);
+const xs = months.map((_, i) => i);
+const lines = CITIES.map((city, i) => ({
+  id: `city-${i}`,
+  label: city,
+  color: t.palette[i],
+  values: data.map((d) => d[city] ?? null),
+}));
+
+const temps = data.flatMap((d) => CITIES.map((city) => d[city])).filter((v) => v != null);
+const yLow = Math.min(...temps);
+const yHigh = Math.max(...temps);
+const yPad = (yHigh - yLow) * Y_PAD_SHARE;
+const xPad = (xs.length - 1) * X_PAD_SHARE;
+const unit = Y_TITLE.match(/\(([^)]+)\)/)?.[1] ?? "";
+
+const TITLE = "line-multi · javascript · muix · anyplot.ai";
+const SUBTITLE = `${CITIES.length} series × ${months.length} ${MONTH.toLowerCase()}s · range ${yLow} to ${yHigh} ${unit}`;
+const HEADER_H = 80;
+const LEGEND_H = 44;
+
+export default function Chart() {
+  const { width, height } = window.ANYPLOT_SIZE;
+
+  return (
+    <div style={{ width, height, display: "flex", flexDirection: "column" }}>
+      <div style={{ height: HEADER_H, padding: "16px 40px 0 104px", boxSizing: "border-box" }}>
+        <div style={{ fontSize: 22, fontWeight: 600, color: t.ink, lineHeight: 1.25 }}>{TITLE}</div>
+        <div style={{ fontSize: 15, color: t.inkSoft, marginTop: 6 }}>{SUBTITLE}</div>
+      </div>
+      <LineChart
+        width={width}
+        height={height - HEADER_H - LEGEND_H}
+        skipAnimation
+        grid={{ horizontal: true }}
+        margin={{ top: 12, right: 48, bottom: 16, left: 24 }}
+        xAxis={[
+          {
+            data: xs,
+            scaleType: "linear",
+            min: -xPad,
+            max: xs.length - 1 + xPad,
+            tickInterval: xs,
+            valueFormatter: (v: number) => months[v] ?? "",
+            label: MONTH,
+            height: 64,
+            tickLabelStyle: { fontSize: 15, fill: t.inkSoft },
+            labelStyle: { fontSize: 16, fill: t.ink },
+          },
+        ]}
+        yAxis={[
+          {
+            min: yLow - yPad,
+            max: yHigh + yPad,
+            label: Y_TITLE,
+            width: 76,
+            tickLabelStyle: { fontSize: 14, fill: t.inkSoft },
+            labelStyle: { fontSize: 16, fill: t.ink },
+          },
+        ]}
+        series={lines.map((line) => ({
+          id: line.id,
+          data: line.values,
+          label: line.label,
+          color: line.color,
+          curve: "monotoneX",
+          showMark: true,
+          labelMarkType: "line+mark",
+          valueFormatter: (v: number | null) => (v == null ? "" : `${v} ${unit}`),
+        }))}
+        slotProps={{
+          legend: {
+            direction: "horizontal",
+            position: { vertical: "top", horizontal: "end" },
+            sx: { fontSize: 16, color: t.ink, columnGap: 3, pr: 5, "& .MuiChartsLegend-mark": { width: 24, height: 24 } },
+          },
+        }}
+        sx={{
+          "& .MuiLineChart-line": { strokeWidth: 3 },
+          "& .MuiLineChart-mark": { strokeWidth: 2.5 },
+          "& .MuiChartsAxis-line": { stroke: t.inkSoft },
+          "& .MuiChartsAxis-tick": { stroke: t.inkSoft },
+          "& .MuiChartsGrid-line": { stroke: t.grid, strokeWidth: 1 },
+        }}
+      />
+    </div>
+  );
+}

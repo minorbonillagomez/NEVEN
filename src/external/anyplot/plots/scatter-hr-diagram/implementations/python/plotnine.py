@@ -1,0 +1,203 @@
+""" anyplot.ai
+scatter-hr-diagram: Hertzsprung-Russell Diagram
+Library: plotnine 0.15.9 | Python 3.14.10
+Quality: 86/100 | Updated: 2026-11-30
+"""
+
+import os
+import sys
+
+
+# Prevent this file from shadowing the plotnine library when run by name
+_this_dir = os.path.dirname(os.path.abspath(__file__))
+if _this_dir in sys.path:
+    sys.path.remove(_this_dir)
+
+import numpy as np
+import pandas as pd
+from plotnine import (
+    aes,
+    annotate,
+    element_blank,
+    element_line,
+    element_rect,
+    element_text,
+    geom_point,
+    geom_smooth,
+    geom_text,
+    ggplot,
+    guide_legend,
+    guides,
+    labs,
+    scale_color_manual,
+    scale_x_reverse,
+    scale_y_log10,
+    theme,
+    theme_minimal,
+)
+
+
+THEME = os.getenv("ANYPLOT_THEME", "light")
+
+PAGE_BG = "#FAF8F1" if THEME == "light" else "#1A1A17"
+ELEVATED_BG = "#FFFDF6" if THEME == "light" else "#242420"
+INK = "#1A1A17" if THEME == "light" else "#F0EFE8"
+INK_SOFT = "#4A4A44" if THEME == "light" else "#B8B7B0"
+INK_MUTED = "#6B6A63" if THEME == "light" else "#A8A79F"
+
+# Constants
+# Spectral-type colors follow the astronomical convention the spec asks for (a semantic exception to
+# the Imprint palette): blue for O/B, cyan-white for A, yellow for F, amber for G, orange for K, red for M.
+SPECTRAL_COLORS = {
+    "O": "#3949AB",  # medium indigo (> 30 000 K) — visible on dark bg
+    "B": "#1E88E5",  # medium blue (10 000 – 30 000 K)
+    "A": "#80DEEA",  # light cyan (7 500 – 10 000 K) — clearly different from B
+    "F": "#FFD600",  # bright yellow (6 000 – 7 500 K) — visible on cream, different from G
+    "G": "#FF8F00",  # deep amber (5 200 – 6 000 K) — clearly different from F
+    "K": "#E65100",  # deep orange (3 700 – 5 200 K)
+    "M": "#C62828",  # crimson red (< 3 700 K)
+}
+TEMPERATURE_BINS = [0, 3700, 5200, 6000, 7500, 10000, 30000, np.inf]  # kelvin, M → O
+
+# Columns: set these to your table's column names
+TEMPERATURE = "Surface Temperature (K)"  # role: temperature
+LUMINOSITY = "Luminosity (L☉)"  # role: luminosity
+SPECTRAL_TYPE = "Spectral Type"  # role: spectral_type
+STAR_NAME = "Star name"  # role: star_name
+REGION = "Region"  # role: region
+
+# Data: replace this block with your own table, for example df = pd.read_csv("stars.csv")
+np.random.seed(42)
+
+# Main sequence: steep mass-luminosity relation (O dwarfs reach ~1e5 L☉), with scatter
+n_main = 250
+main_log_temp = np.random.uniform(np.log10(2800), np.log10(38000), n_main)
+main_temp = 10**main_log_temp
+main_log_lum = 6.0 * (main_log_temp - np.log10(5778)) + np.random.normal(0, 0.15, n_main)
+main_lum = 10**main_log_lum
+
+# Red giants (cool but luminous)
+n_giants = 60
+giant_temp = np.random.uniform(3200, 5200, n_giants)
+giant_lum = 10 ** np.random.uniform(1.0, 3.0, n_giants)
+
+# Supergiants (very luminous, broad temp range)
+n_super = 25
+super_temp = np.random.uniform(3500, 28000, n_super)
+super_lum = 10 ** np.random.uniform(3.5, 5.5, n_super)
+
+# White dwarfs (hot but very dim)
+n_wd = 40
+wd_temp = np.random.uniform(5000, 30000, n_wd)
+wd_lum = 10 ** np.random.uniform(-4, -1.5, n_wd)
+
+# The Sun closes the table as a named reference star on the main sequence
+temperatures = np.concatenate([main_temp, giant_temp, super_temp, wd_temp, [5778]])
+luminosities = np.concatenate([main_lum, giant_lum, super_lum, wd_lum, [1.0]])
+regions = (
+    ["Main Sequence"] * n_main
+    + ["Red Giants"] * n_giants
+    + ["Supergiants"] * n_super
+    + ["White Dwarfs"] * n_wd
+    + ["Main Sequence"]
+)
+star_names = [None] * (len(temperatures) - 1) + ["Sun"]
+spectral = pd.cut(temperatures, bins=TEMPERATURE_BINS, labels=["M", "K", "G", "F", "A", "B", "O"], ordered=False)
+
+df = pd.DataFrame(
+    {
+        TEMPERATURE: temperatures,
+        LUMINOSITY: luminosities,
+        SPECTRAL_TYPE: pd.Categorical(spectral, categories=["O", "B", "A", "F", "G", "K", "M"]),
+        STAR_NAME: star_names,
+        REGION: regions,
+    }
+)
+
+# Plot: reads only df and the constants above
+# The most populous region is the main sequence; the others are labelled above their own stars
+main_region = df[REGION].value_counts().idxmax()
+main_seq = df[df[REGION] == main_region]
+named = df[df[STAR_NAME].notna()]
+
+# Main-sequence fit in log-log space places its label a fixed distance below the band
+fit_rows = main_seq[[TEMPERATURE, LUMINOSITY]].dropna()
+slope, intercept = np.polyfit(np.log10(fit_rows[TEMPERATURE]), np.log10(fit_rows[LUMINOSITY]), 1)
+label_x = main_seq[TEMPERATURE].median()
+label_y = 10 ** (slope * np.log10(label_x) + intercept - 1.6)
+region_labels = [(main_region, label_x, label_y)]
+# The straight fit geom_smooth draws (log L against T) is keyed by a label beside its hot end
+lin_slope, lin_intercept = np.polyfit(fit_rows[TEMPERATURE], np.log10(fit_rows[LUMINOSITY]), 1)
+fit_x = fit_rows[TEMPERATURE].quantile(0.85)
+fit_y = 10 ** (lin_slope * fit_x + lin_intercept - 1.5)
+fit_label = "Linear fit, main sequence"
+for region, stars in df[df[REGION] != main_region].groupby(REGION, sort=False):
+    above_band = stars[LUMINOSITY].median() > main_seq[LUMINOSITY].median()
+    region_labels.append((region, stars[TEMPERATURE].median(), stars[LUMINOSITY].max() * (2.2 if above_band else 3)))
+
+plot = (
+    ggplot(df, aes(x=TEMPERATURE, y=LUMINOSITY, color=SPECTRAL_TYPE))
+    + geom_point(size=2.5, alpha=0.65, stroke=0.3)
+    + geom_smooth(
+        data=main_seq,
+        mapping=aes(x=TEMPERATURE, y=LUMINOSITY),
+        method="lm",
+        color=INK_SOFT,
+        fill=INK_SOFT,
+        alpha=0.12,
+        size=0.7,
+        inherit_aes=False,
+    )
+    + geom_point(
+        data=named,
+        mapping=aes(x=TEMPERATURE, y=LUMINOSITY),
+        color=INK,
+        fill="#FFD700",
+        size=6,
+        shape="D",
+        stroke=1.2,
+        inherit_aes=False,
+    )
+    + geom_text(
+        data=named,
+        mapping=aes(x=TEMPERATURE, y=LUMINOSITY, label=STAR_NAME),
+        color=INK,
+        size=9,
+        nudge_x=df[TEMPERATURE].max() * 0.08,
+        nudge_y=0.5,
+        inherit_aes=False,
+        fontweight="bold",
+    )
+    + scale_x_reverse()
+    + scale_y_log10()
+    + scale_color_manual(values=SPECTRAL_COLORS, limits=list(SPECTRAL_COLORS), name=SPECTRAL_TYPE)
+    + labs(title="scatter-hr-diagram · python · plotnine · anyplot.ai")
+    + guides(color=guide_legend(override_aes={"size": 4, "alpha": 1}))
+    + theme_minimal()
+    + theme(
+        figure_size=(8, 4.5),
+        plot_title=element_text(size=12, weight="bold", color=INK, margin={"b": 8}),
+        axis_title=element_text(size=10, color=INK),
+        axis_text=element_text(size=8, color=INK_SOFT),
+        legend_title=element_text(size=9, weight="bold", color=INK),
+        legend_text=element_text(size=8, color=INK_SOFT),
+        legend_position="right",
+        legend_background=element_rect(fill=ELEVATED_BG, color=INK_SOFT, size=0.4),
+        legend_key=element_rect(fill=PAGE_BG, color="none"),
+        panel_grid_minor=element_blank(),
+        panel_grid_major=element_line(color=INK, size=0.3, alpha=0.15),
+        panel_background=element_rect(fill=PAGE_BG, color="none"),
+        plot_background=element_rect(fill=PAGE_BG, color=PAGE_BG),
+        panel_border=element_blank(),
+        axis_line=element_line(color=INK_SOFT, size=0.5),
+        plot_margin=0.04,
+    )
+)
+plot += annotate("text", x=fit_x, y=fit_y, label=fit_label, color=INK_SOFT, size=8, fontstyle="italic")
+for region, x, y in region_labels:
+    plot += annotate(
+        "text", x=x, y=y, label=region, color=INK_MUTED, size=9, fontstyle="italic", fontweight="bold", alpha=0.9
+    )
+
+# Save
+plot.save(f"plot-{THEME}.png", dpi=400, width=8, height=4.5, units="in", verbose=False)

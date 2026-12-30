@@ -1,0 +1,211 @@
+// anyplot.ai
+// sequence-logo-basic: Sequence Logo for Motif Visualization
+// Library: muix 9.18.1 | JavaScript 22.23.5
+// Quality: 85/100 | Updated: 2026-12-12
+
+import { BarChart } from "@mui/x-charts/BarChart";
+import type { BarProps } from "@mui/x-charts/BarChart";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+
+const t = window.ANYPLOT_TOKENS;
+
+// Constants
+const LETTER_COLOR: Record<string, string> = {
+  A: t.palette[0], // #009E73
+  C: t.palette[2], // #4467A3
+  G: t.palette[3], // #BD8233
+  T: t.palette[4], // #AE3030
+};
+
+// Columns: set these to your data's column names
+const POSITION = "Position"; // role: position
+const LETTER = "Nucleotide"; // role: letter
+const FREQUENCY = "Frequency"; // role: frequency
+
+// Data: replace this block with your own records, one object per row
+const data = [
+  { [POSITION]: 1, [LETTER]: "A", [FREQUENCY]: 0.3 },
+  { [POSITION]: 1, [LETTER]: "C", [FREQUENCY]: 0.25 },
+  { [POSITION]: 1, [LETTER]: "G", [FREQUENCY]: 0.2 },
+  { [POSITION]: 1, [LETTER]: "T", [FREQUENCY]: 0.25 },
+  { [POSITION]: 2, [LETTER]: "A", [FREQUENCY]: 0.15 },
+  { [POSITION]: 2, [LETTER]: "C", [FREQUENCY]: 0.55 },
+  { [POSITION]: 2, [LETTER]: "G", [FREQUENCY]: 0.1 },
+  { [POSITION]: 2, [LETTER]: "T", [FREQUENCY]: 0.2 },
+  { [POSITION]: 3, [LETTER]: "A", [FREQUENCY]: 0.05 },
+  { [POSITION]: 3, [LETTER]: "C", [FREQUENCY]: 0.05 },
+  { [POSITION]: 3, [LETTER]: "G", [FREQUENCY]: 0.05 },
+  { [POSITION]: 3, [LETTER]: "T", [FREQUENCY]: 0.85 },
+  { [POSITION]: 4, [LETTER]: "A", [FREQUENCY]: 0.9 },
+  { [POSITION]: 4, [LETTER]: "C", [FREQUENCY]: 0.04 },
+  { [POSITION]: 4, [LETTER]: "G", [FREQUENCY]: 0.03 },
+  { [POSITION]: 4, [LETTER]: "T", [FREQUENCY]: 0.03 },
+  { [POSITION]: 5, [LETTER]: "A", [FREQUENCY]: 0.04 },
+  { [POSITION]: 5, [LETTER]: "C", [FREQUENCY]: 0.04 },
+  { [POSITION]: 5, [LETTER]: "G", [FREQUENCY]: 0.88 },
+  { [POSITION]: 5, [LETTER]: "T", [FREQUENCY]: 0.04 },
+  { [POSITION]: 6, [LETTER]: "A", [FREQUENCY]: 0.03 },
+  { [POSITION]: 6, [LETTER]: "C", [FREQUENCY]: 0.9 },
+  { [POSITION]: 6, [LETTER]: "G", [FREQUENCY]: 0.04 },
+  { [POSITION]: 6, [LETTER]: "T", [FREQUENCY]: 0.03 },
+  { [POSITION]: 7, [LETTER]: "A", [FREQUENCY]: 0.05 },
+  { [POSITION]: 7, [LETTER]: "C", [FREQUENCY]: 0.05 },
+  { [POSITION]: 7, [LETTER]: "G", [FREQUENCY]: 0.85 },
+  { [POSITION]: 7, [LETTER]: "T", [FREQUENCY]: 0.05 },
+  { [POSITION]: 8, [LETTER]: "A", [FREQUENCY]: 0.7 },
+  { [POSITION]: 8, [LETTER]: "C", [FREQUENCY]: 0.1 },
+  { [POSITION]: 8, [LETTER]: "G", [FREQUENCY]: 0.12 },
+  { [POSITION]: 8, [LETTER]: "T", [FREQUENCY]: 0.08 },
+  { [POSITION]: 9, [LETTER]: "A", [FREQUENCY]: 0.2 },
+  { [POSITION]: 9, [LETTER]: "C", [FREQUENCY]: 0.3 },
+  { [POSITION]: 9, [LETTER]: "G", [FREQUENCY]: 0.3 },
+  { [POSITION]: 9, [LETTER]: "T", [FREQUENCY]: 0.2 },
+  { [POSITION]: 10, [LETTER]: "A", [FREQUENCY]: 0.25 },
+  { [POSITION]: 10, [LETTER]: "C", [FREQUENCY]: 0.25 },
+  { [POSITION]: 10, [LETTER]: "G", [FREQUENCY]: 0.25 },
+  { [POSITION]: 10, [LETTER]: "T", [FREQUENCY]: 0.25 },
+];
+
+// Plot: reads only data and the constants above
+const positions = Array.from(new Set(data.map((d) => `${d[POSITION]}`)));
+const letters = Array.from(new Set(data.map((d) => d[LETTER])));
+const MAX_BITS = Math.log2(letters.length);
+
+// Letters without a fixed colour (an RNA U, amino acids) take the palette
+// slots LETTER_COLOR leaves free, in order of appearance, never a used hue.
+const usedColors = new Set(Object.values(LETTER_COLOR));
+const freeColors = t.palette.filter((c: string) => !usedColors.has(c));
+const otherLetters = letters.filter((l) => !(l in LETTER_COLOR));
+const letterColor = (letter: string) =>
+  LETTER_COLOR[letter] ?? freeColors[otherLetters.indexOf(letter)];
+
+const STACKS = positions.map((posLabel) => {
+  const rows = data.filter((d) => `${d[POSITION]}` === posLabel);
+  const entropy = rows.reduce((bits, r) => {
+    const p = r[FREQUENCY];
+    return p > 0 ? bits - p * Math.log2(p) : bits;
+  }, 0);
+  const ic = MAX_BITS - entropy;
+  const sorted = [...rows].sort((a, b) => a[FREQUENCY] - b[FREQUENCY]);
+  let cumulative = 0;
+  return sorted
+    .filter((r) => r[FREQUENCY] > 0)
+    .map((r) => {
+      const bits = r[FREQUENCY] * ic;
+      const letter = r[LETTER];
+      const segment = {
+        letter,
+        from: cumulative,
+        to: cumulative + bits,
+        color: letterColor(letter),
+      };
+      cumulative += bits;
+      return segment;
+    });
+});
+
+// Measure each letter's ink extent in the same font the SVG uses, so a glyph's
+// drawn height equals its bit height whatever fallback font the browser picks.
+const GLYPH_FONT = "Arial, Liberation Sans, DejaVu Sans, sans-serif";
+const MEASURE_SIZE = 100;
+const measureContext = document.createElement("canvas").getContext("2d")!;
+measureContext.font = `700 ${MEASURE_SIZE}px ${GLYPH_FONT}`;
+const glyphInk = (letter: string) => {
+  const m = measureContext.measureText(letter);
+  return { above: m.actualBoundingBoxAscent, below: m.actualBoundingBoxDescent };
+};
+
+// Series k holds the k-th smallest letter of every stack, stacked in one
+// column per position; the bar slot below draws a glyph instead of a rectangle.
+const RANKS = Array.from({ length: letters.length }, (_, k) => k);
+const rankSeries = RANKS.map((k) => ({
+  id: `rank-${k}`,
+  stack: "bits",
+  data: STACKS.map((segments) => (segments[k] ? segments[k].to - segments[k].from : 0)),
+}));
+
+function GlyphBar({ seriesId, dataIndex, x, y, width, height }: BarProps) {
+  const seg = STACKS[dataIndex][RANKS.findIndex((k) => `rank-${k}` === seriesId)];
+  if (!seg || height < 1.5) return null;
+  const { above, below } = glyphInk(seg.letter);
+  const yBottom = y + height;
+  return (
+    <text
+      x={x + width / 2}
+      y={0}
+      textAnchor="middle"
+      textLength={width}
+      lengthAdjust="spacingAndGlyphs"
+      fontSize={MEASURE_SIZE}
+      fontWeight={700}
+      fontFamily={GLYPH_FONT}
+      fill={seg.color}
+      transform={`translate(0 ${yBottom}) scale(1 ${height / (above + below)}) translate(0 ${-below})`}
+    >
+      {seg.letter}
+    </text>
+  );
+}
+
+const TITLE_H = 56;
+
+export default function Chart() {
+  const W = window.ANYPLOT_SIZE.width;
+  const H = window.ANYPLOT_SIZE.height;
+
+  return (
+    <Box sx={{ width: W, height: H, bgcolor: t.pageBg, display: "flex", flexDirection: "column" }}>
+      <Typography
+        sx={{
+          color: t.ink,
+          fontSize: 22,
+          fontWeight: 500,
+          textAlign: "center",
+          height: TITLE_H,
+          lineHeight: `${TITLE_H}px`,
+          flexShrink: 0,
+        }}
+      >
+        sequence-logo-basic · javascript · muix · anyplot.ai
+      </Typography>
+      <BarChart
+        width={W}
+        height={H - TITLE_H}
+        series={rankSeries}
+        hideLegend
+        skipAnimation
+        slots={{ bar: GlyphBar }}
+        grid={{ horizontal: true }}
+        borderRadius={0}
+        margin={{ top: 30, right: 40, bottom: 20, left: 20 }}
+        xAxis={[
+          {
+            scaleType: "band",
+            data: positions,
+            categoryGapRatio: 0.16,
+            height: 64,
+            label: POSITION,
+            labelStyle: { fontSize: 16, fill: t.ink },
+            tickLabelStyle: { fontSize: 14, fill: t.inkSoft },
+          },
+        ]}
+        yAxis={[
+          {
+            min: 0,
+            max: MAX_BITS,
+            width: 84,
+            label: "Information content (bits)",
+            labelStyle: { fontSize: 16, fill: t.ink },
+            tickLabelStyle: { fontSize: 14, fill: t.inkSoft },
+          },
+        ]}
+        sx={{
+          "& .MuiChartsAxis-line": { stroke: t.inkSoft, strokeWidth: 1 },
+          "& .MuiChartsAxis-tick": { stroke: t.inkSoft },
+          "& .MuiChartsGrid-line": { stroke: t.grid },
+        }}
+      />
+    </Box>
+  );
+}
