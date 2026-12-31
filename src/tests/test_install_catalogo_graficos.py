@@ -1,5 +1,5 @@
-# NEVEN - Fase 0 de NEVEN.Grafico: el instalador entrega el catalogo de graficos de anyplot junto con su aviso
-# MIT, y con solo lo que entrega, /api/charts/{id}/code devuelve codigo en vez de None.
+# NEVEN - Fase 0 de NEVEN.Grafico: el catalogo de graficos de anyplot (362 graficos) viaja en el instalador
+# junto con su aviso MIT, y con solo lo que entrega, /api/charts/{id}/code devuelve codigo en vez de None.
 #
 # Antes de esta fase el catalogo no viajaba: Build-Setup.ps1 no lo nombraba y external/anyplot era un gitlink
 # sin .gitmodules, de modo que en una instalacion limpia ChartOntology.get_implementation() resolvia contra un
@@ -31,10 +31,12 @@ _SIN_POWERSHELL = pytest.mark.skipif(_POWERSHELL is None, reason="powershell no 
 _SHA_LICENSE = "2055bc85243b6dc16bad6194af038027690e134aeb141b9a288f2df938e22242"
 _COMMIT = "8b025cac4ebc522e1263c35776b862d0fe74cf2c"
 
-# Muestra declarada del criterio de la fase. Cuatro graficos tomados de tramos distintos del catalogo
-# ordenado (acf-pacf primero, scatter-basic hacia el final) por cuatro lenguajes, una libreria de cada uno:
-# son las cuatro que el catalogo declara para los 325 graficos, asi que la muestra no depende del grafico.
-_IDS_MUESTRA = ("acf-pacf", "alluvial-basic", "area-basic", "scatter-basic")
+# Muestra declarada del criterio de la fase: seis graficos por cuatro lenguajes, una libreria de cada uno.
+# Cuatro vienen de tramos distintos del catalogo ordenado (acf-pacf primero, scatter-basic hacia el final) y
+# dos son de los 37 que entraron con el upstream 8b025cac (flowchart-basic, scatter-density). Las cuatro
+# librerias son las que declaran 361 de los 362 graficos, asi que la muestra no depende del grafico elegido;
+# la excepcion es chromaticity-cie1931-gamut, que en el upstream solo trae una implementacion de Python.
+_IDS_MUESTRA = ("acf-pacf", "alluvial-basic", "area-basic", "scatter-basic", "flowchart-basic", "scatter-density")
 _IMPLS_MUESTRA = (
     ("javascript", "echarts", "javascript/echarts.js"),
     ("python", "matplotlib", "python/matplotlib.py"),
@@ -112,9 +114,9 @@ def test_git_no_convierte_los_fines_de_linea_del_catalogo():
 
 
 # 2. Lo vendorizado cubre el catalogo y no arrastra los informes de calidad
-def test_el_catalogo_vendorizado_cubre_los_325_graficos_sin_metadata():
+def test_el_catalogo_vendorizado_cubre_los_362_graficos_sin_metadata():
     ids = _ids_del_catalogo()
-    assert len(ids) == 325
+    assert len(ids) == 362
     sin_impl, sin_spec, con_metadata = [], [], []
     for cid in ids:
         base = os.path.join(_ANYPLOT, "plots", cid)
@@ -128,6 +130,29 @@ def test_el_catalogo_vendorizado_cubre_los_325_graficos_sin_metadata():
     assert not sin_impl, sin_impl[:10]
     assert not sin_spec, sin_spec[:10]
     assert not con_metadata, con_metadata[:10]
+
+
+def test_ninguna_implementacion_declarada_falta_en_lo_vendorizado():
+    """Cada ruta de implementations[lenguaje][libreria] de cada YAML existe bajo external/anyplot."""
+    yaml_mod = pytest.importorskip("yaml")
+    faltan, declaradas = [], 0
+    for cid in _ids_del_catalogo():
+        with open(os.path.join(_CATALOGO, cid + ".yaml"), encoding="utf-8") as fh:
+            datos = yaml_mod.safe_load(fh)
+        for libs in (datos.get("implementations") or {}).values():
+            for rel in libs.values():
+                declaradas += 1
+                if not os.path.isfile(os.path.join(_ANYPLOT, *rel.split("/"))):
+                    faltan.append(rel)
+    assert declaradas == 5428, declaradas
+    assert not faltan, faltan[:10]
+
+
+def test_api_charts_stats_declara_los_362_graficos(monkeypatch):
+    handlers = _cargar_handlers(monkeypatch, _SRC)  # <_SRC>\docs\ontologia\graficos es el catalogo real
+    respuesta, status = handlers.handle_charts_request("api/charts/stats", "")
+    assert status == 200 and respuesta["status"] == "ok"
+    assert respuesta["total_charts"] == 362, respuesta
 
 
 # 3. El criterio de la fase: con solo lo que entrega el instalador, el endpoint devuelve codigo
@@ -208,5 +233,5 @@ def test_el_aviso_de_terceros_nombra_anyplot_su_licencia_y_su_version():
     assert "MIT" in terceros
     assert "https://github.com/MarkusNeusinger/anyplot" in terceros
     assert _COMMIT in terceros
-    assert re.search(r"325 graficos", terceros)
+    assert re.search(r"362 graficos", terceros)
     assert _SHA_LICENSE.upper() in terceros

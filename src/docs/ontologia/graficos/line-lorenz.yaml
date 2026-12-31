@@ -1,0 +1,148 @@
+entity_type: ChartType
+id: line-lorenz
+name:
+  en: Lorenz Curve with Gini Coefficient
+  es: Gráfico de Líneas
+description:
+  en: A Lorenz curve plots the cumulative share of income or wealth against the cumulative
+    share of the population, ordered from poorest to richest, with the diagonal of
+    perfect equality as reference. The further the curve sags below the diagonal,
+    the more unequal the distribution, and the Gini coefficient condenses that gap
+    into one number between 0 (perfect equality) and 1 (one person holds everything).
+    Economists, social policy analysts, journalists and ecologists use it to compare
+    inequality across countries, years or populations.
+  es: A Lorenz curve plots the cumulative share of income or wealth against the cumulative
+    share of the population, ordered from poorest to richest, with the diagonal of
+    perfect equality as reference. The further the curve sags below the diagonal,
+    the more unequal the distribution, and the Gini coefficient condenses that gap
+    into one number between 0 (perfect equality) and 1 (one person holds everything).
+    Economists, social policy analysts, journalists and ecologists use it to compare
+    inequality across countries, years or populations.
+aliases:
+  en:
+  - line-lorenz
+  - line lorenz
+  - line chart
+  es:
+  - line-lorenz
+  - line lorenz
+  - gráfico de líneas
+use_when:
+  en:
+  - Showing trends over time
+  - Displaying continuous data changes
+  - Comparing multiple series
+  es:
+  - Mostrar tendencias en el tiempo
+  - Visualizar cambios en datos continuos
+  - Comparar múltiples series
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Comparing the income distribution of several countries or years
+  - Showing how a tax or a transfer changes inequality, with the curve before and
+    after it
+  - Describing how unequal the sizes of plants in a population are
+  es:
+  - Comparing the income distribution of several countries or years
+  - Showing how a tax or a transfer changes inequality, with the curve before and
+    after it
+  - Describing how unequal the sizes of plants in a population are
+data_requirements:
+  min_columns: 2
+  max_columns: null
+  column_types:
+  - numeric|temporal
+  - numeric
+  recommended_rows:
+    min: 10
+    max: 10000
+tags:
+  plot_type:
+  - line
+  - area
+  data_type:
+  - numeric
+  - continuous
+  - categorical
+  domain:
+  - economics
+  - statistics
+  - demographics
+  features:
+  - cumulative
+  - comparison
+  - multi
+  - annotated
+keywords:
+  en:
+  - line chart
+  - lorenz
+  - line
+  - area
+  - numeric
+  - continuous
+  - categorical
+  - economics
+  - statistics
+  - demographics
+  - cumulative
+  - comparison
+  - multi
+  - annotated
+  es:
+  - gráfico de líneas
+  - lorenz
+  - line
+  - area
+  - numérico
+  - continuo
+  - categórico
+  - economics
+  - estadística
+  - demographics
+  - cumulative
+  - comparación
+  - multi
+  - annotated
+implementations:
+  javascript:
+    chartjs: plots/line-lorenz/implementations/javascript/chartjs.js
+    d3: plots/line-lorenz/implementations/javascript/d3.js
+    echarts: plots/line-lorenz/implementations/javascript/echarts.js
+    highcharts: plots/line-lorenz/implementations/javascript/highcharts.js
+    muix: plots/line-lorenz/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/line-lorenz/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/line-lorenz/implementations/python/.gitkeep
+    altair: plots/line-lorenz/implementations/python/altair.py
+    bokeh: plots/line-lorenz/implementations/python/bokeh.py
+    letsplot: plots/line-lorenz/implementations/python/letsplot.py
+    matplotlib: plots/line-lorenz/implementations/python/matplotlib.py
+    plotly: plots/line-lorenz/implementations/python/plotly.py
+    plotnine: plots/line-lorenz/implementations/python/plotnine.py
+    pygal: plots/line-lorenz/implementations/python/pygal.py
+    seaborn: plots/line-lorenz/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/line-lorenz/implementations/r/ggplot2.R
+notes:
+- As long as no income is negative, each curve runs from (0, 0) to (1, 1), never falls,
+  is convex and never rises above the diagonal; its points are joined by straight
+  segments, because a smoothed line can bend the wrong way between them and no longer
+  fits the Gini coefficient
+- Draw the diagonal of perfect equality from (0, 0) to (1, 1) and name it, for example
+  "Line of equality"
+- 'The gap between each curve and the diagonal is shaded, and every curve stays readable
+  where gaps overlap: the area directly above a curve, up to the next curve or the
+  diagonal, reads as a faint tint of that curve''s own color in both themes, that
+  is, its color mixed lightly into the page background. Two ways lead there: the largest
+  gap is painted first and each smaller one covers it with a solid tint, or each curve
+  is shaded only up to the next one. The painting order alone does not help, because
+  translucent fills on top of each other mix to a hue that matches the wrong curve
+  or none. Where two curves cross, the smaller gap may keep its tint on both sides
+  of the crossing'
+source: anyplot
+anyplot_updated: null

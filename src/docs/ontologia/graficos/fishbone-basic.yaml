@@ -1,0 +1,131 @@
+entity_type: ChartType
+id: fishbone-basic
+name:
+  en: Fishbone Diagram for Root Cause Analysis (Ishikawa)
+  es: Fishbone Basic Básico
+description:
+  en: A fishbone (Ishikawa) diagram lays out all suspected causes of one problem along
+    a horizontal spine that ends in the problem statement at the head, usually on
+    the right. Each cause category is a slanted bone joining the spine, and the single
+    causes are short labeled ribs on that bone, with optional finer sub-causes attached
+    to their ribs. It shows at a glance every candidate cause of one effect, sorted
+    by where it comes from, which makes it the standard tool for structured root cause
+    analysis.
+  es: A fishbone (Ishikawa) diagram lays out all suspected causes of one problem along
+    a horizontal spine that ends in the problem statement at the head, usually on
+    the right. Each cause category is a slanted bone joining the spine, and the single
+    causes are short labeled ribs on that bone, with optional finer sub-causes attached
+    to their ribs. It shows at a glance every candidate cause of one effect, sorted
+    by where it comes from, which makes it the standard tool for structured root cause
+    analysis.
+aliases:
+  en:
+  - fishbone-basic
+  - fishbone basic
+  - basic fishbone basic
+  es:
+  - fishbone-basic
+  - fishbone basic
+  - fishbone basic básico
+use_when:
+  en:
+  - A fishbone (Ishikawa) diagram lays out all suspected causes of one problem along
+    a horizontal spine that ends in the problem statement at the head, usually on
+    the right. Each cause category is a slant
+  es:
+  - A fishbone (Ishikawa) diagram lays out all suspected causes of one problem along
+    a horizontal spine that ends in the problem statement at the head, usually on
+    the right. Each cause category is a slant
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Root cause analysis of a production defect in a quality circle, sorting causes
+    into categories such as Machine, Method, Material, Man, Measurement and Environment
+  - Reviewing an incident in a hospital or in IT operations, collecting contributing
+    factors by source before deciding on corrective actions
+  - Teaching structured problem solving in Six Sigma and engineering courses
+  es:
+  - Root cause analysis of a production defect in a quality circle, sorting causes
+    into categories such as Machine, Method, Material, Man, Measurement and Environment
+  - Reviewing an incident in a hospital or in IT operations, collecting contributing
+    factors by source before deciding on corrective actions
+  - Teaching structured problem solving in Six Sigma and engineering courses
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - network
+  data_type:
+  - categorical
+  - hierarchical
+  - text
+  domain:
+  - engineering
+  - healthcare
+  - business
+  features:
+  - basic
+  - annotated
+  - diagnostic
+keywords:
+  en:
+  - fishbone
+  - basic
+  - network
+  - categorical
+  - hierarchical
+  - text
+  - engineering
+  - healthcare
+  - business
+  - annotated
+  - diagnostic
+  es:
+  - fishbone
+  - básico
+  - red
+  - categórico
+  - jerárquico
+  - texto
+  - ingeniería
+  - healthcare
+  - negocios
+  - basic
+  - annotated
+  - diagnostic
+implementations:
+  javascript:
+    chartjs: plots/fishbone-basic/implementations/javascript/chartjs.js
+    d3: plots/fishbone-basic/implementations/javascript/d3.js
+    echarts: plots/fishbone-basic/implementations/javascript/echarts.js
+    highcharts: plots/fishbone-basic/implementations/javascript/highcharts.js
+    muix: plots/fishbone-basic/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/fishbone-basic/implementations/julia/makie.jl
+  python:
+    altair: plots/fishbone-basic/implementations/python/altair.py
+    bokeh: plots/fishbone-basic/implementations/python/bokeh.py
+    letsplot: plots/fishbone-basic/implementations/python/letsplot.py
+    matplotlib: plots/fishbone-basic/implementations/python/matplotlib.py
+    plotly: plots/fishbone-basic/implementations/python/plotly.py
+    plotnine: plots/fishbone-basic/implementations/python/plotnine.py
+    pygal: plots/fishbone-basic/implementations/python/pygal.py
+    seaborn: plots/fishbone-basic/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/fishbone-basic/implementations/r/ggplot2.R
+notes:
+- Every cause is attached to the bone of its category, and every sub-cause to its
+  cause
+- A sub-cause answers why its cause happens; it does not repeat the cause in other
+  words or name its consequence
+- A cause label stands either at the end of a short rib or on top of a rib that is
+  at least as long as the label
+source: anyplot
+anyplot_updated: null

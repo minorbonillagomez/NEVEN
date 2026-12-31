@@ -1,0 +1,146 @@
+entity_type: ChartType
+id: profile-semantic-differential
+name:
+  en: Semantic Differential Profile (Polarity Profile)
+  es: Profile Semantic Differential
+description:
+  en: A semantic differential profile, also called a polarity profile, compares the
+    image of two to four objects across a list of opposite word pairs. Each row is
+    one pair, with the low-end word on the left and the high-end word on the right
+    of a shared 1 to 7 rating scale, and each object's mean rating per pair is marked
+    on its row. Joining an object's marks from top to bottom draws its profile, so
+    the viewer sees at a glance where the objects agree, where they diverge, and which
+    side of neutral each one leans toward. Brand and destination researchers, psychologists
+    and user experience teams use it to summarize semantic differential surveys.
+  es: A semantic differential profile, also called a polarity profile, compares the
+    image of two to four objects across a list of opposite word pairs. Each row is
+    one pair, with the low-end word on the left and the high-end word on the right
+    of a shared 1 to 7 rating scale, and each object's mean rating per pair is marked
+    on its row. Joining an object's marks from top to bottom draws its profile, so
+    the viewer sees at a glance where the objects agree, where they diverge, and which
+    side of neutral each one leans toward. Brand and destination researchers, psychologists
+    and user experience teams use it to summarize semantic differential surveys.
+aliases:
+  en:
+  - profile-semantic-differential
+  - profile semantic differential
+  - profile semantic differential
+  es:
+  - profile-semantic-differential
+  - profile semantic differential
+  - profile semantic differential
+use_when:
+  en:
+  - A semantic differential profile, also called a polarity profile, compares the
+    image of two to four objects across a list of opposite word pairs. Each row is
+    one pair, with the low-end word on the left
+  es:
+  - A semantic differential profile, also called a polarity profile, compares the
+    image of two to four objects across a list of opposite word pairs. Each row is
+    one pair, with the low-end word on the left
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Comparing the image of a brand with that of two competitors on pairs such as old-fashioned
+    / modern and cheap / premium
+  - Showing how visitors perceive two or three travel destinations on pairs such as
+    quiet / lively and expensive / affordable
+  - Comparing two versions of an app on pairs such as confusing / clear and slow /
+    fast after a redesign
+  es:
+  - Comparing the image of a brand with that of two competitors on pairs such as old-fashioned
+    / modern and cheap / premium
+  - Showing how visitors perceive two or three travel destinations on pairs such as
+    quiet / lively and expensive / affordable
+  - Comparing two versions of an app on pairs such as confusing / clear and slow /
+    fast after a redesign
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - line
+  - point
+  data_type:
+  - ordinal
+  - categorical
+  - numeric
+  domain:
+  - research
+  - business
+  - psychology
+  features:
+  - profile
+  - comparison
+  - multi
+  - horizontal
+  - reference-line
+keywords:
+  en:
+  - profile
+  - semantic
+  - differential
+  - line
+  - point
+  - ordinal
+  - categorical
+  - numeric
+  - research
+  - business
+  - psychology
+  - comparison
+  - multi
+  - horizontal
+  - reference-line
+  es:
+  - profile
+  - semantic
+  - differential
+  - line
+  - point
+  - ordinal
+  - categórico
+  - numérico
+  - research
+  - negocios
+  - psychology
+  - comparación
+  - multi
+  - horizontal
+  - reference-line
+implementations:
+  javascript:
+    chartjs: plots/profile-semantic-differential/implementations/javascript/chartjs.js
+    d3: plots/profile-semantic-differential/implementations/javascript/d3.js
+    echarts: plots/profile-semantic-differential/implementations/javascript/echarts.js
+    highcharts: plots/profile-semantic-differential/implementations/javascript/highcharts.js
+    muix: plots/profile-semantic-differential/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/profile-semantic-differential/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/profile-semantic-differential/implementations/python/.gitkeep
+    altair: plots/profile-semantic-differential/implementations/python/altair.py
+    bokeh: plots/profile-semantic-differential/implementations/python/bokeh.py
+    letsplot: plots/profile-semantic-differential/implementations/python/letsplot.py
+    matplotlib: plots/profile-semantic-differential/implementations/python/matplotlib.py
+    plotly: plots/profile-semantic-differential/implementations/python/plotly.py
+    plotnine: plots/profile-semantic-differential/implementations/python/plotnine.py
+    pygal: plots/profile-semantic-differential/implementations/python/pygal.py
+    seaborn: plots/profile-semantic-differential/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/profile-semantic-differential/implementations/r/ggplot2.R
+notes:
+- All rows share one horizontal rating scale from 1 to 7, with ticks at the seven
+  scale points, and a vertical line, labeled as neutral, marks the middle at 4 and
+  does not run through its label
+- Each row shows its left word beside the low end and its right word beside the high
+  end of the scale, so the rows read as a vertical list of word pairs
+- Rows run from top to bottom in `item_order`
+source: anyplot
+anyplot_updated: null

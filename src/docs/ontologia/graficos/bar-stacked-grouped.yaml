@@ -1,0 +1,140 @@
+entity_type: ChartType
+id: bar-stacked-grouped
+name:
+  en: Grouped Stacked Bar Chart (Clustered Stacked Bars)
+  es: Gráfico de Barras Apilado
+description:
+  en: A grouped stacked bar chart places several stacked bars side by side within
+    each category, one stack per group, and splits every stack into the same components.
+    It lets a viewer compare stack totals across groups and categories and, at the
+    same time, see how each total is composed. Business reporting, survey analysis
+    and energy or budget planning use it, for example to set budget against actual
+    spending per department or to compare several scenarios per target year.
+  es: A grouped stacked bar chart places several stacked bars side by side within
+    each category, one stack per group, and splits every stack into the same components.
+    It lets a viewer compare stack totals across groups and categories and, at the
+    same time, see how each total is composed. Business reporting, survey analysis
+    and energy or budget planning use it, for example to set budget against actual
+    spending per department or to compare several scenarios per target year.
+aliases:
+  en:
+  - bar-stacked-grouped
+  - bar stacked grouped
+  - stacked bar chart
+  es:
+  - bar-stacked-grouped
+  - bar stacked grouped
+  - gráfico de barras apilado
+use_when:
+  en:
+  - Comparing values across categories
+  - Showing rankings or distributions
+  - Displaying discrete data
+  es:
+  - Comparar valores entre categorías
+  - Mostrar rankings o distribuciones
+  - Visualizar datos discretos
+avoid_when:
+  en:
+  - Continuous data over time (use line chart)
+  - Part-to-whole relationships (use pie)
+  es:
+  - Datos continuos en el tiempo (usar líneas)
+  - Relaciones parte-todo (usar circular)
+applications:
+  en:
+  - Electricity generation by source (wind, solar, gas, coal, nuclear) in two or three
+    scenarios for each target year
+  - Budget and actual cost per department, each stack split into staff, material and
+    services
+  - Answers to a survey question per age group in two survey waves, each stack split
+    into the answer options
+  es:
+  - Electricity generation by source (wind, solar, gas, coal, nuclear) in two or three
+    scenarios for each target year
+  - Budget and actual cost per department, each stack split into staff, material and
+    services
+  - Answers to a survey question per age group in two survey waves, each stack split
+    into the answer options
+data_requirements:
+  min_columns: 2
+  max_columns: null
+  column_types:
+  - categorical
+  - numeric
+  recommended_rows:
+    min: 3
+    max: 30
+tags:
+  plot_type:
+  - bar
+  data_type:
+  - categorical
+  - numeric
+  - compositional
+  domain:
+  - general
+  - business
+  - energy
+  features:
+  - stacked
+  - grouped
+  - comparison
+  - part-to-whole
+keywords:
+  en:
+  - bar chart
+  - stacked
+  - grouped
+  - bar
+  - categorical
+  - numeric
+  - compositional
+  - general
+  - business
+  - energy
+  - comparison
+  - part-to-whole
+  es:
+  - gráfico de barras
+  - apilado
+  - agrupado
+  - bar
+  - categórico
+  - numérico
+  - compositional
+  - general
+  - negocios
+  - energy
+  - stacked
+  - grouped
+  - comparación
+  - part-to-whole
+implementations:
+  javascript:
+    chartjs: plots/bar-stacked-grouped/implementations/javascript/chartjs.js
+    d3: plots/bar-stacked-grouped/implementations/javascript/d3.js
+    echarts: plots/bar-stacked-grouped/implementations/javascript/echarts.js
+    highcharts: plots/bar-stacked-grouped/implementations/javascript/highcharts.js
+    muix: plots/bar-stacked-grouped/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/bar-stacked-grouped/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/bar-stacked-grouped/implementations/python/.gitkeep
+    altair: plots/bar-stacked-grouped/implementations/python/altair.py
+    bokeh: plots/bar-stacked-grouped/implementations/python/bokeh.py
+    letsplot: plots/bar-stacked-grouped/implementations/python/letsplot.py
+    matplotlib: plots/bar-stacked-grouped/implementations/python/matplotlib.py
+    plotly: plots/bar-stacked-grouped/implementations/python/plotly.py
+    plotnine: plots/bar-stacked-grouped/implementations/python/plotnine.py
+    pygal: plots/bar-stacked-grouped/implementations/python/pygal.py
+    seaborn: plots/bar-stacked-grouped/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/bar-stacked-grouped/implementations/r/ggplot2.R
+notes:
+- All stacks rise from one zero baseline on a shared value axis
+- The components have the same order and colors in every stack, and a legend or direct
+  labels name them
+- The groups have the same order in every category
+source: anyplot
+anyplot_updated: null

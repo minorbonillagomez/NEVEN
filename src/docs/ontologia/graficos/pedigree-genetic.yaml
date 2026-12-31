@@ -1,0 +1,137 @@
+entity_type: ChartType
+id: pedigree-genetic
+name:
+  en: Pedigree Chart for Genetic Inheritance
+  es: Pedigree Genetic
+description:
+  en: A pedigree chart is a family tree drawn in the standard notation of medical
+    genetics. Generations sit in rows, partners are joined by a horizontal mating
+    line, and their children hang from a sibship line below it. Filled symbols mark
+    the people who have a trait, so a reader can follow how the trait passes from
+    parents to children and judge which inheritance pattern fits the family.
+  es: A pedigree chart is a family tree drawn in the standard notation of medical
+    genetics. Generations sit in rows, partners are joined by a horizontal mating
+    line, and their children hang from a sibship line below it. Filled symbols mark
+    the people who have a trait, so a reader can follow how the trait passes from
+    parents to children and judge which inheritance pattern fits the family.
+aliases:
+  en:
+  - pedigree-genetic
+  - pedigree genetic
+  - pedigree genetic
+  es:
+  - pedigree-genetic
+  - pedigree genetic
+  - pedigree genetic
+use_when:
+  en:
+  - A pedigree chart is a family tree drawn in the standard notation of medical genetics.
+    Generations sit in rows, partners are joined by a horizontal mating line, and
+    their children hang from a sibship l
+  es:
+  - A pedigree chart is a family tree drawn in the standard notation of medical genetics.
+    Generations sit in rows, partners are joined by a horizontal mating line, and
+    their children hang from a sibship l
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Recording a family history in genetic counseling, with the proband who brought
+    the family to the clinic marked by an arrow
+  - Teaching dominant and recessive inheritance in a biology class, where students
+    infer the mode of inheritance from the chart
+  - Tracing a trait such as a coat color or a hereditary disease through several generations
+    in animal breeding
+  es:
+  - Recording a family history in genetic counseling, with the proband who brought
+    the family to the clinic marked by an arrow
+  - Teaching dominant and recessive inheritance in a biology class, where students
+    infer the mode of inheritance from the chart
+  - Tracing a trait such as a coat color or a hereditary disease through several generations
+    in animal breeding
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - network
+  data_type:
+  - hierarchical
+  - relational
+  - categorical
+  - binary
+  domain:
+  - genetics
+  - biology
+  - healthcare
+  - education
+  features:
+  - annotated
+  - genealogy
+keywords:
+  en:
+  - pedigree
+  - genetic
+  - network
+  - hierarchical
+  - relational
+  - categorical
+  - binary
+  - genetics
+  - biology
+  - healthcare
+  - education
+  - annotated
+  - genealogy
+  es:
+  - pedigree
+  - genetic
+  - red
+  - jerárquico
+  - relational
+  - categórico
+  - binario
+  - genetics
+  - biología
+  - healthcare
+  - education
+  - annotated
+  - genealogy
+implementations:
+  javascript:
+    chartjs: plots/pedigree-genetic/implementations/javascript/chartjs.js
+    d3: plots/pedigree-genetic/implementations/javascript/d3.js
+    echarts: plots/pedigree-genetic/implementations/javascript/echarts.js
+    highcharts: plots/pedigree-genetic/implementations/javascript/highcharts.js
+    muix: plots/pedigree-genetic/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/pedigree-genetic/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/pedigree-genetic/implementations/python/.gitkeep
+    altair: plots/pedigree-genetic/implementations/python/altair.py
+    bokeh: plots/pedigree-genetic/implementations/python/bokeh.py
+    letsplot: plots/pedigree-genetic/implementations/python/letsplot.py
+    matplotlib: plots/pedigree-genetic/implementations/python/matplotlib.py
+    plotly: plots/pedigree-genetic/implementations/python/plotly.py
+    plotnine: plots/pedigree-genetic/implementations/python/plotnine.py
+    pygal: plots/pedigree-genetic/implementations/python/pygal.py
+    seaborn: plots/pedigree-genetic/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/pedigree-genetic/implementations/r/ggplot2.R
+notes:
+- Squares are males, circles females and diamonds people of unknown sex; a legend
+  explains every shape and marking in use, and each sample is recognizable at a glance
+  as the mark it stands for (a smaller sample, or the diagonal line or the arrow without
+  a symbol, is fine)
+- Affected people have a filled symbol and unaffected people an open one; the picture
+  names the trait that the filled symbol stands for, for example in the title or the
+  legend
+- A diagonal line across the symbol marks each deceased person and ends clear of the
+  lines that connect the family
+source: anyplot
+anyplot_updated: null

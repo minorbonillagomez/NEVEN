@@ -1,0 +1,127 @@
+entity_type: ChartType
+id: heatmap-missingness
+name:
+  en: Missing Data Matrix (Nullity Matrix)
+  es: Mapa de Calor
+description:
+  en: A missing data matrix, also called a nullity matrix, has one column per variable
+    and one thin row per record. A present cell is filled and a missing cell stays
+    empty, so the gaps of a table show up as breaks in otherwise solid columns. Analysts
+    draw it as a first step in data cleaning, because it shows at a glance where a
+    table has gaps, which variables are complete, and which variables are missing
+    together in the same records.
+  es: A missing data matrix, also called a nullity matrix, has one column per variable
+    and one thin row per record. A present cell is filled and a missing cell stays
+    empty, so the gaps of a table show up as breaks in otherwise solid columns. Analysts
+    draw it as a first step in data cleaning, because it shows at a glance where a
+    table has gaps, which variables are complete, and which variables are missing
+    together in the same records.
+aliases:
+  en:
+  - heatmap-missingness
+  - heatmap missingness
+  - heatmap
+  es:
+  - heatmap-missingness
+  - heatmap missingness
+  - mapa de calor
+use_when:
+  en:
+  - Visualizing matrix data
+  - Showing correlations between variables
+  - Displaying density patterns
+  es:
+  - Visualizar datos matriciales
+  - Mostrar correlaciones entre variables
+  - Mostrar patrones de densidad
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Checking a patient or survey table for gaps before an analysis
+  - Finding the period in which a sensor or a data source delivered nothing
+  - Deciding which variables are complete enough to use in a model
+  es:
+  - Checking a patient or survey table for gaps before an analysis
+  - Finding the period in which a sensor or a data source delivered nothing
+  - Deciding which variables are complete enough to use in a model
+data_requirements:
+  min_columns: 3
+  max_columns: null
+  column_types:
+  - categorical|numeric
+  - categorical|numeric
+  - numeric
+  recommended_rows:
+    min: 10
+    max: 10000
+tags:
+  plot_type:
+  - heatmap
+  data_type:
+  - multivariate
+  - binary
+  - matrix
+  domain:
+  - data-science
+  - statistics
+  - healthcare
+  features:
+  - diagnostic
+  - annotated
+  - data-quality
+keywords:
+  en:
+  - heatmap
+  - missingness
+  - multivariate
+  - binary
+  - matrix
+  - data-science
+  - statistics
+  - healthcare
+  - diagnostic
+  - annotated
+  - data-quality
+  es:
+  - mapa de calor
+  - missingness
+  - heatmap
+  - multivariado
+  - binario
+  - matrix
+  - data-science
+  - estadística
+  - healthcare
+  - diagnostic
+  - annotated
+  - data-quality
+implementations:
+  javascript:
+    chartjs: plots/heatmap-missingness/implementations/javascript/chartjs.js
+    d3: plots/heatmap-missingness/implementations/javascript/d3.js
+    echarts: plots/heatmap-missingness/implementations/javascript/echarts.js
+    highcharts: plots/heatmap-missingness/implementations/javascript/highcharts.js
+    muix: plots/heatmap-missingness/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/heatmap-missingness/implementations/julia/makie.jl
+  python:
+    altair: plots/heatmap-missingness/implementations/python/altair.py
+    bokeh: plots/heatmap-missingness/implementations/python/bokeh.py
+    letsplot: plots/heatmap-missingness/implementations/python/letsplot.py
+    matplotlib: plots/heatmap-missingness/implementations/python/matplotlib.py
+    plotly: plots/heatmap-missingness/implementations/python/plotly.py
+    plotnine: plots/heatmap-missingness/implementations/python/plotnine.py
+    pygal: plots/heatmap-missingness/implementations/python/pygal.py
+    seaborn: plots/heatmap-missingness/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/heatmap-missingness/implementations/r/ggplot2.R
+notes:
+- Only an empty cell counts as missing; a zero or the value false is present
+- The records keep the order of the table, because a block of gaps along the rows
+  can point to a period or a source with a problem
+- The example data has scattered gaps, one variable without gaps, and one block of
+  consecutive records that is missing in several variables at once
+source: anyplot
+anyplot_updated: null

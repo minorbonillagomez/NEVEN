@@ -1,0 +1,130 @@
+entity_type: ChartType
+id: network-neural-feedforward
+name:
+  en: Neural Network Architecture Diagram with Fully Connected Layers
+  es: Grafo de Red
+description:
+  en: 'A feed-forward neural network architecture diagram draws each layer as a vertical
+    column of circles, ordered from the input layer on the left to the output layer
+    on the right, with every drawn unit linked to every drawn unit of the next layer.
+    It shows at a glance how many layers a model has, how wide each layer is, and
+    in which order data passes through them. Unlike general network graphs, no link
+    list is needed: the layer order and the unit counts alone define every connection.'
+  es: 'A feed-forward neural network architecture diagram draws each layer as a vertical
+    column of circles, ordered from the input layer on the left to the output layer
+    on the right, with every drawn unit linked to every drawn unit of the next layer.
+    It shows at a glance how many layers a model has, how wide each layer is, and
+    in which order data passes through them. Unlike general network graphs, no link
+    list is needed: the layer order and the unit counts alone define every connection.'
+aliases:
+  en:
+  - network-neural-feedforward
+  - network neural feedforward
+  - network graph
+  es:
+  - network-neural-feedforward
+  - network neural feedforward
+  - grafo de red
+use_when:
+  en:
+  - A feed-forward neural network architecture diagram draws each layer as a vertical
+    column of circles, ordered from the input layer on the left to the output layer
+    on the right, with every drawn unit li
+  es:
+  - A feed-forward neural network architecture diagram draws each layer as a vertical
+    column of circles, ordered from the input layer on the left to the output layer
+    on the right, with every drawn unit li
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Teaching how a feed-forward network (multilayer perceptron) is built in a machine
+    learning course
+  - Showing the architecture of a model in a paper or thesis
+  - Documenting the layers, widths and activations of a classifier in a project report
+  es:
+  - Teaching how a feed-forward network (multilayer perceptron) is built in a machine
+    learning course
+  - Showing the architecture of a model in a paper or thesis
+  - Documenting the layers, widths and activations of a classifier in a project report
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - network
+  data_type:
+  - ordinal
+  - discrete
+  - categorical
+  domain:
+  - machine-learning
+  - education
+  - research
+  features:
+  - layered
+  - color-mapped
+  - annotated
+keywords:
+  en:
+  - network graph
+  - neural
+  - feedforward
+  - network
+  - ordinal
+  - discrete
+  - categorical
+  - machine learning
+  - education
+  - research
+  - layered
+  - color-mapped
+  - annotated
+  es:
+  - grafo de red
+  - neural
+  - feedforward
+  - red
+  - ordinal
+  - discreto
+  - categórico
+  - aprendizaje automático
+  - education
+  - research
+  - layered
+  - color-mapped
+  - annotated
+implementations:
+  javascript:
+    chartjs: plots/network-neural-feedforward/implementations/javascript/chartjs.js
+    d3: plots/network-neural-feedforward/implementations/javascript/d3.js
+    echarts: plots/network-neural-feedforward/implementations/javascript/echarts.js
+    highcharts: plots/network-neural-feedforward/implementations/javascript/highcharts.js
+    muix: plots/network-neural-feedforward/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/network-neural-feedforward/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/network-neural-feedforward/implementations/python/.gitkeep
+    altair: plots/network-neural-feedforward/implementations/python/altair.py
+    bokeh: plots/network-neural-feedforward/implementations/python/bokeh.py
+    letsplot: plots/network-neural-feedforward/implementations/python/letsplot.py
+    matplotlib: plots/network-neural-feedforward/implementations/python/matplotlib.py
+    plotly: plots/network-neural-feedforward/implementations/python/plotly.py
+    plotnine: plots/network-neural-feedforward/implementations/python/plotnine.py
+    pygal: plots/network-neural-feedforward/implementations/python/pygal.py
+    seaborn: plots/network-neural-feedforward/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/network-neural-feedforward/implementations/r/ggplot2.R
+notes:
+- Links join neighboring layers only, never two units of the same layer and never
+  layers that are not adjacent
+- A layer with too many units to draw shows some circles above and below a vertical
+  ellipsis; the links run between the drawn circles only
+- A layer never looks taller than a layer with more units; equal heights are fine
+source: anyplot
+anyplot_updated: null

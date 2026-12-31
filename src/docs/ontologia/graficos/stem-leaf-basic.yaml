@@ -1,0 +1,130 @@
+entity_type: ChartType
+id: stem-leaf-basic
+name:
+  en: Stem-and-Leaf Plot for Small Numeric Samples
+  es: Stem Leaf Basic
+description:
+  en: A stem-and-leaf plot splits each number into a stem (its leading digits) and
+    a leaf (its last digit), and writes the leaves of each stem as a row of digits
+    beside it. The rows form a sideways histogram that still keeps every single value
+    readable, so the shape, the median and the mode of a small sample can be read
+    directly from the digits. Schools and introductory statistics courses use it for
+    small samples, and the back-to-back form compares two groups along one common
+    column of stems.
+  es: A stem-and-leaf plot splits each number into a stem (its leading digits) and
+    a leaf (its last digit), and writes the leaves of each stem as a row of digits
+    beside it. The rows form a sideways histogram that still keeps every single value
+    readable, so the shape, the median and the mode of a small sample can be read
+    directly from the digits. Schools and introductory statistics courses use it for
+    small samples, and the back-to-back form compares two groups along one common
+    column of stems.
+aliases:
+  en:
+  - stem-leaf-basic
+  - stem leaf basic
+  - stem leaf basic
+  es:
+  - stem-leaf-basic
+  - stem leaf basic
+  - stem leaf basic
+use_when:
+  en:
+  - A stem-and-leaf plot splits each number into a stem (its leading digits) and a
+    leaf (its last digit), and writes the leaves of each stem as a row of digits beside
+    it. The rows form a sideways histogra
+  es:
+  - A stem-and-leaf plot splits each number into a stem (its leading digits) and a
+    leaf (its last digit), and writes the leaves of each stem as a row of digits beside
+    it. The rows form a sideways histogra
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Showing the exam scores of one class, or of two classes back to back
+  - Teaching how to read the median, the mode and the shape of a distribution
+  - Listing a short series of whole-number measurements, such as waiting times in
+    minutes
+  es:
+  - Showing the exam scores of one class, or of two classes back to back
+  - Teaching how to read the median, the mode and the shape of a distribution
+  - Listing a short series of whole-number measurements, such as waiting times in
+    minutes
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - histogram
+  data_type:
+  - numeric
+  - discrete
+  - univariate
+  domain:
+  - statistics
+  - education
+  features:
+  - basic
+  - distribution
+  - comparison
+  - text
+keywords:
+  en:
+  - stem
+  - leaf
+  - basic
+  - histogram
+  - numeric
+  - discrete
+  - univariate
+  - statistics
+  - education
+  - distribution
+  - comparison
+  - text
+  es:
+  - stem
+  - leaf
+  - básico
+  - histogram
+  - numérico
+  - discreto
+  - univariate
+  - estadística
+  - education
+  - basic
+  - distribución
+  - comparación
+  - texto
+implementations:
+  javascript:
+    chartjs: plots/stem-leaf-basic/implementations/javascript/chartjs.js
+    d3: plots/stem-leaf-basic/implementations/javascript/d3.js
+    echarts: plots/stem-leaf-basic/implementations/javascript/echarts.js
+    highcharts: plots/stem-leaf-basic/implementations/javascript/highcharts.js
+    muix: plots/stem-leaf-basic/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/stem-leaf-basic/implementations/julia/makie.jl
+  python:
+    altair: plots/stem-leaf-basic/implementations/python/altair.py
+    bokeh: plots/stem-leaf-basic/implementations/python/bokeh.py
+    letsplot: plots/stem-leaf-basic/implementations/python/letsplot.py
+    matplotlib: plots/stem-leaf-basic/implementations/python/matplotlib.py
+    plotly: plots/stem-leaf-basic/implementations/python/plotly.py
+    plotnine: plots/stem-leaf-basic/implementations/python/plotnine.py
+    pygal: plots/stem-leaf-basic/implementations/python/pygal.py
+    seaborn: plots/stem-leaf-basic/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/stem-leaf-basic/implementations/r/ggplot2.R
+notes:
+- The stems stand in one column in numeric order, separated from the leaves by a vertical
+  line, in the back-to-back form by one line on each side of the column
+- Leaves are sorted outward from the stem, smallest digit first, on both sides of
+  a back-to-back plot
+- Every value appears exactly once, so a repeated value repeats its leaf
+source: anyplot
+anyplot_updated: null

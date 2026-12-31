@@ -1,6 +1,6 @@
 version: '1.0'
 source: anyplot
-total_charts: 325
+total_charts: 362
 charts:
 - id: acf-pacf
   name:
@@ -82,6 +82,17 @@ charts:
   - r
   tags:
   - area
+- id: area-daylight-twilight
+  name:
+    en: Daylight and Twilight Chart over the Year
+    es: Gráfico de Área
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - area
 - id: area-elevation-profile
   name:
     en: Terrain Elevation Profile Along Transect
@@ -106,6 +117,17 @@ charts:
   tags:
   - area
   - line
+- id: area-snowpack-layers
+  name:
+    en: Snowpack Layer Evolution over a Winter by Grain Type
+    es: Gráfico de Área
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - area
 - id: area-stacked
   name:
     en: Stacked Area Chart
@@ -178,6 +200,17 @@ charts:
   name:
     en: Basic Bar Chart
     es: Gráfico de Barras Básico
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - bar
+- id: bar-broken-axis
+  name:
+    en: Broken-Axis Bar Chart for Values with an Extreme Outlier
+    es: Gráfico de Barras
   implementations:
   - javascript
   - julia
@@ -262,6 +295,18 @@ charts:
   - r
   tags:
   - bar
+- id: bar-line-dual-axis
+  name:
+    en: Combo Chart with Bars and a Line on Two Y Axes
+    es: Gráfico de Barras
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - bar
+  - line
 - id: bar-pareto
   name:
     en: Pareto Chart with Cumulative Line
@@ -308,6 +353,17 @@ charts:
   tags:
   - bar
   - stacked
+- id: bar-stacked-grouped
+  name:
+    en: Grouped Stacked Bar Chart (Clustered Stacked Bars)
+    es: Gráfico de Barras Apilado
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - bar
 - id: bar-stacked-labeled
   name:
     en: Stacked Bar Chart with Total Labels
@@ -456,6 +512,17 @@ charts:
   - r
   tags:
   - box
+- id: box-significance-brackets
+  name:
+    en: Box Plot with Significance Brackets for Pairwise Comparisons
+    es: Diagrama de Caja
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - box
 - id: boxen-basic
   name:
     en: Basic Boxen Plot (Letter-Value Plot)
@@ -468,6 +535,17 @@ charts:
   tags:
   - boxen
   - box
+- id: bracket-tournament
+  name:
+    en: Knockout Tournament Bracket with Scores and the Champion's Path
+    es: Bracket Tournament
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - dendrogram
 - id: bubble-basic
   name:
     en: Basic Bubble Chart
@@ -598,6 +676,19 @@ charts:
   - candlestick
   - bar
   - subplot
+- id: candlestick-volume-profile
+  name:
+    en: Candlestick Chart with Volume Profile (Volume by Price)
+    es: Gráfico de Velas
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - candlestick
+  - histogram
+  - bar
 - id: cartogram-area-distortion
   name:
     en: Cartogram with Area Distortion by Data Value
@@ -682,6 +773,15 @@ charts:
   tags:
   - choropleth
   - map
+- id: chromaticity-cie1931-gamut
+  name:
+    en: CIE 1931 Chromaticity Diagram with Color Gamuts
+    es: Chromaticity Cie1931 Gamut
+  implementations:
+  - python
+  tags:
+  - line
+  - scatter
 - id: circlepacking-basic
   name:
     en: Circle Packing Chart
@@ -869,6 +969,18 @@ charts:
   tags:
   - line
   - scatter
+- id: curve-hype-maturity
+  name:
+    en: Technology Hype Curve with Maturity Phases
+    es: Curve Hype Maturity
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - line
+  - scatter
 - id: curve-oc
   name:
     en: Operating Characteristic (OC) Curve
@@ -950,6 +1062,18 @@ charts:
   - r
   tags:
   - density
+- id: density-normal-shaded
+  name:
+    en: Normal Distribution Curve with Shaded Probability Region
+    es: Gráfico de Densidad
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - density
+  - area
 - id: density-rug
   name:
     en: Density Plot with Rug Marks
@@ -1020,6 +1144,18 @@ charts:
   tags:
   - point
   - heatmap
+- id: dot-stacked
+  name:
+    en: Stacked Dot Plot (Wilkinson Dot Plot) for Small Samples
+    es: Dot Stacked Apilado
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - point
+  - histogram
 - id: drawdown-basic
   name:
     en: Drawdown Chart
@@ -1066,6 +1202,17 @@ charts:
   - r
   tags:
   - line
+- id: edge-bundling-hierarchical
+  name:
+    en: Hierarchical Edge Bundling Diagram
+    es: Edge Bundling Hierarchical
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - network
 - id: elbow-curve
   name:
     en: Elbow Curve for K-Means Clustering
@@ -1145,6 +1292,17 @@ charts:
   - r
   tags:
   - network
+- id: fishbone-basic
+  name:
+    en: Fishbone Diagram for Root Cause Analysis (Ishikawa)
+    es: Fishbone Basic Básico
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - network
 - id: flamegraph-basic
   name:
     en: Flame Graph for Performance Profiling
@@ -1157,6 +1315,17 @@ charts:
   tags:
   - bar
   - heatmap
+- id: flowchart-basic
+  name:
+    en: Flowchart with Process Steps, Decisions and a Loop
+    es: Flowchart Basic Básico
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - network
 - id: flowmap-origin-destination
   name:
     en: Origin-Destination Flow Map
@@ -1296,6 +1465,17 @@ charts:
   tags:
   - area
   - bar
+- id: guitar-chord-chart
+  name:
+    en: Guitar Chord Diagrams with Finger Positions on a Fretboard Grid
+    es: Guitar Chord Chart
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - point
 - id: heatmap-adjacency
   name:
     en: Network Adjacency Matrix Heatmap
@@ -1414,6 +1594,17 @@ charts:
 - id: heatmap-mandelbrot
   name:
     en: Mandelbrot Set Fractal Visualization
+    es: Mapa de Calor
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - heatmap
+- id: heatmap-missingness
+  name:
+    en: Missing Data Matrix (Nullity Matrix)
     es: Mapa de Calor
   implementations:
   - javascript
@@ -1887,6 +2078,17 @@ charts:
   tags:
   - line
   - area
+- id: line-function-cartesian
+  name:
+    en: Function Graph on a Cartesian Plane with Key Points and Asymptotes
+    es: Gráfico de Líneas
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - line
 - id: line-growth-percentile
   name:
     en: Pediatric Growth Chart with Percentile Curves
@@ -1922,9 +2124,32 @@ charts:
   tags:
   - line
   - area
+- id: line-lorenz
+  name:
+    en: Lorenz Curve with Gini Coefficient
+    es: Gráfico de Líneas
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - line
+  - area
 - id: line-loss-training
   name:
     en: Training Loss Curve
+    es: Gráfico de Líneas
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - line
+- id: line-marey-timetable
+  name:
+    en: Marey Train Schedule (Time-Distance Diagram)
     es: Gráfico de Líneas
   implementations:
   - javascript
@@ -2000,6 +2225,17 @@ charts:
   - r
   tags:
   - line
+- id: line-spacetime-minkowski
+  name:
+    en: Spacetime Diagram with Light Cone and Moving Observer (Minkowski Diagram)
+    es: Gráfico de Líneas
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - line
 - id: line-stepwise
   name:
     en: Step Line Plot
@@ -2045,6 +2281,18 @@ charts:
   - r
   tags:
   - line
+- id: line-supply-demand
+  name:
+    en: Supply and Demand Diagram with Market Equilibrium and Surplus Areas
+    es: Gráfico de Líneas
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - line
+  - area
 - id: line-tanabe-sugano
   name:
     en: Tanabe-Sugano Diagram for Crystal Field Theory
@@ -2106,6 +2354,17 @@ charts:
 - id: line-yield-curve
   name:
     en: Yield Curve (Interest Rate Term Structure)
+    es: Gráfico de Líneas
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - line
+- id: line-zoomed-inset
+  name:
+    en: Line Plot with a Zoomed Inset of a Marked Region
     es: Gráfico de Líneas
   implementations:
   - javascript
@@ -2219,6 +2478,18 @@ charts:
   tags:
   - map
   - line
+- id: map-street-network
+  name:
+    en: City Street Network Map by Road Class
+    es: Mapa
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - map
+  - line
 - id: map-tile-background
   name:
     en: Map with Tile Background
@@ -2276,6 +2547,17 @@ charts:
   - python
   - r
   tags: []
+- id: mindmap-basic
+  name:
+    en: Mind Map with Colored Branches
+    es: Mindmap Basic Básico
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - network
 - id: mohr-circle
   name:
     en: Mohr's Circle for Stress Analysis
@@ -2354,6 +2636,29 @@ charts:
   tags:
   - network
   - tree
+- id: network-metro-schematic
+  name:
+    en: Schematic Metro Map with Lines and Interchanges
+    es: Grafo de Red
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - network
+  - line
+- id: network-neural-feedforward
+  name:
+    en: Neural Network Architecture Diagram with Fully Connected Layers
+    es: Grafo de Red
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - network
 - id: network-transport-static
   name:
     en: Static Transport Network Diagram
@@ -2444,6 +2749,17 @@ charts:
   - r
   tags:
   - line
+- id: pedigree-genetic
+  name:
+    en: Pedigree Chart for Genetic Inheritance
+    es: Pedigree Genetic
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - network
 - id: phase-diagram
   name:
     en: Phase Diagram (State Space Plot)
@@ -2501,6 +2817,18 @@ charts:
   - r
   tags:
   - pie
+- id: pie-breakout-bar
+  name:
+    en: Bar of Pie Chart with the Small Slices Broken Out into a Stacked Bar
+    es: Gráfico Circular
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - pie
+  - bar
 - id: point-and-figure-basic
   name:
     en: Point and Figure Chart
@@ -2606,6 +2934,18 @@ charts:
   - r
   tags:
   - scatter
+- id: profile-semantic-differential
+  name:
+    en: Semantic Differential Profile (Polarity Profile)
+    es: Profile Semantic Differential
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - line
+  - point
 - id: psychrometric-basic
   name:
     en: Psychrometric Chart for HVAC
@@ -2771,6 +3111,18 @@ charts:
   tags:
   - ridgeline
   - density
+- id: ridgeline-terrain-map
+  name:
+    en: Ridge Map of Terrain from Stacked Elevation Profiles
+    es: Gráfico de Crestas
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - line
+  - map
 - id: roc-curve
   name:
     en: ROC Curve with AUC
@@ -2932,6 +3284,18 @@ charts:
   - r
   tags:
   - scatter
+- id: scatter-density
+  name:
+    en: Scatter Plot Colored by Point Density
+    es: Diagrama de Dispersión
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - scatter
+  - density
 - id: scatter-embedding
   name:
     en: t-SNE and UMAP Embedding Visualization
@@ -3071,6 +3435,17 @@ charts:
   tags:
   - scatter
   - text
+- id: sequence-diagram-uml
+  name:
+    en: Sequence Diagram with Lifelines, Messages and Activation Bars (UML)
+    es: Sequence Diagram Uml
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - network
 - id: sequence-logo-basic
   name:
     en: Sequence Logo for Motif Visualization
@@ -3288,6 +3663,17 @@ charts:
   - r
   tags:
   - stem
+- id: stem-leaf-basic
+  name:
+    en: Stem-and-Leaf Plot for Small Numeric Samples
+    es: Stem Leaf Basic
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - histogram
 - id: step-basic
   name:
     en: Basic Step Plot
@@ -3502,6 +3888,18 @@ charts:
   tags:
   - line
   - area
+- id: timetable-weekly
+  name:
+    en: Weekly Timetable with Event Blocks
+    es: Timetable Weekly
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - gantt
+  - bar
 - id: titration-curve
   name:
     en: Acid-Base Titration Curve
@@ -3513,6 +3911,17 @@ charts:
   - r
   tags:
   - line
+- id: tree-classification
+  name:
+    en: Fitted Classification Tree Diagram with Split Rules
+    es: Tree Classification
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - dendrogram
 - id: tree-decision
   name:
     en: Decision Tree Visualization with Probabilities
@@ -3539,6 +3948,17 @@ charts:
   name:
     en: Basic Treemap
     es: Mapa de Árbol Básico
+  implementations:
+  - javascript
+  - julia
+  - python
+  - r
+  tags:
+  - treemap
+- id: treemap-voronoi
+  name:
+    en: Voronoi Treemap with Area-Proportional Cells
+    es: Mapa de Árbol
   implementations:
   - javascript
   - julia

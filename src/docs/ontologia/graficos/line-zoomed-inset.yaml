@@ -1,0 +1,148 @@
+entity_type: ChartType
+id: line-zoomed-inset
+name:
+  en: Line Plot with a Zoomed Inset of a Marked Region
+  es: Gráfico de Líneas
+description:
+  en: A main line plot contains a smaller plot that magnifies one marked region of
+    it. A rectangular frame marks the region in the main plot, and two connector lines
+    join the frame to the inset, so the reader sees the full range and a detail that
+    is too small to read at full scale in one figure. Physicists, engineers and machine
+    learning authors use it when the interesting part of a curve, such as the order
+    of nearly identical lines or a short ripple, would vanish in a separate full-scale
+    plot.
+  es: A main line plot contains a smaller plot that magnifies one marked region of
+    it. A rectangular frame marks the region in the main plot, and two connector lines
+    join the frame to the inset, so the reader sees the full range and a detail that
+    is too small to read at full scale in one figure. Physicists, engineers and machine
+    learning authors use it when the interesting part of a curve, such as the order
+    of nearly identical lines or a short ripple, would vanish in a separate full-scale
+    plot.
+aliases:
+  en:
+  - line-zoomed-inset
+  - line zoomed inset
+  - line chart
+  es:
+  - line-zoomed-inset
+  - line zoomed inset
+  - gráfico de líneas
+use_when:
+  en:
+  - Showing trends over time
+  - Displaying continuous data changes
+  - Comparing multiple series
+  es:
+  - Mostrar tendencias en el tiempo
+  - Visualizar cambios en datos continuos
+  - Comparar múltiples series
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Comparing the last epochs of several training runs whose accuracy curves look
+    identical at full scale
+  - Showing the short ringing of an electrical signal right after a voltage step
+  - Showing a small peak beside a much larger one in a spectrum or a chromatogram
+  - Showing how the frequency of one power grid drops and settles right after a power
+    plant trips, within a much longer record
+  es:
+  - Comparing the last epochs of several training runs whose accuracy curves look
+    identical at full scale
+  - Showing the short ringing of an electrical signal right after a voltage step
+  - Showing a small peak beside a much larger one in a spectrum or a chromatogram
+  - Showing how the frequency of one power grid drops and settles right after a power
+    plant trips, within a much longer record
+data_requirements:
+  min_columns: 2
+  max_columns: null
+  column_types:
+  - numeric|temporal
+  - numeric
+  recommended_rows:
+    min: 10
+    max: 10000
+tags:
+  plot_type:
+  - line
+  data_type:
+  - numeric
+  - continuous
+  - timeseries
+  domain:
+  - physics
+  - engineering
+  - machine-learning
+  - signal-processing
+  features:
+  - inset
+  - zoom
+  - multi
+  - comparison
+  - annotated
+keywords:
+  en:
+  - line chart
+  - zoomed
+  - inset
+  - line
+  - numeric
+  - continuous
+  - timeseries
+  - physics
+  - engineering
+  - machine learning
+  - signal-processing
+  - zoom
+  - multi
+  - comparison
+  - annotated
+  es:
+  - gráfico de líneas
+  - zoomed
+  - inset
+  - line
+  - numérico
+  - continuo
+  - timeseries
+  - physics
+  - ingeniería
+  - aprendizaje automático
+  - signal-processing
+  - zoom
+  - multi
+  - comparación
+  - annotated
+implementations:
+  javascript:
+    chartjs: plots/line-zoomed-inset/implementations/javascript/chartjs.js
+    d3: plots/line-zoomed-inset/implementations/javascript/d3.js
+    echarts: plots/line-zoomed-inset/implementations/javascript/echarts.js
+    highcharts: plots/line-zoomed-inset/implementations/javascript/highcharts.js
+    muix: plots/line-zoomed-inset/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/line-zoomed-inset/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/line-zoomed-inset/implementations/python/.gitkeep
+    altair: plots/line-zoomed-inset/implementations/python/altair.py
+    bokeh: plots/line-zoomed-inset/implementations/python/bokeh.py
+    letsplot: plots/line-zoomed-inset/implementations/python/letsplot.py
+    matplotlib: plots/line-zoomed-inset/implementations/python/matplotlib.py
+    plotly: plots/line-zoomed-inset/implementations/python/plotly.py
+    plotnine: plots/line-zoomed-inset/implementations/python/plotnine.py
+    pygal: plots/line-zoomed-inset/implementations/python/pygal.py
+    seaborn: plots/line-zoomed-inset/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/line-zoomed-inset/implementations/r/ggplot2.R
+notes:
+- The inset draws the same rows as the main plot in the same colors and line styles,
+  and its axis limits equal the four sides of the frame exactly
+- The inset is larger than the frame in width and in height and makes clear something
+  that is lost or hard to make out at full scale, such as the order of nearly identical
+  lines, the place where they cross, the size of a small gap, or the shape and timing
+  of a ripple
+- If the frame already shows that detail as clearly as the inset does, the window
+  is badly chosen
+source: anyplot
+anyplot_updated: null

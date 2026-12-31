@@ -1,0 +1,151 @@
+entity_type: ChartType
+id: scatter-density
+name:
+  en: Scatter Plot Colored by Point Density
+  es: Diagrama de Dispersión
+description:
+  en: A scatter plot in which every observation stays a point and its color shows
+    how many other points lie close to it. The density is computed from the x and
+    y positions themselves, so dense regions of a large sample stand out while single
+    outliers stay visible as individual points. It is the tool of choice where a plain
+    scatter plot of thousands of points turns into one solid blob, and it is often
+    used to compare estimated against measured values.
+  es: A scatter plot in which every observation stays a point and its color shows
+    how many other points lie close to it. The density is computed from the x and
+    y positions themselves, so dense regions of a large sample stand out while single
+    outliers stay visible as individual points. It is the tool of choice where a plain
+    scatter plot of thousands of points turns into one solid blob, and it is often
+    used to compare estimated against measured values.
+aliases:
+  en:
+  - scatter-density
+  - scatter density
+  - scatter plot
+  es:
+  - scatter-density
+  - scatter density
+  - diagrama de dispersión
+use_when:
+  en:
+  - Exploring relationship between two continuous variables
+  - Detecting correlations (positive, negative, none)
+  - Identifying outliers in bivariate data
+  es:
+  - Explorar relación entre dos variables continuas
+  - Detectar correlaciones (positiva, negativa, ninguna)
+  - Identificar valores atípicos en datos bivariados
+avoid_when:
+  en:
+  - Categorical variables (use bar chart)
+  - Time series (use line chart)
+  es:
+  - Variables categóricas (usar gráfico de barras)
+  - Series temporales (usar gráfico de líneas)
+applications:
+  en:
+  - Validating satellite estimates of forest biomass against field measurements in
+    remote sensing
+  - Finding cell populations in a two-channel flow cytometry measurement
+  - Comparing the predictions of a machine learning model with the true values of
+    a large test set
+  es:
+  - Validating satellite estimates of forest biomass against field measurements in
+    remote sensing
+  - Finding cell populations in a two-channel flow cytometry measurement
+  - Comparing the predictions of a machine learning model with the true values of
+    a large test set
+data_requirements:
+  min_columns: 2
+  max_columns: null
+  column_types:
+  - numeric
+  - numeric
+  recommended_rows:
+    min: 20
+    max: 5000
+tags:
+  plot_type:
+  - scatter
+  - density
+  data_type:
+  - numeric
+  - continuous
+  - bivariate
+  domain:
+  - science
+  - statistics
+  - bioinformatics
+  - environment
+  - model-evaluation
+  features:
+  - color-mapped
+  - density
+  - correlation
+  - large-dataset
+keywords:
+  en:
+  - scatter plot
+  - density plot
+  - scatter
+  - density
+  - numeric
+  - continuous
+  - bivariate
+  - science
+  - statistics
+  - bioinformatics
+  - environment
+  - model-evaluation
+  - color-mapped
+  - correlation
+  - large-dataset
+  es:
+  - diagrama de dispersión
+  - gráfico de densidad
+  - scatter
+  - density
+  - numérico
+  - continuo
+  - bivariado
+  - ciencia
+  - estadística
+  - bioinformatics
+  - environment
+  - model-evaluation
+  - color-mapped
+  - correlación
+  - large-dataset
+implementations:
+  javascript:
+    chartjs: plots/scatter-density/implementations/javascript/chartjs.js
+    d3: plots/scatter-density/implementations/javascript/d3.js
+    echarts: plots/scatter-density/implementations/javascript/echarts.js
+    highcharts: plots/scatter-density/implementations/javascript/highcharts.js
+    muix: plots/scatter-density/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/scatter-density/implementations/julia/makie.jl
+  python:
+    altair: plots/scatter-density/implementations/python/altair.py
+    bokeh: plots/scatter-density/implementations/python/bokeh.py
+    letsplot: plots/scatter-density/implementations/python/letsplot.py
+    matplotlib: plots/scatter-density/implementations/python/matplotlib.py
+    plotly: plots/scatter-density/implementations/python/plotly.py
+    plotnine: plots/scatter-density/implementations/python/plotnine.py
+    pygal: plots/scatter-density/implementations/python/pygal.py
+    seaborn: plots/scatter-density/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/scatter-density/implementations/r/ggplot2.R
+notes:
+- The density at each point is a two-dimensional kernel density estimate or the number
+  of neighbors within a fixed radius (as in R's ggpointdensity, where the radius follows
+  the smoothing bandwidth); if the axes have different units, both are scaled before
+  distances are measured
+- 'The smoothing is narrow enough that an isolated point beside the core keeps a color
+  near the sparse end of the ramp; that color counts, not the bandwidth rule. A bandwidth
+  taken from the overall spread is often too wide where the points run along a line
+  or form separate clusters: a clearly smaller bandwidth or radius helps in both cases,
+  a kernel that follows the covariance of the points only along a line'
+- Points are drawn in order from low to high density, so sparse points never cover
+  dense ones
+source: anyplot
+anyplot_updated: null

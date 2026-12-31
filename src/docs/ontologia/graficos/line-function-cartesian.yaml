@@ -1,0 +1,144 @@
+entity_type: ChartType
+id: line-function-cartesian
+name:
+  en: Function Graph on a Cartesian Plane with Key Points and Asymptotes
+  es: Gráfico de Líneas
+description:
+  en: 'The graph of y = f(x) as it appears in a mathematics textbook: the axes cross
+    at the origin, the curve breaks where the function jumps or has no value, and
+    its roots, turning points and asymptotes are marked and labeled. It shows at a
+    glance where a function is zero, where it is highest or lowest and how it behaves
+    at its limits. Teachers, students, scientists and engineers use it to check a
+    formula or to explain it.'
+  es: 'The graph of y = f(x) as it appears in a mathematics textbook: the axes cross
+    at the origin, the curve breaks where the function jumps or has no value, and
+    its roots, turning points and asymptotes are marked and labeled. It shows at a
+    glance where a function is zero, where it is highest or lowest and how it behaves
+    at its limits. Teachers, students, scientists and engineers use it to check a
+    formula or to explain it.'
+aliases:
+  en:
+  - line-function-cartesian
+  - line function cartesian
+  - line chart
+  es:
+  - line-function-cartesian
+  - line function cartesian
+  - gráfico de líneas
+use_when:
+  en:
+  - Showing trends over time
+  - Displaying continuous data changes
+  - Comparing multiple series
+  es:
+  - Mostrar tendencias en el tiempo
+  - Visualizar cambios en datos continuos
+  - Comparar múltiples series
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Worksheets and lectures on curve sketching in school and university mathematics
+  - Showing where the electric potential along a line through a larger positive and
+    a smaller negative charge is zero, where it peaks and where it grows or falls
+    without limit
+  - Finding, on a graph of vibration amplitude against speed, where a tuned absorber
+    keeps a machine still and where its shaking would grow without limit
+  es:
+  - Worksheets and lectures on curve sketching in school and university mathematics
+  - Showing where the electric potential along a line through a larger positive and
+    a smaller negative charge is zero, where it peaks and where it grows or falls
+    without limit
+  - Finding, on a graph of vibration amplitude against speed, where a tuned absorber
+    keeps a machine still and where its shaking would grow without limit
+data_requirements:
+  min_columns: 2
+  max_columns: null
+  column_types:
+  - numeric|temporal
+  - numeric
+  recommended_rows:
+    min: 10
+    max: 10000
+tags:
+  plot_type:
+  - line
+  data_type:
+  - numeric
+  - continuous
+  domain:
+  - education
+  - general
+  - science
+  features:
+  - annotated
+  - 2d
+  - asymptotes
+  - piecewise
+keywords:
+  en:
+  - line chart
+  - function
+  - cartesian
+  - line
+  - numeric
+  - continuous
+  - education
+  - general
+  - science
+  - annotated
+  - 2d
+  - asymptotes
+  - piecewise
+  es:
+  - gráfico de líneas
+  - function
+  - cartesian
+  - line
+  - numérico
+  - continuo
+  - education
+  - general
+  - ciencia
+  - annotated
+  - 2d
+  - asymptotes
+  - piecewise
+implementations:
+  javascript:
+    chartjs: plots/line-function-cartesian/implementations/javascript/chartjs.js
+    d3: plots/line-function-cartesian/implementations/javascript/d3.js
+    echarts: plots/line-function-cartesian/implementations/javascript/echarts.js
+    highcharts: plots/line-function-cartesian/implementations/javascript/highcharts.js
+    muix: plots/line-function-cartesian/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/line-function-cartesian/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/line-function-cartesian/implementations/python/.gitkeep
+    altair: plots/line-function-cartesian/implementations/python/altair.py
+    bokeh: plots/line-function-cartesian/implementations/python/bokeh.py
+    letsplot: plots/line-function-cartesian/implementations/python/letsplot.py
+    matplotlib: plots/line-function-cartesian/implementations/python/matplotlib.py
+    plotly: plots/line-function-cartesian/implementations/python/plotly.py
+    plotnine: plots/line-function-cartesian/implementations/python/plotnine.py
+    pygal: plots/line-function-cartesian/implementations/python/pygal.py
+    seaborn: plots/line-function-cartesian/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/line-function-cartesian/implementations/r/ggplot2.R
+notes:
+- 'The chosen function has at least one root, one turning point and one break in the
+  plotted range, and at least one asymptote that shows as a dashed line away from
+  the axes. The break is a jump or a vertical asymptote, which can be that same dashed
+  line. The asymptote can be vertical, horizontal or oblique, and the function need
+  not be a fraction: exponential, logarithmic, trigonometric and piecewise functions
+  qualify too if they meet this, also with a real quantity on each axis.'
+- For a real quantity, the title, a subtitle or the axis names say what the function
+  describes; at a jump, they or a short note beside it preferably say what changes
+  there. Letters other than x and y that the formula uses for the two quantities stand
+  in the axis names. The amounts are plausible and the plotted range stays within
+  what the model describes; a textbook idealization is fine.
+- The key points and the open and filled ends are computed from the formula (analytically
+  or numerically), never typed in as constants.
+source: anyplot
+anyplot_updated: null

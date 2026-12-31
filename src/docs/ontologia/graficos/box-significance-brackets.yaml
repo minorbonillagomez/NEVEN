@@ -1,0 +1,139 @@
+entity_type: ChartType
+id: box-significance-brackets
+name:
+  en: Box Plot with Significance Brackets for Pairwise Comparisons
+  es: Diagrama de Caja
+description:
+  en: One box plot per group, with horizontal brackets above the compared pairs of
+    groups, each bracket carrying the corrected p-value or significance stars of the
+    test between those two groups. It is a standard results figure in biology, medicine,
+    psychology and materials science papers, because it shows the distributions and
+    the outcome of the pairwise tests in one picture. Use it when a reader needs both
+    the spread of each group and the answer to "which groups differ?".
+  es: One box plot per group, with horizontal brackets above the compared pairs of
+    groups, each bracket carrying the corrected p-value or significance stars of the
+    test between those two groups. It is a standard results figure in biology, medicine,
+    psychology and materials science papers, because it shows the distributions and
+    the outcome of the pairwise tests in one picture. Use it when a reader needs both
+    the spread of each group and the answer to "which groups differ?".
+aliases:
+  en:
+  - box-significance-brackets
+  - box significance brackets
+  - box plot
+  es:
+  - box-significance-brackets
+  - box significance brackets
+  - diagrama de caja
+use_when:
+  en:
+  - Comparing distributions across groups
+  - Identifying outliers and spread
+  - Showing median, quartiles, and range
+  es:
+  - Comparar distribuciones entre grupos
+  - Identificar valores atípicos y dispersión
+  - Mostrar mediana, cuartiles y rango
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Comparing plant height under several fertilizer doses in an agronomy trial
+  - Comparing a control group with several treatment groups in a medical study
+  - Comparing the tensile strength of a material after different heat treatments
+  es:
+  - Comparing plant height under several fertilizer doses in an agronomy trial
+  - Comparing a control group with several treatment groups in a medical study
+  - Comparing the tensile strength of a material after different heat treatments
+data_requirements:
+  min_columns: 2
+  max_columns: null
+  column_types:
+  - categorical
+  - numeric
+  recommended_rows:
+    min: 30
+    max: 10000
+tags:
+  plot_type:
+  - box
+  data_type:
+  - categorical
+  - numeric
+  domain:
+  - statistics
+  - research
+  - biology
+  - healthcare
+  features:
+  - comparison
+  - annotated
+  - distribution
+  - quartiles
+  - significance
+keywords:
+  en:
+  - box plot
+  - significance
+  - brackets
+  - box
+  - categorical
+  - numeric
+  - statistics
+  - research
+  - biology
+  - healthcare
+  - comparison
+  - annotated
+  - distribution
+  - quartiles
+  es:
+  - diagrama de caja
+  - significance
+  - brackets
+  - box
+  - categórico
+  - numérico
+  - estadística
+  - research
+  - biología
+  - healthcare
+  - comparación
+  - annotated
+  - distribución
+  - quartiles
+implementations:
+  javascript:
+    chartjs: plots/box-significance-brackets/implementations/javascript/chartjs.js
+    d3: plots/box-significance-brackets/implementations/javascript/d3.js
+    echarts: plots/box-significance-brackets/implementations/javascript/echarts.js
+    highcharts: plots/box-significance-brackets/implementations/javascript/highcharts.js
+    muix: plots/box-significance-brackets/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/box-significance-brackets/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/box-significance-brackets/implementations/python/.gitkeep
+    altair: plots/box-significance-brackets/implementations/python/altair.py
+    bokeh: plots/box-significance-brackets/implementations/python/bokeh.py
+    letsplot: plots/box-significance-brackets/implementations/python/letsplot.py
+    matplotlib: plots/box-significance-brackets/implementations/python/matplotlib.py
+    plotly: plots/box-significance-brackets/implementations/python/plotly.py
+    plotnine: plots/box-significance-brackets/implementations/python/plotnine.py
+    pygal: plots/box-significance-brackets/implementations/python/pygal.py
+    seaborn: plots/box-significance-brackets/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/box-significance-brackets/implementations/r/ggplot2.R
+notes:
+- 'Standard box elements: a box from the first to the third quartile with a median
+  line, whiskers from the edges of the box to the most extreme values within 1.5 times
+  the IQR (no whisker line runs through the inside of the box), and outliers as individual
+  points beyond the whiskers'
+- Every bracket is a horizontal line with short downward ticks whose ends sit exactly
+  over the centers of the two groups it compares; its label (p-value or stars) sits
+  centered above the line and clear of the end ticks of the bracket on the next level
+- 'Brackets touch neither each other nor the boxes, whiskers and outliers: brackets
+  are stacked on separate levels above the data, and the value axis is extended to
+  leave room for them without squeezing the boxes'
+source: anyplot
+anyplot_updated: null

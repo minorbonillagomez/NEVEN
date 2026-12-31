@@ -1,0 +1,136 @@
+entity_type: ChartType
+id: map-street-network
+name:
+  en: City Street Network Map by Road Class
+  es: Mapa
+description:
+  en: 'A street network map draws every street of a district as a line, with the line
+    width set by road class, and adds water and parks as flat shapes. It leaves out
+    map tiles, buildings and street names, so the pattern of the streets becomes the
+    subject: grids, irregular old centers, ring roads and radial main roads become
+    visible at a glance. Urban planners, designers and makers of map posters use it
+    to show and compare the form of a city, in the spirit of figure-ground street
+    network diagrams of a square mile of a city.'
+  es: 'A street network map draws every street of a district as a line, with the line
+    width set by road class, and adds water and parks as flat shapes. It leaves out
+    map tiles, buildings and street names, so the pattern of the streets becomes the
+    subject: grids, irregular old centers, ring roads and radial main roads become
+    visible at a glance. Urban planners, designers and makers of map posters use it
+    to show and compare the form of a city, in the spirit of figure-ground street
+    network diagrams of a square mile of a city.'
+aliases:
+  en:
+  - map-street-network
+  - map street network
+  - map
+  es:
+  - map-street-network
+  - map street network
+  - mapa
+use_when:
+  en:
+  - A street network map draws every street of a district as a line, with the line
+    width set by road class, and adds water and parks as flat shapes. It leaves out
+    map tiles, buildings and street names, so
+  es:
+  - A street network map draws every street of a district as a line, with the line
+    width set by road class, and adds water and parks as flat shapes. It leaves out
+    map tiles, buildings and street names, so
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Comparing the street patterns of districts at the same scale in urban planning
+  - Teaching how grids, ring roads and old centers differ in street layout and density
+  - Designing a map poster or a book cover from a city's street pattern
+  es:
+  - Comparing the street patterns of districts at the same scale in urban planning
+  - Teaching how grids, ring roads and old centers differ in street layout and density
+  - Designing a map poster or a book cover from a city's street pattern
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - map
+  - line
+  data_type:
+  - spatial
+  - categorical
+  - numeric
+  domain:
+  - urban-planning
+  - design
+  - transportation
+  features:
+  - multi
+  - layered
+  - printable
+keywords:
+  en:
+  - map
+  - street
+  - network graph
+  - line
+  - spatial
+  - categorical
+  - numeric
+  - urban-planning
+  - design
+  - transportation
+  - multi
+  - layered
+  - printable
+  es:
+  - mapa
+  - street
+  - grafo de red
+  - map
+  - line
+  - spatial
+  - categórico
+  - numérico
+  - urban-planning
+  - design
+  - transportation
+  - multi
+  - layered
+  - printable
+implementations:
+  javascript:
+    chartjs: plots/map-street-network/implementations/javascript/chartjs.js
+    d3: plots/map-street-network/implementations/javascript/d3.js
+    echarts: plots/map-street-network/implementations/javascript/echarts.js
+    highcharts: plots/map-street-network/implementations/javascript/highcharts.js
+    muix: plots/map-street-network/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/map-street-network/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/map-street-network/implementations/python/.gitkeep
+    altair: plots/map-street-network/implementations/python/altair.py
+    bokeh: plots/map-street-network/implementations/python/bokeh.py
+    letsplot: plots/map-street-network/implementations/python/letsplot.py
+    matplotlib: plots/map-street-network/implementations/python/matplotlib.py
+    plotly: plots/map-street-network/implementations/python/plotly.py
+    plotnine: plots/map-street-network/implementations/python/plotnine.py
+    pygal: plots/map-street-network/implementations/python/pygal.py
+    seaborn: plots/map-street-network/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/map-street-network/implementations/r/ggplot2.R
+notes:
+- Draw an invented city, generated in the code with a fixed random seed, and say on
+  the map that it is invented, for example in the title or a small caption; do not
+  download map data, and if the map prints a town name, invent that too instead of
+  using the name of a known town
+- 'Mix street patterns: for example a rectangular grid quarter, an irregular old center
+  with short, bent streets and small blocks, a ring road around it and radial main
+  roads leaving it'
+- Both directions have the same scale (equal aspect), so blocks are not stretched,
+  and a scale bar shows the distance in meters or kilometers
+source: anyplot
+anyplot_updated: null

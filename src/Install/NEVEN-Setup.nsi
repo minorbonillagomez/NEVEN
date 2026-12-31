@@ -190,7 +190,7 @@ permissions_probe_done:
     ; Modulos de la Galeria de graficos que importa Studio (/api/charts). Los YAML viajan dentro de docs\ontologia.
     SetOutPath "$INSTDIR\scripts\ontology"
     File /r "Dist\scripts\ontology\*.*"
-    ; Catalogo de graficos de anyplot (implementaciones y specification.md de los 325 graficos): sin el,
+    ; Catalogo de graficos de anyplot (implementaciones y specification.md de los 362 graficos): sin el,
     ; /api/charts/{id}/code no devuelve codigo. El aviso MIT va primero y por su nombre, no por comodin:
     ; la licencia exige que acompane al codigo. Los informes de calidad (plots\<id>\metadata) no viajan.
     SetOutPath "$INSTDIR\external\anyplot"

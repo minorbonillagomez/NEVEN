@@ -1,0 +1,138 @@
+entity_type: ChartType
+id: bracket-tournament
+name:
+  en: Knockout Tournament Bracket with Scores and the Champion's Path
+  es: Bracket Tournament
+description:
+  en: A tournament bracket shows a knockout competition from the first round to the
+    final. Every match is a pair of slots with names and scores, and right-angled
+    lines lead each winner to the next match until one champion is left. Sports media,
+    clubs, schools and e-sports organizers use it, because it shows at a glance who
+    met whom, how each match ended and which way the champion took.
+  es: A tournament bracket shows a knockout competition from the first round to the
+    final. Every match is a pair of slots with names and scores, and right-angled
+    lines lead each winner to the next match until one champion is left. Sports media,
+    clubs, schools and e-sports organizers use it, because it shows at a glance who
+    met whom, how each match ended and which way the champion took.
+aliases:
+  en:
+  - bracket-tournament
+  - bracket tournament
+  - bracket tournament
+  es:
+  - bracket-tournament
+  - bracket tournament
+  - bracket tournament
+use_when:
+  en:
+  - A tournament bracket shows a knockout competition from the first round to the
+    final. Every match is a pair of slots with names and scores, and right-angled
+    lines lead each winner to the next match unt
+  es:
+  - A tournament bracket shows a knockout competition from the first round to the
+    final. Every match is a pair of slots with names and scores, and right-angled
+    lines lead each winner to the next match unt
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Publishing the results of a cup or a play-off in a sports report
+  - Showing the course of an e-sports or chess event to its audience
+  - Announcing the results of a school contest in debating, spelling or robotics
+  - Letting an audience choose a favorite, such as a soup or a mascot, in a series
+    of votes between two candidates
+  es:
+  - Publishing the results of a cup or a play-off in a sports report
+  - Showing the course of an e-sports or chess event to its audience
+  - Announcing the results of a school contest in debating, spelling or robotics
+  - Letting an audience choose a favorite, such as a soup or a mascot, in a series
+    of votes between two candidates
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - dendrogram
+  data_type:
+  - hierarchical
+  - categorical
+  - paired
+  - discrete
+  domain:
+  - sports
+  - education
+  - general
+  features:
+  - annotated
+  - highlighted
+  - stepwise
+  - comparison
+keywords:
+  en:
+  - bracket
+  - tournament
+  - dendrogram
+  - hierarchical
+  - categorical
+  - paired
+  - discrete
+  - sports
+  - education
+  - general
+  - annotated
+  - highlighted
+  - stepwise
+  - comparison
+  es:
+  - bracket
+  - tournament
+  - dendrogram
+  - jerárquico
+  - categórico
+  - paired
+  - discreto
+  - sports
+  - education
+  - general
+  - annotated
+  - highlighted
+  - stepwise
+  - comparación
+implementations:
+  javascript:
+    chartjs: plots/bracket-tournament/implementations/javascript/chartjs.js
+    d3: plots/bracket-tournament/implementations/javascript/d3.js
+    echarts: plots/bracket-tournament/implementations/javascript/echarts.js
+    highcharts: plots/bracket-tournament/implementations/javascript/highcharts.js
+    muix: plots/bracket-tournament/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/bracket-tournament/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/bracket-tournament/implementations/python/.gitkeep
+    altair: plots/bracket-tournament/implementations/python/altair.py
+    bokeh: plots/bracket-tournament/implementations/python/bokeh.py
+    letsplot: plots/bracket-tournament/implementations/python/letsplot.py
+    matplotlib: plots/bracket-tournament/implementations/python/matplotlib.py
+    plotly: plots/bracket-tournament/implementations/python/plotly.py
+    plotnine: plots/bracket-tournament/implementations/python/plotnine.py
+    pygal: plots/bracket-tournament/implementations/python/pygal.py
+    seaborn: plots/bracket-tournament/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/bracket-tournament/implementations/r/ggplot2.R
+notes:
+- Each match is two slots of equal size, one directly above the other and touching
+  or separated by a thin rule. Names are aligned on one side of the slot and scores
+  on the other, and neither is cut off; all slots in the bracket have the same width,
+  wide enough for the longest name
+- Where the data has seeds, each slot shows its seed as a small number before the
+  name; where it has none, no seed is shown
+- 'The winner of a match appears in the next round: matches 1 and 2 feed match 1,
+  matches 3 and 4 feed match 2, and so on, and the winner of the odd-numbered match
+  takes the upper slot'
+source: anyplot
+anyplot_updated: '2026-12-23T06:54:10Z'

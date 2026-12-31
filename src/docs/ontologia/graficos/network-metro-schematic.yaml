@@ -1,0 +1,138 @@
+entity_type: ChartType
+id: network-metro-schematic
+name:
+  en: Schematic Metro Map with Lines and Interchanges
+  es: Grafo de Red
+description:
+  en: A schematic metro map draws each transit line as one colored path through its
+    named stations and marks every station where passengers can change lines with
+    a special interchange symbol. It gives up true distances and directions for an
+    even grid of horizontal, vertical and 45-degree segments, so the order of stops
+    and the places to change are easy to follow. Transport operators, tourist offices
+    and city planners use it to show how to get around a network at a glance.
+  es: A schematic metro map draws each transit line as one colored path through its
+    named stations and marks every station where passengers can change lines with
+    a special interchange symbol. It gives up true distances and directions for an
+    even grid of horizontal, vertical and 45-degree segments, so the order of stops
+    and the places to change are easy to follow. Transport operators, tourist offices
+    and city planners use it to show how to get around a network at a glance.
+aliases:
+  en:
+  - network-metro-schematic
+  - network metro schematic
+  - network graph
+  es:
+  - network-metro-schematic
+  - network metro schematic
+  - grafo de red
+use_when:
+  en:
+  - A schematic metro map draws each transit line as one colored path through its
+    named stations and marks every station where passengers can change lines with
+    a special interchange symbol. It gives up tr
+  es:
+  - A schematic metro map draws each transit line as one colored path through its
+    named stations and marks every station where passengers can change lines with
+    a special interchange symbol. It gives up tr
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Showing passengers a metro, tram or bus network with its lines, stops and interchanges
+  - Comparing planned line extensions against the existing network
+  - Drawing a study plan, a project roadmap or a trail network in metro map style
+  es:
+  - Showing passengers a metro, tram or bus network with its lines, stops and interchanges
+  - Comparing planned line extensions against the existing network
+  - Drawing a study plan, a project roadmap or a trail network in metro map style
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - network
+  - line
+  data_type:
+  - network
+  - spatial
+  - categorical
+  - ordinal
+  domain:
+  - transportation
+  - infrastructure
+  - general
+  features:
+  - multi
+  - annotated
+  - color-mapped
+  - static
+keywords:
+  en:
+  - network graph
+  - metro
+  - schematic
+  - network
+  - line
+  - spatial
+  - categorical
+  - ordinal
+  - transportation
+  - infrastructure
+  - general
+  - multi
+  - annotated
+  - color-mapped
+  - static
+  es:
+  - grafo de red
+  - metro
+  - schematic
+  - red
+  - line
+  - spatial
+  - categórico
+  - ordinal
+  - transportation
+  - infrastructure
+  - general
+  - multi
+  - annotated
+  - color-mapped
+  - static
+implementations:
+  javascript:
+    chartjs: plots/network-metro-schematic/implementations/javascript/chartjs.js
+    d3: plots/network-metro-schematic/implementations/javascript/d3.js
+    echarts: plots/network-metro-schematic/implementations/javascript/echarts.js
+    highcharts: plots/network-metro-schematic/implementations/javascript/highcharts.js
+    muix: plots/network-metro-schematic/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/network-metro-schematic/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/network-metro-schematic/implementations/python/.gitkeep
+    altair: plots/network-metro-schematic/implementations/python/altair.py
+    bokeh: plots/network-metro-schematic/implementations/python/bokeh.py
+    letsplot: plots/network-metro-schematic/implementations/python/letsplot.py
+    matplotlib: plots/network-metro-schematic/implementations/python/matplotlib.py
+    plotly: plots/network-metro-schematic/implementations/python/plotly.py
+    plotnine: plots/network-metro-schematic/implementations/python/plotnine.py
+    pygal: plots/network-metro-schematic/implementations/python/pygal.py
+    seaborn: plots/network-metro-schematic/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/network-metro-schematic/implementations/r/ggplot2.R
+notes:
+- 'Every segment runs horizontally, vertically or at 45 degrees: its x and y steps
+  are equal in size, or one of them is zero'
+- Each line is one continuous path in stop order, with roughly even station spacing
+  and no arrows or times
+- 'Lines on a shared track have equal coordinates; shift them at right angles to the
+  track so they run side by side as parallel strokes, in an order without needless
+  crossings: a line that joins and leaves the track on the same side runs on that
+  side'
+source: anyplot
+anyplot_updated: null

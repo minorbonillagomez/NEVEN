@@ -1,0 +1,154 @@
+entity_type: ChartType
+id: curve-hype-maturity
+name:
+  en: Technology Hype Curve with Maturity Phases
+  es: Curve Hype Maturity
+description:
+  en: 'A hype curve shows how expectations of a new technology change over time: they
+    shoot up to a peak, drop into a trough and then climb slowly to a lasting plateau.
+    Technologies sit on this fixed curve as labeled points placed by their maturity,
+    and each marker''s color and shape show how many years the technology still needs
+    to reach the plateau. Strategy teams, research planners and teachers use it to
+    discuss when to try, wait for or adopt something new. The chart pictures judgments,
+    not measurements: the curve is a drawn idea, and only the order of the technologies
+    along it and their year classes carry information.'
+  es: 'A hype curve shows how expectations of a new technology change over time: they
+    shoot up to a peak, drop into a trough and then climb slowly to a lasting plateau.
+    Technologies sit on this fixed curve as labeled points placed by their maturity,
+    and each marker''s color and shape show how many years the technology still needs
+    to reach the plateau. Strategy teams, research planners and teachers use it to
+    discuss when to try, wait for or adopt something new. The chart pictures judgments,
+    not measurements: the curve is a drawn idea, and only the order of the technologies
+    along it and their year classes carry information.'
+aliases:
+  en:
+  - curve-hype-maturity
+  - curve hype maturity
+  - curve hype maturity
+  es:
+  - curve-hype-maturity
+  - curve hype maturity
+  - curve hype maturity
+use_when:
+  en:
+  - 'A hype curve shows how expectations of a new technology change over time: they
+    shoot up to a peak, drop into a trough and then climb slowly to a lasting plateau.
+    Technologies sit on this fixed curve a'
+  es:
+  - 'A hype curve shows how expectations of a new technology change over time: they
+    shoot up to a peak, drop into a trough and then climb slowly to a lasting plateau.
+    Technologies sit on this fixed curve a'
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Deciding in a strategy workshop which technologies a company tests now and which
+    it leaves for later
+  - Summarizing how mature the new methods of one field are, for example in medical
+    imaging, energy storage or crop farming
+  - Teaching in a course on innovation why early enthusiasm is often followed by disappointment
+  es:
+  - Deciding in a strategy workshop which technologies a company tests now and which
+    it leaves for later
+  - Summarizing how mature the new methods of one field are, for example in medical
+    imaging, energy storage or crop farming
+  - Teaching in a course on innovation why early enthusiasm is often followed by disappointment
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - line
+  - scatter
+  data_type:
+  - categorical
+  - ordinal
+  - text
+  domain:
+  - technology
+  - business
+  - research
+  - education
+  features:
+  - annotated
+  - color-mapped
+  - conceptual
+  - temporal
+keywords:
+  en:
+  - curve
+  - hype
+  - maturity
+  - line
+  - scatter
+  - categorical
+  - ordinal
+  - text
+  - technology
+  - business
+  - research
+  - education
+  - annotated
+  - color-mapped
+  - conceptual
+  - temporal
+  es:
+  - curve
+  - hype
+  - maturity
+  - line
+  - scatter
+  - categórico
+  - ordinal
+  - texto
+  - technology
+  - negocios
+  - research
+  - education
+  - annotated
+  - color-mapped
+  - conceptual
+  - temporal
+implementations:
+  javascript:
+    chartjs: plots/curve-hype-maturity/implementations/javascript/chartjs.js
+    d3: plots/curve-hype-maturity/implementations/javascript/d3.js
+    echarts: plots/curve-hype-maturity/implementations/javascript/echarts.js
+    highcharts: plots/curve-hype-maturity/implementations/javascript/highcharts.js
+    muix: plots/curve-hype-maturity/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/curve-hype-maturity/implementations/julia/makie.jl
+  python:
+    altair: plots/curve-hype-maturity/implementations/python/altair.py
+    bokeh: plots/curve-hype-maturity/implementations/python/bokeh.py
+    letsplot: plots/curve-hype-maturity/implementations/python/letsplot.py
+    matplotlib: plots/curve-hype-maturity/implementations/python/matplotlib.py
+    plotly: plots/curve-hype-maturity/implementations/python/plotly.py
+    plotnine: plots/curve-hype-maturity/implementations/python/plotnine.py
+    pygal: plots/curve-hype-maturity/implementations/python/pygal.py
+    seaborn: plots/curve-hype-maturity/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/curve-hype-maturity/implementations/r/ggplot2.R
+notes:
+- The curve is one smooth line that fills the time axis from end to end, apart from
+  a small margin; it starts low, rises steeply to a single peak, falls to a single
+  trough, then rises more gently and levels off. The plateau is higher than the trough
+  and lower than the peak, and the curve has no other bumps. Any formula that gives
+  this shape is fine, for example a narrow bell for the peak added to a slow logistic
+  rise for the plateau
+- The curve is drawn in one of the theme's text inks or the `muted` anchor, not in
+  a palette hue, because color carries the year class only
+- 'Five phases are named below the time axis, in this order and with these words:
+  Trigger, Peak, Trough, Recovery, Plateau. Each name sits centered under its phase,
+  in one row between the axis and the axis title "Time". Four thin vertical lines
+  in the `muted` anchor mark the limits between the phases, run the height of the
+  plot area and lie behind the curve and the markers. The highest point of the curve
+  lies inside the Peak phase and the lowest point after it inside the Trough phase,
+  and the curve levels off inside the Plateau phase'
+source: anyplot
+anyplot_updated: null

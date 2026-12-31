@@ -1,0 +1,143 @@
+entity_type: ChartType
+id: density-normal-shaded
+name:
+  en: Normal Distribution Curve with Shaded Probability Region
+  es: Gráfico de Densidad
+description:
+  en: The theoretical bell curve of a normal distribution, drawn from its density
+    formula, with one tail, both tails or a central interval shaded and the shaded
+    probability written on the plot. It shows a probability as an area under the curve,
+    so statistics teachers, students and quality engineers use it to explain hypothesis
+    tests, critical values and the 68-95-99.7 rule. Unlike a kernel density plot of
+    observations, the curve here is exact and the shaded area is the message.
+  es: The theoretical bell curve of a normal distribution, drawn from its density
+    formula, with one tail, both tails or a central interval shaded and the shaded
+    probability written on the plot. It shows a probability as an area under the curve,
+    so statistics teachers, students and quality engineers use it to explain hypothesis
+    tests, critical values and the 68-95-99.7 rule. Unlike a kernel density plot of
+    observations, the curve here is exact and the shaded area is the message.
+aliases:
+  en:
+  - density-normal-shaded
+  - density normal shaded
+  - density plot
+  es:
+  - density-normal-shaded
+  - density normal shaded
+  - gráfico de densidad
+use_when:
+  en:
+  - The theoretical bell curve of a normal distribution, drawn from its density formula,
+    with one tail, both tails or a central interval shaded and the shaded probability
+    written on the plot. It shows a p
+  es:
+  - The theoretical bell curve of a normal distribution, drawn from its density formula,
+    with one tail, both tails or a central interval shaded and the shaded probability
+    written on the plot. It shows a p
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Showing the rejection region of a two-sided hypothesis test at a 5% significance
+    level, with both tails beyond the critical values ±1.96 shaded
+  - Teaching which share of values lies within one, two or three standard deviations
+    of the mean (the 68-95-99.7 rule)
+  - Estimating which share of a normally distributed part length exceeds an upper
+    specification limit, for example the share of values above 130 for mean 100 and
+    standard deviation 15
+  es:
+  - Showing the rejection region of a two-sided hypothesis test at a 5% significance
+    level, with both tails beyond the critical values ±1.96 shaded
+  - Teaching which share of values lies within one, two or three standard deviations
+    of the mean (the 68-95-99.7 rule)
+  - Estimating which share of a normally distributed part length exceeds an upper
+    specification limit, for example the share of values above 130 for mean 100 and
+    standard deviation 15
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - density
+  - area
+  data_type:
+  - numeric
+  - continuous
+  - probability
+  domain:
+  - statistics
+  - education
+  - engineering
+  features:
+  - annotated
+  - distribution
+  - threshold
+  - highlighted
+keywords:
+  en:
+  - density plot
+  - normal
+  - shaded
+  - density
+  - area
+  - numeric
+  - continuous
+  - probability
+  - statistics
+  - education
+  - engineering
+  - annotated
+  - distribution
+  - threshold
+  - highlighted
+  es:
+  - gráfico de densidad
+  - normal
+  - shaded
+  - density
+  - area
+  - numérico
+  - continuo
+  - probability
+  - estadística
+  - education
+  - ingeniería
+  - annotated
+  - distribución
+  - threshold
+  - highlighted
+implementations:
+  javascript:
+    chartjs: plots/density-normal-shaded/implementations/javascript/chartjs.js
+    d3: plots/density-normal-shaded/implementations/javascript/d3.js
+    echarts: plots/density-normal-shaded/implementations/javascript/echarts.js
+    highcharts: plots/density-normal-shaded/implementations/javascript/highcharts.js
+    muix: plots/density-normal-shaded/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/density-normal-shaded/implementations/julia/makie.jl
+  python:
+    altair: plots/density-normal-shaded/implementations/python/altair.py
+    bokeh: plots/density-normal-shaded/implementations/python/bokeh.py
+    letsplot: plots/density-normal-shaded/implementations/python/letsplot.py
+    matplotlib: plots/density-normal-shaded/implementations/python/matplotlib.py
+    plotly: plots/density-normal-shaded/implementations/python/plotly.py
+    plotnine: plots/density-normal-shaded/implementations/python/plotnine.py
+    pygal: plots/density-normal-shaded/implementations/python/pygal.py
+    seaborn: plots/density-normal-shaded/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/density-normal-shaded/implementations/r/ggplot2.R
+notes:
+- The fill reaches from the curve down to zero and starts exactly at the cut-off,
+  with no gap or overshoot
+- Two shaded tails are filled separately, with no fill of the same color in the region
+  between them
+- The printed probability is calculated from the distribution's cumulative distribution
+  function and equals the shaded area, including the part of a tail beyond the end
+  of the axis; for two tails, the text says whether it means each tail or both together
+source: anyplot
+anyplot_updated: null

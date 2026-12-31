@@ -1,0 +1,133 @@
+entity_type: ChartType
+id: ridgeline-terrain-map
+name:
+  en: Ridge Map of Terrain from Stacked Elevation Profiles
+  es: Gráfico de Crestas
+description:
+  en: A ridge map draws terrain with lines only. Each row of an elevation grid is
+    one west-to-east profile, placed on the page at its north-to-south position and
+    raised by its elevation, so mountains appear as overlapping ridges. Each profile
+    is filled down to its baseline with the page color, so a nearer ridge hides the
+    terrain behind it, as in the Joy Division "Unknown Pleasures" style. Hikers, cartographers
+    and poster makers use it to show a landscape without colors, contour lines or
+    shading.
+  es: A ridge map draws terrain with lines only. Each row of an elevation grid is
+    one west-to-east profile, placed on the page at its north-to-south position and
+    raised by its elevation, so mountains appear as overlapping ridges. Each profile
+    is filled down to its baseline with the page color, so a nearer ridge hides the
+    terrain behind it, as in the Joy Division "Unknown Pleasures" style. Hikers, cartographers
+    and poster makers use it to show a landscape without colors, contour lines or
+    shading.
+aliases:
+  en:
+  - ridgeline-terrain-map
+  - ridgeline terrain map
+  - ridgeline plot
+  es:
+  - ridgeline-terrain-map
+  - ridgeline terrain map
+  - gráfico de crestas
+use_when:
+  en:
+  - A ridge map draws terrain with lines only. Each row of an elevation grid is one
+    west-to-east profile, placed on the page at its north-to-south position and raised
+    by its elevation, so mountains appear
+  es:
+  - A ridge map draws terrain with lines only. Each row of an elevation grid is one
+    west-to-east profile, placed on the page at its north-to-south position and raised
+    by its elevation, so mountains appear
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Designing a poster of a mountain range, a national park or an island
+  - Showing relief in a hiking guide or an exhibition
+  - Teaching how parallel terrain profiles add up to a landscape
+  es:
+  - Designing a poster of a mountain range, a national park or an island
+  - Showing relief in a hiking guide or an exhibition
+  - Teaching how parallel terrain profiles add up to a landscape
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - line
+  - map
+  data_type:
+  - numeric
+  - continuous
+  - spatial
+  domain:
+  - geology
+  - environment
+  - education
+  features:
+  - multi
+  - overlay
+  - printable
+keywords:
+  en:
+  - ridgeline plot
+  - terrain
+  - map
+  - line
+  - numeric
+  - continuous
+  - spatial
+  - geology
+  - environment
+  - education
+  - multi
+  - overlay
+  - printable
+  es:
+  - gráfico de crestas
+  - terrain
+  - mapa
+  - line
+  - map
+  - numérico
+  - continuo
+  - spatial
+  - geology
+  - environment
+  - education
+  - multi
+  - overlay
+  - printable
+implementations:
+  javascript:
+    chartjs: plots/ridgeline-terrain-map/implementations/javascript/chartjs.js
+    d3: plots/ridgeline-terrain-map/implementations/javascript/d3.js
+    echarts: plots/ridgeline-terrain-map/implementations/javascript/echarts.js
+    highcharts: plots/ridgeline-terrain-map/implementations/javascript/highcharts.js
+    muix: plots/ridgeline-terrain-map/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/ridgeline-terrain-map/implementations/julia/makie.jl
+  python:
+    altair: plots/ridgeline-terrain-map/implementations/python/altair.py
+    bokeh: plots/ridgeline-terrain-map/implementations/python/bokeh.py
+    letsplot: plots/ridgeline-terrain-map/implementations/python/letsplot.py
+    matplotlib: plots/ridgeline-terrain-map/implementations/python/matplotlib.py
+    plotly: plots/ridgeline-terrain-map/implementations/python/plotly.py
+    plotnine: plots/ridgeline-terrain-map/implementations/python/plotnine.py
+    pygal: plots/ridgeline-terrain-map/implementations/python/pygal.py
+    seaborn: plots/ridgeline-terrain-map/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/ridgeline-terrain-map/implementations/r/ggplot2.R
+notes:
+- Use an invented landscape computed in the code, with no download, and state on the
+  chart in a few words that the landscape is invented
+- The baseline of each profile (elevation 0) sits at its `y_km` on the page, and all
+  profiles share one height scale
+- Draw the profiles from north to south, and fill each one from its line down to its
+  baseline with the page color, so a nearer (more southern) ridge hides what lies
+  behind it
+source: anyplot
+anyplot_updated: null

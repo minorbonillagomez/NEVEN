@@ -1,0 +1,140 @@
+entity_type: ChartType
+id: mindmap-basic
+name:
+  en: Mind Map with Colored Branches
+  es: Mindmap Basic Básico
+description:
+  en: A mind map puts one central topic in the middle and lets its main branches grow
+    out to the left and to the right, each splitting into finer ideas. Every main
+    branch has its own color for its whole subtree, and its lines are curved and get
+    thinner toward the outside, so depth reads from line width as well as from distance
+    to the center. It shows at a glance which themes belong to a topic and how each
+    of them breaks down into keywords.
+  es: A mind map puts one central topic in the middle and lets its main branches grow
+    out to the left and to the right, each splitting into finer ideas. Every main
+    branch has its own color for its whole subtree, and its lines are curved and get
+    thinner toward the outside, so depth reads from line width as well as from distance
+    to the center. It shows at a glance which themes belong to a topic and how each
+    of them breaks down into keywords.
+aliases:
+  en:
+  - mindmap-basic
+  - mindmap basic
+  - basic mindmap basic
+  es:
+  - mindmap-basic
+  - mindmap basic
+  - mindmap basic básico
+use_when:
+  en:
+  - A mind map puts one central topic in the middle and lets its main branches grow
+    out to the left and to the right, each splitting into finer ideas. Every main
+    branch has its own color for its whole sub
+  es:
+  - A mind map puts one central topic in the middle and lets its main branches grow
+    out to the left and to the right, each splitting into finer ideas. Every main
+    branch has its own color for its whole sub
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Collecting and sorting ideas in a team before planning a project, such as the
+    themes and tasks of a product launch
+  - Summarizing a textbook chapter or preparing the outline of an essay at school
+    or university
+  - Giving an audience the outline of a talk on a single slide, with one branch per
+    section
+  es:
+  - Collecting and sorting ideas in a team before planning a project, such as the
+    themes and tasks of a product launch
+  - Summarizing a textbook chapter or preparing the outline of an essay at school
+    or university
+  - Giving an audience the outline of a talk on a single slide, with one branch per
+    section
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - network
+  data_type:
+  - hierarchical
+  - text
+  - categorical
+  domain:
+  - general
+  - education
+  - business
+  features:
+  - basic
+  - color-mapped
+  - radial
+  - annotated
+keywords:
+  en:
+  - mindmap
+  - basic
+  - network
+  - hierarchical
+  - text
+  - categorical
+  - general
+  - education
+  - business
+  - color-mapped
+  - radial
+  - annotated
+  es:
+  - mindmap
+  - básico
+  - red
+  - jerárquico
+  - texto
+  - categórico
+  - general
+  - education
+  - negocios
+  - basic
+  - color-mapped
+  - radial
+  - annotated
+implementations:
+  javascript:
+    chartjs: plots/mindmap-basic/implementations/javascript/chartjs.js
+    d3: plots/mindmap-basic/implementations/javascript/d3.js
+    echarts: plots/mindmap-basic/implementations/javascript/echarts.js
+    highcharts: plots/mindmap-basic/implementations/javascript/highcharts.js
+    muix: plots/mindmap-basic/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/mindmap-basic/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/mindmap-basic/implementations/python/.gitkeep
+    altair: plots/mindmap-basic/implementations/python/altair.py
+    bokeh: plots/mindmap-basic/implementations/python/bokeh.py
+    letsplot: plots/mindmap-basic/implementations/python/letsplot.py
+    matplotlib: plots/mindmap-basic/implementations/python/matplotlib.py
+    plotly: plots/mindmap-basic/implementations/python/plotly.py
+    plotnine: plots/mindmap-basic/implementations/python/plotnine.py
+    pygal: plots/mindmap-basic/implementations/python/pygal.py
+    seaborn: plots/mindmap-basic/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/mindmap-basic/implementations/r/ggplot2.R
+notes:
+- Each idea truly belongs under its parent, for example as a part, aspect, step, example
+  or detail, and fits the ideas beside it. In a map about restoring a wetland, "Clear
+  ditches" is wrong beside "Raise water table", because cleared ditches drain the
+  land
+- The number of main branches is split as evenly as possible between the left and
+  the right side of the central topic; ideas keep their `sibling_order` within their
+  parent where it is given. The main branches may run clockwise around the center,
+  run from top to bottom on each side, or alternate between the sides
+- Each main branch keeps one color for its whole subtree, the colors are clearly distinct
+  from each other, and the central topic stands out from all of them, for example
+  as a larger node in the neutral text color
+source: anyplot
+anyplot_updated: null

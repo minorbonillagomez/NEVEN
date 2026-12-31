@@ -1,0 +1,145 @@
+entity_type: ChartType
+id: pie-breakout-bar
+name:
+  en: Bar of Pie Chart with the Small Slices Broken Out into a Stacked Bar
+  es: Gráfico Circular
+description:
+  en: A pie chart that merges its smallest categories into one slice, with a stacked
+    bar beside the pie that splits this slice back into those categories. Two thin
+    connector lines join the merged slice to the bar, and the bar is drawn at a larger
+    scale than the pie, so the small shares become readable without a crowd of thin
+    slivers. Authors of business and public reports use it when a few large and several
+    small shares of one whole must all stay readable.
+  es: A pie chart that merges its smallest categories into one slice, with a stacked
+    bar beside the pie that splits this slice back into those categories. Two thin
+    connector lines join the merged slice to the bar, and the bar is drawn at a larger
+    scale than the pie, so the small shares become readable without a crowd of thin
+    slivers. Authors of business and public reports use it when a few large and several
+    small shares of one whole must all stay readable.
+aliases:
+  en:
+  - pie-breakout-bar
+  - pie breakout bar
+  - pie chart
+  es:
+  - pie-breakout-bar
+  - pie breakout bar
+  - gráfico circular
+use_when:
+  en:
+  - Showing part-to-whole relationships
+  - Displaying composition with few categories (≤6)
+  - Emphasizing proportions
+  es:
+  - Mostrar relaciones parte-todo
+  - Visualizar composición con pocas categorías (≤6)
+  - Enfatizar proporciones
+avoid_when:
+  en:
+  - Many categories (>6)
+  - Comparing values (use bar)
+  es:
+  - Muchas categorías (>6)
+  - Comparar valores (usar barras)
+applications:
+  en:
+  - Annual budget of a sports club, with the small cost items in the bar
+  - Composition of household waste, with the rare materials in the bar
+  - Electricity generation of a region by source, with the minor sources in the bar
+  - Reasons for calls to a service desk, with the rare reasons in the bar
+  es:
+  - Annual budget of a sports club, with the small cost items in the bar
+  - Composition of household waste, with the rare materials in the bar
+  - Electricity generation of a region by source, with the minor sources in the bar
+  - Reasons for calls to a service desk, with the rare reasons in the bar
+data_requirements:
+  min_columns: 2
+  max_columns: null
+  column_types:
+  - categorical
+  - numeric
+  recommended_rows:
+    min: 2
+    max: 10
+tags:
+  plot_type:
+  - pie
+  - bar
+  data_type:
+  - categorical
+  - numeric
+  - compositional
+  domain:
+  - general
+  - business
+  features:
+  - composite
+  - stacked
+  - proportional
+  - drilldown
+  - annotated
+keywords:
+  en:
+  - pie chart
+  - breakout
+  - bar chart
+  - pie
+  - bar
+  - categorical
+  - numeric
+  - compositional
+  - general
+  - business
+  - composite
+  - stacked
+  - proportional
+  - drilldown
+  - annotated
+  es:
+  - gráfico circular
+  - breakout
+  - gráfico de barras
+  - pie
+  - bar
+  - categórico
+  - numérico
+  - compositional
+  - general
+  - negocios
+  - composite
+  - stacked
+  - proportional
+  - drilldown
+  - annotated
+implementations:
+  javascript:
+    chartjs: plots/pie-breakout-bar/implementations/javascript/chartjs.js
+    d3: plots/pie-breakout-bar/implementations/javascript/d3.js
+    echarts: plots/pie-breakout-bar/implementations/javascript/echarts.js
+    highcharts: plots/pie-breakout-bar/implementations/javascript/highcharts.js
+    muix: plots/pie-breakout-bar/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/pie-breakout-bar/implementations/julia/makie.jl
+  python:
+    altair: plots/pie-breakout-bar/implementations/python/altair.py
+    bokeh: plots/pie-breakout-bar/implementations/python/bokeh.py
+    letsplot: plots/pie-breakout-bar/implementations/python/letsplot.py
+    matplotlib: plots/pie-breakout-bar/implementations/python/matplotlib.py
+    plotly: plots/pie-breakout-bar/implementations/python/plotly.py
+    plotnine: plots/pie-breakout-bar/implementations/python/plotnine.py
+    pygal: plots/pie-breakout-bar/implementations/python/pygal.py
+    seaborn: plots/pie-breakout-bar/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/pie-breakout-bar/implementations/r/ggplot2.R
+notes:
+- The bar holds the smallest categories, and no category appears in both parts. If
+  the next category has the same value as the last one moved, it moves too
+- The merged slice equals the sum of the segments in the bar and is labeled as such,
+  for example "Other 14.0%"
+- 'Every label gives the name and the share of the whole pie, also in the bar, so
+  the labels of the segments add up to the label of the merged slice. All labels use
+  the same number of decimals: whole percents only where they add up (the segments
+  to the merged slice, the pie to 100), otherwise one decimal; one decimal is always
+  allowed. A difference that remains in the last place is rounding and not an error'
+source: anyplot
+anyplot_updated: null

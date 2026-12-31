@@ -1,0 +1,149 @@
+entity_type: ChartType
+id: area-snowpack-layers
+name:
+  en: Snowpack Layer Evolution over a Winter by Grain Type
+  es: Gráfico de Área
+description:
+  en: For one place, the chart puts the date on the x-axis and the height above the
+    ground on the y-axis. Each date is drawn as a stack of the snow layers lying there
+    that day, colored by grain type, and the top of the stack is the snow height.
+    Each snowfall adds a layer on top. Layers thin as the snow settles, are buried
+    by later snowfalls and melt from the top in spring, so you can follow a single
+    layer through the whole winter. Avalanche forecasters, snow researchers and ski
+    area teams use the chart to see when a weak layer formed and how deep it is buried
+    now.
+  es: For one place, the chart puts the date on the x-axis and the height above the
+    ground on the y-axis. Each date is drawn as a stack of the snow layers lying there
+    that day, colored by grain type, and the top of the stack is the snow height.
+    Each snowfall adds a layer on top. Layers thin as the snow settles, are buried
+    by later snowfalls and melt from the top in spring, so you can follow a single
+    layer through the whole winter. Avalanche forecasters, snow researchers and ski
+    area teams use the chart to see when a weak layer formed and how deep it is buried
+    now.
+aliases:
+  en:
+  - area-snowpack-layers
+  - area snowpack layers
+  - area chart
+  es:
+  - area-snowpack-layers
+  - area snowpack layers
+  - gráfico de área
+use_when:
+  en:
+  - For one place, the chart puts the date on the x-axis and the height above the
+    ground on the y-axis. Each date is drawn as a stack of the snow layers lying there
+    that day, colored by grain type, and th
+  es:
+  - For one place, the chart puts the date on the x-axis and the height above the
+    ground on the y-axis. Each date is drawn as a stack of the snow layers lying there
+    that day, colored by grain type, and th
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Following a buried weak layer of surface hoar at an avalanche warning service,
+    from the day it was buried until it lies deep in the snowpack
+  - Comparing a snowpack simulation with the snow pits that observers dig during the
+    winter
+  - Judging in a ski area how fast the base settles and when it starts to melt
+  - Showing in a hydrology course how a snowpack builds up and turns into meltwater
+  es:
+  - Following a buried weak layer of surface hoar at an avalanche warning service,
+    from the day it was buried until it lies deep in the snowpack
+  - Comparing a snowpack simulation with the snow pits that observers dig during the
+    winter
+  - Judging in a ski area how fast the base settles and when it starts to melt
+  - Showing in a hydrology course how a snowpack builds up and turns into meltwater
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - area
+  data_type:
+  - timeseries
+  - categorical
+  - numeric
+  domain:
+  - science
+  - meteorology
+  - environment
+  features:
+  - stacked
+  - temporal
+  - color-mapped
+  - annotated
+keywords:
+  en:
+  - area chart
+  - snowpack
+  - layers
+  - area
+  - timeseries
+  - categorical
+  - numeric
+  - science
+  - meteorology
+  - environment
+  - stacked
+  - temporal
+  - color-mapped
+  - annotated
+  es:
+  - gráfico de área
+  - snowpack
+  - layers
+  - area
+  - timeseries
+  - categórico
+  - numérico
+  - ciencia
+  - meteorology
+  - environment
+  - stacked
+  - temporal
+  - color-mapped
+  - annotated
+implementations:
+  javascript:
+    chartjs: plots/area-snowpack-layers/implementations/javascript/chartjs.js
+    d3: plots/area-snowpack-layers/implementations/javascript/d3.js
+    echarts: plots/area-snowpack-layers/implementations/javascript/echarts.js
+    highcharts: plots/area-snowpack-layers/implementations/javascript/highcharts.js
+    muix: plots/area-snowpack-layers/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/area-snowpack-layers/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/area-snowpack-layers/implementations/python/.gitkeep
+    altair: plots/area-snowpack-layers/implementations/python/altair.py
+    bokeh: plots/area-snowpack-layers/implementations/python/bokeh.py
+    letsplot: plots/area-snowpack-layers/implementations/python/letsplot.py
+    matplotlib: plots/area-snowpack-layers/implementations/python/matplotlib.py
+    plotly: plots/area-snowpack-layers/implementations/python/plotly.py
+    plotnine: plots/area-snowpack-layers/implementations/python/plotnine.py
+    pygal: plots/area-snowpack-layers/implementations/python/pygal.py
+    seaborn: plots/area-snowpack-layers/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/area-snowpack-layers/implementations/r/ggplot2.R
+notes:
+- Generate the data from a small snowpack model rather than drawing the edges by hand.
+  Each layer has a mass per area from its snowfall and a density that rises as it
+  settles. Its thickness is the mass divided by the density, and the layers are stacked
+  from the ground in the order they formed. Fresh snow settles fastest and old layers
+  slowly. As a guide, snow has about 50 to 150 kg/m³ on the day it falls, old dry
+  snow 200 to 450, depth hoar often only 200 to 350, and wet spring snow up to 550.
+- On every date the layers fill the height from the ground to the snow surface with
+  no gaps and no overlaps. The upper edge of the highest layer is the snow height
+  and is drawn as a clear outline in the neutral ink color on the top edge of the
+  stack.
+- The same layer on neighboring dates forms one continuous band with no seams between
+  the dates. Layers never change their order, and a new layer only starts on top of
+  the stack.
+source: anyplot
+anyplot_updated: null

@@ -1,0 +1,150 @@
+entity_type: ChartType
+id: sequence-diagram-uml
+name:
+  en: Sequence Diagram with Lifelines, Messages and Activation Bars (UML)
+  es: Sequence Diagram Uml
+description:
+  en: A sequence diagram shows how several participants work through one task together.
+    Every participant has a vertical dashed lifeline under a name box, the messages
+    between them are horizontal arrows in time order from top to bottom, and slim
+    activation bars show who is busy at each step. Software engineers, API authors
+    and system designers use it to document one run of a process, because it shows
+    who calls whom, in which order, and who waits for an answer. The notation comes
+    from the Unified Modeling Language (UML).
+  es: A sequence diagram shows how several participants work through one task together.
+    Every participant has a vertical dashed lifeline under a name box, the messages
+    between them are horizontal arrows in time order from top to bottom, and slim
+    activation bars show who is busy at each step. Software engineers, API authors
+    and system designers use it to document one run of a process, because it shows
+    who calls whom, in which order, and who waits for an answer. The notation comes
+    from the Unified Modeling Language (UML).
+aliases:
+  en:
+  - sequence-diagram-uml
+  - sequence diagram uml
+  - sequence diagram uml
+  es:
+  - sequence-diagram-uml
+  - sequence diagram uml
+  - sequence diagram uml
+use_when:
+  en:
+  - 'A sequence diagram shows how several participants work through one task together.
+    Every participant has a vertical dashed lifeline under a name box, the messages
+    between them are horizontal arrows in '
+  es:
+  - 'A sequence diagram shows how several participants work through one task together.
+    Every participant has a vertical dashed lifeline under a name box, the messages
+    between them are horizontal arrows in '
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Documenting how the services of a web application handle one request, such as
+    a login or an order
+  - Explaining a protocol step by step, for example a card payment between terminal,
+    shop and bank
+  - Agreeing how devices work together, such as the key, control unit and door locks
+    of a car
+  - Describing who informs whom in a clinic when a ward orders a lab test
+  es:
+  - Documenting how the services of a web application handle one request, such as
+    a login or an order
+  - Explaining a protocol step by step, for example a card payment between terminal,
+    shop and bank
+  - Agreeing how devices work together, such as the key, control unit and door locks
+    of a car
+  - Describing who informs whom in a clinic when a ward orders a lab test
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - network
+  data_type:
+  - relational
+  - directional
+  - categorical
+  - ordinal
+  - text
+  domain:
+  - technology
+  - engineering
+  - healthcare
+  features:
+  - annotated
+  - temporal
+  - uml
+keywords:
+  en:
+  - sequence
+  - diagram
+  - uml
+  - network
+  - relational
+  - directional
+  - categorical
+  - ordinal
+  - text
+  - technology
+  - engineering
+  - healthcare
+  - annotated
+  - temporal
+  es:
+  - sequence
+  - diagram
+  - uml
+  - red
+  - relational
+  - directional
+  - categórico
+  - ordinal
+  - texto
+  - technology
+  - ingeniería
+  - healthcare
+  - annotated
+  - temporal
+implementations:
+  javascript:
+    chartjs: plots/sequence-diagram-uml/implementations/javascript/chartjs.js
+    d3: plots/sequence-diagram-uml/implementations/javascript/d3.js
+    echarts: plots/sequence-diagram-uml/implementations/javascript/echarts.js
+    highcharts: plots/sequence-diagram-uml/implementations/javascript/highcharts.js
+    muix: plots/sequence-diagram-uml/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/sequence-diagram-uml/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/sequence-diagram-uml/implementations/python/.gitkeep
+    altair: plots/sequence-diagram-uml/implementations/python/altair.py
+    bokeh: plots/sequence-diagram-uml/implementations/python/bokeh.py
+    letsplot: plots/sequence-diagram-uml/implementations/python/letsplot.py
+    matplotlib: plots/sequence-diagram-uml/implementations/python/matplotlib.py
+    plotly: plots/sequence-diagram-uml/implementations/python/plotly.py
+    plotnine: plots/sequence-diagram-uml/implementations/python/plotnine.py
+    pygal: plots/sequence-diagram-uml/implementations/python/pygal.py
+    seaborn: plots/sequence-diagram-uml/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/sequence-diagram-uml/implementations/r/ggplot2.R
+notes:
+- Each participant's name stands in a box at the top of its dashed lifeline; a copy
+  of the box at the foot of the lifeline is allowed and not required. Participants
+  are ordered from left to right as they first appear in the messages, the sender
+  before the receiver, and the lifelines are evenly spaced and run from the box to
+  below the last step
+- 'Every message has its own height, and the steps are evenly spaced, because they
+  show order and not duration. There is no time axis: no axes, ticks, tick labels
+  or grid, and no axis titles'
+- A call is a solid line with a filled arrowhead, an asynchronous message a solid
+  line with an open arrowhead (two strokes, not a filled triangle), and a reply a
+  dashed line with an open arrowhead. A small key names the three with a short sample
+  of each line and arrowhead; it sits outside the lifelines, for example in a corner
+  beside the last participant or below the diagram
+source: anyplot
+anyplot_updated: '2026-12-23T06:35:58Z'

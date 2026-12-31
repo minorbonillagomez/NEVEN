@@ -1,0 +1,135 @@
+entity_type: ChartType
+id: area-daylight-twilight
+name:
+  en: Daylight and Twilight Chart over the Year
+  es: Gráfico de Área
+description:
+  en: For one place, the chart shows the days of the year on the x-axis and the clock
+    time from 0 to 24 hours on the y-axis, with nested filled bands for night, astronomical
+    twilight, nautical twilight, civil twilight and daylight. Read along a vertical
+    line, it tells when it gets light and dark on that day; read across, it shows
+    how the day lengthens and shortens through the seasons. Hikers, travelers, photographers
+    and sailors use it to see at a glance when there is light to work by.
+  es: For one place, the chart shows the days of the year on the x-axis and the clock
+    time from 0 to 24 hours on the y-axis, with nested filled bands for night, astronomical
+    twilight, nautical twilight, civil twilight and daylight. Read along a vertical
+    line, it tells when it gets light and dark on that day; read across, it shows
+    how the day lengthens and shortens through the seasons. Hikers, travelers, photographers
+    and sailors use it to see at a glance when there is light to work by.
+aliases:
+  en:
+  - area-daylight-twilight
+  - area daylight twilight
+  - area chart
+  es:
+  - area-daylight-twilight
+  - area daylight twilight
+  - gráfico de área
+use_when:
+  en:
+  - For one place, the chart shows the days of the year on the x-axis and the clock
+    time from 0 to 24 hours on the y-axis, with nested filled bands for night, astronomical
+    twilight, nautical twilight, civ
+  es:
+  - For one place, the chart shows the days of the year on the x-axis and the clock
+    time from 0 to 24 hours on the y-axis, with nested filled bands for night, astronomical
+    twilight, nautical twilight, civ
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - 'Planning a long hike or a sailing trip: how many hours of daylight and usable
+    civil twilight a week in May or October offers'
+  - 'Timing photographs at dusk: when the blue hour of civil and nautical twilight
+    starts on a given date'
+  - 'Estimating how long streets need lighting: the hours from civil dusk to civil
+    dawn summed over the year'
+  es:
+  - 'Planning a long hike or a sailing trip: how many hours of daylight and usable
+    civil twilight a week in May or October offers'
+  - 'Timing photographs at dusk: when the blue hour of civil and nautical twilight
+    starts on a given date'
+  - 'Estimating how long streets need lighting: the hours from civil dusk to civil
+    dawn summed over the year'
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - area
+  data_type:
+  - timeseries
+  - datetime
+  domain:
+  - science
+  - environment
+  - general
+  features:
+  - stacked
+  - temporal
+  - color-mapped
+keywords:
+  en:
+  - area chart
+  - daylight
+  - twilight
+  - area
+  - timeseries
+  - datetime
+  - science
+  - environment
+  - general
+  - stacked
+  - temporal
+  - color-mapped
+  es:
+  - gráfico de área
+  - daylight
+  - twilight
+  - area
+  - timeseries
+  - datetime
+  - ciencia
+  - environment
+  - general
+  - stacked
+  - temporal
+  - color-mapped
+implementations:
+  javascript:
+    chartjs: plots/area-daylight-twilight/implementations/javascript/chartjs.js
+    d3: plots/area-daylight-twilight/implementations/javascript/d3.js
+    echarts: plots/area-daylight-twilight/implementations/javascript/echarts.js
+    highcharts: plots/area-daylight-twilight/implementations/javascript/highcharts.js
+    muix: plots/area-daylight-twilight/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/area-daylight-twilight/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/area-daylight-twilight/implementations/python/.gitkeep
+    altair: plots/area-daylight-twilight/implementations/python/altair.py
+    bokeh: plots/area-daylight-twilight/implementations/python/bokeh.py
+    letsplot: plots/area-daylight-twilight/implementations/python/letsplot.py
+    matplotlib: plots/area-daylight-twilight/implementations/python/matplotlib.py
+    plotly: plots/area-daylight-twilight/implementations/python/plotly.py
+    plotnine: plots/area-daylight-twilight/implementations/python/plotnine.py
+    pygal: plots/area-daylight-twilight/implementations/python/pygal.py
+    seaborn: plots/area-daylight-twilight/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/area-daylight-twilight/implementations/r/ggplot2.R
+notes:
+- The twilight borders are the times when the center of the sun is 6, 12 and 18 degrees
+  below the horizon; sunrise and sunset use 0.833 degrees below the horizon, for refraction
+  and the radius of the sun
+- 'The bands are nested, never cross, and run from dark at night to light at midday:
+  night, astronomical, nautical and civil twilight, daylight, then the same twilight
+  bands in reverse order up to night again'
+- Color the bands as ordered steps of one sequential ramp, with night at its dark
+  end and daylight at its light end in both the light and the dark theme, so the nesting
+  reads without the legend; a legend or direct labels name each band
+source: anyplot
+anyplot_updated: null

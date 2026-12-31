@@ -1,0 +1,136 @@
+entity_type: ChartType
+id: dot-stacked
+name:
+  en: Stacked Dot Plot (Wilkinson Dot Plot) for Small Samples
+  es: Dot Stacked Apilado
+description:
+  en: A stacked dot plot shows every observation as one dot above a number line. Equal
+    or similar values are stacked upward from a common baseline, so the stacks take
+    the shape of a histogram while every single case can still be counted. Schools,
+    introductory statistics courses and reports on small samples use it to show the
+    center, the spread, the gaps and the outliers of a distribution.
+  es: A stacked dot plot shows every observation as one dot above a number line. Equal
+    or similar values are stacked upward from a common baseline, so the stacks take
+    the shape of a histogram while every single case can still be counted. Schools,
+    introductory statistics courses and reports on small samples use it to show the
+    center, the spread, the gaps and the outliers of a distribution.
+aliases:
+  en:
+  - dot-stacked
+  - dot stacked
+  - stacked dot stacked
+  es:
+  - dot-stacked
+  - dot stacked
+  - dot stacked apilado
+use_when:
+  en:
+  - A stacked dot plot shows every observation as one dot above a number line. Equal
+    or similar values are stacked upward from a common baseline, so the stacks take
+    the shape of a histogram while every si
+  es:
+  - A stacked dot plot shows every observation as one dot above a number line. Equal
+    or similar values are stacked upward from a common baseline, so the stacks take
+    the shape of a histogram while every si
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Teaching the shape, the center and the outliers of a distribution with data from
+    one school class
+  - Comparing the waiting times of a few dozen patients in two clinics
+  - Reporting the fill weights of a small batch in quality control
+  - Showing the counts from a small biology experiment, such as seeds germinated per
+    tray
+  es:
+  - Teaching the shape, the center and the outliers of a distribution with data from
+    one school class
+  - Comparing the waiting times of a few dozen patients in two clinics
+  - Reporting the fill weights of a small batch in quality control
+  - Showing the counts from a small biology experiment, such as seeds germinated per
+    tray
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - point
+  - histogram
+  data_type:
+  - numeric
+  - univariate
+  - discrete
+  domain:
+  - statistics
+  - education
+  - general
+  features:
+  - distribution
+  - stacked
+  - comparison
+keywords:
+  en:
+  - dot
+  - stacked
+  - point
+  - histogram
+  - numeric
+  - univariate
+  - discrete
+  - statistics
+  - education
+  - general
+  - distribution
+  - comparison
+  es:
+  - dot
+  - apilado
+  - point
+  - histogram
+  - numérico
+  - univariate
+  - discreto
+  - estadística
+  - education
+  - general
+  - distribución
+  - stacked
+  - comparación
+implementations:
+  javascript:
+    chartjs: plots/dot-stacked/implementations/javascript/chartjs.js
+    d3: plots/dot-stacked/implementations/javascript/d3.js
+    echarts: plots/dot-stacked/implementations/javascript/echarts.js
+    highcharts: plots/dot-stacked/implementations/javascript/highcharts.js
+    muix: plots/dot-stacked/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/dot-stacked/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/dot-stacked/implementations/python/.gitkeep
+    altair: plots/dot-stacked/implementations/python/altair.py
+    bokeh: plots/dot-stacked/implementations/python/bokeh.py
+    letsplot: plots/dot-stacked/implementations/python/letsplot.py
+    matplotlib: plots/dot-stacked/implementations/python/matplotlib.py
+    plotly: plots/dot-stacked/implementations/python/plotly.py
+    plotnine: plots/dot-stacked/implementations/python/plotnine.py
+    pygal: plots/dot-stacked/implementations/python/pygal.py
+    seaborn: plots/dot-stacked/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/dot-stacked/implementations/r/ggplot2.R
+notes:
+- One dot is always one observation, so the number of dots equals the number of rows.
+  A short text in the plot says so in the words of the example, such as "One dot is
+  one pupil"
+- All dots are round in the image (not only in data units) and have the same size,
+  also across groups
+- 'The lowest dot of a stack touches the baseline and every further dot touches the
+  one below it, without overlap and without a gap. Touching dots stay countable and
+  do not run together into one area: a thin edge in the page color around each dot
+  does this and does not count as a gap'
+source: anyplot
+anyplot_updated: null

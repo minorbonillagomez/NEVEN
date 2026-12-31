@@ -1,0 +1,136 @@
+entity_type: ChartType
+id: guitar-chord-chart
+name:
+  en: Guitar Chord Diagrams with Finger Positions on a Fretboard Grid
+  es: Guitar Chord Chart
+description:
+  en: 'A guitar chord diagram is a small picture of one section of a guitar neck,
+    usually its upper end: six vertical strings, a few horizontal frets, and dots
+    that show where the fingers press to play one chord. Circles and crosses above
+    the grid mark the strings that ring open or stay silent, and a thick bar marks
+    a barre, where one finger presses several strings at the same fret. Several diagrams
+    of the same size form a chord chart, which guitar players, teachers and authors
+    of song sheets use to learn, compare and write down chords.'
+  es: 'A guitar chord diagram is a small picture of one section of a guitar neck,
+    usually its upper end: six vertical strings, a few horizontal frets, and dots
+    that show where the fingers press to play one chord. Circles and crosses above
+    the grid mark the strings that ring open or stay silent, and a thick bar marks
+    a barre, where one finger presses several strings at the same fret. Several diagrams
+    of the same size form a chord chart, which guitar players, teachers and authors
+    of song sheets use to learn, compare and write down chords.'
+aliases:
+  en:
+  - guitar-chord-chart
+  - guitar chord chart
+  - guitar chord chart
+  es:
+  - guitar-chord-chart
+  - guitar chord chart
+  - guitar chord chart
+use_when:
+  en:
+  - 'A guitar chord diagram is a small picture of one section of a guitar neck, usually
+    its upper end: six vertical strings, a few horizontal frets, and dots that show
+    where the fingers press to play one c'
+  es:
+  - 'A guitar chord diagram is a small picture of one section of a guitar neck, usually
+    its upper end: six vertical strings, a few horizontal frets, and dots that show
+    where the fingers press to play one c'
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Teaching the first open chords in a guitar course
+  - Printing the chords a song needs above its lyrics in a songbook
+  - Making a reference poster of the chords of one key, or of one root note in several
+    qualities
+  - Comparing an open chord with its barre version higher up the neck
+  es:
+  - Teaching the first open chords in a guitar course
+  - Printing the chords a song needs above its lyrics in a songbook
+  - Making a reference poster of the chords of one key, or of one root note in several
+    qualities
+  - Comparing an open chord with its barre version higher up the neck
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - point
+  data_type:
+  - categorical
+  - discrete
+  domain:
+  - music
+  - education
+  features:
+  - faceted
+  - annotated
+  - symbolic
+  - printable
+keywords:
+  en:
+  - guitar
+  - chord diagram
+  - chart
+  - point
+  - categorical
+  - discrete
+  - music
+  - education
+  - faceted
+  - annotated
+  - symbolic
+  - printable
+  es:
+  - guitar
+  - diagrama de cuerdas
+  - chart
+  - point
+  - categórico
+  - discreto
+  - music
+  - education
+  - faceted
+  - annotated
+  - symbolic
+  - printable
+implementations:
+  javascript:
+    chartjs: plots/guitar-chord-chart/implementations/javascript/chartjs.js
+    d3: plots/guitar-chord-chart/implementations/javascript/d3.js
+    echarts: plots/guitar-chord-chart/implementations/javascript/echarts.js
+    highcharts: plots/guitar-chord-chart/implementations/javascript/highcharts.js
+    muix: plots/guitar-chord-chart/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/guitar-chord-chart/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/guitar-chord-chart/implementations/python/.gitkeep
+    altair: plots/guitar-chord-chart/implementations/python/altair.py
+    bokeh: plots/guitar-chord-chart/implementations/python/bokeh.py
+    letsplot: plots/guitar-chord-chart/implementations/python/letsplot.py
+    matplotlib: plots/guitar-chord-chart/implementations/python/matplotlib.py
+    plotly: plots/guitar-chord-chart/implementations/python/plotly.py
+    plotnine: plots/guitar-chord-chart/implementations/python/plotnine.py
+    pygal: plots/guitar-chord-chart/implementations/python/pygal.py
+    seaborn: plots/guitar-chord-chart/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/guitar-chord-chart/implementations/r/ggplot2.R
+notes:
+- 'Draw the chords as a grid of small multiples: every diagram has the same size and
+  the same number of frets, 4 or 5 (the implementation picks one), and its chord name
+  centered above the middle of its six strings, also where a fret number takes room
+  beside the grid'
+- The low E string (6) is the leftmost vertical line and the high E string (1) the
+  rightmost; the six string lines run from the top line of the grid to its bottom
+  fret line, and the fret lines span from string 6 to string 1 and end there
+- A chord whose highest pressed fret fits the grid counted from the nut starts at
+  the nut, drawn as a top line clearly thicker than the fret lines, and the space
+  right below it is fret 1
+source: anyplot
+anyplot_updated: null

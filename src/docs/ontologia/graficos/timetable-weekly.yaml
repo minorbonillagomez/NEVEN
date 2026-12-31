@@ -1,0 +1,135 @@
+entity_type: ChartType
+id: timetable-weekly
+name:
+  en: Weekly Timetable with Event Blocks
+  es: Timetable Weekly
+description:
+  en: A weekly timetable lays out the days of a week as columns and the time of day
+    down a shared vertical axis, with every event drawn as a filled block from its
+    start to its end. It shows at a glance what happens when, how long each event
+    takes and which events run at the same time. Festivals, conferences, hotels with
+    an activity program, tour operators and schools use it to publish and plan their
+    week.
+  es: A weekly timetable lays out the days of a week as columns and the time of day
+    down a shared vertical axis, with every event drawn as a filled block from its
+    start to its end. It shows at a glance what happens when, how long each event
+    takes and which events run at the same time. Festivals, conferences, hotels with
+    an activity program, tour operators and schools use it to publish and plan their
+    week.
+aliases:
+  en:
+  - timetable-weekly
+  - timetable weekly
+  - timetable weekly
+  es:
+  - timetable-weekly
+  - timetable weekly
+  - timetable weekly
+use_when:
+  en:
+  - A weekly timetable lays out the days of a week as columns and the time of day
+    down a shared vertical axis, with every event drawn as a filled block from its
+    start to its end. It shows at a glance what
+  es:
+  - A weekly timetable lays out the days of a week as columns and the time of day
+    down a shared vertical axis, with every event drawn as a filled block from its
+    start to its end. It shows at a glance what
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Publishing the weekly activity program of a hotel or a sports center, with yoga,
+    guided hikes, workshops and evening events
+  - Planning a conference or festival, with rooms or stages as columns instead of
+    days
+  - Drawing a class schedule for a school week or a staff rota for a shop
+  es:
+  - Publishing the weekly activity program of a hotel or a sports center, with yoga,
+    guided hikes, workshops and evening events
+  - Planning a conference or festival, with rooms or stages as columns instead of
+    days
+  - Drawing a class schedule for a school week or a staff rota for a shop
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - gantt
+  - bar
+  data_type:
+  - datetime
+  - categorical
+  domain:
+  - general
+  - business
+  - education
+  features:
+  - scheduling
+  - color-mapped
+  - temporal
+  - faceted
+keywords:
+  en:
+  - timetable
+  - weekly
+  - gantt
+  - bar
+  - datetime
+  - categorical
+  - general
+  - business
+  - education
+  - scheduling
+  - color-mapped
+  - temporal
+  - faceted
+  es:
+  - timetable
+  - weekly
+  - gantt
+  - bar
+  - datetime
+  - categórico
+  - general
+  - negocios
+  - education
+  - scheduling
+  - color-mapped
+  - temporal
+  - faceted
+implementations:
+  javascript:
+    chartjs: plots/timetable-weekly/implementations/javascript/chartjs.js
+    d3: plots/timetable-weekly/implementations/javascript/d3.js
+    echarts: plots/timetable-weekly/implementations/javascript/echarts.js
+    highcharts: plots/timetable-weekly/implementations/javascript/highcharts.js
+    muix: plots/timetable-weekly/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/timetable-weekly/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/timetable-weekly/implementations/python/.gitkeep
+    altair: plots/timetable-weekly/implementations/python/altair.py
+    bokeh: plots/timetable-weekly/implementations/python/bokeh.py
+    letsplot: plots/timetable-weekly/implementations/python/letsplot.py
+    matplotlib: plots/timetable-weekly/implementations/python/matplotlib.py
+    plotly: plots/timetable-weekly/implementations/python/plotly.py
+    plotnine: plots/timetable-weekly/implementations/python/plotnine.py
+    pygal: plots/timetable-weekly/implementations/python/pygal.py
+    seaborn: plots/timetable-weekly/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/timetable-weekly/implementations/r/ggplot2.R
+notes:
+- The earliest time is at the top, and the height of a block is proportional to its
+  duration
+- All columns share one time axis with light hour lines, and days keep their calendar
+  order from left to right
+- Events that overlap in the same column stand side by side at reduced width and never
+  cover each other; events that only touch, one ending when the next begins, keep
+  the full column width
+source: anyplot
+anyplot_updated: null

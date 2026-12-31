@@ -32,13 +32,19 @@
 #>
 
 param(
-    [string]$Source = (Join-Path (Split-Path $PSScriptRoot -Parent) 'external\anyplot'),
+    [string]$Source = '',
     [Parameter(Mandatory = $true)][string]$Dest,
-    [string]$CatalogDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'docs\ontologia\graficos')
+    [string]$CatalogDir = ''
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+# Los valores por defecto se calculan aqui y no en el bloque param: con un parametro Mandatory,
+# PowerShell 5.1 evalua los defaults durante el enlace, cuando $PSScriptRoot todavia esta vacio.
+$repoRoot = Split-Path $PSScriptRoot -Parent
+if (-not $Source) { $Source = Join-Path $repoRoot 'external\anyplot' }
+if (-not $CatalogDir) { $CatalogDir = Join-Path $repoRoot 'docs\ontologia\graficos' }
 
 $srcLicense = Join-Path $Source 'LICENSE'
 if (-not (Test-Path $srcLicense)) {

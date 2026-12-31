@@ -1,0 +1,147 @@
+entity_type: ChartType
+id: candlestick-volume-profile
+name:
+  en: Candlestick Chart with Volume Profile (Volume by Price)
+  es: Gráfico de Velas
+description:
+  en: Candlesticks show the price of an instrument over time, and a horizontal histogram
+    on the same price axis shows how much volume was traded at each price level over
+    the whole period. The longest bar marks the point of control, the price level
+    with the most volume, and the value area around it holds about 70 percent of the
+    volume. Traders and market analysts read it to see at which prices most of the
+    trading took place and which levels the price passed through quickly.
+  es: Candlesticks show the price of an instrument over time, and a horizontal histogram
+    on the same price axis shows how much volume was traded at each price level over
+    the whole period. The longest bar marks the point of control, the price level
+    with the most volume, and the value area around it holds about 70 percent of the
+    volume. Traders and market analysts read it to see at which prices most of the
+    trading took place and which levels the price passed through quickly.
+aliases:
+  en:
+  - candlestick-volume-profile
+  - candlestick volume profile
+  - candlestick chart
+  es:
+  - candlestick-volume-profile
+  - candlestick volume profile
+  - gráfico de velas
+use_when:
+  en:
+  - Candlesticks show the price of an instrument over time, and a horizontal histogram
+    on the same price axis shows how much volume was traded at each price level over
+    the whole period. The longest bar ma
+  es:
+  - Candlesticks show the price of an instrument over time, and a horizontal histogram
+    on the same price axis shows how much volume was traded at each price level over
+    the whole period. The longest bar ma
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Finding price levels of a share with heavy past trading, as possible support or
+    resistance
+  - Studying at which prices most of a commodity future, such as wheat or natural
+    gas, changed hands during a season
+  - Checking around which rate a cryptocurrency settled after a sharp move
+  - Teaching the difference between volume over time and volume by price in a finance
+    course
+  es:
+  - Finding price levels of a share with heavy past trading, as possible support or
+    resistance
+  - Studying at which prices most of a commodity future, such as wheat or natural
+    gas, changed hands during a season
+  - Checking around which rate a cryptocurrency settled after a sharp move
+  - Teaching the difference between volume over time and volume by price in a finance
+    course
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - candlestick
+  - histogram
+  - bar
+  data_type:
+  - timeseries
+  - numeric
+  - ohlc
+  domain:
+  - finance
+  - trading
+  features:
+  - volume
+  - horizontal
+  - overlay
+  - technical-analysis
+keywords:
+  en:
+  - candlestick chart
+  - volume
+  - profile
+  - candlestick
+  - histogram
+  - bar
+  - timeseries
+  - numeric
+  - ohlc
+  - finance
+  - trading
+  - horizontal
+  - overlay
+  - technical-analysis
+  es:
+  - gráfico de velas
+  - volume
+  - profile
+  - candlestick
+  - histogram
+  - bar
+  - timeseries
+  - numérico
+  - ohlc
+  - finanzas
+  - trading
+  - horizontal
+  - overlay
+  - technical-analysis
+implementations:
+  javascript:
+    chartjs: plots/candlestick-volume-profile/implementations/javascript/chartjs.js
+    d3: plots/candlestick-volume-profile/implementations/javascript/d3.js
+    echarts: plots/candlestick-volume-profile/implementations/javascript/echarts.js
+    highcharts: plots/candlestick-volume-profile/implementations/javascript/highcharts.js
+    muix: plots/candlestick-volume-profile/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/candlestick-volume-profile/implementations/julia/makie.jl
+  python:
+    altair: plots/candlestick-volume-profile/implementations/python/altair.py
+    bokeh: plots/candlestick-volume-profile/implementations/python/bokeh.py
+    letsplot: plots/candlestick-volume-profile/implementations/python/letsplot.py
+    matplotlib: plots/candlestick-volume-profile/implementations/python/matplotlib.py
+    plotly: plots/candlestick-volume-profile/implementations/python/plotly.py
+    plotnine: plots/candlestick-volume-profile/implementations/python/plotnine.py
+    pygal: plots/candlestick-volume-profile/implementations/python/pygal.py
+    seaborn: plots/candlestick-volume-profile/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/candlestick-volume-profile/implementations/r/ggplot2.R
+notes:
+- 'Candles and histogram share one price axis: each bar covers exactly the price range
+  of its bin, so it can be read straight across to the candles. In the picture the
+  bars together reach exactly as far as the candles, from their lowest to their highest
+  point, and no bar visibly covers a part of its neighbor. An end bar may be very
+  short. Thin lines or narrow gaps between the bars and thin outlines around them
+  are fine; the bar of the point of control may have a stronger one'
+- The bins have equal height and run from the lowest low to the highest high. A bin
+  without volume stays in place without a bar
+- A daily row does not say at which price the volume was traded, so the volume of
+  a day is spread evenly from its low to its high and split over the bins by overlap.
+  A day whose low equals its high puts all its volume into the one bin that holds
+  that price (a price on the edge between two bins goes to the upper one, the highest
+  high to the top bin). The bars add up to the total volume
+source: anyplot
+anyplot_updated: null

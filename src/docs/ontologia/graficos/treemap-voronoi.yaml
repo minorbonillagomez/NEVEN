@@ -1,0 +1,135 @@
+entity_type: ChartType
+id: treemap-voronoi
+name:
+  en: Voronoi Treemap with Area-Proportional Cells
+  es: Mapa de Árbol
+description:
+  en: 'A Voronoi treemap divides a circle into convex polygon cells whose areas are
+    proportional to their values. The data has two levels: groups form larger regions
+    of the circle, and each region is divided again into the cells of its items. Compared
+    with a rectangular treemap, the organic polygon cells avoid long thin slivers
+    and make the part-to-whole structure easy to read at both levels. Statisticians
+    and data journalists use it for consumer price baskets and public budgets, and
+    proteomics researchers use it for the protein content of a cell.'
+  es: 'A Voronoi treemap divides a circle into convex polygon cells whose areas are
+    proportional to their values. The data has two levels: groups form larger regions
+    of the circle, and each region is divided again into the cells of its items. Compared
+    with a rectangular treemap, the organic polygon cells avoid long thin slivers
+    and make the part-to-whole structure easy to read at both levels. Statisticians
+    and data journalists use it for consumer price baskets and public budgets, and
+    proteomics researchers use it for the protein content of a cell.'
+aliases:
+  en:
+  - treemap-voronoi
+  - treemap voronoi
+  - treemap
+  es:
+  - treemap-voronoi
+  - treemap voronoi
+  - mapa de árbol
+use_when:
+  en:
+  - 'A Voronoi treemap divides a circle into convex polygon cells whose areas are
+    proportional to their values. The data has two levels: groups form larger regions
+    of the circle, and each region is divided'
+  es:
+  - 'A Voronoi treemap divides a circle into convex polygon cells whose areas are
+    proportional to their values. The data has two levels: groups form larger regions
+    of the circle, and each region is divided'
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Household spending per month by area of life (Housing, Food, Transport, Leisure)
+    and item (Rent, Groceries, Fuel)
+  - A public budget broken down by department and program
+  - Protein mass in a cell by functional category and individual protein
+  es:
+  - Household spending per month by area of life (Housing, Food, Transport, Leisure)
+    and item (Rent, Groceries, Fuel)
+  - A public budget broken down by department and program
+  - Protein mass in a cell by functional category and individual protein
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - treemap
+  data_type:
+  - hierarchical
+  - categorical
+  - numeric
+  - compositional
+  domain:
+  - statistics
+  - business
+  - biology
+  features:
+  - proportional
+  - circular
+  - advanced
+keywords:
+  en:
+  - treemap
+  - voronoi
+  - hierarchical
+  - categorical
+  - numeric
+  - compositional
+  - statistics
+  - business
+  - biology
+  - proportional
+  - circular
+  - advanced
+  es:
+  - mapa de árbol
+  - voronoi
+  - treemap
+  - jerárquico
+  - categórico
+  - numérico
+  - compositional
+  - estadística
+  - negocios
+  - biología
+  - proportional
+  - circular
+  - advanced
+implementations:
+  javascript:
+    chartjs: plots/treemap-voronoi/implementations/javascript/chartjs.js
+    d3: plots/treemap-voronoi/implementations/javascript/d3.js
+    echarts: plots/treemap-voronoi/implementations/javascript/echarts.js
+    highcharts: plots/treemap-voronoi/implementations/javascript/highcharts.js
+    muix: plots/treemap-voronoi/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/treemap-voronoi/implementations/julia/makie.jl
+  python:
+    altair: plots/treemap-voronoi/implementations/python/altair.py
+    bokeh: plots/treemap-voronoi/implementations/python/bokeh.py
+    letsplot: plots/treemap-voronoi/implementations/python/letsplot.py
+    matplotlib: plots/treemap-voronoi/implementations/python/matplotlib.py
+    plotly: plots/treemap-voronoi/implementations/python/plotly.py
+    plotnine: plots/treemap-voronoi/implementations/python/plotnine.py
+    pygal: plots/treemap-voronoi/implementations/python/pygal.py
+    seaborn: plots/treemap-voronoi/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/treemap-voronoi/implementations/r/ggplot2.R
+notes:
+- 'The layout is an iterative weighted Voronoi diagram (power diagram): seed positions
+  and weights are adjusted step by step, in the manner of Lloyd''s relaxation, until
+  each cell''s area matches its target share; a plain Voronoi diagram of the seeds
+  does not do this'
+- 'The hierarchy is built top-down: the group regions are computed inside the circle
+  first, then the items inside each group region, with a fixed random seed so the
+  layout is reproducible'
+- At each level, the absolute area errors of the cells add up to about 1 percent of
+  the divided area or less
+source: anyplot
+anyplot_updated: null

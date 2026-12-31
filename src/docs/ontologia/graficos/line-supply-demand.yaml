@@ -1,0 +1,144 @@
+entity_type: ChartType
+id: line-supply-demand
+name:
+  en: Supply and Demand Diagram with Market Equilibrium and Surplus Areas
+  es: Gráfico de Líneas
+description:
+  en: 'A supply and demand diagram shows one market as two curves over quantity, with
+    price on the vertical axis: the demand curve falls and the supply curve rises.
+    They cross at the equilibrium, the one price at which buyers want exactly as much
+    as sellers offer. The shaded areas above and below that price show how much buyers
+    and sellers gain from the trade, the consumer surplus and the producer surplus.
+    Economics teachers, policy analysts and journalists use it to explain where a
+    price comes from and who benefits from it.'
+  es: 'A supply and demand diagram shows one market as two curves over quantity, with
+    price on the vertical axis: the demand curve falls and the supply curve rises.
+    They cross at the equilibrium, the one price at which buyers want exactly as much
+    as sellers offer. The shaded areas above and below that price show how much buyers
+    and sellers gain from the trade, the consumer surplus and the producer surplus.
+    Economics teachers, policy analysts and journalists use it to explain where a
+    price comes from and who benefits from it.'
+aliases:
+  en:
+  - line-supply-demand
+  - line supply demand
+  - line chart
+  es:
+  - line-supply-demand
+  - line supply demand
+  - gráfico de líneas
+use_when:
+  en:
+  - Showing trends over time
+  - Displaying continuous data changes
+  - Comparing multiple series
+  es:
+  - Mostrar tendencias en el tiempo
+  - Visualizar cambios en datos continuos
+  - Comparar múltiples series
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Teaching how a market price forms in an introductory economics course
+  - Showing how a poor harvest or a new competitor moves the price and the quantity
+    of a farm product
+  - Explaining in a policy paper how a market for rental housing or recycled paper
+    reaches its price
+  es:
+  - Teaching how a market price forms in an introductory economics course
+  - Showing how a poor harvest or a new competitor moves the price and the quantity
+    of a farm product
+  - Explaining in a policy paper how a market for rental housing or recycled paper
+    reaches its price
+data_requirements:
+  min_columns: 2
+  max_columns: null
+  column_types:
+  - numeric|temporal
+  - numeric
+  recommended_rows:
+    min: 10
+    max: 10000
+tags:
+  plot_type:
+  - line
+  - area
+  data_type:
+  - numeric
+  - continuous
+  - categorical
+  domain:
+  - economics
+  - education
+  features:
+  - annotated
+  - multi
+  - comparison
+  - shaded
+keywords:
+  en:
+  - line chart
+  - supply
+  - demand
+  - line
+  - area
+  - numeric
+  - continuous
+  - categorical
+  - economics
+  - education
+  - annotated
+  - multi
+  - comparison
+  - shaded
+  es:
+  - gráfico de líneas
+  - supply
+  - demand
+  - line
+  - area
+  - numérico
+  - continuo
+  - categórico
+  - economics
+  - education
+  - annotated
+  - multi
+  - comparación
+  - shaded
+implementations:
+  javascript:
+    chartjs: plots/line-supply-demand/implementations/javascript/chartjs.js
+    d3: plots/line-supply-demand/implementations/javascript/d3.js
+    echarts: plots/line-supply-demand/implementations/javascript/echarts.js
+    highcharts: plots/line-supply-demand/implementations/javascript/highcharts.js
+    muix: plots/line-supply-demand/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/line-supply-demand/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/line-supply-demand/implementations/python/.gitkeep
+    altair: plots/line-supply-demand/implementations/python/altair.py
+    bokeh: plots/line-supply-demand/implementations/python/bokeh.py
+    letsplot: plots/line-supply-demand/implementations/python/letsplot.py
+    matplotlib: plots/line-supply-demand/implementations/python/matplotlib.py
+    plotly: plots/line-supply-demand/implementations/python/plotly.py
+    plotnine: plots/line-supply-demand/implementations/python/plotnine.py
+    pygal: plots/line-supply-demand/implementations/python/pygal.py
+    seaborn: plots/line-supply-demand/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/line-supply-demand/implementations/r/ggplot2.R
+notes:
+- Price is on the vertical axis and quantity on the horizontal axis, the convention
+  in economics. Both axes start at zero and their titles name the unit, for example
+  "Quantity (thousand tonnes per month)" and "Price (dollars per tonne)"
+- The title, a subtitle or an axis title names the good or service that is traded,
+  so that the cause of a shift makes sense
+- Demand falls and supply rises over the whole drawn range. Demand starts above supply
+  at quantity 0 and ends below it, so the two cross exactly once. Straight and gently
+  curved lines are both right, as long as demand meets the price axis at a finite
+  price and never falls below zero, and supply starts at a price of zero or more,
+  so that both areas close at the price axis
+source: anyplot
+anyplot_updated: null

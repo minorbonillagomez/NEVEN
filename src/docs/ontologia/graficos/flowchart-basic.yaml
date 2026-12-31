@@ -1,0 +1,140 @@
+entity_type: ChartType
+id: flowchart-basic
+name:
+  en: Flowchart with Process Steps, Decisions and a Loop
+  es: Flowchart Basic Básico
+description:
+  en: 'A flowchart shows a process as shapes joined by arrows: rounded shapes for
+    start and end, rectangles for the steps, and diamonds for the decisions, whose
+    exits carry the possible answers. It shows what happens next under which condition,
+    where branches meet again and where the process goes back to an earlier step.
+    Teams that document processes, support desks, programmers and teachers use it
+    to explain or check a procedure.'
+  es: 'A flowchart shows a process as shapes joined by arrows: rounded shapes for
+    start and end, rectangles for the steps, and diamonds for the decisions, whose
+    exits carry the possible answers. It shows what happens next under which condition,
+    where branches meet again and where the process goes back to an earlier step.
+    Teams that document processes, support desks, programmers and teachers use it
+    to explain or check a procedure.'
+aliases:
+  en:
+  - flowchart-basic
+  - flowchart basic
+  - basic flowchart basic
+  es:
+  - flowchart-basic
+  - flowchart basic
+  - flowchart basic básico
+use_when:
+  en:
+  - 'A flowchart shows a process as shapes joined by arrows: rounded shapes for start
+    and end, rectangles for the steps, and diamonds for the decisions, whose exits
+    carry the possible answers. It shows wha'
+  es:
+  - 'A flowchart shows a process as shapes joined by arrows: rounded shapes for start
+    and end, rectangles for the steps, and diamonds for the decisions, whose exits
+    carry the possible answers. It shows wha'
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Documenting how a returned parcel, an application or an invoice is handled in
+    an office
+  - Guiding a technician through the search for a fault in a machine
+  - Explaining an algorithm in a programming course, such as a guessing game or a
+    search in a list
+  - Showing the steps of a first aid or safety procedure on a poster
+  es:
+  - Documenting how a returned parcel, an application or an invoice is handled in
+    an office
+  - Guiding a technician through the search for a fault in a machine
+  - Explaining an algorithm in a programming course, such as a guessing game or a
+    search in a list
+  - Showing the steps of a first aid or safety procedure on a poster
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - network
+  data_type:
+  - network
+  - categorical
+  - text
+  domain:
+  - general
+  - business
+  - education
+  - engineering
+  features:
+  - basic
+  - flow
+  - annotated
+keywords:
+  en:
+  - flowchart
+  - basic
+  - network
+  - categorical
+  - text
+  - general
+  - business
+  - education
+  - engineering
+  - flow
+  - annotated
+  es:
+  - flowchart
+  - básico
+  - red
+  - categórico
+  - texto
+  - general
+  - negocios
+  - education
+  - ingeniería
+  - basic
+  - flujo
+  - annotated
+implementations:
+  javascript:
+    chartjs: plots/flowchart-basic/implementations/javascript/chartjs.js
+    d3: plots/flowchart-basic/implementations/javascript/d3.js
+    echarts: plots/flowchart-basic/implementations/javascript/echarts.js
+    highcharts: plots/flowchart-basic/implementations/javascript/highcharts.js
+    muix: plots/flowchart-basic/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/flowchart-basic/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/flowchart-basic/implementations/python/.gitkeep
+    altair: plots/flowchart-basic/implementations/python/altair.py
+    bokeh: plots/flowchart-basic/implementations/python/bokeh.py
+    letsplot: plots/flowchart-basic/implementations/python/letsplot.py
+    matplotlib: plots/flowchart-basic/implementations/python/matplotlib.py
+    plotly: plots/flowchart-basic/implementations/python/plotly.py
+    plotnine: plots/flowchart-basic/implementations/python/plotnine.py
+    pygal: plots/flowchart-basic/implementations/python/pygal.py
+    seaborn: plots/flowchart-basic/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/flowchart-basic/implementations/r/ggplot2.R
+notes:
+- 'The process is believable from the texts in the shapes alone, and each step makes
+  sense after the step or answer before it. A side branch that rejoins the main path
+  further down has dealt with the answer that started it, so that the step it rejoins
+  makes sense: its last step does the missing thing, such as Look up the order by
+  hand or Receive the transfer, and does not only ask for it, such as Request the
+  papers. Where an earlier step has to be done again before the process can go on,
+  the branch leads back to that step'
+- The process is an example and not a professional procedure, so a simplified process,
+  a left-out detail or another order that also works is fine
+- 'The shape follows the step type: fully rounded ends (a stadium) for start and end,
+  a rectangle for a process step, a diamond for a decision. Shapes of one step type
+  have the same size, large enough for the longest text of that type; start and end
+  are two types and may differ in size'
+source: anyplot
+anyplot_updated: null

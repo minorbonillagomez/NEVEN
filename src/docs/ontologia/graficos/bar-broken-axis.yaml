@@ -1,0 +1,141 @@
+entity_type: ChartType
+id: bar-broken-axis
+name:
+  en: Broken-Axis Bar Chart for Values with an Extreme Outlier
+  es: Gráfico de Barras
+description:
+  en: A vertical bar chart whose value axis skips one empty range, so that small values
+    stay readable beside one or a few far larger ones. Break marks on the axis and
+    on every bar that crosses the gap show where the scale jumps, and every bar carries
+    its value as a label. Laboratory scientists, operations teams and report authors
+    use it when one value dwarfs all others and an unbroken axis would flatten the
+    rest to slivers.
+  es: A vertical bar chart whose value axis skips one empty range, so that small values
+    stay readable beside one or a few far larger ones. Break marks on the axis and
+    on every bar that crosses the gap show where the scale jumps, and every bar carries
+    its value as a label. Laboratory scientists, operations teams and report authors
+    use it when one value dwarfs all others and an unbroken axis would flatten the
+    rest to slivers.
+aliases:
+  en:
+  - bar-broken-axis
+  - bar broken axis
+  - bar chart
+  es:
+  - bar-broken-axis
+  - bar broken axis
+  - gráfico de barras
+use_when:
+  en:
+  - Comparing values across categories
+  - Showing rankings or distributions
+  - Displaying discrete data
+  es:
+  - Comparar valores entre categorías
+  - Mostrar rankings o distribuciones
+  - Visualizar datos discretos
+avoid_when:
+  en:
+  - Continuous data over time (use line chart)
+  - Part-to-whole relationships (use pie)
+  es:
+  - Datos continuos en el tiempo (usar líneas)
+  - Relaciones parte-todo (usar circular)
+applications:
+  en:
+  - Bacterial counts at several water sampling sites, one of them contaminated
+  - Response times of several web services, one of which is overloaded
+  - Daily visitors of small town museums beside the one with a special exhibition
+  - Wear of several coatings in a materials test, one of which fails early
+  es:
+  - Bacterial counts at several water sampling sites, one of them contaminated
+  - Response times of several web services, one of which is overloaded
+  - Daily visitors of small town museums beside the one with a special exhibition
+  - Wear of several coatings in a materials test, one of which fails early
+data_requirements:
+  min_columns: 2
+  max_columns: null
+  column_types:
+  - categorical
+  - numeric
+  recommended_rows:
+    min: 3
+    max: 30
+tags:
+  plot_type:
+  - bar
+  data_type:
+  - categorical
+  - numeric
+  domain:
+  - general
+  - science
+  - environment
+  - engineering
+  features:
+  - broken-axis
+  - outlier
+  - annotated
+  - comparison
+keywords:
+  en:
+  - bar chart
+  - broken
+  - axis
+  - bar
+  - categorical
+  - numeric
+  - general
+  - science
+  - environment
+  - engineering
+  - broken-axis
+  - outlier
+  - annotated
+  - comparison
+  es:
+  - gráfico de barras
+  - broken
+  - axis
+  - bar
+  - categórico
+  - numérico
+  - general
+  - ciencia
+  - environment
+  - ingeniería
+  - broken-axis
+  - outlier
+  - annotated
+  - comparación
+implementations:
+  javascript:
+    chartjs: plots/bar-broken-axis/implementations/javascript/chartjs.js
+    d3: plots/bar-broken-axis/implementations/javascript/d3.js
+    echarts: plots/bar-broken-axis/implementations/javascript/echarts.js
+    highcharts: plots/bar-broken-axis/implementations/javascript/highcharts.js
+    muix: plots/bar-broken-axis/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/bar-broken-axis/implementations/julia/makie.jl
+  python:
+    altair: plots/bar-broken-axis/implementations/python/altair.py
+    bokeh: plots/bar-broken-axis/implementations/python/bokeh.py
+    letsplot: plots/bar-broken-axis/implementations/python/letsplot.py
+    matplotlib: plots/bar-broken-axis/implementations/python/matplotlib.py
+    plotly: plots/bar-broken-axis/implementations/python/plotly.py
+    plotnine: plots/bar-broken-axis/implementations/python/plotnine.py
+    pygal: plots/bar-broken-axis/implementations/python/pygal.py
+    seaborn: plots/bar-broken-axis/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/bar-broken-axis/implementations/r/ggplot2.R
+notes:
+- 'The skipped range is empty: every value lies clearly below its lower limit or clearly
+  above its upper limit, so no bar ends inside the gap or at its edge'
+- The lower part of the axis starts at zero. Both parts are linear with the same length
+  per unit and the same tick step, so equal differences look equal on both sides of
+  the gap
+- The lower part takes at least half of the axis height, because the small values
+  are the ones to compare; the upper part runs from the upper limit to a little above
+  the largest value, with room for its label
+source: anyplot
+anyplot_updated: null

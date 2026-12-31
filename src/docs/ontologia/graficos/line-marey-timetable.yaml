@@ -1,0 +1,138 @@
+entity_type: ChartType
+id: line-marey-timetable
+name:
+  en: Marey Train Schedule (Time-Distance Diagram)
+  es: Gráfico de Líneas
+description:
+  en: A Marey train schedule, also called a graphic timetable or stringline chart,
+    plots the stations of one railway line on the vertical axis at their real distance
+    along the line, the time of day on the horizontal axis, and one line per trip.
+    The slope of a line is the train's speed, a flat segment is a stop, and a crossing
+    shows where and when two trains meet. The chart goes back to the railway engineer
+    Charles Ibry in the 1840s and was popularized by Étienne-Jules Marey. Railway
+    and transit planners use it to build timetables and to find conflicts, delays
+    and bunching at a glance.
+  es: A Marey train schedule, also called a graphic timetable or stringline chart,
+    plots the stations of one railway line on the vertical axis at their real distance
+    along the line, the time of day on the horizontal axis, and one line per trip.
+    The slope of a line is the train's speed, a flat segment is a stop, and a crossing
+    shows where and when two trains meet. The chart goes back to the railway engineer
+    Charles Ibry in the 1840s and was popularized by Étienne-Jules Marey. Railway
+    and transit planners use it to build timetables and to find conflicts, delays
+    and bunching at a glance.
+aliases:
+  en:
+  - line-marey-timetable
+  - line marey timetable
+  - line chart
+  es:
+  - line-marey-timetable
+  - line marey timetable
+  - gráfico de líneas
+use_when:
+  en:
+  - Showing trends over time
+  - Displaying continuous data changes
+  - Comparing multiple series
+  es:
+  - Mostrar tendencias en el tiempo
+  - Visualizar cambios en datos continuos
+  - Comparar múltiples series
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Building a timetable for a line that mixes fast and slow trains, and checking
+    that every train fits on the tracks
+  - Finding where trains in opposite directions meet, or where a fast train overtakes
+    a slow one that waits at a station
+  - Reviewing how a disruption on one trip spreads to the trips that follow it
+  es:
+  - Building a timetable for a line that mixes fast and slow trains, and checking
+    that every train fits on the tracks
+  - Finding where trains in opposite directions meet, or where a fast train overtakes
+    a slow one that waits at a station
+  - Reviewing how a disruption on one trip spreads to the trips that follow it
+data_requirements:
+  min_columns: 2
+  max_columns: null
+  column_types:
+  - numeric|temporal
+  - numeric
+  recommended_rows:
+    min: 10
+    max: 10000
+tags:
+  plot_type:
+  - line
+  data_type:
+  - timeseries
+  - numeric
+  - categorical
+  domain:
+  - transportation
+  - logistics
+  features:
+  - multi
+  - temporal
+  - color-mapped
+  - scheduling
+keywords:
+  en:
+  - line chart
+  - marey
+  - timetable
+  - line
+  - timeseries
+  - numeric
+  - categorical
+  - transportation
+  - logistics
+  - multi
+  - temporal
+  - color-mapped
+  - scheduling
+  es:
+  - gráfico de líneas
+  - marey
+  - timetable
+  - line
+  - timeseries
+  - numérico
+  - categórico
+  - transportation
+  - logistics
+  - multi
+  - temporal
+  - color-mapped
+  - scheduling
+implementations:
+  javascript:
+    chartjs: plots/line-marey-timetable/implementations/javascript/chartjs.js
+    d3: plots/line-marey-timetable/implementations/javascript/d3.js
+    echarts: plots/line-marey-timetable/implementations/javascript/echarts.js
+    highcharts: plots/line-marey-timetable/implementations/javascript/highcharts.js
+    muix: plots/line-marey-timetable/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/line-marey-timetable/implementations/julia/makie.jl
+  python:
+    altair: plots/line-marey-timetable/implementations/python/altair.py
+    bokeh: plots/line-marey-timetable/implementations/python/bokeh.py
+    letsplot: plots/line-marey-timetable/implementations/python/letsplot.py
+    matplotlib: plots/line-marey-timetable/implementations/python/matplotlib.py
+    plotly: plots/line-marey-timetable/implementations/python/plotly.py
+    plotnine: plots/line-marey-timetable/implementations/python/plotnine.py
+    pygal: plots/line-marey-timetable/implementations/python/pygal.py
+    seaborn: plots/line-marey-timetable/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/line-marey-timetable/implementations/r/ggplot2.R
+notes:
+- Stations are on the vertical axis at their real distance, not evenly spaced, and
+  time runs from left to right, so a steeper line is a faster train
+- Each trip is one connected line through its rows in time order and never runs backwards
+  in time; a stop on the way lasts at least a minute and is a flat segment
+- The two directions slope opposite ways and differ in color, with a legend naming
+  each direction
+source: anyplot
+anyplot_updated: null

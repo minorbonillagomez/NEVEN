@@ -13,7 +13,7 @@ correspondientes dentro de la carpeta de instalacion.
 | Licencia | MIT |
 | Repositorio | https://github.com/MarkusNeusinger/anyplot |
 | Version distribuida | commit `8b025cac4ebc522e1263c35776b862d0fe74cf2c` |
-| Catalogo | 325 graficos, 4 875 implementaciones en 15 librerias de JavaScript, Python, R y Julia |
+| Catalogo | 362 graficos, 5 440 implementaciones en 15 librerias de JavaScript, Python, R y Julia |
 | Texto de la licencia | `external\anyplot\LICENSE` y `docs\ontologia\graficos\LICENSE-anyplot` |
 
 La Galeria de graficos de NEVEN Studio muestra y deja copiar el codigo de cada grafico

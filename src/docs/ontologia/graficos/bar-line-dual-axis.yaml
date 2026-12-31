@@ -1,0 +1,141 @@
+entity_type: ChartType
+id: bar-line-dual-axis
+name:
+  en: Combo Chart with Bars and a Line on Two Y Axes
+  es: Gráfico de Barras
+description:
+  en: A combo chart shows one measure as columns and a second measure, in a different
+    unit, as a line over the same ordered periods. The columns read against a left
+    y axis that starts at zero, and the line reads against its own right y axis. Business
+    reporting, finance and operations teams use it to read an amount and a rate together,
+    for example whether the gross margin holds while revenue grows.
+  es: A combo chart shows one measure as columns and a second measure, in a different
+    unit, as a line over the same ordered periods. The columns read against a left
+    y axis that starts at zero, and the line reads against its own right y axis. Business
+    reporting, finance and operations teams use it to read an amount and a rate together,
+    for example whether the gross margin holds while revenue grows.
+aliases:
+  en:
+  - bar-line-dual-axis
+  - bar line dual axis
+  - bar chart
+  es:
+  - bar-line-dual-axis
+  - bar line dual axis
+  - gráfico de barras
+use_when:
+  en:
+  - Comparing values across categories
+  - Showing rankings or distributions
+  - Displaying discrete data
+  es:
+  - Comparar valores entre categorías
+  - Mostrar rankings o distribuciones
+  - Visualizar datos discretos
+avoid_when:
+  en:
+  - Continuous data over time (use line chart)
+  - Part-to-whole relationships (use pie)
+  es:
+  - Datos continuos en el tiempo (usar líneas)
+  - Relaciones parte-todo (usar circular)
+applications:
+  en:
+  - 'Finance: monthly revenue in thousand EUR as columns with the gross margin in
+    percent as a line'
+  - 'Logistics: orders shipped per week as columns with the share delivered on time
+    in percent as a line'
+  - 'Customer support: tickets per month as columns with the average first-response
+    time in hours as a line'
+  es:
+  - 'Finance: monthly revenue in thousand EUR as columns with the gross margin in
+    percent as a line'
+  - 'Logistics: orders shipped per week as columns with the share delivered on time
+    in percent as a line'
+  - 'Customer support: tickets per month as columns with the average first-response
+    time in hours as a line'
+data_requirements:
+  min_columns: 2
+  max_columns: null
+  column_types:
+  - categorical
+  - numeric
+  recommended_rows:
+    min: 3
+    max: 30
+tags:
+  plot_type:
+  - bar
+  - line
+  data_type:
+  - timeseries
+  - numeric
+  domain:
+  - business
+  - finance
+  features:
+  - combined
+  - dual-axis
+  - comparison
+  - temporal
+keywords:
+  en:
+  - bar chart
+  - line chart
+  - dual
+  - axis
+  - bar
+  - line
+  - timeseries
+  - numeric
+  - business
+  - finance
+  - combined
+  - dual-axis
+  - comparison
+  - temporal
+  es:
+  - gráfico de barras
+  - gráfico de líneas
+  - dual
+  - axis
+  - bar
+  - line
+  - timeseries
+  - numérico
+  - negocios
+  - finanzas
+  - combined
+  - dual-axis
+  - comparación
+  - temporal
+implementations:
+  javascript:
+    chartjs: plots/bar-line-dual-axis/implementations/javascript/chartjs.js
+    d3: plots/bar-line-dual-axis/implementations/javascript/d3.js
+    echarts: plots/bar-line-dual-axis/implementations/javascript/echarts.js
+    highcharts: plots/bar-line-dual-axis/implementations/javascript/highcharts.js
+    muix: plots/bar-line-dual-axis/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/bar-line-dual-axis/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/bar-line-dual-axis/implementations/python/.gitkeep
+    altair: plots/bar-line-dual-axis/implementations/python/altair.py
+    bokeh: plots/bar-line-dual-axis/implementations/python/bokeh.py
+    letsplot: plots/bar-line-dual-axis/implementations/python/letsplot.py
+    matplotlib: plots/bar-line-dual-axis/implementations/python/matplotlib.py
+    plotly: plots/bar-line-dual-axis/implementations/python/plotly.py
+    plotnine: plots/bar-line-dual-axis/implementations/python/plotnine.py
+    pygal: plots/bar-line-dual-axis/implementations/python/pygal.py
+    seaborn: plots/bar-line-dual-axis/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/bar-line-dual-axis/implementations/r/ggplot2.R
+notes:
+- The column axis is on the left and starts at zero; the line axis is on the right
+  and has its own range, which its tick labels show
+- Each axis title names its measure and unit, and each axis is tied to its mark by
+  color or by a direct label; a colored axis title or axis line is enough, tick labels
+  may stay in the theme's text color, and a legend is then optional
+- Each line marker sits at the horizontal center of its column
+source: anyplot
+anyplot_updated: null

@@ -1,0 +1,149 @@
+entity_type: ChartType
+id: line-spacetime-minkowski
+name:
+  en: Spacetime Diagram with Light Cone and Moving Observer (Minkowski Diagram)
+  es: Gráfico de Líneas
+description:
+  en: A spacetime diagram, or Minkowski diagram, puts position on the horizontal axis
+    and time on the vertical axis, both in units in which light always runs at 45
+    degrees. The light cone of the event at the origin bounds what this event can
+    influence (its future) and what can have influenced it (its past). A second, tilted
+    pair of axes shows the position and time that a moving observer gives to the same
+    events. Physics teachers, students and science writers use it to explain simultaneity,
+    time dilation and causality without long calculations.
+  es: A spacetime diagram, or Minkowski diagram, puts position on the horizontal axis
+    and time on the vertical axis, both in units in which light always runs at 45
+    degrees. The light cone of the event at the origin bounds what this event can
+    influence (its future) and what can have influenced it (its past). A second, tilted
+    pair of axes shows the position and time that a moving observer gives to the same
+    events. Physics teachers, students and science writers use it to explain simultaneity,
+    time dilation and causality without long calculations.
+aliases:
+  en:
+  - line-spacetime-minkowski
+  - line spacetime minkowski
+  - line chart
+  es:
+  - line-spacetime-minkowski
+  - line spacetime minkowski
+  - gráfico de líneas
+use_when:
+  en:
+  - Showing trends over time
+  - Displaying continuous data changes
+  - Comparing multiple series
+  es:
+  - Mostrar tendencias en el tiempo
+  - Visualizar cambios en datos continuos
+  - Comparar múltiples series
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Showing that two flashes that happen at the same time for one observer happen
+    one after the other for a moving one
+  - Following a traveler who flies to a star and back and ages less than the people
+    at home
+  - Explaining how short-lived particles created in the upper atmosphere reach the
+    ground
+  - Checking whether a signal from one event could have caused another
+  es:
+  - Showing that two flashes that happen at the same time for one observer happen
+    one after the other for a moving one
+  - Following a traveler who flies to a star and back and ages less than the people
+    at home
+  - Explaining how short-lived particles created in the upper atmosphere reach the
+    ground
+  - Checking whether a signal from one event could have caused another
+data_requirements:
+  min_columns: 2
+  max_columns: null
+  column_types:
+  - numeric|temporal
+  - numeric
+  recommended_rows:
+    min: 10
+    max: 10000
+tags:
+  plot_type:
+  - line
+  data_type:
+  - numeric
+  - continuous
+  - spatial
+  domain:
+  - physics
+  - education
+  - science
+  features:
+  - annotated
+  - overlay
+  - multi
+  - relativity
+keywords:
+  en:
+  - line chart
+  - spacetime
+  - minkowski
+  - line
+  - numeric
+  - continuous
+  - spatial
+  - physics
+  - education
+  - science
+  - annotated
+  - overlay
+  - multi
+  - relativity
+  es:
+  - gráfico de líneas
+  - spacetime
+  - minkowski
+  - line
+  - numérico
+  - continuo
+  - spatial
+  - physics
+  - education
+  - ciencia
+  - annotated
+  - overlay
+  - multi
+  - relativity
+implementations:
+  javascript:
+    chartjs: plots/line-spacetime-minkowski/implementations/javascript/chartjs.js
+    d3: plots/line-spacetime-minkowski/implementations/javascript/d3.js
+    echarts: plots/line-spacetime-minkowski/implementations/javascript/echarts.js
+    highcharts: plots/line-spacetime-minkowski/implementations/javascript/highcharts.js
+    muix: plots/line-spacetime-minkowski/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/line-spacetime-minkowski/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/line-spacetime-minkowski/implementations/python/.gitkeep
+    altair: plots/line-spacetime-minkowski/implementations/python/altair.py
+    bokeh: plots/line-spacetime-minkowski/implementations/python/bokeh.py
+    letsplot: plots/line-spacetime-minkowski/implementations/python/letsplot.py
+    matplotlib: plots/line-spacetime-minkowski/implementations/python/matplotlib.py
+    plotly: plots/line-spacetime-minkowski/implementations/python/plotly.py
+    plotnine: plots/line-spacetime-minkowski/implementations/python/plotnine.py
+    pygal: plots/line-spacetime-minkowski/implementations/python/pygal.py
+    seaborn: plots/line-spacetime-minkowski/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/line-spacetime-minkowski/implementations/r/ggplot2.R
+notes:
+- Both axes have the same unit and the same scale, on a square plot area, so light
+  lines run at 45 degrees on the page; the square canvas fits this best. The axis
+  titles name quantity and unit, for example Position x (light-years) and Time ct
+  (light-years)
+- The origin lies inside the plot, with room to the left, to the right and below it,
+  so that the past is visible too
+- Two light lines, x = ct and x = −ct, cross at the origin and run to the edges of
+  the plot. The future (above, between them) and the past (below, between them) are
+  lightly filled in one neutral tint, the same for both; the elsewhere regions (left
+  and right) stay unfilled. Future, past and elsewhere are each labeled inside their
+  region; elsewhere may be labeled on one side or on both
+source: anyplot
+anyplot_updated: null

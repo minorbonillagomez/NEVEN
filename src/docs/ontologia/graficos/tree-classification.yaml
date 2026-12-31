@@ -1,0 +1,130 @@
+entity_type: ChartType
+id: tree-classification
+name:
+  en: Fitted Classification Tree Diagram with Split Rules
+  es: Tree Classification
+description:
+  en: A top-down tree diagram of a fitted classification model. Every inner node shows
+    the rule that splits its data in two, and every leaf shows the predicted class;
+    each node also carries its sample count and the share of its predicted class.
+    It turns a model learned from data into plain if-then rules a non-specialist can
+    follow from the root to a leaf, and the node colors show at a glance where the
+    model is confident and where classes stay mixed.
+  es: A top-down tree diagram of a fitted classification model. Every inner node shows
+    the rule that splits its data in two, and every leaf shows the predicted class;
+    each node also carries its sample count and the share of its predicted class.
+    It turns a model learned from data into plain if-then rules a non-specialist can
+    follow from the root to a leaf, and the node colors show at a glance where the
+    model is confident and where classes stay mixed.
+aliases:
+  en:
+  - tree-classification
+  - tree classification
+  - tree classification
+  es:
+  - tree-classification
+  - tree classification
+  - tree classification
+use_when:
+  en:
+  - A top-down tree diagram of a fitted classification model. Every inner node shows
+    the rule that splits its data in two, and every leaf shows the predicted class;
+    each node also carries its sample count
+  es:
+  - A top-down tree diagram of a fitted classification model. Every inner node shows
+    the rule that splits its data in two, and every leaf shows the predicted class;
+    each node also carries its sample count
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Explaining to a marketing team which customers a fitted purchase model expects
+    to buy, and why
+  - Reviewing the rules of a credit scoring model before it goes into production
+  - Showing which measurements separate patient groups in a medical study
+  es:
+  - Explaining to a marketing team which customers a fitted purchase model expects
+    to buy, and why
+  - Reviewing the rules of a credit scoring model before it goes into production
+  - Showing which measurements separate patient groups in a medical study
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - dendrogram
+  data_type:
+  - hierarchical
+  - categorical
+  - numeric
+  domain:
+  - machine-learning
+  - statistics
+  - marketing
+  - healthcare
+  features:
+  - classification
+  - annotated
+  - color-mapped
+keywords:
+  en:
+  - tree
+  - classification
+  - dendrogram
+  - hierarchical
+  - categorical
+  - numeric
+  - machine learning
+  - statistics
+  - marketing
+  - healthcare
+  - annotated
+  - color-mapped
+  es:
+  - tree
+  - classification
+  - dendrogram
+  - jerárquico
+  - categórico
+  - numérico
+  - aprendizaje automático
+  - estadística
+  - marketing
+  - healthcare
+  - annotated
+  - color-mapped
+implementations:
+  javascript:
+    chartjs: plots/tree-classification/implementations/javascript/chartjs.js
+    d3: plots/tree-classification/implementations/javascript/d3.js
+    echarts: plots/tree-classification/implementations/javascript/echarts.js
+    highcharts: plots/tree-classification/implementations/javascript/highcharts.js
+    muix: plots/tree-classification/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/tree-classification/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/tree-classification/implementations/python/.gitkeep
+    altair: plots/tree-classification/implementations/python/altair.py
+    bokeh: plots/tree-classification/implementations/python/bokeh.py
+    letsplot: plots/tree-classification/implementations/python/letsplot.py
+    matplotlib: plots/tree-classification/implementations/python/matplotlib.py
+    plotly: plots/tree-classification/implementations/python/plotly.py
+    plotnine: plots/tree-classification/implementations/python/plotnine.py
+    pygal: plots/tree-classification/implementations/python/pygal.py
+    seaborn: plots/tree-classification/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/tree-classification/implementations/r/ggplot2.R
+notes:
+- The sample counts of two child nodes add up to their parent's count, and the class
+  shares are consistent with these counts
+- The yes branch is always on the left; at least the two branches of the first split
+  are labeled yes and no
+- Every node shows its sample count, prediction and class share; inner nodes also
+  show their split rule
+source: anyplot
+anyplot_updated: '2026-12-22T12:55:53Z'

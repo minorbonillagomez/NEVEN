@@ -1,0 +1,132 @@
+entity_type: ChartType
+id: edge-bundling-hierarchical
+name:
+  en: Hierarchical Edge Bundling Diagram
+  es: Edge Bundling Hierarchical
+description:
+  en: A hierarchical edge bundling diagram places the leaves of a hierarchy around
+    a circle, grouped by their parent, and draws each link between two leaves as a
+    smooth curve that follows the hierarchy from one leaf through its group, the center
+    and the other group to the other leaf. Links that join the same pair of groups
+    share most of that path and are pulled together into bundles. Where straight lines
+    would only make a tangle, the bundles show at a glance which groups are strongly
+    connected and which barely talk to each other.
+  es: A hierarchical edge bundling diagram places the leaves of a hierarchy around
+    a circle, grouped by their parent, and draws each link between two leaves as a
+    smooth curve that follows the hierarchy from one leaf through its group, the center
+    and the other group to the other leaf. Links that join the same pair of groups
+    share most of that path and are pulled together into bundles. Where straight lines
+    would only make a tangle, the bundles show at a glance which groups are strongly
+    connected and which barely talk to each other.
+aliases:
+  en:
+  - edge-bundling-hierarchical
+  - edge bundling hierarchical
+  - edge bundling hierarchical
+  es:
+  - edge-bundling-hierarchical
+  - edge bundling hierarchical
+  - edge bundling hierarchical
+use_when:
+  en:
+  - A hierarchical edge bundling diagram places the leaves of a hierarchy around a
+    circle, grouped by their parent, and draws each link between two leaves as a smooth
+    curve that follows the hierarchy from
+  es:
+  - A hierarchical edge bundling diagram places the leaves of a hierarchy around a
+    circle, grouped by their parent, and draws each link between two leaves as a smooth
+    curve that follows the hierarchy from
+avoid_when:
+  en: []
+  es: []
+applications:
+  en:
+  - Showing which modules of a software system call each other across packages
+  - Exploring citations between journals grouped by field
+  - Presenting connections between brain regions grouped by lobe
+  es:
+  - Showing which modules of a software system call each other across packages
+  - Exploring citations between journals grouped by field
+  - Presenting connections between brain regions grouped by lobe
+data_requirements:
+  min_columns: 1
+  max_columns: null
+  column_types: []
+  recommended_rows:
+    min: 10
+    max: 1000
+tags:
+  plot_type:
+  - network
+  data_type:
+  - hierarchical
+  - network
+  - relational
+  - categorical
+  domain:
+  - general
+  - technology
+  - science
+  features:
+  - edge-bundling
+  - circular
+  - color-mapped
+keywords:
+  en:
+  - edge
+  - bundling
+  - hierarchical
+  - network
+  - relational
+  - categorical
+  - general
+  - technology
+  - science
+  - edge-bundling
+  - circular
+  - color-mapped
+  es:
+  - edge
+  - bundling
+  - hierarchical
+  - red
+  - jerárquico
+  - relational
+  - categórico
+  - general
+  - technology
+  - ciencia
+  - edge-bundling
+  - circular
+  - color-mapped
+implementations:
+  javascript:
+    chartjs: plots/edge-bundling-hierarchical/implementations/javascript/chartjs.js
+    d3: plots/edge-bundling-hierarchical/implementations/javascript/d3.js
+    echarts: plots/edge-bundling-hierarchical/implementations/javascript/echarts.js
+    highcharts: plots/edge-bundling-hierarchical/implementations/javascript/highcharts.js
+    muix: plots/edge-bundling-hierarchical/implementations/javascript/muix.tsx
+  julia:
+    makie: plots/edge-bundling-hierarchical/implementations/julia/makie.jl
+  python:
+    .gitkeep: plots/edge-bundling-hierarchical/implementations/python/.gitkeep
+    altair: plots/edge-bundling-hierarchical/implementations/python/altair.py
+    bokeh: plots/edge-bundling-hierarchical/implementations/python/bokeh.py
+    letsplot: plots/edge-bundling-hierarchical/implementations/python/letsplot.py
+    matplotlib: plots/edge-bundling-hierarchical/implementations/python/matplotlib.py
+    plotly: plots/edge-bundling-hierarchical/implementations/python/plotly.py
+    plotnine: plots/edge-bundling-hierarchical/implementations/python/plotnine.py
+    pygal: plots/edge-bundling-hierarchical/implementations/python/pygal.py
+    seaborn: plots/edge-bundling-hierarchical/implementations/python/seaborn.py
+  r:
+    ggplot2: plots/edge-bundling-hierarchical/implementations/r/ggplot2.R
+notes:
+- Leaves of one group sit together on the circle, with a gap before the next group
+- Leaf names stand outside the circle, rotated to follow the radius; each group is
+  named at its arc or in a legend
+- Each link is a smooth curve (for example a B-spline or chained Bézier) that starts
+  and ends on its two leaves, with control points on the path leaf, group, center,
+  group, leaf; a link inside one group is steered by that group alone and does not
+  pass the center
+source: anyplot
+anyplot_updated: null
