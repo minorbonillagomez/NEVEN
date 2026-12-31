@@ -30,12 +30,12 @@ Este documento lista TODOS los componentes que deben instalarse para que NEVEN f
 | Detalle | Valor |
 |:---|:---|
 | **Descarga** | https://cran.r-project.org/bin/windows/base/ |
-| **Instalador** | `R-4.4.1-win.exe` (~80 MB) |
-| **Ruta típica** | `C:\Program Files\R\R-4.4.1\` |
+| **Instalador** | `R-4.6.1-win.exe` (~80 MB) |
+| **Ruta típica** | `C:\Program Files\R\R-4.6.1\` |
 | **Requerido por** | ControlR.exe, funciones `=R.func()` |
 | **Verificación** | `=NEVEN.r("R.version.string")` |
 
-### Julia 1.12.6+
+### Julia 1.12.6
 
 | Detalle | Valor |
 |:---|:---|
@@ -45,13 +45,13 @@ Este documento lista TODOS los componentes que deben instalarse para que NEVEN f
 | **Requerido por** | ControlJulia.exe, funciones `=J.func()`, Pluto.jl |
 | **Verificación** | `=NEVEN.j("VERSION")` |
 
-### Python 3.12.10+
+### Python 3.12.10
 
 | Detalle | Valor |
 |:---|:---|
 | **Descarga** | https://www.python.org/downloads/ |
-| **Instalador** | `python-3.13.x-amd64.exe` (~30 MB) |
-| **Ruta típica** | `C:\Users\[user]\AppData\Local\Programs\Python\Python313\` |
+| **Instalador** | `python-3.12.10-amd64.exe` (~30 MB) |
+| **Ruta típica** | `C:\Users\[user]\AppData\Local\Programs\Python\Python312\` |
 | **Requerido por** | ControlPython.exe, funciones AI (`=P.ai_call()`), funciones `=P.func()` |
 | **Opcional** | Sí — NEVEN funciona sin Python (solo R + Julia) |
 | **Verificación** | `=NEVEN.p("1+1")` |
@@ -245,7 +245,7 @@ Pkg.add(["JuMP", "HiGHS", "DifferentialEquations", "Turing",
 # install_rj2xcl.ps1 — Instalador automatizado NEVEN v2.0
 
 # 1. Verificar R
-$r_home = "C:\Program Files\R\R-4.4.1"
+$r_home = "C:\Program Files\R\R-4.6.1"
 if (!(Test-Path "$r_home\bin\R.exe")) {
     Write-Host "ERROR: R 4.6.1 no encontrado. Instale desde https://cran.r-project.org"
     exit 1

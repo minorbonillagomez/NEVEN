@@ -13,12 +13,14 @@ sidebar_position: 2
 |:---|:---|:---|
 | Windows | 10/11 (64 bits) | -- |
 | Microsoft Excel | 2016+ o Microsoft 365 | -- |
-| R | 4.4 o superior (medido con 4.6.1) | [cran.r-project.org](https://cran.r-project.org) |
+| R | 4.6.1 | [cran.r-project.org](https://cran.r-project.org) |
 | Julia | 1.12.6 | [julialang.org](https://julialang.org) |
-| Python | 3.12+ | [python.org](https://python.org) |
+| Python | 3.12.10 | [python.org](https://python.org) |
 | Pandoc | 3.6 | [github.com/jgm/pandoc](https://github.com/jgm/pandoc/releases) |
 | Quarto | 1.9.18 | [quarto.org](https://quarto.org/docs/download) |
 | WebView2 Runtime | -- | Preinstalado en Windows 10/11 |
+
+> Las versiones son las medidas con esta entrega; NEVEN no se ha probado con otras.
 
 ## 2.2 Pasos de instalación
 

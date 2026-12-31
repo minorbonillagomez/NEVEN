@@ -13,8 +13,10 @@ NEVEN necesita al menos un motor de lenguaje instalado en su máquina:
 | Motor | Requerido | Descarga | Notas |
 |:---|:---:|:---|:---|
 | **R** | Sí (recomendado) | [https://cran.r-project.org](https://cran.r-project.org) | Versión 4.6.1. Instale desde CRAN. |
-| **Julia** | Opcional | [https://julialang.org/downloads](https://julialang.org/downloads) | Versión 1.12.6 o superior. Si no la instala, las funciones `=J.func()` retornarán un mensaje indicando que Julia no está disponible. |
+| **Julia** | Opcional | [https://julialang.org/downloads](https://julialang.org/downloads) | Versión 1.12.6. Si no la instala, las funciones `=J.func()` retornarán un mensaje indicando que Julia no está disponible. |
 | **Python** | Opcional | [https://www.python.org/downloads](https://www.python.org/downloads) | Versión 3.12.10 de python.org. La ruta queda en la clave `NEVEN.Python.home` de `neven-config.json`. |
+
+> Las versiones son las medidas con esta entrega; NEVEN no se ha probado con otras.
 
 **NEVEN funciona perfectamente solo con R instalado.** Julia y Python son opcionales y el sistema se adapta automáticamente a los motores disponibles.
 

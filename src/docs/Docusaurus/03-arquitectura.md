@@ -375,7 +375,7 @@ cmake --build . --target RUN_TESTS
 | Mantenibilidad | 9.7/10 | 4 capas desacopladas |
 | Confiabilidad | 9.5/10 | Health monitoring, reconnect |
 | Testing | 10/10 | 536 tests, 536 pasan y 0 fallan |
-| Documentacion | 10/10 | 22 capitulos Docusaurus |
+| Documentacion | 10/10 | 23 capitulos Docusaurus |
 | **Promedio** | **9.71/10** | |
 
 ---

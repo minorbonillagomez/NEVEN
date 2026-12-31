@@ -9,7 +9,7 @@
 | **Windows Version** | _e.g. Windows 11 23H2_ |
 | **Excel Version** | _e.g. Microsoft 365, 64-bit_ |
 | **R Version** | _e.g. R 4.6.1_ |
-| **Julia Version** | _e.g. Julia 1.11.2_ |
+| **Julia Version** | _e.g. Julia 1.12.6_ |
 | **NEVEN Build** | _e.g. Release 2.0.0, Build/Dist/NEVEN64.xll_ |
 
 ---

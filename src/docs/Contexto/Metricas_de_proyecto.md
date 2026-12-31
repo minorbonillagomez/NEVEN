@@ -49,7 +49,7 @@
 | Data Lab | Custom | Notebooks interactivos |
 | Presentaciones | Impress.js / Quarto | Slides interactivos |
 | IA | Bedrock + RAG | Chat con contexto de 300+ entidades |
-| Ayuda | HTML embebido | 16 capítulos de documentación |
+| Ayuda | HTML embebido | 23 capítulos de documentación |
 
 ---
 
@@ -130,7 +130,7 @@ Archivos de test: 28+ (.cc)
 
 | Documento | Descripción |
 |:---|:---|
-| Docusaurus (19 capítulos) | Documentación completa con LaTeX |
+| Docusaurus (23 capítulos) | Documentación completa con LaTeX |
 | neven-docs.html | Documentación embebida en TaskPane |
 | EJEMPLOS_USUARIO.md | 90+ ejemplos con datos |
 | RAG_GUIDE.md | Guía de RAG y formatos |
@@ -194,7 +194,7 @@ Archivos de test: 28+ (.cc)
 - **Botón browse** nativo de Windows para selección de archivos
 - **Instalador automatizado** (Install-NEVEN.ps1)
 - **Build-Setup.ps1** para regenerar ZIP de distribución
-- **Documentación actualizada** a 19 capítulos Docusaurus
+- **Documentación actualizada** a 23 capítulos Docusaurus
 
 ---
 

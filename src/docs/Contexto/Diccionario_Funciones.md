@@ -2,7 +2,7 @@
 
 **Última actualización:** 2026-08-19  
 **Versión:** NEVEN v2.0  
-**Total de nombres registrados en Excel:** 186, de los que 117 figuran en el Asistente de funciones (R 97, Julia 47, Python 42; 69 son alias ocultos)
+**Total de nombres registrados en Excel:** 186, de los que 117 figuran en el Asistente de funciones (R 97, Julia 47, Python 42; 69 son alias ocultos). `=NEVEN.Status()` informa «259 funciones registradas»: esa cifra es el tamaño de la lista de registro del add-in (índices 1000 a 1258), no el número de nombres que se pueden escribir en una celda
 
 ---
 
@@ -70,7 +70,7 @@ Cada función se invoca como una fórmula de celda usando el prefijo correspondi
 NEVEN ofrece dos modos de interacción:
 
 1. **Fórmulas de celda** — Funciones UDF invocadas desde celdas de Excel
-2. **NEVEN Studio** — Interfaz standalone con 7 tabs especializados (SQL, Data Studio, Run Script, Data Lab, Presentaciones, IA, Ayuda)
+2. **NEVEN Studio** — Interfaz standalone con ocho pestañas de trabajo (Data Studio, Data Lab, Data IA, Econometría, Presentaciones, Run Script, Visor y Audiolibros), más el engranaje de configuración y la ayuda
 
 ## Convención de Prefijos
 

@@ -10,10 +10,12 @@
 |:---|:---|:---|
 | Windows | 10/11 (64 bits) | — |
 | Microsoft Excel | 2016+ o Microsoft 365 (64-bit) | — |
-| R | 4.4 o superior (medido con 4.6.1) | https://cran.r-project.org |
+| R | 4.6.1 | https://cran.r-project.org |
 | Python | 3.12.10 | https://python.org |
-| Julia | 1.12.6+ (opcional) | https://julialang.org |
-| Quarto | 1.9.18+ (opcional) | https://quarto.org |
+| Julia | 1.12.6 (opcional) | https://julialang.org |
+| Quarto | 1.9.18 (opcional) | https://quarto.org |
+
+> Las versiones son las medidas con esta entrega; NEVEN no se ha probado con otras.
 
 > **Nota:** Python es requerido para NEVEN Studio. Julia y Quarto son opcionales.
 
@@ -64,17 +66,20 @@ Si retorna `#NOMBRE?`, el XLL no se cargó. Ver sección 10 (Solución de Proble
 
 ### Abre NEVEN Studio
 
-Haz clic en **NEVEN Studio** en el Ribbon (o `Ctrl+Shift+N`). Se abre un panel con 7 tabs:
+Haz clic en **NEVEN Studio** en el Ribbon (o `Ctrl+Shift+N`). Se abre un panel con ocho pestañas de trabajo:
 
-| Tab | Función |
+| Pestaña | Función |
 |-----|---------|
-| **SQL** | Consultas DuckDB sobre datos de Excel |
-| **Data Studio** | Análisis exploratorio con gráficos |
-| **Run Script** | REPL para R, Python y Julia |
-| **Data Lab** | Notebooks interactivos |
-| **Presentaciones** | Slides con Quarto/Impress.js |
-| **IA** | Chat con RAG (300+ entidades) |
-| **Ayuda** | Documentación (16 capítulos) |
+| **Data Studio** | Carga de archivos CSV, TSV, JSON o Parquet, lectura desde Excel y conexión a bases de datos |
+| **Data Lab** | Análisis punto-y-clic sin código |
+| **Data IA** | Chat con un modelo local o en la nube para interpretar resultados |
+| **Econometría** | Flujos econométricos guiados |
+| **Presentaciones** | Crear slides a partir de los resultados |
+| **Run Script** | Editor de código para R, Python y Julia |
+| **Visor** | Visor de resultados y gráficos |
+| **Audiolibros** | Conversión de EPUB y PDF a M4B |
+
+> El engranaje de configuración y la ayuda (`?`) están a la derecha de las ocho pestañas de trabajo. La ayuda abre la documentación integrada (23 capítulos).
 
 ---
 
@@ -166,16 +171,16 @@ Ejecuta consultas SQL sobre datos de Excel usando DuckDB.
 ### Cargar datos
 
 1. Selecciona un rango en Excel
-2. En el tab SQL, haz clic en **Cargar selección**
-3. Los datos se cargan como tabla `data`
+2. En la pestaña **Data Studio**, pulse **Leer de Excel**
+3. Los datos quedan en la tabla `dataset` de DuckDB
 
 ### Consultas
 
 ```sql
-SELECT * FROM data WHERE columna > 100 ORDER BY otra
+SELECT * FROM dataset WHERE columna > 100 ORDER BY otra
 
 SELECT categoria, AVG(ventas) as promedio
-FROM data
+FROM dataset
 GROUP BY categoria
 HAVING AVG(ventas) > 1000
 ```
@@ -184,7 +189,7 @@ HAVING AVG(ventas) > 1000
 
 ## 7. NEVEN Studio — Chat IA con RAG
 
-El tab **IA** incluye un chat con acceso a 300+ entidades de conocimiento.
+La pestaña **Data IA** incluye un chat con acceso a 300+ entidades de conocimiento.
 
 ### Cómo funciona
 
@@ -224,7 +229,7 @@ El tab **IA** incluye un chat con acceso a 300+ entidades de conocimiento.
 
 | Grupo | Botón | Acción |
 |:---|:---|:---|
-| **Studio** | NEVEN Studio | Abre el TaskPane (7 tabs) |
+| **Studio** | NEVEN Studio | Abre el TaskPane (ocho pestañas de trabajo) |
 | Motores | Consola R | Abre Rgui.exe |
 | Motores | Consola Julia | Abre terminal Julia |
 | Motores | Consola Python | Abre terminal Python |
@@ -389,7 +394,7 @@ Ver la carpeta `Ejemplos/` del proyecto con subcarpetas organizadas por lenguaje
 | Recurso | Ubicación |
 |:---|:---|
 | Todas las funciones | Tab **Ayuda** en NEVEN Studio |
-| Documentación (16 capítulos) | `C:\NEVEN\docs\neven-docs.html` |
+| Documentación (23 capítulos) | `C:\NEVEN\docs\neven-docs.html` |
 | Diccionario de funciones | `docs/Contexto/Diccionario_Funciones.md` |
 | Arquitectura del sistema | `docs/arquitectura.md` |
 | RAG y formatos | `docs/RAG_GUIDE.md` |

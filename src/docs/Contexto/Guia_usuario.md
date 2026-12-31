@@ -328,11 +328,11 @@ EXCEL.ActiveSheet.Name = "Resultados"
 ``` json
 {
   "R": {
-    "home": "C:\\Program Files\\R\\R-4.4.0",
+    "home": "C:\\Program Files\\R\\R-4.6.1",
     "bin": "bin\\x64\\R.dll"
   },
   "Julia": {
-    "home": "C:\\Users\\TuUsuario\\AppData\\Local\\Programs\\Julia-1.11.2",
+    "home": "C:\\Users\\TuUsuario\\AppData\\Local\\Programs\\Julia-1.12.6",
     "bin": "bin\\libjulia.dll"
   }
 }

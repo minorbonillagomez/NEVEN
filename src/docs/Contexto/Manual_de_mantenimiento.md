@@ -1058,26 +1058,33 @@ void RJ2XCL_Engine::SetPointers() {
 =NEVEN.status()
 ```
 
-Retorna una tabla con el estado de todos los motores de lenguaje conectados.
-
-### Información mostrada
-
-| Columna | Descripción |
-|:---|:---|
-| Motor | Nombre del lenguaje (R, Julia, Python) |
-| Conectado | Sí/No — si el pipe está activo |
-| Salud | Healthy/Unhealthy/Unknown |
-| Prefijo | Prefijo de funciones (R., J., P.) |
-| Funciones | Conteo total de funciones registradas para ese motor |
+Retorna un texto de varias líneas: una por cada motor del catálogo (R, Julia y Python), con su estado
+y su prefijo o, si falta, el motivo y su sitio oficial; y dos líneas de resumen.
 
 ### Ejemplo de output
 
 ```
-Motor     | Conectado | Salud   | Prefijo | Funciones
-R         | Sí        | Healthy | R.      | 90
-Julia     | Sí        | Healthy | J.      | 70
-Python    | No        | Unknown | P.      | 0
+NEVEN Status
+---------------------------
+[R] OK | prefijo: R.;
+[Julia] OK | prefijo: J.;
+[Python] NO INSTALADO | sitio oficial: https://www.python.org/downloads/;
+
+2/3 motores conectados | 259 funciones registradas
+NEVEN no instala motores. Active o desactive motores en NEVEN Studio > Settings > Motores, o ejecute Install-NEVEN.ps1 -ConfigureOnly (requiere reiniciar Excel).
 ```
+
+### Qué cuentan las «funciones registradas»
+
+Esa cifra es el tamaño de la lista de registro del add-in
+(`RJ2XCL_Engine::function_list_`, en `Core/src/basic_functions.cc`), no el número de nombres que el
+usuario puede escribir en una celda. En el arranque medido el 28 de diciembre de 2026 la lista ocupó
+**259 índices de registro** (del 1000 al 1258) y Excel recibió **188 nombres únicos** de la biblioteca
+(186 de la biblioteca que se entrega, más dos funciones `usr_*` de esa máquina): 119 con tipo de macro
+1, que son los que aparecen en el Asistente de funciones, y 69 con tipo 0, que son los alias ocultos.
+Los 71 índices restantes no produjeron línea `Registered function` en el log. Si `=NEVEN.Status()`
+informa 259 y el Diccionario enseña menos nombres, las dos cifras son correctas: cuentan cosas
+distintas.
 
 ### Cuándo usar
 
@@ -1619,19 +1626,22 @@ NEVEN v2.0 representa la versión más completa del proyecto, con las siguientes
 | Entidades ontológicas RAG | 300+ |
 | Calificación doctoral | **9.71/10** |
 
-### NEVEN Studio — 7 Tabs
+### NEVEN Studio — ocho pestañas de trabajo
 
-El Studio ahora tiene 7 tabs especializados (antes eran 3):
+La barra tiene ocho pestañas de trabajo, más el engranaje de configuración y la ayuda:
 
-| Tab | Función | Endpoint principal |
+| Pestaña | Función | Endpoint principal |
 |:---|:---|:---|
-| **SQL** | Consultas SQL sobre datos de Excel (DuckDB) | `POST /api/sql` |
-| **Data Studio** | Transformación visual de datos | `POST /api/run_script` |
-| **Run Script** | Editor de código R/Julia/Python | `POST /api/run_script` |
-| **Data Lab** | Descubrimiento de datos + lenguaje natural | `POST /api/datalab/run` |
-| **Presentaciones** | Generador reveal.js | `POST /api/presentation/*` |
-| **IA** | Asistente AI contextual (Claude/OpenAI/Ollama) | `POST /api/ai/chat` |
-| **Ayuda** | Búsqueda semántica + RAG | `GET /api/ayuda/funciones` |
+| **Data Studio** | Carga de datos y conexión a bases de datos | `POST /api/load`, `POST /api/db_connect` |
+| **Data Lab** | Análisis punto-y-clic sin código | `POST /api/datalab/run` |
+| **Data IA** | Asistente de IA contextual (Claude/OpenAI/Ollama) | `POST /api/ai/chat` |
+| **Econometría** | Laboratorio visual de econometría (`laboratorio-econometria.html`) | `POST /api/ai/chat` |
+| **Presentaciones** | Creador de presentaciones, cargado en un iframe propio | — |
+| **Run Script** | Editor de código R/Julia/Python | `POST /api/r`, `/api/python`, `/api/julia` |
+| **Visor** | Visor de resultados y gráficos | `GET /api/visor/list`, `GET /api/visor/get` |
+| **Audiolibros** | Conversión de EPUB y PDF a M4B | `POST /api/audiobook/start` |
+
+La ayuda (`?`) consulta `GET /api/ayuda/funciones`.
 
 ### Motor RAG
 

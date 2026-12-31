@@ -520,7 +520,7 @@ R 4.6.1 introdujo cambios de API incompatibles con BERT/versiones anteriores:
 
 1.  `neven-config.json → NEVEN.R.home` (si está configurado)
 2.  Registro de Windows: `HKLM\SOFTWARE\R-core\R\InstallPath`
-3.  Default: `C:\Program Files\R\R-4.4.1`
+3.  Default: `C:\Program Files\R\R-4.6.1`
 
 La ruta se convierte a formato 8.3 (`GetShortPathNameW`) para evitar espacios en los argumentos de línea de comandos.
 
@@ -1612,12 +1612,14 @@ class MockEngineBackend : public IEngineBackend {
 
 | Componente       | Versión mínima | Descarga                      |
 |:-----------------|:---------------|:------------------------------|
-| R                | 4.4 o superior (medido con 4.6.1) | cran.r-project.org            |
-| Julia            | 1.12.6+        | julialang.org                 |
+| R                | 4.6.1          | cran.r-project.org            |
+| Julia            | 1.12.6         | julialang.org                 |
 | Python           | 3.12.10        | python.org                    |
 | WebView2 Runtime | Cualquiera     | Preinstalado en Windows 10/11 |
 | Windows          | 10+ (64-bit)   | —                             |
 | Excel            | 2013+          | —                             |
+
+> Las versiones de R, Julia y Python son las medidas con esta entrega; NEVEN no se ha probado con otras.
 
 ### 22.2 Instalación automática
 

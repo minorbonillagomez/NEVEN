@@ -323,6 +323,11 @@ NEVEN tiene 536 tests automatizados de GTest en 66 suites (arranque de `ctest` d
 | Pipe Lifecycle | 8 |
 | Higiene del repositorio | 20 |
 
+Las filas no son una particion: 9 de las 44 pruebas property-based son de sandbox
+(`SandboxBlocklistPBT` 4, `PythonSandboxPBT` 3, `SandboxPathPBT` 2) y estan contadas tambien en la
+primera fila. El reparto que cuenta cada prueba una sola vez esta en
+`docs/Mantenimiento/Aseguramiento_de_calidad.md`.
+
 La auditoria de mayo 2026 identifico 36 hallazgos de seguridad. **Todos fueron remediados.**
 
 ---

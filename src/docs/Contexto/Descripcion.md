@@ -9,7 +9,7 @@
 - Ejecuta código R, Julia y Python desde fórmulas de Excel (`=NEVEN.R()`, `=NEVEN.J()`, `=NEVEN.P()`)
 - Registra 186 nombres como UDFs de Excel, 117 de ellos en el Asistente de funciones (`=R.Pivote()`, `=J.JM_Algebra()`, `=P.MiFuncion()`)
 - Genera gráficos interactivos con Plotly, D3.js y Leaflet en WebView2
-- Ofrece NEVEN Studio (TaskPane) con 7 tabs: SQL, Data Studio, Run Script, Data Lab, Presentaciones, IA, Ayuda
+- Ofrece NEVEN Studio (TaskPane) con ocho pestañas de trabajo: Data Studio, Data Lab, Data IA, Econometría, Presentaciones, Run Script, Visor y Audiolibros, más el engranaje de configuración y la ayuda
 - Integra DuckDB para consultas SQL sobre datos de Excel
 - Incluye Chat IA con RAG (300+ entidades de conocimiento)
 - Soporta Pluto.jl para notebooks reactivos y Quarto para reportes
@@ -223,10 +223,12 @@ Archivos del servidor HTTP y frontend de NEVEN Studio.
 
 | Componente | Versión |
 |------------|---------|
-| R | 4.4 o superior (medido con 4.6.1) |
-| Julia | 1.12.6+ |
+| R | 4.6.1 |
+| Julia | 1.12.6 |
 | Python | 3.12.10 de python.org |
 | Excel | 2016+ (64-bit) |
+
+> Las versiones son las medidas con esta entrega; NEVEN no se ha probado con otras.
 
 ---
 

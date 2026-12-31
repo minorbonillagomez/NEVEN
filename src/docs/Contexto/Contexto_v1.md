@@ -261,13 +261,13 @@ Framework: Google Test v1.14.0. Todos los tests corren **sin Excel, R ni Julia**
 ### Requisitos
 - Visual Studio 2022 (C++ Desktop Development)
 - CMake 3.15+
-- R 4.6.1+ (solo para ControlR.exe; no requerido para tests)
-- Julia 1.12.6+ (solo para ControlJulia.exe; no requerido para tests)
+- R 4.6.1 (solo para ControlR.exe; no requerido para tests)
+- Julia 1.12.6 (solo para ControlJulia.exe; no requerido para tests)
 
 ### Comandos
 ```cmd
 cd Build
-cmake .. -A x64 -DR_HOME="C:\Program Files\R\R-4.4.1"
+cmake .. -A x64 -DR_HOME="C:\Program Files\R\R-4.6.1"
 cmake --build . --config Release
 ```
 
@@ -375,12 +375,14 @@ C:\NEVEN\
 
 | Componente | Versión | Propósito |
 |:---|:---|:---|
-| R | 4.4 o superior (medido con 4.6.1) | Motor estadístico |
-| Julia | 1.12.6+ | Motor matemático/ML |
-| Quarto | 1.9.18+ | Reportes (requiere junction `C:\Quarto`) |
+| R | 4.6.1 | Motor estadístico |
+| Julia | 1.12.6 | Motor matemático/ML |
+| Quarto | 1.9.18 | Reportes (requiere junction `C:\Quarto`) |
 | Pandoc | 3.6+ | Conversión de documentos (incluido con Quarto) |
 | WebView2 Runtime | Edge | Visualización (preinstalado en Windows 10/11) |
 | Pluto.jl | 0.20+ | Notebooks reactivos |
+
+> Las versiones son las medidas con esta entrega; NEVEN no se ha probado con otras.
 
 ### Paquetes R requeridos
 `stargazer`, `plm`, `sandwich`, `margins`, `plotly`, `htmlwidgets`, `ggplot2`, `rpivotTable`, `jsonlite`, `corrplot`, `lme4`, `survival`, `psych`, `forecast`, `car`, `maps`
@@ -501,7 +503,7 @@ Estos cambios son esenciales para el funcionamiento. Revertir cualquiera rompe e
 | `docs/descripcion.md` | Descripción técnica detallada de módulos |
 | `docs/sops/architecture-overview.md` | Referencia arquitectónica en inglés |
 | `docs/sops/testing-guide.md` | Cómo escribir y ejecutar tests |
-| `docs/docusaurus/` | 10 capítulos para documentación web |
+| `docs/docusaurus/` | 23 capítulos para documentación web |
 | `CHANGELOG.md` | Historial de cambios por versión |
 | `CONTRIBUTING.md` | Guía para contribuidores |
 

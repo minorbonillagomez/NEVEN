@@ -101,23 +101,26 @@ La simetría comunica que el software es equilibrado, lógico y confiable — cu
 
 | Motor | Versión | Especialidad |
 |-------|---------|--------------|
-| **R** | 4.4 o superior (medido con 4.6.1) | Estadística, econometría, visualización |
+| **R** | 4.6.1 | Estadística, econometría, visualización |
 | **Julia** | 1.12.6 | Cálculo numérico, optimización, ML |
-| **Python** | 3.12 | AI/LLM, automatización, conectividad |
+| **Python** | 3.12.10 | AI/LLM, automatización, conectividad |
+
+> Las versiones son las medidas con esta entrega; NEVEN no se ha probado con otras.
 
 ### NEVEN Studio
 
-Modo standalone con 7 tabs especializados:
+Modo standalone con ocho pestañas de trabajo, más el engranaje de configuración y la ayuda:
 
-| Tab | Función |
+| Pestaña | Función |
 |-----|---------|
-| **SQL** | Consultas SQL sobre datos de Excel (DuckDB) |
-| **Data Studio** | Transformación visual de datos |
+| **Data Studio** | Carga de datos y conexión a bases de datos |
+| **Data Lab** | Análisis punto-y-clic sin código |
+| **Data IA** | Asistente de IA contextual |
+| **Econometría** | Flujos econométricos guiados |
+| **Presentaciones** | Creador de presentaciones |
 | **Run Script** | Editor de código R/Julia/Python |
-| **Data Lab** | Descubrimiento de datos + lenguaje natural |
-| **Presentaciones** | Generador reveal.js |
-| **IA** | Asistente AI contextual |
-| **Ayuda** | Búsqueda semántica + RAG |
+| **Visor** | Visor de resultados y gráficos |
+| **Audiolibros** | Conversión de EPUB y PDF a M4B |
 
 ### Métricas de Calidad
 

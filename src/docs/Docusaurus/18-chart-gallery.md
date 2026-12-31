@@ -55,7 +55,7 @@ para abrir la galería.
 | Tab | Descripción | Cantidad |
 |:---|:---|:---|
 | **Estándar** | Gráficos con patrón Y~X (barras, líneas, scatter, pie, etc.) | 111 |
-| **Avanzados** | Gráficos con estructuras especiales (sankey, candlestick, treemap, etc.) | 251 |
+| **Avanzados** | Gráficos con estructuras especiales (sankey, candlestick, treemap, etc.) | 250 |
 
 ---
 

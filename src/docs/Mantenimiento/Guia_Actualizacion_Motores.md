@@ -14,7 +14,7 @@ NEVEN integra tres motores de lenguaje (R, Julia, Python). Cada uno puede actual
 |:---|:---|:---|:---|
 | R | winget | `winget upgrade --id RProject.R` | Ninguna — automático |
 | Julia | juliaup | `juliaup update` | Nada (la imagen opcional, si la usa, se reconstruye) |
-| Python | winget | `winget upgrade --id Python.Python.3.13` | Ninguna — automático |
+| Python | instalador de python.org | Descargar e instalar `python-3.12.10-amd64.exe` | Ninguna — automático |
 
 ---
 
@@ -103,16 +103,16 @@ La imagen nueva quedará en `C:\NEVEN\neven_julia.dll` y se activará automátic
 
 ### Procedimiento
 
-```powershell
-winget upgrade --id Python.Python.3.13
-```
+La versión medida y configurada es 3.12.10 de python.org. Descargue el instalador
+`python-3.12.10-amd64.exe` de https://www.python.org/downloads/release/python-31210/ y ejecútelo con
+Excel cerrado.
 
 ### Cómo verificar en Excel
 
 ```excel
 =NEVEN.P("sys.version")
 ```
-Retorna algo como: `"3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, ...) [MSC ...]"`
+Retorna algo como: `"3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, ...) [MSC ...]"`
 
 ### Notas técnicas
 
@@ -122,7 +122,7 @@ Retorna algo como: `"3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, ...) [MSC ...]"`
 
 ```json
 "Python": {
-  "home": "C:\\Users\\Usuario\\AppData\\Local\\Programs\\Python\\Python313",
+  "home": "C:\\Users\\Usuario\\AppData\\Local\\Programs\\Python\\Python312",
   ...
 }
 ```

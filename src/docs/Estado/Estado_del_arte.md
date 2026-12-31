@@ -126,7 +126,7 @@ Excel (XLL) <---- TSV file ----> Pluto.jl (proceso separado)
 | `=NEVEN.pluto.data(rango,"nombre")` | Enviar datos de Excel a Julia/Pluto |
 | `=NEVEN.notebook.open/list()` | Gestionar notebooks Pluto |
 | `=NEVEN.about/help()` | Informacion y ayuda |
-| `=NEVEN.status()` | Diagnostico: estado de conexion, salud, prefijo y conteo de funciones de cada motor |
+| `=NEVEN.status()` | Diagnostico: estado de conexion, salud y prefijo de cada motor, mas el tamano de la lista de registro (259 indices) |
 
 ### Python -- Funciones AI y Quarto
 
@@ -189,8 +189,8 @@ Funciones accesibles desde la pestaña Data Lab de NEVEN Studio. Cada función t
 
 | Recurso | Acceso | Contenido |
 |:---|:---|:---|
-| Diccionario de Funciones | Boton "Diccionario" en Ribbon | 95 funciones con parametros, TipoOutput y ejemplos ejecutables |
-| Documentacion (12 capitulos) | Boton "Documentacion" en Ribbon | Instalacion, arquitectura, funciones, ejemplos, mantenimiento |
+| Diccionario de Funciones | Boton "Diccionario" en Ribbon | Las funciones registradas, con parametros, TipoOutput y ejemplos ejecutables |
+| Documentacion (23 capitulos) | Boton "Documentacion" en Ribbon | Instalacion, arquitectura, funciones, ejemplos, mantenimiento |
 | Archivos Excel de ejemplo | `libreria/EJEMPLOS/Excel/` | Libros con datos y formulas listas para probar |
 | Notebooks Pluto | `libreria/EJEMPLOS/Notebooks/` | 15 notebooks interactivos (PCA, algebra, optimizacion) |
 
@@ -224,7 +224,7 @@ Funciones accesibles desde la pestaña Data Lab de NEVEN Studio. Cada función t
 | Mantenibilidad | 9.5 | Repositorio reorganizado, Common/ con Security/ e IPC/ |
 | Confiabilidad | 9.5 | CI/CD pipeline, Julia sin imagen obligatoria (la imagen es opcional) |
 | Testing | 10 | 536 tests (GTest + rapidcheck PBT), E2E + sandbox |
-| Documentacion | 10 | 17 capítulos, arquitectura, RAG guide, diccionario 102 funciones |
+| Documentacion | 10 | 23 capitulos, arquitectura, RAG guide, diccionario de las funciones registradas |
 
 ### Testing
 
@@ -335,12 +335,14 @@ C:\NEVEN\
 
 | Componente | Version | Proposito |
 |:---|:---|:---|
-| R | 4.4 o superior (medido con 4.6.1) | Motor estadistico |
-| Julia | 1.12.6+ | Motor matematico/ML |
-| Quarto | 1.9.18+ | Reportes (requiere junction C:\Quarto) |
+| R | 4.6.1 | Motor estadistico |
+| Julia | 1.12.6 | Motor matematico/ML |
+| Quarto | 1.9.18 | Reportes (requiere junction C:\Quarto) |
 | Pandoc | 3.6+ | Conversion de documentos (incluido con Quarto) |
 | WebView2 Runtime | Edge | Visualizacion (preinstalado en Windows 10/11) |
 | Pluto.jl | 0.20+ | Notebooks reactivos |
+
+> Las versiones son las medidas con esta entrega; NEVEN no se ha probado con otras.
 
 ------------------------------------------------------------------------
 

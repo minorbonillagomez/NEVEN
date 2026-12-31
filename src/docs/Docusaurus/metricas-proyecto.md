@@ -53,7 +53,7 @@ sidebar_position: 20
 | Data Lab | Custom | Notebooks interactivos |
 | Presentaciones | Impress.js / Quarto | Slides interactivos |
 | IA | Bedrock + RAG | Chat con contexto de 300+ entidades |
-| Ayuda | HTML embebido | 16 capítulos de documentación |
+| Ayuda | HTML embebido | 23 capítulos de documentación |
 
 ---
 
