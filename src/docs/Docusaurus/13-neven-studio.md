@@ -443,7 +443,7 @@ El Tab Ayuda centraliza el acceso a la documentación y recursos de NEVEN direct
 
 | Sección | Descripción |
 |:---|:---|
-| **Documentación** | Abre el manual completo de NEVEN (23 capítulos) en el visor |
+| **Documentación** | Abre el manual de NEVEN (22 capítulos) en el visor |
 | **Diccionario de Funciones** | Catálogo de las funciones registradas, con ejemplos ejecutables |
 | **Videos Tutoriales** | Enlaces a demos y tutoriales (cuando disponibles) |
 | **Acerca de** | Versión, autor, licencia y créditos |

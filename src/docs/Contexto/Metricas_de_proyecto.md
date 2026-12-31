@@ -49,7 +49,7 @@
 | Data Lab | Custom | Notebooks interactivos |
 | Presentaciones | Impress.js / Quarto | Slides interactivos |
 | IA | Bedrock + RAG | Chat con contexto de 300+ entidades |
-| Ayuda | HTML embebido | 23 capítulos de documentación |
+| Ayuda | HTML embebido | 22 capítulos de documentación |
 
 ---
 
@@ -131,7 +131,7 @@ Archivos de test: 28+ (.cc)
 | Documento | Descripción |
 |:---|:---|
 | Docusaurus (23 capítulos) | Documentación completa con LaTeX |
-| neven-docs.html | Documentación embebida en TaskPane |
+| neven-docs.html (22 capítulos) | Documentación embebida en el TaskPane. La genera `docs/_build_docs.js` con una selección de los capítulos de Docusaurus, por eso su número no coincide |
 | EJEMPLOS_USUARIO.md | 90+ ejemplos con datos |
 | RAG_GUIDE.md | Guía de RAG y formatos |
 | Diccionario_Funciones.md | Diccionario de las funciones registradas |

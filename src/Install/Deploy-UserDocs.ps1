@@ -31,7 +31,7 @@ $documents = @(
     @{ Source = "Evaluaciones\Evaluacion_comercial.md";   Desc = "Evaluacion comercial" },
     @{ Source = "Evaluaciones\Evaluacion_doctoral.md";    Desc = "Evaluacion academica" },
     @{ Source = "Evaluaciones\Evaluacion_OWASP.md";       Desc = "Evaluacion de seguridad" },
-    @{ Source = "neven-docs.html";                        Desc = "Documentacion completa (23 capitulos)" }
+    @{ Source = "neven-docs.html";                        Desc = "Documentacion completa (22 capitulos)" }
 )
 
 # Also check for DICCIONARIO_FUNCIONES.md in multiple possible locations

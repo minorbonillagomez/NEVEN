@@ -9,7 +9,7 @@ sidebar_position: 11
 
 **Última actualización:** 2026-08-19  
 **Versión:** NEVEN v2.0  
-**Total de nombres registrados en Excel:** 186, de los que 117 figuran en el Asistente de funciones (R 97, Julia 47, Python 42; 69 son alias ocultos). `=NEVEN.Status()` informa «259 funciones registradas»: esa cifra es el tamaño de la lista de registro del add-in (índices 1000 a 1258), no el número de nombres que se pueden escribir en una celda
+**Total de nombres registrados en Excel:** 186, de los que 117 figuran en el Asistente de funciones (R 97, Julia 47, Python 42; 69 son alias ocultos). `=NEVEN.Status()` informa «259 funciones registradas»: esa cifra es el tamaño de la lista de registro del add-in (índices 1000 a 1258) en una instalación con R, Julia y Python descubiertos, no el número de nombres que se pueden escribir en una celda
 
 ---
 
@@ -681,14 +681,18 @@ Renderiza un documento Quarto (.qmd). Formatos: html, pdf, docx.
 
 NEVEN Studio es un modo standalone implementado como Office Add-in (HTML/JS) que extiende las capacidades de NEVEN más allá de las fórmulas de celda.
 
-### Tab SQL
+### SQL en Run Script
 
-Ejecuta consultas SQL sobre datos de Excel utilizando DuckDB embebido.
+Consultas SQL con DuckDB sobre los datos cargados en Studio. La pestaña SQL se retiró y su
+funcionalidad vive en **Run Script** con `lang='sql'` (`src/TaskPane/taskpane.html:383`). Los datos
+entran por **Data Studio** y quedan en la tabla `dataset`; el modo SQL se activa al cargar uno de los
+cuatro ejemplos SQL del desplegable `Cargar ejemplo`.
 
 ```sql
-SELECT * FROM excel_range('Sheet1!A1:D100')
-WHERE valor > 1000
-ORDER BY fecha DESC
+SELECT categoria, AVG(ventas) AS promedio
+FROM dataset
+GROUP BY categoria
+ORDER BY promedio DESC
 ```
 
 ### Tab Data Studio
@@ -710,7 +714,7 @@ Pipeline de descubrimiento de datos con:
 
 Generador de presentaciones HTML con reveal.js.
 
-### Tab IA
+### Tab Data IA
 
 Asistente de inteligencia artificial contextual con:
 - Integración con Claude, OpenAI, Azure, Ollama
@@ -823,7 +827,7 @@ El servidor HTTP de NEVEN (puerto 5555) expone endpoints para NEVEN Studio y aut
 | Función | Lenguaje | Descripción |
 |---------|----------|-------------|
 | P.ai_call | Python | Invocar LLM |
-| Tab IA (Studio) | Python | Asistente contextual |
+| Tab Data IA (Studio) | Python | Asistente contextual |
 
 ---
 

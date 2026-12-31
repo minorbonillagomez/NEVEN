@@ -1,5 +1,9 @@
 # MIGRACION.md — NEVEN Project — Guía de Continuación
 
+> **Documento historico.** Es la guia de continuacion del 20 de agosto de 2026 y describe el proyecto
+> de esa fecha: sus versiones de motor, sus conteos y su inventario de componentes no se actualizan.
+> Para el estado de hoy ver el `README.md` del repositorio y `src/docs/Estado/Estado_del_arte.md`.
+
 **Última actualización:** 2026-08-20
 **Versión actual:** v2.2 (Excel Consultant + Ontologías Dinámicas)
 

@@ -79,7 +79,9 @@ aliases that keep older formulas working from a cell. By engine: R 97 (57 plus 4
 19) and Python 42 (32 plus 10). At the start-up of 28 December 2026 the counts were 188 and 119,
 because that machine also had two `usr_*` functions of its own. `=NEVEN.Status()` reports a larger
 number, 259: that is the size of the add-in registration list (indices 1000 to 1258), not the number
-of names you can type in a cell.
+of names you can type in a cell. Those 259 indices are the ones of an installation where R, Julia and
+Python were all discovered; an engine that is missing contributes no functions to the list, so the
+figure is lower on a machine with fewer engines.
 
 - **R:** the `R4XCL` package, with JSON descriptors that feed the Excel function wizard.
 - **Julia:** the `J4XCL` modules. The precompiled system image is optional since 18 December 2026;
@@ -199,7 +201,9 @@ alias ocultos que mantienen vivas las fórmulas escritas con los nombres anterio
 (57 más 40), Julia 47 (28 más 19) y Python 42 (32 más 10). En el arranque del 28 de diciembre de
 2026 fueron 188 y 119, porque esa máquina tenía además dos funciones `usr_*` propias del usuario.
 `=NEVEN.Status()` informa una cifra mayor, 259: es el tamaño de la lista de registro del add-in
-(índices 1000 a 1258), no el número de nombres que se pueden escribir en una celda.
+(índices 1000 a 1258), no el número de nombres que se pueden escribir en una celda. Esos 259 índices
+son los de una instalación con R, Julia y Python descubiertos; el motor que falta no aporta funciones a
+la lista, de modo que en un equipo con menos motores la cifra es menor.
 
 - **R:** paquete `R4XCL`, con descriptores JSON que alimentan el asistente de funciones de Excel.
 - **Julia:** módulos `J4XCL`. La imagen de sistema precompilada es opcional desde el 18 de diciembre

@@ -1068,9 +1068,9 @@ NEVEN Status
 ---------------------------
 [R] OK | prefijo: R.;
 [Julia] OK | prefijo: J.;
-[Python] NO INSTALADO | sitio oficial: https://www.python.org/downloads/;
+[Python] OK | prefijo: P.;
 
-2/3 motores conectados | 259 funciones registradas
+3/3 motores conectados | 259 funciones registradas
 NEVEN no instala motores. Active o desactive motores en NEVEN Studio > Settings > Motores, o ejecute Install-NEVEN.ps1 -ConfigureOnly (requiere reiniciar Excel).
 ```
 
@@ -1085,6 +1085,13 @@ usuario puede escribir en una celda. En el arranque medido el 28 de diciembre de
 Los 71 índices restantes no produjeron línea `Registered function` en el log. Si `=NEVEN.Status()`
 informa 259 y el Diccionario enseña menos nombres, las dos cifras son correctas: cuentan cosas
 distintas.
+
+Los 259 corresponden a una instalación con R, Julia y Python descubiertos, que es la del ejemplo de
+arriba. La cifra baja cuando falta un motor: `ConfigureLanguages()` deja fuera el servicio que
+`DiscoveryService` no encuentra (`Core/src/LanguageManager.cc:25` y `Core/src/language_service.cc:110`)
+y `MapFunctions()` solo recorre los servicios configurados (`Core/src/rj2xcl.cc:574`), de modo que las
+funciones de ese motor nunca entran en la lista. Un equipo sin Python verá menos índices y menos
+motores conectados en la misma línea de resumen.
 
 ### Cuándo usar
 

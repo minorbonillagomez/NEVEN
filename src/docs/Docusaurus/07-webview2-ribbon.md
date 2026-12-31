@@ -90,7 +90,7 @@ La pestaña **NEVEN** en la cinta de Excel proporciona acceso directo a todas la
 | | Iniciar Servidor | ServerConnection | Inicia servidor HTTP puerto 5555 |
 | | Detener Servidor | RecordStop | Detiene servidor HTTP puerto 5555 |
 | | Presentaciones | SlideshowFromBeginning | Editor Impress.js |
-| **Ayuda** | Documentacion | Help | Abre documentacion NEVEN (23 capitulos) |
+| **Ayuda** | Documentacion | Help | Abre documentacion NEVEN (22 capitulos) |
 | | Acerca de | Info | Muestra mensaje breve → ver Tab Ayuda en NEVEN Studio |
 
 ### Botón "Iniciar Servidor"

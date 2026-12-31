@@ -578,7 +578,7 @@ bar(labels, vals, title="Datos desde Excel", ylabel="Valor")
 | **Biblioteca** | Lista de notebooks disponibles |
 | **Nueva Presentacion** | Crea presentacion reveal.js |
 | **Diccionario** | Abre el catalogo completo de funciones con ejemplos |
-| **Documentacion** | Abre la documentacion de 23 capitulos en el visor |
+| **Documentacion** | Abre la documentacion de 22 capitulos en el visor |
 | **Ajustes** | Abre neven-config.json |
 | **Acerca de** | Informacion del proyecto |
 

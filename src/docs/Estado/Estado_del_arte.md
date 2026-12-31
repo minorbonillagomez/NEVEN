@@ -126,7 +126,7 @@ Excel (XLL) <---- TSV file ----> Pluto.jl (proceso separado)
 | `=NEVEN.pluto.data(rango,"nombre")` | Enviar datos de Excel a Julia/Pluto |
 | `=NEVEN.notebook.open/list()` | Gestionar notebooks Pluto |
 | `=NEVEN.about/help()` | Informacion y ayuda |
-| `=NEVEN.status()` | Diagnostico: estado de conexion, salud y prefijo de cada motor, mas el tamano de la lista de registro (259 indices) |
+| `=NEVEN.status()` | Diagnostico: estado de conexion, salud y prefijo de cada motor, mas el tamano de la lista de registro (259 indices con los tres motores descubiertos) |
 
 ### Python -- Funciones AI y Quarto
 
@@ -190,7 +190,7 @@ Funciones accesibles desde la pestaña Data Lab de NEVEN Studio. Cada función t
 | Recurso | Acceso | Contenido |
 |:---|:---|:---|
 | Diccionario de Funciones | Boton "Diccionario" en Ribbon | Las funciones registradas, con parametros, TipoOutput y ejemplos ejecutables |
-| Documentacion (23 capitulos) | Boton "Documentacion" en Ribbon | Instalacion, arquitectura, funciones, ejemplos, mantenimiento |
+| Documentacion (22 capitulos) | Boton "Documentacion" en Ribbon | Instalacion, arquitectura, funciones, ejemplos, mantenimiento |
 | Archivos Excel de ejemplo | `libreria/EJEMPLOS/Excel/` | Libros con datos y formulas listas para probar |
 | Notebooks Pluto | `libreria/EJEMPLOS/Notebooks/` | 15 notebooks interactivos (PCA, algebra, optimizacion) |
 

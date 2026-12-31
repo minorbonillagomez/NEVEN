@@ -2,7 +2,7 @@
 
 **Última actualización:** 2026-08-19  
 **Versión:** NEVEN v2.0  
-**Total de nombres registrados en Excel:** 186, de los que 117 figuran en el Asistente de funciones (R 97, Julia 47, Python 42; 69 son alias ocultos). `=NEVEN.Status()` informa «259 funciones registradas»: esa cifra es el tamaño de la lista de registro del add-in (índices 1000 a 1258), no el número de nombres que se pueden escribir en una celda
+**Total de nombres registrados en Excel:** 186, de los que 117 figuran en el Asistente de funciones (R 97, Julia 47, Python 42; 69 son alias ocultos). `=NEVEN.Status()` informa «259 funciones registradas»: esa cifra es el tamaño de la lista de registro del add-in (índices 1000 a 1258) en una instalación con R, Julia y Python descubiertos, no el número de nombres que se pueden escribir en una celda
 
 ---
 
@@ -38,12 +38,12 @@
   - [Pluto](#pluto)
   - [Utilidades del Sistema](#utilidades-del-sistema)
 - [NEVEN Studio](#neven-studio)
-  - [Tab SQL](#tab-sql)
+  - [SQL en Run Script](#sql-en-run-script)
   - [Tab Data Studio](#tab-data-studio)
   - [Tab Run Script](#tab-run-script)
   - [Tab Data Lab](#tab-data-lab)
   - [Tab Presentaciones](#tab-presentaciones)
-  - [Tab IA](#tab-ia)
+  - [Tab Data IA](#tab-data-ia)
   - [Tab Ayuda](#tab-ayuda)
 - [API HTTP Endpoints](#api-http-endpoints)
   - [Core Endpoints](#core-endpoints)
@@ -1019,23 +1019,22 @@ Las funciones del sistema se invocan con el prefijo `=NEVEN.`.
 
 NEVEN Studio es un modo standalone implementado como Office Add-in (HTML/JS) que extiende las capacidades de NEVEN más allá de las fórmulas de celda. Se comunica con un servidor HTTP Python (puerto 5555).
 
-### Tab SQL
+### SQL en Run Script
 
-**Descripción:** Permite ejecutar consultas SQL sobre datos de Excel utilizando DuckDB embebido.
+**Descripción:** Consultas SQL con DuckDB sobre los datos cargados en Studio. La pestaña SQL se retiró y su funcionalidad vive en **Run Script** con `lang='sql'` (`src/TaskPane/taskpane.html:383`).
 
-**Características:**
-- Motor DuckDB embebido con soporte SQL completo
-- Carga automática de datos desde rangos de Excel
-- Autocompletado de tablas y columnas
-- Exportación de resultados a CSV/Excel
+**Cómo se usa:**
+- Los datos entran por **Data Studio** (`Abrir archivo`, `Leer de Excel`, `Pegar de Excel` o `Conectar DB`) y quedan en la tabla `dataset` de DuckDB.
+- En **Run Script**, el desplegable `Cargar ejemplo` trae cuatro ejemplos SQL («SQL - Resumen estadistico», «SQL - Analisis agrupado», «SQL - Cargar CSV externo» y «SQL - JOIN entre tablas»); al cargar uno, el modo SQL queda activo.
+- **Ejecutar** o Ctrl+Enter envía la consulta al endpoint `/api/query` y el resultado se muestra en una tabla.
 
 **Ejemplo:**
 
 ```sql
--- Cargar datos desde rango de Excel
-SELECT * FROM excel_range('Sheet1!A1:D100')
-WHERE valor > 1000
-ORDER BY fecha DESC
+SELECT categoria, AVG(ventas) AS promedio
+FROM dataset
+GROUP BY categoria
+ORDER BY promedio DESC
 ```
 
 ---
@@ -1093,7 +1092,7 @@ ORDER BY fecha DESC
 
 ---
 
-### Tab IA
+### Tab Data IA
 
 **Descripción:** Asistente de inteligencia artificial contextual.
 
@@ -1147,7 +1146,7 @@ El servidor HTTP de NEVEN (puerto 5555) expone los siguientes endpoints para NEV
 | Método | Endpoint | Descripción |
 |--------|----------|-------------|
 | POST | `/api/ai/chat` | Envía mensaje al LLM con contexto RAG |
-| POST | `/api/ai/context` | Recibe contexto de Excel para el Tab IA |
+| POST | `/api/ai/context` | Recibe contexto de Excel para el Tab Data IA |
 | POST | `/api/ai/chart` | Genera gráfico HTML desde descripción |
 
 ### Configuration Endpoints
@@ -1292,7 +1291,7 @@ El servidor HTTP de NEVEN (puerto 5555) expone los siguientes endpoints para NEV
 | P.ai_call | Python | Invocar modelo de lenguaje |
 | P.ai_setup | Python | Configurar AI |
 | P.ai_list_prompts | Python | Listar prompts disponibles |
-| Tab IA (Studio) | Python | Asistente AI contextual |
+| Tab Data IA (Studio) | Python | Asistente AI contextual |
 
 ### Datos / Transformación
 
@@ -1300,7 +1299,7 @@ El servidor HTTP de NEVEN (puerto 5555) expone los siguientes endpoints para NEV
 |---------|----------|-------------|
 | R.DS_Wooldridge | R | Datasets de econometría |
 | J.Transformar | Julia | Transponer, ordenar, filtrar |
-| Tab SQL (Studio) | SQL | Consultas SQL sobre Excel |
+| Run Script, modo SQL (Studio) | SQL | Consultas SQL sobre la tabla `dataset` de DuckDB |
 
 ---
 

@@ -70,7 +70,7 @@ Haz clic en el botón **NEVEN Studio** del Ribbon o presiona `Ctrl+Shift+N`. Se 
 | **Visor** | Visor de resultados y gráficos |
 | **Audiolibros** | Conversión de EPUB y PDF a M4B |
 
-> El engranaje de configuración y la ayuda (`?`) están a la derecha de las ocho pestañas de trabajo. La ayuda abre la documentación integrada (23 capítulos).
+> El engranaje de configuración y la ayuda (`?`) están a la derecha de las ocho pestañas de trabajo. La ayuda abre la documentación integrada: 22 capítulos, que son una selección de los que están en `docs/Docusaurus`.
 
 ---
 
@@ -137,6 +137,11 @@ Ejecuta consultas SQL sobre datos de Excel usando DuckDB.
 3. Los datos quedan en la tabla `dataset` de DuckDB
 
 ### Ejecutar consultas
+
+La consulta se escribe en la pestaña **Run Script**. Su selector de lenguaje ofrece R, Python y Julia; el modo
+SQL se activa al cargar uno de los cuatro ejemplos SQL del desplegable **Cargar ejemplo** («SQL - Resumen
+estadistico», «SQL - Analisis agrupado», «SQL - Cargar CSV externo», «SQL - JOIN entre tablas»). Sobre ese
+ejemplo se escribe la consulta propia y se pulsa **Ejecutar** o Ctrl+Enter.
 
 ```sql
 SELECT * FROM dataset WHERE columna > 100 ORDER BY otra_columna
@@ -313,7 +318,7 @@ Para problemas complejos: `docs/TROUBLESHOOTING.md`
 |:---|:---|
 | Todas las funciones | Tab **Ayuda** en NEVEN Studio |
 | Ejemplos en Excel | Carpeta `Ejemplos/` (R, Julia, Python, Quarto) |
-| Documentación completa | 23 capítulos en la ayuda |
+| Documentación completa | 22 capítulos en la ayuda |
 | Diccionario de funciones | `docs/Contexto/Diccionario_Funciones.md` |
 | Arquitectura del sistema | `docs/arquitectura.md` |
 | RAG y formatos soportados | `docs/RAG_GUIDE.md` |
