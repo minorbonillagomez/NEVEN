@@ -2,12 +2,12 @@
 
 ## Resumen Ejecutivo
 
-**NEVEN** es un **add-in XLL de C++17 para Microsoft Excel** que integra **R 4.4.1**, **Julia 1.12.6** y **Python 3.13** como motores de scripting embebidos. Permite ejecutar funciones estadísticas, modelos de ML y visualizaciones interactivas desde celdas de Excel. Es una tesis de maestría de Minor Bonilla-Gómez en la Universidad de Costa Rica.
+**NEVEN** es un **add-in XLL de C++17 para Microsoft Excel** que integra **R 4.6.1**, **Julia 1.12.6** y **Python 3.12.10** como motores de scripting embebidos. Permite ejecutar funciones estadísticas, modelos de ML y visualizaciones interactivas desde celdas de Excel. Es una tesis de maestría de Minor Bonilla-Gómez en la Universidad de Costa Rica.
 
 ### ¿Qué hace NEVEN?
 
 - Ejecuta código R, Julia y Python desde fórmulas de Excel (`=NEVEN.R()`, `=NEVEN.J()`, `=NEVEN.P()`)
-- Registra 200+ funciones como UDFs de Excel (`=R.Pivot()`, `=J.Algebra()`, `=P.MiFuncion()`)
+- Registra 186 nombres como UDFs de Excel, 117 de ellos en el Asistente de funciones (`=R.Pivote()`, `=J.JM_Algebra()`, `=P.MiFuncion()`)
 - Genera gráficos interactivos con Plotly, D3.js y Leaflet en WebView2
 - Ofrece NEVEN Studio (TaskPane) con 7 tabs: SQL, Data Studio, Run Script, Data Lab, Presentaciones, IA, Ayuda
 - Integra DuckDB para consultas SQL sobre datos de Excel
@@ -24,8 +24,8 @@
 | Métrica | Valor |
 |---------|-------|
 | Versión | 2.0 |
-| Tests | 342 (228 Core + 114 NEVEN-SIM) |
-| UDFs | 200+ |
+| Tests | 536 de GTest en la construccion base (NEVEN-SIM esta congelado y no se construye) |
+| Nombres registrados en Excel | 186 (117 en el Asistente) |
 | Score de calidad | 9.71/10 |
 | Entidades RAG | 300+ |
 | Formatos soportados | 12 |
@@ -36,9 +36,9 @@
 |:---|:---|:---|
 | NEVEN64.xll | DLL (XLL) | Add-in principal de Excel |
 | NEVENRibbon.dll | DLL (COM) | Cinta de opciones con 17 botones |
-| ControlR.exe | Ejecutable | Proceso hijo R 4.4.1 |
+| ControlR.exe | Ejecutable | Proceso hijo R 4.6.1 |
 | ControlJulia.exe | Ejecutable | Proceso hijo Julia 1.12.6 |
-| ControlPython.exe | Ejecutable | Proceso hijo Python 3.13 (Stable ABI) |
+| ControlPython.exe | Ejecutable | Proceso hijo Python 3.12.10 (Stable ABI) |
 | neven_julia.dll | Imagen opcional | Imagen de Julia (~1 GiB), no requerida ni distribuida |
 | neven_http_server.py | Servidor | HTTP server para NEVEN Studio (puerto 5555) |
 | rag_engine.py | Módulo | RAG Engine con DuckDB + FastEmbed |
@@ -80,7 +80,7 @@
       ▼                         ▼                         ▼
 ┌──────────────┐       ┌──────────────┐       ┌──────────────┐
 │ ControlR.exe │       │ControlJulia  │       │ControlPython │
-│   (R 4.4.1)  │       │ (Julia 1.12) │       │ (Python 3.13)│
+│   (R 4.6.1)  │       │ (Julia 1.12) │       │ (Python 3.12.10)│
 └──────┬───────┘       └──────┬───────┘       └──────┬───────┘
        │ Named Pipes          │ Named Pipes          │ Named Pipes
        │ + Protobuf           │ + Protobuf           │ + Protobuf
@@ -186,6 +186,10 @@ Protocol Buffers v21.12.
 
 ### 7. NEVEN-SIM (`NEVEN-SIM/`) → NEVEN-SIM.xll
 
+> **Estado: congelado (decision del autor, 24-12).** El codigo se conserva en `src/NEVEN-SIM`, pero
+> `BUILD_NEVEN_SIM=OFF` por defecto y el instalador no ofrece NEVEN-SIM ni lo entrega. Lo que sigue
+> describe el diseno, no una funcion disponible hoy.
+
 Módulo de Simulación Monte Carlo (XLL separado).
 
 ### 8. Ribbon (`Ribbon/`) → NEVENRibbon.dll
@@ -221,7 +225,7 @@ Archivos del servidor HTTP y frontend de NEVEN Studio.
 |------------|---------|
 | R | 4.4 o superior (medido con 4.6.1) |
 | Julia | 1.12.6+ |
-| Python | 3.10+ |
+| Python | 3.12.10 de python.org |
 | Excel | 2016+ (64-bit) |
 
 ---
@@ -303,7 +307,7 @@ NEVEN/
 ├── Ribbon/         → NEVENRibbon.dll
 ├── TaskPane/       → Servidor HTTP + frontend
 ├── Include/        → Mock headers (R, Julia, Excel SDK)
-├── tests/          → 342 tests con GTest
+├── tests/          → 536 tests con GTest
 ├── startup/        → Scripts de inicio R, Julia, Python
 ├── libreria/       → Funciones R, Julia, Python
 ├── Ejemplos/       → 80+ ejemplos organizados por lenguaje

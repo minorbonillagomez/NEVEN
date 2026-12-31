@@ -592,8 +592,8 @@ Los archivos de ejemplo se encuentran organizados en `libreria/EJEMPLOS/`:
 |:---|:---|
 | `libreria/EJEMPLOS/Notebooks/` | 15 notebooks Pluto.jl precargados (PCA, algebra lineal, optimizacion, etc.) |
 | `libreria/EJEMPLOS/Excel/` | Archivos Excel de ejemplo para probar las funciones NEVEN |
-| `libreria/R/` | 32 archivos .R con ~90 funciones estadisticas |
-| `libreria/JULIA/` | Funciones Julia (9 modulos, ~70 procedimientos) |
+| `libreria/R/` | 78 archivos .R con 97 nombres registrados |
+| `libreria/JULIA/` | Funciones Julia (17 archivos .jl, 47 nombres registrados) |
 | `libreria/PYTHON/` | Funciones Python (AI, Quarto) |
 | `libreria/QUARTO/` | Ejemplos de documentos .qmd |
 

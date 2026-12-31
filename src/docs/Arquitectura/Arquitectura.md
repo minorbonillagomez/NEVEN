@@ -39,7 +39,7 @@ Encargada de la interacción con Excel: registro de funciones, despacho de llama
 | Componente | Archivo | Responsabilidad |
 |:---|:---|:---|
 | **RJ2XCL_Engine** | `NEVEN.cc/h` | Singleton principal. Init/Close, registro de funciones, callbacks |
-| **basic_functions** | `basic_functions.cc/h` | ~125 funciones Excel exportadas (R, Julia, VIEW, PLUTO, QUARTO, etc.) |
+| **basic_functions** | `basic_functions.cc/h` | 45 descriptores de funciones del sistema (VIEW, PLUTO, QUARTO, NEVEN.Status, etc.) |
 | **MenuService** | `MenuService.cc/h` | Toolbar CommandBar con 6 botones en pestaña Complementos |
 | **function_descriptor** | `function_descriptor.h` | Descriptores de funciones para xlfRegister |
 
@@ -81,9 +81,9 @@ Servicios singleton que encapsulan la lógica de negocio.
 ### Comunicación con procesos hijo
 
 ```
-Excel (XLL)  <--──Named Pipe (Protobuf)──-->  ControlR.exe      <---->  R 4.4.1
+Excel (XLL)  <--──Named Pipe (Protobuf)──-->  ControlR.exe      <---->  R 4.6.1
                                            ControlJulia.exe   <---->  Julia 1.12.6
-                                           ControlPython.exe  <---->  Python 3.13
+                                           ControlPython.exe  <---->  Python 3.12.10
 ```
 
 - Protocolo: Protocol Buffers (`variable.proto`)
@@ -189,7 +189,7 @@ xlAutoOpen()
   │    └─ LanguageService[Julia]::Connect() --> ControlJulia.exe (Named Pipe)
   ├─ ViewerManager::Initialize()           <-- WebView2 runtime detection + STA thread
   ├─ PlutoManager::Initialize()            <-- Julia path resolution
-  ├─ RJ2XCL_Engine::MapFunctions()         <-- xlfRegister ~125 funciones
+  ├─ RJ2XCL_Engine::MapFunctions()         <-- xlfRegister 186 nombres
   │
   └─ Timer (5s) --> UpdateFunctions() + MenuService::CreateMenu()
 ```
@@ -377,7 +377,7 @@ NEVEN Studio Standalone es el modo de operación de NEVEN **sin Microsoft Excel*
 │       │                            │                        │       │
 │       │                      ControlR.exe    ControlJulia.exe        │
 │       │                          │                │                  │
-│       │                       R 4.4.1       Julia 1.12.6             │
+│       │                       R 4.6.1       Julia 1.12.6             │
 │       │                                                               │
 │       ▼                                                               │
 │  Navegador del sistema                                               │

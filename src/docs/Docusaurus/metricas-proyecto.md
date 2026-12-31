@@ -33,9 +33,9 @@ sidebar_position: 20
 |:---|:---|:---|
 | NEVEN64.xll | DLL (XLL) | Add-in principal de Excel |
 | NEVENRibbon.dll | DLL (COM) | Cinta de opciones con 17 botones |
-| ControlR.exe | Ejecutable | Proceso hijo R 4.4.1 |
+| ControlR.exe | Ejecutable | Proceso hijo R 4.6.1 |
 | ControlJulia.exe | Ejecutable | Proceso hijo Julia 1.12.6 |
-| ControlPython.exe | Ejecutable | Proceso hijo Python 3.13 |
+| ControlPython.exe | Ejecutable | Proceso hijo Python 3.12.10 |
 | neven_julia.dll | Imagen opcional | Imagen de Julia (~1 GiB), no requerida ni distribuida |
 | neven_http_server.py | Servidor | HTTP server para NEVEN Studio |
 | rag_engine.py | Módulo | RAG Engine con DuckDB + FastEmbed |
@@ -62,13 +62,13 @@ sidebar_position: 20
 | Categoría | Prefijo | Cantidad | Ejemplos |
 |:---|:---|---:|:---|
 | Ejecución directa | NEVEN.R, NEVEN.J, NEVEN.P | 3 | `=NEVEN.R("1+1")` |
-| Funciones R | R. | ~120 | `=R.Pivot(...)`, `=R.Dashboard(...)` |
-| Funciones Julia | J. | ~75 | `=J.Algebra(...)`, `=J.Optimizar(...)` |
-| Funciones Python | P. | variable | `=P.MiFuncion(...)` |
+| Funciones R | R. | 97 | `=R.Pivot(...)`, `=R.Dashboard(...)` |
+| Funciones Julia | J. | 47 | `=J.Algebra(...)`, `=J.Optimizar(...)` |
+| Funciones Python | P. | 42 | `=P.MiFuncion(...)` |
 | WebView2 Viewer | NEVEN.v | 4 | `=NEVEN.v(html)` |
 | Pluto.jl | NEVEN.pluto | 4 | `=NEVEN.pluto.start()` |
 | Quarto | NEVEN.q | 1 | `=NEVEN.q("file.qmd")` |
-| **Total** | | **200+** | |
+| **Total de nombres registrados** | | **186** (117 en el Asistente) | |
 
 ---
 
@@ -89,10 +89,11 @@ sidebar_position: 20
 
 | Suite | Tests | Cobertura |
 |:---|---:|:---|
-| Core Tests | 228 | Sandbox, Config, RAII, COM |
-| NEVEN-SIM Tests | 114 | Simulación Monte Carlo |
-| Property-Based Testing | 15+ | Sandbox, reliability |
-| **Total** | **342** | **342 pass** |
+| GTest en la construccion base, 66 suites | 536 | 536 pasan, 0 fallan (28-12-2026) |
+| NEVEN-SIM | 0 | Congelado: no se construye ni se entrega |
+| **Total** | **536** | |
+
+De esas 536, 44 son property-based con rapidcheck y 158 cubren el sandbox de ejecucion.
 
 ---
 

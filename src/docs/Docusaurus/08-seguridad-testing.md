@@ -105,6 +105,6 @@ cmake --build Build --config Release --parallel
 
 Resultado esperado:
 ```
-[==========] 228 tests from 27 test suites ran.
-[  PASSED  ] 228 tests.
+[==========] 536 tests from 66 test suites ran.
+[  PASSED  ] 536 tests.
 ```

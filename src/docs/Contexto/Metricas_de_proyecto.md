@@ -27,9 +27,9 @@
 |:---|:---|:---|
 | NEVEN64.xll | DLL (XLL) | Add-in principal de Excel |
 | NEVENRibbon.dll | DLL (COM) | Cinta de opciones con 17 botones + logo NEVEN |
-| ControlR.exe | Ejecutable | Proceso hijo R 4.4.1 |
+| ControlR.exe | Ejecutable | Proceso hijo R 4.6.1 |
 | ControlJulia.exe | Ejecutable | Proceso hijo Julia 1.12.6 |
-| ControlPython.exe | Ejecutable | Proceso hijo Python 3.13 (Stable ABI) |
+| ControlPython.exe | Ejecutable | Proceso hijo Python 3.12.10 (Stable ABI) |
 | neven_julia.dll | Imagen opcional | Imagen de Julia (~1 GiB), no requerida ni distribuida |
 | neven_http_server.py | Servidor | HTTP server para NEVEN Studio (puerto 5555) |
 | rag_engine.py | Módulo | RAG Engine con DuckDB + FastEmbed |
@@ -58,16 +58,16 @@
 | Categoría | Prefijo | Cantidad | Ejemplos |
 |:---|:---|---:|:---|
 | Ejecución directa | NEVEN.R, NEVEN.J, NEVEN.P | 3 | `=NEVEN.R("1+1")`, `=NEVEN.J("sqrt(144)")`, `=NEVEN.P("1+1")` |
-| Funciones R registradas | R. | ~120 | `=R.Pivot(...)`, `=R.D3(...)`, `=R.Dashboard(...)` |
-| Funciones Julia registradas | J. | ~75 | `=J.Algebra(...)`, `=J.Calculo(...)`, `=J.Optimizar(...)` |
-| Funciones Python registradas | P. | variable | `=P.MiFuncion(...)` (funciones de usuario) |
+| Funciones R registradas | R. | 97 | `=R.Pivot(...)`, `=R.D3(...)`, `=R.Dashboard(...)` |
+| Funciones Julia registradas | J. | 47 | `=J.Algebra(...)`, `=J.Calculo(...)`, `=J.Optimizar(...)` |
+| Funciones Python registradas | P. | 42 | `=P.MiFuncion(...)` (funciones de usuario) |
 | WebView2 Viewer | NEVEN.v | 4 | `=NEVEN.v(html)`, `=NEVEN.v.list()` |
 | Pluto.jl | NEVEN.pluto | 4 | `=NEVEN.pluto.start()`, `=NEVEN.pluto.data(...)` |
 | Notebooks | NEVEN.notebook | 3 | `=NEVEN.notebook.open(...)` |
 | Quarto | NEVEN.q | 1 | `=NEVEN.q("file.qmd")` |
 | Presentaciones | NEVEN.presentation | 3 | `=NEVEN.presentation.new(...)` |
 | Información | NEVEN | 4 | `=NEVEN.about()`, `=NEVEN.help()` |
-| **Total aproximado** | | **200+** | |
+| **Total de nombres registrados** | | **186** (117 en el Asistente) | |
 
 ---
 
@@ -103,10 +103,11 @@
 
 | Suite | Tests | Cobertura |
 |:---|---:|:---|
-| Core Tests | 228 | Sandbox, Config, RAII, COM, Integration |
-| NEVEN-SIM Tests | 114 | Simulación Monte Carlo |
-| Property-Based Testing | 15+ | Sandbox, reliability, distributions |
-| **Total** | **342** | **342 pass** |
+| GTest en la construccion base, 66 suites | 536 | 536 pasan, 0 fallan (28-12-2026) |
+| NEVEN-SIM | 0 | Congelado: no se construye ni se entrega |
+| **Total** | **536** | |
+
+De esas 536, 44 son property-based con rapidcheck y 158 cubren el sandbox de ejecucion.
 
 Archivos de test: 28+ (.cc)
 
@@ -133,7 +134,7 @@ Archivos de test: 28+ (.cc)
 | neven-docs.html | Documentación embebida en TaskPane |
 | EJEMPLOS_USUARIO.md | 90+ ejemplos con datos |
 | RAG_GUIDE.md | Guía de RAG y formatos |
-| Diccionario_Funciones.md | 200+ funciones documentadas |
+| Diccionario_Funciones.md | Diccionario de las funciones registradas |
 | **Total documentación** | **45,000+ líneas en 140+ archivos** |
 
 ---
@@ -176,7 +177,7 @@ Archivos de test: 28+ (.cc)
 | Versión | Fecha | Hito |
 |:---|:---|:---|
 | R4XCL | 2023 | R en Excel via BERT (tesis original) |
-| RJ2XCL v1.0 | Enero 2026 | Fork de BERT, R 4.4.1 + Julia 1.12.6 |
+| RJ2XCL v1.0 | Enero 2026 | Fork de BERT, R 4.6.1 + Julia 1.12.6 |
 | RJ2XCL v2.0 | Abril 2026 | WebView2, Pluto.jl, Quarto, Ribbon COM |
 | NEVEN v2.0 | Mayo 2026 | Rename, R.Pivot, R.Esquisse, R.D3, R.Dashboard, R.Map |
 | NEVEN v2.5 | Junio 2026 | Python reactivado, repositorio reorganizado |
@@ -187,7 +188,7 @@ Archivos de test: 28+ (.cc)
 ### Logros de NEVEN v3.2 (Agosto 2026)
 
 - **NEVEN-SIM**: Módulo de Simulación Monte Carlo (XLL separado)
-- **342 tests** (228 Core + 114 NEVEN-SIM)
+- **536 tests** de GTest en la construccion base; NEVEN-SIM esta congelado y sus 114 tests no se construyen
 - **RAG multilingüe** (EN/ES/PT/FR) con traducción automática
 - **12+ formatos** de documentos soportados (PDF, DOCX, PPTX, XLSX, XLS, EPUB, HTML, CSV, JSON, XML, TXT, MD)
 - **Botón browse** nativo de Windows para selección de archivos

@@ -26,11 +26,11 @@ language does not bring Excel down.
 | Component | Role |
 |---|---|
 | `NEVEN64.xll` | Main add-in loaded by Excel. Registers the functions and orchestrates the rest |
-| `ControlR.exe` | Embeds R 4.4 or newer (measured with 4.6.1) |
+| `ControlR.exe` | Embeds R 4.6.1 |
 | `ControlJulia.exe` | Embeds Julia 1.12.6 |
-| `ControlPython.exe` | Embeds Python 3.13 (Stable ABI) |
+| `ControlPython.exe` | Embeds Python 3.12.10 from python.org (Stable ABI) |
 | `NEVENRibbon.dll` | Native Excel ribbon tab (COM add-in) |
-| TaskPane | Nine-module web interface served locally |
+| TaskPane | Web interface served locally: eight working tabs plus settings and help |
 
 The XLL talks to the language processes over **Windows Named Pipes with Protocol Buffers**. The
 result viewer is **WebView2**, and it integrates **Pluto.jl** reactive notebooks and **Quarto**
@@ -65,7 +65,7 @@ The production install directory is `C:\NEVEN\`.
 
 ## Tests
 
-**369 automated tests across 47 suites**, 133 of which cover the execution sandbox. They run
+**536 automated tests across 66 suites**, 158 of which cover the execution sandbox. They run
 without Excel, R or Julia present, thanks to mock headers and a test Excel bridge.
 
 ```powershell
@@ -74,25 +74,41 @@ ctest --test-dir src/Build -C Release --output-on-failure
 
 ## Function library
 
-- **R:** 93 definitions across 63 `.R` files (the `R4XCL` package), with JSON descriptors that feed
-  the Excel function wizard.
-- **Julia:** `J4XCL` modules, with a precompiled system image that removes the cold start.
+The library registers **186 names** in Excel: 117 appear in the function wizard and 69 are hidden
+aliases that keep older formulas working from a cell. By engine: R 97 (57 plus 40), Julia 47 (28 plus
+19) and Python 42 (32 plus 10). At the start-up of 28 December 2026 the counts were 188 and 119,
+because that machine also had two `usr_*` functions of its own.
+
+- **R:** the `R4XCL` package, with JSON descriptors that feed the Excel function wizard.
+- **Julia:** the `J4XCL` modules. The precompiled system image is optional since 18 December 2026;
+  without it, the first use of each package compiles once.
+- **Python:** the modules under `src/libreria/PYTHON`, on top of the embedded interpreter.
+
+NEVEN does not install R, Python or Julia packages. When a package is missing, the cell returns the
+command that installs it. `R.Instalar`, `P.Instalar` and `J.Instalar` are explicit user actions run
+from a cell; no installer and no agent runs them on the user's behalf.
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
 | `src/docs/Arquitectura/Arquitectura.md` | Detailed architecture |
-| `src/docs/MANUAL_MANTENIMIENTO.md` | Build, deployment and diagnostics |
-| `src/docs/TROUBLESHOOTING.md` | Known issues |
-| `docs/ontologia/` | Project ontology: technical invariants per component |
+| `src/docs/Contexto/Manual_de_mantenimiento.md` | Build, deployment and diagnostics |
+| `src/docs/Mantenimiento/TROUBLESHOOTING.md` | Known issues |
+| `src/docs/ANTES_DE_INICIAR.md` | What to check before the first run |
+| `src/docs/ontologia/` | Project ontology: technical invariants per component |
 
 ## Module status
 
 **NEVEN-SIM**, the Monte Carlo simulation module, is **frozen** and disabled in the build
-(`BUILD_NEVEN_SIM=OFF`). Its original scope was larger than a module's and it is pending a
-rethink. The reason and the condition for resuming it are recorded in
-`.kiro/specs/neven-sim/tasks.md`.
+(`BUILD_NEVEN_SIM=OFF`, `src/CMakeLists.txt:118`). Its code stays in `src/NEVEN-SIM`, the installer
+neither offers it nor ships it, and resuming it is pending a rethink. The reason and the condition
+for resuming it are recorded in `.kiro/specs/neven-sim/tasks.md`.
+
+The Studio **"Create NEVEN function" wizard** is also frozen, behind the `TaskPane.creadorFunciones`
+key of `neven-config.json` (`false` by default). What ships in its place is the agent skill
+`src/skills/neven-crear-funcion`, which the user adds to the AI agent they already use. See
+`src/skills/neven-crear-funcion/COMO_USAR_CON_TU_AGENTE.md`.
 
 ## Provenance
 
@@ -127,11 +143,11 @@ Excel.
 | Componente | Qué hace |
 |---|---|
 | `NEVEN64.xll` | Add-in principal que Excel carga. Registra las funciones y orquesta el resto |
-| `ControlR.exe` | Embebe R 4.4 o superior (medido con 4.6.1) |
+| `ControlR.exe` | Embebe R 4.6.1 |
 | `ControlJulia.exe` | Embebe Julia 1.12.6 |
-| `ControlPython.exe` | Embebe Python 3.13 (Stable ABI) |
+| `ControlPython.exe` | Embebe Python 3.12.10 de python.org (Stable ABI) |
 | `NEVENRibbon.dll` | Pestaña nativa en la cinta de Excel (COM add-in) |
-| TaskPane | Interfaz web de nueve módulos servida en local |
+| TaskPane | Interfaz web servida en local: ocho pestañas de trabajo más configuración y ayuda |
 
 La comunicación entre el XLL y los procesos de lenguaje usa **Named Pipes de Windows con Protocol
 Buffers**. El visor de resultados es **WebView2**, e integra notebooks reactivos de **Pluto.jl** y
@@ -166,7 +182,7 @@ El directorio de instalación en producción es `C:\NEVEN\`.
 
 ## Tests
 
-**369 tests automatizados en 47 suites**, de los cuales 133 cubren el sandbox de ejecución. Se
+**536 tests automatizados en 66 suites**, de los cuales 158 cubren el sandbox de ejecución. Se
 ejecutan sin necesidad de Excel, R ni Julia gracias a cabeceras simuladas y a un puente de Excel de
 prueba.
 
@@ -176,25 +192,41 @@ ctest --test-dir src/Build -C Release --output-on-failure
 
 ## Librería de funciones
 
-- **R:** 93 definiciones repartidas en 63 ficheros `.R` (paquete `R4XCL`), con descriptores JSON que
-  alimentan el asistente de funciones de Excel.
-- **Julia:** módulos `J4XCL`, con una imagen de sistema precompilada que elimina el arranque en frío.
+La biblioteca registra **186 nombres** en Excel: 117 figuran en el Asistente de funciones y 69 son
+alias ocultos que mantienen vivas las fórmulas escritas con los nombres anteriores. Por motor: R 97
+(57 más 40), Julia 47 (28 más 19) y Python 42 (32 más 10). En el arranque del 28 de diciembre de
+2026 fueron 188 y 119, porque esa máquina tenía además dos funciones `usr_*` propias del usuario.
+
+- **R:** paquete `R4XCL`, con descriptores JSON que alimentan el asistente de funciones de Excel.
+- **Julia:** módulos `J4XCL`. La imagen de sistema precompilada es opcional desde el 18 de diciembre
+  de 2026; sin ella, el primer uso de cada paquete compila una sola vez.
+- **Python:** los módulos de `src/libreria/PYTHON` sobre el intérprete embebido.
+
+NEVEN no instala paquetes de R, Python ni Julia. Cuando falta uno, la celda devuelve el comando que
+lo instala. `R.Instalar`, `P.Instalar` y `J.Instalar` son acciones explícitas del usuario desde una
+celda: ningún instalador y ningún agente las ejecuta por su cuenta.
 
 ## Documentación
 
 | Documento | Contenido |
 |---|---|
 | `src/docs/Arquitectura/Arquitectura.md` | Arquitectura detallada |
-| `src/docs/MANUAL_MANTENIMIENTO.md` | Construcción, despliegue y diagnóstico |
-| `src/docs/TROUBLESHOOTING.md` | Problemas conocidos |
-| `docs/ontologia/` | Ontología del proyecto: invariantes técnicas por componente |
+| `src/docs/Contexto/Manual_de_mantenimiento.md` | Construcción, despliegue y diagnóstico |
+| `src/docs/Mantenimiento/TROUBLESHOOTING.md` | Problemas conocidos |
+| `src/docs/ANTES_DE_INICIAR.md` | Qué revisar antes del primer uso |
+| `src/docs/ontologia/` | Ontología del proyecto: invariantes técnicas por componente |
 
 ## Estado de los módulos
 
 **NEVEN-SIM**, el módulo de simulación Monte Carlo, está **congelado** y desactivado en la
-construcción (`BUILD_NEVEN_SIM=OFF`). Su alcance original era mayor que el de un módulo y quedó
-pendiente de replantear. El motivo y la condición para retomarlo están en
-`.kiro/specs/neven-sim/tasks.md`.
+construcción (`BUILD_NEVEN_SIM=OFF`, `src/CMakeLists.txt:118`). Su código se conserva en
+`src/NEVEN-SIM`, el instalador no lo ofrece ni lo entrega, y retomarlo queda pendiente de
+replantear. El motivo y la condición para retomarlo están en `.kiro/specs/neven-sim/tasks.md`.
+
+El asistente **«Crear función NEVEN»** de Studio también está congelado, detrás de la clave
+`TaskPane.creadorFunciones` de `neven-config.json` (`false` por defecto). En su lugar se entrega el
+skill de agente `src/skills/neven-crear-funcion`, que el usuario agrega al agente de IA que ya
+utiliza. Ver `src/skills/neven-crear-funcion/COMO_USAR_CON_TU_AGENTE.md`.
 
 ## Procedencia
 

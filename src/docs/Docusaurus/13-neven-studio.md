@@ -25,12 +25,23 @@ NEVEN Studio Standalone es el modo de operación de NEVEN **sin Microsoft Excel*
 
 ## 13.2 Pestañas del Studio
 
+La barra de pestañas tiene ocho pestañas de trabajo, más el engranaje de configuración y la ayuda:
+
 | Pestaña | Función |
 |:---|:---|
-| **Data Lab** | Análisis punto-y-clic sin código (18 funciones) |
-| **Run Script** | Editor de código R / Julia / Python con ejecución directa |
 | **Data Studio** | Carga de archivos CSV, Parquet, JSON → tabla `dataset` |
-| **AI** | Integración con LMStudio para interpretación de resultados |
+| **Data Lab** | Análisis punto-y-clic sin código (33 envoltorios `.Studio` de R) |
+| **Data IA** | Integración con un modelo local o en la nube para interpretar resultados |
+| **Econometría** | Flujos econométricos guiados |
+| **Presentaciones** | Creador de presentaciones a partir de los resultados |
+| **Run Script** | Editor de código R / Julia / Python con ejecución directa |
+| **Visor** | Visor de resultados y gráficos |
+| **Audiolibros** | Conversión de EPUB y PDF a M4B |
+
+> **Congelado:** el asistente «Crear función NEVEN» de la pestaña Data IA no aparece. La clave
+> `TaskPane.creadorFunciones` de `neven-config.json` vale `false` por defecto. Lo que se entrega en su
+> lugar es el skill de agente `neven-crear-funcion`, que el usuario agrega al agente de IA que ya
+> utiliza (ver `skills/neven-crear-funcion/COMO_USAR_CON_TU_AGENTE.md`).
 
 ---
 
@@ -433,7 +444,7 @@ El Tab Ayuda centraliza el acceso a la documentación y recursos de NEVEN direct
 | Sección | Descripción |
 |:---|:---|
 | **Documentación** | Abre el manual completo de NEVEN (14 capítulos) en el visor |
-| **Diccionario de Funciones** | Catálogo de 95+ funciones con ejemplos ejecutables |
+| **Diccionario de Funciones** | Catálogo de las funciones registradas, con ejemplos ejecutables |
 | **Videos Tutoriales** | Enlaces a demos y tutoriales (cuando disponibles) |
 | **Acerca de** | Versión, autor, licencia y créditos |
 
@@ -475,7 +486,7 @@ Muestra información del sistema:
 
 ```
 NEVEN v2.3
-Motores: R 4.4 o superior (medido con 4.6.1) | Julia 1.12.6 | Python 3.12
+Motores: R 4.6.1 | Julia 1.12.6 | Python 3.12.10
 Autor: Minor Bonilla Gómez
 Universidad de Costa Rica — Tesis de Maestría
 Licencia: GPL v3 (core) / Comercial (Studio)
@@ -659,12 +670,12 @@ El botón "Probar" permite escuchar una muestra de 5 segundos de la voz seleccio
 
 ### Servidor de Audiolibros
 
-El módulo de audiolibros usa un servidor Python separado en el puerto 5556.
+El módulo de audiolibros usa un servidor Python separado en el puerto 5557 (configurable en `neven-config.json`, clave `Audiobook.port`).
 
 **Iniciar el servidor:**
 ```
 Opción 1: Botón "Iniciar Servidor" en el Tab Audiolibros
-Opción 2: Manualmente: python C:\NEVEN\Audiobook\server.py
+Opción 2: Manualmente: python C:\NEVEN\Audiobook\neven_audiobook_server.py
 ```
 
 **Verificar estado:**
@@ -676,25 +687,25 @@ El indicador junto a "Iniciar Servidor" muestra:
 
 | Componente | Requisito |
 |:---|:---|
-| Python | 3.10+ con pip |
+| Python | 3.12.10 con pip |
 | Dependencias | edge-tts, pydub, flask, flask-cors |
 | FFmpeg | Requerido por pydub para generar M4B |
-| Puerto | 5556 (configurable) |
+| Puerto | 5557 (configurable) |
 
 ### Archivos generados
 
 | Archivo | Ubicación | Descripción |
 |:---|:---|:---|
-| `*.md` | Mismo directorio del PDF | Markdown extraído |
-| `*.m4b` | Mismo directorio del PDF | Audiolibro final |
+| `*.md` | `C:\NEVEN\Audiobook-Outputs\output` | Markdown extraído |
+| `*.m4b` | `C:\NEVEN\Audiobook-Outputs\output` | Audiolibro final |
 | Chunks temporales | `%TEMP%\audiobook\` | Se eliminan automáticamente |
 
 ### Troubleshooting
 
 **El servidor no inicia:**
 - Verificar que Python esté instalado
-- Instalar dependencias: `pip install edge-tts pydub flask flask-cors`
-- Verificar que el puerto 5556 no esté en uso
+- NEVEN no instala paquetes de Python. Studio nombra los que faltan al pulsar Iniciar; instalarlos es una acción del usuario, desde una celda con `=P.Instalar("edge-tts pydub flask flask-cors")` o con `pip install edge-tts pydub flask flask-cors`
+- Verificar que el puerto 5557 no esté en uso
 
 **El preview de voz no funciona:**
 - Verificar conexión a internet (Edge TTS requiere conexión)

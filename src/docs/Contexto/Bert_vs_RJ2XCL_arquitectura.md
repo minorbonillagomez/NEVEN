@@ -1,5 +1,9 @@
 # Análisis Comparativo: BERT Toolkit vs NEVEN v2.0
 
+> **Documento historico.** Las cifras de esta pagina son las de su fecha y no se actualizan. Para el
+> estado de hoy (motores, funciones registradas, pruebas y catalogo de graficos) ver el `README.md` del
+> repositorio y `docs/Estado/Estado_del_arte.md`.
+
 **Fecha**: Agosto 2026
 **BukloLAB — Tesis de Maestría, Universidad de Costa Rica**
 

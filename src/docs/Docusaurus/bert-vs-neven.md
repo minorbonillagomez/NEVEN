@@ -7,6 +7,10 @@ sidebar_position: 21
 
 # Análisis Comparativo: BERT Toolkit vs NEVEN v2.0
 
+> **Documento historico.** Las cifras de esta pagina son las de su fecha y no se actualizan. Para el
+> estado de hoy (motores, funciones registradas, pruebas y catalogo de graficos) ver el `README.md` del
+> repositorio y `docs/Estado/Estado_del_arte.md`.
+
 Este documento compara el BERT Toolkit original (2017) con NEVEN v2.0 (2026), mostrando la evolución de un conector básico a una plataforma analítica completa.
 
 ---

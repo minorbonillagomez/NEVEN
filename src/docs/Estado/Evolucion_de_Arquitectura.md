@@ -1,5 +1,9 @@
 # Evolución de la Arquitectura de NEVEN
 
+> **Documento historico.** Las cifras de esta pagina son las de su fecha y no se actualizan. Para el
+> estado de hoy (motores, funciones registradas, pruebas y catalogo de graficos) ver el `README.md` del
+> repositorio y `docs/Estado/Estado_del_arte.md`.
+
 **Documento consolidado de la evolución arquitectónica del proyecto**
 **Fecha:** Agosto 2026 | **Versión actual:** NEVEN v2.0
 

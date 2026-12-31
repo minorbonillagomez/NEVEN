@@ -1,4 +1,8 @@
-﻿<section id='00-portada'>
+﻿> **Instantanea generada.** Este fichero es la concatenacion de los capitulos de `docs/Docusaurus`
+> en el momento en que se genero, y sus cifras son las de esa fecha. Los capitulos de `docs/Docusaurus`
+> son la fuente vigente.
+
+<section id='00-portada'>
 
 # NEVEN v2.1
 

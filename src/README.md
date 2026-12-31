@@ -16,7 +16,7 @@ Minor Bonilla-Gomez
 # Let's start: 
 ## NEvƎИ — Open Source Polyglot Infrastructure for Excel
 
-[![Build and Test](https://github.com/minorbonillagomez/NEVEN/actions/workflows/build-and-test.yml/badge.svg?branch=master)](https://github.com/minorbonillagomez/NEVEN/actions/workflows/build-and-test.yml) [![Tests](https://img.shields.io/badge/tests-228_passing-brightgreen)]() [![License](https://img.shields.io/badge/license-GPL_v3-green)](LICENSE) [![C++](https://img.shields.io/badge/C++-17-orange)](CMakeLists.txt) [![Quality](https://img.shields.io/badge/quality-8.9%2F10-brightgreen)]()
+[![Build and Test](https://github.com/minorbonillagomez/NEVEN/actions/workflows/build-and-test.yml/badge.svg?branch=master)](https://github.com/minorbonillagomez/NEVEN/actions/workflows/build-and-test.yml) [![Tests](https://img.shields.io/badge/tests-536_passing-brightgreen)]() [![License](https://img.shields.io/badge/license-GPL_v3-green)](LICENSE) [![C++](https://img.shields.io/badge/C++-17-orange)](CMakeLists.txt) [![Quality](https://img.shields.io/badge/quality-8.9%2F10-brightgreen)]()
 
 > **NEvƎИ** transforms Microsoft Excel into an auditable data science environment by integrating **R**, **Julia**, and **Python** as embedded scripting engines. Execute statistical models, machine learning, and interactive visualizations directly from Excel cells — with full transparency and reproducibility.
 
@@ -28,14 +28,14 @@ Minor Bonilla-Gomez
 
 | Feature | Description |
 |---|---|
-| **Multi-language** | R 4.4 or newer (measured with 4.6.1), Julia 1.12.6, Python 3.10+ running simultaneously from Excel |
-| **95+ Functions** | Complete R4XCL statistical library (regression, ACP, SVM, time series, panel data, text mining) |
+| **Multi-language** | R 4.6.1, Julia 1.12.6 and Python 3.12.10 running simultaneously from Excel |
+| **186 Registered Names** | 117 in the Excel function wizard and 69 hidden aliases, across R, Julia and Python (regression, ACP, SVM, time series, panel data, text mining) |
 | **Interactive Graphics** | Plotly, D3.js, Sankey, dashboards → HTML with zoom, hover, tooltips via WebView2 |
 | **Pluto Notebooks** | Reactive Julia notebooks with Excel↔Julia↔Pluto data pipeline |
 | **Quarto Integration** | Render .qmd documents directly from Excel cells |
 | **AI Integration** | Local LLM support (LM Studio, Ollama) via `=P.ai_call()` |
-| **Sandbox Security** | 30+ blocked patterns (shell, file, network, native code, bypass prevention) |
-| **228 Unit Tests** | GTest framework with security, config, conversion, IPC, and reliability coverage |
+| **Sandbox Security** | 81 blocked patterns: 28 for R, 24 for Julia, 29 for Python (shell, file, network, native code, bypass prevention) |
+| **536 Unit Tests** | GTest framework with security, config, conversion, IPC, and reliability coverage |
 | **Function Discovery** | Auto-maps R/Julia docstrings to Excel's Function Wizard (Shift+F3) |
 | **Hot Reload** | Automatic re-sourcing when `.R` files change |
 | **Centralized Config** | JSON configuration with path validation and security checks |
@@ -88,7 +88,7 @@ Use in Excel: `=R.MiSuma(A1, B1)` — appears in Function Wizard with descriptio
      ┌────┴────┐  ┌─┴──────┐   ┌────┴─────┐
      │ControlR │  │Control  │  │Control   │
      │  .exe   │  │Julia.exe│  │Python.exe│
-     │ R 4.4.1 │  │Jl 1.12.6│  │Py 3.10+  │
+     │R 4.6.1  │  │Jl 1.12.6│  │Py 3.12.10│
      └─────────┘  └─────────┘  └──────────┘
 ```
 
@@ -108,9 +108,9 @@ Use in Excel: `=R.MiSuma(A1, B1)` — appears in Function Wizard with descriptio
 |---|---|---|
 | Visual Studio | 2022 | C++ Desktop Development workload |
 | CMake | 3.15+ | Included with VS 2022 |
-| R | 4.4 or newer (measured with 4.6.1) | For ControlR.exe |
-| Julia | 1.12.6+ | For ControlJulia.exe (optional) |
-| Python | 3.10+ | For ControlPython.exe (optional) |
+| R | 4.6.1 | For ControlR.exe |
+| Julia | 1.12.6 | For ControlJulia.exe (optional) |
+| Python | 3.12.10 from python.org | For ControlPython.exe (optional, Stable ABI) |
 
 ### Build Commands
 
@@ -147,7 +147,7 @@ Or directly:
 Build\tests\Release\rj2xcl_tests.exe
 ```
 
-Expected: `228 tests from 24 test suites — 228 passing, 0 failed`
+Expected: `536 tests from 66 test suites — 536 passing, 0 failed`
 
 ### CI-Only Build (no R/Julia/Python needed)
 
@@ -173,9 +173,9 @@ NEVEN/
 ├── Install/           → Installer scripts and configuration
 ├── Include/           → Mock headers for R, Julia, Excel SDK
 ├── OfficeTypes/       → Pre-generated COM type libraries
-├── tests/             → 228 tests with GTest v1.14.0
-├── libreria/R/        → R4XCL function library (~95 functions, 34 files)
-├── libreria/JULIA/    → Julia J4XCL modules (5 files)
+├── tests/             → 536 tests with GTest v1.14.0
+├── libreria/R/        → R4XCL function library (78 .R files)
+├── libreria/JULIA/    → Julia J4XCL modules (17 .jl files)
 ├── libreria/PYTHON/   → Python AI functions
 ├── startup/           → R, Julia, Python startup scripts
 ├── scripts/           → Build and maintenance automation
@@ -195,10 +195,24 @@ Download the latest release from [GitHub Releases](https://github.com/minor-boni
 1. Detects installed R, Julia, and Python automatically
 2. Deploys binaries to `C:\NEVEN\`
 3. Registers the XLL in Excel
-4. Installs required R/Julia/Python packages
+4. Lists the R and Python packages the functions use, together with the commands that install them
 5. Creates user directories in `Documents\NEVEN\`
 
+**NEVEN does not install R, Python or Julia packages.** When a package is missing, the cell returns
+the command that installs it. `R.Instalar`, `P.Instalar` and `J.Instalar` are explicit user actions
+run from a cell; no installer and no agent runs them on the user's behalf.
+
 See [docs/ANTES_DE_INICIAR.md](docs/ANTES_DE_INICIAR.md) for the first-use guide.
+
+## Frozen pieces
+
+Two pieces stay in the repository but are not delivered as working features:
+
+- **NEVEN-SIM**, the Monte Carlo module: `BUILD_NEVEN_SIM=OFF` (`CMakeLists.txt:118`), and the
+  installer neither offers it nor ships it.
+- The Studio **"Create NEVEN function" wizard**: `TaskPane.creadorFunciones` is `false` by default in
+  `neven-config.json`. What ships instead are the agent skills under `skills/`, which the user adds
+  to the AI agent they already use.
 
 ---
 
@@ -240,9 +254,9 @@ Full documentation is in `docs/`:
 |---|---|
 | **OS** | Windows 10+ (64-bit) |
 | **Excel** | 2013, 2016, 2019, or Microsoft 365 (64-bit recommended) |
-| **R** | 4.4 or newer, measured with 4.6.1 (required for statistical functions) |
-| **Julia** | 1.12.6+ (optional — math/ML) |
-| **Python** | 3.10+ (optional — AI functions) |
+| **R** | 4.6.1 (required for statistical functions) |
+| **Julia** | 1.12.6 (optional — math/ML) |
+| **Python** | 3.12.10 from python.org (optional — AI functions) |
 
 ---
 

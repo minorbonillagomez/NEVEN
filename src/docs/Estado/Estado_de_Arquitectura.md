@@ -18,7 +18,7 @@ NEVEN v2.0 representa el estado de madurez industrial del proyecto. La arquitect
 | Componente | Estado | Descripción |
 |------------|--------|-------------|
 | `RJ2XCL_Engine` | ✅ Óptimo | Singleton principal, Init/Close/callbacks |
-| `basic_functions` | ✅ Óptimo | 200+ funciones exportadas a Excel |
+| `basic_functions` | ✅ Óptimo | 45 descriptores de funciones del sistema |
 | `NEVENRibbon.dll` | ✅ Óptimo | Ribbon COM con 17 botones |
 | `RaiiXlOper` | ✅ Óptimo | Wrapper RAII para XLOPER12 |
 
@@ -62,7 +62,7 @@ NEVEN v2.0 representa el estado de madurez industrial del proyecto. La arquitect
 | **Código Determinista** | ✅ | Result<T,E> en servicios, TypeConversions puro |
 | **Error Handling** | ✅ | Patrón Result propagado en toda la cadena |
 | **Memoria Segura** | ✅ | 100% XLOPER12 con RAII |
-| **Testabilidad** | ✅ | 342 tests (228 Core + 114 NEVEN-SIM) |
+| **Testabilidad** | ✅ | 536 tests de GTest en la construccion base (NEVEN-SIM congelado) |
 | **Seguridad** | ✅ | 30+ patrones sandbox, SHA-256, MSVC hardening |
 
 ---
@@ -71,12 +71,12 @@ NEVEN v2.0 representa el estado de madurez industrial del proyecto. La arquitect
 
 | Dimensión | Nota | Evidencia |
 |-----------|------|-----------|
-| Funcionalidad | 10/10 | 200+ UDFs, 7 tabs Studio, RAG |
+| Funcionalidad | 10/10 | 186 nombres registrados, 8 pestañas de trabajo en Studio, RAG |
 | Calidad de Código | 9.5/10 | 0 TODOs, RAII, Result<T,E> |
 | Seguridad | 9.5/10 | Sandbox, SHA-256, MSVC hardening |
 | Mantenibilidad | 9.7/10 | 4 capas desacopladas |
 | Confiabilidad | 9.5/10 | Health monitoring, reconnect |
-| Testing | 10/10 | 342 tests, 100% pass |
+| Testing | 10/10 | 536 tests, 536 pasan y 0 fallan |
 | Documentación | 10/10 | 21 capítulos Docusaurus |
 | **Promedio** | **9.71/10** | |
 
@@ -105,7 +105,7 @@ NEVEN v2.0 representa el estado de madurez industrial del proyecto. La arquitect
            ▼
 ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
 │  ControlR.exe   │  │ ControlJulia.exe│  │ControlPython.exe│
-│    (R 4.4.1)    │  │  (Julia 1.12.6) │  │  (Python 3.13)  │
+│    (R 4.6.1)    │  │  (Julia 1.12.6) │  │  (Python 3.12.10)  │
 └─────────────────┘  └─────────────────┘  └─────────────────┘
 
 ┌───────────────────────────────────────────────────────────────────┐
@@ -261,10 +261,11 @@ download.file(), source() con URLs, eval(parse(text=...))
 
 | Suite | Tests | Cobertura |
 |-------|-------|-----------|
-| Core Tests | 228 | Sandbox, Config, RAII, COM |
-| NEVEN-SIM Tests | 114 | Simulación Monte Carlo |
-| Property-Based | 15+ | Hipótesis, fuzzing |
-| **Total** | **342** | **100% pass** |
+| GTest en la construccion base, 66 suites | 536 | 536 pasan, 0 fallan (28-12-2026) |
+| NEVEN-SIM | 0 | Congelado: no se construye ni se entrega |
+| **Total** | **536** | |
+
+De esas 536, 44 son property-based con rapidcheck y 158 cubren el sandbox de ejecucion.
 
 ### Frameworks
 
@@ -315,7 +316,7 @@ La arquitectura de NEVEN v2.0 cumple con todos los criterios de calidad industri
 
 - ✅ Determinismo (Result<T,E>)
 - ✅ Seguridad de memoria (RAII)
-- ✅ Testabilidad (342 tests)
+- ✅ Testabilidad (536 tests)
 - ✅ Desacoplamiento (4 capas)
 - ✅ Documentación (21 capítulos)
 - ✅ Score 9.71/10

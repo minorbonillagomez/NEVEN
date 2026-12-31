@@ -7,7 +7,7 @@ sidebar_position: 16
 
 # Capitulo 16: Python en NEVEN
 
-Python es el tercer motor de scripting de NEVEN, integrado via **Stable ABI** (`python3.dll`), lo que garantiza compatibilidad con cualquier version 3.10+. Ofrece acceso a todo el ecosistema de Data Science: numpy, pandas, matplotlib, scikit-learn, y mas.
+Python es el tercer motor de scripting de NEVEN, integrado via **Stable ABI** (`python3.dll`). La version medida y configurada es 3.12.10 de python.org, en la clave `NEVEN.Python.home` de `neven-config.json`. Ofrece acceso a todo el ecosistema de Data Science: numpy, pandas, matplotlib, scikit-learn, y mas.
 
 ---
 
@@ -276,4 +276,4 @@ Python se configura en `neven-config.json`:
 | Integracion IA | No | No | Si (ai_functions) |
 | Quarto nativo | Si | Si | Si |
 | Startup rapido | Si | Si | Si |
-| Data Lab wrappers | 18 funciones | 2 funciones | 3 funciones |
+| Data Lab wrappers | 33 envoltorios `.Studio` | 2 funciones | 3 funciones |

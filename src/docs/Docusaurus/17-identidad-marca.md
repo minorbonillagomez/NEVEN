@@ -92,7 +92,7 @@ La simetría comunica que el software es equilibrado, lógico y confiable — cu
 ├─────────────────────────────────────────────────────────────┤
 │   ┌─────────┐   ┌────────────┐   ┌─────────────┐            │
 │   │ControlR │   │ControlJulia│   │ControlPython│            │
-│   │ (R 4.4) │   │ (Jl 1.12.6)│   │ (Py 3.12)   │            │
+│   │(R 4.6.1)│   │ (Jl 1.12.6)│   │ (Py 3.12.10)│            │
 │   └─────────┘   └────────────┘   └─────────────┘            │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -123,8 +123,8 @@ Modo standalone con 7 tabs especializados:
 
 | Métrica | Valor |
 |---------|-------|
-| Tests automatizados | 342 (100% passing) |
-| Funciones UDF | 200+ |
+| Tests automatizados | 536 (536 pasan, 0 fallan) |
+| Nombres registrados en Excel | 186 (117 en el Asistente) |
 | Latencia IPC | <1ms |
 | Calificación doctoral | **9.71/10** |
 

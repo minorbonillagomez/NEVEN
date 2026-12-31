@@ -12,7 +12,7 @@ sidebar_position: 9
 ### Requisitos
 - Visual Studio 2022 (con "Desarrollo de escritorio con C++")
 - CMake 3.15+ (incluido con VS 2022)
-- R 4.4 o superior (medido con 4.6.1) y Julia 1.12.6+ instalados
+- R 4.6.1 y Julia 1.12.6 instalados
 
 ### Comandos de build
 
@@ -111,7 +111,7 @@ La funcion queda disponible en Excel como:
 | `#NOMBRE?` en todas las funciones | XLL no cargado --> Archivo --> Opciones --> Complementos |
 | Ribbon no aparece | `regsvr32 C:\NEVEN\NEVENRibbon.dll` + limpiar resiliency |
 | Excel se congela | `Stop-Process -Name "EXCEL","ControlR","ControlJulia","ControlPython" -Force` |
-| Paquete R faltante | `=NEVEN.r("install.packages('nombre')")` |
+| Paquete R faltante | NEVEN no lo instala: la celda devuelve el comando. Instalarlo con `=R.Instalar("nombre")` |
 | Julia exception | Verificar datos del rango (tipos numericos) |
 | Pluto no abre | Matar procesos Julia: `Stop-Process -Name "julia" -Force` |
 | Python no responde | `Stop-Process -Name "ControlPython" -Force` — se reinicia automaticamente |
@@ -123,7 +123,7 @@ La funcion queda disponible en Excel como:
 | Archivo | Responsabilidad |
 |:---|:---|
 | `RJ2XCL/src/rj2xcl.cc` | Singleton principal, Init, xlAutoOpen |
-| `RJ2XCL/src/basic_functions.cc` | ~200 funciones exportadas |
+| `RJ2XCL/src/basic_functions.cc` | 45 descriptores de funciones del sistema |
 | `RJ2XCL/src/language_service.cc` | Comunicacion con ControlR/Julia/Python |
 | `Common/ViewerManager.cc` | WebView2 lifecycle |
 | `Common/PlutoManager.cc` | Pluto.jl lifecycle |
@@ -234,5 +234,5 @@ Reiniciar NEVEN Studio — el catálogo se actualiza automáticamente al llamar 
 | Resumen IA ausente | LMStudio apagado o `AI.enabled=false` en `neven-config.json` |
 | Puerto 5555 ocupado | Cambiar puerto en `start_studio.py` |
 | Wrapper Python no encontrado | Verificar que el `.py` esta en `C:\NEVEN\startup\` y que el sidecar usa `"languages": ["python"]` |
-| `ImportError` en wrapper Python | Instalar el paquete faltante: `pip install nombre_paquete` en el Python de NEVEN |
-| RAG no indexa EPUB | Verificar `pip install ebooklib` en el entorno Python de NEVEN |
+| `ImportError` en wrapper Python | NEVEN no instala paquetes: instalar el que falta con `=P.Instalar("nombre_paquete")` o con `pip install nombre_paquete` en el Python de NEVEN |
+| RAG no indexa EPUB | Verificar que `ebooklib` este instalado en el Python de NEVEN (`=P.Instalar("ebooklib")`); NEVEN no lo instala por su cuenta |

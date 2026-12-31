@@ -24,7 +24,7 @@ Nota: en `C:\NEVEN\skills` también se instalan otros 5 skills que usan el Profe
 
 - NEVEN instalado en la misma máquina donde corre tu agente. El agente lee el estado real de tu instalación (carpeta `functions`, motores detectados) y escribe archivos en tu equipo.
 - Python 3.8 o superior para los dos scripts del SKILL, `verificar_funcion.py` y `evaluar_entorno.py`. Usan solo la biblioteca estándar y corren en tu equipo, no envían nada a la red.
-- El motor de la función que quieras crear: R 4.4 o Julia 1.12 según el caso. Para funciones en Python basta el Python de NEVEN. Si falta un motor, el agente te lo dice y se detiene.
+- El motor de la función que quieras crear: R 4.6.1 o Julia 1.12.6 según el caso. Para funciones en Python basta el Python de NEVEN. Si falta un motor, el agente te lo dice y se detiene.
 - Un agente que pueda ejecutar comandos locales y escribir archivos en una carpeta tuya. El agente que usas sigue sus propias reglas de privacidad: el texto de tu pedido y el código que se escribe pasan por el servicio de IA que ese agente utilice.
 
 ## Cómo agregarlo a tu agente

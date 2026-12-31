@@ -2,7 +2,7 @@
 
 **Última actualización:** 2026-08-19  
 **Versión:** NEVEN v2.0  
-**Total de funciones documentadas:** 200+ (R: 90+ procedimientos, Julia: 61 procedimientos, Python/Sistema: 50+ endpoints)
+**Total de nombres registrados en Excel:** 186, de los que 117 figuran en el Asistente de funciones (R 97, Julia 47, Python 42; 69 son alias ocultos)
 
 ---
 
@@ -59,7 +59,7 @@
 
 Este diccionario cataloga todas las funciones disponibles en NEVEN v2.0 para el usuario de Excel. NEVEN es un add-in XLL políglota que integra tres motores de scripting:
 
-- **R 4.4.1** — Estadística, econometría, visualización
+- **R 4.6.1** — Estadística, econometría, visualización
 - **Julia 1.12.6** — Cálculo numérico, optimización, machine learning
 - **Python 3.12** — AI/LLM, automatización, conectividad
 
@@ -1119,7 +1119,7 @@ ORDER BY fecha DESC
 **Descripción:** Sistema de ayuda integrado con búsqueda semántica.
 
 **Características:**
-- Búsqueda semántica sobre 200+ funciones
+- Búsqueda semántica sobre las funciones registradas
 - Ejemplos interactivos ejecutables
 - Acceso al motor RAG para consultas contextuales
 - Documentación de paquetes R/Julia requeridos

@@ -12,9 +12,9 @@ NEVEN necesita al menos un motor de lenguaje instalado en su máquina:
 
 | Motor | Requerido | Descarga | Notas |
 |:---|:---:|:---|:---|
-| **R** | Sí (recomendado) | [https://cran.r-project.org](https://cran.r-project.org) | Versión 4.4 o superior (medido con 4.6.1). Instale desde CRAN. |
+| **R** | Sí (recomendado) | [https://cran.r-project.org](https://cran.r-project.org) | Versión 4.6.1. Instale desde CRAN. |
 | **Julia** | Opcional | [https://julialang.org/downloads](https://julialang.org/downloads) | Versión 1.12.6 o superior. Si no la instala, las funciones `=J.func()` retornarán un mensaje indicando que Julia no está disponible. |
-| **Python** | Opcional | [https://www.python.org/downloads](https://www.python.org/downloads) | Versión 3.10 o superior. Solo necesario para las funciones de inteligencia artificial (`=P.ai_call()`). |
+| **Python** | Opcional | [https://www.python.org/downloads](https://www.python.org/downloads) | Versión 3.12.10 de python.org. La ruta queda en la clave `NEVEN.Python.home` de `neven-config.json`. |
 
 **NEVEN funciona perfectamente solo con R instalado.** Julia y Python son opcionales y el sistema se adapta automáticamente a los motores disponibles.
 
@@ -152,6 +152,9 @@ Documents\NEVEN\
 └── graphics\      → Salida de gráficos R
 ```
 
+Los audiolibros que genera Studio quedan fuera de esa carpeta, en `C:\NEVEN\Audiobook-Outputs\output`
+(con `uploads` y `models` al lado). El desinstalador conserva esas tres carpetas: son datos suyos.
+
 **Para agregar una función personalizada:**
 1. Cree un archivo `mi_funcion.R` en `Documents\NEVEN\functions\`
 2. Reinicie Excel
@@ -184,7 +187,7 @@ Pasos y requisitos en `C:\NEVEN\skills\neven-crear-funcion\COMO_USAR_CON_TU_AGEN
 ## 11. Soporte
 
 - **Documentación completa:** Botón "Documentación" en la pestaña NEVEN del Ribbon
-- **Diccionario de funciones:** Botón "Diccionario" — 95 funciones con ejemplos
+- **Diccionario de funciones:** Botón "Diccionario" — las funciones registradas, con ejemplos
 - **Diagnóstico:** `=NEVEN.status()` muestra el estado de todos los motores
 - **Log del sistema:** `C:\NEVEN\neven.log` — registro detallado de operaciones
 - **Código fuente:** [https://github.com/minor-bonilla/NEVEN](https://github.com/minor-bonilla/NEVEN)

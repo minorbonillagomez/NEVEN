@@ -3,7 +3,7 @@
     Deploys user-facing documentation to Documents\NEVEN\docs\
 
 .DESCRIPTION
-    Copies the 10 selected documentation files to the user's NEVEN docs folder.
+    Copies the selected documentation files to the user's NEVEN docs folder.
     Called by Install-NEVEN.ps1 during Phase 5 (User Setup) or can be run standalone.
 
 .EXAMPLE
@@ -31,14 +31,14 @@ $documents = @(
     @{ Source = "Evaluaciones\Evaluacion_comercial.md";   Desc = "Evaluacion comercial" },
     @{ Source = "Evaluaciones\Evaluacion_doctoral.md";    Desc = "Evaluacion academica" },
     @{ Source = "Evaluaciones\Evaluacion_OWASP.md";       Desc = "Evaluacion de seguridad" },
-    @{ Source = "neven-docs.html";                        Desc = "Documentacion completa (12 capitulos)" }
+    @{ Source = "neven-docs.html";                        Desc = "Documentacion completa (23 capitulos)" }
 )
 
 # Also check for DICCIONARIO_FUNCIONES.md in multiple possible locations
 $diccionario = @("DICCIONARIO_FUNCIONES.md", "Estado\DICCIONARIO_FUNCIONES.md", "Contexto\DICCIONARIO_FUNCIONES.md")
 foreach ($d in $diccionario) {
     if (Test-Path (Join-Path $SourceDir $d)) {
-        $documents += @{ Source = $d; Desc = "Diccionario de funciones (95 funciones)" }
+        $documents += @{ Source = $d; Desc = "Diccionario de las funciones registradas" }
         break
     }
 }

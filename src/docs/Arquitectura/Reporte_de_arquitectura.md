@@ -24,7 +24,7 @@
 - Pluto.jl notebooks reactivos con pipeline de datos Excel-->Julia
 - Quarto como proceso externo para reportes
 - Toolbar CommandBar funcional
-- 205 tests (unit + PBT), 0 regresiones
+- 536 tests (unit + PBT), 0 regresiones
 - Score: **9.1/10**
 
 ------------------------------------------------------------------------
@@ -70,7 +70,7 @@
     ┌─────────────┐  ┌───────────────┐
     │ ControlR.exe│  │ControlJulia   │
     │ (Named Pipe)│  │.exe (Pipe)    │
-    │  ↕ R 4.4.1  │  │  ↕ Julia 1.12 │
+    │  ↕ R 4.6.1  │  │  ↕ Julia 1.12 │
     └─────────────┘  └───────────────┘
 ```
 
@@ -166,7 +166,7 @@ Usuario: =NEVEN.q("C:/NEVEN/quarto/report.qmd")
 | Type conversions, RAII | 7 | Thread safety, move semantics |
 | Reliability (unit) | 35 | Health status, error formats, timeouts |
 | Basic functions, COM, callbacks | 27 | Version, bounds, input validation |
-| **Total** | **205** | **100% pass rate** |
+| **Total** | **536** | **536 pasan, 0 fallan** |
 
 ------------------------------------------------------------------------
 
@@ -176,11 +176,11 @@ Usuario: =NEVEN.q("C:/NEVEN/quarto/report.qmd")
 |:---|:---|
 | Archivos C++ (source) | ~60 (.cc/.cpp) |
 | Archivos C++ (headers) | ~40 (.h/.hpp) |
-| Funciones Excel registradas | ~125 |
-| Tests automatizados | 205 |
+| Nombres registrados en Excel | 186 (117 en el Asistente, 69 alias ocultos) |
+| Tests automatizados | 536 |
 | Notebooks Pluto precargados | 15 |
-| Funciones R (libreria/R/) | ~90 procedimientos en 9 módulos |
-| Funciones Julia (libreria/JULIA/) | 61 procedimientos en 9 funciones |
+| Funciones R (libreria/R/) | 97 nombres registrados en 78 archivos .R |
+| Funciones Julia (libreria/JULIA/) | 47 nombres registrados en 17 archivos .jl |
 | Líneas de código estimadas | ~25,000 (C++ core) |
 
 ------------------------------------------------------------------------

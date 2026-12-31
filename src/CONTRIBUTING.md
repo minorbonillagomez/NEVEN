@@ -25,7 +25,7 @@ NEVEN is a C++17 Excel add-in that bridges Microsoft Excel with the R (4.4.1) an
 Architecture follows a 3-layer process-isolated design:
 
 - **XLL (NEVEN64.xll):** Excel integration, function registration, sandbox, type conversion
-- **ControlR.exe:** Embedded R 4.4.1 runtime, communicates via Named Pipes + Protobuf
+- **ControlR.exe:** Embedded R 4.6.1 runtime, communicates via Named Pipes + Protobuf
 - **ControlJulia.exe:** Embedded Julia 1.12.6 runtime, same IPC protocol
 
 See [Estado de las Cosas](docs/ESTADO_DE_LAS_COSAS.md) for the full project status.
@@ -94,7 +94,7 @@ cmake --build . --config Release --target rj2xcl_tests
 .\tests\Release\rj2xcl_tests.exe
 ```
 
-Expected: **119 tests from 18 test suites -- 119 passing, 0 failed**
+Expected: **536 tests from 66 test suites -- 536 passing, 0 failed**
 
 Or run specific suites:
 

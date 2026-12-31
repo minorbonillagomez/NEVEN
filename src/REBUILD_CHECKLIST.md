@@ -4,8 +4,8 @@
 ## Prerequisitos
 - [x] Visual Studio 2022 con C++ workload
 - [x] Julia 1.12.6
-- [x] R 4.4.1
-- [x] Python 3.13
+- [x] R 4.6.1
+- [x] Python 3.12.10
 - [x] PackageCompiler.jl v2.2.5
 
 ## Paso 1: Verificar código fuente

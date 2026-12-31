@@ -7,7 +7,7 @@ sidebar_position: 5
 
 # Capitulo 5: Funciones R
 
-R es el motor estadistico de NEVEN. La libreria incluye **~90 procedimientos organizados en 63 archivos**, cubriendo desde regresion lineal hasta mineria de texto, incluyendo wrappers Studio para el Data Lab. Todas las funciones siguen el patron **TipoOutput** para seleccionar el procedimiento deseado.
+R es el motor estadistico de NEVEN. La libreria registra **97 nombres en Excel repartidos en 78 archivos**, cubriendo desde regresion lineal hasta mineria de texto, incluyendo wrappers Studio para el Data Lab. Todas las funciones siguen el patron **TipoOutput** para seleccionar el procedimiento deseado.
 
 $
 \texttt{=R.Funcion(SetDatosY, SetDatosX, Categorica, Filtro, Escala, ..., TipoOutput)}

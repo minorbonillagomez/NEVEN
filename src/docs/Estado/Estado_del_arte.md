@@ -19,8 +19,8 @@ Excel es universal pero estadisticamente limitado. R y Julia son potentes pero r
 | Version | Periodo | Alcance |
 |:---|:---|:---|
 | R4XCL (tesis original) | 2023 | R en Excel via BERT, 50+ funciones estadisticas |
-| NEVEN v1.0 | Ene-Mar 2026 | Fork de BERT, R 4.4.1 + Julia 1.12.6 |
-| NEVEN v2.0 | Abr 2026 | WebView2, Pluto.jl, Quarto, Ribbon COM, 125+ funciones |
+| NEVEN v1.0 | Ene-Mar 2026 | Fork de BERT, R 4.6.1 + Julia 1.12.6 |
+| NEVEN v2.0 | Abr 2026 | WebView2, Pluto.jl, Quarto, Ribbon COM, 125+ funciones (cifra de esa fecha) |
 | NEVEN v2.1 | Jul 2026 | NEVEN Studio Standalone, Data Lab V1, AI integration |
 | NEVEN v2.2 | Ago 2026 | Creador de Presentaciones V2, Depuración Fase A |
 | NEVEN v2.3 | Ago 2026 | 8 funciones econométricas avanzadas (2SLS, HECKIT, VAR, ECM) |
@@ -36,9 +36,9 @@ Excel es universal pero estadisticamente limitado. R y Julia son potentes pero r
 
 | Motor | Version | Rol | Funciones |
 |:---|:---|:---|:---|
-| **R** | 4.4.1 | Estadistica, econometria, graficos | ~90 procedimientos en 9 modulos |
-| **Julia** | 1.12.6 | Matematica, ML, optimizacion | ~70 procedimientos en 9 modulos + aliases |
-| **Python** | 3.12 | AI/LLM, Data Science, Quarto | Funciones AI, RAG, procesamiento de texto |
+| **R** | 4.6.1 | Estadistica, econometria, graficos | 97 nombres registrados: 57 en el Asistente y 40 alias ocultos |
+| **Julia** | 1.12.6 | Matematica, ML, optimizacion | 47 nombres registrados: 28 en el Asistente y 19 alias ocultos |
+| **Python** | 3.12.10 | AI/LLM, Data Science, Quarto | 42 nombres registrados: 32 en el Asistente y 10 alias ocultos |
 | **Quarto** | 1.9.18 | Reportes profesionales (.qmd → HTML) | Renderizado via CreateProcess |
 
 ### Subsistemas
@@ -60,9 +60,9 @@ Excel es universal pero estadisticamente limitado. R y Julia son potentes pero r
 ### Comunicacion
 
 ```
-Excel (XLL) <---- Named Pipe (Protobuf) ----> ControlR.exe <----> R 4.4.1
+Excel (XLL) <---- Named Pipe (Protobuf) ----> ControlR.exe <----> R 4.6.1
                                            ControlJulia.exe <----> Julia 1.12.6
-                                           ControlPython.exe <----> Python 3.13
+                                           ControlPython.exe <----> Python 3.12.10
 Excel (XLL) <---- COM automation ----> WebView2 (STA thread)
 Excel (XLL) <---- COM automation ----> WebView2 REPL (REPLManager + REPLBridge)
 Excel (XLL) <---- CreateProcess ----> Quarto CLI --> HTML
@@ -223,28 +223,30 @@ Funciones accesibles desde la pestaña Data Lab de NEVEN Studio. Cada función t
 | Seguridad | 9.5 | 36/36 audit findings resolved, InputSanitizer, MessageValidator |
 | Mantenibilidad | 9.5 | Repositorio reorganizado, Common/ con Security/ e IPC/ |
 | Confiabilidad | 9.5 | CI/CD pipeline, Julia sin imagen obligatoria (la imagen es opcional) |
-| Testing | 10 | 342 tests (GTest + rapidcheck PBT), E2E + sandbox |
+| Testing | 10 | 536 tests (GTest + rapidcheck PBT), E2E + sandbox |
 | Documentacion | 10 | 17 capítulos, arquitectura, RAG guide, diccionario 102 funciones |
 
 ### Testing
 
+Reparto por suite de la ejecucion del 28 de diciembre de 2026. Cada prueba cuenta en una sola fila.
+
 | Categoria | Tests |
 |:---|:---:|
-| Sandbox (R + Julia + Python) | 154 |
-| Property-based (rapidcheck) | 24 |
+| Sandbox (R + Julia + Python) | 158 |
+| Extremo a extremo, Studio y matriz de motores | 69 |
+| Fiabilidad y reinicio de motores | 43 |
+| Funciones basicas, COM y registro en Excel | 41 |
+| Visor profesional y WebView2 | 39 |
+| Entorno de R, Julia y Pluto | 35 |
+| Config, Security, Discovery | 33 |
+| Higiene del repositorio y construccion | 28 |
 | InputSanitizer | 21 |
-| Config, Security, Discovery | 16 |
-| Type conversions, RAII, callbacks | 34 |
-| Basic functions, COM | 35 |
-| E2ETest | 8 |
-| Repo Hygiene | 14 |
-| IPC/Protobuf (MessageValidator) | 6 |
-| Pipe Lifecycle (SafePipeHandle) | 8 |
-| Build Verification | 4 |
-| NewFunctionsSandboxTest | 16 |
-| R Library | 1 |
-| Env Lookup | 4 |
-| **Total** | **342** |
+| Conversiones de tipo, RAII, callbacks | 21 |
+| Mensajes de error | 16 |
+| IPC, Protobuf y tuberias | 15 |
+| Reactivacion de Python | 12 |
+| Registro de eventos | 5 |
+| **Total** | **536** |
 
 ------------------------------------------------------------------------
 
@@ -252,14 +254,14 @@ Funciones accesibles desde la pestaña Data Lab de NEVEN Studio. Cada función t
 
 | Caracteristica | BERT (original) | NEVEN v2.0 | Excel + VBA | Python xlwings |
 |:---|:---|:---|:---|:---|
-| Lenguajes | R 3.5 | R 4.4 + Julia 1.12 | VBA | Python |
+| Lenguajes | R 3.5 | R 4.6.1 + Julia 1.12.6 + Python 3.12.10 | VBA | Python |
 | Funciones como formulas | Si | Si | No (macros) | Parcial |
 | Graficos interactivos | No | Plotly + WebView2 | No | No |
 | Notebooks reactivos | No | Pluto.jl | No | Jupyter (externo) |
 | Reportes profesionales | No | Quarto | No | No |
 | Ribbon nativo | No | COM Add-in | Si | No |
 | Sandbox de seguridad | No | 5 mecanismos + InputSanitizer + MessageValidator | No | No |
-| Tests automatizados | 0 | 357 | 0 | Variable |
+| Tests automatizados | 0 | 536 | 0 | Variable |
 | Pipeline datos Excel-->ML | No | PLUTO.DATA | No | Si |
 | Presentaciones | No | Impress.js editor | No | No |
 | Visualizaciones D3/Leaflet | No | Treemap, Sankey, Sunburst, Force, Map | No | No |
@@ -286,8 +288,8 @@ NEVEN/
 +-- Include/                   # Mock headers de R, Julia, Excel SDK
 +-- OfficeTypes/               # Type libraries COM pre-generadas
 +-- libreria/
-|   +-- R/                     # 32 archivos .R (~90 procedimientos R4XCL)
-|   \-- JULIA/                 # 5 archivos .jl (~70 procedimientos J4XCL)
+|   +-- R/                     # 78 archivos .R (97 nombres registrados, R4XCL)
+|   \-- JULIA/                 # 17 archivos .jl (47 nombres registrados, J4XCL)
 +-- Ejemplos/
 |   +-- R/                     # Funciones R de ejemplo
 |   +-- Julia/                 # Funciones Julia de ejemplo
@@ -295,7 +297,7 @@ NEVEN/
 |   \-- Java/                  # Ejemplo D3.js
 +-- startup/                   # Scripts de inicio R y Julia
 +-- notebooks/                 # 15 notebooks Pluto precargados
-+-- tests/                     # 357 tests con GTest v1.14.0 + rapidcheck PBT
++-- tests/                     # 536 tests con GTest v1.14.0 + rapidcheck PBT
 +-- scripts/                   # Scripts de build y utilidades
 +-- docs/                      # Documentacion completa
 +-- Build/                     # Directorio de build CMake (generado)
@@ -408,5 +410,5 @@ Secciones eliminadas en la reorganizacion de mayo 2026:
 
 ------------------------------------------------------------------------
 
-*NEVEN v2.0 — De 4.3 a 9.71. 342 tests. 200+ UDFs. RAG Engine. R + Julia + Python + Quarto.*
+*NEVEN — 536 tests. 186 nombres registrados en Excel, 117 en el Asistente. RAG Engine. R + Julia + Python + Quarto.*
 *BukloLAB — Team Vikingos — SKÅL!*

@@ -38,13 +38,13 @@
 
 ## 1. ¿Qué es NEVEN?
 
-NEVEN es una plataforma multilenguaje para análisis de datos que integra R 4.4.1, Julia 1.12.6 y Python 3.13 en dos contextos:
+NEVEN es una plataforma multilenguaje para análisis de datos que integra R 4.6.1, Julia 1.12.6 y Python 3.12.10 en dos contextos:
 
 1.  **Add-in XLL de Microsoft Excel**: el usuario escribe `=R.MR_Lineal(Y, X, 1)` en una celda y obtiene un modelo de regresión. Las funciones de R/Julia/Python se exponen como fórmulas nativas de Excel.
 
 2.  **NEVEN Studio Standalone**: una interfaz web accesible en `http://localhost:5555` que expone Data Lab (análisis punto-y-clic), Run Script (editor de scripts), Data Studio (explorador de datos con SQL) y el Creador de Presentaciones. No requiere Excel instalado.
 
-NEVEN es la evolución de BERT (Basic Excel R Toolkit, Structured Data LLC, 2017-2018), modernizado para R 4.4.1 y Julia 1.12.6, con seguridad, testing y visualización interactiva vía WebView2.
+NEVEN es la evolución de BERT (Basic Excel R Toolkit, Structured Data LLC, 2017-2018), modernizado para R 4.6.1 y Julia 1.12.6, con seguridad, testing y visualización interactiva vía WebView2.
 
 ### Problema que resuelve
 
@@ -53,7 +53,7 @@ Excel es universal pero estadísticamente limitado. R y Julia son potentes pero 
 ### Lo que NEVEN NO es
 
 - No es una aplicación web en la nube (todo corre localmente en Windows)
-- No es un wrapper simple de R — es un sistema multi-proceso con IPC, sandboxing, RAII y 357 tests
+- No es un wrapper simple de R — es un sistema multi-proceso con IPC, sandboxing, RAII y 536 tests
 - No funciona en macOS/Linux (usa Named Pipes de Windows, COM, WebView2)
 
 ------------------------------------------------------------------------
@@ -160,8 +160,8 @@ NEVEN/                          ← raíz del repositorio
 │   ├── startup.py              ← startup de Python (funciones AI)
 │   └── r_object_to_slots.R     ← serializador de objetos R → slots Data Lab
 ├── libreria/
-│   ├── R/                      ← ~90 funciones R4XCL (32 archivos .R)
-│   ├── JULIA/                  ← ~70 procedimientos J4XCL (5 archivos .jl)
+│   ├── R/                      ← 97 nombres registrados de R4XCL (78 archivos .R)
+│   ├── JULIA/                  ← 47 nombres registrados de J4XCL (17 archivos .jl)
 │   ├── PYTHON/                 ← funciones AI Python
 │   └── EJEMPLOS/               ← ejemplos por lenguaje
 ├── Install/
@@ -169,7 +169,7 @@ NEVEN/                          ← raíz del repositorio
 │   ├── neven-languages.json    ← configuración de motores de lenguaje
 │   ├── functions/              ← sidecar JSON del catálogo Data Lab
 │   └── Install-NEVEN.ps1       ← script de instalación
-├── tests/                      ← 357 tests (GTest + rapidcheck PBT)
+├── tests/                      ← 536 tests (GTest + rapidcheck PBT)
 ├── docs/                       ← documentación completa
 ├── CMakeLists.txt              ← build system raíz
 └── Include/                    ← headers mock (R, Julia, Excel SDK)
@@ -199,7 +199,7 @@ NEVEN usa una arquitectura multi-proceso. El principio fundamental es que un cra
 ┌───▼──┐ ┌──▼──────┐ ┌─────────────▼──┐
 │CtrlR │ │CtrlJulia│ │  CtrlPython     │
 │.exe  │ │.exe     │ │  .exe           │
-│R 4.4 │ │Julia1.12│ │  Python 3.13    │
+│R 4.6.1│ │Julia1.12│ │ Python 3.12.10   │
 └──────┘ └─────────┘ └────────────────┘
 ```
 
@@ -507,13 +507,13 @@ main()
                     └── Serializar Variable → respuesta
 ```
 
-### 7.2 Compatibilidad con R 4.4.1
+### 7.2 Compatibilidad con R 4.6.1
 
-R 4.4.1 introdujo cambios de API incompatibles con BERT/versiones anteriores:
+R 4.6.1 introdujo cambios de API incompatibles con BERT/versiones anteriores:
 
 - **`double _Complex`**: R 4.2+ usa `double _Complex` en `Rcomplex` (C99, no soportado por MSVC en C++). Fix: header `ControlR/include/R_ext/Complex.h` que define `Rcomplex` como `struct {double r; double i;}` interceptando el include original.
-- **`R_ReadConsole`**: la firma cambió de `char*` a `unsigned char*` en R 4.4.1. Actualizado en `rinterface_win.cc`.
-- **`structRstart`**: tiene campos adicionales en R 4.4.1 (`vsize`, `nsize`, `EmitEmbeddedUTF8`, etc.). Si se usa el struct viejo, `R_DefParams()` escribe fuera de límites y crashea. Fix: usar los headers reales de R 4.4.1 con `target_include_directories(BEFORE)`.
+- **`R_ReadConsole`**: la firma cambió de `char*` a `unsigned char*` en R 4.6.1. Actualizado en `rinterface_win.cc`.
+- **`structRstart`**: tiene campos adicionales en R 4.6.1 (`vsize`, `nsize`, `EmitEmbeddedUTF8`, etc.). Si se usa el struct viejo, `R_DefParams()` escribe fuera de límites y crashea. Fix: usar los headers reales de R 4.6.1 con `target_include_directories(BEFORE)`.
 - **`CharacterMode`**: cambiado de `RTerm` a `LinkDLL` para que R no intente inicializar GUI sin consola.
 
 ### 7.3 Localización de R
@@ -1527,7 +1527,7 @@ ControlR necesita `R64.lib` y `RGraphApp64.lib`. Estas se generan desde la insta
 scripts/rebuild-r-libs.ps1
 ```
 
-Usa `dumpbin` + `lib` para generar las librerías de importación desde las DLLs de R 4.4.1.
+Usa `dumpbin` + `lib` para generar las librerías de importación desde las DLLs de R 4.6.1.
 
 ### 20.6 Imagen de Julia (opcional, avanzada)
 
@@ -1551,7 +1551,7 @@ El instalador hace esto automáticamente con elevación de permisos.
 
 ## 21. Testing
 
-### 21.1 Suite completa: 357 tests
+### 21.1 Suite completa: 536 tests
 
 | Suite | Tests | Tecnología | Qué cubre |
 |:----------------|:------------------:|:----------------|:----------------|
@@ -1614,7 +1614,7 @@ class MockEngineBackend : public IEngineBackend {
 |:-----------------|:---------------|:------------------------------|
 | R                | 4.4 o superior (medido con 4.6.1) | cran.r-project.org            |
 | Julia            | 1.12.6+        | julialang.org                 |
-| Python           | 3.10+          | python.org                    |
+| Python           | 3.12.10        | python.org                    |
 | WebView2 Runtime | Cualquiera     | Preinstalado en Windows 10/11 |
 | Windows          | 10+ (64-bit)   | —                             |
 | Excel            | 2013+          | —                             |
@@ -1930,7 +1930,7 @@ AD_ACP <- function(Datos, TipoOutput = 1) { ... }
 │  │  Motores de Lenguaje                                      │       │
 │  │  ┌──────────────┐  ┌───────────────┐  ┌───────────────┐  │       │
 │  │  │ ControlR.exe │  │ControlJulia   │  │ControlPython  │  │       │
-│  │  │ R 4.4.1      │  │ Julia 1.12.6  │  │ Python 3.13   │  │       │
+│  │  │ R 4.6.1      │  │ Julia 1.12.6  │  │ Python 3.12.10   │  │       │
 │  │  │              │  │ neven_julia.dll│  │ AI/LLM funcs  │  │       │
 │  │  │ startup.r    │  │ startup.jl    │  │ startup.py    │  │       │
 │  │  │ R4XCL lib    │  │ J4XCL lib     │  │               │  │       │

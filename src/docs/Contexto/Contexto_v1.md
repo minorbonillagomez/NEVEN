@@ -7,7 +7,7 @@
 
 ## 1. IDENTIDAD DEL PROYECTO
 
-**NEVEN** es un add-in XLL de alto rendimiento para Microsoft Excel que integra los lenguajes **R 4.4.1** y **Julia 1.12.6** como motores de scripting embebidos. Permite ejecutar funciones estadísticas, modelos de machine learning y visualizaciones interactivas directamente desde celdas de Excel.
+**NEVEN** es un add-in XLL de alto rendimiento para Microsoft Excel que integra los lenguajes **R 4.6.1** y **Julia 1.12.6** como motores de scripting embebidos. Permite ejecutar funciones estadísticas, modelos de machine learning y visualizaciones interactivas directamente desde celdas de Excel.
 
 - **Nombre anterior**: R4XCL / RJ2XCL / BERT Toolkit
 - **Nombre actual**: NEVEN (palíndromo; del esperanto "invicto"; en eslavo, la caléndula "flor que no se marchita")
@@ -37,15 +37,15 @@ El usuario escribe fórmulas en celdas de Excel y obtiene resultados de R o Juli
 ```
 
 ### Capacidades principales
-- **~90 funciones R** (regresión, ACP, SVM, series de tiempo, panel data, mapas)
-- **~70 funciones Julia** (álgebra lineal, cálculo, EDO, KNN, clustering, optimización)
+- **97 nombres de R registrados** (regresión, ACP, SVM, series de tiempo, panel data, mapas)
+- **47 nombres de Julia registrados** (álgebra lineal, cálculo, EDO, KNN, clustering, optimización)
 - **Visualización interactiva**: Plotly, D3.js (Treemap, Sankey, Sunburst, Force), Leaflet (mapas), rpivotTable
 - **WebView2**: Visor HTML embebido con Edge Chromium para gráficos interactivos
 - **Pluto.jl**: Notebooks reactivos con pipeline de datos Excel→Julia→Pluto
 - **Quarto**: Renderizado de documentos .qmd → HTML → WebView2
 - **Ribbon COM**: Pestaña nativa "NEVEN" en Excel con 13 botones y 5 grupos
 - **Sandbox**: 30+ patrones bloqueados por lenguaje (shell, archivos, red, código nativo, bypass)
-- **228 tests automatizados** (GTest, 100% pass rate)
+- **536 tests automatizados** (GTest, 536 pasan y 0 fallan)
 - **Hot-reload**: FileWatchService detecta cambios en .R y .jl automáticamente
 - **Errores descriptivos**: Mensajes reales de R/Julia en celdas (no `#VALOR!`)
 
@@ -80,7 +80,7 @@ El usuario escribe fórmulas en celdas de Excel y obtiene resultados de R o Juli
 │                   Microsoft Excel                      │
 │  ┌─────────────────────────────────────────────────┐  │
 │  │              NEVEN64.xll (= NEVEN.dll)          │  │
-│  │  • Registra ~125 funciones via xlfRegister      │  │
+│  │  • Registra 186 nombres via xlfRegister        │  │
 │  │  • Sandbox valida código arbitrario             │  │
 │  │  • Convierte XLOPER12 ↔ Protobuf               │  │
 │  │  • WebView2 en STA thread dedicado              │  │
@@ -93,7 +93,7 @@ El usuario escribe fórmulas en celdas de Excel y obtiene resultados de R o Juli
 ┌───┴────┐        ┌────┴─────┐
 │ControlR│        │ControlJ  │
 │  .exe  │        │ ulia.exe │
-│ R 4.4.1│        │Julia 1.12│
+│ R 4.6.1│        │Julia 1.12│
 └────────┘        └──────────┘
 ```
 
@@ -119,10 +119,10 @@ El usuario escribe fórmulas en celdas de Excel y obtiene resultados de R o Juli
 | `Addin/` | `NEVEN64.xll` | Target de empaquetado: copia DLL → XLL + binarios al directorio Dist |
 | `OfficeTypes/` | (headers) | Type libraries COM pre-generadas de Excel/Office (.tlh/.tli) |
 | `Console/` | Electron app | Consola REPL (TypeScript/React) — pendiente de reconexión |
-| `tests/` | `neven_tests.exe` | 228 tests con GTest v1.14.0 |
+| `tests/` | `neven_tests.exe` | 536 tests con GTest v1.14.0 |
 | `Include/` | (headers) | Mock headers de R, Julia y Excel SDK para compilación sin SDKs |
-| `libreria/R/` | 32 archivos .R | Funciones R de la librería R4XCL (~90 procedimientos) |
-| `libreria/JULIA/` | 5 archivos .jl | Funciones Julia: functions.jl (9 módulos) + 4 módulos J4XCL |
+| `libreria/R/` | 78 archivos .R | Funciones R de la librería R4XCL (97 nombres registrados) |
+| `libreria/JULIA/` | 17 archivos .jl | Funciones Julia: functions.jl mas los modulos J4XCL |
 | `Ejemplos/` | (por lenguaje) | Ejemplos organizados en subcarpetas: R, Julia, Python, Quarto, Java |
 
 ### Archivos clave del XLL (NEVEN.dll)
@@ -130,7 +130,7 @@ El usuario escribe fórmulas en celdas de Excel y obtiene resultados de R o Juli
 | Archivo | Función |
 |:---|:---|
 | `NEVEN.cc` | Singleton `RJ2XCL_Engine`: Init/Close, gestión de procesos, callbacks |
-| `basic_functions.cc` | ~125 funciones exportadas: `RJ_FunctionCall`, `RJ_Exec_Generic`, VIEW, PLUTO, QUARTO |
+| `basic_functions.cc` | 45 descriptores de funciones del sistema: `RJ_FunctionCall`, `RJ_Exec_Generic`, VIEW, PLUTO, QUARTO |
 | `excel_api_functions.cc` | Registro de funciones R/Julia en Excel via `xlfRegister` |
 | `type_conversions.h` | Conversiones `XLOPER12` ↔ Protobuf ↔ COM VARIANT |
 | `language_service.cc` | Comunicación con ControlR/Julia vía Named Pipes |
@@ -155,7 +155,7 @@ Excel XLOPER12 ←→ type_conversions ←→ Protobuf Variable ←→ Named Pip
    - `LanguageService[Julia]::Connect()` → lanza ControlJulia.exe, conecta Named Pipe
 5. `ViewerManager::Initialize()` ← WebView2 runtime detection + STA thread
 6. `PlutoManager::Initialize()` ← Julia path resolution
-7. `RJ2XCL_Engine::MapFunctions()` ← xlfRegister ~125 funciones
+7. `RJ2XCL_Engine::MapFunctions()` ← xlfRegister 186 nombres
 8. Timer (5s) → `UpdateFunctions()` + `MenuService::CreateMenu()`
 
 ---
@@ -261,7 +261,7 @@ Framework: Google Test v1.14.0. Todos los tests corren **sin Excel, R ni Julia**
 ### Requisitos
 - Visual Studio 2022 (C++ Desktop Development)
 - CMake 3.15+
-- R 4.4.1+ (solo para ControlR.exe; no requerido para tests)
+- R 4.6.1+ (solo para ControlR.exe; no requerido para tests)
 - Julia 1.12.6+ (solo para ControlJulia.exe; no requerido para tests)
 
 ### Comandos
@@ -397,7 +397,7 @@ Estos cambios son esenciales para el funcionamiento. Revertir cualquiera rompe e
 1. **Firma de MdCallBack12** (`xlcall_stubs.cc`): Orden `(xlfn, count, opers[], operRes)`
 2. **Constantes Excel SDK** (`XLCALL.h`): `xlGetName=0x4019`, `xlCoerce=0x4002`, `xlFree=0x4000`
 3. **Complex.h para MSVC** (`ControlR/include/R_ext/Complex.h`): `Rcomplex` como struct simple
-4. **ReadConsole firma**: R 4.4.1 cambió `char*` → `unsigned char*`
+4. **ReadConsole firma**: R 4.6.1 cambió `char*` → `unsigned char*`
 5. **CharacterMode = LinkDLL**: Necesario para ejecutar sin consola
 6. **Startup con wait=true**: Mantiene pipe sincronizado
 7. **Export name RJ_FunctionCall**: Debe coincidir con el `.def`
@@ -482,8 +482,8 @@ Estos cambios son esenciales para el funcionamiento. Revertir cualquiera rompe e
 
 | Carpeta/Documento | Contenido |
 |:---|:---|
-| `libreria/R/` | 32 archivos .R con ~90 procedimientos estadísticos (R4XCL) |
-| `libreria/JULIA/` | 5 archivos .jl con ~70 procedimientos (functions.jl + J4XCL) |
+| `libreria/R/` | 78 archivos .R con 97 nombres registrados (R4XCL) |
+| `libreria/JULIA/` | 17 archivos .jl con 47 nombres registrados (functions.jl + J4XCL) |
 | `Ejemplos/R/` | Ejemplos de funciones R y scripting |
 | `Ejemplos/Julia/` | Ejemplos de funciones Julia |
 | `Ejemplos/Quarto/` | Documentos .qmd de ejemplo + XLSX |

@@ -25,7 +25,7 @@ Este documento lista TODOS los componentes que deben instalarse para que NEVEN f
 
 ## 2. Runtimes de Lenguaje (instalación separada)
 
-### R 4.4 o superior (medido con 4.6.1)
+### R 4.6.1
 
 | Detalle | Valor |
 |:---|:---|
@@ -45,7 +45,7 @@ Este documento lista TODOS los componentes que deben instalarse para que NEVEN f
 | **Requerido por** | ControlJulia.exe, funciones `=J.func()`, Pluto.jl |
 | **Verificación** | `=NEVEN.j("VERSION")` |
 
-### Python 3.13+
+### Python 3.12.10+
 
 | Detalle | Valor |
 |:---|:---|
@@ -247,7 +247,7 @@ Pkg.add(["JuMP", "HiGHS", "DifferentialEquations", "Turing",
 # 1. Verificar R
 $r_home = "C:\Program Files\R\R-4.4.1"
 if (!(Test-Path "$r_home\bin\R.exe")) {
-    Write-Host "ERROR: R 4.4.1 no encontrado. Instale desde https://cran.r-project.org"
+    Write-Host "ERROR: R 4.6.1 no encontrado. Instale desde https://cran.r-project.org"
     exit 1
 }
 

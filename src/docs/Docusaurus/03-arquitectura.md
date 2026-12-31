@@ -17,12 +17,12 @@ $$
 
 ### Capa 1: Interface Excel (XLL)
 
-El punto de entrada. Registra ~200 funciones en Excel, gestiona el ciclo de vida del add-in y crea la pestaña Ribbon.
+El punto de entrada. Registra 186 nombres en Excel, gestiona el ciclo de vida del add-in y crea la pestaña Ribbon.
 
 | Componente | Responsabilidad |
 |:---|:---|
 | `RJ2XCL_Engine` | Singleton principal: Init, Close, callbacks |
-| `basic_functions` | ~200 funciones exportadas a Excel |
+| `basic_functions` | 45 descriptores de funciones del sistema exportados a Excel |
 | `NEVENRibbon.dll` | Ribbon COM nativo con iconos |
 
 ### Capa 2: Servicios del Nucleo
@@ -66,7 +66,7 @@ NEVEN integra tres motores de calculo como procesos hijo independientes:
 
 | Motor | Proceso | Mecanismo | Notas |
 |:---|:---|:---|:---|
-| **R 4.4.1** | `ControlR.exe` | C API embebido | Estadistica, ML, graficos |
+| **R 4.6.1** | `ControlR.exe` | C API embebido | Estadistica, ML, graficos |
 | **Julia 1.12.6** | `ControlJulia.exe` | `libjulia` embebida | Matematica, simulacion |
 | **Python 3.12** | `ControlPython.exe` | Stable ABI (`python3.dll`) | Data Science, IA, HTTP server |
 
@@ -114,7 +114,7 @@ xlAutoOpen()
   |    +-- LanguageService[Python]::Connect() --> ControlPython.exe
   +-- ViewerManager::Initialize()             <-- WebView2 STA thread
   +-- PlutoManager::Initialize()
-  +-- MapFunctions() + xlfRegister            <-- ~200 funciones
+  +-- MapFunctions() + xlfRegister            <-- 186 nombres
   +-- Timer(5s) --> UpdateFunctions()
 ```
 
@@ -136,6 +136,10 @@ xlAutoOpen()
 ---
 
 ## 3.6 NEVEN-SIM: Modulo de Simulacion (XLL separado)
+
+> **Estado: congelado (decision del autor, 24-12).** El codigo se conserva en `src/NEVEN-SIM`, pero
+> `BUILD_NEVEN_SIM=OFF` por defecto y el instalador no ofrece NEVEN-SIM ni lo entrega. Lo que sigue
+> describe el diseno, no una funcion disponible hoy.
 
 NEVEN-SIM es un add-in XLL independiente que carga junto a NEVEN64.xll. Proporciona simulacion Monte Carlo, fitting de distribuciones y analisis de sensibilidad.
 
@@ -297,7 +301,7 @@ El indice se almacena en `C:\NEVEN\data\rag_index.duckdb`. Se crea automaticamen
 
 ## 3.10 Testing
 
-NEVEN cuenta con **342 tests** ejecutados con Google Test v1.14.0. Los tests corren **sin Excel, R ni Julia** gracias a mock headers y `MockExcelBridge`.
+NEVEN cuenta con **536 tests** ejecutados con Google Test v1.14.0. Los tests corren **sin Excel, R ni Julia** gracias a mock headers y `MockExcelBridge`.
 
 | Suite | Tests | Cobertura |
 |:---|:---:|:---|
@@ -324,7 +328,7 @@ cmake --build . --target RUN_TESTS
 | Componente | Estado | Descripcion |
 |:---|:---:|:---|
 | `RJ2XCL_Engine` | ✅ Optimo | Singleton principal: Init/Close/callbacks |
-| `basic_functions` | ✅ Optimo | 200+ funciones exportadas a Excel |
+| `basic_functions` | ✅ Optimo | 45 descriptores de funciones del sistema |
 | `NEVENRibbon.dll` | ✅ Optimo | Ribbon COM con 17 botones |
 | `RaiiXlOper` | ✅ Optimo | Wrapper RAII para XLOPER12 |
 
@@ -365,12 +369,12 @@ cmake --build . --target RUN_TESTS
 
 | Dimension | Nota | Evidencia |
 |:---|:---:|:---|
-| Funcionalidad | 10/10 | 200+ UDFs, 7 tabs Studio, RAG |
+| Funcionalidad | 10/10 | 186 nombres registrados, 8 pestañas de trabajo en Studio, RAG |
 | Calidad de Codigo | 9.5/10 | 0 TODOs, RAII, Result<T,E> |
 | Seguridad | 9.5/10 | Sandbox, SHA-256, MSVC hardening |
 | Mantenibilidad | 9.7/10 | 4 capas desacopladas |
 | Confiabilidad | 9.5/10 | Health monitoring, reconnect |
-| Testing | 10/10 | 342 tests, 100% pass |
+| Testing | 10/10 | 536 tests, 536 pasan y 0 fallan |
 | Documentacion | 10/10 | 22 capitulos Docusaurus |
 | **Promedio** | **9.71/10** | |
 

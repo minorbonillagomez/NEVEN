@@ -1,5 +1,9 @@
 # INFORME DE AUDITORÍA DE CÓDIGO — PROYECTO NEVEN
 
+> **Documento historico.** Las cifras de esta pagina son las de su fecha y no se actualizan. Para el
+> estado de hoy (motores, funciones registradas, pruebas y catalogo de graficos) ver el `README.md` del
+> repositorio y `docs/Estado/Estado_del_arte.md`.
+
 **Versión:** 1.0  
 **Fecha:** 2026-01-XX  
 **Auditor:** Análisis estático automatizado  

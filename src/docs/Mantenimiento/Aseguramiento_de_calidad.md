@@ -2,9 +2,9 @@
 
 ## Resumen Ejecutivo
 
-Este documento certifica la robustez, estabilidad y seguridad de **NEVEN** v2.0 a nivel de producción. El proyecto ha superado una auditoría de seguridad exhaustiva (36 hallazgos, todos remediados) y mantiene una batería de 357 pruebas automatizadas con 100% de aprobación.
+Este documento certifica la robustez, estabilidad y seguridad de **NEVEN** v2.0 a nivel de producción. El proyecto ha superado una auditoría de seguridad exhaustiva (36 hallazgos, todos remediados) y mantiene una batería de 536 pruebas automatizadas en 66 suites, con 536 aprobadas y 0 fallidas en la ejecución del 28 de diciembre de 2026.
 
-**Resultado Actual:** `100% tests passed, 0 tests failed out of 357`
+**Resultado Actual:** `100% tests passed, 0 tests failed out of 536` (ejecucion del 28 de diciembre de 2026)
 
 ---
 
@@ -14,19 +14,27 @@ El proyecto utiliza un enfoque moderno de validación apoyado en **Google Test v
 
 ### Categorías de Tests
 
+Reparto por suite de la ejecución del 28 de diciembre de 2026. Cada test cuenta en una sola fila, de
+modo que las columnas suman 536. Las pruebas property-based (rapidcheck) son 44 y están repartidas
+entre las filas de sandbox, fiabilidad y sanitizador.
+
 | Categoría | Tests | Descripción |
 |-----------|-------|-------------|
-| Sandbox (R + Julia + Python) | 154 | Verificación de patrones bloqueados, bypass prevention, idempotencia |
-| Property-Based Tests (PBT) | 24 | Propiedades formales validadas con rapidcheck (100+ iteraciones) |
+| Sandbox (R + Julia + Python) | 158 | Verificación de patrones bloqueados, bypass prevention, idempotencia |
+| Integration / E2E, Studio y matriz de motores | 69 | Named Pipe lifecycle, Console independence, endpoints del Studio |
+| Fiabilidad y reinicio de motores | 43 | Respawn, presupuesto de reintentos, estado de salud, timeouts |
+| Funciones básicas, COM y registro en Excel | 41 | basic_functions, COMObjectMap, visibilidad y texto de registro |
+| Visor profesional y WebView2 | 39 | Detección de ficheros, hash de contenido, pandoc, guardado |
+| Entorno de R, Julia y Pluto | 35 | Resolución de rutas, librerías de R, conversión de ControlPython |
+| Config, Security, Discovery | 33 | ConfigService, SecurityService, DiscoveryService, lookup de entorno |
+| Higiene del repositorio y construcción | 28 | .gitignore, permisos de CI, código muerto, flags de MSVC |
 | Input Sanitization | 21 | Allowlist de caracteres, idempotencia, BuildSafeCommandLine |
-| IPC / Protobuf | 6 | Frame/Unframe round-trip, rechazo de datos inválidos |
-| Pipe Lifecycle (RAII) | 8 | SafePipeHandle: creación, move, cleanup, atomic ops |
-| Repository Hygiene | 14 | .gitignore, CI permissions, dead code absence |
-| Build Verification | 4 | MSVC security flags presentes en CMakeLists.txt |
-| Type Conversion & RAII | 34 | XLOPER12 lifecycle, serialización |
-| Integration / E2E | 12 | Named Pipe lifecycle, Console independence |
-| Otros (Config, Discovery, etc.) | 80 | ConfigService, LanguageService, COM, callbacks |
-| **Total** | **357** | |
+| Type Conversion & RAII | 21 | XLOPER12 lifecycle, serialización, callbacks |
+| Mensajes de error | 16 | Formato y contenido de los mensajes que llegan a la celda |
+| IPC / Protobuf y tuberías | 15 | Frame/Unframe round-trip, SafePipeHandle |
+| Reactivación de Python | 12 | Exploración y preservación de estado |
+| Registro de eventos | 5 | LogService, rotación, lectura de configuración |
+| **Total** | **536** | |
 
 ### 1. Property-Based Testing (PBT)
 
@@ -129,7 +137,7 @@ tests/
 ├── input_sanitizer_tests.cc    — Unit: metacaracteres, edge cases
 ├── sandbox_path_pbt.cc         — PBT: path equivalence + idempotencia
 ├── sandbox_blocklist_pbt.cc    — PBT: blocklist enforcement + specificity
-├── sandbox_tests.cc            — Unit: 154 tests de patrones bloqueados
+├── sandbox_tests.cc            — Unit: 133 tests de patrones bloqueados
 ├── python_sandbox_pbt.cc       — PBT: patrones Python
 ├── protobuf_ipc_pbt.cc         — PBT: round-trip + invalid data rejection
 ├── pipe_lifecycle_tests.cc     — Unit: SafePipeHandle RAII

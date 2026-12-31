@@ -116,7 +116,7 @@ Retorna algo como: `"3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, ...) [MSC ...]"`
 
 ### Notas técnicas
 
-- NEVEN usa la **Stable ABI** de Python (`python3.dll`) — compatible con cualquier versión Python 3.10+.
+- NEVEN usa la **Stable ABI** de Python (`python3.dll`). La versión medida y configurada es 3.12.10 de python.org, en la clave `NEVEN.Python.home` de `neven-config.json`.
 - ControlPython.exe no requiere recompilación al actualizar Python.
 - Si Python está en una ruta no estándar, configurar en `neven-config.json`:
 

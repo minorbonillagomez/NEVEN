@@ -103,6 +103,8 @@ Se abre el navegador del sistema en `http://localhost:5555`.
 
 ### Paquetes Python recomendados para Studio
 
+NEVEN no los instala. Desde una celda: `=P.Instalar("duckdb pandas pyarrow pypdf python-docx")`. Desde una consola:
+
 ```bash
 pip install duckdb pandas pyarrow pypdf python-docx
 ```
@@ -141,12 +143,14 @@ C:\NEVEN\
 |   +-- pipe_client.py         # Cliente Named Pipes
 |   +-- start_studio.py        # Arranque del Studio
 |   \-- NEVEN Studio.vbs       # Lanzador de doble clic
-+-- functions\                 # Catalogo Data Lab (40+ funciones)
++-- functions\                 # Catalogo Data Lab (45 sidecars JSON)
 +-- docs\                      # Documentacion y ontologias
 +-- webview2-data\             # HTML temporales
 ```
 
 ## 2.7 Paquetes R recomendados
+
+NEVEN no los instala. Desde una celda: `=R.Instalar("plotly ggplot2 plm")` y los demas que haga falta. Desde una consola de R:
 
 ```r
 install.packages(
@@ -159,6 +163,8 @@ install.packages(
 ```
 
 ## 2.8 Paquetes Julia recomendados
+
+NEVEN no instala paquetes de Julia. `=J.Instalar(...)` existe como accion explicita desde una celda; la via habitual es una consola de Julia con Excel cerrado. `=J.Librerias()` muestra lo instalado.
 
 ```julia
 import Pkg

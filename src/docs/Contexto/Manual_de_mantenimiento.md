@@ -29,7 +29,7 @@
 │ControlR│ │Control │ │ControlPython│
 │  .exe  │ │Julia   │ │    .exe     │
 │        │ │ .exe   │ │             │
-│ R 4.4.1│ │Julia   │ │ Python 3.13 │
+│ R 4.6.1│ │Julia   │ │ Python 3.12.10 │
 │        │ │ 1.12.6 │ │             │
 └────────┘ └────────┘ └─────────────┘
 ```
@@ -59,7 +59,7 @@
 ### Requisitos
 - Visual Studio 2022 (con "Desarrollo de escritorio con C++")
 - CMake 3.15+ (incluido con VS 2022)
-- R 4.4 o superior (medido con 4.6.1) instalado en `C:\Program Files\R\R-4.4.1`
+- R 4.6.1 instalado en `C:\Program Files\R\R-4.6.1`
 - Conexión a internet (primera compilación descarga Protobuf y GoogleTest)
 
 ### Pasos de compilación
@@ -198,7 +198,7 @@ Modificar el manifiesto: editar `src\TaskPane\manifest.xml`, correr `python -m p
 ### Regenerar libs de R (si se actualiza R)
 
 ```cmd
-powershell -ExecutionPolicy Bypass -File .\scripts\rebuild-r-libs.ps1 -RHome "C:\Program Files\R\R-4.4.1"
+powershell -ExecutionPolicy Bypass -File .\scripts\rebuild-r-libs.ps1 -RHome "C:\Program Files\R\R-4.6.1"
 ```
 
 ---
@@ -272,7 +272,7 @@ Cuando Excel carga el XLL, ocurre lo siguiente:
 
 **Solución**:
 - Cerrar Excel y ControlR, reabrir Excel
-- Si persiste, verificar que R está en el PATH: `set PATH=C:\Program Files\R\R-4.4.1\bin\x64;%PATH%`
+- Si persiste, verificar que R está en el PATH: `set PATH=C:\Program Files\R\R-4.6.1\bin\x64;%PATH%`
 
 ### Problema: ControlR.exe crashea al iniciar
 
@@ -311,13 +311,13 @@ Cuando Excel carga el XLL, ocurre lo siguiente:
 **Causa probable**: Python no está instalado, o el pipe con ControlPython.exe se rompió.
 
 **Diagnóstico**:
-1. Verificar que Python 3.13+ está instalado: `python --version`
+1. Verificar que Python 3.12.10+ está instalado: `python --version`
 2. Revisar `neven.log` — buscar `Language 'Python' connected successfully`
 3. Verificar que `neven-config.json` tiene `"Python": { "enabled": true }`
 4. Verificar si ControlPython.exe está corriendo: `tasklist | findstr ControlPython`
 
 **Solución**:
-- Si Python no está instalado, NEVEN arranca sin él. Instalar Python 3.13+ y reiniciar Excel.
+- Si Python no está instalado, NEVEN arranca sin él. Instalar Python 3.12.10+ y reiniciar Excel.
 - Si el pipe se rompió, cerrar Excel y ControlPython, reabrir Excel.
 - Para deshabilitar Python, cambiar `"enabled": false` en la sección Python de `neven-config.json`.
 
@@ -428,9 +428,9 @@ Estos son los cambios más importantes que se hicieron para que el sistema funci
 
 2. **Constantes del Excel SDK** (`XLCALL.h`): `xlGetName = 0x4019`, `xlCoerce = 0x4002`, `xlFree = 0x4000`
 
-3. **Complex.h para MSVC** (`ControlR/include/R_ext/Complex.h`): R 4.4.1 usa `double _Complex` que MSVC no soporta. El fix define `Rcomplex` como struct simple
+3. **Complex.h para MSVC** (`ControlR/include/R_ext/Complex.h`): R 4.6.1 usa `double _Complex` que MSVC no soporta. El fix define `Rcomplex` como struct simple
 
-4. **ReadConsole firma** (`rinterface_win.cc`, `controlr.cc`, `controlr.h`): R 4.4.1 cambió `char*` a `unsigned char*`
+4. **ReadConsole firma** (`rinterface_win.cc`, `controlr.cc`, `controlr.h`): R 4.6.1 cambió `char*` a `unsigned char*`
 
 5. **CharacterMode = LinkDLL** (`rinterface_win.cc`): Necesario para ejecutar sin consola
 
@@ -678,7 +678,7 @@ Implementado directamente en `basic_functions.cc` como `RJ_Q`:
 | `ControlPython/CMakeLists.txt` | Build de ControlPython.exe (`NEVEN_ENABLE_PYTHON=ON` por defecto) |
 | `startup/startup.py` | Script de inicialización de Python |
 
-> ControlPython.exe se compila por defecto. Si Python 3.13+ no está instalado en la máquina destino, NEVEN arranca limpiamente solo con R y Julia.
+> ControlPython.exe se compila por defecto. Si Python 3.12.10+ no está instalado en la máquina destino, NEVEN arranca limpiamente solo con R y Julia.
 
 ### Despliegue completo (27 abril 2026)
 
@@ -1613,8 +1613,8 @@ NEVEN v2.0 representa la versión más completa del proyecto, con las siguientes
 
 | Métrica | Valor |
 |:---|:---|
-| Tests automatizados | 342 (100% passing) |
-| Funciones UDF | 200+ |
+| Tests automatizados | 536 (536 pasan, 0 fallan) |
+| Nombres registrados en Excel | 186 (117 en el Asistente) |
 | Latencia IPC | <1ms |
 | Entidades ontológicas RAG | 300+ |
 | Calificación doctoral | **9.71/10** |

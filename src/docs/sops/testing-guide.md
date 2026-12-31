@@ -58,7 +58,7 @@ Test Code
 | `callback_behavior_tests.cc` | Callback routing behavior | 4 | ⚠️ Medium |
 | `type_conversion_tests.cc` | XLOPER12 <--> Protobuf conversions | 5 | ⚠️ Medium |
 
-> **Current total: 357 tests, 100% pass rate** (as of May 2026). The modules below represent open contribution opportunities, with particular priority on Data Lab Python components.
+> **Current total: 536 tests across 66 suites, 536 passing and 0 failing** (run of 28 December 2026). The modules below represent open contribution opportunities, with particular priority on Data Lab Python components.
 
 ### Modules WITHOUT tests (contribution opportunities)
 

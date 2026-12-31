@@ -11,7 +11,7 @@
 | Windows | 10/11 (64 bits) | — |
 | Microsoft Excel | 2016+ o Microsoft 365 (64-bit) | — |
 | R | 4.4 o superior (medido con 4.6.1) | https://cran.r-project.org |
-| Python | 3.10+ | https://python.org |
+| Python | 3.12.10 | https://python.org |
 | Julia | 1.12.6+ (opcional) | https://julialang.org |
 | Quarto | 1.9.18+ (opcional) | https://quarto.org |
 
@@ -390,7 +390,7 @@ Ver la carpeta `Ejemplos/` del proyecto con subcarpetas organizadas por lenguaje
 |:---|:---|
 | Todas las funciones | Tab **Ayuda** en NEVEN Studio |
 | Documentación (16 capítulos) | `C:\NEVEN\docs\neven-docs.html` |
-| Diccionario de 200+ funciones | `docs/Diccionario_Funciones.md` |
+| Diccionario de funciones | `docs/Contexto/Diccionario_Funciones.md` |
 | Arquitectura del sistema | `docs/arquitectura.md` |
 | RAG y formatos | `docs/RAG_GUIDE.md` |
 | Troubleshooting detallado | `docs/TROUBLESHOOTING.md` |

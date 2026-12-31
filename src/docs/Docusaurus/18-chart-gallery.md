@@ -9,22 +9,22 @@ sidebar_position: 18
 
 **Disponible desde:** Agosto 2026
 
-Chart Gallery es una galería interactiva de **325 gráficos profesionales** integrada en NEVEN Studio. Permite explorar el código de cada gráfico, copiarlo, insertarlo en Run Script y ejecutar los gráficos JavaScript directamente en el TaskPane.
+Chart Gallery es una galería interactiva de **362 gráficos profesionales** integrada en NEVEN Studio. Permite explorar el código de cada gráfico, copiarlo, insertarlo en Run Script y ejecutar los gráficos JavaScript directamente en el TaskPane.
 
 ---
 
 ## 18.1 Qué es Chart Gallery
 
-Chart Gallery integra la biblioteca **anyplot** — una colección curada de 325 gráficos estadísticos y de visualización de datos, cada uno implementado en cuatro lenguajes:
+Chart Gallery integra la biblioteca **anyplot** — una colección curada de 362 gráficos estadísticos y de visualización de datos. Salvo `chromaticity-cie1931-gamut`, que en el origen solo trae Python, cada gráfico está implementado en cuatro lenguajes:
 
 | Lenguaje | Librerías | Gráficos |
 |:---|:---|:---|
-| **JavaScript** | ECharts, Chart.js, D3.js | 325 |
-| **R** | ggplot2 | 325 |
-| **Python** | matplotlib, plotly, seaborn y otras | 325 |
-| **Julia** | CairoMakie | 325 |
+| **JavaScript** | ECharts, Chart.js, D3.js | 361 |
+| **R** | ggplot2 | 361 |
+| **Python** | matplotlib, plotly, seaborn y otras | 362 |
+| **Julia** | CairoMakie | 361 |
 
-**Total:** más de 4 800 archivos de código (325 gráficos en cuatro lenguajes, con varias librerías por lenguaje).
+**Total:** 5 440 archivos de implementación en 15 librerías. El instalador entrega el catálogo completo (código, especificaciones y aviso de licencia): 5 803 archivos, 36,60 MiB.
 
 ---
 
@@ -54,8 +54,8 @@ para abrir la galería.
 
 | Tab | Descripción | Cantidad |
 |:---|:---|:---|
-| **Estándar** | Gráficos con patrón Y~X (barras, líneas, scatter, pie, etc.) | ~135 |
-| **Avanzados** | Gráficos con estructuras especiales (sankey, candlestick, treemap, etc.) | ~190 |
+| **Estándar** | Gráficos con patrón Y~X (barras, líneas, scatter, pie, etc.) | 111 |
+| **Avanzados** | Gráficos con estructuras especiales (sankey, candlestick, treemap, etc.) | 251 |
 
 ---
 
@@ -306,23 +306,30 @@ La galería no define atajos de teclado propios.
 
 Para ejecutar gráficos backend, asegúrate de tener instaladas las librerías:
 
+**NEVEN no instala paquetes de R, Python ni Julia.** El instalador no los descarga: al terminar
+muestra la lista de los que faltan y el comando que los instala, y cuando una función tropieza con un
+paquete ausente la celda devuelve ese mismo comando. Instalarlos es una acción del usuario.
+
 ### R
+Desde una celda: `=R.Instalar("ggplot2 ragg dplyr scales tidyr tibble")`. Desde una consola de R:
 ```r
 install.packages(c("ggplot2", "ragg", "dplyr", "scales", "tidyr", "tibble"))
 ```
 
 ### Python
+Desde una celda: `=P.Instalar("matplotlib plotly seaborn pandas pillow scipy")`. Desde una consola:
 ```bash
 pip install matplotlib plotly seaborn pandas pillow scipy
 ```
 
 ### Julia
+`=J.Instalar(...)` existe como acción explícita desde una celda. En Julia la instalación la resuelve
+el usuario en su propia instalación, con Excel cerrado:
 ```julia
 using Pkg
 Pkg.add(["CairoMakie", "Colors", "ColorSchemes"])
 ```
-
-El instalador de NEVEN (`Install-NEVEN.ps1`) instala estas librerías automáticamente.
+`=J.Librerias()` muestra lo que hay instalado.
 
 ---
 

@@ -210,7 +210,7 @@ Julia utiliza compilación JIT (Just-In-Time) que requiere unos segundos la prim
 ### Buenas prácticas para archivos Julia del usuario
 
 - Mantenga sus archivos `.jl` personalizados **bajo 5KB** cada uno para carga rápida
-- Las funciones base de NEVEN (70 funciones J.*) se cargan desde el startup — no las modifique
+- Las funciones base de NEVEN (47 nombres J.* registrados) se cargan desde el startup — no las modifique
 - Coloque sus funciones Julia personalizadas en archivos separados (ej: `mis_calculos.jl`)
 
 ------------------------------------------------------------------------

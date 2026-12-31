@@ -5,6 +5,11 @@
 **Fecha**: 19 de agosto de 2026\
 **Contexto**: Bitácora histórica del desarrollo de NEVEN desde abril 2026 hasta la versión 2.0 actual.
 
+> **Documento historico.** Las cifras de esta pagina son las de su fecha y no se actualizan. Para el
+> estado de hoy (motores, funciones registradas, pruebas y catalogo de graficos) ver el `README.md` del
+> repositorio y `docs/Estado/Estado_del_arte.md`.
+
+
 ------------------------------------------------------------------------
 
 ## 1. ¿Qué es NEVEN?

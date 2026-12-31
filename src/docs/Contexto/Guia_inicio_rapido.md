@@ -12,7 +12,7 @@
 |:---|:---|:---|:---|
 | Microsoft Excel | Sí (64-bit) | 2016+ | Ya instalado |
 | R | Sí | 4.4 o superior (medido con 4.6.1) | https://cran.r-project.org |
-| Python | Sí | 3.10+ | https://python.org |
+| Python | Sí | 3.12.10 | https://python.org |
 | Julia | Opcional | 1.12.6+ | https://julialang.org |
 | Quarto | Opcional | 1.9.18+ | https://quarto.org |
 
@@ -71,7 +71,7 @@ Haz clic en el botón **NEVEN Studio** del Ribbon o presiona `Ctrl+Shift+N`. Se 
 
 ## 3. Tu primera fórmula R
 
-NEVEN expone 200+ funciones de R como fórmulas de Excel.
+NEVEN expone como fórmulas de Excel 186 nombres de R, Julia y Python; 117 figuran en el Asistente de funciones.
 
 ### Ejemplo: Regresión lineal
 
@@ -309,7 +309,7 @@ Para problemas complejos: `docs/TROUBLESHOOTING.md`
 | Todas las funciones | Tab **Ayuda** en NEVEN Studio |
 | Ejemplos en Excel | Carpeta `Ejemplos/` (R, Julia, Python, Quarto) |
 | Documentación completa | 16 capítulos en tab Ayuda |
-| Diccionario de 200+ funciones | `docs/Diccionario_Funciones.md` |
+| Diccionario de funciones | `docs/Contexto/Diccionario_Funciones.md` |
 | Arquitectura del sistema | `docs/arquitectura.md` |
 | RAG y formatos soportados | `docs/RAG_GUIDE.md` |
 

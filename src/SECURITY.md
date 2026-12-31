@@ -31,7 +31,7 @@ NEVEN es un add-in de Excel que permite ejecutar codigo R, Julia y Python direct
 
 | Amenaza | Mitigacion | Limitacion |
 |:--------|:-----------|:-----------|
-| Codigo malicioso en Excel | SandboxVerifier bloquea ~90 patrones | Blocklist no es exhaustiva |
+| Codigo malicioso en Excel | SandboxVerifier bloquea 81 patrones literales (R 28, Julia 24, Python 29) mas comprobaciones con contexto | Blocklist no es exhaustiva |
 | Bypass por ofuscacion | 5 mecanismos anti-bypass | Atacante sofisticado podria evadir |
 | Scripts maliciosos de usuario | Hot-reload valida sintaxis | No valida semantica |
 
@@ -234,6 +234,10 @@ Por HTTP, `/api/r`, `/api/python`, `/api/julia` y Data Lab ejecutaban el codigo 
 
 ## Modo creacion de funciones (agente de Studio)
 
+> **Estado: congelado.** El boton no aparece: `TaskPane.creadorFunciones` vale `false` por defecto en
+> `neven-config.json`. Lo que se entrega en su lugar son los skills de agente de `src/skills`, que el usuario agrega al
+> agente de IA que ya utiliza. Esta seccion describe el comportamiento del asistente cuando se enciende la clave.
+
 El boton «Crear funcion NEVEN» de la pestana Data IA lleva al usuario por ocho pasos con el SKILL
 `neven-crear-funcion`. El agente (el modelo) nunca decide ni instala: el estado lo lleva el servidor y cada paso lo
 aprueba el usuario con un clic.
@@ -307,15 +311,17 @@ instalacion). Un archivo nuevo no genera respaldo porque no hay nada que perder.
 
 ## Auditoria y Tests
 
-NEVEN tiene 357 tests automatizados, incluyendo:
+NEVEN tiene 536 tests automatizados de GTest en 66 suites (arranque de `ctest` del 28 de diciembre de
+2026: 536 pasan, 0 fallan). Entre ellos:
 
 | Categoria | Tests |
 |:----------|------:|
-| Sandbox (R + Julia + Python) | 154 |
-| Property-based (rapidcheck) | 24 |
+| Sandbox (R + Julia + Python) | 158 |
+| Property-based (rapidcheck) | 44 |
 | InputSanitizer | 21 |
-| IPC/Protobuf | 6 |
+| IPC/Protobuf | 7 |
 | Pipe Lifecycle | 8 |
+| Higiene del repositorio | 20 |
 
 La auditoria de mayo 2026 identifico 36 hallazgos de seguridad. **Todos fueron remediados.**
 

@@ -7,6 +7,10 @@ sidebar_position: 22
 
 # Capítulo 22: De BERT a NEVEN — Evolución Arquitectónica 2017-2026
 
+> **Documento historico.** Las cifras de esta pagina son las de su fecha y no se actualizan. Para el
+> estado de hoy (motores, funciones registradas, pruebas y catalogo de graficos) ver el `README.md` del
+> repositorio y `docs/Estado/Estado_del_arte.md`.
+
 Este capítulo documenta la transformación completa desde BERT Toolkit (2017) hasta NEVEN v2.0 (2026). No fue una evolución incremental — fue una reconstrucción sobre principios de C++ moderno, orquestación desacoplada y seguridad de memoria.
 
 ---
