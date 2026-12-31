@@ -115,7 +115,6 @@ implementations:
   julia:
     makie: plots/line-function-cartesian/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/line-function-cartesian/implementations/python/.gitkeep
     altair: plots/line-function-cartesian/implementations/python/altair.py
     bokeh: plots/line-function-cartesian/implementations/python/bokeh.py
     letsplot: plots/line-function-cartesian/implementations/python/letsplot.py

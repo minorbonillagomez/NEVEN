@@ -113,7 +113,6 @@ implementations:
   julia:
     makie: plots/box-significance-brackets/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/box-significance-brackets/implementations/python/.gitkeep
     altair: plots/box-significance-brackets/implementations/python/altair.py
     bokeh: plots/box-significance-brackets/implementations/python/bokeh.py
     letsplot: plots/box-significance-brackets/implementations/python/letsplot.py

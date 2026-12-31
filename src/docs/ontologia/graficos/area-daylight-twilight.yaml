@@ -110,7 +110,6 @@ implementations:
   julia:
     makie: plots/area-daylight-twilight/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/area-daylight-twilight/implementations/python/.gitkeep
     altair: plots/area-daylight-twilight/implementations/python/altair.py
     bokeh: plots/area-daylight-twilight/implementations/python/bokeh.py
     letsplot: plots/area-daylight-twilight/implementations/python/letsplot.py

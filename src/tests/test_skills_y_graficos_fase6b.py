@@ -52,7 +52,7 @@ def test_build_setup_arma_los_seis_skills_y_los_cuatro_modulos(dist):
     assert {p.name for p in (dist / "scripts" / "ontology").iterdir()} == _CUATRO
     graficos = dist / "docs" / "ontologia" / "graficos"
     assert (graficos / "_catalog.yaml").is_file()
-    assert len(list(graficos.glob("*.yaml"))) == 363  # 362 graficos + _catalog.yaml
+    assert len(list(graficos.glob("*.yaml"))) == 362  # 361 graficos + _catalog.yaml
 
 
 _PRUEBA = r"""
@@ -107,7 +107,9 @@ def test_warning_de_charts_incluye_la_causa_y_el_comando():
     assert 'chart_handlers not available' in srv and '=P.Instalar("pyyaml")' in srv
 
 def test_dist_incluye_el_aviso_mit_de_anyplot(dist):
-    origen = os.path.join(_SRC, "docs", "ontologia", "graficos", "LICENSE-anyplot")
+    # El repositorio guarda un solo aviso, junto al codigo que cubre; Sync-ChartCatalog.ps1 deja la
+    # copia que acompana a los YAML derivados, byte a byte desde ese mismo fichero.
+    origen = os.path.join(_SRC, "external", "anyplot", "LICENSE")
     copia = dist / "docs" / "ontologia" / "graficos" / "LICENSE-anyplot"
     assert copia.is_file()
     with open(origen, "rb") as fh:

@@ -109,7 +109,6 @@ implementations:
   julia:
     makie: plots/edge-bundling-hierarchical/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/edge-bundling-hierarchical/implementations/python/.gitkeep
     altair: plots/edge-bundling-hierarchical/implementations/python/altair.py
     bokeh: plots/edge-bundling-hierarchical/implementations/python/bokeh.py
     letsplot: plots/edge-bundling-hierarchical/implementations/python/letsplot.py

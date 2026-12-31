@@ -9,11 +9,14 @@
     Por cada grafico del catalogo (un .yaml de docs\ontologia\graficos, sin los que empiezan por '_')
     copia <Source>\plots\<id>\implementations\ completo y <Source>\plots\<id>\specification.md.
     No copia plots\<id>\metadata\: son los informes de calidad de anyplot y no hacen falta ni para
-    renderizar el grafico ni para mostrar su codigo.
+    renderizar el grafico ni para mostrar su codigo. Tampoco copia los marcadores de git (.gitkeep y
+    cualquier otro fichero que empiece por '.'): no son implementaciones.
 
     LICENCIA (MIT de anyplot): el aviso tiene que viajar con el codigo. El script termina con error
     si falta <Source>\LICENSE, antes de copiar nada, y vuelve a comprobarlo en el destino al final.
-    Asi el instalador no puede entregar las implementaciones sin su aviso.
+    Asi el instalador no puede entregar las implementaciones sin su aviso. El mismo fichero se deja
+    como <Dest>\docs\ontologia\graficos\LICENSE-anyplot, para que los YAML derivados lleven su aviso
+    al lado; es una copia byte a byte de <Source>\LICENSE y no un segundo fichero que mantener.
 
     El destino <Dest>\external\anyplot se vacia antes de copiar, para que un grafico retirado del
     catalogo deje de viajar.
@@ -88,11 +91,18 @@ foreach ($id in $ids) {
         $missing += "plots\$id\implementations"
         continue
     }
-    foreach ($f in (Get-ChildItem $implSrc -Recurse -File)) {
+    $deEsteGrafico = 0
+    foreach ($f in (Get-ChildItem $implSrc -Recurse -File -Force | Where-Object { -not $_.Name.StartsWith('.') })) {
         $rel = $f.FullName.Substring($Source.Length).TrimStart('\')
         Copy-One $f.FullName (Join-Path $dstRoot $rel)
         $copied++
+        $deEsteGrafico++
         $bytes += $f.Length
+    }
+    # Un grafico del catalogo cuya carpeta solo tiene marcadores de git se entregaria sin codigo:
+    # la Galeria mostraria una ficha sin ninguna implementacion. Se trata como ruta ausente.
+    if ($deEsteGrafico -eq 0) {
+        $missing += "plots\$id\implementations (sin implementaciones, solo marcadores)"
     }
     $specSrc = Join-Path $plotSrc 'specification.md'
     if (Test-Path $specSrc) {
@@ -109,6 +119,17 @@ if ($missing.Count -gt 0) {
 }
 if (-not (Test-Path (Join-Path $dstRoot 'LICENSE'))) {
     throw "Catalogo de graficos: el aviso MIT no quedo en $dstRoot"
+}
+
+# El mismo aviso, junto a los YAML derivados. Se genera desde <Source>\LICENSE en vez de guardarse una
+# segunda vez en el repositorio: asi no puede divergir del original (antes de esta fase, la copia del
+# repositorio llegaba al disco con CRLF y dejaba de coincidir byte a byte con el upstream).
+$dstAviso = Join-Path $Dest 'docs\ontologia\graficos\LICENSE-anyplot'
+Copy-One $srcLicense $dstAviso
+$copied++
+$bytes += (Get-Item $srcLicense).Length
+if (-not (Test-Path $dstAviso)) {
+    throw "Catalogo de graficos: el aviso MIT no quedo junto a los YAML ($dstAviso)"
 }
 
 $mib = [math]::Round($bytes / 1MB, 2)

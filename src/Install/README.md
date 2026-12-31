@@ -125,8 +125,8 @@ Agent Skills que el usuario agrega a su propio agente. La fuente es `src/skills/
 
 `/api/charts/*` y la Galería de gráficos de Studio necesitan `scripts\ontology` (4 módulos: `chart_handlers.py`,
 `chart_ontology.py`, `convert_anyplot.py`, `__init__.py`; vienen de `src/scripts/ontology/ontology/`),
-`docs\ontologia\graficos` (363 YAML, de `src/docs/ontologia/graficos/`) y PyYAML, que NEVEN no instala:
-`=P.Instalar("pyyaml")`. Sin PyYAML, `/api/charts` responde una lista vacía con el motivo en `warning`. Los YAML derivan de anyplot (MIT, (c) 2025-2026 Markus Neusinger, https://github.com/MarkusNeusinger/anyplot/blob/main/LICENSE); el aviso viaja en `docs\ontologia\graficos\LICENSE-anyplot`.
+`docs\ontologia\graficos` (362 YAML, de `src/docs/ontologia/graficos/`) y PyYAML, que NEVEN no instala:
+`=P.Instalar("pyyaml")`. Sin PyYAML, `/api/charts` responde una lista vacía con el motivo en `warning`. Los YAML derivan de anyplot (MIT, (c) 2025-2026 Markus Neusinger, https://github.com/MarkusNeusinger/anyplot/blob/main/LICENSE); el aviso viaja en `external\anyplot\LICENSE`, junto al código, y `Sync-ChartCatalog.ps1` deja una copia byte a byte en `docs\ontologia\graficos\LICENSE-anyplot`.
 
 ## Audiobook
 El servidor de audiolibros que Studio arranca desde el botón Audiobook vive en `src/Audiobook/`.

@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════════════
 // NEVEN Studio — Chart Gallery (Ontología de Gráficos anyplot)
 // ═══════════════════════════════════════════════════════════════════════════════
-// Modal de galería para explorar 362 tipos de gráficos con búsqueda semántica,
+// Modal de galería para explorar 361 tipos de gráficos con búsqueda semántica,
 // filtrado por categoría/librería, y generación de código.
 //
 // Endpoints API:

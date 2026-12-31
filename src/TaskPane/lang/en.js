@@ -577,7 +577,7 @@ const LANG_EN = {
   // ─────────────────────────────────────────────────────────────────────────
   chartGallery: {
     title: "Chart Gallery",
-    subtitle: "325 chart types with code in Python, R, Julia, and JavaScript",
+    subtitle: "361 chart types with code in Python, R, Julia, and JavaScript",
     searchPlaceholder: "Search charts...",
     allCategories: "All categories",
     allLibraries: "All libraries",

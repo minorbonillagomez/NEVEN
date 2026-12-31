@@ -242,7 +242,7 @@ Quick Plots permite ajustes básicos sin código:
 |:---|:---|:---|
 | **Propósito** | Visualización inmediata | Explorar y aprender |
 | **Código visible** | No | Sí (editable) |
-| **Tipos de gráficos** | 6 básicos | 362 del catálogo |
+| **Tipos de gráficos** | 6 básicos | 361 del catálogo |
 | **Lenguajes** | Solo JavaScript (Plotly) | JS, R, Python, Julia |
 | **Personalización** | Básica (UI) | Total (código) |
 | **Curva de aprendizaje** | Cero | Requiere conocer código |

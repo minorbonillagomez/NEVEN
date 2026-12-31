@@ -449,7 +449,7 @@ const LANG_ES = {
   // ─────────────────────────────────────────────────────────────────────────
   chartGallery: {
     title: "Galería de Gráficos",
-    subtitle: "325 tipos de gráficos con código en Python, R, Julia y JavaScript",
+    subtitle: "361 tipos de gráficos con código en Python, R, Julia y JavaScript",
     searchPlaceholder: "Buscar gráficos...",
     allCategories: "Todas las categorías",
     allLibraries: "Todas las librerías",

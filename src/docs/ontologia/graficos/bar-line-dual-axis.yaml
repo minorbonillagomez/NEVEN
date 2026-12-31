@@ -119,7 +119,6 @@ implementations:
   julia:
     makie: plots/bar-line-dual-axis/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/bar-line-dual-axis/implementations/python/.gitkeep
     altair: plots/bar-line-dual-axis/implementations/python/altair.py
     bokeh: plots/bar-line-dual-axis/implementations/python/bokeh.py
     letsplot: plots/bar-line-dual-axis/implementations/python/letsplot.py

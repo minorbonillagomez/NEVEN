@@ -110,7 +110,6 @@ implementations:
   julia:
     makie: plots/guitar-chord-chart/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/guitar-chord-chart/implementations/python/.gitkeep
     altair: plots/guitar-chord-chart/implementations/python/altair.py
     bokeh: plots/guitar-chord-chart/implementations/python/bokeh.py
     letsplot: plots/guitar-chord-chart/implementations/python/letsplot.py

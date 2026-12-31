@@ -109,7 +109,6 @@ implementations:
   julia:
     makie: plots/network-neural-feedforward/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/network-neural-feedforward/implementations/python/.gitkeep
     altair: plots/network-neural-feedforward/implementations/python/altair.py
     bokeh: plots/network-neural-feedforward/implementations/python/bokeh.py
     letsplot: plots/network-neural-feedforward/implementations/python/letsplot.py

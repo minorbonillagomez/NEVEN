@@ -117,7 +117,6 @@ implementations:
   julia:
     makie: plots/line-lorenz/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/line-lorenz/implementations/python/.gitkeep
     altair: plots/line-lorenz/implementations/python/altair.py
     bokeh: plots/line-lorenz/implementations/python/bokeh.py
     letsplot: plots/line-lorenz/implementations/python/letsplot.py

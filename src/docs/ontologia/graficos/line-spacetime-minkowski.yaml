@@ -122,7 +122,6 @@ implementations:
   julia:
     makie: plots/line-spacetime-minkowski/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/line-spacetime-minkowski/implementations/python/.gitkeep
     altair: plots/line-spacetime-minkowski/implementations/python/altair.py
     bokeh: plots/line-spacetime-minkowski/implementations/python/bokeh.py
     letsplot: plots/line-spacetime-minkowski/implementations/python/letsplot.py

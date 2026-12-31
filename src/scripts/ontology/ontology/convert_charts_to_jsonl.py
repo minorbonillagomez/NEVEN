@@ -2,7 +2,7 @@
 """
 convert_charts_to_jsonl.py — Convierte ontologías YAML de gráficos a formato JSONL para RAG
 
-Este script lee los 326+ archivos YAML de gráficos en docs/ontologia/graficos/
+Este script lee los 362 archivos YAML de gráficos en docs/ontologia/graficos/
 y genera un archivo graph.jsonl compatible con el RAGEngine de NEVEN.
 
 Formato de entrada (YAML):

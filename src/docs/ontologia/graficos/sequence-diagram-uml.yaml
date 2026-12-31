@@ -121,7 +121,6 @@ implementations:
   julia:
     makie: plots/sequence-diagram-uml/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/sequence-diagram-uml/implementations/python/.gitkeep
     altair: plots/sequence-diagram-uml/implementations/python/altair.py
     bokeh: plots/sequence-diagram-uml/implementations/python/bokeh.py
     letsplot: plots/sequence-diagram-uml/implementations/python/letsplot.py

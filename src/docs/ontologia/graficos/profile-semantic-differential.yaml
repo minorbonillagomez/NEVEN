@@ -124,7 +124,6 @@ implementations:
   julia:
     makie: plots/profile-semantic-differential/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/profile-semantic-differential/implementations/python/.gitkeep
     altair: plots/profile-semantic-differential/implementations/python/altair.py
     bokeh: plots/profile-semantic-differential/implementations/python/bokeh.py
     letsplot: plots/profile-semantic-differential/implementations/python/letsplot.py

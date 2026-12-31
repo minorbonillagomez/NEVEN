@@ -111,7 +111,6 @@ implementations:
   julia:
     makie: plots/map-street-network/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/map-street-network/implementations/python/.gitkeep
     altair: plots/map-street-network/implementations/python/altair.py
     bokeh: plots/map-street-network/implementations/python/bokeh.py
     letsplot: plots/map-street-network/implementations/python/letsplot.py

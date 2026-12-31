@@ -1,4 +1,4 @@
-# NEVEN - Fase 0 de NEVEN.Grafico: el catalogo de graficos de anyplot (362 graficos) viaja en el instalador
+# NEVEN - Fase 0 de NEVEN.Grafico: el catalogo de graficos de anyplot (361 graficos) viaja en el instalador
 # junto con su aviso MIT, y con solo lo que entrega, /api/charts/{id}/code devuelve codigo en vez de None.
 #
 # Antes de esta fase el catalogo no viajaba: Build-Setup.ps1 no lo nombraba y external/anyplot era un gitlink
@@ -33,9 +33,8 @@ _COMMIT = "8b025cac4ebc522e1263c35776b862d0fe74cf2c"
 
 # Muestra declarada del criterio de la fase: seis graficos por cuatro lenguajes, una libreria de cada uno.
 # Cuatro vienen de tramos distintos del catalogo ordenado (acf-pacf primero, scatter-basic hacia el final) y
-# dos son de los 37 que entraron con el upstream 8b025cac (flowchart-basic, scatter-density). Las cuatro
-# librerias son las que declaran 361 de los 362 graficos, asi que la muestra no depende del grafico elegido;
-# la excepcion es chromaticity-cie1931-gamut, que en el upstream solo trae una implementacion de Python.
+# dos son de los 36 que entraron con el upstream 8b025cac (flowchart-basic, scatter-density). Las cuatro
+# librerias las declaran los 361 graficos del catalogo, asi que la muestra no depende del grafico elegido.
 _IDS_MUESTRA = ("acf-pacf", "alluvial-basic", "area-basic", "scatter-basic", "flowchart-basic", "scatter-density")
 _IMPLS_MUESTRA = (
     ("javascript", "echarts", "javascript/echarts.js"),
@@ -100,28 +99,31 @@ def test_el_aviso_mit_vendorizado_coincide_byte_a_byte_con_el_upstream():
         crudo = fh.read()
     assert b"\r\n" not in crudo, "el original usa LF; convertirlo a CRLF cambia el fichero"
     assert b"Copyright (c) 2025-2026 Markus Neusinger" in crudo
-    # El aviso que acompana a los YAML derivados es el mismo fichero, no una version ajustada.
-    assert _sha256(os.path.join(_CATALOGO, "LICENSE-anyplot")) == _SHA_LICENSE
+    # Un solo aviso en el repositorio: el que acompana a los YAML derivados lo escribe el empaquetado
+    # desde este mismo fichero, asi que no hay una segunda copia que pueda divergir del original.
+    assert not os.path.exists(os.path.join(_CATALOGO, "LICENSE-anyplot"))
 
 
 def test_git_no_convierte_los_fines_de_linea_del_catalogo():
     """Sin esto, core.autocrlf reescribe el aviso al clonar y deja de coincidir byte a byte."""
     atributos = _leer(_SRC, ".gitattributes")
     assert "external/anyplot/** -text" in atributos
-    assert "docs/ontologia/graficos/LICENSE-anyplot -text" in atributos
     assert not os.path.exists(os.path.join(os.path.dirname(_SRC), ".gitmodules")), \
         "el catalogo esta vendorizado; un submodulo volveria a dejar la carpeta vacia en un clon nuevo"
 
 
 # 2. Lo vendorizado cubre el catalogo y no arrastra los informes de calidad
-def test_el_catalogo_vendorizado_cubre_los_362_graficos_sin_metadata():
+def test_el_catalogo_vendorizado_cubre_los_361_graficos_sin_metadata():
     ids = _ids_del_catalogo()
-    assert len(ids) == 362
+    assert len(ids) == 361
     sin_impl, sin_spec, con_metadata = [], [], []
     for cid in ids:
         base = os.path.join(_ANYPLOT, "plots", cid)
         impl = os.path.join(base, "implementations")
-        if not os.path.isdir(impl) or not os.listdir(impl):
+        # Los marcadores de git de anyplot (.gitkeep) no son implementaciones: una carpeta que solo los
+        # tenga deja el grafico sin codigo, que es lo que paso con chromaticity-cie1931-gamut.
+        reales = [f for _r, _d, fs in os.walk(impl) for f in fs if not f.startswith(".")]
+        if not os.path.isdir(impl) or not reales:
             sin_impl.append(cid)
         if not os.path.isfile(os.path.join(base, "specification.md")):
             sin_spec.append(cid)
@@ -135,24 +137,30 @@ def test_el_catalogo_vendorizado_cubre_los_362_graficos_sin_metadata():
 def test_ninguna_implementacion_declarada_falta_en_lo_vendorizado():
     """Cada ruta de implementations[lenguaje][libreria] de cada YAML existe bajo external/anyplot."""
     yaml_mod = pytest.importorskip("yaml")
-    faltan, declaradas = [], 0
+    faltan, declaradas, marcadores = [], 0, []
     for cid in _ids_del_catalogo():
         with open(os.path.join(_CATALOGO, cid + ".yaml"), encoding="utf-8") as fh:
             datos = yaml_mod.safe_load(fh)
         for libs in (datos.get("implementations") or {}).values():
-            for rel in libs.values():
+            for libreria, rel in libs.items():
                 declaradas += 1
+                if libreria.startswith("."):
+                    marcadores.append(cid + ": " + libreria)
                 if not os.path.isfile(os.path.join(_ANYPLOT, *rel.split("/"))):
                     faltan.append(rel)
-    assert declaradas == 5428, declaradas
+    assert declaradas == 5403, declaradas
     assert not faltan, faltan[:10]
+    # La Galeria pinta un boton por libreria declarada: un .gitkeep se veria como "python / .gitkeep"
+    # y el endpoint devolveria un fichero vacio.
+    assert not marcadores, marcadores[:10]
 
 
-def test_api_charts_stats_declara_los_362_graficos(monkeypatch):
+def test_api_charts_stats_declara_los_361_graficos(monkeypatch):
     handlers = _cargar_handlers(monkeypatch, _SRC)  # <_SRC>\docs\ontologia\graficos es el catalogo real
     respuesta, status = handlers.handle_charts_request("api/charts/stats", "")
     assert status == 200 and respuesta["status"] == "ok"
-    assert respuesta["total_charts"] == 362, respuesta
+    assert respuesta["total_charts"] == 361, respuesta
+    assert not [lib for lib in respuesta["by_library"] if lib.startswith(".")], respuesta["by_library"]
 
 
 # 3. El criterio de la fase: con solo lo que entrega el instalador, el endpoint devuelve codigo
@@ -176,6 +184,11 @@ def test_sync_chart_catalog_entrega_el_codigo_que_pide_la_galeria(tmp_path, monk
     assert (root / "external" / "anyplot" / "LICENSE").is_file(), salida
     assert _sha256(str(root / "external" / "anyplot" / "LICENSE")) == _SHA_LICENSE
     assert not list((root / "external" / "anyplot").rglob("metadata"))
+    assert not list((root / "external" / "anyplot").rglob(".gitkeep"))
+    # El aviso tambien queda junto a los YAML derivados, escrito desde el mismo fichero.
+    aviso_yaml = root / "docs" / "ontologia" / "graficos" / "LICENSE-anyplot"
+    assert aviso_yaml.is_file(), salida
+    assert _sha256(str(aviso_yaml)) == _SHA_LICENSE
 
     handlers = _cargar_handlers(monkeypatch, root)
     for cid in _IDS_MUESTRA:
@@ -233,5 +246,5 @@ def test_el_aviso_de_terceros_nombra_anyplot_su_licencia_y_su_version():
     assert "MIT" in terceros
     assert "https://github.com/MarkusNeusinger/anyplot" in terceros
     assert _COMMIT in terceros
-    assert re.search(r"362 graficos", terceros)
+    assert re.search(r"361 graficos", terceros)
     assert _SHA_LICENSE.upper() in terceros

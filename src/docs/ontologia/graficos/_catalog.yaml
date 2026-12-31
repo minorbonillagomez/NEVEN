@@ -1,6 +1,6 @@
 version: '1.0'
 source: anyplot
-total_charts: 362
+total_charts: 361
 charts:
 - id: acf-pacf
   name:
@@ -773,15 +773,6 @@ charts:
   tags:
   - choropleth
   - map
-- id: chromaticity-cie1931-gamut
-  name:
-    en: CIE 1931 Chromaticity Diagram with Color Gamuts
-    es: Chromaticity Cie1931 Gamut
-  implementations:
-  - python
-  tags:
-  - line
-  - scatter
 - id: circlepacking-basic
   name:
     en: Circle Packing Chart

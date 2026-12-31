@@ -113,7 +113,6 @@ implementations:
   julia:
     makie: plots/mindmap-basic/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/mindmap-basic/implementations/python/.gitkeep
     altair: plots/mindmap-basic/implementations/python/altair.py
     bokeh: plots/mindmap-basic/implementations/python/bokeh.py
     letsplot: plots/mindmap-basic/implementations/python/letsplot.py

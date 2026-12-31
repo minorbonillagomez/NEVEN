@@ -120,7 +120,6 @@ implementations:
   julia:
     makie: plots/bar-stacked-grouped/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/bar-stacked-grouped/implementations/python/.gitkeep
     altair: plots/bar-stacked-grouped/implementations/python/altair.py
     bokeh: plots/bar-stacked-grouped/implementations/python/bokeh.py
     letsplot: plots/bar-stacked-grouped/implementations/python/letsplot.py

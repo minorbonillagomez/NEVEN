@@ -120,7 +120,6 @@ implementations:
   julia:
     makie: plots/area-snowpack-layers/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/area-snowpack-layers/implementations/python/.gitkeep
     altair: plots/area-snowpack-layers/implementations/python/altair.py
     bokeh: plots/area-snowpack-layers/implementations/python/bokeh.py
     letsplot: plots/area-snowpack-layers/implementations/python/letsplot.py

@@ -9,22 +9,22 @@ sidebar_position: 18
 
 **Disponible desde:** Agosto 2026
 
-Chart Gallery es una galería interactiva de **362 gráficos profesionales** integrada en NEVEN Studio. Permite explorar el código de cada gráfico, copiarlo, insertarlo en Run Script y ejecutar los gráficos JavaScript directamente en el TaskPane.
+Chart Gallery es una galería interactiva de **361 gráficos profesionales** integrada en NEVEN Studio. Permite explorar el código de cada gráfico, copiarlo, insertarlo en Run Script y ejecutar los gráficos JavaScript directamente en el TaskPane.
 
 ---
 
 ## 18.1 Qué es Chart Gallery
 
-Chart Gallery integra la biblioteca **anyplot** — una colección curada de 362 gráficos estadísticos y de visualización de datos. Salvo `chromaticity-cie1931-gamut`, que en el origen solo trae Python, cada gráfico está implementado en cuatro lenguajes:
+Chart Gallery integra la biblioteca **anyplot** — una colección curada de 361 gráficos estadísticos y de visualización de datos, cada uno implementado en cuatro lenguajes:
 
-| Lenguaje | Librerías | Gráficos |
-|:---|:---|:---|
-| **JavaScript** | ECharts, Chart.js, D3.js | 361 |
-| **R** | ggplot2 | 361 |
-| **Python** | matplotlib, plotly, seaborn y otras | 362 |
-| **Julia** | CairoMakie | 361 |
+| Lenguaje | Librerías | Gráficos | Archivos |
+|:---|:---|:---|:---|
+| **JavaScript** | ECharts, Chart.js, D3.js, Highcharts, MUI X | 361 | 1 805 |
+| **R** | ggplot2 | 361 | 361 |
+| **Python** | matplotlib, plotly, seaborn y otras | 361 | 2 888 |
+| **Julia** | CairoMakie | 361 | 361 |
 
-**Total:** 5 440 archivos de implementación en 15 librerías. El instalador entrega el catálogo completo (código, especificaciones y aviso de licencia): 5 803 archivos, 36,60 MiB.
+**Total:** 5 415 archivos de implementación en 15 librerías. El instalador entrega el catálogo completo (código, especificaciones y aviso de licencia): 5 777 archivos, 36,60 MiB.
 
 ---
 

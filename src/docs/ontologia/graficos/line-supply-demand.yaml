@@ -118,7 +118,6 @@ implementations:
   julia:
     makie: plots/line-supply-demand/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/line-supply-demand/implementations/python/.gitkeep
     altair: plots/line-supply-demand/implementations/python/altair.py
     bokeh: plots/line-supply-demand/implementations/python/bokeh.py
     letsplot: plots/line-supply-demand/implementations/python/letsplot.py

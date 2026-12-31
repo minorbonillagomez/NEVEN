@@ -355,10 +355,18 @@ def detect_implementations(plot_dir: Path) -> Dict[str, Dict[str, str]]:
         
         for impl_file in lang_dir.iterdir():
             if impl_file.is_file():
+                # Los marcadores de git (.gitkeep) solo sostienen la carpeta vacia en
+                # el upstream: no son implementaciones y no deben llegar al catalogo.
+                if impl_file.name.startswith('.'):
+                    continue
                 # Extraer nombre de librería del archivo
                 lib_name = impl_file.stem  # ej: 'matplotlib', 'plotly'
                 rel_path = impl_file.relative_to(plot_dir.parent.parent)
                 implementations[lang_name][lib_name] = str(rel_path).replace('\\', '/')
+        
+        # Un lenguaje sin ninguna implementacion real no se declara
+        if not implementations[lang_name]:
+            del implementations[lang_name]
     
     return implementations
 

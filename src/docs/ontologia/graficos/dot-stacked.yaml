@@ -111,7 +111,6 @@ implementations:
   julia:
     makie: plots/dot-stacked/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/dot-stacked/implementations/python/.gitkeep
     altair: plots/dot-stacked/implementations/python/altair.py
     bokeh: plots/dot-stacked/implementations/python/bokeh.py
     letsplot: plots/dot-stacked/implementations/python/letsplot.py

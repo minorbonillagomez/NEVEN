@@ -108,7 +108,6 @@ implementations:
   julia:
     makie: plots/tree-classification/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/tree-classification/implementations/python/.gitkeep
     altair: plots/tree-classification/implementations/python/altair.py
     bokeh: plots/tree-classification/implementations/python/bokeh.py
     letsplot: plots/tree-classification/implementations/python/letsplot.py

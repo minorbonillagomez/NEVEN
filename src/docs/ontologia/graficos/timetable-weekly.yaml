@@ -112,7 +112,6 @@ implementations:
   julia:
     makie: plots/timetable-weekly/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/timetable-weekly/implementations/python/.gitkeep
     altair: plots/timetable-weekly/implementations/python/altair.py
     bokeh: plots/timetable-weekly/implementations/python/bokeh.py
     letsplot: plots/timetable-weekly/implementations/python/letsplot.py

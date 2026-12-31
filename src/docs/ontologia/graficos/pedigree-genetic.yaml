@@ -112,7 +112,6 @@ implementations:
   julia:
     makie: plots/pedigree-genetic/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/pedigree-genetic/implementations/python/.gitkeep
     altair: plots/pedigree-genetic/implementations/python/altair.py
     bokeh: plots/pedigree-genetic/implementations/python/bokeh.py
     letsplot: plots/pedigree-genetic/implementations/python/letsplot.py

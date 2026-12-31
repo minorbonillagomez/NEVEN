@@ -111,7 +111,6 @@ implementations:
   julia:
     makie: plots/flowchart-basic/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/flowchart-basic/implementations/python/.gitkeep
     altair: plots/flowchart-basic/implementations/python/altair.py
     bokeh: plots/flowchart-basic/implementations/python/bokeh.py
     letsplot: plots/flowchart-basic/implementations/python/letsplot.py

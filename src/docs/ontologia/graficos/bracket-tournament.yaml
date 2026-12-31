@@ -113,7 +113,6 @@ implementations:
   julia:
     makie: plots/bracket-tournament/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/bracket-tournament/implementations/python/.gitkeep
     altair: plots/bracket-tournament/implementations/python/altair.py
     bokeh: plots/bracket-tournament/implementations/python/bokeh.py
     letsplot: plots/bracket-tournament/implementations/python/letsplot.py

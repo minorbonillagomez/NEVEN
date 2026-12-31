@@ -124,7 +124,6 @@ implementations:
   julia:
     makie: plots/line-zoomed-inset/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/line-zoomed-inset/implementations/python/.gitkeep
     altair: plots/line-zoomed-inset/implementations/python/altair.py
     bokeh: plots/line-zoomed-inset/implementations/python/bokeh.py
     letsplot: plots/line-zoomed-inset/implementations/python/letsplot.py

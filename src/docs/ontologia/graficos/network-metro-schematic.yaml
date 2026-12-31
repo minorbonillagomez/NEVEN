@@ -114,7 +114,6 @@ implementations:
   julia:
     makie: plots/network-metro-schematic/implementations/julia/makie.jl
   python:
-    .gitkeep: plots/network-metro-schematic/implementations/python/.gitkeep
     altair: plots/network-metro-schematic/implementations/python/altair.py
     bokeh: plots/network-metro-schematic/implementations/python/bokeh.py
     letsplot: plots/network-metro-schematic/implementations/python/letsplot.py

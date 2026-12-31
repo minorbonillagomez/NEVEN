@@ -33,7 +33,7 @@ El código de salida es el número de fallos (0 = todo bien). Con `-ReportPath` 
 6. Abra Excel y compruebe a mano que aparece la pestaña NEVEN y que una fórmula `=NEVEN.r()` de la carpeta de ejemplos devuelve resultado (si R está instalado).
 7. Guarde el informe. Cada línea `FAIL` indica qué falta; las líneas `WARN` son avisos.
 
-Galería de gráficos: tras la instalación deben existir `scripts\ontology` (4 archivos .py) y `docs\ontologia\graficos` (363 YAML). Además necesita PyYAML, que NEVEN no instala: `=P.Instalar("pyyaml")`. Los skills `citation-verification`, `econometria`, `excel-consultant`, `statistical-analysis` y `unslop-academic` quedan junto a `neven-crear-funcion` en `skills\`.
+Galería de gráficos: tras la instalación deben existir `scripts\ontology` (4 archivos .py) y `docs\ontologia\graficos` (362 YAML). Además necesita PyYAML, que NEVEN no instala: `=P.Instalar("pyyaml")`. Los skills `citation-verification`, `econometria`, `excel-consultant`, `statistical-analysis` y `unslop-academic` quedan junto a `neven-crear-funcion` en `skills\`.
 
 ## Opción B: máquina virtual
 
