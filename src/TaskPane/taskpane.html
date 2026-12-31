@@ -563,6 +563,7 @@
           <option value="r" selected>R</option>
           <option value="python">Python</option>
           <option value="julia">Julia</option>
+          <option value="sql">SQL</option>
         </select>
         <span id="engine-status-r"      class="engine-dot" title="R"></span>
         <span id="engine-status-python" class="engine-dot" title="Python"></span>
@@ -4629,7 +4630,8 @@ async function refreshEngineStatusRS() {
 var _snippets = {
   r:      '# R\nsummary(iris)\n',
   python: '# Python\nimport sys\nsys.version\n',
-  julia:  '# Julia\nprintln("NEVEN Julia OK")\n'
+  julia:  '# Julia\nprintln("NEVEN Julia OK")\n',
+  sql:    '-- SQL (DuckDB): consulta sobre los datos cargados en Data Studio\nSELECT * FROM dataset LIMIT 10\n'
 };
 document.getElementById('script-lang').addEventListener('change', async function() {
   var self = this;
@@ -4701,7 +4703,7 @@ document.getElementById('script-file-picker').addEventListener('change', functio
     _setScriptFile(file.name);   // nombre disponible; path real no accesible en browser
     // Detectar lenguaje por extension
     var ext = file.name.split('.').pop().toLowerCase();
-    var langMap = { r: 'r', py: 'python', jl: 'julia' };
+    var langMap = { r: 'r', py: 'python', jl: 'julia', sql: 'sql' };
     if (langMap[ext]) {
       document.getElementById('script-lang').value = langMap[ext];
       _scriptLang = langMap[ext];
@@ -4744,7 +4746,7 @@ document.getElementById('btn-script-save-as').addEventListener('click', _saveScr
 async function _saveScriptAs() {
   var content = document.getElementById('script-input').value;
   var lang    = document.getElementById('script-lang').value;
-  var extMap  = { r: '.r', python: '.py', julia: '.jl' };
+  var extMap  = { r: '.r', python: '.py', julia: '.jl', sql: '.sql' };
   var ext     = extMap[lang] || '.r';
   var suggestedName = (_scriptFileName || 'script') .replace(/\.[^.]+$/, '') + ext;
 
@@ -5220,7 +5222,7 @@ async function runScriptRS() {
     
     // SQL tiene formato de respuesta diferente: {columns, rows, total_rows}
     if (lang === 'sql') {
-      renderSQLResultRS(res);
+      renderScriptResultRS(_sqlResultToScriptResult(res));
     } else {
       renderScriptResultRS(res);
     }
@@ -5247,36 +5249,27 @@ async function runScriptRS() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Renderiza resultados de consultas SQL (formato DuckDB)
+// Traduce la respuesta de /api/query ({columns, rows por fila, total_rows}) al
+// formato que renderScriptResultRS ya entiende (type 'array', filas por
+// columna). SQL no tiene renderer propio: la tabla la pinta buildSlotElement /
+// renderSlotTable, igual que los resultados de R, Python y Julia (INV-TF-01).
 // ─────────────────────────────────────────────────────────────────────────────
-function renderSQLResultRS(res) {
-  var output = document.getElementById('script-output');
-  
-  if (res.status === 'error') {
-    showScriptErrorRS(res.message || 'Error en consulta SQL');
-    return;
+function _sqlResultToScriptResult(res) {
+  if (!res) return { status: 'error', message: 'Sin respuesta del servidor' };
+  if (res.status === 'error') return { status: 'error', message: res.message || 'Error en consulta SQL' };
+
+  var cols = res.columns || [];
+  var rows = res.rows    || [];
+  var columnar = cols.map(function(c, ci) {
+    return rows.map(function(row) { return row[ci]; });
+  });
+
+  var total = (res.total_rows === undefined || res.total_rows === null) ? rows.length : res.total_rows;
+  var aviso = total + ' filas';
+  if (rows.length < total) {
+    aviso = total + ' filas (se muestran las primeras ' + rows.length + ')';
   }
-  
-  // Construir tabla HTML
-  var html = '<div class="sql-result-header">' + res.total_rows + ' filas</div>';
-  html += '<table class="data-table"><thead><tr>';
-  res.columns.forEach(function(c) { html += '<th>' + c + '</th>'; });
-  html += '</tr></thead><tbody>';
-  res.rows.forEach(function(row) {
-    html += '<tr>';
-    row.forEach(function(v) { html += '<td>' + (v !== null ? v : '<span style="color:#666">NULL</span>') + '</td>'; });
-    html += '</tr>';
-  });
-  html += '</tbody></table>';
-  
-  output.innerHTML = html;
-  
-  // Agregar botón "Enviar a Slide"
-  _addSendToSlideBtn(output, 'Consulta SQL', function() {
-    return { 
-      html: '<html><head><meta charset="UTF-8"><style>body{background:#1a1a1a;color:#e0e0e0;font-family:Segoe UI,sans-serif;font-size:11px;padding:16px;overflow:auto}table{border-collapse:collapse;width:100%}th{background:#373434;color:#d7a538;padding:5px 8px;border-bottom:1px solid #444;position:sticky;top:0}td{padding:4px 8px;border-bottom:1px solid #333;background:#373434}tr:hover td{background:rgba(215,165,56,.1)}</style></head><body>' + html + '</body></html>' 
-    };
-  });
+  return { status: 'ok', type: 'array', columns: cols, rows: columnar, console: aviso };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
