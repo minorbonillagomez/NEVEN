@@ -1,5 +1,9 @@
 # Guia de Evaluacion Doctoral — Proyecto NEVEN
 
+> **Documento fechado.** Esta guía es la del 9 de mayo de 2026 y sus cifras son las de esa fecha: los
+> conteos de funciones y de capítulos no se actualizan. Para el estado de hoy ver `Estado_del_arte.md`, que
+> el instalador entrega junto a este documento, y el `README.md` del repositorio.
+
 **Fecha:** 9 de mayo de 2026
 **Proposito:** Documento interno de orientacion para el autor. No es una evaluacion formal.
 **Proyecto:** NEVEN v2.0 — Sistema Multilenguaje para Excel (R + Julia + Python)

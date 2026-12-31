@@ -38,7 +38,7 @@
   - [Pluto](#pluto)
   - [Utilidades del Sistema](#utilidades-del-sistema)
 - [NEVEN Studio](#neven-studio)
-  - [SQL en Run Script](#sql-en-run-script)
+  - [SQL en Studio](#sql-en-studio)
   - [Tab Data Studio](#tab-data-studio)
   - [Tab Run Script](#tab-run-script)
   - [Tab Data Lab](#tab-data-lab)
@@ -1019,23 +1019,14 @@ Las funciones del sistema se invocan con el prefijo `=NEVEN.`.
 
 NEVEN Studio es un modo standalone implementado como Office Add-in (HTML/JS) que extiende las capacidades de NEVEN más allá de las fórmulas de celda. Se comunica con un servidor HTTP Python (puerto 5555).
 
-### SQL en Run Script
+### SQL en Studio
 
-**Descripción:** Consultas SQL con DuckDB sobre los datos cargados en Studio. La pestaña SQL se retiró y su funcionalidad vive en **Run Script** con `lang='sql'` (`src/TaskPane/taskpane.html:383`).
+**Estado:** no disponible en esta versión. La pestaña SQL se retiró y su bloque sigue comentado (`src/TaskPane/taskpane.html:383`); el reemplazo que ese comentario anuncia en **Run Script** quedó incompleto. El selector `script-lang` solo declara `r`, `python` y `julia` (`taskpane.html:562-566`), así que la asignación `script-lang.value = 'sql'` del cargador de ejemplos (`:5156`) no selecciona ninguna opción, `runScriptRS()` lee cadena vacía (`:5181`) y la petición nunca toma la rama de `/api/query` (`:5195`).
 
-**Cómo se usa:**
+**Qué sí hace Studio con los datos:**
 - Los datos entran por **Data Studio** (`Abrir archivo`, `Leer de Excel`, `Pegar de Excel` o `Conectar DB`) y quedan en la tabla `dataset` de DuckDB.
-- En **Run Script**, el desplegable `Cargar ejemplo` trae cuatro ejemplos SQL («SQL - Resumen estadistico», «SQL - Analisis agrupado», «SQL - Cargar CSV externo» y «SQL - JOIN entre tablas»); al cargar uno, el modo SQL queda activo.
-- **Ejecutar** o Ctrl+Enter envía la consulta al endpoint `/api/query` y el resultado se muestra en una tabla.
-
-**Ejemplo:**
-
-```sql
-SELECT categoria, AVG(ventas) AS promedio
-FROM dataset
-GROUP BY categoria
-ORDER BY promedio DESC
-```
+- La tabla pivote (`taskpane.html:2992`), los gráficos rápidos (`:3664`) y los catálogos de **Data Lab** (`datalab.js:343`) consultan `dataset` por su cuenta contra `/api/query`.
+- Los cuatro ejemplos SQL del desplegable `Cargar ejemplo` cargan su texto en el editor de Run Script; **Ejecutar** no los envía a DuckDB.
 
 ---
 
@@ -1133,12 +1124,12 @@ El servidor HTTP de NEVEN (puerto 5555) expone los siguientes endpoints para NEV
 
 | Método | Endpoint | Descripción |
 |--------|----------|-------------|
-| POST | `/api/run_script` | Ejecuta script R/Julia/Python |
-| POST | `/api/sql` | Ejecuta query SQL en DuckDB |
+| POST | `/api/r`, `/api/python`, `/api/julia` | Ejecuta código en el motor indicado |
+| POST | `/api/query` | Ejecuta una consulta SELECT sobre DuckDB |
 | POST | `/api/load` | Carga datos en DuckDB |
 | POST | `/api/load_file` | Carga archivo CSV/Parquet/JSON |
-| GET | `/api/tables` | Lista tablas en DuckDB |
-| GET | `/api/health` | Estado del servidor |
+| POST | `/api/analyze` | Estadística descriptiva de la tabla `dataset` |
+| GET | `/health` | Estado del servidor |
 | POST | `/api/shutdown` | Apagado limpio del servidor |
 
 ### AI/Chat Endpoints
@@ -1299,7 +1290,7 @@ El servidor HTTP de NEVEN (puerto 5555) expone los siguientes endpoints para NEV
 |---------|----------|-------------|
 | R.DS_Wooldridge | R | Datasets de econometría |
 | J.Transformar | Julia | Transponer, ordenar, filtrar |
-| Run Script, modo SQL (Studio) | SQL | Consultas SQL sobre la tabla `dataset` de DuckDB |
+| SQL en Studio | SQL | No disponible en esta versión (ver «SQL en Studio») |
 
 ---
 

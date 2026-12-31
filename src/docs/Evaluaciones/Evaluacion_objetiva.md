@@ -1,5 +1,9 @@
 # Evaluación Objetiva de NEVEN v2.0
 
+> **Documento fechado.** Esta evaluación es la de agosto de 2026 y sus cifras son las de esa fecha: las
+> notas, los conteos de pruebas, de funciones y de capítulos no se actualizan. Para el estado de hoy ver
+> `Estado_del_arte.md`, que el instalador entrega junto a este documento, y el `README.md` del repositorio.
+
 ## Estado Actual (Agosto 2026)
 
 **Nota global: 9.9/10** — Sistema multilenguaje de produccion con resiliencia mejorada (fallback Office.js), visualizaciones D3, ontologias dinamicas y Excel Consultant.

@@ -135,7 +135,13 @@ Con datos en A1:E11 (con encabezados):
 
 ## 5. NEVEN Studio — SQL
 
-Ejecuta consultas SQL sobre datos de Excel usando DuckDB.
+> **Escribir consultas SQL no está disponible en esta versión.** La pestaña SQL de Studio se retiró y su
+> reemplazo en Run Script quedó incompleto: el selector de lenguaje solo declara R, Python y Julia, de modo
+> que los cuatro ejemplos SQL del desplegable **Cargar ejemplo** cargan su texto en el editor, pero
+> **Ejecutar** no manda la consulta a DuckDB. Queda pendiente, igual que el asistente de creación de
+> funciones del panel.
+
+Lo que sí funciona es cargar los datos en DuckDB y verlos desde las vistas que los consultan solas.
 
 ### Cargar datos
 
@@ -143,25 +149,10 @@ Ejecuta consultas SQL sobre datos de Excel usando DuckDB.
 2. En la pestaña **Data Studio**, pulse **Leer de Excel**
 3. Los datos quedan en la tabla `dataset` de DuckDB
 
-### Ejecutar consultas
+### Qué lee la tabla `dataset`
 
-La consulta se escribe en la pestaña **Run Script**. Su selector de lenguaje ofrece R, Python y Julia; el modo
-SQL se activa al cargar uno de los cuatro ejemplos SQL del desplegable **Cargar ejemplo** («SQL - Resumen
-estadistico», «SQL - Analisis agrupado», «SQL - Cargar CSV externo», «SQL - JOIN entre tablas»). Sobre ese
-ejemplo se escribe la consulta propia y se pulsa **Ejecutar** o Ctrl+Enter.
-
-```sql
-SELECT * FROM dataset WHERE columna > 100 ORDER BY otra_columna
-```
-
-```sql
-SELECT categoria, AVG(ventas) as promedio
-FROM dataset
-GROUP BY categoria
-HAVING AVG(ventas) > 1000
-```
-
-Los resultados se muestran en una tabla interactiva con opción de exportar a CSV.
+La tabla pivote y los gráficos rápidos de **Data Studio**, y los catálogos de **Data Lab**, arman su propia
+consulta sobre `dataset`. Para usarlos no hay que escribir SQL.
 
 ---
 

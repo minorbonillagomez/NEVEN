@@ -1699,7 +1699,7 @@ El servidor HTTP central maneja todas las peticiones de NEVEN Studio:
 
 | Categoría | Prefijo | Descripción |
 |:---|:---|:---|
-| Core | `/api/run_script`, `/api/sql`, `/api/load` | Ejecución de código |
+| Core | `/api/r`, `/api/python`, `/api/julia`, `/api/query`, `/api/load` | Ejecución de código y consultas sobre DuckDB |
 | AI/Chat | `/api/ai/*` | Asistente de IA |
 | Configuration | `/api/config/*` | Perfiles AI, conexiones DB, prompts |
 | RAG | `/api/rag/*` | Motor de recuperación semántica |

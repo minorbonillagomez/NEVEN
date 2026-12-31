@@ -1,5 +1,9 @@
 # Evaluacion Comercial — Proyecto NEVEN
 
+> **Documento fechado.** Esta evaluación es la del 9 de mayo de 2026 y sus cifras son las de esa fecha: los
+> conteos de funciones y de capítulos no se actualizan. Para el estado de hoy ver `Estado_del_arte.md`, que
+> el instalador entrega junto a este documento, y el `README.md` del repositorio.
+
 **Fecha:** 9 de mayo de 2026
 **Proposito:** Analisis honesto del potencial comercial de NEVEN como producto de software.
 **Autor del analisis:** Kiro (IA)

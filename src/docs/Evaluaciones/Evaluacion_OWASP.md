@@ -1,5 +1,9 @@
 # Evaluacion de Seguridad — NEVEN v2.0 (OWASP Top 10)
 
+> **Documento fechado.** Esta evaluación es la del 5 de mayo de 2026 y describe las mitigaciones de esa
+> fecha. Para el estado de hoy ver `Estado_del_arte.md`, que el instalador entrega junto a este documento, y
+> el `README.md` del repositorio.
+
 **Fecha:** 5 de mayo de 2026
 **Metodologia:** OWASP Top 10 (2021) adaptado para aplicaciones de escritorio
 **Alcance:** NEVEN64.xll, ControlR/Julia/Python.exe, neven-config.json, Named Pipes IPC

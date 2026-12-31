@@ -681,19 +681,14 @@ Renderiza un documento Quarto (.qmd). Formatos: html, pdf, docx.
 
 NEVEN Studio es un modo standalone implementado como Office Add-in (HTML/JS) que extiende las capacidades de NEVEN más allá de las fórmulas de celda.
 
-### SQL en Run Script
+### SQL en Studio
 
-Consultas SQL con DuckDB sobre los datos cargados en Studio. La pestaña SQL se retiró y su
-funcionalidad vive en **Run Script** con `lang='sql'` (`src/TaskPane/taskpane.html:383`). Los datos
-entran por **Data Studio** y quedan en la tabla `dataset`; el modo SQL se activa al cargar uno de los
-cuatro ejemplos SQL del desplegable `Cargar ejemplo`.
-
-```sql
-SELECT categoria, AVG(ventas) AS promedio
-FROM dataset
-GROUP BY categoria
-ORDER BY promedio DESC
-```
+No disponible en esta versión. La pestaña SQL se retiró (`src/TaskPane/taskpane.html:383`) y el reemplazo
+anunciado en **Run Script** quedó incompleto: su selector de lenguaje solo declara `r`, `python` y `julia`
+(`taskpane.html:562-566`), de modo que cargar uno de los cuatro ejemplos SQL deja el selector sin selección
+y **Ejecutar** no manda la consulta a `/api/query` (`:5156`, `:5181`, `:5195`). Los datos que se cargan en
+**Data Studio** quedan en la tabla `dataset`, y la consultan por su cuenta la tabla pivote, los gráficos
+rápidos y los catálogos de **Data Lab**.
 
 ### Tab Data Studio
 
@@ -736,11 +731,11 @@ El servidor HTTP de NEVEN (puerto 5555) expone endpoints para NEVEN Studio y aut
 
 | Método | Endpoint | Descripción |
 |--------|----------|-------------|
-| POST | `/api/run_script` | Ejecuta script R/Julia/Python |
-| POST | `/api/sql` | Ejecuta query SQL en DuckDB |
+| POST | `/api/r`, `/api/python`, `/api/julia` | Ejecuta código en el motor indicado |
+| POST | `/api/query` | Ejecuta una consulta SELECT sobre DuckDB |
 | POST | `/api/load` | Carga datos en DuckDB |
-| GET | `/api/tables` | Lista tablas en DuckDB |
-| GET | `/api/health` | Estado del servidor |
+| POST | `/api/analyze` | Estadística descriptiva de la tabla `dataset` |
+| GET | `/health` | Estado del servidor |
 
 ### AI/Chat Endpoints
 
