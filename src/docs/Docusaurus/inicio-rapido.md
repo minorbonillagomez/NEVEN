@@ -135,13 +135,8 @@ Con datos en A1:E11 (con encabezados):
 
 ## 5. NEVEN Studio — SQL
 
-> **Escribir consultas SQL no está disponible en esta versión.** La pestaña SQL de Studio se retiró y su
-> reemplazo en Run Script quedó incompleto: el selector de lenguaje solo declara R, Python y Julia, de modo
-> que los cuatro ejemplos SQL del desplegable **Cargar ejemplo** cargan su texto en el editor, pero
-> **Ejecutar** no manda la consulta a DuckDB. Queda pendiente, igual que el asistente de creación de
-> funciones del panel.
-
-Lo que sí funciona es cargar los datos en DuckDB y verlos desde las vistas que los consultan solas.
+La pestaña SQL de Studio se retiró y su lugar lo ocupa el modo SQL del editor de **Run Script**. Las
+consultas corren sobre la tabla `dataset` de DuckDB, así que primero hay que cargar los datos.
 
 ### Cargar datos
 
@@ -149,7 +144,15 @@ Lo que sí funciona es cargar los datos en DuckDB y verlos desde las vistas que 
 2. En la pestaña **Data Studio**, pulse **Leer de Excel**
 3. Los datos quedan en la tabla `dataset` de DuckDB
 
-### Qué lee la tabla `dataset`
+### Escribir una consulta
+
+1. En **Run Script**, elija `SQL` en el selector **Lenguaje**; el editor carga `SELECT * FROM dataset LIMIT 10`
+2. Escriba su consulta, o tome una de las cuatro del desplegable **Cargar ejemplo**
+3. Pulse **Ejecutar**: el resultado sale como tabla y la consola muestra el total de filas
+
+El servidor admite consultas de lectura (`SELECT`, `WITH`, `SHOW`, `DESCRIBE`) y las corta a los 30 segundos.
+
+### Qué más lee la tabla `dataset`
 
 La tabla pivote y los gráficos rápidos de **Data Studio**, y los catálogos de **Data Lab**, arman su propia
 consulta sobre `dataset`. Para usarlos no hay que escribir SQL.

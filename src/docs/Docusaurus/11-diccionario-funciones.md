@@ -683,12 +683,13 @@ NEVEN Studio es un modo standalone implementado como Office Add-in (HTML/JS) que
 
 ### SQL en Studio
 
-No disponible en esta versión. La pestaña SQL se retiró (`src/TaskPane/taskpane.html:383`) y el reemplazo
-anunciado en **Run Script** quedó incompleto: su selector de lenguaje solo declara `r`, `python` y `julia`
-(`taskpane.html:562-566`), de modo que cargar uno de los cuatro ejemplos SQL deja el selector sin selección
-y **Ejecutar** no manda la consulta a `/api/query` (`:5156`, `:5181`, `:5195`). Los datos que se cargan en
-**Data Studio** quedan en la tabla `dataset`, y la consultan por su cuenta la tabla pivote, los gráficos
-rápidos y los catálogos de **Data Lab**.
+Disponible como modo del editor de **Run Script**. La pestaña SQL propia se retiró
+(`src/TaskPane/taskpane.html:383`) y su lugar lo ocupa la opción `sql` del selector de lenguaje
+(`taskpane.html:562-567`): **Ejecutar** manda el texto del editor a `/api/query` y la respuesta se pinta con
+`buildSlotElement` / `renderSlotTable`, el mismo renderizador de tablas que usan los resultados de R, Python
+y Julia (`:5197`, `:5225`). El servidor admite `SELECT`, `WITH`, `SHOW` y `DESCRIBE`. Los datos que se cargan
+en **Data Studio** quedan en la tabla `dataset`, y la consultan también la tabla pivote, los gráficos rápidos
+y los catálogos de **Data Lab**.
 
 ### Tab Data Studio
 

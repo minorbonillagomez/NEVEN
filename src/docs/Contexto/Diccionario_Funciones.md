@@ -1021,12 +1021,15 @@ NEVEN Studio es un modo standalone implementado como Office Add-in (HTML/JS) que
 
 ### SQL en Studio
 
-**Estado:** no disponible en esta versión. La pestaña SQL se retiró y su bloque sigue comentado (`src/TaskPane/taskpane.html:383`); el reemplazo que ese comentario anuncia en **Run Script** quedó incompleto. El selector `script-lang` solo declara `r`, `python` y `julia` (`taskpane.html:562-566`), así que la asignación `script-lang.value = 'sql'` del cargador de ejemplos (`:5156`) no selecciona ninguna opción, `runScriptRS()` lee cadena vacía (`:5181`) y la petición nunca toma la rama de `/api/query` (`:5195`).
+**Estado:** disponible como modo del editor de **Run Script**. La pestaña SQL propia se retiró y su bloque sigue comentado (`src/TaskPane/taskpane.html:383`). El selector `script-lang` declara `r`, `python`, `julia` y `sql` (`taskpane.html:562-567`); al elegir `SQL` el editor carga el snippet `SELECT * FROM dataset LIMIT 10` (`:4634`) y **Ejecutar** manda el texto a `POST /api/query` con `page_size` 10000 (`:5197`).
 
-**Qué sí hace Studio con los datos:**
+**Cómo se usa:**
 - Los datos entran por **Data Studio** (`Abrir archivo`, `Leer de Excel`, `Pegar de Excel` o `Conectar DB`) y quedan en la tabla `dataset` de DuckDB.
-- La tabla pivote (`taskpane.html:2992`), los gráficos rápidos (`:3664`) y los catálogos de **Data Lab** (`datalab.js:343`) consultan `dataset` por su cuenta contra `/api/query`.
-- Los cuatro ejemplos SQL del desplegable `Cargar ejemplo` cargan su texto en el editor de Run Script; **Ejecutar** no los envía a DuckDB.
+- El desplegable `Cargar ejemplo` trae cuatro consultas SQL: resumen estadístico, análisis agrupado, lectura de un CSV externo y JOIN entre tablas. Al cargar una, el selector de lenguaje queda en `SQL` (`:5158`).
+- El servidor admite `SELECT`, `WITH`, `SHOW` y `DESCRIBE`, descarta las líneas de comentario `--` al validar la sentencia y corta la consulta al vencer `queryTimeoutSec` (30 s por omisión) (`neven_http_server.py:1136`).
+- El resultado pasa por `buildSlotElement` / `renderSlotTable`, el mismo renderizador que usan los resultados de R, Python y Julia, y el panel de consola muestra el total de filas (`taskpane.html:5225`, `:5257`).
+- Abrir un archivo `.sql` deja el editor en modo SQL, y **Guardar como** propone la extensión `.sql` (`:4706`, `:4749`).
+- La tabla pivote (`taskpane.html:2993`), los gráficos rápidos (`:3665`) y los catálogos de **Data Lab** (`datalab.js:343`) arman su propia consulta sobre `dataset` contra el mismo endpoint.
 
 ---
 
@@ -1290,7 +1293,7 @@ El servidor HTTP de NEVEN (puerto 5555) expone los siguientes endpoints para NEV
 |---------|----------|-------------|
 | R.DS_Wooldridge | R | Datasets de econometría |
 | J.Transformar | Julia | Transponer, ordenar, filtrar |
-| SQL en Studio | SQL | No disponible en esta versión (ver «SQL en Studio») |
+| SQL en Studio | SQL | Consultas DuckDB desde el editor de Run Script (ver «SQL en Studio») |
 
 ---
 
