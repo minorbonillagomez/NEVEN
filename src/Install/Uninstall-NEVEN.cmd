@@ -1,5 +1,5 @@
 @echo off
-title NEVEN Uninstaller v2.0
+title NEVEN Uninstaller v3.0.0
 echo.
 echo   ============================================
 echo    NEVEN Uninstaller

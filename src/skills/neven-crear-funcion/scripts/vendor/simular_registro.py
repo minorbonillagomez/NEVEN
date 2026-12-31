@@ -39,7 +39,7 @@ GENERICAS = {"exported function", "exported r functions", "function", "funcion",
 MOJIBAKE = re.compile("\ufffd|[\u00c3\u00c2][^\\sA-Za-z0-9.,;:()\"']|\u00e2\u20ac|(?<=[A-Za-z])\\?(?=[a-z])")
 RELLENO = "  "
 
-JULIA_FALLBACK = r"C:\Users\Minor Bonilla G\.julia\juliaup\julia-1.12.6+0.x64.w64.mingw32\bin\julia.exe"
+JULIA_FALLBACK = os.environ.get("NEVEN_JULIA_EXE", "")  # julia.exe si no esta en PATH
 SYSIMAGE = r"C:\NEVEN\neven_julia.dll"
 
 

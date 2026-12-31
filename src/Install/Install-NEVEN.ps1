@@ -2240,7 +2240,7 @@ function Confirm-PermissionRisk {
 
 Write-Host ''
 Write-Host '  ============================================' -ForegroundColor Cyan
-Write-Host '   NEVEN Installer v2.0' -ForegroundColor Cyan
+Write-Host '   NEVEN Installer v3.0.0' -ForegroundColor Cyan
 Write-Host '   R, Julia & Python to Excel' -ForegroundColor Cyan
 Write-Host '  ============================================' -ForegroundColor Cyan
 Write-Host ''

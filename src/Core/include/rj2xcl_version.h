@@ -19,5 +19,5 @@
 
 #pragma once
 
-#define RJ2XCL_VERSION L"2.4.3"
+#define RJ2XCL_VERSION L"3.0.0"
 

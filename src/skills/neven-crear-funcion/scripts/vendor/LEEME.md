@@ -10,6 +10,6 @@ Estos archivos son copias sin cambios de los originales del repositorio. `script
 | `neven_lint_allowlist.json` | `src/scripts/neven_lint_allowlist.json` | `08b129ffca1482929f9dc2f5b46b62dac41f9abbed4e8086ffab65eac87bd7ec` |
 | `ortografia_ayuda.py` | `src/scripts/ortografia_ayuda.py` | `c9c5e95c8e089dfdfa7f536f1f6bff2175ae3dbf489007f413998975dc5f41ce` |
 | `registro_reglas.json` | `src/tests/data/registro_reglas.json` | `48135ed41be8f4b935cecb010ff261074d51dec5680d8a4f5adcc4a8ad8042d3` |
-| `simular_registro.py` | `src/scripts/simular_registro.py` | `f10ddab2d428b604a4128c3d89a42382e786b0fc9f7a2296ae179a1dd8dd8427` |
+| `simular_registro.py` | `src/scripts/simular_registro.py` | `bce4a731198e1af3bdb8ab869526ac46ebe5a83efc288fe0f4a88a61fc833743` |
 
 Origen: rama `alias-ocultos` del repositorio de NEVEN (base `6be8ad6`), lista `IsLegacyAlias` de alias ocultos.

@@ -58,8 +58,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,0,1
- PRODUCTVERSION 1,0,0,1
+ FILEVERSION 3,0,0,0
+ PRODUCTVERSION 3,0,0,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -76,12 +76,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "RJ2XCL Project"
             VALUE "FileDescription", "RJ2XCL Excel Ribbon"
-            VALUE "FileVersion", "1.0.0.1"
+            VALUE "FileVersion", "3.0.0.0"
             VALUE "LegalCopyright", "Copyright (c) 2026 RJ2XCL Project"
             VALUE "InternalName", "RJ2XCLRibbon.dll"
             VALUE "OriginalFilename", "RJ2XCLRibbon.dll"
             VALUE "ProductName", "RJ2XCL"
-            VALUE "ProductVersion", "1.0.0.1"
+            VALUE "ProductVersion", "3.0.0.0"
         END
     END
     BLOCK "VarFileInfo"

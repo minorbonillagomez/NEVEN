@@ -1,0 +1,47 @@
+{
+  "categories": {
+    "sistema": {
+      "name": "Sistema",
+      "label": "Sistema",
+      "icon": "\u2699",
+      "prompts": ["default", "system"]
+    },
+    "regresion": {
+      "name": "Regresion y modelos",
+      "label": "Regresion y modelos",
+      "icon": "\ud83d\udcc8",
+      "prompts": ["interpretar_regresion", "evaluar_modelo", "comparar_modelos"]
+    },
+    "exploracion": {
+      "name": "Exploracion de datos",
+      "label": "Exploracion de datos",
+      "icon": "\ud83d\udcca",
+      "prompts": ["resumir_descriptiva", "detectar_outliers", "explicar_acp"]
+    },
+    "series": {
+      "name": "Series de tiempo",
+      "label": "Series de tiempo",
+      "icon": "\u23f1",
+      "prompts": ["interpretar_series"]
+    },
+    "documentos": {
+      "name": "Documentos y ontologia",
+      "label": "Documentos y ontologia",
+      "icon": "\ud83d\udcda",
+      "prompts": ["analisis_forense_libro", "ontology_extraction_v2"]
+    },
+    "funciones": {
+      "name": "Creador de funciones",
+      "label": "Creador de funciones",
+      "icon": "\ud83d\udd27",
+      "prompts": ["creador_funciones"]
+    },
+    "custom": {
+      "name": "Mis prompts",
+      "label": "Mis prompts",
+      "icon": "\ud83d\udcc4",
+      "prompts": []
+    }
+  },
+  "default_category": "custom"
+}

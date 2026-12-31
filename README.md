@@ -119,7 +119,7 @@ key of `neven-config.json` (`false` by default). What ships in its place is the 
 Master's thesis work by **Minor Bonilla Gómez**, Universidad de Costa Rica. The paper describing
 the system is in `src/docs/Paper/`.
 
-License: see `src/LICENSE`.
+License: see `LICENSE`.
 
 ---
 ---
@@ -241,4 +241,4 @@ utiliza. Ver `src/skills/neven-crear-funcion/COMO_USAR_CON_TU_AGENTE.md`.
 Trabajo de tesis de maestría de **Minor Bonilla Gómez**, Universidad de Costa Rica. El artículo que
 describe el sistema está en `src/docs/Paper/`.
 
-Licencia: ver `src/LICENSE`.
+Licencia: ver `LICENSE`.

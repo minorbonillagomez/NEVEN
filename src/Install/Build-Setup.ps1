@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Sincroniza archivos del repositorio a Dist/ y genera NEVEN-v2.0-Setup.zip.
+    Sincroniza archivos del repositorio a Dist/ y genera NEVEN-v3.0.0-Setup.zip.
 
 .DESCRIPTION
     Este script es la fuente de verdad para construir el ZIP del instalador.
@@ -47,7 +47,7 @@
 #>
 
 param(
-    [string]$ZipName  = 'NEVEN-v2.0-Setup.zip',
+    [string]$ZipName  = 'NEVEN-v3.0.0-Setup.zip',
     [switch]$SkipSync = $false,
     [string]$BuildDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'Build'),
     [string]$DistDir = (Join-Path $PSScriptRoot 'Dist'),
@@ -266,7 +266,7 @@ function Write-InstallManifest {
     }
     $manifest = [ordered]@{
         product = 'NEVEN'
-        version = '2.0.0'
+        version = '3.0.0'
         generated = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
         files = $entries
     }

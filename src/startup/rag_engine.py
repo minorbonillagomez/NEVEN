@@ -1443,7 +1443,6 @@ def get_rag_engine(db_path: str = None) -> RAGEngine:
             Path("C:/NEVEN/ontology"),               # Raíz de ontologías (carga todos los dominios)
             Path("C:/NEVEN/docs/ontologia"),         # YAMLs P1-P4
             Path(__file__).parent.parent / "docs" / "ontologia",
-            Path("F:/ANTIGRAVITY/2026/NEVEN/src/docs/ontologia"),  # Repo (nueva ruta)
         ]:
             if candidate.exists():
                 ontology_path = str(candidate)

@@ -1,5 +1,5 @@
 @echo off
-title NEVEN Installer v2.0
+title NEVEN Installer v3.0.0
 echo.
 echo   ============================================
 echo    NEVEN Installer

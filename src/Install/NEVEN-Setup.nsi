@@ -18,7 +18,7 @@ RequestExecutionLevel admin
 Unicode True
 
 ; Version Information
-!define VERSION "2.0.0"
+!define VERSION "3.0.0"
 !define PUBLISHER "Minor Bonilla Gomez"
 !define WEBSITE "https://github.com/NEVEN-Project"
 
