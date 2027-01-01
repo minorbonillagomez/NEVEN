@@ -126,7 +126,7 @@ end
 
 ### 5.3 Python
 
-1. Crear o abrir `src/libreria/PYTHON/<tema>.py`.
+1. Crear o abrir `src/libreria/Python/<tema>.py`.
 2. Escribir la función con el nombre corto, los 7 estándar y los extras desde la 8, y registrarla al final del archivo:
 
 ```python
@@ -271,7 +271,7 @@ En esta fase el lint es informativo: las funciones anteriores al contrato incump
 
 ## 10. Una sola ubicación por función
 
-El código de cada función vive solo en `src/libreria` (`R/`, `JULIA/`, `PYTHON/`). `src/Install/functions` contiene únicamente sidecars `.json` y `aliases.json`. En la Fase 1 se retiraron de `src/Install/functions` las diez copias de código (`*.Studio.R`, `TM_TextAnalysis.Studio.py`). `Build-Setup.ps1` empaqueta `libreria\R`, `libreria\JULIA` y `libreria\Python` y `Install-NEVEN.ps1` los copia a `C:\NEVEN\functions`; ninguno de los dos dependía de las copias retiradas. Además, `Build-Setup.ps1` empaqueta `libreria\DOCUMENTACION\R` (PDFs de referencia de paquetes R que usa `R.Referencias`) e `Install-NEVEN.ps1` los instala en `<NEVEN home>\libreria\DOCUMENTACION\R`.
+El código de cada función vive solo en `src/libreria` (`R/`, `JULIA/`, `Python/`). `src/Install/functions` contiene únicamente sidecars `.json` y `aliases.json`. En la Fase 1 se retiraron de `src/Install/functions` las diez copias de código (`*.Studio.R`, `TM_TextAnalysis.Studio.py`). `Build-Setup.ps1` empaqueta `libreria\R`, `libreria\JULIA` y `libreria\Python` y `Install-NEVEN.ps1` los copia a `C:\NEVEN\functions`; ninguno de los dos dependía de las copias retiradas. Además, `Build-Setup.ps1` empaqueta `libreria\DOCUMENTACION\R` (PDFs de referencia de paquetes R que usa `R.Referencias`) e `Install-NEVEN.ps1` los instala en `<NEVEN home>\libreria\DOCUMENTACION\R`.
 
 Copias en producción (`C:\NEVEN\functions`), repositorio y `Dist` se sincronizan siempre desde `src/libreria`:
 
@@ -279,7 +279,7 @@ Copias en producción (`C:\NEVEN\functions`), repositorio y `Dist` se sincroniza
 |---|---|
 | `C:\NEVEN\functions\R4XCL-*.R`, `*.Studio.R` | `src\libreria\R\` |
 | `C:\NEVEN\functions\*.jl` | `src\libreria\JULIA\` |
-| `C:\NEVEN\functions\*.py` | `src\libreria\PYTHON\` |
+| `C:\NEVEN\functions\*.py` | `src\libreria\Python\` |
 | `C:\NEVEN\functions\*.json` | `src\Install\functions\` |
 
 ## 11. Gráficos y visor
@@ -290,7 +290,7 @@ Toda salida gráfica de una función se publica en el visor y no en un archivo s
 |---|---|---|
 | R | `.neven_visor(grafico, nombre, titulo = nombre, huella = NULL, celda = NULL)` | `libreria/R/R4XCL-0-Visor.R` |
 | Julia | `_neven_visor(grafico; nombre, titulo, huella, celda)` | `libreria/JULIA/J4XCL-Visor.jl` |
-| Python | `neven_visor(grafico, nombre, titulo=None, huella=None, celda=None)` | `libreria/PYTHON/neven_visor.py` |
+| Python | `neven_visor(grafico, nombre, titulo=None, huella=None, celda=None)` | `libreria/Python/neven_visor.py` |
 
 - Paleta de colores: el visor tematiza los gráficos Plotly con la paleta de NEVEN Studio (`plotly-palette.js`) y los redibuja al cambiar de paleta. Cada traza declara su tipo de color en su campo `meta` de Plotly: `{"neven": {"color": "categorical"|"sequential"|"fixed", "index": 0}}`. `categorical` toma un color de la paleta, `sequential` una escala continua (mapas de calor) y `fixed` o sin `meta` deja los colores como están (alertas rojo/verde, colores con significado). Flechas y etiquetas: `layout.meta.neven.annotations` con el mismo formato. En R, `.neven_visor_color()`.
 - La celda devuelve el texto `Grafico en el visor: <titulo>`. Un error se señala con `stop()` (R), `error()` (Julia) o una excepción (Python), con el formato `#NEVEN!` del apartado 4.

@@ -137,10 +137,14 @@ permissions_probe_done:
     ; Una reinstalacion no puede perder lo que el usuario configuro (ai_profiles,
     ; db_connections): la configuracion existente se conserva como neven-config.json.bak
     ; antes de sobrescribirla, igual que hace Install-NEVENFiles en el instalador .ps1.
+    ; $8 = "1" cuando esta instalacion encontro una configuracion anterior. Se usa al final de la
+    ; seccion para decirselo al usuario fuera de la ventana de detalles, que esta colapsada.
+    StrCpy $8 "0"
     IfFileExists "$INSTDIR\neven-config.json" 0 config_backup_done
     Delete "$INSTDIR\neven-config.json.bak"
     Rename "$INSTDIR\neven-config.json" "$INSTDIR\neven-config.json.bak"
     DetailPrint "Configuracion anterior conservada en neven-config.json.bak"
+    StrCpy $8 "1"
 config_backup_done:
     File "Dist\neven-config.json"
     File "Dist\neven-languages.json"
@@ -303,6 +307,17 @@ config_backup_done:
     MessageBox MB_OK|MB_ICONEXCLAMATION "El registro de NEVEN en Excel no se completo (codigo $0).$\r$\n$\r$\nLos ficheros estan copiados, pero Excel puede no cargar el complemento y neven-config.json conserva los valores de la plantilla: un motor que usted tenga instalado puede aparecer como desactivado.$\r$\n$\r$\nPara rehacer el registro y la deteccion, ejecute en PowerShell:$\r$\n    $INSTDIR\Install-NEVEN.ps1 -RegisterOnly$\r$\n$\r$\nSi instalo NEVEN en una carpeta donde su usuario no puede escribir, abra PowerShell como administrador.$\r$\n$\r$\nTambien puede activar los motores en NEVEN Studio > Settings > Motores. En ambos casos reinicie Excel."
 engine_detection_done:
 
+    ; Reinstalacion sobre una instalacion existente: esta seccion sustituyo neven-config.json por
+    ; el de la plantilla y -RegisterOnly acaba de recuperar del .bak lo que es del usuario (perfiles
+    ; de IA, conexiones, prompts y que motores quedan activados). Es su configuracion, asi que se le
+    ; dice fuera de la ventana de detalles. Solo cuando hubo respaldo ($8) y el registro termino
+    ; bien ($0): si fallo, el aviso de arriba ya le dice como rehacerlo y el .bak sigue intacto.
+    StrCmp $8 "1" 0 config_notice_done
+    StrCmp $0 "0" 0 config_notice_done
+    IfSilent config_notice_done 0
+    MessageBox MB_OK|MB_ICONINFORMATION "Ya habia una configuracion de NEVEN en $INSTDIR.$\r$\n$\r$\nLa anterior se conservo en:$\r$\n    $INSTDIR\neven-config.json.bak$\r$\n$\r$\nDe ese respaldo se recuperaron sus perfiles de IA, sus conexiones a bases de datos, sus prompts y su decision sobre que motores quedan activados. Las rutas y la deteccion de motores si se actualizaron con las de esta instalacion.$\r$\n$\r$\nSi echa algo en falta, el fichero .bak sigue ahi."
+config_notice_done:
+
     ; Aplicacion de los permisos, al final de la seccion: ya no queda nada por
     ; escribir en $INSTDIR. El script declara que rutas quedan de solo lectura y
     ; cuales conservan la escritura, y comprueba el codigo de salida de cada
@@ -438,6 +453,23 @@ cert_removal_done:
     Delete "$DESKTOP\NEVEN Studio.lnk"
     RMDir /r "$SMPROGRAMS\NEVEN"
     
+    ; functions\ mezcla lo que entrega NEVEN (el codigo de las funciones de libreria\ y los
+    ; sidecars) con las funciones que escribe el usuario, de modo que no se puede retirar con un
+    ; RMDir /r ni dejar intacta: una funcion renombrada o retirada entre versiones sobreviviria en
+    ; la carpeta que recorre el XLL. Se borran solo las rutas que install-manifest.json declara bajo
+    ; functions\, que es la misma politica guiada por el manifiesto de los desinstaladores .ps1; lo
+    ; que el usuario puso ahi no figura en el manifiesto y por eso se conserva, y la carpeta solo se
+    ; quita si queda vacia. Va ANTES del Delete de install-manifest.json, que es la unica lista de
+    ; lo que instalo NEVEN.
+    IfFileExists "$INSTDIR\install-manifest.json" 0 functions_cleanup_done
+    DetailPrint "Retirando de functions\ solo lo que instalo NEVEN..."
+    nsExec::ExecToLog `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -Command "$$m = Get-Content -LiteralPath '$INSTDIR\install-manifest.json' -Raw | ConvertFrom-Json; foreach ($$e in @($$m.files)) { if ($$e.path -like 'functions\*') { Remove-Item -LiteralPath (Join-Path '$INSTDIR' $$e.path) -Force -ErrorAction SilentlyContinue } }; if (@(Get-ChildItem -LiteralPath '$INSTDIR\functions' -Force -ErrorAction SilentlyContinue).Count -eq 0) { Remove-Item -LiteralPath '$INSTDIR\functions' -Force -ErrorAction SilentlyContinue }"`
+    Pop $0
+    DetailPrint "Retirada de lo que NEVEN instalo en functions\: codigo $0"
+    StrCmp $0 "0" functions_cleanup_done 0
+    DetailPrint "Parte de functions\ no se pudo retirar (codigo $0); puede borrar lo que sobre en $INSTDIR\functions"
+functions_cleanup_done:
+
     ; Remove files (careful - preserve user data)
     Delete "$INSTDIR\NEVEN64.xll"
     Delete "$INSTDIR\NEVENRibbon.dll"

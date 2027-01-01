@@ -141,7 +141,6 @@ function Get-PayloadDir {
 
 function Close-LogFile {
     $endTime = Get-Date
-    $endTime = Get-Date
     $duration = $endTime - $script:StartTime
     $now = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
     $secs = [math]::Round($duration.TotalSeconds)
@@ -2299,6 +2298,78 @@ function Update-NEVENConfig {
     }
 }
 
+function Restore-UserConfigFromBackup {
+    <#
+      Recupera de neven-config.json.bak lo que es del usuario y la plantilla no puede conocer.
+      El .exe de NSIS renombra la configuracion existente a .bak antes de escribir la de la
+      plantilla, de modo que sin esto una reinstalacion deja los perfiles de IA, las conexiones a
+      bases de datos, los prompts del usuario y su decision sobre cada motor solo dentro del
+      respaldo. Lo que NO vuelve del respaldo son las rutas (functionsDirectory, promptsDirectory
+      y el 'home' de cada motor): esas las reescribe Update-NEVENConfig con lo que detecta esta
+      instalacion, que es justo lo que una reinstalacion tiene que actualizar.
+      Devuelve $true si recupero algo, para que quien llame sepa que esta parcheando la
+      configuracion de una instalacion anterior y no una recien salida de la plantilla.
+    #>
+    [OutputType([bool])]
+    param(
+        [Parameter(Mandatory)][string]$ConfigPath,
+        [Parameter(Mandatory)][string]$BackupPath
+    )
+    if (-not (Test-Path -LiteralPath $BackupPath)) { return $false }
+    if (-not (Test-Path -LiteralPath $ConfigPath)) { return $false }
+    $backup = $null
+    $config = $null
+    try {
+        $backup = Get-Content -Path $BackupPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $config = Get-Content -Path $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    } catch {
+        Write-Log "Could not read neven-config.json.bak; user settings not recovered: $_" -Level WARN
+        $script:HasWarnings = $true
+        return $false
+    }
+    if (-not $backup -or -not $config) { return $false }
+
+    $recovered = @()
+    foreach ($key in @('active_ai_profile', 'active_db_connection', 'ai_profiles', 'db_connections')) {
+        if (-not $backup.PSObject.Properties[$key]) { continue }
+        Set-ConfigValue -Node $config -Name $key -Value $backup.$key
+        $recovered += $key
+    }
+    # Los prompts del usuario siguen en disco (la desinstalacion y la reinstalacion conservan
+    # prompts\custom), asi que la lista que los nombra tiene que volver con ellos.
+    if ($backup.prompts -and $config.prompts) {
+        foreach ($key in @('active_system', 'custom_prompts')) {
+            if (-not $backup.prompts.PSObject.Properties[$key]) { continue }
+            Set-ConfigValue -Node $config.prompts -Name $key -Value $backup.prompts.$key
+            $recovered += "prompts.$key"
+        }
+    }
+    # La decision de habilitar o no cada motor vuelve al fichero para que Update-NEVENConfig
+    # -IsUpdate $true la respete. Sin esto, un motor que el usuario desactivo a proposito
+    # reaparece activado y la eleccion se propaga a preferences.auto_start_engines.
+    foreach ($name in @('R', 'Julia', 'Python')) {
+        $srcNode = $backup.NEVEN.$name
+        $dstNode = $config.NEVEN.$name
+        if (-not $srcNode -or -not $dstNode) { continue }
+        if (-not $srcNode.PSObject.Properties['enabled']) { continue }
+        Set-ConfigValue -Node $dstNode -Name 'enabled' -Value $srcNode.enabled
+        $recovered += "NEVEN.$name.enabled"
+    }
+    if ($recovered.Count -eq 0) { return $false }
+
+    try {
+        $jsonStr = $config | ConvertTo-Json -Depth 10
+        [System.IO.File]::WriteAllText($ConfigPath, $jsonStr, (New-Object System.Text.UTF8Encoding $false))
+    } catch {
+        Write-Log "Could not write the recovered configuration: $_" -Level WARN
+        $script:HasWarnings = $true
+        return $false
+    }
+    Write-Log "Config: recovered from neven-config.json.bak -> $($recovered -join ', ')"
+    Write-Host '   [OK] Previous configuration recovered (AI profiles, database connections, engine choices)' -ForegroundColor Green
+    return $true
+}
+
 # ============================================================
 #  Install Directory Permissions
 # ============================================================
@@ -2510,6 +2581,15 @@ if ($RegisterOnly) {
         Initialize-LogFile -Path $regLogPath
     }
     Write-Log 'RegisterOnly: files already deployed by the .exe; detecting engines and registering'
+    # Bajo que cuenta se registra. El .exe corre elevado (RequestExecutionLevel admin), asi que este
+    # proceso puede pertenecer a una cuenta de administrador distinta de la del usuario interactivo,
+    # y tanto el valor OPEN<n> de Excel (HKCU) como el certificado de localhost (Cert:\CurrentUser)
+    # son por usuario: si las cuentas no coinciden, Excel no carga el complemento y el navegador no
+    # reconoce el HTTPS de Studio. Dejarlo en el install.log es lo que permite diagnosticarlo sin
+    # volver a instalar; quien vea aqui una cuenta que no es la suya rehace el registro con
+    #   <InstallDir>\Install-NEVEN.ps1 -RegisterOnly
+    # desde su propia sesion y sin elevar.
+    Write-Log "RegisterOnly: HKCU and Cert:\CurrentUser are written for account $([Security.Principal.WindowsIdentity]::GetCurrent().Name)"
 
     $rInfo        = Find-R
     $juliaInfo    = Find-Julia
@@ -2521,9 +2601,19 @@ if ($RegisterOnly) {
     Show-PreflightSummary -RInfoRef ([ref]$rInfo) -JuliaInfoRef ([ref]$juliaInfo) -PythonInfoRef ([ref]$pythonInfo) `
                           -ExcelVersions $excelVers -ExistingInstall $existingInst
 
-    # La deteccion manda: el .exe acaba de escribir el neven-config.json de la plantilla.
+    # El .exe acaba de escribir el neven-config.json de la plantilla y dejo el anterior en .bak.
+    # Primero vuelve lo que es del usuario (perfiles de IA, conexiones, prompts y su decision sobre
+    # cada motor) y despues manda la deteccion sobre las rutas. -IsUpdate va ligado a que haya
+    # respaldo: en una reinstalacion, un 'enabled: false' puesto por el usuario gana sobre la
+    # deteccion; en una instalacion nueva no hay nada que conservar y la deteccion manda entera.
+    $regBakPath   = "$regCfgPath.bak"
+    $regRecovered = Restore-UserConfigFromBackup -ConfigPath $regCfgPath -BackupPath $regBakPath
     Update-NEVENConfig -ConfigPath $regCfgPath -InstallDir $InstallDir -RInfo $rInfo -JuliaInfo $juliaInfo `
-                       -PythonInfo $pythonInfo -LMStudioInfo $lmStudioInfo -IsUpdate $false
+                       -PythonInfo $pythonInfo -LMStudioInfo $lmStudioInfo -IsUpdate $regRecovered
+    if ($regRecovered) {
+        Write-Log "RegisterOnly: previous configuration recovered from $regBakPath"
+        Write-Host "   [i] Su configuracion anterior se recupero de neven-config.json.bak" -ForegroundColor Cyan
+    }
     Show-EngineSummary -RInfo $rInfo -JuliaInfo $juliaInfo -PythonInfo $pythonInfo
 
     # Excel bloquea un complemento que fallo al cargar: sin limpiar DisabledItems, el XLL

@@ -26,7 +26,8 @@
     carpetas Core\Release, ControlR\Release, ControlJulia\Release, ControlPython\Release
     y Ribbon\Release.
 .PARAMETER DistDir
-    Directorio Dist a poblar. Por defecto Install\Dist.
+    Directorio Dist a poblar. Por defecto Install\Dist. La hoja de la ruta tiene que llamarse Dist:
+    su contenido se borra sin preguntar y el ZIP mete la carpeta con su propio nombre.
 .PARAMETER VerifyOnly
     Solo ejecuta Test-DistBinaries sobre el Dist existente y termina (codigo 0 o 1).
 .PARAMETER SkipZip
@@ -140,8 +141,9 @@ function Sync-Dir {
 
 # Vacia el CONTENIDO de Dist\ (no la carpeta) antes de sincronizar. src\.gitignore ignora Dist/ y el script
 # no la limpiaba nunca, de modo que un fichero retirado del empaquetado sobrevivia en el Dist del autor y
-# seguia viajando en el ZIP. Guardas: la ruta ha de tener al menos dos segmentos bajo la raiz de unidad y no
-# puede coincidir con $repoRoot ni con su padre, para que un -DistDir equivocado no borre el repositorio.
+# seguia viajando en el ZIP. Guardas: la hoja de la ruta ha de llamarse Dist, la ruta ha de tener al menos
+# dos segmentos bajo la raiz de unidad y no puede coincidir con $repoRoot ni con su padre, para que un
+# -DistDir equivocado no vacie un directorio que no es un Dist.
 function Clear-DistContent {
     if (-not (Test-Path $distDir)) { return }
     $full = $distDir.TrimEnd('\')
@@ -149,6 +151,13 @@ function Clear-DistContent {
     $segs = @($full.Substring($root.Length).Trim('\').Split('\') | Where-Object { $_ -ne '' })
     if ($segs.Count -lt 2) {
         throw "Dist no se limpia: '$full' tiene menos de dos segmentos bajo la raiz de unidad."
+    }
+    # El contenido se borra con Remove-Item -Recurse -Force y sin preguntar, asi que el destino tiene que
+    # declararse como lo que es. Sin esta guarda, un -DistDir mal escrito ('C:\Program Files\NEVEN') pasaba
+    # las otras dos comprobaciones y se vaciaba. Ademas el ZIP mete la carpeta con su propio nombre y
+    # Install-NEVEN.cmd la busca como Dist, de modo que cualquier otro nombre ya producia un ZIP inservible.
+    if ((Split-Path $full -Leaf) -ine 'Dist') {
+        throw "Dist no se limpia: la hoja de '$full' no se llama Dist. Pase un -DistDir que termine en \Dist."
     }
     $repoFull   = [System.IO.Path]::GetFullPath($repoRoot).TrimEnd('\')
     $parentFull = [System.IO.Path]::GetFullPath((Split-Path $repoFull -Parent)).TrimEnd('\')

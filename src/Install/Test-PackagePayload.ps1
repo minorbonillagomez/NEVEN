@@ -58,6 +58,23 @@ $requiredFiles = @(
     'startup\neven_http_server.py',
     'startup\startup.r',
     'startup\r_object_to_slots.R',
+    # Los otros tres modulos que el empaquetado anade a startup\: el cargador de SKILLS, el
+    # guardia del sandbox y el creador de funciones, que el servidor importa por nombre.
+    'startup\skill_loader.py',
+    'startup\sandbox_guard.py',
+    'startup\creador_funciones.py',
+    # Visor de la documentacion: es el destino de la pagina final del .exe y del acceso directo
+    # "Documentacion", de modo que si deja de viajar el usuario recibe dos enlaces rotos.
+    'docs\neven-docs.html',
+    # Ontologia de ejecucion. ontology\ es el candidato que resuelven rag_engine.py y
+    # ontology_engine.py bajo <home>, y docs\ontologia\econometrics es el grafo que consulta el
+    # RAG: el catalogo de graficos (que se mide por recuento) no es la unica pieza que viaja.
+    'ontology\econometria\graph.jsonl',
+    'ontology\econometria\schema.yaml',
+    'ontology\algebra_lineal\graph.jsonl',
+    'ontology\algebra_lineal\schema.yaml',
+    'docs\ontologia\econometrics\graph.jsonl',
+    'docs\ontologia\econometrics\schema.yaml',
     # prompts\: el asistente de Studio los lee por nombre (prompts.active_system = "default").
     'prompts\default.txt',
     'prompts\system.txt',

@@ -1,6 +1,6 @@
 """PLANTILLA PYTHON: funcion de Excel conforme al CONTRATO_FUNCIONES.md
 
-Copiar a src/libreria/PYTHON/<tema>.py y cambiar el nombre "Plantilla".
+Copiar a src/libreria/Python/<tema>.py y cambiar el nombre "Plantilla".
 Forma oficial: =P.Plantilla(SetDatosX, SetDatosY, Escala, Categorica, Filtro,
                             TipoOutput, SetDatosPredecir, [extras desde la posicion 8])
 - Las 7 posiciones estandar van siempre, en ese orden (D1-D3). Una celda omitida

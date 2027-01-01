@@ -67,6 +67,12 @@ _PIEZAS = (
     "neven-config.json",
     "NEVEN Studio.vbs",
     "scripts\\ontology\\chart_handlers.py",
+    # Visor de la documentacion: destino de la pagina final del .exe y del acceso directo.
+    "docs\\neven-docs.html",
+    # Ontologia de ejecucion, la que resuelven rag_engine.py y ontology_engine.py bajo <home>.
+    "ontology\\econometria\\graph.jsonl",
+    "ontology\\algebra_lineal\\graph.jsonl",
+    "docs\\ontologia\\econometrics\\graph.jsonl",
 )
 _AUSENCIAS = ("startup\\tests", "docs\\ontologia\\neven-core")
 
@@ -116,8 +122,9 @@ def test_toda_fuente_del_empaquetado_esta_versionada_en_git():
     proc = subprocess.run(["git", "ls-files", "-z", "src"], cwd=_REPO,
                           capture_output=True, text=True, timeout=120)
     assert proc.returncode == 0, proc.stderr
-    # En minuscula: git guarda src/libreria/PYTHON y el empaquetado la nombra libreria\Python, que en
-    # Windows es la misma carpeta. Lo que se comprueba es que la fuente este versionada, no su grafia.
+    # En minuscula para no fijar la grafia de cada ruta: lo que se comprueba aqui es que la fuente
+    # este versionada. La grafia de libreria\Python, que era el unico caso en que git y el
+    # empaquetado discrepaban, la fija test_la_libreria_de_python_esta_versionada_con_la_misma_grafia.
     versionados = set(p.lower() for p in proc.stdout.split("\0") if p)
     sin_versionar = []
     for rel in rutas:
@@ -208,7 +215,10 @@ def test_la_puerta_declara_las_piezas_obligatorias():
     gate = _leer(_INSTALL, "Test-PackagePayload.ps1")
     for pieza in ("functions\\R4XCL-0-NevenX.R", "taskpane\\start_studio.py",
                   "taskpane\\presentaciones\\index.html", "prompts\\prompts_config.json",
-                  "external\\anyplot\\LICENSE", "scripts\\ontology\\chart_handlers.py"):
+                  "external\\anyplot\\LICENSE", "scripts\\ontology\\chart_handlers.py",
+                  "docs\\neven-docs.html", "startup\\skill_loader.py", "startup\\sandbox_guard.py",
+                  "startup\\creador_funciones.py", "ontology\\econometria\\graph.jsonl",
+                  "docs\\ontologia\\econometrics\\graph.jsonl"):
         assert "'%s'" % pieza in gate, pieza
     for ausencia in ("startup\\tests", "docs\\ontologia\\neven-core"):
         assert "'%s'" % ausencia in gate, ausencia
@@ -227,3 +237,19 @@ def test_la_fase_5_del_instalador_encuentra_la_carga_util_en_los_dos_caminos():
     # El bloque de prompts copia tambien prompts_config.json, no solo los .txt.
     bloque = ps1[ps1.index("$srcPromptsDir = Get-PayloadDir"):ps1.index("# R packages:")]
     assert "prompts_config.json" in bloque
+
+
+def test_la_libreria_de_python_esta_versionada_con_la_misma_grafia_que_usa_el_empaquetado():
+    # git guardaba la carpeta como src/libreria/PYTHON y Build-Setup.ps1 la nombra 'libreria\Python'
+    # en dos sitios (functions\ y libreria\Python): el empaquetado solo funcionaba porque Windows no
+    # distingue mayusculas. En un arbol que si las distinga, Sync-Dir avisaria 'dir not found' y el
+    # paquete llegaria sin las funciones de Python.
+    proc = subprocess.run(["git", "ls-files", "-z", "src/libreria"], cwd=_REPO,
+                          capture_output=True, text=True, timeout=120)
+    assert proc.returncode == 0, proc.stderr
+    rutas = [p for p in proc.stdout.split("\0") if p]
+    carpetas = set(p.split("/")[2] for p in rutas if p.count("/") >= 3)
+    assert "Python" in carpetas, sorted(carpetas)
+    assert "PYTHON" not in carpetas, sorted(carpetas)
+    build = _leer(_INSTALL, "Build-Setup.ps1")
+    assert build.count("'libreria\\Python'") == 3, build.count("'libreria\\Python'")

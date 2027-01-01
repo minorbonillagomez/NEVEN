@@ -176,7 +176,7 @@ NEVEN/
 ├── tests/             → 536 tests with GTest v1.14.0
 ├── libreria/R/        → R4XCL function library (78 .R files)
 ├── libreria/JULIA/    → Julia J4XCL modules (17 .jl files)
-├── libreria/PYTHON/   → Python AI functions
+├── libreria/Python/   → Python AI functions
 ├── startup/           → R, Julia, Python startup scripts
 ├── scripts/           → Build and maintenance automation
 ├── notebooks/         → Example Pluto/R notebooks

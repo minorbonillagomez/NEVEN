@@ -129,3 +129,37 @@ def test_la_plantilla_de_configuracion_conserva_la_version_del_formato():
     # "version" aqui es la del formato del fichero de configuracion, no la del producto:
     # ningun codigo la compara con RJ2XCL_VERSION y cambiarla invalida las configuraciones ya creadas.
     assert data["version"] == "2.0"
+
+
+def test_el_acerca_de_de_studio_dice_3_0_0():
+    # La tarjeta "Acerca de NEVEN" de la pestana Ayuda es el otro sitio donde el usuario lee la
+    # version del producto, esta vez dentro de Studio en vez de dentro de Excel. Ningun .js rellena
+    # id="ayuda-version" en ejecucion y ningun endpoint del servidor devuelve la version: lo que se
+    # lee es el literal del HTML, y el fichero viaja en el paquete (Test-PackagePayload.ps1 lo exige).
+    text = _read(os.path.join(_SRC, "TaskPane", "taskpane.html"))
+    assert '<span style="font-weight:600" id="ayuda-version">v3.0.0</span>' in text
+    assert ">v2.0<" not in text
+
+
+# Piezas que viajan en el paquete y declaran un "2.0" que NO es la version del producto: cada una es
+# la version de su propio componente (el modulo de audiolibros, el editor de presentaciones
+# vendorizado, el formato de configuracion de Studio y la ontologia de extraccion). Criterio escrito:
+# se conservan tal cual. Reetiquetarlas borraria la version del componente, que es un dato util para
+# quien lo mantiene, y retirar del paquete el VERSION.md y el README.md del editor quitaria la
+# documentacion del componente vendorizado. Lo que la prueba fija es la lista: si aparece otra pieza
+# que declara una version, hay que decidir que hacer con ella en vez de dejarla pasar.
+_VERSIONES_DE_COMPONENTE = [
+    (os.path.join(_SRC, "TaskPane", "audiobook.js"), "@version 2.0.0"),
+    (os.path.join(_SRC, "CreadorPresentaciones", "VERSION.md"), "2.0.0 ESTABLE"),
+    (os.path.join(_SRC, "CreadorPresentaciones", "README.md"), "2.0.0"),
+    (os.path.join(_SRC, "ControlPython", "startup", "config_manager.py"), 'CONFIG_VERSION = "2.0"'),
+    (os.path.join(_INSTALL, "prompts", "ontology_extraction_v2.txt"), "Ontologia NEVEN v2.0"),
+]
+
+
+@pytest.mark.parametrize("path,cadena", _VERSIONES_DE_COMPONENTE)
+def test_las_versiones_de_componente_siguen_siendo_del_componente(path, cadena):
+    # No declara la version del producto: ningun codigo la compara con RJ2XCL_VERSION y ninguna de
+    # las dos pantallas donde el usuario lee la version de NEVEN (el Acerca de de Excel y la tarjeta
+    # de Studio) la muestra.
+    assert cadena in _read(path)

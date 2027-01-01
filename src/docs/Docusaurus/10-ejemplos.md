@@ -594,7 +594,7 @@ Los archivos de ejemplo se encuentran organizados en `libreria/EJEMPLOS/`:
 | `libreria/EJEMPLOS/Excel/` | Archivos Excel de ejemplo para probar las funciones NEVEN |
 | `libreria/R/` | 78 archivos .R con 97 nombres registrados |
 | `libreria/JULIA/` | Funciones Julia (17 archivos .jl, 47 nombres registrados) |
-| `libreria/PYTHON/` | Funciones Python (AI, Quarto) |
+| `libreria/Python/` | Funciones Python (AI, Quarto) |
 | `libreria/QUARTO/` | Ejemplos de documentos .qmd |
 
 ### Archivos Excel de ejemplo
