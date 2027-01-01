@@ -32,6 +32,23 @@
     NEVEN never installs an engine: it only reports what it found and links to
     the official download pages.
 
+.PARAMETER PreflightOnly
+    Run only phase 1 (the environment checks) and exit: nothing is deployed,
+    nothing is registered, nothing is written. Exits with a code other than 0
+    when Excel is 32-bit, so NEVEN-Setup.nsi can stop before copying the first
+    file. Everything else (an undetermined bitness, a missing WebView2 runtime)
+    exits 0.
+
+.PARAMETER RegisterOnly
+    Assume the files are already deployed in -InstallDir and do only what the
+    .exe installer does not do by itself: detect the engines and patch
+    neven-config.json, clear Excel's DisabledItems, write the OPEN<n> value that
+    loads the XLL, generate the localhost certificate of NEVEN Studio, print the
+    R, Julia, Python and Audiobook package notices, and verify the result.
+    It deploys no file and it does not register the Ribbon COM server, the Excel
+    trusted location, the Studio manifest or the directory permissions: the .exe
+    has its own sections for those four.
+
 .PARAMETER GenerarSysimage
     Opcional y avanzado. Genera la imagen de Julia (neven_julia.dll, ~1 GiB,
     5-10 minutos con PackageCompiler). NEVEN no la requiere ni la distribuye y no
@@ -47,6 +64,8 @@ param(
     [string]$DistDir    = (Join-Path $PSScriptRoot 'Dist'),
     [switch]$Silent,
     [switch]$ConfigureOnly,
+    [switch]$PreflightOnly,
+    [switch]$RegisterOnly,
     [switch]$GenerarSysimage
 )
 
@@ -161,6 +180,85 @@ function Test-PowerShellVersion {
         return $true
     }
     Write-Log "PowerShell $vStr - requires 5.1+" -Level ERROR
+    return $false
+}
+
+# Bitness de Office, por tres vias y de la mas fiable a la menos. Importa porque un Excel de
+# 32 bits registra NEVEN64.xll y nunca lo carga, sin decir por que: es el peor escenario para
+# el usuario, peor que no instalar. Solo un hallazgo POSITIVO de 32 bits detiene la
+# instalacion; si ninguna via resuelve, se informa 'no determinado' y se continua.
+function Test-ExcelBitness {
+    [OutputType([PSCustomObject])]
+    param()
+    $result = [PSCustomObject]@{ Bitness = 'unknown'; Source = 'no determinado' }
+
+    # 1. Click-to-Run declara la plataforma de toda la suite en una sola clave.
+    $c2rKey = 'HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration'
+    $platform = $null
+    if (Test-Path $c2rKey) {
+        $platform = (Get-ItemProperty -Path $c2rKey -Name 'Platform' -ErrorAction SilentlyContinue).Platform
+    }
+    if ($platform -eq 'x64' -or $platform -eq 'x86') {
+        $result.Bitness = $platform
+        $result.Source  = "ClickToRun\Configuration Platform=$platform"
+        return $result
+    }
+
+    # 2. Las instalaciones MSI escriben Bitness bajo Outlook.
+    foreach ($ver in @('16.0','15.0','14.0')) {
+        $outlookKey = "HKLM:\SOFTWARE\Microsoft\Office\$ver\Outlook"
+        if (-not (Test-Path $outlookKey)) { continue }
+        $bitness = (Get-ItemProperty -Path $outlookKey -Name 'Bitness' -ErrorAction SilentlyContinue).Bitness
+        if ($bitness -eq 'x64' -or $bitness -eq 'x86') {
+            $result.Bitness = $bitness
+            $result.Source  = "Office\$ver\Outlook Bitness=$bitness"
+            return $result
+        }
+    }
+
+    # 3. InstallRoot de Excel: un Office de 32 bits sobre un Windows de 64 solo aparece
+    #    bajo WOW6432Node. La clave nativa implica 64 bits.
+    foreach ($ver in @('16.0','15.0','14.0')) {
+        $nativeKey = "HKLM:\SOFTWARE\Microsoft\Office\$ver\Excel\InstallRoot"
+        $wowKey    = "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Office\$ver\Excel\InstallRoot"
+        if (Test-Path $nativeKey) {
+            $result.Bitness = 'x64'
+            $result.Source  = "Office\$ver\Excel\InstallRoot (clave nativa)"
+            return $result
+        }
+        if (Test-Path $wowKey) {
+            $result.Bitness = 'x86'
+            $result.Source  = "WOW6432Node\Microsoft\Office\$ver\Excel\InstallRoot sin clave nativa"
+            return $result
+        }
+    }
+
+    return $result
+}
+
+# Runtime de WebView2. Si falta, NEVEN se instala igual: solo afecta al visor, que en tiempo
+# de uso devuelve 'WebView2 not available' (Common/REPLManager.cc). Por eso avisa y continua.
+function Test-WebView2Runtime {
+    [OutputType([bool])]
+    param()
+    $clientId = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+    foreach ($base in @('HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients',
+                        'HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients',
+                        'HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients')) {
+        $key = "$base\$clientId"
+        if (-not (Test-Path $key)) { continue }
+        $pv = (Get-ItemProperty -Path $key -Name 'pv' -ErrorAction SilentlyContinue).pv
+        if ($pv -and $pv -ne '0.0.0.0') {
+            Write-Log "WebView2 runtime $pv found in $base"
+            Write-Host "   [OK] Runtime de WebView2 $pv" -ForegroundColor Green
+            return $true
+        }
+    }
+    Write-Log 'WebView2 runtime not found - the viewer will report "WebView2 not available"' -Level WARN
+    Write-Host '   [!!] El runtime de WebView2 no esta instalado. NEVEN se instala igual, pero el' -ForegroundColor Yellow
+    Write-Host '        visor HTML dira "WebView2 not available" hasta que usted lo instale desde:' -ForegroundColor Yellow
+    Write-Host '        https://developer.microsoft.com/microsoft-edge/webview2/' -ForegroundColor Yellow
+    $script:HasWarnings = $true
     return $false
 }
 
@@ -1983,14 +2081,60 @@ function New-Uninstaller {
     $lines += '    $removed += ''Desktop shortcut (NEVEN Studio)'''
     $lines += '}'
     $lines += ''
-    $lines += '# 7. Remove NEVEN_Home directory via deferred cleanup'
-    $lines += '$tempScript = Join-Path $env:TEMP ''neven-cleanup.ps1'''
-    $lines += '$cleanupLines = @('
-    $lines += '    "Start-Sleep -Seconds 2",'
-    $lines += '    "if (Test-Path ''$NEVENHome'') { Remove-Item -Path ''$NEVENHome'' -Recurse -Force -ErrorAction SilentlyContinue }",'
-    $lines += '    "Remove-Item -Path ''$tempScript'' -Force -ErrorAction SilentlyContinue"'
-    $lines += ')'
-    $lines += 'Set-Content -Path $tempScript -Value ($cleanupLines -join "`r`n") -Encoding UTF8'
+    $lines += '# 6b. NEVEN Studio localhost certificate: only the one NEVEN created'
+    $lines += '$nevenCerts = @(Get-ChildItem -Path ''Cert:\CurrentUser\Root'', ''Cert:\CurrentUser\My'' -ErrorAction SilentlyContinue |'
+    $lines += '                Where-Object { $_.FriendlyName -eq ''NEVEN Studio localhost'' -or ($_.Subject -eq ''CN=localhost'' -and $_.FriendlyName -like ''*NEVEN*'') })'
+    $lines += 'foreach ($cert in $nevenCerts) { Remove-Item -Path $cert.PSPath -Force -ErrorAction SilentlyContinue }'
+    $lines += 'if ($nevenCerts.Count -gt 0) { $removed += "NEVEN Studio localhost certificate ($($nevenCerts.Count) copies)" }'
+    $lines += ''
+    $lines += '# 7. Remove only what NEVEN installed, guided by install-manifest.json.'
+    $lines += '# The uninstall does not delete what the user created: functions\, graphics\, notebooks\,'
+    $lines += '# Audiobook-Outputs\, prompts\custom\ and neven-config.json are preserved, and the'
+    $lines += '# install directory itself is removed only if it ends up empty.'
+    $lines += '$manifestPath = Join-Path $NEVENHome ''install-manifest.json'''
+    $lines += '$preservedFiles = @(''neven-config.json'')'
+    $lines += '$preservedDirs = @(''functions'', ''graphics'', ''notebooks'', ''Audiobook-Outputs'', ''prompts\custom'')'
+    $lines += '$manifestMissing = $false'
+    $lines += 'if (-not (Test-Path -LiteralPath $manifestPath)) {'
+    $lines += '    $manifestMissing = $true'
+    $lines += '    Write-Host ''  [!!] install-manifest.json no esta en la instalacion: no se retira ningun fichero'' -ForegroundColor Yellow'
+    $lines += '    Write-Host ''       y functions\ se conserva entera. Retire a mano lo que no quiera conservar.'' -ForegroundColor Yellow'
+    $lines += '} else {'
+    $lines += '    $manifest = $null'
+    $lines += '    try { $manifest = [System.IO.File]::ReadAllText($manifestPath) | ConvertFrom-Json } catch { }'
+    $lines += '    if (-not $manifest) {'
+    $lines += '        $manifestMissing = $true'
+    $lines += '    } else {'
+    $lines += '        $deletedCount = 0'
+    $lines += '        foreach ($entry in @($manifest.files)) {'
+    $lines += '            $rel = $entry.path'
+    $lines += '            if (-not $rel) { continue }'
+    $lines += '            if ($preservedFiles -contains $rel) { continue }'
+    $lines += '            $full = Join-Path $NEVENHome $rel'
+    $lines += '            if (-not (Test-Path -LiteralPath $full)) { continue }'
+    $lines += '            Remove-Item -LiteralPath $full -Force -ErrorAction SilentlyContinue'
+    $lines += '            if (-not (Test-Path -LiteralPath $full)) { $deletedCount++ }'
+    $lines += '        }'
+    $lines += '        $dirs = @(Get-ChildItem -LiteralPath $NEVENHome -Recurse -Directory -Force -ErrorAction SilentlyContinue | Sort-Object { $_.FullName.Length } -Descending)'
+    $lines += '        foreach ($dir in $dirs) {'
+    $lines += '            $relDir = $dir.FullName.Substring($NEVENHome.Length).TrimStart(''\'')'
+    $lines += '            $isUserDir = $false'
+    $lines += '            foreach ($keep in $preservedDirs) {'
+    $lines += '                if ($relDir -eq $keep -or $relDir -like "$keep\*") { $isUserDir = $true }'
+    $lines += '            }'
+    $lines += '            if ($isUserDir) { continue }'
+    $lines += '            if (@(Get-ChildItem -LiteralPath $dir.FullName -Force -ErrorAction SilentlyContinue).Count -eq 0) {'
+    $lines += '                Remove-Item -LiteralPath $dir.FullName -Force -ErrorAction SilentlyContinue'
+    $lines += '            }'
+    $lines += '        }'
+    $lines += '        $removed += "$deletedCount files listed in install-manifest.json"'
+    $lines += '    }'
+    $lines += '}'
+    $lines += '$installDirRemoved = $false'
+    $lines += 'if ((Test-Path -LiteralPath $NEVENHome) -and (@(Get-ChildItem -LiteralPath $NEVENHome -Force -ErrorAction SilentlyContinue).Count -eq 0)) {'
+    $lines += '    Remove-Item -LiteralPath $NEVENHome -Force -ErrorAction SilentlyContinue'
+    $lines += '    $installDirRemoved = -not (Test-Path -LiteralPath $NEVENHome)'
+    $lines += '}'
     $lines += ''
     $lines += '# Summary'
     $lines += 'Write-Host '''''
@@ -2000,19 +2144,22 @@ function New-Uninstaller {
     $lines += 'foreach ($item in $removed) {'
     $lines += '    Write-Host "   [OK] Removed: $item" -ForegroundColor Green'
     $lines += '}'
-    $lines += 'if ($IsElevated) {'
-    $lines += '    Write-Host "   [OK] NEVEN directory will be removed: $NEVENHome" -ForegroundColor Green'
+    $lines += 'if ($installDirRemoved) {'
+    $lines += '    Write-Host "   [OK] $NEVENHome quedo vacia y se elimino" -ForegroundColor Green'
+    $lines += '} elseif ($manifestMissing) {'
+    $lines += '    Write-Host "   [!!] No se retiro ningun fichero de $NEVENHome (falta install-manifest.json)" -ForegroundColor Yellow'
     $lines += '} else {'
-    $lines += '    Write-Host "   [!!] Se intentara borrar $NEVENHome, pero sin elevacion los ficheros" -ForegroundColor Yellow'
-    $lines += '    Write-Host ''        endurecidos se quedaran. Compruebelo despues y, si siguen ahi,'' -ForegroundColor Yellow'
-    $lines += '    Write-Host ''        ejecute este desinstalador como administrador.'' -ForegroundColor Yellow'
+    $lines += '    Write-Host "   [OK] Se conserva $NEVENHome con lo que usted creo: functions, graphics," -ForegroundColor Green'
+    $lines += '    Write-Host ''        notebooks, Audiobook-Outputs, prompts\custom y neven-config.json'' -ForegroundColor Green'
+    $lines += '}'
+    $lines += 'if (-not $IsElevated) {'
+    $lines += '    Write-Host ''   [!!] Sin elevacion, los ficheros endurecidos pueden seguir ahi: compruebelo y,'' -ForegroundColor Yellow'
+    $lines += '    Write-Host ''        si es asi, ejecute este desinstalador como administrador.'' -ForegroundColor Yellow'
     $lines += '}'
     $lines += 'Write-Host '''''
     $lines += 'Write-Host ''  NEVEN has been uninstalled.'' -ForegroundColor White'
     $lines += 'Write-Host '''''
     $lines += ''
-    $lines += '# Launch deferred cleanup and exit'
-    $lines += 'Start-Process -FilePath ''powershell.exe'' -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$tempScript`"" -WindowStyle Hidden'
     $lines += 'exit 0'
 
     try {
@@ -2272,6 +2419,37 @@ if (-not (Test-PowerShellVersion)) {
     Exit-Installer 1
 }
 
+$excelBitness = Test-ExcelBitness
+if ($excelBitness.Bitness -eq 'x86') {
+    Write-Log "Office is 32-bit ($($excelBitness.Source)) - NEVEN64.xll would be registered and never load" -Level ERROR
+    Write-Host ''
+    Write-Host '  ERROR: Microsoft Office es de 32 bits en este equipo.' -ForegroundColor Red
+    Write-Host "  Detectado por: $($excelBitness.Source)" -ForegroundColor Red
+    Write-Host '  NEVEN64.xll es un complemento de 64 bits: Excel lo registraria y nunca lo' -ForegroundColor Red
+    Write-Host '  cargaria, sin decirle por que. Por eso la instalacion se detiene aqui en vez' -ForegroundColor Red
+    Write-Host '  de dejarle un complemento que no funciona.' -ForegroundColor Red
+    Write-Host '  Para usar NEVEN, reinstale Microsoft Office en su version de 64 bits.' -ForegroundColor Red
+    Write-Host ''
+    Exit-Installer 1
+}
+if ($excelBitness.Bitness -eq 'x64') {
+    Write-Log "Office 64-bit ($($excelBitness.Source)) - OK"
+    Write-Host "   [OK] Office de 64 bits ($($excelBitness.Source))" -ForegroundColor Green
+} else {
+    Write-Log 'Office bitness could not be determined - continuing' -Level WARN
+    Write-Host '   [!!] No se pudo determinar si Office es de 32 o de 64 bits; la instalacion continua.' -ForegroundColor Yellow
+}
+
+Test-WebView2Runtime | Out-Null
+
+# --- Preflight-only mode: solo la fase 1, para que el .exe pueda detenerse antes de
+#     copiar el primer fichero. Un Excel de 32 bits ya salio arriba con codigo 1. ---
+if ($PreflightOnly) {
+    Write-Host '  Mode: -PreflightOnly (solo las comprobaciones de entorno)' -ForegroundColor White
+    Write-Log 'PreflightOnly: environment checks done, nothing deployed or registered'
+    Exit-Installer 0
+}
+
 # --- Configure-only mode: re-detect engines and patch the config, nothing else ---
 if ($ConfigureOnly) {
     Write-Host '  Mode: -ConfigureOnly (engine detection and config patching only)' -ForegroundColor White
@@ -2304,6 +2482,110 @@ if ($ConfigureOnly) {
     Show-EngineSummary -RInfo $rInfo -JuliaInfo $juliaInfo -PythonInfo $pythonInfo
     Write-Log 'ConfigureOnly: configuration updated, nothing deployed or registered'
     Write-Host '  Restart Excel for the new engine configuration to take effect.' -ForegroundColor Cyan
+    Exit-Installer 0
+}
+
+# --- Register-only mode: los ficheros ya estan desplegados (los copio el .exe de NSIS) ---
+# DELIMITACION DEL MODO. El .exe no reimplementa la logica del instalador: delega aqui. Este
+# modo hace exactamente lo que al .exe le faltaba y este script ya sabe hacer: deteccion de
+# motores y parcheo de neven-config.json, limpieza de DisabledItems de Excel, el valor OPEN<n>
+# del XLL, el certificado de localhost de NEVEN Studio, los cuatro avisos de paquetes y la
+# verificacion final, todo al install.log de -InstallDir.
+# NO despliega ficheros, NO registra el COM del Ribbon, NO escribe la ubicacion de confianza de
+# Excel, NO registra el manifiesto de NEVEN Studio y NO toca los permisos del directorio: esas
+# cinco cosas las hacen las secciones propias de NEVEN-Setup.nsi y duplicarlas solo anadiria
+# riesgo de dejarlas a medias dos veces.
+if ($RegisterOnly) {
+    Write-Host '  Mode: -RegisterOnly (engine detection, config patching and registration)' -ForegroundColor White
+    $regCfgPath = Join-Path $InstallDir 'neven-config.json'
+    if (-not (Test-Path $regCfgPath)) {
+        Write-Host "  ERROR: config file not found: $regCfgPath" -ForegroundColor Red
+        Write-Host '  -RegisterOnly assumes the files are already deployed in -InstallDir.' -ForegroundColor Red
+        Exit-Installer 1
+    }
+    $regLogPath = Join-Path $InstallDir 'install.log'
+    if (Test-Path $regLogPath) {
+        $script:LogFile = $regLogPath
+    } else {
+        Initialize-LogFile -Path $regLogPath
+    }
+    Write-Log 'RegisterOnly: files already deployed by the .exe; detecting engines and registering'
+
+    $rInfo        = Find-R
+    $juliaInfo    = Find-Julia
+    $pythonInfo   = Find-Python
+    $lmStudioInfo = Find-LMStudio
+    $excelVers    = Find-ExcelVersions
+    $existingInst = Find-ExistingInstall -TargetPath $InstallDir
+
+    Show-PreflightSummary -RInfoRef ([ref]$rInfo) -JuliaInfoRef ([ref]$juliaInfo) -PythonInfoRef ([ref]$pythonInfo) `
+                          -ExcelVersions $excelVers -ExistingInstall $existingInst
+
+    # La deteccion manda: el .exe acaba de escribir el neven-config.json de la plantilla.
+    Update-NEVENConfig -ConfigPath $regCfgPath -InstallDir $InstallDir -RInfo $rInfo -JuliaInfo $juliaInfo `
+                       -PythonInfo $pythonInfo -LMStudioInfo $lmStudioInfo -IsUpdate $false
+    Show-EngineSummary -RInfo $rInfo -JuliaInfo $juliaInfo -PythonInfo $pythonInfo
+
+    # Excel bloquea un complemento que fallo al cargar: sin limpiar DisabledItems, el XLL
+    # recien registrado no se vuelve a intentar.
+    foreach ($ver in @('15.0','16.0')) {
+        $regResiliencyKey = "HKCU:\Software\Microsoft\Office\$ver\Excel\Resiliency\DisabledItems"
+        if (Test-Path $regResiliencyKey) {
+            Remove-Item $regResiliencyKey -Force -ErrorAction SilentlyContinue
+            Write-Log "Cleared Excel DisabledItems for version $ver"
+            Write-Host '   [OK] Cleared previously disabled add-ins' -ForegroundColor Green
+        }
+    }
+
+    # El valor OPEN<n> = /R "<xll>" es lo que hace que Excel cargue NEVEN. Es justo lo que el
+    # .exe no escribia: el complemento quedaba copiado y Excel nunca lo abria.
+    $regXllPath = Join-Path $InstallDir 'NEVEN64.xll'
+    if (-not (Test-Path $regXllPath)) {
+        Write-Log "NEVEN64.xll not found in $InstallDir - XLL registration skipped" -Level WARN
+        $script:HasWarnings = $true
+    } elseif ($excelVers.Count -eq 0) {
+        Write-Log 'No Excel versions detected - skipping XLL registration' -Level WARN
+        $script:HasWarnings = $true
+    } else {
+        Register-XLL -XllPath $regXllPath -ExcelVersions $excelVers | Out-Null
+    }
+
+    # Certificado de localhost de NEVEN Studio (HTTPS del TaskPane), el otro hueco del .exe.
+    Install-TaskPaneCert -TargetDir $InstallDir
+
+    # NEVEN no instala paquetes de R, Julia ni Python: solo informa.
+    if ($rInfo.Found) {
+        Write-RPackagesNotice
+    } else {
+        Write-Log 'R not available - no R package notice'
+    }
+    if ($juliaInfo.Found -and $juliaInfo.Adequate) {
+        Write-JuliaPackagesNotice
+    } else {
+        Write-Log 'Julia not available - no Julia package notice'
+    }
+    if ($pythonInfo.Found -and $pythonInfo.Adequate) {
+        $regPythonExe = Join-Path $pythonInfo.Path 'python.exe'
+        if (-not (Test-Path $regPythonExe)) {
+            $regPythonExe = (Get-Command python -ErrorAction SilentlyContinue).Source
+        }
+        if ($regPythonExe -and (Test-Path $regPythonExe)) {
+            Write-PythonPackagesNotice -PythonExePath $regPythonExe
+            Write-AudiobookNotice -PythonExePath $regPythonExe
+        }
+    } else {
+        Write-Log 'Python not available - no Python package notice'
+        Write-Log 'Python not available - no Audiobook notice'
+    }
+
+    $regVerification = Test-Installation -TargetDir $InstallDir -ExcelVersions $excelVers `
+                                         -RInfo $rInfo -JuliaInfo $juliaInfo -PythonInfo $pythonInfo
+    Show-InstallationResult -VerificationResult $regVerification -TargetDir $InstallDir -LogPath $regLogPath `
+                            -RInfo $rInfo -JuliaInfo $juliaInfo -PythonInfo $pythonInfo
+
+    Close-LogFile
+    Write-Host "  Log file: $regLogPath" -ForegroundColor Gray
+    Write-Host '  Reinicie Excel para que NEVEN se cargue.' -ForegroundColor Cyan
     Exit-Installer 0
 }
 

@@ -16,7 +16,10 @@
     - User scripts (optional, with prompt)
     - Quarto junction (if present)
     - Desktop shortcut
-    - NEVEN_Home directory
+    - The localhost certificate of NEVEN Studio
+    - The files listed in install-manifest.json. What the user created is kept:
+      functions\, graphics\, notebooks\, Audiobook-Outputs\, prompts\custom\ and
+      neven-config.json. NEVEN_Home itself is removed only if it ends up empty.
 
 .PARAMETER Silent
     Run without interactive prompts. Deletes everything except user scripts.
@@ -189,33 +192,108 @@ if (Test-Path $shortcutPath) {
     $removed += 'Desktop shortcut'
 }
 
+# 6b. NEVEN Studio localhost certificate
+# Install-NEVEN.ps1 creates it with FriendlyName 'NEVEN Studio localhost' in
+# Cert:\CurrentUser\My and copies it to Cert:\CurrentUser\Root. It is looked up by that
+# exact name: no other localhost certificate of the user is touched.
+$nevenCerts = @(Get-ChildItem -Path 'Cert:\CurrentUser\Root', 'Cert:\CurrentUser\My' -ErrorAction SilentlyContinue |
+                Where-Object { $_.FriendlyName -eq 'NEVEN Studio localhost' -or
+                               ($_.Subject -eq 'CN=localhost' -and $_.FriendlyName -like '*NEVEN*') })
+foreach ($cert in $nevenCerts) {
+    Remove-Item -Path $cert.PSPath -Force -ErrorAction SilentlyContinue
+}
+if ($nevenCerts.Count -gt 0) {
+    $removed += "NEVEN Studio localhost certificate ($($nevenCerts.Count) copies)"
+}
+
 # 7. Kill any remaining child processes before directory removal
 $childProcesses = @('ControlR', 'ControlJulia', 'ControlPython', 'msedgewebview2')
 foreach ($proc in $childProcesses) {
     Stop-Process -Name $proc -Force -ErrorAction SilentlyContinue
 }
 
-# 8. Remove NEVEN_Home directory
-# Since this script may run from inside NEVEN_Home, we spawn a cleanup process
-$tempScript = Join-Path $env:TEMP 'neven-cleanup.ps1'
-$cleanupCode = @"
-Start-Sleep -Seconds 3
-`$maxRetries = 5
-for (`$i = 0; `$i -lt `$maxRetries; `$i++) {
-    if (Test-Path '$NEVENHome') {
-        try {
-            Remove-Item -Path '$NEVENHome' -Recurse -Force -ErrorAction Stop
-            break
-        } catch {
-            Start-Sleep -Seconds 2
-        }
+# 8. Retirar solo lo que instalo NEVEN, guiado por install-manifest.json
+# La desinstalacion NO borra lo que creo el usuario (decision del autor, 31-12), asi que
+# $NEVENHome ya no se borra entero: se retiran unicamente las rutas que figuran en el
+# manifiesto que escribio el empaquetado (ruta relativa y SHA-256 de cada fichero que el
+# instalador copia), y la carpeta de instalacion se elimina solo si queda vacia. Lo que el
+# usuario puso en functions\, graphics\, notebooks\, Audiobook-Outputs\ o prompts\custom\
+# no figura en el manifiesto y por eso sobrevive; neven-config.json si figura, y se excluye
+# a proposito porque su contenido (perfiles de IA, conexiones) es del usuario.
+$manifestPath    = Join-Path $NEVENHome 'install-manifest.json'
+$preservedFiles  = @('neven-config.json')
+$preservedDirs   = @('functions', 'graphics', 'notebooks', 'Audiobook-Outputs', 'prompts\custom')
+$manifestMissing = $false
+
+if (-not (Test-Path -LiteralPath $NEVENHome)) {
+    Write-Host "  $NEVENHome no existe: no hay ficheros que retirar." -ForegroundColor White
+} elseif (-not (Test-Path -LiteralPath $manifestPath)) {
+    $manifestMissing = $true
+    Write-Host '  [!!] install-manifest.json no esta en la instalacion: no hay forma de saber que' -ForegroundColor Yellow
+    Write-Host '       ficheros instalo NEVEN y cuales creo usted, asi que no se borra ninguno y' -ForegroundColor Yellow
+    Write-Host "       functions\ se conserva entera. Revise $NEVENHome y retire a mano lo que no" -ForegroundColor Yellow
+    Write-Host '       quiera conservar.' -ForegroundColor Yellow
+} else {
+    $manifest = $null
+    try {
+        $manifest = [System.IO.File]::ReadAllText($manifestPath) | ConvertFrom-Json
+    } catch {
+        Write-Host "  Warning: install-manifest.json no es un JSON valido: $_" -ForegroundColor Yellow
+    }
+    if (-not $manifest) {
+        $manifestMissing = $true
     } else {
-        break
+        $deletedCount = 0
+        $failedPaths  = @()
+        foreach ($entry in @($manifest.files)) {
+            $rel = $entry.path
+            if (-not $rel) { continue }
+            if ($preservedFiles -contains $rel) { continue }
+            $full = Join-Path $NEVENHome $rel
+            if (-not (Test-Path -LiteralPath $full)) { continue }
+            try {
+                Remove-Item -LiteralPath $full -Force -ErrorAction Stop
+                $deletedCount++
+            } catch {
+                $failedPaths += $rel
+            }
+        }
+        # Carpetas que quedaron vacias, de la mas profunda a la menos. Las del usuario no se
+        # tocan aunque esten vacias: si el usuario vacio su carpeta, la carpeta sigue siendo suya.
+        $dirs = @(Get-ChildItem -LiteralPath $NEVENHome -Recurse -Directory -Force -ErrorAction SilentlyContinue |
+                  Sort-Object { $_.FullName.Length } -Descending)
+        foreach ($dir in $dirs) {
+            $relDir = $dir.FullName.Substring($NEVENHome.Length).TrimStart('\')
+            $isUserDir = $false
+            foreach ($keep in $preservedDirs) {
+                if ($relDir -eq $keep -or $relDir -like "$keep\*") { $isUserDir = $true }
+            }
+            if ($isUserDir) { continue }
+            $contents = @(Get-ChildItem -LiteralPath $dir.FullName -Force -ErrorAction SilentlyContinue)
+            if ($contents.Count -eq 0) {
+                Remove-Item -LiteralPath $dir.FullName -Force -ErrorAction SilentlyContinue
+            }
+        }
+        $removed += "$deletedCount files listed in install-manifest.json"
+        if ($failedPaths.Count -gt 0) {
+            Write-Host "  [!!] $($failedPaths.Count) fichero(s) no se pudieron borrar; los primeros:" -ForegroundColor Yellow
+            Write-Host "       $(($failedPaths | Select-Object -First 5) -join ', ')" -ForegroundColor Yellow
+            if (-not $script:IsElevated) {
+                Write-Host '       Vuelva a ejecutar este desinstalador desde PowerShell como administrador.' -ForegroundColor Yellow
+            }
+        }
     }
 }
-Remove-Item -Path '$tempScript' -Force -ErrorAction SilentlyContinue
-"@
-Set-Content -Path $tempScript -Value $cleanupCode -Encoding UTF8
+
+# 9. La carpeta de instalacion, unicamente si quedo vacia
+$installDirRemoved = $false
+if (Test-Path -LiteralPath $NEVENHome) {
+    $leftovers = @(Get-ChildItem -LiteralPath $NEVENHome -Force -ErrorAction SilentlyContinue)
+    if ($leftovers.Count -eq 0) {
+        Remove-Item -LiteralPath $NEVENHome -Force -ErrorAction SilentlyContinue
+        $installDirRemoved = -not (Test-Path -LiteralPath $NEVENHome)
+    }
+}
 
 # Summary
 Write-Host ''
@@ -225,17 +303,16 @@ Write-Host '  ============================================' -ForegroundColor Gre
 foreach ($item in $removed) {
     Write-Host "   [OK] Removed: $item" -ForegroundColor Green
 }
-if ($script:IsElevated) {
-    Write-Host "   [OK] NEVEN directory will be removed: $NEVENHome" -ForegroundColor Green
+if ($installDirRemoved) {
+    Write-Host "   [OK] $NEVENHome quedo vacia y se elimino" -ForegroundColor Green
+} elseif ($manifestMissing) {
+    Write-Host "   [!!] No se retiro ningun fichero de $NEVENHome (falta install-manifest.json)" -ForegroundColor Yellow
 } else {
-    Write-Host "   [!!] Se intentara borrar $NEVENHome, pero sin elevacion los ficheros" -ForegroundColor Yellow
-    Write-Host '        endurecidos se quedaran. Compruebelo despues y, si siguen ahi,' -ForegroundColor Yellow
-    Write-Host '        ejecute este desinstalador como administrador.' -ForegroundColor Yellow
+    Write-Host "   [OK] Se conserva $NEVENHome con lo que usted creo: functions, graphics," -ForegroundColor Green
+    Write-Host '        notebooks, Audiobook-Outputs, prompts\custom y neven-config.json' -ForegroundColor Green
 }
 Write-Host ''
 Write-Host '  NEVEN has been uninstalled.' -ForegroundColor White
 Write-Host ''
 
-# Launch deferred cleanup and exit
-Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$tempScript`"" -WindowStyle Hidden
 exit 0

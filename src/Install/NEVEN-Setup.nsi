@@ -52,7 +52,7 @@ VIAddVersionKey "LegalCopyright" "Copyright (C) 2026 ${PUBLISHER}"
 !define MUI_FINISHPAGE_TEXT "NEVEN ${VERSION} se ha instalado correctamente.$\r$\n$\r$\nPara comenzar:$\r$\n1. Abra Microsoft Excel$\r$\n2. La pestana NEVEN aparecera en el Ribbon$\r$\n3. El boton Motores le muestra que motores se detectaron y los enlaces oficiales de los que falten$\r$\n$\r$\nSi instala R, Julia o Python despues, activelos en NEVEN Studio > Settings > Motores y reinicie Excel.$\r$\n$\r$\nPara usar NEVEN Studio (TaskPane integrado):$\r$\n1. Vaya a Insertar > Complementos > Mis complementos$\r$\n2. Seleccione NEVEN Studio"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\NEVEN Studio.vbs"
 !define MUI_FINISHPAGE_RUN_TEXT "Iniciar servidor NEVEN Studio"
-!define MUI_FINISHPAGE_SHOWREADME "$INSTDIR\docs\README.md"
+!define MUI_FINISHPAGE_SHOWREADME "$INSTDIR\docs\neven-docs.html"
 !define MUI_FINISHPAGE_SHOWREADME_TEXT "Ver documentacion"
 
 ; ============================================================
@@ -82,7 +82,24 @@ VIAddVersionKey "LegalCopyright" "Copyright (C) 2026 ${PUBLISHER}"
 
 Section "NEVEN Core" SecCore
     SectionIn RO  ; Required section
-    
+
+    ; Comprobaciones de entorno antes de crear el directorio y de copiar nada. El .exe no
+    ; reimplementa la logica: delega en Install-NEVEN.ps1 -PreflightOnly, que devuelve
+    ; distinto de 0 SOLO si Office es de 32 bits. Ese caso es el peor para el usuario:
+    ; NEVEN64.xll se registraria y Excel nunca lo cargaria, sin decir por que. Un runtime de
+    ; WebView2 ausente solo afecta al visor, asi que avisa y devuelve 0.
+    ; El script corre desde $PLUGINSDIR, escribible solo por este proceso (INV-INS-05).
+    InitPluginsDir
+    File "/oname=$PLUGINSDIR\Install-NEVEN.ps1" "Install-NEVEN.ps1"
+
+    DetailPrint "Comprobando el entorno (Office de 64 bits, runtime de WebView2)..."
+    nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\Install-NEVEN.ps1" -PreflightOnly -Silent'
+    Pop $0
+    DetailPrint "Comprobaciones de entorno: codigo $0"
+    StrCmp $0 "0" preflight_done 0
+    Abort "NEVEN no se puede instalar en este equipo: las comprobaciones de entorno no se superaron (codigo $0).$\r$\n$\r$\nLa causa habitual es que Microsoft Office sea de 32 bits. NEVEN64.xll es un complemento de 64 bits: Excel lo registraria y nunca lo cargaria, sin decirle por que, asi que la instalacion se detiene aqui y todavia no se ha copiado nada.$\r$\n$\r$\nEl motivo exacto esta en la ventana de detalles de esta instalacion. Si Office es de 32 bits, reinstalelo en su version de 64 bits."
+preflight_done:
+
     SetOutPath "$INSTDIR"
 
     ; Sondeo de permisos antes de copiar el primer fichero. El directorio por
@@ -117,6 +134,14 @@ permissions_probe_done:
     File "Dist\ControlPython.exe"
     
     ; Configuration files
+    ; Una reinstalacion no puede perder lo que el usuario configuro (ai_profiles,
+    ; db_connections): la configuracion existente se conserva como neven-config.json.bak
+    ; antes de sobrescribirla, igual que hace Install-NEVENFiles en el instalador .ps1.
+    IfFileExists "$INSTDIR\neven-config.json" 0 config_backup_done
+    Delete "$INSTDIR\neven-config.json.bak"
+    Rename "$INSTDIR\neven-config.json" "$INSTDIR\neven-config.json.bak"
+    DetailPrint "Configuracion anterior conservada en neven-config.json.bak"
+config_backup_done:
     File "Dist\neven-config.json"
     File "Dist\neven-languages.json"
     File "Dist\packages-manifest.json"
@@ -129,9 +154,10 @@ permissions_probe_done:
     ; El registro por usuario lo hace la seccion "Registro Office Add-in".
     File "Dist\manifest.xml"
     
-    ; Engine detection script, para que el usuario pueda volver a correr
-    ; -ConfigureOnly mas adelante. La deteccion de esta instalacion NO usa
-    ; esta copia: ver la seccion de deteccion al final.
+    ; El instalador .ps1 se despliega para que el usuario pueda volver a correr
+    ; -ConfigureOnly (redetectar motores) o -RegisterOnly (rehacer el registro)
+    ; mas adelante. El registro de esta instalacion NO usa esta copia: ver la
+    ; seccion de registro al final.
     File "Install-NEVEN.ps1"
 
     ; El script de permisos se despliega para que el usuario pueda auditar la
@@ -243,9 +269,14 @@ permissions_probe_done:
     WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\NEVEN" \
                       "EstimatedSize" "$0"
 
-    ; Detect the engines and write the result into neven-config.json.
-    ; -ConfigureOnly only detects and patches: it deploys nothing, registers
-    ; nothing and never runs a third-party installer.
+    ; Registro y deteccion de motores. El .exe no reimplementa la logica del instalador:
+    ; delega en Install-NEVEN.ps1 -RegisterOnly, que asume los ficheros ya copiados y hace
+    ; lo que a esta seccion le faltaba: detectar los motores y parchear neven-config.json,
+    ; limpiar los DisabledItems de Excel, escribir el valor OPEN<n> que hace que Excel
+    ; cargue el XLL, generar el certificado de localhost de NEVEN Studio y avisar de los
+    ; paquetes que instala el usuario. No despliega ficheros y no duplica el registro del
+    ; COM del Ribbon, la ubicacion de confianza ni el manifiesto de Studio: de eso se
+    ; ocupan las secciones siguientes, y duplicarlo solo anadiria riesgo.
     ;
     ; El script se ejecuta desde $PLUGINSDIR y con la ruta absoluta de
     ; powershell.exe: este instalador corre elevado (RequestExecutionLevel
@@ -255,21 +286,21 @@ permissions_probe_done:
     InitPluginsDir
     File "/oname=$PLUGINSDIR\Install-NEVEN.ps1" "Install-NEVEN.ps1"
 
-    DetailPrint "Detectando motores (R, Julia, Python)..."
-    nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\Install-NEVEN.ps1" -ConfigureOnly -Silent -InstallDir "$INSTDIR"'
+    DetailPrint "Registrando NEVEN en Excel y detectando motores (R, Julia, Python)..."
+    nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\Install-NEVEN.ps1" -RegisterOnly -Silent -InstallDir "$INSTDIR"'
     Pop $0
-    DetailPrint "Deteccion de motores: codigo $0"
+    DetailPrint "Registro en Excel y deteccion de motores: codigo $0"
     Delete "$PLUGINSDIR\Install-NEVEN.ps1"
 
-    ; Una deteccion fallida deja neven-config.json con los valores de la
-    ; plantilla, y entonces el producto informa como desactivado un motor que
-    ; el usuario quizas tiene instalado. No se puede anunciar la instalacion
-    ; como correcta sin decirlo: el DetailPrint de arriba vive en la ventana
-    ; de detalles, que esta colapsada por defecto.
+    ; Si este paso falla, NEVEN queda copiado pero sin activar: el valor OPEN de Excel es
+    ; lo que hace que el complemento se cargue, y neven-config.json se queda con los
+    ; valores de la plantilla, de modo que un motor instalado puede aparecer como
+    ; desactivado. No se puede anunciar la instalacion como correcta sin decirlo: el
+    ; DetailPrint de arriba vive en la ventana de detalles, colapsada por defecto.
     StrCmp $0 "0" engine_detection_done 0
-    DetailPrint "La deteccion de motores no se completo: neven-config.json conserva los valores de la plantilla"
+    DetailPrint "El registro no se completo: NEVEN puede no cargarse en Excel y neven-config.json conserva los valores de la plantilla"
     IfSilent engine_detection_done 0
-    MessageBox MB_OK|MB_ICONEXCLAMATION "No se pudo detectar R, Julia ni Python (codigo $0).$\r$\n$\r$\nNEVEN quedo instalado, pero neven-config.json conserva los valores de la plantilla: un motor que usted tenga instalado puede aparecer como desactivado.$\r$\n$\r$\nPara redetectar, ejecute en PowerShell:$\r$\n    $INSTDIR\Install-NEVEN.ps1 -ConfigureOnly$\r$\n$\r$\nSi instalo NEVEN en una carpeta donde su usuario no puede escribir, abra PowerShell como administrador.$\r$\n$\r$\nTambien puede activarlos en NEVEN Studio > Settings > Motores. En ambos casos reinicie Excel."
+    MessageBox MB_OK|MB_ICONEXCLAMATION "El registro de NEVEN en Excel no se completo (codigo $0).$\r$\n$\r$\nLos ficheros estan copiados, pero Excel puede no cargar el complemento y neven-config.json conserva los valores de la plantilla: un motor que usted tenga instalado puede aparecer como desactivado.$\r$\n$\r$\nPara rehacer el registro y la deteccion, ejecute en PowerShell:$\r$\n    $INSTDIR\Install-NEVEN.ps1 -RegisterOnly$\r$\n$\r$\nSi instalo NEVEN en una carpeta donde su usuario no puede escribir, abra PowerShell como administrador.$\r$\n$\r$\nTambien puede activar los motores en NEVEN Studio > Settings > Motores. En ambos casos reinicie Excel."
 engine_detection_done:
 
     ; Aplicacion de los permisos, al final de la seccion: ya no queda nada por
@@ -352,7 +383,7 @@ Section "Accesos directos" SecShortcuts
     CreateDirectory "$SMPROGRAMS\NEVEN"
     CreateShortcut "$SMPROGRAMS\NEVEN\NEVEN Studio.lnk" "$INSTDIR\NEVEN Studio.vbs" \
                    "" "$INSTDIR\NEVEN_studio.ico"
-    CreateShortcut "$SMPROGRAMS\NEVEN\Documentacion.lnk" "$INSTDIR\docs\README.md"
+    CreateShortcut "$SMPROGRAMS\NEVEN\Documentacion.lnk" "$INSTDIR\docs\neven-docs.html"
     CreateShortcut "$SMPROGRAMS\NEVEN\Desinstalar NEVEN.lnk" "$INSTDIR\Uninstall-NEVEN.exe"
     
     ; Desktop (optional)
@@ -386,6 +417,17 @@ Section "Uninstall"
     DetailPrint "El registro de NEVEN Studio en Office no se pudo limpiar del todo (codigo $0)"
 taskpane_unregister_done:
 
+    ; Certificado de localhost de NEVEN Studio, el que genera Install-NEVEN.ps1 (FriendlyName
+    ; "NEVEN Studio localhost"). Se busca por ese nombre exacto: ningun otro certificado de
+    ; localhost que el usuario tenga en su almacen se toca.
+    DetailPrint "Retirando el certificado de NEVEN Studio..."
+    nsExec::ExecToLog `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -Command "Get-ChildItem -Path Cert:\CurrentUser\Root,Cert:\CurrentUser\My -ErrorAction SilentlyContinue | Where-Object FriendlyName -eq 'NEVEN Studio localhost' | Remove-Item -Force -ErrorAction SilentlyContinue"`
+    Pop $0
+    DetailPrint "Retirada del certificado de NEVEN Studio: codigo $0"
+    StrCmp $0 "0" cert_removal_done 0
+    DetailPrint "El certificado 'NEVEN Studio localhost' no se pudo retirar (codigo $0); puede quitarlo usted desde certmgr.msc"
+cert_removal_done:
+
     ; Remove registry entries
     DeleteRegKey HKCU "Software\NEVEN"
     DeleteRegKey HKCU "Software\Microsoft\Office\Excel\Addins\NEVENRibbon.Connect"
@@ -402,10 +444,12 @@ taskpane_unregister_done:
     Delete "$INSTDIR\ControlR.exe"
     Delete "$INSTDIR\ControlJulia.exe"
     Delete "$INSTDIR\ControlPython.exe"
-    Delete "$INSTDIR\neven-config.json"
     Delete "$INSTDIR\neven-languages.json"
     Delete "$INSTDIR\packages-manifest.json"
     Delete "$INSTDIR\install-manifest.json"
+    ; neven-config.json NO se borra: la configuracion es del usuario (perfiles de IA,
+    ; conexiones a bases de datos) y la decision del autor la incluye entre lo que la
+    ; desinstalacion conserva, igual que functions\, graphics\ y notebooks\.
     Delete "$INSTDIR\Test-CleanInstall.ps1"
     Delete "$INSTDIR\NEVEN-SIM.xll"
     Delete "$INSTDIR\neven-sim-config.json"
@@ -423,7 +467,12 @@ taskpane_unregister_done:
     RMDir /r "$INSTDIR\docs"
     RMDir /r "$INSTDIR\examples"
     RMDir /r "$INSTDIR\ontology"
-    RMDir /r "$INSTDIR\prompts"
+    ; Prompts: se retiran los que entrego NEVEN (los .txt y prompts_config.json) y la
+    ; carpeta solo se quita si queda vacia, de modo que prompts\custom, que es del
+    ; usuario, sobrevive a la desinstalacion.
+    Delete "$INSTDIR\prompts\*.txt"
+    Delete "$INSTDIR\prompts\prompts_config.json"
+    RMDir "$INSTDIR\prompts"
     RMDir /r "$INSTDIR\libreria"
     ; Solo los SKILLS que instalo NEVEN; skills\ se quita unicamente si queda vacia (puede tener skills del usuario).
     RMDir /r "$INSTDIR\skills\neven-crear-funcion"
@@ -475,7 +524,7 @@ FunctionEnd
 
 Function un.onInit
     MessageBox MB_YESNO|MB_ICONQUESTION \
-        "Esta seguro que desea desinstalar NEVEN?$\r$\n$\r$\nNota: Sus archivos personales en C:\NEVEN\functions y C:\NEVEN\notebooks se conservaran." \
+        "Esta seguro que desea desinstalar NEVEN?$\r$\n$\r$\nNota: no se borra lo que usted creo. Se conservan functions, graphics, notebooks, Audiobook-Outputs, prompts\custom y su configuracion (neven-config.json)." \
         IDYES +2
     Abort
 FunctionEnd
