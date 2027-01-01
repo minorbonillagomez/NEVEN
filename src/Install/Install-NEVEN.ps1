@@ -2630,6 +2630,7 @@ if ($RegisterOnly) {
     # El valor OPEN<n> = /R "<xll>" es lo que hace que Excel cargue NEVEN. Es justo lo que el
     # .exe no escribia: el complemento quedaba copiado y Excel nunca lo abria.
     $regXllPath = Join-Path $InstallDir 'NEVEN64.xll'
+    $regOk = $false
     if (-not (Test-Path $regXllPath)) {
         Write-Log "NEVEN64.xll not found in $InstallDir - XLL registration skipped" -Level WARN
         $script:HasWarnings = $true
@@ -2637,7 +2638,7 @@ if ($RegisterOnly) {
         Write-Log 'No Excel versions detected - skipping XLL registration' -Level WARN
         $script:HasWarnings = $true
     } else {
-        Register-XLL -XllPath $regXllPath -ExcelVersions $excelVers | Out-Null
+        $regOk = (@(Register-XLL -XllPath $regXllPath -ExcelVersions $excelVers) | Select-Object -Last 1) -eq $true
     }
 
     # Certificado de localhost de NEVEN Studio (HTTPS del TaskPane), el otro hueco del .exe.
@@ -2675,6 +2676,17 @@ if ($RegisterOnly) {
 
     Close-LogFile
     Write-Host "  Log file: $regLogPath" -ForegroundColor Gray
+    # El codigo de salida es lo unico que mira el .exe (NEVEN-Setup.nsi): 2 = el valor OPEN de Excel no se
+    # escribio, 3 = la verificacion final fallo. Con 0 el .exe anuncia la instalacion como correcta.
+    if (-not $regOk) {
+        Write-Log 'RegisterOnly: XLL registration did not complete' -Level ERROR
+        Write-Host '  ERROR: el registro de NEVEN en Excel no se completo.' -ForegroundColor Red
+        Exit-Installer 2
+    }
+    if (-not $regVerification.AllPassed) {
+        Write-Log 'RegisterOnly: final verification failed' -Level ERROR
+        Exit-Installer 3
+    }
     Write-Host '  Reinicie Excel para que NEVEN se cargue.' -ForegroundColor Cyan
     Exit-Installer 0
 }
