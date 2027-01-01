@@ -157,6 +157,28 @@ _VERSIONES_DE_COMPONENTE = [
 ]
 
 
+# Los ejemplos que viajan en el paquete firman su salida con el nombre y la version de la herramienta
+# que los genero. Firmaban "RJ2XCL v2.0": es la version del producto, con el nombre interno que solo se
+# conserva en el C++ por compatibilidad de ABI, y contradecia la unica version de la entrega. Las filas
+# con fecha de las tablas de evolucion (docs\Contexto\Descripcion.md, Metricas_de_proyecto.md) quedan
+# fuera a proposito: ahi "RJ2XCL v2.0 | Abr 2026" describe un hito, no la version vigente.
+_EJEMPLOS_FIRMADOS = [
+    os.path.join(_SRC, "libreria", "EJEMPLOS", "Notebooks", "excel_dashboard.jl"),
+    os.path.join(_SRC, "libreria", "EJEMPLOS", "Notebooks", "excel_data.jl"),
+    os.path.join(_SRC, "libreria", "EJEMPLOS", "Quarto", "analisis_ventas.qmd"),
+    os.path.join(_SRC, "libreria", "EJEMPLOS", "Quarto", "data_report.qmd"),
+    os.path.join(_SRC, "libreria", "EJEMPLOS", "Quarto", "julia_stats.qmd"),
+    os.path.join(_SRC, "libreria", "EJEMPLOS", "Quarto", "test_report.qmd"),
+]
+
+
+@pytest.mark.parametrize("path", _EJEMPLOS_FIRMADOS)
+def test_los_ejemplos_entregados_firman_con_la_version_del_producto(path):
+    text = _read(path)
+    assert "NEVEN v3.0.0" in text
+    assert "RJ2XCL v2.0" not in text
+
+
 @pytest.mark.parametrize("path,cadena", _VERSIONES_DE_COMPONENTE)
 def test_las_versiones_de_componente_siguen_siendo_del_componente(path, cadena):
     # No declara la version del producto: ningun codigo la compara con RJ2XCL_VERSION y ninguna de

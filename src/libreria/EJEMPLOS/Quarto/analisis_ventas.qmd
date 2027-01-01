@@ -43,4 +43,4 @@ analizados en un notebook Pluto.jl, y este reporte fue generado con Quarto.
 3. Expandir analisis con modelos predictivos (ARIMA via R)
 
 ---
-*Generado por RJ2XCL v2.0 — Universidad de Costa Rica*
+*Generado por NEVEN v3.0.0 — Universidad de Costa Rica*
