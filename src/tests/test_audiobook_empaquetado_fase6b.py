@@ -157,6 +157,15 @@ def studio(tmp_path):
     (static_dir / "taskpane.html").write_text("<html><head></head><body>x</body></html>", encoding="utf-8")
     token = root / "session.token"
     srv = _cargar_servidor("srv_fase6b_" + tmp_path.name)
+    # El estado del audiolibro se resuelve sondeando su puerto, de modo que sin esto la prueba
+    # depende de que no haya un servidor de audiolibros real escuchando en el 5557: si lo hay,
+    # responde /api/health con service=neven-audiobook, _audiobook_probe devuelve "ours" y el
+    # estado sale "running" en vez del que se esta probando. Se apunta a un puerto libre, el
+    # mismo recurso que ya usa test_sin_paquetes_faltantes_el_arranque_sigue_su_flujo. Parchear
+    # _audiobook_port_listening no bastaria: solo se llega a esa funcion cuando la conexion
+    # falla o no contesta a tiempo, y el servidor real si contesta.
+    puerto_audiobook = _puerto_libre()
+    srv._audiobook_port = lambda: puerto_audiobook
     port, fallback = _puerto_libre(), _puerto_libre()
     cfg = srv.DEFAULT_CONFIG.copy()
     cfg.update({"port": port, "fallbackPort": fallback, "staticDir": str(static_dir),
