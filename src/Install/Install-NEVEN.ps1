@@ -106,7 +106,22 @@ function Initialize-LogFile {
     try { Set-Content -Path $script:LogFile -Value $banner -Encoding UTF8 } catch { }
 }
 
+# Resuelve una carpeta de la carga util. Hay dos disposiciones soportadas y la fase 5 tiene que servir a las
+# dos: el ZIP deja Dist\ junto a los scripts (y el instalador corre desde la raiz, con -DistDir .\Dist),
+# mientras que el .exe de NSIS copia el CONTENIDO de Dist\ a $INSTDIR y ejecuta el script desde ahi. Mirar
+# solo a $PSScriptRoot era la causa del aviso 'libreria/ not found alongside installer'.
+function Get-PayloadDir {
+    param([Parameter(Mandatory)][string]$Name)
+    foreach ($base in @($PSScriptRoot, $DistDir)) {
+        if (-not $base) { continue }
+        $candidate = Join-Path $base $Name
+        if (Test-Path $candidate) { return $candidate }
+    }
+    return (Join-Path $PSScriptRoot $Name)
+}
+
 function Close-LogFile {
+    $endTime = Get-Date
     $endTime = Get-Date
     $duration = $endTime - $script:StartTime
     $now = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
@@ -2445,7 +2460,7 @@ $functionsDir = Join-Path $choices.InstallDir 'functions'
 Copy-ExampleFiles -SourceExamplesDir $examplesDir -TargetFunctionsDir $functionsDir
 
 # Deploy R/Julia/Python library functions to C:\NEVEN\functions\
-$srcLibreria = Join-Path $PSScriptRoot 'libreria'
+$srcLibreria = Get-PayloadDir -Name 'libreria'
 if (Test-Path $srcLibreria) {
     Write-Host '  Deploying function libraries...' -ForegroundColor White
     # R functions
@@ -2497,7 +2512,7 @@ if (Test-Path $srcLibreria) {
 # Deploy the SKILLS meant for the user's own AI agent (Agent Skills format) -> <InstallDir>\skills\<name>.
 # Only NEVEN-owned folders are replaced; any other folder under skills\ belongs to the user.
 foreach ($skillName in @('neven-crear-funcion','citation-verification','econometria','excel-consultant','statistical-analysis','unslop-academic')) {
-    $srcSkill = Join-Path $PSScriptRoot "skills\$skillName"
+    $srcSkill = Get-PayloadDir -Name "skills\$skillName"
     $dstSkill = Join-Path $choices.InstallDir "skills\$skillName"
     if (Test-Path (Join-Path $srcSkill 'SKILL.md')) {
         try {
@@ -2530,7 +2545,7 @@ foreach ($skillName in @('neven-crear-funcion','citation-verification','economet
 
 # Deploy the Chart Gallery modules (Studio imports chart_handlers from <InstallDir>\scripts\ontology). The YAML
 # files come with docs\ontologia\graficos. No packages are installed here (the Gallery needs PyYAML, user action).
-$srcChartOnt = Join-Path $PSScriptRoot 'scripts\ontology'
+$srcChartOnt = Get-PayloadDir -Name 'scripts\ontology'
 $dstChartOnt = Join-Path $choices.InstallDir 'scripts\ontology'
 if (Test-Path (Join-Path $srcChartOnt 'chart_handlers.py')) {
     try {
@@ -2552,7 +2567,7 @@ if (Test-Path (Join-Path $srcChartOnt 'chart_handlers.py')) {
 # Deploy the anyplot chart catalog (Studio reads the code of each chart from <InstallDir>\external\anyplot,
 # endpoint /api/charts/{id}/code). The MIT notice must accompany the code, so if LICENSE is missing nothing is
 # copied. The quality reports (plots\<id>\metadata) are not part of the payload.
-$srcCatalog = Join-Path $PSScriptRoot 'external\anyplot'
+$srcCatalog = Get-PayloadDir -Name 'external\anyplot'
 $dstCatalog = Join-Path $choices.InstallDir 'external\anyplot'
 if (Test-Path (Join-Path $srcCatalog 'plots')) {
     if (-not (Test-Path (Join-Path $srcCatalog 'LICENSE'))) {
@@ -2581,7 +2596,7 @@ if (Test-Path (Join-Path $srcCatalog 'plots')) {
     Write-Log 'external/anyplot not found alongside installer - skipping the chart catalog' -Level WARN
 }
 # Deploy the Audiobook server (Studio starts it from <InstallDir>\Audiobook). No packages are installed here.
-$srcAudiobook = Join-Path $PSScriptRoot 'Audiobook'
+$srcAudiobook = Get-PayloadDir -Name 'Audiobook'
 $dstAudiobook = Join-Path $choices.InstallDir 'Audiobook'
 if (Test-Path (Join-Path $srcAudiobook 'neven_audiobook_server.py')) {
     try {
@@ -2607,7 +2622,7 @@ if (Test-Path (Join-Path $srcAudiobook 'neven_audiobook_server.py')) {
     Write-Log 'Audiobook/ not found alongside installer - skipping Audiobook deployment' -Level WARN
 }
 # Deploy examples
-$srcEjemplos = Join-Path $PSScriptRoot 'ejemplos'
+$srcEjemplos = Get-PayloadDir -Name 'ejemplos'
 if (Test-Path $srcEjemplos) {
     if (-not (Test-Path $examplesDir)) { New-Item -Path $examplesDir -ItemType Directory -Force | Out-Null }
     Copy-Item "$srcEjemplos\*" $examplesDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -2617,7 +2632,7 @@ if (Test-Path $srcEjemplos) {
 }
 
 # Deploy startup scripts
-$srcStartup = Join-Path $PSScriptRoot 'startup'
+$srcStartup = Get-PayloadDir -Name 'startup'
 $dstStartup = Join-Path $choices.InstallDir 'startup'
 if (Test-Path $srcStartup) {
     if (-not (Test-Path $dstStartup)) { New-Item -Path $dstStartup -ItemType Directory -Force | Out-Null }
@@ -2627,10 +2642,13 @@ if (Test-Path $srcStartup) {
 }
 
 # Copy default AI prompt templates (preserve user modifications)
-$srcPromptsDir = Join-Path $PSScriptRoot 'prompts'
+$srcPromptsDir = Get-PayloadDir -Name 'prompts'
 $dstPromptsDir = Join-Path $choices.InstallDir 'prompts'
 if (Test-Path $srcPromptsDir) {
-    $promptFiles = Get-ChildItem -Path $srcPromptsDir -Filter '*.txt' -File -ErrorAction SilentlyContinue
+    # prompts_config.json viaja con los .txt: el servidor lo lee para agrupar los prompts por categoria y
+    # sin el, la pestana de prompts de Studio se queda sin categorias en una instalacion limpia.
+    $promptFiles = @(Get-ChildItem -Path $srcPromptsDir -File -ErrorAction SilentlyContinue |
+                     Where-Object { $_.Extension -ieq '.txt' -or $_.Name -eq 'prompts_config.json' })
     foreach ($pf in $promptFiles) {
         $dst = Join-Path $dstPromptsDir $pf.Name
         if (Test-Path $dst) {

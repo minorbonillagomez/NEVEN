@@ -236,7 +236,9 @@ def test_el_empaquetado_entrega_el_catalogo_con_su_aviso():
 
     ps1 = _leer(_INSTALL, "Install-NEVEN.ps1")
     assert "'external\\anyplot'" in ps1
-    bloque = ps1[ps1.index("$srcCatalog = Join-Path"):ps1.index("# Deploy the Audiobook server")]
+    # G20: la carpeta ya no se busca solo junto al script, sino con Get-PayloadDir (el .exe ejecuta el
+    # instalador desde $INSTDIR, donde la carga util esta en la raiz y no en un Dist\ hermano).
+    bloque = ps1[ps1.index("$srcCatalog = Get-PayloadDir"):ps1.index("# Deploy the Audiobook server")]
     assert "Join-Path $srcCatalog 'LICENSE'" in bloque and "not deployed" in bloque
 
 

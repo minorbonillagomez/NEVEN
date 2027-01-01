@@ -31,6 +31,9 @@
     Solo ejecuta Test-DistBinaries sobre el Dist existente y termina (codigo 0 o 1).
 .PARAMETER SkipZip
     Pobla Dist, verifica los binarios y escribe el manifiesto, pero no genera el ZIP.
+.PARAMETER NoClean
+    No vaciar el contenido de -DistDir antes de sincronizar. Solo para depurar: el empaquetado normal parte
+    de una carpeta limpia para que nada que ya no se empaquete sobreviva de una ejecucion anterior.
 .PARAMETER ContentOnly
     Sincroniza solo el contenido del repo a -DistDir: no copia binarios, no los verifica, no escribe
     install-manifest.json ni genera el ZIP. Imprime el conteo de ficheros por carpeta de primer nivel de Dist
@@ -53,7 +56,8 @@ param(
     [string]$DistDir = (Join-Path $PSScriptRoot 'Dist'),
     [switch]$VerifyOnly = $false,
     [switch]$SkipZip = $false,
-    [switch]$ContentOnly = $false
+    [switch]$ContentOnly = $false,
+    [switch]$NoClean = $false
 )
 
 Set-StrictMode -Version Latest
@@ -84,8 +88,21 @@ function Sync-File {
     Write-Host "  synced: $rel" -ForegroundColor Gray
 }
 
+# Exclusiones comunes de Sync-Dir, con el mismo patron que $skillExcludeDirs/$skillExcludeFiles de Sync-Skill:
+# cache de Python, artefactos de prueba, repositorios anidados y basura de editor. Sin ellas, el Sync-Dir
+# recursivo de TaskPane metia los 18 ficheros de TaskPane\tests en Dist\startup\tests y los .pyc de
+# __pycache__ en Dist\startup, Dist\functions y Dist\libreria.
+$syncExcludeDirs  = @('__pycache__', '.pytest_cache', 'tests', '.git')
+$syncExcludeFiles = @('*.pyc', '*.pyo', '~$*', '*.zip', '.Rhistory')
+
 function Sync-Dir {
-    param([string]$Src, [string]$Dst, [string]$Filter = '*')
+    param(
+        [string]$Src,
+        [string]$Dst,
+        [string]$Filter = '*',
+        [string[]]$ExcludeDirs = @(),
+        [string[]]$ExcludeFiles = @()
+    )
     if (-not (Test-Path $Src)) {
         Write-Host "  WARN: dir not found: $Src" -ForegroundColor Yellow
         return
@@ -93,17 +110,58 @@ function Sync-Dir {
     if (-not (Test-Path $Dst)) {
         New-Item -ItemType Directory -Path $Dst -Force | Out-Null
     }
+    $skipDirs  = @($syncExcludeDirs)  + $ExcludeDirs
+    $skipFiles = @($syncExcludeFiles) + $ExcludeFiles
+    $count = 0
     Get-ChildItem $Src -Filter $Filter -Recurse -File | ForEach-Object {
-        $rel     = $_.FullName.Substring($Src.Length).TrimStart('\')
-        $dstFile = Join-Path $Dst $rel
-        $dstFileDir = Split-Path $dstFile -Parent
-        if (-not (Test-Path $dstFileDir)) {
-            New-Item -ItemType Directory -Path $dstFileDir -Force | Out-Null
+        $rel   = $_.FullName.Substring($Src.Length).TrimStart('\')
+        $parts = $rel.Split('\')
+        $skip  = $false
+        if ($parts.Length -gt 1) {
+            foreach ($d in $parts[0..($parts.Length - 2)]) {
+                if ($skipDirs -contains $d) { $skip = $true }
+            }
         }
-        [System.IO.File]::Copy($_.FullName, $dstFile, $true)
+        foreach ($p in $skipFiles) {
+            if ($_.Name -like $p) { $skip = $true }
+        }
+        if (-not $skip) {
+            $dstFile = Join-Path $Dst $rel
+            $dstFileDir = Split-Path $dstFile -Parent
+            if (-not (Test-Path $dstFileDir)) {
+                New-Item -ItemType Directory -Path $dstFileDir -Force | Out-Null
+            }
+            [System.IO.File]::Copy($_.FullName, $dstFile, $true)
+            $count++
+        }
     }
-    $count = @(Get-ChildItem $Src -Filter $Filter -Recurse -File).Count
     Write-Host "  synced dir: $(Split-Path $Src -Leaf)/ ($count files)" -ForegroundColor Gray
+}
+
+# Vacia el CONTENIDO de Dist\ (no la carpeta) antes de sincronizar. src\.gitignore ignora Dist/ y el script
+# no la limpiaba nunca, de modo que un fichero retirado del empaquetado sobrevivia en el Dist del autor y
+# seguia viajando en el ZIP. Guardas: la ruta ha de tener al menos dos segmentos bajo la raiz de unidad y no
+# puede coincidir con $repoRoot ni con su padre, para que un -DistDir equivocado no borre el repositorio.
+function Clear-DistContent {
+    if (-not (Test-Path $distDir)) { return }
+    $full = $distDir.TrimEnd('\')
+    $root = [System.IO.Path]::GetPathRoot($full).TrimEnd('\')
+    $segs = @($full.Substring($root.Length).Trim('\').Split('\') | Where-Object { $_ -ne '' })
+    if ($segs.Count -lt 2) {
+        throw "Dist no se limpia: '$full' tiene menos de dos segmentos bajo la raiz de unidad."
+    }
+    $repoFull   = [System.IO.Path]::GetFullPath($repoRoot).TrimEnd('\')
+    $parentFull = [System.IO.Path]::GetFullPath((Split-Path $repoFull -Parent)).TrimEnd('\')
+    foreach ($forbidden in @($repoFull, $parentFull)) {
+        if ($full -eq $forbidden) {
+            throw "Dist no se limpia: '$full' coincide con '$forbidden'."
+        }
+    }
+    $items = @(Get-ChildItem -LiteralPath $full -Force)
+    foreach ($i in $items) {
+        Remove-Item -LiteralPath $i.FullName -Recurse -Force
+    }
+    Write-Host "  Dist/ vaciada antes de sincronizar ($($items.Count) elementos retirados)" -ForegroundColor Gray
 }
 
 # SKILLS que se entregan al usuario para su propio agente de IA (Agent Skills): se copian completos a
@@ -224,6 +282,29 @@ function Sync-Binaries {
         if (Test-Path $p) { Remove-Item $p -Force; Write-Host "  removed (NEVEN-SIM congelado): Dist\$n" -ForegroundColor Gray }
     }
 }
+# Aviso de binarios rancios: compara la fecha de cada binario copiado desde la compilacion con la del fichero
+# mas reciente de las fuentes de C++. Es un aviso, no un fallo: el empaquetado no debe bloquearse por el
+# estado de la compilacion, pero quien empaqueta tiene que enterarse de que esta metiendo un binario viejo.
+function Write-StaleBinaryWarnings {
+    $newest = $null
+    foreach ($d in @('Core', 'Common', 'ControlR', 'ControlJulia', 'ControlPython', 'Ribbon')) {
+        $p = Join-Path $repoRoot $d
+        if (-not (Test-Path $p)) { continue }
+        foreach ($f in @(Get-ChildItem $p -Recurse -File -ErrorAction SilentlyContinue)) {
+            if ($null -eq $newest -or $f.LastWriteTimeUtc -gt $newest) { $newest = $f.LastWriteTimeUtc }
+        }
+    }
+    if ($null -eq $newest) { return }
+    foreach ($s in (Get-BinarySpecs)) {
+        $bin = Join-Path $BuildDir $s.Copy
+        if (-not (Test-Path $bin)) { continue }
+        $t = (Get-Item $bin).LastWriteTimeUtc
+        if ($t -lt $newest) {
+            Write-Host ("  WARN: {0} es anterior a su fuente (binario {1} UTC, fuente mas reciente {2} UTC)" -f `
+                $s.Name, $t.ToString('yyyy-MM-dd HH:mm'), $newest.ToString('yyyy-MM-dd HH:mm')) -ForegroundColor Yellow
+        }
+    }
+}
 function Get-FileSha256 {
     param([string]$Path)
     return (Get-FileHash -Algorithm SHA256 -LiteralPath $Path).Hash
@@ -288,12 +369,27 @@ if (-not (Test-Path $distDir)) { New-Item -ItemType Directory -Path $distDir -Fo
 
 if (-not $SkipSync) {
     Write-Host "`nSincronizando archivos del repo a Dist/..." -ForegroundColor Cyan
+    if ($NoClean) {
+        Write-Host "  [NoClean] Dist/ no se vacia; puede conservar ficheros de un empaquetado anterior." -ForegroundColor Yellow
+    } else {
+        Clear-DistContent
+    }
 
     # -- startup (utilidades de TaskPane; el servidor HTTP se toma de startup\, B-08) --
     Sync-Dir (Join-Path $repoRoot 'TaskPane')  (Join-Path $distDir 'startup') '*.py'
     Sync-Dir (Join-Path $repoRoot 'TaskPane')  (Join-Path $distDir 'startup') '*.txt'
-    # Copia unica del servidor HTTP: se escribe despues de los Sync-Dir para que gane siempre.
+    # -- modulos que importa el servidor de Studio (src\ControlPython\startup -> <home>\startup). Sin ellos
+    #    neven_http_server.py aborta al importar datalab_handler en una instalacion limpia. Las pruebas del
+    #    repo (test_*.py) no viajan. --
+    Sync-Dir (Join-Path $repoRoot 'ControlPython\startup') (Join-Path $distDir 'startup') '*' -ExcludeFiles @('test_*')
+    # -- utilidades de src\startup que el servidor y startup.r cargan por ruta bajo <home>\startup --
+    foreach ($n in @('skill_loader.py', 'sandbox_guard.py', 'creador_funciones.py', 'r_object_to_slots.R')) {
+        Sync-File (Join-Path $repoRoot "startup\$n") (Join-Path $distDir "startup\$n")
+    }
+    # Copia unica del servidor HTTP y del motor RAG: se escriben despues de los Sync-Dir para que ganen
+    # siempre, porque TaskPane\ y ControlPython\startup\ traen su propia copia de rag_engine.py.
     Sync-File (Join-Path $repoRoot 'startup\neven_http_server.py') (Join-Path $distDir 'startup\neven_http_server.py')
+    Sync-File (Join-Path $repoRoot 'startup\rag_engine.py')        (Join-Path $distDir 'startup\rag_engine.py')
 
     # -- scripts de inicio de los motores (startup.r va con su .sha256, INV-SR-*) --
     foreach ($n in @('startup.r', 'startup.r.sha256', 'startup.py', 'startup.jl', 'startup.jl.sha256')) {
@@ -316,11 +412,22 @@ if (-not $SkipSync) {
     # -- ejemplos (Dist\examples; el instalador los copia a <home>\examples) --
     Sync-Dir  (Join-Path $repoRoot 'libreria\EJEMPLOS')                (Join-Path $distDir 'examples')
     # -- binarios de la compilacion (nunca de C:\NEVEN); -ContentOnly no los toca --
-    if (-not $ContentOnly) { Sync-Binaries }
-    # -- taskpane (HTML, JS, CSS) --
-    Sync-File (Join-Path $repoRoot 'TaskPane\taskpane.html')        (Join-Path $distDir 'taskpane\taskpane.html')
+    if (-not $ContentOnly) {
+        Sync-Binaries
+        Write-StaleBinaryWarnings
+    }
+    # -- taskpane (HTML, JS, CSS). Las cuatro paginas de TaskPane\ viajan, no solo taskpane.html:
+    #    laboratorio-econometria.html, ontology-graph.html y neven-studio-launcher.html se abren desde Studio. --
+    Sync-Dir  (Join-Path $repoRoot 'TaskPane')                      (Join-Path $distDir 'taskpane') '*.html'
     Sync-Dir  (Join-Path $repoRoot 'TaskPane')                      (Join-Path $distDir 'taskpane') '*.js'
     Sync-Dir  (Join-Path $repoRoot 'TaskPane')                      (Join-Path $distDir 'taskpane') '*.css'
+    # -- start_studio.py tambien bajo taskpane\: Install\assets\NEVEN Studio.vbs resuelve
+    #    C:\NEVEN\taskpane\start_studio.py y aborta con un MsgBox si no esta ahi. --
+    Sync-File (Join-Path $repoRoot 'TaskPane\start_studio.py')      (Join-Path $distDir 'taskpane\start_studio.py')
+    # -- editor de presentaciones vendorizado (<home>\taskpane\presentaciones): taskpane.html pide
+    #    /presentaciones/index.html y el servidor lo resuelve con staticDir = <home>\taskpane. Una carpeta
+    #    .git anidada no viaja ($syncExcludeDirs). --
+    Sync-Dir  (Join-Path $repoRoot 'CreadorPresentaciones')         (Join-Path $distDir 'taskpane\presentaciones')
     # Iconos del boton del Ribbon (manifest.xml los pide en https://localhost:5555/assets/icon-*.png)
     Sync-Dir  (Join-Path $repoRoot 'TaskPane\assets')               (Join-Path $distDir 'taskpane\assets') '*.png'
 
@@ -341,11 +448,24 @@ if (-not $SkipSync) {
     # -- Docusaurus markdown sources (para regenerar HTML si se desea) --
     Sync-Dir  (Join-Path $repoRoot 'docs\Docusaurus')               (Join-Path $distDir 'docs\Docusaurus') '*.md'
 
-    # -- ontologias (docs/ontologia/) --
-    Sync-Dir  (Join-Path $repoRoot 'docs\ontologia')                (Join-Path $distDir 'docs\ontologia')
+    # -- ontologias (docs/ontologia/). CRITERIO: viaja lo que el codigo de NEVEN resuelve por ruta bajo
+    #    <home>, es decir graficos\*.yaml (chart_ontology), econometrics\, excel-functions\ y ontology\
+    #    (la lista de candidatos de rag_engine.py). neven-core queda fuera: es la ontologia de desarrollo
+    #    del repositorio, describe la arquitectura del codigo y no la lee NEVEN en ejecucion; ademas lleva
+    #    14 rutas F:/ANTIGRAVITY en sus cuatro .yaml (medido con Select-String), que no pueden viajar al
+    #    usuario. rag_engine.py recorre candidatos, de modo que un directorio ausente no es un error. --
+    Sync-Dir  (Join-Path $repoRoot 'docs\ontologia')                (Join-Path $distDir 'docs\ontologia') '*' -ExcludeDirs @('neven-core')
 
-    # -- sidecars JSON (el codigo de las funciones vive solo en libreria\, ver CONTRATO_FUNCIONES.md) --
+    # -- sidecars JSON de las funciones --
     Sync-Dir  (Join-Path $repoRoot 'Install\functions')             (Join-Path $distDir 'functions')
+    # -- sidecar de NEVEN.Grafico: vive en src\functions y pertenece a functions\, junto al resto de sidecars --
+    Sync-Dir  (Join-Path $repoRoot 'functions')                     (Join-Path $distDir 'functions') '*.json'
+    # -- codigo de las funciones TAMBIEN en functions\: es la carpeta que recorre el XLL, de modo que sin
+    #    esto una instalacion limpia no registra ninguna funcion. libreria\ sigue siendo la fuente en el
+    #    repositorio y viaja igual (debajo), organizada por lenguaje. --
+    Sync-Dir  (Join-Path $repoRoot 'libreria\R')                    (Join-Path $distDir 'functions') '*.R'
+    Sync-Dir  (Join-Path $repoRoot 'libreria\JULIA')                (Join-Path $distDir 'functions') '*.jl'
+    Sync-Dir  (Join-Path $repoRoot 'libreria\Python')               (Join-Path $distDir 'functions') '*.py'
 
     # -- libreria R, Julia, Python (solo scripts, no ejemplos) --
     Sync-Dir  (Join-Path $repoRoot 'libreria\R')                    (Join-Path $distDir 'libreria\R')
@@ -366,6 +486,18 @@ if (-not $SkipSync) {
     Write-Host "Sincronizacion completada." -ForegroundColor Green
 } else {
     Write-Host "`n[SkipSync] Usando Dist/ tal como esta." -ForegroundColor Yellow
+}
+
+# ────────────────────────────────────────────────────────────────────────────
+#  1b. Puerta de contenido: el paquete lleva todas las piezas obligatorias
+# ────────────────────────────────────────────────────────────────────────────
+
+Write-Host "`nComprobando las piezas obligatorias del paquete..." -ForegroundColor Cyan
+& (Join-Path $scriptDir 'Test-PackagePayload.ps1') -DistDir $distDir
+$payloadCode = $LASTEXITCODE
+if ($payloadCode -ne 0) {
+    Write-Host "`nFALLO: al paquete le faltan piezas obligatorias (Test-PackagePayload.ps1 devolvio $payloadCode)." -ForegroundColor Red
+    exit $payloadCode
 }
 
 # ────────────────────────────────────────────────────────────────────────────
@@ -401,7 +533,21 @@ if (Test-Path $zipPath) {
     Remove-Item $zipPath -Force
 }
 
-Compress-Archive -Path "$distDir\*" -DestinationPath $zipPath -CompressionLevel Optimal
+# El ZIP reproduce la disposicion que espera Install-NEVEN.cmd, que llama al instalador con
+# -DistDir "%~dp0Dist": la carpeta Dist\ entera mas los scripts de instalacion en la raiz. Antes se
+# comprimia solo el contenido de Dist\, de modo que el ZIP no llevaba instalador ninguno.
+$zipItems = @($distDir)
+foreach ($n in @('Install-NEVEN.ps1', 'Install-NEVEN.cmd', 'Uninstall-NEVEN.ps1', 'Uninstall-NEVEN.cmd',
+                 'Set-InstallPermissions.ps1', 'Repair-NEVENTaskPane.ps1', 'Test-CleanInstall.ps1',
+                 'LEEME-CleanInstall.md')) {
+    $p = Join-Path $scriptDir $n
+    if (Test-Path $p) {
+        $zipItems += $p
+    } else {
+        Write-Host "  WARN: no esta junto a Build-Setup.ps1 y no entra en el ZIP: $n" -ForegroundColor Yellow
+    }
+}
+Compress-Archive -Path $zipItems -DestinationPath $zipPath -CompressionLevel Optimal
 
 $zip    = Get-Item $zipPath
 $sizeMB = [math]::Round($zip.Length / 1MB, 2)
