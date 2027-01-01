@@ -45,7 +45,7 @@ cmake --build src\Build --config Release --parallel
 ### Paso 2: Crear el directorio Dist
 ```powershell
 .\Build-Setup.ps1 -SkipZip          # puebla Dist/, verifica binarios y escribe install-manifest.json
-.\Build-Setup.ps1                   # lo mismo y genera NEVEN-v2.0-Setup.zip
+.\Build-Setup.ps1                   # lo mismo y genera NEVEN-v3.0.0-Setup.zip
 .\Build-Setup.ps1 -VerifyOnly       # solo compara los binarios de Dist/ con la compilación (exit 1 si difieren)
 ```n
 Los binarios se copian de `-BuildDir` (por defecto `src\Build`), nunca de `C:\NEVEN`. NEVEN-SIM está congelado (decisión del autor, 24-12): el instalador no lo ofrece y `Build-Setup.ps1` ya no tiene `-IncludeSim`. Su código sigue en `src\NEVEN-SIM`.

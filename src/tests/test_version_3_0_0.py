@@ -80,6 +80,36 @@ def test_los_rotulos_de_los_instaladores_dicen_v3_0_0():
     assert "title NEVEN Uninstaller v3.0.0" in _read(os.path.join(_INSTALL, "Uninstall-NEVEN.cmd"))
 
 
+def test_el_acerca_de_que_ve_el_usuario_dice_3_0_0():
+    # RJ_About y RJ_About_Dialog son las dos unicas cadenas de version que el usuario lee dentro de
+    # Excel. Declaraban v2.0 mientras RJ2XCL_VERSION decia 3.0.0, es decir el mismo binario se
+    # presentaba con dos versiones distintas.
+    with open(os.path.join(_SRC, "Core", "src", "basic_functions.cc"), "rb") as fh:
+        text = fh.read().decode("latin-1")
+    assert '"NEVEN v3.0.0 - Open Source' in text
+    assert "v2.0" not in text
+
+
+# La guia de inicio, el manual de primeros pasos, las metricas y el README del instalador le dicen al
+# usuario que extraiga el ZIP que produce Build-Setup.ps1; nombrar el de la version anterior lo manda a
+# un fichero que el empaquetado ya no genera. src/Releases/README.md queda fuera a proposito: es el
+# registro del lanzamiento de agosto de 2026 y ahi NEVEN-v2.0-Setup.zip es el nombre correcto.
+_DOCS_QUE_NOMBRAN_EL_ZIP = [
+    os.path.join(_INSTALL, "README.md"),
+    os.path.join(_SRC, "docs", "Contexto", "Guia_inicio_rapido.md"),
+    os.path.join(_SRC, "docs", "Contexto", "Manual_de_primeros_pasos.md"),
+    os.path.join(_SRC, "docs", "Contexto", "Metricas_de_proyecto.md"),
+    os.path.join(_SRC, "docs", "Docusaurus", "inicio-rapido.md"),
+]
+
+
+@pytest.mark.parametrize("path", _DOCS_QUE_NOMBRAN_EL_ZIP)
+def test_la_documentacion_actual_nombra_el_zip_de_3_0_0(path):
+    text = _read(path)
+    assert "NEVEN-v3.0.0-Setup.zip" in text
+    assert "NEVEN-v2.0-Setup.zip" not in text
+
+
 def test_el_license_esta_en_la_raiz_del_repositorio():
     assert os.path.isfile(os.path.join(_ROOT, "LICENSE"))
     assert not os.path.exists(os.path.join(_SRC, "LICENSE"))

@@ -1025,7 +1025,7 @@ extern "C" __declspec(dllexport) LPXLOPER12 WINAPI RJ_PresentationBuild(
 extern "C" __declspec(dllexport) LPXLOPER12 WINAPI RJ_About() {
     thread_local XLOPER12 rslt;
     std::string about =
-        "NEVEN v2.0 - Open Source Polyglot Infrastructure for Excel\n"
+        "NEVEN v3.0.0 - Open Source Polyglot Infrastructure for Excel\n"
         "Autor: Minor Bonilla Gomez\n"
         "Licencia: GPL v3 - Software libre para todos\n"
         "R: Estadistica | Julia: Matematica/ML | Python: Computo | WebView2: Visualizacion\n"
@@ -1466,7 +1466,7 @@ extern "C" __declspec(dllexport) LPXLOPER12 WINAPI RJ_About_Dialog() {
     rslt.val.num = 1;
 
     std::string msg =
-        "NEvƎИ v2.0\n"
+        "NEvƎИ v3.0.0\n"
         "Open Source Polyglot Infrastructure for Excel\n\n"
         "La historia completa del proyecto se encuentra\n"
         "en la pestana Ayuda de NEVEN Studio.\n\n"
