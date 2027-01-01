@@ -138,6 +138,8 @@ Permite cargar datos al `dataset` activo que usa el Data Lab.
 
 Los datos se almacenan en **DuckDB in-memory** como la tabla `dataset`.
 
+La carga desde Excel (`/api/load`) rechaza los encabezados repetidos, sin distinguir mayúsculas. El panel muestra el error con los nombres repetidos y la tabla `dataset` anterior se conserva. Tras **Leer de Excel**, el panel escucha `onChanged` y `onCalculated` de la hoja y recarga la tabla cuando cambia el contenido del rango, incluidas las ediciones que no alteran la longitud del valor. El botón de desvincular da de baja esos manejadores.
+
 ---
 
 ## 13.6 Text Mining con IA

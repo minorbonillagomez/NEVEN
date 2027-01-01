@@ -670,7 +670,7 @@ Servidor HTTP construido sobre `http.server.BaseHTTPRequestHandler`. Maneja:
 | `/api/run` | POST | Ejecuta código R/Julia/Python |
 | `/api/datalab/run` | POST | Ejecuta función del Data Lab |
 | `/api/datalab/functions` | GET | Lista funciones del catálogo |
-| `/api/load` | POST | Carga datos en DuckDB (CSV/JSON/array) |
+| `/api/load` | POST | Carga datos en DuckDB (CSV/JSON/array); rechaza encabezados repetidos y conserva la tabla anterior |
 | `/api/query` | POST | Ejecuta SQL en DuckDB |
 | `/api/stats` | GET | Estadísticas descriptivas del dataset |
 | `/api/groupby` | POST | GROUP BY del dataset |

@@ -1032,6 +1032,19 @@ def _rag_engine_seguro():
 
 def load_data(columns, types, rows):
     """Create/replace the 'dataset' table from received data."""
+    # Validar ANTES del DROP: una carga rechazada no debe destruir el dataset anterior.
+    vistos = {}
+    repetidos = []
+    for c in columns:
+        clave = str(c).lower()
+        if clave in vistos and str(c) not in repetidos:
+            repetidos.append(str(c))
+        vistos[clave] = True
+    if repetidos:
+        raise ValueError(
+            "Encabezados repetidos: " + ", ".join(repr(c) for c in repetidos)
+            + ". Renombre las columnas en la hoja para que cada una tenga un nombre distinto "
+            + "(DuckDB no distingue mayusculas) y vuelva a leer. El dataset anterior se conserva.")
     db = _get_db()
     with _db_lock:
         db.execute("DROP TABLE IF EXISTS dataset")
@@ -3995,6 +4008,8 @@ class NEVENHandler(BaseHTTPRequestHandler):
         try:
             n = load_data(columns, types, rows)
             self._send_json({"status": "ok", "rows_loaded": n})
+        except ValueError as e:
+            self._send_error_json(str(e))
         except Exception as e:
             self._send_error_json(f"Load error: {e}")
 

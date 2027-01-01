@@ -1024,7 +1024,7 @@ NEVEN Studio es un modo standalone implementado como Office Add-in (HTML/JS) que
 **Estado:** disponible como modo del editor de **Run Script**. La pestaña SQL propia se retiró y su bloque sigue comentado (`src/TaskPane/taskpane.html:383`). El selector `script-lang` declara `r`, `python`, `julia` y `sql` (`taskpane.html:562-567`); al elegir `SQL` el editor carga el snippet `SELECT * FROM dataset LIMIT 10` (`:4634`) y **Ejecutar** manda el texto a `POST /api/query` con `page_size` 10000 (`:5197`).
 
 **Cómo se usa:**
-- Los datos entran por **Data Studio** (`Abrir archivo`, `Leer de Excel`, `Pegar de Excel` o `Conectar DB`) y quedan en la tabla `dataset` de DuckDB.
+- Los datos entran por **Data Studio** (`Abrir archivo`, `Leer de Excel`, `Pegar de Excel` o `Conectar DB`) y quedan en la tabla `dataset` de DuckDB. La carga desde Excel rechaza los encabezados repetidos (sin distinguir mayúsculas), muestra el error en el panel y conserva la tabla anterior.
 - El desplegable `Cargar ejemplo` trae cuatro consultas SQL: resumen estadístico, análisis agrupado, lectura de un CSV externo y JOIN entre tablas. Al cargar una, el selector de lenguaje queda en `SQL` (`:5158`).
 - El servidor admite `SELECT`, `WITH`, `SHOW` y `DESCRIBE`, descarta las líneas de comentario `--` al validar la sentencia y corta la consulta al vencer `queryTimeoutSec` (30 s por omisión) (`neven_http_server.py:1136`).
 - El resultado pasa por `buildSlotElement` / `renderSlotTable`, el mismo renderizador que usan los resultados de R, Python y Julia, y el panel de consola muestra el total de filas (`taskpane.html:5225`, `:5257`).
@@ -1129,7 +1129,7 @@ El servidor HTTP de NEVEN (puerto 5555) expone los siguientes endpoints para NEV
 |--------|----------|-------------|
 | POST | `/api/r`, `/api/python`, `/api/julia` | Ejecuta código en el motor indicado |
 | POST | `/api/query` | Ejecuta una consulta SELECT sobre DuckDB |
-| POST | `/api/load` | Carga datos en DuckDB |
+| POST | `/api/load` | Carga datos en DuckDB; rechaza encabezados repetidos y conserva la tabla anterior |
 | POST | `/api/load_file` | Carga archivo CSV/Parquet/JSON |
 | POST | `/api/analyze` | Estadística descriptiva de la tabla `dataset` |
 | GET | `/health` | Estado del servidor |

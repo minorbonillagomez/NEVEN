@@ -2468,8 +2468,9 @@ var showToast = window.showToast;
 var _nevenDataBinding = {
   rangeAddress: null,      // Dirección del rango vinculado (ej: "Sheet1!A1:D100")
   sheetName: null,         // Nombre de la hoja
-  eventHandler: null,      // Referencia al handler registrado
-  lastDataHash: null,      // Hash de los últimos datos para detectar cambios reales
+  eventHandler: null,      // Sin uso (los manejadores registrados estan en _handlers)
+  _handlers: [],           // EventHandlerResult de onChanged/onCalculated, para darlos de baja
+  lastDataHash: null,      // Contenido serializado (JSON) de los últimos datos para detectar cambios reales
   onDataChange: null,      // Callback cuando los datos cambian
   isListening: false,      // Estado de escucha activa
   _debounceTimer: null,    // Timer para debounce
@@ -2523,6 +2524,9 @@ var _nevenDataBinding = {
   // Vincular un rango de Excel para seguimiento de cambios
   bindRange: async function(address, sheetName, callback) {
     var self = this;
+    // Dar de baja los manejadores de una vinculacion anterior: si no, cada revinculacion los apila.
+    await self._removeHandlers();
+    self.lastDataHash = null;
     self.rangeAddress = address;
     self.sheetName = sheetName;
     self.onDataChange = callback;
@@ -2543,18 +2547,18 @@ var _nevenDataBinding = {
         
         // Registrar evento onChanged en la hoja (edicion manual)
         console.log('[NEVEN Binding] Registrando evento onChanged...');
-        sheet.onChanged.add(function(eventArgs) {
+        self._handlers.push(sheet.onChanged.add(function(eventArgs) {
           console.log('[NEVEN Binding] onChanged - Cambio en:', eventArgs.address);
           self._handleChange(eventArgs);
-        });
+        }));
         
         // Registrar evento onCalculated en la HOJA (F9, recalculo de formulas)
         // Nota: onCalculated esta en Worksheet, no en Workbook
         console.log('[NEVEN Binding] Registrando evento onCalculated en worksheet...');
-        sheet.onCalculated.add(function(eventArgs) {
+        self._handlers.push(sheet.onCalculated.add(function(eventArgs) {
           console.log('[NEVEN Binding] onCalculated - Recalculo detectado en:', eventArgs.address);
           self._handleChange({ address: eventArgs.address || 'calculation', type: 'Calculated' });
-        });
+        }));
         
         await context.sync();
         console.log('[NEVEN Binding] Listeners registrados para hoja:', sheetName);
@@ -2567,6 +2571,22 @@ var _nevenDataBinding = {
     } catch (e) {
       console.error('[NEVEN Binding]  -  Error registrando listener:', e);
       return false;
+    }
+  },
+  // Dar de baja los manejadores registrados en Office.js (Excel.run con el contexto del registro).
+  _removeHandlers: async function() {
+    var pendientes = this._handlers;
+    this._handlers = [];
+    for (var i = 0; i < pendientes.length; i++) {
+      var h = pendientes[i];
+      try {
+        await Excel.run(h.context, async function(context) {
+          h.remove();
+          await context.sync();
+        });
+      } catch (e) {
+        console.warn('[NEVEN Binding] No se pudo dar de baja un manejador:', e);
+      }
     }
   },
   // Manejar cambio en la hoja (con debounce)
@@ -2589,8 +2609,8 @@ var _nevenDataBinding = {
           range.load(['values', 'rowCount', 'columnCount']);
           await context.sync();
           
-          // Calcular hash simple para detectar cambios reales
-          var newHash = JSON.stringify(range.values).length + '_' + range.rowCount;
+          // Comparar el contenido completo: la longitud del JSON no distingue 5.1 de 5.2
+          var newHash = JSON.stringify(range.values);
           if (newHash === self.lastDataHash) {
             console.log('[NEVEN Binding] Datos sin cambios reales, ignorando');
             return;
@@ -2614,6 +2634,7 @@ var _nevenDataBinding = {
       clearTimeout(this._debounceTimer);
       this._debounceTimer = null;
     }
+    var bajas = this._removeHandlers();
     this.rangeAddress = null;
     this.sheetName = null;
     this.onDataChange = null;
@@ -2622,6 +2643,7 @@ var _nevenDataBinding = {
     this._updateIndicator(false);
     this._clearStorage();
     console.log('[NEVEN Binding] Desvinculado');
+    return bajas;
   }
 };
 
@@ -3007,6 +3029,15 @@ document.getElementById('btn-pivot').addEventListener('click', function(){
 });
 
 // --- Leer de Excel (usando Office.js si disponible) ---
+// Muestra el error de /api/load en data-info (mismo patron que _loadFromContent) y en un aviso.
+function _showLoadError(dataInfo, message) {
+  var span = document.createElement('span');
+  span.className = 'msg-error';
+  span.textContent = 'Error: ' + message;
+  dataInfo.innerHTML = '';
+  dataInfo.appendChild(span);
+  showToast('Error al cargar en DuckDB');
+}
 document.getElementById('btn-bridge-read').addEventListener('click', async function(){
   var dataInfo = document.getElementById('data-info');
   dataInfo.innerHTML='<span class="spinner"></span> Leyendo de Excel...';
@@ -3083,7 +3114,11 @@ document.getElementById('btn-bridge-read').addEventListener('click', async funct
           console.log('[NEVEN] Load result:', result);
           if (result.status === 'ok') {
             showToast(' -  ' + result.rows_loaded + ' filas x desde Excel');
+          } else {
+            _showLoadError(dataInfo, result.message);
           }
+        }).catch(function(e) {
+          _showLoadError(dataInfo, (e && e.message) || e);
         });
         
         //  -  -  REGISTRAR BINDING REACTIVO  -  - 
@@ -3132,7 +3167,11 @@ document.getElementById('btn-bridge-read').addEventListener('click', async funct
                   console.log('[NEVEN] Re-ejecutando Quick Chart con nuevos datos...');
                   setTimeout(window._rerunQuickChart, 150);
                 }
+              } else {
+                _showLoadError(dataInfo, result.message);
               }
+            }).catch(function(e) {
+              _showLoadError(dataInfo, (e && e.message) || e);
             });
           });
         }
@@ -3164,7 +3203,7 @@ document.getElementById('btn-bridge-read').addEventListener('click', async funct
     document.getElementById('data-info').textContent=rows.length+' filas x '+cols.length+' cols (desde bridge)';
     showPreview(cols,rows.slice(0,20));
     populateGroupBy(cols,types);
-    fetch(API+'/api/load',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({columns:cols,types:types,data:rows})});
+    fetch(API+'/api/load',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({columns:cols,types:types,data:rows})}).then(function(r){return r.json();}).then(function(res){if(res.status!=='ok'){_showLoadError(document.getElementById('data-info'),res.message);}});
   }).catch(function(e){document.getElementById('data-info').textContent='Error: '+e;});
 });
 
@@ -3244,6 +3283,8 @@ document.getElementById('btn-paste-excel').addEventListener('click', async funct
     console.log('[NEVEN] Load result:', loadResult);
     if (loadResult.status === 'ok') {
       showToast(' -  ' + loadResult.rows_loaded + ' filas x desde Excel');
+    } else {
+      _showLoadError(dataInfo, loadResult.message);
     }
     
   } catch (e) {

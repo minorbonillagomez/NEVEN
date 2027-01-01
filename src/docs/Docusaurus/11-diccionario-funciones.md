@@ -734,7 +734,7 @@ El servidor HTTP de NEVEN (puerto 5555) expone endpoints para NEVEN Studio y aut
 |--------|----------|-------------|
 | POST | `/api/r`, `/api/python`, `/api/julia` | Ejecuta código en el motor indicado |
 | POST | `/api/query` | Ejecuta una consulta SELECT sobre DuckDB |
-| POST | `/api/load` | Carga datos en DuckDB |
+| POST | `/api/load` | Carga datos en DuckDB; rechaza encabezados repetidos y conserva la tabla anterior |
 | POST | `/api/analyze` | Estadística descriptiva de la tabla `dataset` |
 | GET | `/health` | Estado del servidor |
 

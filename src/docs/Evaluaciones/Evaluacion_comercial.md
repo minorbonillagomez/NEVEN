@@ -484,6 +484,7 @@ El incremento de $50/año se justifica porque el Excel Consultant y las ontolog�
 - `_lastGroupByConfig` / `_lastQuickChartConfig` — guardan la configuración del último gráfico
 - `_rerunGroupBy()` / `_rerunQuickChart()` — re-ejecutan los gráficos con datos actualizados
 - Toast de confirmación: "📊 Quick Chart actualizado"
+- Corrección del 31-12-2026: el detector compara el contenido del rango y no la longitud del JSON, de modo que varias ediciones seguidas se reflejan. Si la recarga falla, el panel muestra el error.
 
 **Relevancia comercial:**
 - **Flujo de trabajo en vivo:** El analista puede tener Excel y NEVEN Studio lado a lado, modificar hipótesis en Excel, y ver el impacto inmediato en los gráficos sin repetir pasos.

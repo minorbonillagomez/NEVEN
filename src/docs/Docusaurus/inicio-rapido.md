@@ -144,6 +144,8 @@ consultas corren sobre la tabla `dataset` de DuckDB, así que primero hay que ca
 2. En la pestaña **Data Studio**, pulse **Leer de Excel**
 3. Los datos quedan en la tabla `dataset` de DuckDB
 
+Cada columna necesita un encabezado distinto (DuckDB no distingue mayúsculas de minúsculas). Con encabezados repetidos la carga se rechaza, el panel muestra el error y la tabla `dataset` anterior se conserva. Mientras el rango siga vinculado, cada cambio en la hoja recarga la tabla. Los encabezados se toman de la primera lectura: para renombrar una columna hay que pulsar **Leer de Excel** de nuevo.
+
 ### Escribir una consulta
 
 1. En **Run Script**, elija `SQL` en el selector **Lenguaje**; el editor carga `SELECT * FROM dataset LIMIT 10`

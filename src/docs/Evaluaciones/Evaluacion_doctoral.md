@@ -672,11 +672,13 @@ Toast: "📊 Quick Chart actualizado"
 
 1. **`sheet.onCalculated` en Worksheet, no en Workbook** — La API de Office.js expone `onCalculated` a nivel de hoja, no de libro. Esto requirió investigación porque la documentación no es explícita. El primer intento con `workbook.onCalculated` falló silenciosamente.
 
-2. **Hash de datos para evitar actualizaciones redundantes** — `lastDataHash = JSON.stringify(values).length + '_' + rowCount`. Esto previene re-renderizado cuando el evento se dispara pero los datos no cambiaron realmente (común en recálculos parciales).
+2. **Comparación del contenido para evitar actualizaciones redundantes** — `lastDataHash` guarda el JSON completo de `range.values` y se compara con el de cada evento. Esto previene re-renderizado cuando el evento se dispara pero los datos no cambiaron realmente (común en recálculos parciales). La versión inicial comparaba solo la longitud del JSON y descartaba ediciones de igual longitud (1.0 por 2.0): se reflejaba el primer cambio y los siguientes no.
 
 3. **Timeouts escalonados** — `_rerunGroupBy` a 100ms, `_rerunQuickChart` a 150ms. Esto evita race conditions cuando ambos gráficos necesitan actualizarse simultáneamente.
 
 4. **`window.showToast` global** — La función `showToast` estaba definida localmente en un event listener. El callback del binding no tenía acceso a ella. Se movió a scope global para permitir notificaciones desde cualquier contexto.
+
+**Errores y desvinculación (corregido el 31-12-2026):** si `/api/load` rechaza la recarga (por ejemplo, por encabezados repetidos), el error se muestra en el panel. `unbind()` da de baja los manejadores de `onChanged` y `onCalculated`, y revincular un rango no los apila.
 
 **Contribución técnica:**
 
