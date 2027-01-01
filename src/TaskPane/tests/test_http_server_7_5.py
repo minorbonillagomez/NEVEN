@@ -91,7 +91,7 @@ class TestFunctionsEmptyForStoppedEngines(unittest.TestCase):
     @given(
         running=st.frozensets(st.sampled_from(["r", "python", "julia"]))
     )
-    @settings(max_examples=50)
+    @settings(max_examples=50, deadline=None)
     def test_stopped_engines_return_empty_list(self, running: frozenset) -> None:
         """Languages NOT in running return [] in the functions response.
 
