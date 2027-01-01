@@ -190,7 +190,7 @@ NEVEN/
 
 ## Installing for End Users
 
-Download the latest release from [GitHub Releases](https://github.com/minor-bonilla/NEVEN/releases) and run `Install-NEVEN.exe`. The installer:
+Download the latest release from [GitHub Releases](https://github.com/minorbonillagomez/NEVEN/releases) and run `NEVEN-Setup.exe`. The installer:
 
 1. Detects installed R, Julia, and Python automatically
 2. Deploys binaries to `C:\NEVEN\`

@@ -1471,9 +1471,9 @@ extern "C" __declspec(dllexport) LPXLOPER12 WINAPI RJ_About_Dialog() {
         "La historia completa del proyecto se encuentra\n"
         "en la pestana Ayuda de NEVEN Studio.\n\n"
         "Autor : Minor Bonilla-Gomez\n"
-        "Inst. : Universidad de Costa Rica\n"
-        "Lic.  : GPL v3 (core) / Comercial (Studio)\n\n"
-        "github.com/minor-bonilla/NEVEN";
+        "Inst. : BukloLAB y Universidad de Costa Rica\n"
+        "Lic.  : GPL v3\n\n"
+        "github.com/minorbonillagomez/NEVEN";
 
     MessageBoxA(FindWindowA("XLMAIN", nullptr), msg.c_str(),
                 "Acerca de NEvƎИ", MB_OK | MB_ICONINFORMATION);

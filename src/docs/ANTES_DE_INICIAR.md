@@ -192,7 +192,7 @@ Pasos y requisitos en `C:\NEVEN\skills\neven-crear-funcion\COMO_USAR_CON_TU_AGEN
 - **Diccionario de funciones:** Botón "Diccionario" — las funciones registradas, con ejemplos
 - **Diagnóstico:** `=NEVEN.status()` muestra el estado de todos los motores
 - **Log del sistema:** `C:\NEVEN\neven.log` — registro detallado de operaciones
-- **Código fuente:** [https://github.com/minor-bonilla/NEVEN](https://github.com/minor-bonilla/NEVEN)
+- **Código fuente:** [https://github.com/minorbonillagomez/NEVEN](https://github.com/minorbonillagomez/NEVEN)
 
 ---
 

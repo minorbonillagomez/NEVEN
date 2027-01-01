@@ -491,7 +491,7 @@ NEVEN v2.3
 Motores: R 4.6.1 | Julia 1.12.6 | Python 3.12.10
 Autor: Minor Bonilla Gómez
 Universidad de Costa Rica — Tesis de Maestría
-Licencia: GPL v3 (core) / Comercial (Studio)
+Licencia: GPL v3
 ```
 
 ### Relación con el Ribbon
