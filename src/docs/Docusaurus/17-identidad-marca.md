@@ -7,7 +7,7 @@ sidebar_position: 17
 
 # NEVEN: Evolución e Identidad de Marca
 
-**Versión:** NEVEN v2.0  
+**Versión:** NEVEN v3.0.0  
 **Última actualización:** 2026-08-19
 
 ## De R4XCL/RJ2XCL a NEVEN
@@ -168,6 +168,6 @@ El nombre **NEVEN** —invicto, inmarchitable— refleja la resiliencia del proy
 
 ---
 
-*NEVEN v2.0 — Add-in XLL políglota para Microsoft Excel*  
+*NEVEN v3.0.0 — Add-in XLL políglota para Microsoft Excel*  
 *BukloLAB — Tesis de Maestría, Universidad de Costa Rica*  
 *Autor: Minor Bonilla Gómez ⟨v⟩*

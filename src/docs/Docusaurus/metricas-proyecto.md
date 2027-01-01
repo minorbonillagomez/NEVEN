@@ -5,7 +5,7 @@ sidebar_label: Métricas
 sidebar_position: 20
 ---
 
-# NEVEN v2.0 — Métricas del Proyecto
+# NEVEN v3.0.0 — Métricas del Proyecto
 
 **Fecha de actualización:** Agosto 2026
 
@@ -125,4 +125,4 @@ De esas 536, 44 son property-based con rapidcheck y 158 cubren el sandbox de eje
 
 ---
 
-*NEVEN v2.0 — BukloLAB*
+*NEVEN v3.0.0 — BukloLAB*

@@ -1,6 +1,6 @@
 # NEVEN Installer — Directorio de Instalación
 
-Este directorio contiene todo lo necesario para construir y distribuir el instalador de NEVEN v2.0.
+Este directorio contiene todo lo necesario para construir y distribuir el instalador de NEVEN v3.0.0.
 
 ## Contenido
 
@@ -206,5 +206,5 @@ NEVEN no requiere la imagen de Julia (`neven_julia.dll`): el instalador no la ge
 - Fuente de las cifras: `.agents/tasks/pluto-etapa0/mediciones.md`.
 
 ---
-*NEVEN v2.0 — Universidad de Costa Rica — Minor Bonilla Gómez*
+*NEVEN v3.0.0 — Universidad de Costa Rica — Minor Bonilla Gómez*
 *Setiembre 2026*

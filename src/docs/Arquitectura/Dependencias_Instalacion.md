@@ -1,4 +1,4 @@
-# Dependencias de Instalación — NEVEN v2.0
+# Dependencias de Instalación — NEVEN v3.0.0
 
 ## Guía Completa de Componentes Requeridos
 

@@ -8,7 +8,7 @@ sidebar_position: 11
 # Diccionario de Funciones NEVEN
 
 **Última actualización:** 2026-08-19  
-**Versión:** NEVEN v2.0  
+**Versión:** NEVEN v3.0.0  
 **Total de nombres registrados en Excel:** 186, de los que 117 figuran en el Asistente de funciones (R 97, Julia 47, Python 42; 69 son alias ocultos). `=NEVEN.Status()` informa «259 funciones registradas»: esa cifra es el tamaño de la lista de registro del add-in (índices 1000 a 1258) en una instalación con R, Julia y Python descubiertos, no el número de nombres que se pueden escribir en una celda
 
 ---
@@ -827,5 +827,5 @@ El servidor HTTP de NEVEN (puerto 5555) expone endpoints para NEVEN Studio y aut
 
 ---
 
-*Documento generado para NEVEN v2.0 — Add-in XLL políglota para Microsoft Excel*  
+*Documento generado para NEVEN v3.0.0 — Add-in XLL políglota para Microsoft Excel*  
 *BukloLAB — Tesis de Maestría, Universidad de Costa Rica*

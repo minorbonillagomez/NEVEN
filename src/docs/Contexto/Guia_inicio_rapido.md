@@ -1,6 +1,6 @@
-# NEVEN v2.0 — Guía de Inicio Rápido
+# NEVEN v3.0.0 — Guía de Inicio Rápido
 
-**Versión:** 2.0 | **Plataforma:** Windows 10/11 (64-bit) | **Excel:** 2016, 2019 o Microsoft 365
+**Versión:** 3.0.0 | **Plataforma:** Windows 10/11 (64-bit) | **Excel:** 2016, 2019 o Microsoft 365
 
 ---
 
@@ -321,5 +321,5 @@ Para problemas complejos: `docs/TROUBLESHOOTING.md`
 
 ---
 
-*NEVEN v2.0 — BukloLAB*
+*NEVEN v3.0.0 — BukloLAB*
 *"La caléndula que no se marchita"*

@@ -1,4 +1,4 @@
-# NEVEN v2.0: Manual de Primeros Pasos
+# NEVEN v3.0.0: Manual de Primeros Pasos
 
 **BukloLAB — Tesis de Maestría, Universidad de Costa Rica**
 
@@ -407,5 +407,5 @@ Ver la carpeta `Ejemplos/` del proyecto con subcarpetas organizadas por lenguaje
 
 ---
 
-*NEVEN v2.0 — BukloLAB*
+*NEVEN v3.0.0 — BukloLAB*
 *"La caléndula que no se marchita"*
