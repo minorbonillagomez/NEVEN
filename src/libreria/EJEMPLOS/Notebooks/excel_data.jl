@@ -140,7 +140,7 @@ Agrega celdas debajo para tu propio analisis. Los datos estan en:
 # ╔═╡ a0000011-0000-0000-0000-000000000001
 md"""
 ---
-*NEVEN v3.0.0 — Universidad de Costa Rica*
+*RJ2XCL v2.0 — Universidad de Costa Rica*
 """
 
 # ╔═╡ Cell order:

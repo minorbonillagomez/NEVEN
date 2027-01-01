@@ -70,7 +70,7 @@ end
 # ╔═╡ a1b2c3d4-e5f6-7890-abcd-ef1234567806
 md"""
 ---
-*NEVEN v3.0.0 — Universidad de Costa Rica*
+*RJ2XCL v2.0 — Universidad de Costa Rica*
 """
 
 # ╔═╡ Cell order:

@@ -59,4 +59,4 @@ El usuario puede ejecutar cualquier analisis de Julia sobre datos de Excel
 sin salir de la aplicacion.
 
 ---
-*NEVEN v3.0.0 — Universidad de Costa Rica*
+*RJ2XCL v2.0 — Universidad de Costa Rica*
