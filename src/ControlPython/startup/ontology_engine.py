@@ -29,9 +29,7 @@ logger = logging.getLogger("neven.ontology")
 _GRAPH_PATH_CANDIDATES = [
     # 1. Configurable en neven-config.json > OntologyPath
     None,  # placeholder, se resuelve en __init__
-    # 2. Path del repositorio de desarrollo
-    r"F:\ANTIGRAVITY\2026\NEVEN\ONTOLOGIA\LIBROS\memory\ontology\graph.jsonl",
-    # 3. Path de producción (tras deploy)
+    # 2. Path de producción (tras deploy)
     r"C:\NEVEN\ontology\graph.jsonl",
 ]
 
