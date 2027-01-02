@@ -5,8 +5,8 @@
 Option Explicit
 
 Const NEVEN_HOME   = "C:\NEVEN\"
-Const STUDIO_URL   = "http://localhost:5555/taskpane.html?v=20260819c"
-Const HEALTH_URL   = "http://localhost:5555/health"
+Const STUDIO_URL   = "https://localhost:5555/taskpane.html?v=20260819c"
+Const HEALTH_URL   = "https://localhost:5555/health"
 Const WAIT_MS      = 500
 Const MAX_WAIT_SEC = 45
 
@@ -77,7 +77,12 @@ WScript.Quit 0
 ' -- Helper: probar si el servidor responde --
 Function ServerRunning()
     On Error Resume Next
-    Set oHTTP = CreateObject("MSXML2.XMLHTTP")
+    ' El servidor atiende por https con el certificado local que genera el instalador.
+    ' ServerXMLHTTP admite ignorar errores de certificado solo para esta peticion a localhost
+    ' (2 = SXH_OPTION_IGNORE_SERVER_SSL_CERT_ERROR_FLAGS); no cambia ninguna configuracion global.
+    Set oHTTP = CreateObject("MSXML2.ServerXMLHTTP")
+    oHTTP.setTimeouts 2000, 2000, 3000, 3000
+    oHTTP.setOption 2, 13056
     oHTTP.open "GET", HEALTH_URL, False
     oHTTP.send
     ServerRunning = (oHTTP.status = 200)

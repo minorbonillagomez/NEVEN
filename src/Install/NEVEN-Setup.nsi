@@ -421,6 +421,14 @@ Section "Uninstall"
     
     ; Remove XLL from Excel (XLSTART)
     Delete "$APPDATA\Microsoft\Excel\XLSTART\NEVEN64.xll"
+    ; Retirar de Excel el valor OPEN que carga NEVEN64.xll (HKCU, Options de cada version). Solo
+    ; se retira el valor cuyo contenido apunta a $INSTDIR\NEVEN64.xll; los OPEN de otros
+    ; complementos se conservan y, como Excel los lee en orden y se detiene en el primero que
+    ; falta, los que seguian al retirado suben un hueco. No se borra la clave Options.
+    DetailPrint "Retirando el valor OPEN de NEVEN en Excel..."
+    nsExec::ExecToLog `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -Command "foreach ($$k in @(Get-Item -Path 'HKCU:\Software\Microsoft\Office\*\Excel\Options' -ErrorAction SilentlyContinue)) { $$n = @($$k.GetValueNames() | Where-Object { $$_ -match '^OPEN\d*$$' } | Sort-Object { [int]('0' + ($$_ -replace 'OPEN','')) }); $$hit = @($$n | Where-Object { ([string]$$k.GetValue($$_)).IndexOf('$INSTDIR\NEVEN64.xll', [StringComparison]::OrdinalIgnoreCase) -ge 0 }); if ($$hit.Count -eq 0) { continue }; $$j = 0; foreach ($$o in $$n) { if ($$hit -contains $$o) { Remove-ItemProperty -LiteralPath $$k.PSPath -Name $$o -ErrorAction SilentlyContinue; continue }; $$t = ('OPEN', ('OPEN' + $$j))[[int]($$j -gt 0)]; if ($$t -ne $$o) { $$v = $$k.GetValue($$o); Remove-ItemProperty -LiteralPath $$k.PSPath -Name $$o -ErrorAction SilentlyContinue; Set-ItemProperty -LiteralPath $$k.PSPath -Name $$t -Value $$v }; $$j++ } }"`
+    Pop $0
+    DetailPrint "Retirada del valor OPEN de Excel: codigo $0"
     
     ; Quitar el registro de NEVEN Studio en Office: solo lo que NEVEN creo
     ; (valor con el Id del manifiesto y registros antiguos). No toca catalogos de la organizacion
